@@ -6,13 +6,16 @@
 
 ---
 
-## Feature Analysis
+## Feature Analysis (from User Stories)
 
-- [ ] Frontend code for the feature fully analyzed (components, forms, validations, UI states)
-- [ ] Backend code for the feature fully analyzed (handlers, business logic, database operations)
-- [ ] All user interactions identified (clicks, inputs, navigation, file uploads, etc.)
-- [ ] All validation rules documented (client-side and server-side)
+- [ ] User stories obtained (from files, pasted in chat, OR fetched from Jira via MCP)
+- [ ] All acceptance criteria extracted from each user story
+- [ ] User roles, actions, and goals identified per story
+- [ ] All user interactions identified from acceptance criteria
+- [ ] Validation rules and business rules extracted from stories and SRS
+- [ ] SRS document reviewed for detailed requirements (if available from SRS Agent)
 - [ ] Existing test strategy reviewed (if available from QA Architect)
+- [ ] Ambiguities flagged and clarified with user
 
 ## Scenario Coverage
 
@@ -39,7 +42,6 @@
 - [ ] Test cases grouped by module/feature
 - [ ] Summary table with counts included (by priority and by category)
 - [ ] Automatable cases marked with `[AUTOMATE]` tag
-- [ ] API-specific cases marked with `[API]` tag
 - [ ] Assumptions documented with `[ASSUMPTION]` tag
 
 ## Output

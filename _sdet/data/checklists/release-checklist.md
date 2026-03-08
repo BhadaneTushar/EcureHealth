@@ -22,14 +22,12 @@
 - [ ] All P1/P2 bugs fixed and verified
 - [ ] No open S1 (Blocker) bugs
 - [ ] No open S2 (Critical) bugs
-- [ ] API tests passed
 - [ ] E2E automation tests passed
 
 ### Test Results
 | Test Type | Total | Passed | Failed | Pass Rate |
 |-----------|-------|--------|--------|-----------|
 | E2E | | | | |
-| API | | | | |
 | Smoke | | | | |
 | Regression | | | | |
 

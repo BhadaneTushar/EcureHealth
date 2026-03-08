@@ -2,39 +2,51 @@
 
 **Workflow:** generate-test-cases
 **Agent:** Scriptor (Test Case Generator)
-**Purpose:** Analyze code and requirements to generate comprehensive, structured test cases.
+**Purpose:** Analyze user stories and requirements to generate comprehensive, structured test cases.
 
 ---
 
-## Step 1: Feature Analysis
+## Step 1: Feature Analysis (from User Stories)
 
-Thoroughly understand the feature before writing any test cases.
+Thoroughly understand the feature from user stories before writing any test cases.
 
-### 1.1 Read Frontend Code
-1. Read the relevant frontend components for the feature under `frontend_code` path.
-2. Identify:
-   - All user-visible elements (forms, buttons, links, tables, modals).
-   - Input fields, their types, and client-side validation rules (required, min/max length, regex patterns, format).
-   - UI states (loading, empty, error, success, disabled).
-   - Navigation flows triggered by user actions.
-   - Error messages displayed to the user.
+### 1.1 Obtain User Stories
 
-### 1.2 Read Backend Code
-1. Read the relevant backend handlers for the feature under `backend_code` path.
-2. Identify:
-   - API endpoints consumed by the feature.
-   - Server-side validation rules (may differ from client-side).
-   - Business logic and conditional processing.
-   - Database operations (create, read, update, delete).
-   - Error responses and status codes returned.
-   - Authorization checks (role-based, ownership-based).
+**Use this priority order to get user stories:**
 
-### 1.3 Read Existing Strategy (if available)
+1. **If a file path was provided:** Read user stories from the specified path.
+2. **If no path provided, check default location:** Look for user stories in `outputs/user-stories-agent/` for the target feature.
+3. **If no files found:** Ask the user — "Would you like to provide the file path, paste the user stories directly in chat, or provide a Jira ticket number?"
+4. **If user pastes stories in chat:** Use them directly as input.
+5. **If user provides a Jira ticket/epic number** (e.g., PROJ-123): Use the Jira MCP tool to fetch the ticket details. Extract user stories, acceptance criteria, and description from the Jira issue. If the ticket is an Epic, also fetch all child stories linked to it.
+
+**Once user stories are obtained, extract from each story:**
+1. **User role** (As a...)
+2. **Action** (I want to...)
+3. **Goal** (So that...)
+4. **All acceptance criteria** — these are the primary source for test scenarios
+5. Identify all user interactions and expected behaviors described in the stories.
+6. Identify input fields, validation rules, and business rules from acceptance criteria.
+7. Identify error scenarios and edge cases implied by the criteria.
+
+### 1.2 Read SRS Document (if available)
+1. If `srs_document` path is provided, read the SRS from `outputs/srs-agent/`.
+2. Cross-reference functional requirements (FR-xxx) with user stories.
+3. Extract detailed validation rules, data constraints, and business logic.
+4. Note non-functional requirements that may need test coverage (performance, security).
+
+### 1.3 Read Test Strategy (if available)
 1. If `test_strategy` path is provided, read the test strategy from QA Architect.
 2. Note the risk level assigned to this feature.
 3. Note any specific testing recommendations from the strategy.
 
-**Output of this step:** A complete understanding of the feature's interactions, validations, state changes, and error handling.
+### 1.4 Clarify Ambiguities
+If any user story has unclear or missing acceptance criteria:
+- Flag it with `[ASSUMPTION]` tag
+- Ask the user for clarification before proceeding
+- Document assumptions made
+
+**Output of this step:** A complete understanding of the feature's expected behavior, validation rules, and user workflows — all derived from user stories and acceptance criteria.
 
 ---
 
@@ -97,7 +109,7 @@ Write each test case using the standard format.
 
 ### 3.1 Naming Convention
 - Format: `TC-[MODULE]-[NUMBER]`
-- Examples: `TC-LOGIN-001`, `TC-CART-015`, `TC-API-USER-003`
+- Examples: `TC-LOGIN-001`, `TC-CART-015`, `TC-USER-003`
 - Numbers are sequential within each module, starting at 001.
 
 ### 3.2 Test Case Format
@@ -145,13 +157,7 @@ Flag test cases that are good candidates for automation with `[AUTOMATE]` tag:
 - Tests with deterministic expected results.
 - Regression-prone areas.
 
-### 4.4 Mark API-Specific Cases
-Flag test cases that should be covered by API tests with `[API]` tag:
-- Backend validation tests.
-- Status code verification tests.
-- Schema validation tests.
-
-### 4.5 Flag Unclear Requirements
+### 4.4 Flag Unclear Requirements
 Document any assumptions or ambiguities with `[ASSUMPTION]` tag. List all assumptions in a dedicated section at the end.
 
 ---
@@ -172,7 +178,7 @@ Generate a Markdown file for quick terminal readability:
 - **File name:** `TestCases-{feature}-{date}.md`
 - Use markdown tables for the summary.
 - Use structured format for each test case.
-- Include all tags ([AUTOMATE], [API], [ASSUMPTION]).
+- Include all tags ([AUTOMATE], [ASSUMPTION]).
 
 ### Handoff Notes
 

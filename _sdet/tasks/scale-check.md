@@ -38,7 +38,6 @@ The agent adjusts its behavior based on the scale:
 - **Test case counts** per feature
 - **Risk assessment depth**
 - **Automation scope**
-- **API coverage breadth**
 - **Review requirement** (optional → recommended → mandatory)
 - **Extra categories** (security, performance, accessibility, compliance)
 

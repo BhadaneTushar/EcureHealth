@@ -243,14 +243,12 @@ BMAD-QA-AGENTS/
 │   │   └── LoginPage.js             # Login page object (sample)
 │   ├── tests/
 │   │   ├── e2e/                     # End-to-end test specs
-│   │   ├── api/                     # API test specs
 │   │   └── visual/                  # Visual regression tests
 │   ├── fixtures/                    # Test data and auth setup
 │   │   ├── test-data.js             # TestDataFactory with Faker.js
 │   │   └── auth.setup.js            # Authentication setup fixture
 │   ├── utils/                       # Helper utilities
 │   │   ├── helpers.js               # General helpers
-│   │   └── api-helpers.js           # API request helpers
 │   ├── config/                      # Agent config files
 │   │   └── qa-retest-config.json   # Retest agent configuration
 │   └── explorer/                    # Site Explorer module (Mode A)
@@ -295,7 +293,6 @@ BMAD-QA-AGENTS/
 │   ├── create-test-strategy.md
 │   ├── generate-test-cases.md
 │   ├── write-automation-tests.md
-│   ├── run-api-tests.md
 │   ├── report-bugs.md
 │   ├── run-retest-sweep.md
 │   └── generate-srs.md
@@ -695,9 +692,6 @@ npm test
 # Run E2E tests only
 npm run test:e2e
 
-# Run API tests only
-npm run test:api
-
 # Run with visible browser
 npm run test:headed
 
@@ -788,7 +782,6 @@ The `automation/playwright.config.js` is pre-configured with:
 - Video retained on failure
 - Trace on first retry
 - Auth setup project (runs before all tests)
-- API test project (no browser needed)
 
 ---
 

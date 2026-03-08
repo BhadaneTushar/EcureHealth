@@ -36,7 +36,6 @@
 | Unit Tests | Yes/No | Jest/Mocha | 80% |
 | Integration Tests | Yes/No | Playwright | Critical paths |
 | E2E Tests | Yes/No | Playwright | All user flows |
-| API Tests | Yes/No | Playwright Request | All endpoints |
 | Visual Tests | Yes/No | Playwright Screenshots | Key pages |
 | Performance Tests | Yes/No | Lighthouse/k6 | Core pages |
 | Security Tests | Yes/No | Manual + OWASP ZAP | Auth flows |

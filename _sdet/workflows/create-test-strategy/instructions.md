@@ -106,9 +106,9 @@ Create the test strategy document using the `templates/test-strategy-template.md
 ### 5.2 Test Types per Feature
 Map each feature to the appropriate test types:
 
-| Feature | Unit | Integration | E2E | API | Visual | Performance | Security |
-|---------|------|-------------|-----|-----|--------|-------------|----------|
-| Login   |      | X           | X   | X   |        |             | X        |
+| Feature | Unit | Integration | E2E | Visual | Performance | Security |
+|---------|------|-------------|-----|--------|-------------|----------|
+| Login   |      | X           | X   |        |             | X        |
 
 ### 5.3 Priority Matrix
 Define the testing order based on risk:

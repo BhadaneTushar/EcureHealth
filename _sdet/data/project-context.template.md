@@ -53,7 +53,7 @@
 
 - [e.g., "Never test against production database"]
 - [e.g., "All test data must be cleaned up after test runs"]
-- [e.g., "Use staging environment for API tests, not QA"]
+- [e.g., "Use staging environment for tests, not QA"]
 
 ## Jira / Project Management
 
@@ -68,5 +68,5 @@
 - [ ] Discovery (MOM, User Stories, SRS)
 - [ ] Planning (Test Strategy, Risk Assessment)
 - [ ] Test Design (Test Cases, Test Data)
-- [ ] Automation (E2E Tests, API Tests)
+- [ ] Automation (E2E Tests)
 - [ ] Execution (Bug Reporting, Retesting, Release)

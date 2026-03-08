@@ -28,7 +28,7 @@ Scan each subdirectory in `outputs/` for files:
 - `automation/pages/` — How many page objects exist? (exclude .gitkeep)
 - `automation/tests/e2e/` — How many E2E test specs exist?
 - `automation/fixtures/` — Do test-data.js and auth.setup.js exist?
-- `automation/utils/` — Do helpers.js and api-helpers.js exist?
+- `automation/utils/` — Does helpers.js exist?
 
 ## 3. Check project-context.md
 
