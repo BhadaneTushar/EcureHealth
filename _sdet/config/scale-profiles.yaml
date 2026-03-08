@@ -1,0 +1,57 @@
+# Scale-Adaptive Depth Profiles
+# Controls how deep each agent goes based on project needs
+
+profiles:
+  quick:
+    description: "Smoke test level - fast, core flows only"
+    test_cases_per_feature: "3-5"
+    risk_assessment: "Top 3 risks only"
+    automation_scope: "Critical path only (login, core CRUD, checkout)"
+    api_coverage: "Happy path + authentication"
+    review: "optional"
+    time_target: "30 minutes"
+    instructions: |
+      Focus on critical path only. Skip edge cases and boundary testing.
+      Generate minimum viable test coverage for core user flows.
+      Prioritize: authentication, primary CRUD operations, payment/checkout.
+      Skip: performance, security, accessibility, visual regression.
+
+  standard:
+    description: "Feature testing - balanced depth and coverage"
+    test_cases_per_feature: "8-12"
+    risk_assessment: "Full risk matrix with priority ranking"
+    automation_scope: "All user flows including error paths"
+    api_coverage: "Full CRUD + error handling + validation"
+    review: "recommended"
+    time_target: "2-4 hours"
+    instructions: |
+      Provide balanced coverage across all features.
+      Include positive, negative, and key edge cases per feature.
+      Generate 2-3 positive, 3-4 negative, 2-3 edge cases per feature.
+      Include basic security scenarios (auth bypass, injection).
+      Skip: performance benchmarks, compliance mapping, accessibility audit.
+
+  enterprise:
+    description: "Full regression + security + performance + compliance"
+    test_cases_per_feature: "15-25"
+    risk_assessment: "Full matrix + compliance mapping + threat model"
+    automation_scope: "All flows + visual + accessibility + performance"
+    api_coverage: "Full CRUD + security + rate limiting + pagination + concurrency + edge cases"
+    review: "mandatory (adversarial)"
+    time_target: "1-2 days"
+    instructions: |
+      Maximum depth across all test categories.
+      Include comprehensive security test cases (OWASP Top 10).
+      Include performance benchmarks and load test scenarios.
+      Include accessibility audit (WCAG 2.1 AA compliance).
+      Include compliance verification (GDPR, SOC2, HIPAA as applicable).
+      Include visual regression test cases.
+      Include data migration and backward compatibility scenarios.
+      Adversarial review by Jinx is MANDATORY before sign-off.
+    extras:
+      - "Security test cases (OWASP Top 10)"
+      - "Performance benchmarks and load scenarios"
+      - "Compliance verification checklist"
+      - "Accessibility audit (WCAG 2.1 AA)"
+      - "Visual regression baselines"
+      - "Data migration scenarios"

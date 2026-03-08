@@ -1,0 +1,57 @@
+# Write Automation Tests Workflow
+# Agent: Automator (Automation Agent)
+# Purpose: Create Playwright E2E tests using Page Object Model pattern
+
+workflow:
+  metadata:
+    id: "write-automation-tests"
+    name: "Write Automation Tests"
+    trigger: "write automation, create playwright tests, automate tests, e2e tests"
+    agent: "automation-agent"
+
+  config:
+    loads:
+      - "{project-root}/project-context.md"
+    scale_aware: true
+
+  inputs:
+    - name: "mode"
+      description: "Automation mode - 'A' for Exploratory (browser crawling) or 'B' for Direct (source code analysis)"
+      required: true
+    - name: "app_url"
+      description: "Application URL for browser-based testing (required for Mode A)"
+      required: false
+    - name: "credentials"
+      description: "Login credentials object with email and password fields (required for Mode A if app has auth)"
+      required: false
+    - name: "source_code"
+      description: "Path to the application source code directory (required for Mode B)"
+      required: false
+    - name: "test_cases"
+      description: "Path to existing test cases from Scriptor (outputs/test-case-generator/)"
+      required: false
+
+  instructions: "instructions.md"
+  checklist: "checklist.md"
+
+  outputs:
+    - path: "automation/pages/"
+      files:
+        - "BasePage.js"
+        - "{PageName}.js"
+    - path: "automation/tests/e2e/"
+      files:
+        - "{feature-name}.spec.js"
+    - path: "outputs/automation-agent/"
+      files:
+        - "automation-coverage-report.md"
+        - "test-execution-summary.md"
+
+  handoff:
+    suggest:
+      - workflow: "report-bugs"
+        agent: "bug-reporter"
+        message: "Test execution complete. Recommend activating Catcher (Bug Reporter) to create structured bug reports for any failing tests or discovered issues."
+      - workflow: "generate-test-data"
+        agent: "test-data-agent"
+        message: "Tests require specialized test data. Recommend activating Feeder (Test Data Agent) to generate fixtures, factories, and mock data."

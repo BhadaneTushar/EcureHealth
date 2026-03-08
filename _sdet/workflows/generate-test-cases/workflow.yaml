@@ -1,0 +1,44 @@
+# Generate Test Cases Workflow
+# Agent: Scriptor (Test Case Generator)
+# Purpose: Analyze code and requirements to generate comprehensive test cases
+
+workflow:
+  metadata:
+    id: "generate-test-cases"
+    name: "Generate Test Cases"
+    trigger: "generate test cases, create test cases, write tests"
+    agent: "test-case-generator"
+
+  config:
+    loads:
+      - "{project-root}/project-context.md"
+    scale_aware: true
+
+  inputs:
+    - name: "feature_name"
+      description: "Name of the feature or module to generate test cases for"
+      required: true
+    - name: "frontend_code"
+      description: "Path to the frontend code for the feature (components, forms, UI logic)"
+      required: true
+    - name: "backend_code"
+      description: "Path to the backend code for the feature (API handlers, business logic)"
+      required: true
+    - name: "test_strategy"
+      description: "Path to existing test strategy document from QA Architect (outputs/qa-architect/)"
+      required: false
+
+  instructions: "instructions.md"
+  checklist: "checklist.md"
+
+  outputs:
+    - path: "outputs/test-case-generator/"
+      files:
+        - "TestCases-{feature}-{date}.xlsx"
+        - "TestCases-{feature}-{date}.md"
+
+  handoff:
+    suggest:
+      - workflow: "write-automation-tests"
+        agent: "automation-agent"
+        message: "Test cases are ready. Recommend activating Automator (Automation Agent) to automate the test cases marked as automation-suitable."

@@ -1,0 +1,149 @@
+# SDET Agent Manifest
+# Central registry of all agents in the system
+
+manifest:
+  version: "2.0.0"
+  module: "sdet"
+  total_agents: 11
+
+agents:
+  - id: "sdet-master"
+    name: "Nexus"
+    icon: "🔮"
+    title: "SDET Master & Workflow Orchestrator"
+    file: "_sdet/agents/sdet-master.yaml"
+    command: "/sdet-master"
+    type: "orchestrator"
+    description: "Routes users to the right agent, provides guidance, manages party mode"
+
+  - id: "qa-architect"
+    name: "Planner"
+    icon: "🏛️"
+    title: "Senior QA Architect"
+    file: "_sdet/agents/qa-architect.yaml"
+    command: "/qa-architect"
+    type: "planning"
+    description: "Creates test strategies, risk assessments, and coverage plans"
+
+  - id: "test-case-generator"
+    name: "Scriptor"
+    icon: "📋"
+    title: "Senior QA Engineer"
+    file: "_sdet/agents/test-case-generator.yaml"
+    command: "/test-case-generator"
+    type: "design"
+    description: "Generates comprehensive manual test cases with edge case coverage"
+
+  - id: "automation-agent"
+    name: "Automator"
+    icon: "🤖"
+    title: "Senior QA Automation Engineer"
+    file: "_sdet/agents/automation-agent.yaml"
+    command: "/automation-agent"
+    type: "execution"
+    description: "Writes Playwright E2E tests using POM pattern (explore or direct mode)"
+
+  - id: "test-data-agent"
+    name: "Feeder"
+    icon: "🧪"
+    title: "Test Data Engineer"
+    file: "_sdet/agents/test-data-agent.yaml"
+    command: "/test-data-agent"
+    type: "support"
+    description: "Generates test data, fixtures, mocks, and factory functions"
+
+  - id: "bug-reporter"
+    name: "Catcher"
+    icon: "🐛"
+    title: "Senior QA Bug Hunter"
+    file: "_sdet/agents/bug-reporter.yaml"
+    command: "/bug-reporter"
+    type: "reporting"
+    description: "Creates structured, actionable bug reports with root cause analysis"
+
+  - id: "mom-agent"
+    name: "Recorder"
+    icon: "📝"
+    title: "Senior Business Analyst"
+    file: "_sdet/agents/mom-agent.yaml"
+    command: "/mom-agent"
+    type: "discovery"
+    description: "Generates Minutes of Meeting from transcripts and project documents"
+
+  - id: "user-stories-agent"
+    name: "Narrator"
+    icon: "📖"
+    title: "Senior BA & Product Owner"
+    file: "_sdet/agents/user-stories-agent.yaml"
+    command: "/user-stories-agent"
+    type: "discovery"
+    description: "Extracts user stories and epics from project documents"
+
+  - id: "srs-agent"
+    name: "Specifier"
+    icon: "📐"
+    title: "Senior Requirements Engineer"
+    file: "_sdet/agents/srs-agent.yaml"
+    command: "/srs-agent"
+    type: "discovery"
+    description: "Generates IEEE 830 SRS documents from project materials"
+
+  - id: "retest-agent"
+    name: "Gatekeeper"
+    icon: "🦅"
+    title: "Automation Engineer & Release Gatekeeper"
+    file: "_sdet/agents/retest-agent.yaml"
+    command: "/retest-agent"
+    type: "verification"
+    description: "Validates bug fixes via Jira, deployment checks, and browser retesting"
+
+  - id: "adversarial-reviewer"
+    name: "Challenger"
+    icon: "😈"
+    title: "QA Devil's Advocate"
+    file: "_sdet/agents/adversarial-reviewer.yaml"
+    command: "/adversarial-reviewer"
+    type: "quality-gate"
+    description: "Reviews agent outputs critically — must find 3-10 issues per review"
+
+# Workflow order (recommended sequence for new projects)
+workflow_order:
+  - mom-agent          # 1. Document meetings
+  - user-stories-agent # 2. Extract user stories
+  - srs-agent          # 3. Generate SRS
+  - qa-architect       # 4. Create test strategy
+  - test-case-generator # 5. Generate test cases
+  - automation-agent   # 6. Write E2E tests
+  - test-data-agent    # 7. Generate test data
+  - bug-reporter       # 8. Report bugs
+  - retest-agent       # 9. Verify fixes
+
+# Agent categories
+categories:
+  discovery:
+    agents: ["mom-agent", "user-stories-agent", "srs-agent"]
+    description: "Requirements discovery and documentation"
+  planning:
+    agents: ["qa-architect"]
+    description: "Test strategy and risk planning"
+  design:
+    agents: ["test-case-generator"]
+    description: "Test case design and scenario identification"
+  execution:
+    agents: ["automation-agent"]
+    description: "Test automation and execution"
+  support:
+    agents: ["test-data-agent"]
+    description: "Test data and fixture generation"
+  reporting:
+    agents: ["bug-reporter"]
+    description: "Bug reporting and analysis"
+  verification:
+    agents: ["retest-agent"]
+    description: "Fix verification and release gating"
+  quality-gate:
+    agents: ["adversarial-reviewer"]
+    description: "Adversarial review and quality enforcement"
+  orchestrator:
+    agents: ["sdet-master"]
+    description: "System orchestration and user guidance"
