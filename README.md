@@ -2,6 +2,8 @@
 
 A multi-agent QA testing system built for **Claude Code in VSCode**. Provide your application URL or source code, and these AI agents will plan, write, automate, and report on testing — end to end.
 
+> **Maintained by:** [BhadaneTushar](https://github.com/BhadaneTushar) &nbsp;|&nbsp; **Last Updated:** March 2026
+
 ---
 
 ## Table of Contents
@@ -35,8 +37,8 @@ A multi-agent QA testing system built for **Claude Code in VSCode**. Provide you
 
 ```bash
 # 1. Clone the repo
-git clone git@github.com:agammishra18/BMAD-QA-AGENTS.git
-cd BMAD-QA-AGENTS
+git clone git@github.com:BhadaneTushar/SDET.git
+cd SDET
 
 # 2. Install Python dependencies (for DOCX/XLSX generation)
 pip install -r scripts/requirements.txt
@@ -80,8 +82,8 @@ cd ..
 
 1. **Clone the repository**
    ```bash
-   git clone git@github.com:agammishra18/BMAD-QA-AGENTS.git
-   cd BMAD-QA-AGENTS
+   git clone git@github.com:BhadaneTushar/SDET.git
+   cd SDET
    ```
 
 2. **Install Python dependencies** (for DOCX/XLSX generation)
