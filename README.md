@@ -13,11 +13,12 @@ A multi-agent QA testing system built for **Claude Code in VSCode**. Provide you
 - [Project Structure](#project-structure)
 - [Agents Overview](#agents-overview)
   - [Automation Agent](#1-automation-agent)
-  - [QA Architect](#2-qa-architect)
-  - [Test Case Generator](#3-test-case-generator)
-  - [Test Data Agent](#4-test-data-agent)
-  - [Bug Reporter](#5-bug-reporter)
-  - [MOM Agent](#6-mom-agent)
+  - [API Test Agent](#2-api-test-agent)
+  - [QA Architect](#3-qa-architect)
+  - [Test Case Generator](#4-test-case-generator)
+  - [Test Data Agent](#5-test-data-agent)
+  - [Bug Reporter](#6-bug-reporter)
+  - [MOM Agent](#7-mom-agent)
   - [User Stories Agent](#8-user-stories-agent)
   - [Retest Agent](#9-retest-agent)
   - [SRS Agent](#10-srs-agent)
@@ -53,6 +54,7 @@ cd ..
 # 4. Open in VSCode with Claude Code extension
 # 5. Invoke any agent using slash commands:
 #    /automation-agent
+#    /api-test-agent
 #    /test-case-generator
 #    /qa-architect
 #    /bug-reporter
@@ -126,6 +128,7 @@ All agents are registered as Claude Code slash commands via `.claude/commands/`:
 | Command | Agent |
 |---------|-------|
 | `/automation-agent` | Automation Agent |
+| `/api-test-agent` | API Test Agent |
 | `/test-case-generator` | Test Case Generator |
 | `/qa-architect` | QA Architect |
 | `/test-data-agent` | Test Data Agent |
@@ -238,10 +241,14 @@ BMAD-QA-AGENTS/
 │   ├── package.json                 # Dependencies and scripts
 │   ├── .env.example                 # Environment template
 │   ├── .env                         # Your environment (git-ignored)
+│   ├── api/                         # API helper classes
+│   │   ├── BaseApi.js               # Base API client (extend this)
+│   │   └── [ResourceName]Api.js     # One per API resource (PascalCase)
 │   ├── pages/                       # Page Object Model classes
 │   │   ├── BasePage.js              # Base page with shared methods
 │   │   └── LoginPage.js             # Login page object (sample)
 │   ├── tests/
+│   │   ├── api/                     # API test specs
 │   │   ├── e2e/                     # End-to-end test specs
 │   │   └── visual/                  # Visual regression tests
 │   ├── fixtures/                    # Test data and auth setup
@@ -262,6 +269,7 @@ BMAD-QA-AGENTS/
 │
 ├── outputs/                         # Agent output files
 │   ├── automation-agent/            # Exploration reports, test coverage
+│   ├── api-test-agent/              # API test summaries and coverage
 │   ├── qa-architect/                # Test strategy documents
 │   ├── test-case-generator/         # Manual test cases
 │   ├── test-data-agent/             # Data model documentation
@@ -342,7 +350,45 @@ BMAD-QA-AGENTS/
 
 ---
 
-### 2. QA Architect
+### 2. API Test Agent
+
+> **Role:** Senior API Test Engineer — writes Playwright API tests from Swagger, Postman, source code, or manual specs
+
+**Supports four input modes:**
+
+| | Swagger/OpenAPI | Postman Collection | Source Code | Manual |
+|--|-----------------|-------------------|-------------|--------|
+| **How** | Parses JSON/YAML spec to discover endpoints | Converts collection to Playwright tests | Analyzes routes, controllers, models | User describes endpoints in chat |
+| **Best for** | API-first projects with OpenAPI docs | Teams already using Postman | Have backend source code | Quick ad-hoc API testing |
+| **Input** | Swagger JSON/YAML file or URL | Postman collection JSON | Backend source code path | Endpoint descriptions |
+
+**Accepts:**
+- Swagger/OpenAPI specs (JSON/YAML)
+- Postman collections (JSON export)
+- Backend source code (Express, Django, Spring Boot, NestJS, FastAPI)
+- Manual endpoint descriptions
+
+**Produces:**
+| Output | Location |
+|--------|----------|
+| API helper classes | `automation/api/` |
+| API test specs | `automation/tests/api/` |
+| API test summary report | `outputs/api-test-agent/` |
+
+**Test categories per endpoint:**
+- CRUD Lifecycle (Create → Read → Update → Delete)
+- Validation (missing fields, invalid types, boundaries)
+- Auth (no token, invalid token, wrong role)
+- Error handling (404, 409, 400)
+- Query & filtering (pagination, sorting, search)
+
+**Invoke:** `/api-test-agent`
+
+**Hands off to:** Bug Reporter (API bugs), Test Data Agent (API fixtures), Adversarial Reviewer (coverage review)
+
+---
+
+### 3. QA Architect
 
 > **Role:** Senior QA Architect — creates test strategies and risk assessments
 
@@ -364,7 +410,7 @@ BMAD-QA-AGENTS/
 
 ---
 
-### 3. Test Case Generator
+### 4. Test Case Generator
 
 > **Role:** Senior QA Engineer — generates comprehensive manual test cases
 
@@ -392,7 +438,7 @@ BMAD-QA-AGENTS/
 
 ---
 
-### 4. Test Data Agent
+### 5. Test Data Agent
 
 > **Role:** Test Data Engineer — generates test data, fixtures, mocks, and factories
 
@@ -594,6 +640,8 @@ Your Application (URL or source code)
        |
        +---> /automation-agent --> Playwright E2E Tests (Mode A or B)
        |
+       +---> /api-test-agent ---> Playwright API Tests (Swagger/Postman/Source/Manual)
+       |
        +---> /test-data-agent ---> Fixtures, Mocks & Factory Data
               |
               v
@@ -607,13 +655,14 @@ Your Application (URL or source code)
 
 1. `/mom-agent` — Document meetings and decisions
 2. `/user-stories-agent` — Extract user stories and acceptance criteria
-3. `/qa-architect` — Create test strategy and risk assessment
-4. `/test-case-generator` — Generate manual test cases
-5. `/automation-agent` — Automate test cases with Playwright
-6. `/test-data-agent` — Generate test data and fixtures
-7. `/bug-reporter` — Report any bugs found
-8. `/retest-agent` — Verify bug fixes and close the loop
-9. `/srs-agent` — Generate SRS from project documents
+3. `/srs-agent` — Generate SRS from project documents
+4. `/qa-architect` — Create test strategy and risk assessment
+5. `/test-case-generator` — Generate manual test cases
+6. `/automation-agent` — Automate E2E test cases with Playwright
+7. `/api-test-agent` — Write API tests from Swagger/Postman/source code
+8. `/test-data-agent` — Generate test data and fixtures
+9. `/bug-reporter` — Report any bugs found
+10. `/retest-agent` — Verify bug fixes and close the loop
 
 ---
 
@@ -691,6 +740,9 @@ npm test
 
 # Run E2E tests only
 npm run test:e2e
+
+# Run API tests only
+npm run test:api
 
 # Run with visible browser
 npm run test:headed
