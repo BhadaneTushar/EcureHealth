@@ -68,5 +68,5 @@
 - [ ] Discovery (MOM, User Stories, SRS)
 - [ ] Planning (Test Strategy, Risk Assessment)
 - [ ] Test Design (Test Cases, Test Data)
-- [ ] Automation (E2E Tests, API Tests)
+- [ ] Automation (E2E Tests)
 - [ ] Execution (Bug Reporting, Retesting, Release)

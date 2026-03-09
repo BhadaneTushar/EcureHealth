@@ -16,19 +16,25 @@ workflow:
 
   inputs:
     - name: "mode"
-      description: "Automation mode - 'A' for Exploratory (browser crawling) or 'B' for Direct (source code analysis)"
-      required: true
-    - name: "app_url"
-      description: "Application URL for browser-based testing (required for Mode A)"
-      required: false
-    - name: "credentials"
-      description: "Login credentials object with email and password fields (required for Mode A if app has auth)"
+      description: "Automation mode — 'A' for Direct Automation (source code analysis, optional site-explorer) or 'B' for Codegen Capture (record interactions in live browser). If not provided, Automator asks the user."
       required: false
     - name: "source_code"
-      description: "Path to the application source code directory (required for Mode B)"
+      description: "Path to the application source code directory. Used in Mode A for analyzing UI components, selectors, and user flows."
+      required: false
+    - name: "app_url"
+      description: "Application URL. Optional for Mode A (enables site-explorer discovery). Required for Mode B (codegen needs a live app)."
+      required: false
+    - name: "credentials"
+      description: "Login credentials — email and password. If app has auth, these are stored in .env (never hardcoded)."
+      required: false
+    - name: "user_stories"
+      description: "Path to user stories file, pasted in chat, OR Jira ticket number. Used in Mode B to guide codegen recording. If not provided, Automator checks outputs/user-stories-agent/ first, then asks the user."
       required: false
     - name: "test_cases"
-      description: "Path to existing test cases from Scriptor (outputs/test-case-generator/)"
+      description: "Path to test cases file, pasted in chat, OR Jira ticket number. Used in Mode A. If not provided, Automator checks outputs/test-case-generator/ first, then asks the user."
+      required: false
+    - name: "scale"
+      description: "Depth level — quick (3-5 tests), standard (8-12 tests), or enterprise (full coverage). If not provided, Automator asks the user."
       required: false
 
   instructions: "instructions.md"

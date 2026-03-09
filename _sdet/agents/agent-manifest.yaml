@@ -4,7 +4,7 @@
 manifest:
   version: "2.0.0"
   module: "sdet"
-  total_agents: 11
+  total_agents: 12
 
 agents:
   - id: "sdet-master"
@@ -41,7 +41,16 @@ agents:
     file: "_sdet/agents/automation-agent.yaml"
     command: "/automation-agent"
     type: "execution"
-    description: "Writes Playwright E2E tests using POM pattern (explore or direct mode)"
+    description: "Writes Playwright E2E tests using POM pattern (Direct Automation or Codegen Capture)"
+
+  - id: "api-test-agent"
+    name: "Requester"
+    icon: "🔌"
+    title: "Senior API Test Engineer"
+    file: "_sdet/agents/api-test-agent.yaml"
+    command: "/api-test-agent"
+    type: "execution"
+    description: "Writes Playwright API tests from Swagger, Postman, source code, or manual specs"
 
   - id: "test-data-agent"
     name: "Feeder"
@@ -114,9 +123,10 @@ workflow_order:
   - qa-architect       # 4. Create test strategy
   - test-case-generator # 5. Generate test cases
   - automation-agent   # 6. Write E2E tests
-  - test-data-agent    # 7. Generate test data
-  - bug-reporter       # 8. Report bugs
-  - retest-agent       # 9. Verify fixes
+  - api-test-agent     # 7. Write API tests
+  - test-data-agent    # 8. Generate test data
+  - bug-reporter       # 9. Report bugs
+  - retest-agent       # 10. Verify fixes
 
 # Agent categories
 categories:
@@ -130,7 +140,7 @@ categories:
     agents: ["test-case-generator"]
     description: "Test case design and scenario identification"
   execution:
-    agents: ["automation-agent"]
+    agents: ["automation-agent", "api-test-agent"]
     description: "Test automation and execution"
   support:
     agents: ["test-data-agent"]

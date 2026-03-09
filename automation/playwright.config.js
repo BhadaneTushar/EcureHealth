@@ -67,7 +67,7 @@ module.exports = defineConfig({
       name: 'api',
       testMatch: /.*\.api\.spec\.js/,
       use: {
-        baseURL: process.env.API_BASE_URL || 'http://localhost:3000',
+        baseURL: process.env.API_BASE_URL || 'http://localhost:3000/api',
       },
     },
   ],
