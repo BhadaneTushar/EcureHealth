@@ -62,5 +62,13 @@ module.exports = defineConfig({
       },
       dependencies: ['setup'],
     },
+    // API tests - no browser needed
+    {
+      name: 'api',
+      testMatch: /.*\.api\.spec\.js/,
+      use: {
+        baseURL: process.env.API_BASE_URL || 'http://localhost:3000/api',
+      },
+    },
   ],
 });
