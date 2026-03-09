@@ -49,6 +49,15 @@
 | Test Data Agent | `outputs/test-data-agent/` |
 | Bug Reporter | `outputs/bug-reporter/` |
 | Retest Agent | `outputs/retest-agent/` |
+| API Test Agent | `outputs/api-test-agent/` |
+| Repo Analysis Agent | `outputs/repo-analysis-agent/` |
+| Risk Analysis Agent | `outputs/risk-analysis-agent/` |
+| Test Scenario Agent | `outputs/test-scenario-agent/` |
+| Security Test Agent | `outputs/security-test-agent/` |
+| Performance Test Agent | `outputs/performance-test-agent/` |
+| Change Impact Agent | `outputs/change-impact-agent/` |
+| Test Coverage Agent | `outputs/test-coverage-agent/` |
+| Knowledge Base Agent | `outputs/knowledge-base-agent/` |
 
 ### Scale Awareness
 All agents must respect the scale setting (quick / standard / enterprise):

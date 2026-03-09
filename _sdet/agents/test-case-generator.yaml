@@ -179,8 +179,10 @@ agent:
       - "project-context.md"
     reads_from:
       - "outputs/qa-architect/"
-      - "outputs/srs/"
-      - "outputs/user-stories/"
+      - "outputs/srs-agent/"
+      - "outputs/user-stories-agent/"
+      - "outputs/test-scenario-agent/"
+      - "outputs/risk-analysis-agent/"
     writes_to:
       - "outputs/test-case-generator/"
 
@@ -194,10 +196,12 @@ agent:
 
   handoff:
     on_complete:
-      - agent: "automation"
+      - agent: "automation-agent"
         condition: "When test cases are generated and automation scripts are needed"
-      - agent: "test-data"
+      - agent: "test-data-agent"
         condition: "When test cases require specific test data to be generated"
+      - agent: "test-coverage-agent"
+        condition: "When test cases are complete and coverage analysis is needed"
 
   scale:
     quick: |

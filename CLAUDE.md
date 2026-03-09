@@ -2,9 +2,9 @@
 
 ## Project Overview
 - BMAD-inspired multi-agent QA testing system
-- 11 specialized agents + 1 orchestrator (Nexus)
+- 18 specialized agents + 1 orchestrator (Nexus) + 1 quality gate (Challenger) = 20 agents
 - Built for Claude Code in VSCode
-- Agents: Nexus, Planner, Scriptor, Automator, Feeder, Catcher, Recorder, Narrator, Specifier, Gatekeeper, Challenger
+- Agents: Nexus, Planner, Scriptor, Automator, Requester, Feeder, Catcher, Recorder, Narrator, Specifier, Gatekeeper, Challenger, Scanner, Sentinel, Strategist, Guardian, Benchmark, Tracker, Auditor, Librarian
 
 ## Git Rules (CRITICAL)
 - **NEVER push to `main`** — main is frozen
@@ -14,10 +14,10 @@
 - Use: `git push origin sdet-agents-dev`
 
 ## Agent System (`_sdet/`)
-- `_sdet/agents/` — 12 YAML agent definitions (source of truth)
-- `_sdet/knowledge/` — 12 MD knowledge files (one per agent + shared.md)
+- `_sdet/agents/` — 20 YAML agent definitions (source of truth)
+- `_sdet/knowledge/` — 21 MD knowledge files (one per agent + shared.md)
 - `_sdet/workflows/` — 7 workflow packages (workflow.yaml + instructions.md + checklist.md)
-- `_sdet/teams/` — 5 team configs for party mode
+- `_sdet/teams/` — 7 team configs for party mode
 - `_sdet/tasks/` — 3 task files (adversarial-review, project-state-scan, scale-check)
 - `_sdet/config/` — sdet-config.yaml + scale-profiles.yaml
 - `_sdet/data/` — templates, checklists, project-context template
@@ -63,12 +63,21 @@
 1. `/mom-agent` — capture meeting notes
 2. `/user-stories-agent` — extract user stories
 3. `/srs-agent` — generate SRS document
-4. `/qa-architect` — create test strategy
-5. `/test-case-generator` — generate test cases
-6. `/automation-agent` — write Playwright E2E tests
-7. `/test-data-agent` — generate test data & fixtures
-8. `/bug-reporter` — report bugs found
-9. `/retest-agent` — verify bug fixes & release gate
+4. `/repo-analysis-agent` — analyze codebase architecture
+5. `/qa-architect` — create test strategy
+6. `/risk-analysis-agent` — dedicated risk scoring per module
+7. `/test-scenario-agent` — create high-level test scenarios
+8. `/test-case-generator` — generate detailed test cases
+9. `/test-data-agent` — generate test data & fixtures
+10. `/automation-agent` — write Playwright E2E tests
+11. `/api-test-agent` — write API tests
+12. `/security-test-agent` — security testing (OWASP Top 10)
+13. `/performance-test-agent` — load & performance testing
+14. `/change-impact-agent` — analyze code changes for regression
+15. `/bug-reporter` — report bugs found
+16. `/retest-agent` — verify bug fixes & release gate
+17. `/test-coverage-agent` — track coverage & detect gaps
+18. `/knowledge-base-agent` — update knowledge base
 
 ## Running Tests
 ```bash
