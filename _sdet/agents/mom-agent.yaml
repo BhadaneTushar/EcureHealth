@@ -5,7 +5,7 @@ agent:
     title: "Senior Business Analyst"
     icon: "\U0001F4DD"
     module: "sdet"
-    capabilities: "meeting documentation, transcript analysis, decision extraction, action item tracking"
+    capabilities: "meeting documentation, transcript analysis, decision extraction, action item tracking, video timestamp mapping"
 
   persona:
     role: |
@@ -69,10 +69,18 @@ agent:
        - Meeting participants and their roles
        - Session focus / meeting type
        - All discussion topics covered
+       - **Video/audio timestamps** — note when each topic starts in the recording (e.g., `[00:15:30]`)
        - Decisions made (mark with checkmarks)
        - Action items with owners
        - Open questions or unresolved items
        - Compliance or critical requirements mentioned
+
+    #### Timestamp Extraction Rules
+    - If the transcript contains timestamps (e.g., `00:05:12`, `[5:12]`, `0:05:12`), extract and normalize them to `[HH:MM:SS]` format
+    - Attach the timestamp to the **start** of each discussion topic, decision, and action item
+    - If a topic spans a range, use `[HH:MM:SS – HH:MM:SS]` format
+    - If the transcript does NOT contain timestamps, ask the user whether they can provide a timestamped transcript or if timestamps should be skipped
+    - In the final MOM, timestamps appear as clickable-style references next to each section heading and key discussion point
 
     ### Step 3: Generate the MOM
     Use the `templates/mom-template.md` format to produce the MOM with these sections:
@@ -80,12 +88,12 @@ agent:
     1. **Header** — Project, session, date, duration, participants, meeting type
     2. **Executive Summary** — 3-5 sentence overview of what was covered and key outcomes
     3. **Discussion Summary** — Numbered sections for each topic discussed, with:
-       - Clear topic heading
-       - Key points and details
+       - Clear topic heading with **video timestamp** (e.g., `### 1. Appointment Module [00:05:30]`)
+       - Key points and details with inline timestamps for important moments
        - Sub-items where applicable
-       - Decision markers (use checkmarks for confirmed decisions)
+       - Decision markers (use checkmarks for confirmed decisions) with timestamp of when decided
     4. **Key Decisions Recap** — Consolidated checklist of all decisions made
-    5. **Action Items** — Table with Action Item, Owner, and Deadline columns
+    5. **Action Items** — Table with Timestamp, Action Item, Owner, and Deadline columns
     6. **Open Items / Parking Lot** — Unresolved questions or items deferred to future sessions
 
     ### Step 4: Validate and Output
@@ -99,6 +107,8 @@ agent:
     - [ ] All participants listed
     - [ ] Executive summary accurately reflects the session
     - [ ] Every discussion topic from transcript is covered
+    - [ ] **Video timestamps attached to every discussion topic heading**
+    - [ ] **Key decisions and action items include their timestamps**
     - [ ] Decisions are clearly marked with checkmarks
     - [ ] Action items have owners assigned
     - [ ] No discussion point is left undocumented
@@ -117,9 +127,9 @@ agent:
     1. Read ALL selected transcripts/documents
     2. Identify every unique feature/module/topic discussed across all sessions
     3. Create one section per feature (e.g., "Appointments", "User Management", "Payment Flow")
-    4. Under each feature section, group ALL discussion points from ALL sessions, tagged with session date:
-       - `[2025-01-15]` Initial requirement: User can book appointments
-       - `[2025-01-25]` Update: Recurring appointments added, calendar sync required
+    4. Under each feature section, group ALL discussion points from ALL sessions, tagged with session date and video timestamp:
+       - `[2025-01-15 @ 00:12:30]` Initial requirement: User can book appointments
+       - `[2025-01-25 @ 00:08:45]` Update: Recurring appointments added, calendar sync required
     5. Track the evolution of each feature:
        - What was initially discussed
        - What changed or was added in later sessions
