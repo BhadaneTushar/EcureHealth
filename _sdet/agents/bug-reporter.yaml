@@ -194,8 +194,10 @@ agent:
     on_complete:
       - agent: "qa-architect"
         condition: "When critical bugs (S1/S2) are found that require test strategy adjustment"
-      - agent: "automation"
+      - agent: "automation-agent"
         condition: "When bugs are found in automated test scripts"
+      - agent: "knowledge-base-agent"
+        condition: "After bug reports are filed, hand off to Librarian to index patterns"
 
   scale:
     quick: |

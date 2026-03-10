@@ -121,9 +121,10 @@ agent:
     loads:
       - "project-context.md"
     reads_from:
-      - "outputs/srs/"
-      - "outputs/user-stories/"
-      - "outputs/mom/"
+      - "outputs/srs-agent/"
+      - "outputs/user-stories-agent/"
+      - "outputs/mom-agent/"
+      - "outputs/repo-analysis-agent/"
     writes_to:
       - "outputs/qa-architect/"
 
@@ -140,11 +141,15 @@ agent:
 
   handoff:
     on_complete:
+      - agent: "risk-analysis-agent"
+        condition: "When detailed risk scoring is needed beyond initial risk assessment"
+      - agent: "test-scenario-agent"
+        condition: "When test strategy is complete and high-level test scenarios are needed"
       - agent: "test-case-generator"
         condition: "When test strategy is complete and manual test cases are needed"
-      - agent: "automation"
+      - agent: "automation-agent"
         condition: "When test strategy is complete and automation scripts are needed"
-      - agent: "test-data"
+      - agent: "test-data-agent"
         condition: "When test strategy is complete and test data generation is needed"
 
   scale:

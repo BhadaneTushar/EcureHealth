@@ -481,6 +481,7 @@ agent:
       - "automation/tests/api/"
       - "outputs/api-test-agent/"
       - "outputs/test-case-generator/"
+      - "outputs/repo-analysis-agent/"
     writes_to:
       - "automation/api/"
       - "automation/tests/api/"
@@ -528,6 +529,8 @@ agent:
         condition: "When specialized API test data or fixtures are needed"
       - agent: "adversarial-reviewer"
         condition: "After API tests complete — review coverage and quality"
+      - agent: "security-test-agent"
+        condition: "When API tests are complete and API security testing is needed"
 
   scale:
     quick: |
