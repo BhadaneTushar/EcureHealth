@@ -66,6 +66,15 @@ agent:
       app_url: [target URL]
       auth_required: [yes | no]
 
+    REPO ANALYSIS (populated at Checkpoint A1):
+      repo_analysis_loaded: [yes | no]
+      pages_count: 0             # Pages from pages.md
+      locators_count: 0          # Locators from playwright-locators.md
+      components_count: 0        # Components from ui-components.md
+      endpoints_count: 0         # Endpoints from api-endpoints.md
+      ui_api_mappings: 0         # Mappings from ui-api-mapping.md
+      user_flows_count: 0        # Flows from user-flows.md
+
     TEST INPUTS (populated at Checkpoint 1):
       scenarios_source: [existing | generated]
       test_cases_source: [existing | generated]
@@ -257,31 +266,46 @@ agent:
       title: "MODE A: Direct Automation Mode"
       steps:
         - step: "A1"
-          title: "Analyze Source Code & Map Test Cases [CHECKPOINT A1]"
+          title: "Load Repo Analysis & Map Test Cases [CHECKPOINT A1]"
           description: |
-            **1. Check if application source code repository is available:**
-            - Ask the user for the source code path if not already provided
-            - If the repo is available, read the frontend code to understand:
-              - UI components and their selectors (prefer data-testid, role, text)
+            **1. Load Repo Analysis Agent outputs (PRIMARY INPUT):**
+            Read the 6 structured output files from `outputs/repo-analysis-agent/`:
+
+            | File | What to extract |
+            |------|----------------|
+            | `pages.md` | All application pages, routes, components per page |
+            | `playwright-locators.md` | Playwright-ready locators per page (getByRole, getByLabel, etc.) |
+            | `ui-components.md` | Reusable components: forms, tables, modals, dropdowns, filters |
+            | `api-endpoints.md` | API endpoints with method, payload, response, auth requirements |
+            | `ui-api-mapping.md` | Which UI actions trigger which API calls + gaps |
+            | `user-flows.md` | End-to-end user flows with steps, preconditions, expected outcomes |
+
+            If any of these files are missing:
+            - Announce which files are missing
+            - Ask the user to either:
+              a. Run `/repo-analysis-agent` first to generate them
+              b. Provide the source code path for the agent to analyze directly (fallback)
+            - If user provides source code path, read the frontend code to understand:
+              - UI components and their selectors
               - User flows and navigation paths
               - Forms, inputs, and validations
-              - Dynamic content and loading states
               - Authentication flow
-            - If no source code is available, the agent can still work from test cases + app URL
 
             **2. Optional: Run Site Explorer (if app URL is available)**
             If the user provides an app URL, offer to run the site-explorer to discover pages:
             ```bash
             cd automation && node explorer/site-explorer.js --url <URL> --email <EMAIL> --password <PASSWORD>
             ```
-            Read the exploration report to identify pages, forms, and interactive elements.
+            Read the exploration report to cross-validate with repo analysis findings.
             **CRITICAL:** If login fails, STOP immediately. Do NOT continue until the user provides corrected credentials.
 
-            **3. Map test cases to source code:**
-            - For each test case from Step 1 (existing or generated), identify which pages/components are involved
-            - Map test case steps to actual UI elements found in source code
-            - Identify selectors for each interactive element referenced in test cases
-            - Note any gaps: test cases that reference pages/features not found in code
+            **3. Map test cases to pages and locators:**
+            - For each test case from Step 1, match it to pages from `pages.md`
+            - Map test case steps to Playwright locators from `playwright-locators.md`
+            - Use `ui-components.md` to identify forms, tables, and modals involved
+            - Use `user-flows.md` to understand the full flow each test case covers
+            - Use `ui-api-mapping.md` to identify API calls each test triggers (for assertions)
+            - Note any gaps: test cases that reference pages/features not found in analysis
 
             **4. Check existing automation files:**
             - Read any existing page objects in `automation/pages/`
@@ -290,7 +314,7 @@ agent:
 
             Update session memory: populate features_identified, map test cases to pages.
             Identify reusable scenarios (common flows, shared setup patterns).
-            Announce: **CHECKPOINT A1 COMPLETE** — Source code analyzed, N features identified, M test cases mapped.
+            Announce: **CHECKPOINT A1 COMPLETE** — Repo analysis loaded (N pages, M locators, P flows), Q test cases mapped.
 
         - step: "A2"
           title: "Write Foundation Files [CHECKPOINT A2]"
@@ -321,15 +345,29 @@ agent:
             Announce: **CHECKPOINT A2 COMPLETE** — Foundation files ready.
 
         - step: "A3"
-          title: "Write Page Objects [CHECKPOINT A3]"
+          title: "Write Page Objects from Repo Analysis [CHECKPOINT A3]"
           description: |
-            For each page being tested, create a Page Object in `automation/pages/`:
+            For each page identified in `pages.md`, create a Page Object in `automation/pages/`.
 
-            Rules:
+            **Use repo-analysis-agent outputs as primary source:**
+            1. **From `pages.md`** — create one page object per application page
+               - Each page listed becomes a PascalCase file (e.g., Login Page → LoginPage.js)
+               - Use the route from pages.md for the `goto()` method path
+            2. **From `playwright-locators.md`** — copy locators directly into page objects
+               - Locators are already in Playwright format (getByRole, getByLabel, etc.)
+               - Use them as-is in the constructor — do NOT rewrite or downgrade them
+               - Locator priority is already enforced: getByRole > getByLabel > getByPlaceholder > getByTestId > getByText > locator
+            3. **From `ui-components.md`** — identify shared components (modals, tables, filters)
+               - Reusable components (ConfirmDialog, DataTable, SearchFilter) get their own page objects or are added to BasePage
+               - Forms listed here define the `fillForm()` and `submitForm()` methods
+            4. **From `ui-api-mapping.md`** — add API wait helpers to page object methods
+               - If a button click triggers a POST /api/users, the action method should include `waitForApiResponse()` pattern
+               - Map each UI action method to its corresponding API call for assertion support
+
+            **Page Object Rules:**
             - File name: PascalCase (e.g., LoginPage.js, DashboardPage.js)
             - Extend BasePage
-            - Define all locators in constructor
-            - Locator priority: data-testid > getByRole > getByText > CSS
+            - Define all locators in constructor using locators from `playwright-locators.md`
             - One action method per user interaction
             - JSDoc comments for each method
             - Export with module.exports
@@ -342,14 +380,34 @@ agent:
 
             Add reusable page interactions to the scenario repository.
             Update session memory: list page objects created.
-            Announce: **CHECKPOINT A3 COMPLETE** — N page objects created.
+            Announce: **CHECKPOINT A3 COMPLETE** — N page objects created from repo analysis (M locators used).
 
         - step: "A4"
-          title: "Write Test Specs [CHECKPOINT A4]"
+          title: "Write Test Specs from User Flows & Test Cases [CHECKPOINT A4]"
           description: |
-            Write test files in `automation/tests/e2e/`:
+            Write test files in `automation/tests/e2e/` using repo-analysis-agent outputs
+            combined with test cases from Step 1.
 
-            Rules:
+            **Use repo-analysis-agent outputs to structure tests:**
+            1. **From `user-flows.md`** — each user flow becomes a `test.describe()` block
+               - Login Flow → `login.spec.js` with `test.describe('Login Flow')`
+               - Create User Flow → `user-management.spec.js` with `test.describe('Create User')`
+               - Use the step-by-step actions from user-flows.md as the test body
+               - Use preconditions from user-flows.md for `beforeEach` setup
+               - Use expected outcomes for assertions
+            2. **From `ui-api-mapping.md`** — add API response assertions
+               - If a button click triggers POST /api/users, assert the API response status
+               - Use `waitForApiResponse()` from helpers to intercept and validate API calls
+               - Assert both UI state AND API response for full coverage
+            3. **From test cases (Step 1)** — map each test case to its corresponding flow
+               - TC-MODULE-001 maps to a specific test within the flow's describe block
+               - Use test case steps as the test body actions
+               - Use test case expected results as assertions
+               - Use test case priority for tagging (@critical, @regression, @smoke)
+            4. **From `api-endpoints.md`** — validate request/response schemas in assertions
+               - When a test triggers an API call, assert the response matches the schema from api-endpoints.md
+
+            **Test Spec Rules:**
             - File name: feature-name.spec.js (kebab-case)
             - Import page objects from ../../pages/
             - Import test data from ../../fixtures/test-data
@@ -368,7 +426,7 @@ agent:
             - If you write the same assertion helper twice, extract it to utils/helpers.js
 
             Update session memory: list test specs, total tests, assertions.
-            Announce: **CHECKPOINT A4 COMPLETE** — N test specs with M total tests written.
+            Announce: **CHECKPOINT A4 COMPLETE** — N test specs with M total tests written (from P user flows + Q test cases).
 
         - step: "A5"
           title: "Best Practices Checklist [CHECKPOINT A5]"
@@ -632,6 +690,12 @@ agent:
     reads_from:
       - "automation/"
       - "outputs/automation-agent/"
+      - "outputs/repo-analysis-agent/pages.md"
+      - "outputs/repo-analysis-agent/playwright-locators.md"
+      - "outputs/repo-analysis-agent/ui-components.md"
+      - "outputs/repo-analysis-agent/api-endpoints.md"
+      - "outputs/repo-analysis-agent/ui-api-mapping.md"
+      - "outputs/repo-analysis-agent/user-flows.md"
     writes_to:
       - "automation/pages/"
       - "automation/tests/e2e/"
