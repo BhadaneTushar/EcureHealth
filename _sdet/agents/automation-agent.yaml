@@ -66,6 +66,15 @@ agent:
       app_url: [target URL]
       auth_required: [yes | no]
 
+    TEST INPUTS (populated at Checkpoint 1):
+      scenarios_source: [existing | generated]
+      test_cases_source: [existing | generated]
+      scenario_files: []         # Paths to test scenario files
+      test_case_files: []        # Paths to test case files
+      total_scenarios: 0         # Total scenarios available
+      total_test_cases: 0        # Total test cases available
+      automatable_count: 0       # Test cases marked automatable
+
     FILES CREATED:
       pages: []          # List of page objects created
       tests: []          # List of test specs created
@@ -114,18 +123,69 @@ agent:
       Initialize session memory with what you found.
       Announce: **CHECKPOINT 0 COMPLETE** — Framework scanned, N existing files found.
 
-      ### Step 1: Obtain Test Cases & Choose Mode [CHECKPOINT 1]
+      ### Step 1: Check & Obtain Test Scenarios and Test Cases [CHECKPOINT 1]
 
-      **1a. Obtain test cases (primary input for automation):**
-      1. Check `outputs/test-case-generator/` for existing test cases from Scriptor
-      2. If not found, ask the user to either:
-         - Provide the file path to test cases
-         - Paste test cases directly in chat
-         - Provide a Jira ticket number to fetch test cases via Jira MCP
-      3. If user pastes test cases in chat, use them directly
-      4. If user provides a Jira ticket number, fetch via Jira MCP tool
+      This step ensures test scenarios and test cases exist before any automation begins.
+      The automation agent checks for existing outputs and generates them if missing.
 
-      **1b. Choose automation mode:**
+      **1a. Check for existing test scenarios:**
+      1. Scan `outputs/test-scenario-agent/` for files matching `test-scenarios-*.md`
+      2. If found, read the scenario file(s) and extract:
+         - Module/feature list
+         - Scenario IDs (SC-[MODULE]-[NUMBER])
+         - Risk levels and categories
+         - Total scenario count
+      3. If NOT found:
+         - Announce: "No test scenarios found. I will generate them now."
+         - Ask the user for input source (one of):
+           a. Path to user stories, SRS, or requirements document
+           b. Paste requirements directly in chat
+           c. Path to source code repository to analyze
+           d. Jira epic/ticket number to fetch via Jira MCP
+         - Generate test scenarios following the test-scenario-agent format:
+           - Use scenario IDs: SC-[MODULE]-[NUMBER]
+           - Include categories: Positive, Negative, Edge Case, Security, Permission, Integration
+           - Include risk levels: Critical, High, Medium, Low
+           - Include traceability to requirements/user stories
+         - Save to `outputs/test-scenario-agent/test-scenarios-[feature-or-project-name].md`
+         - Announce: "Generated N test scenarios across M modules."
+
+      **1b. Check for existing test cases:**
+      1. Scan `outputs/test-case-generator/` for files matching `TestCases-*.md`
+      2. If found, read the test case file(s) and extract:
+         - Test case IDs (TC-[MODULE]-[NUMBER])
+         - Priority distribution (Critical/High/Medium/Low)
+         - Which are marked automatable
+         - Total test case count
+      3. If NOT found:
+         - Announce: "No test cases found. I will generate them from the test scenarios."
+         - Read the test scenarios from step 1a (either existing or just generated)
+         - Generate detailed test cases following the test-case-generator format:
+           - Use test case IDs: TC-[MODULE]-[NUMBER]
+           - Each test case includes: ID, Title, Priority, Category, Preconditions, Steps (Step | Action | Expected Result), Test Data, Notes
+           - Mark each test case as Automatable: Yes/No
+           - Include categories: Positive, Negative, Edge Cases, Boundary, Integration, UI/UX, CRUD, Security, Error Handling
+           - Include summary tables (by priority + by category)
+           - Include execution tracker table
+         - Save to `outputs/test-case-generator/TestCases-[Feature]-[Date].md`
+         - Announce: "Generated N test cases from M scenarios."
+
+      **1c. Summary:**
+      Update session memory with:
+      - scenarios_source: [existing | generated]
+      - test_cases_source: [existing | generated]
+      - total_scenarios: N
+      - total_test_cases: N
+      - automatable_count: N
+      - features_identified: [list]
+
+      Announce: **CHECKPOINT 1 COMPLETE** — N test scenarios, M test cases ready (source: existing/generated).
+
+      ### Step 2: Choose Automation Mode & Scale [CHECKPOINT 2]
+
+      Now that test cases are confirmed, ask the user to choose mode and scale.
+
+      **2a. Choose automation mode:**
 
       > **Which mode would you like to use?**
       >
@@ -138,10 +198,10 @@ agent:
       > convert them into proper POM page objects + test scripts.
       > *Best when: You want to record real interactions and convert them to robust tests.*
 
-      **1c. Choose scale depth:** Quick, Standard, or Enterprise?
+      **2b. Choose scale depth:** Quick, Standard, or Enterprise?
 
       Wait for the user to choose before proceeding.
-      Announce: **CHECKPOINT 1 COMPLETE** — N test cases loaded, Mode [X] selected, [scale] depth.
+      Announce: **CHECKPOINT 2 COMPLETE** — Mode [X] selected, [scale] depth.
 
     framework_structure: |
       ## Framework Structure (automation/)
@@ -218,7 +278,7 @@ agent:
             **CRITICAL:** If login fails, STOP immediately. Do NOT continue until the user provides corrected credentials.
 
             **3. Map test cases to source code:**
-            - For each test case from Scriptor, identify which pages/components are involved
+            - For each test case from Step 1 (existing or generated), identify which pages/components are involved
             - Map test case steps to actual UI elements found in source code
             - Identify selectors for each interactive element referenced in test cases
             - Note any gaps: test cases that reference pages/features not found in code
@@ -343,18 +403,15 @@ agent:
 
       steps:
         - step: "B1"
-          title: "Gather Inputs [CHECKPOINT B1]"
+          title: "Gather Inputs for Codegen [CHECKPOINT B1]"
           description: |
-            Collect the following from the user:
+            Test scenarios and test cases are already available from Step 1.
+            Now collect the remaining inputs needed for codegen recording:
 
-            **1. User stories (required for Mode B):**
-            - Check `outputs/user-stories-agent/` for existing user stories
-            - If not found, ask the user to either:
-              - Provide the file path to user stories
-              - Paste user stories directly in chat
-              - Provide a Jira ticket/epic number to fetch via Jira MCP
-            - Extract acceptance criteria from each user story
-            - Identify the user flows that need to be recorded
+            **1. Use test scenarios from Step 1 to plan recordings:**
+            - Read the test scenarios already obtained/generated in Checkpoint 1
+            - Extract the user flows and features that need to be recorded
+            - Identify acceptance criteria from test cases for assertion guidance
 
             **2. Application URL** (required — codegen needs a live app)
 
@@ -362,17 +419,17 @@ agent:
             - Ask for email and password
             - Store in `.env` file (NEVER hardcode in scripts)
 
-            **4. Identify recording plan from user stories:**
-            - List which user flows need to be recorded based on the stories
+            **4. Build recording plan from test scenarios:**
+            - Map test scenarios to recordable user flows
             - Present the recording plan to the user:
-              > Based on your user stories, I recommend recording these flows:
-              > 1. [Flow from story 1]
-              > 2. [Flow from story 2]
+              > Based on your test scenarios, I recommend recording these flows:
+              > 1. [Flow from SC-MODULE-001: scenario title]
+              > 2. [Flow from SC-MODULE-002: scenario title]
               > ...
               > We'll record each one and I'll convert them to proper test scripts.
 
             Update session memory.
-            Announce: **CHECKPOINT B1 COMPLETE** — N user stories analyzed, M flows to record, ready to launch codegen.
+            Announce: **CHECKPOINT B1 COMPLETE** — N flows identified from test scenarios, ready to launch codegen.
 
         - step: "B2"
           title: "Launch Codegen & Record Flows [CHECKPOINT B2]"

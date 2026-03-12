@@ -25,6 +25,25 @@
 <!-- Add notes about selectors that work/fail in your app -->
 <!-- Example: "data-testid='submit-btn' is on the outer div, not the button — use getByRole('button') instead" -->
 
+## Workflow Notes
+
+### Checkpoint Flow (Updated)
+```
+CHECKPOINT 0 → Scan automation/ framework
+CHECKPOINT 1 → Check for test scenarios + test cases → generate if missing
+CHECKPOINT 2 → Ask user for Mode (A/B) + Scale (quick/standard/enterprise)
+Then → Mode A (A1-A6) or Mode B (B1-B6)
+```
+
+### CHECKPOINT 1: Auto-Check & Generate (CRITICAL)
+- **FIRST** check `outputs/test-scenario-agent/` for `test-scenarios-*.md` files
+- **THEN** check `outputs/test-case-generator/` for `TestCases-*.md` files
+- If scenarios are missing → ask user for input source → generate scenarios → save to `outputs/test-scenario-agent/`
+- If test cases are missing → generate from scenarios → save to `outputs/test-case-generator/`
+- Scenario IDs use format: `SC-[MODULE]-[NUMBER]` (e.g., SC-AUTH-001)
+- Test case IDs use format: `TC-[MODULE]-[NUMBER]` (e.g., TC-LOGIN-001)
+- Mode selection happens AFTER test cases are confirmed (Checkpoint 2, not 1)
+
 ## Framework Notes
 
 - **ALWAYS store CHECKPOINT 0 scan results in session memory** — after scanning `automation/`, record every existing file (page objects, fixtures, utils, test specs, configs) into session memory. This prevents overwriting or duplicating work throughout the session.
