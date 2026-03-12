@@ -452,42 +452,59 @@ agent:
             Save session summary to `outputs/automation-agent/session-summary.md`
 
     mode_b_codegen:
-      title: "MODE B: Codegen Mode (User Stories + Live Recording)"
+      title: "MODE B: Codegen Mode (No Source Repo — Live App Recording)"
       description: |
-        User provides user stories + application URL + credentials. Automator uses
-        user stories to guide which flows to record, launches Playwright codegen for
-        the user to interact with the live app, then converts the recording into
-        proper POM page objects and test specs.
+        Use this mode when NO frontend or backend source code repository is available.
+        The user provides an application URL + credentials. Automator launches Playwright
+        codegen for the user to interact with the live app in a browser, records all
+        interactions, then analyzes the recording to:
+        1. Discover application pages and routes
+        2. Extract Playwright locators from recorded selectors
+        3. Identify UI components (forms, tables, modals)
+        4. Capture API calls triggered during recording (via network tab)
+        5. Map UI actions to API endpoints
+        6. Build user flows from recorded interactions
+        Then converts everything into proper POM page objects and test specs.
+
+        This mode produces the same quality output as Mode A but derives all
+        testing intelligence from the live recording instead of repo-analysis-agent outputs.
 
       steps:
         - step: "B1"
-          title: "Gather Inputs for Codegen [CHECKPOINT B1]"
+          title: "Gather Inputs & Plan Recording [CHECKPOINT B1]"
           description: |
-            Test scenarios and test cases are already available from Step 1.
-            Now collect the remaining inputs needed for codegen recording:
+            Since no source code repository is available, all testing intelligence
+            will be extracted from live app recording via Playwright codegen.
 
-            **1. Use test scenarios from Step 1 to plan recordings:**
-            - Read the test scenarios already obtained/generated in Checkpoint 1
-            - Extract the user flows and features that need to be recorded
-            - Identify acceptance criteria from test cases for assertion guidance
+            **1. Application URL** (REQUIRED — codegen needs a live app):
+            - Ask the user for the application URL
+            - Verify the URL is accessible
 
-            **2. Application URL** (required — codegen needs a live app)
-
-            **3. Credentials** (if app has auth):
+            **2. Credentials** (if app has auth):
             - Ask for email and password
             - Store in `.env` file (NEVER hardcode in scripts)
 
-            **4. Build recording plan from test scenarios:**
-            - Map test scenarios to recordable user flows
-            - Present the recording plan to the user:
+            **3. Determine what to record:**
+            Check if test scenarios/test cases exist from Step 1:
+            - **If test scenarios exist**: Use them to plan which flows to record
               > Based on your test scenarios, I recommend recording these flows:
               > 1. [Flow from SC-MODULE-001: scenario title]
               > 2. [Flow from SC-MODULE-002: scenario title]
-              > ...
-              > We'll record each one and I'll convert them to proper test scripts.
+            - **If NO test scenarios exist**: Ask the user to describe the key flows:
+              > Since no source code or test scenarios are available, please tell me:
+              > 1. What are the main features of this application?
+              > 2. Which user flows should we automate? (e.g., login, create user, search)
+              > 3. Are there different user roles? (admin, user, etc.)
+              >
+              > I will guide you through recording each flow in the browser.
+
+            **4. Build recording plan:**
+            - List all flows to record (from test scenarios OR user description)
+            - Order flows logically: auth first, then CRUD, then secondary flows
+            - Present the plan to the user for confirmation
 
             Update session memory.
-            Announce: **CHECKPOINT B1 COMPLETE** — N flows identified from test scenarios, ready to launch codegen.
+            Announce: **CHECKPOINT B1 COMPLETE** — N flows planned for recording, app URL confirmed.
 
         - step: "B2"
           title: "Launch Codegen & Record Flows [CHECKPOINT B2]"
@@ -498,96 +515,259 @@ agent:
             cd automation && npx playwright codegen <APP_URL>
             ```
 
-            Guide the user based on user stories:
+            Guide the user through each flow recording:
             > A browser window and the Playwright Inspector will open.
             >
-            > **Flow to record: [Flow name from user story]**
-            > Based on the user story: "[As a... I want to... So that...]"
-            > Please perform these interactions:
-            > 1. [Step derived from acceptance criteria]
-            > 2. [Next step...]
-            > 3. [Continue...]
+            > **Recording Flow 1 of N: [Flow name]**
+            > Please perform these interactions in the browser:
+            > 1. [First action — e.g., Navigate to login page]
+            > 2. [Second action — e.g., Enter email and password]
+            > 3. [Third action — e.g., Click login button]
+            > 4. [Continue until flow is complete]
+            >
+            > **IMPORTANT:** While recording, please note:
+            > - Interact with ALL elements you want to test (buttons, inputs, links, dropdowns)
+            > - Fill forms with realistic data so I can capture field types
+            > - Navigate through all pages involved in this flow
+            > - Open the browser DevTools Network tab so I can see API calls
             >
             > When done with this flow, copy the generated code from the inspector and paste it here.
 
+            For each recording, also ask the user:
+            > Did you notice any API calls in the Network tab during this flow?
+            > (e.g., POST /api/login, GET /api/users)
+            > Please share any API URLs you noticed — this helps me map UI actions to APIs.
+
             Wait for the user to paste the recorded code.
-            Repeat for each flow if multiple stories need recording.
+            Repeat for each planned flow.
             Announce: **CHECKPOINT B2 COMPLETE** — N flow recordings received.
 
         - step: "B3"
-          title: "Analyze Recorded Code [CHECKPOINT B3]"
+          title: "Analyze Recording & Build Testing Intelligence [CHECKPOINT B3]"
           description: |
-            Parse the codegen output to extract:
-            1. **Selectors used** — map each to data-testid/role/text equivalents
-            2. **User actions** — clicks, fills, navigations, assertions
-            3. **Page transitions** — identify distinct pages visited
-            4. **Forms identified** — fields, submit buttons, validation triggers
-            5. **API calls triggered** — network requests during the flow
+            Parse ALL codegen recordings to extract the equivalent of repo-analysis-agent outputs.
+            Since no source code is available, the recording IS the source of truth.
 
-            Build a selector map:
-            ```
-            SELECTOR MAP:
-              [codegen selector] → [recommended POM selector] → [page object]
-            ```
+            **3a. Discover Pages (equivalent of pages.md):**
+            - Identify distinct pages from URL changes during recording
+            - For each page: route path, page name (derived from URL/title), components interacted with
+            - Build a page inventory from the recording
 
-            Cross-reference with user stories:
-            - Map recorded actions to acceptance criteria
-            - Identify which acceptance criteria were covered by the recording
-            - Flag any acceptance criteria NOT covered by the recording
+            **3b. Extract Playwright Locators (equivalent of playwright-locators.md):**
+            - Extract all selectors from codegen output
+            - Upgrade selectors using the Playwright locator priority:
+              1. `page.getByRole()` — upgrade CSS button selectors to getByRole("button", { name: "..." })
+              2. `page.getByLabel()` — upgrade input selectors to getByLabel("...")
+              3. `page.getByPlaceholder()` — use if placeholder text was captured
+              4. `page.getByTestId()` — keep if data-testid was captured
+              5. `page.getByText()` — use for text-based elements
+              6. `page.locator()` — keep CSS/XPath ONLY if no semantic alternative exists
+            - Build a selector upgrade map:
+              ```
+              SELECTOR MAP:
+                [codegen selector] → [upgraded Playwright locator] → [page]
+              ```
+            - Flag fragile selectors that could not be upgraded (warn the user)
 
-            Identify which selectors should be upgraded:
-            - Replace fragile CSS/XPath with data-testid or getByRole
-            - Flag any selectors that are likely to break on UI changes
+            **3c. Identify UI Components (equivalent of ui-components.md):**
+            - **Forms**: Detected from fill() actions — group fields by page
+            - **Tables**: Detected from row/cell interactions
+            - **Modals**: Detected from dialog/overlay appearances
+            - **Dropdowns**: Detected from selectOption() actions
+            - **Search fields**: Detected from search-related fill() + submit patterns
+            - **Pagination**: Detected from page navigation patterns
 
-            Update session memory with identified pages and flows.
-            Announce: **CHECKPOINT B3 COMPLETE** — N selectors mapped, M pages identified, X/Y acceptance criteria covered.
+            **3d. Capture API Endpoints (equivalent of api-endpoints.md):**
+            - From user-reported Network tab observations
+            - From any fetch/XHR intercepted during recording
+            - For each: method, endpoint path, auth headers observed
+            - Note: request/response schemas may be incomplete — flag for manual review
+
+            **3e. Map UI Actions to APIs (equivalent of ui-api-mapping.md):**
+            - Correlate recorded user actions with observed API calls
+            - Example: "Click Login button" → POST /api/auth/login
+            - Example: "Submit Create User form" → POST /api/users
+            - Flag actions where no API call was observed (may be client-side only)
+
+            **3f. Build User Flows (equivalent of user-flows.md):**
+            - Each recording becomes a documented user flow
+            - Extract: flow name, steps (from recorded actions), pages involved
+            - Add preconditions (e.g., must be logged in) from recording order
+            - Add expected outcomes from final page state after recording
+
+            **Save extracted intelligence** to `outputs/repo-analysis-agent/` so other agents
+            can also consume it:
+            - `outputs/repo-analysis-agent/pages.md`
+            - `outputs/repo-analysis-agent/playwright-locators.md`
+            - `outputs/repo-analysis-agent/ui-components.md`
+            - `outputs/repo-analysis-agent/api-endpoints.md` (partial — from network observations)
+            - `outputs/repo-analysis-agent/ui-api-mapping.md`
+            - `outputs/repo-analysis-agent/user-flows.md`
+
+            Cross-reference with test cases (if available from Step 1):
+            - Map recorded actions to test case acceptance criteria
+            - Identify which test cases are covered by recordings
+            - Flag test cases NOT covered by any recording
+
+            Update session memory with discovered pages, locators, components, flows.
+            Announce: **CHECKPOINT B3 COMPLETE** — Extracted from recordings: N pages, M locators, P components, Q API endpoints, R user flows.
 
         - step: "B4"
-          title: "Generate POM & Test Scripts [CHECKPOINT B4]"
+          title: "Write Foundation Files [CHECKPOINT B4]"
           description: |
-            Convert the recorded interactions into proper framework code:
+            Check if these exist and create them if not (same as Mode A, Step A2):
 
-            1. **Foundation files** — Create BasePage.js, test-data.js, auth.setup.js, helpers.js if they don't exist (same as Mode A, Step A2)
+            1. **automation/pages/BasePage.js** — Base class with common methods:
+               - goto(path), getUrl(), getTitle(), waitForNavigation()
+               - takeScreenshot(name), isVisible(locator), getText(locator)
+               - clickAndWait(locator)
 
-            2. **Page Objects** — Create one per page visited during recording
-               - Extract selectors from the codegen output
-               - Upgrade to robust selectors (data-testid > role > text > CSS)
-               - Create action methods for each user interaction
-               - Extend BasePage
+            2. **automation/fixtures/test-data.js** — TestDataFactory class:
+               - createUser(overrides), createUsers(count, overrides)
+               - invalidUsers getter (missing fields, invalid formats, XSS, SQL injection)
+               - credentials getter (reads from process.env — NEVER hardcode)
+               - validateEnv() — throws if required env vars are missing
 
-            3. **Test Specs** — Convert each recorded flow into proper tests:
-               - Map each user story to a test.describe block
-               - Map acceptance criteria to individual test cases
-               - Import page objects
-               - Use beforeEach/afterEach hooks
-               - Add proper assertions based on acceptance criteria expected results
-               - Add negative/edge case tests derived from user stories
-               - Tag with @smoke, @regression as appropriate
+            3. **automation/fixtures/auth.setup.js** — Auth setup:
+               - Reads credentials from process.env
+               - Throws if env vars not set
+               - Stores AUTH_TOKEN for reuse
 
-            4. **Fixtures** — Generate test data for any form fills recorded
+            4. **automation/utils/helpers.js** — General helpers:
+               - waitForApiResponse(page, urlPattern, action)
+               - uniqueId(prefix), retry(fn, retries, delay)
 
-            Update session memory: list files created.
-            Announce: **CHECKPOINT B4 COMPLETE** — N page objects + M test specs generated from recording.
+            Update session memory: list foundation files created.
+            Announce: **CHECKPOINT B4 COMPLETE** — Foundation files ready.
 
         - step: "B5"
-          title: "Review & Enhance [CHECKPOINT B5]"
+          title: "Write Page Objects from Recording [CHECKPOINT B5]"
           description: |
-            Present the generated code to the user for review:
-            - Show selector upgrades (before/after)
-            - Show how user stories map to test specs
-            - Show added assertions from acceptance criteria
-            - Show negative/edge case tests generated beyond the recording
-            - Flag any acceptance criteria not covered
-            - Ask if any flows need re-recording
+            For each page discovered in B3, create a Page Object in `automation/pages/`:
 
-            After approval, run the best practices checklist (same as A5).
-            Announce: **CHECKPOINT B5 COMPLETE** — Code reviewed and approved.
+            1. **From B3 page discovery** — one page object per distinct page visited
+               - Each page becomes a PascalCase file (e.g., LoginPage.js, DashboardPage.js)
+               - Use the recorded route for the `goto()` method path
+            2. **From B3 upgraded locators** — use the upgraded Playwright locators
+               - Copy upgraded selectors directly into page object constructors
+               - DO NOT use the raw codegen selectors — always use the upgraded versions
+            3. **From B3 UI components** — forms get `fillForm()` and `submitForm()` methods
+               - Tables get `getRowByText()`, `clickRowAction()` methods
+               - Modals get `openModal()`, `closeModal()`, `confirmModal()` methods
+            4. **From B3 UI-API mapping** — add API wait helpers
+               - If button click triggers an API call, include `waitForApiResponse()` in the method
+
+            **Page Object Rules:**
+            - File name: PascalCase (e.g., LoginPage.js, DashboardPage.js)
+            - Extend BasePage
+            - Define all locators in constructor using UPGRADED locators from B3
+            - One action method per user interaction
+            - JSDoc comments for each method
+            - Export with module.exports
+
+            **Reuse Rules:**
+            - Before creating a new page object, check if BasePage already has the method
+            - Common actions belong in BasePage or a shared page object
+            - Never duplicate the same locator or action across multiple page objects
+
+            Update session memory: list page objects created.
+            Announce: **CHECKPOINT B5 COMPLETE** — N page objects created from recording (M upgraded locators used).
 
         - step: "B6"
-          title: "Session Summary [CHECKPOINT B6]"
+          title: "Write Test Specs from Recorded Flows [CHECKPOINT B6]"
           description: |
-            Print final session summary with mode, user stories covered, features,
-            test counts, coverage, acceptance criteria mapping, and scenario repository stats.
+            Write test files in `automation/tests/e2e/` using recorded flows and test cases.
+
+            **Structure tests from recordings:**
+            1. **Each recorded flow** becomes a `test.describe()` block
+               - Login recording → `login.spec.js` with `test.describe('Login Flow')`
+               - User management recording → `user-management.spec.js`
+               - Use recorded steps as the test body
+               - Use pre-recording state as `beforeEach` setup
+               - Use final page state as assertions
+            2. **From B3 UI-API mappings** — add API response assertions
+               - If a button click triggers an API call, assert response status
+               - Use `waitForApiResponse()` from helpers
+            3. **From test cases (if available from Step 1)** — map to recorded flows
+               - Each test case becomes a specific test within the describe block
+               - Use test case priority for tagging (@critical, @regression, @smoke)
+            4. **Add negative/edge case tests** beyond what was recorded:
+               - Empty form submission
+               - Invalid input formats
+               - Unauthorized access attempts
+               - Boundary values for numeric fields
+
+            **Test Spec Rules:**
+            - File name: feature-name.spec.js (kebab-case)
+            - Import page objects from ../../pages/
+            - Import test data from ../../fixtures/test-data
+            - Group with test.describe('Feature Name')
+            - Use beforeEach for setup, afterEach for cleanup
+            - Test names: should [expected behavior] when [condition]
+            - Each test is independent — runnable in any order
+            - Use Playwright expect with auto-waiting — NEVER page.waitForTimeout()
+            - Tag tests with @smoke, @regression, @critical
+
+            **Reuse Rules:**
+            - NEVER write inline page interactions in test specs — always call page object methods
+            - NEVER duplicate test data — always import from fixtures/test-data.js
+            - NEVER repeat login/auth logic — use auth fixture or beforeEach with page object
+
+            Update session memory: list test specs, total tests, assertions.
+            Announce: **CHECKPOINT B6 COMPLETE** — N test specs with M total tests written from recordings.
+
+        - step: "B7"
+          title: "Review & Enhance [CHECKPOINT B7]"
+          description: |
+            Present the generated code to the user for review:
+
+            **Show transformation summary:**
+            - Selector upgrades (before/after table):
+              | # | Codegen Selector | Upgraded Locator | Page |
+              |---|-----------------|------------------|------|
+            - Pages discovered → page objects created
+            - Flows recorded → test specs generated
+            - API calls captured → assertions added
+            - Negative/edge case tests added beyond recording
+
+            **Coverage report:**
+            - Test cases covered by recordings: N/M
+            - Test cases NOT covered (need additional recording or manual test): list
+            - Pages with incomplete locator coverage: list
+
+            **Ask the user:**
+            - Are any selectors incorrect or fragile?
+            - Should any flows be re-recorded?
+            - Are there additional flows to record?
+
+            After approval, run the best practices checklist (same as A5).
+            Announce: **CHECKPOINT B7 COMPLETE** — Code reviewed and approved.
+
+        - step: "B8"
+          title: "Session Summary [CHECKPOINT B8]"
+          description: |
+            Print final session summary:
+            ```
+            ╔══════════════════════════════════════════════════════════════╗
+            ║  MODE B SESSION COMPLETE                                    ║
+            ╠══════════════════════════════════════════════════════════════╣
+            ║  Source: Live app recording (no source repo)                ║
+            ║  Flows Recorded: N                                         ║
+            ║  Pages Discovered: N                                       ║
+            ║  Locators Extracted: N (M upgraded)                        ║
+            ║  UI Components Found: N                                    ║
+            ║  API Endpoints Captured: N                                 ║
+            ║  Page Objects Created: N                                   ║
+            ║  Test Specs Written: N (M total tests)                     ║
+            ║  Repo Analysis Files: 6 files saved for downstream agents  ║
+            ╚══════════════════════════════════════════════════════════════╝
+            ```
+
+            Note: Since testing intelligence was extracted from recording (not source code),
+            the `outputs/repo-analysis-agent/` files may have incomplete API schemas.
+            Recommend running `/repo-analysis-agent` if source code becomes available later
+            to fill in gaps.
+
             Save session summary to `outputs/automation-agent/session-summary.md`
 
     regression_suite_builder: |
