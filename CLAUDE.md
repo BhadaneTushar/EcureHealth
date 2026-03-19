@@ -2,9 +2,9 @@
 
 ## Project Overview
 - BMAD-inspired multi-agent QA testing system
-- 18 specialized agents + 1 orchestrator (Nexus) + 1 quality gate (Challenger) = 20 agents
+- 10 specialized agents — each independent, no inter-agent handoffs
 - Built for Claude Code in VSCode
-- Agents: Nexus, Planner, Scriptor, Automator, Requester, Feeder, Catcher, Recorder, Narrator, Specifier, Gatekeeper, Challenger, Scanner, Sentinel, Strategist, Guardian, Benchmark, Tracker, Auditor, Librarian
+- Agents: Recorder, Narrator, Specifier, Scanner, Strategist, Scriptor, Automator, Requester, Catcher, Gatekeeper
 
 ## Git Rules (CRITICAL)
 - **NEVER push to `main`** — main is frozen
@@ -13,9 +13,16 @@
 - Tushar merges to main when ready
 - Use: `git push origin sdet-agents-dev`
 
+## Workflow Conventions
+- When asked to review or process items one-by-one, DO NOT batch-process all items at once. Wait for user feedback/discussion on each item before proceeding to the next.
+- When asked to write a bug report or file a Jira ticket, START WRITING the report immediately after minimal analysis. Do not spend excessive time analyzing code, asking clarifying questions, or loading context before producing the deliverable.
+- When the user shares a design preference or rejects an approach (e.g., 'I don't like this flow'), immediately pivot to asking what they want instead. Do not re-explain or defend the rejected approach.
+- When MCP servers fail to connect, immediately fall back to CLI workarounds (e.g., curl for Jira API, gcloud CLI for Google Drive) rather than repeatedly retrying the MCP connection.
+- When working with Git branches, always confirm the target branch name with the user before pushing to any branch other than `sdet-agents-dev`.
+
 ## Agent System (`_sdet/`)
-- `_sdet/agents/` — 20 YAML agent definitions (source of truth)
-- `_sdet/knowledge/` — 21 MD knowledge files (one per agent + shared.md)
+- `_sdet/agents/` — 10 YAML agent definitions (source of truth)
+- `_sdet/knowledge/` — 11 MD knowledge files (one per agent + shared.md)
 - `_sdet/workflows/` — 7 workflow packages (workflow.yaml + instructions.md + checklist.md)
 - `_sdet/teams/` — 7 team configs for party mode
 - `_sdet/tasks/` — 3 task files (adversarial-review, project-state-scan, scale-check)
@@ -64,20 +71,12 @@
 2. `/user-stories-agent` — extract user stories
 3. `/srs-agent` — generate SRS document
 4. `/repo-analysis-agent` — analyze codebase architecture
-5. `/qa-architect` — create test strategy
-6. `/risk-analysis-agent` — dedicated risk scoring per module
-7. `/test-scenario-agent` — create high-level test scenarios
-8. `/test-case-generator` — generate detailed test cases
-9. `/test-data-agent` — generate test data & fixtures
-10. `/automation-agent` — write Playwright E2E tests
-11. `/api-test-agent` — write API tests
-12. `/security-test-agent` — security testing (OWASP Top 10)
-13. `/performance-test-agent` — load & performance testing
-14. `/change-impact-agent` — analyze code changes for regression
-15. `/bug-reporter` — report bugs found
-16. `/retest-agent` — verify bug fixes & release gate
-17. `/test-coverage-agent` — track coverage & detect gaps
-18. `/knowledge-base-agent` — update knowledge base
+5. `/test-scenario-agent` — create high-level test scenarios
+6. `/test-case-generator` — generate detailed test cases
+7. `/automation-agent` — write Playwright E2E tests
+8. `/api-test-agent` — write API tests
+9. `/bug-reporter` — report bugs found
+10. `/retest-agent` — verify bug fixes & release gate
 
 ## Running Tests
 ```bash
