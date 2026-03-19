@@ -358,12 +358,14 @@ All 10 agents are **independent** — each agent saves outputs to its own folder
 **Produces:**
 | Output | Location |
 |--------|----------|
+| User stories per portal (`.csv`) | `outputs/user-stories-agent/user-stories-[portal-name].csv` |
 | User stories grouped by epic (`.md`) | `outputs/user-stories-agent/` |
-| User stories spreadsheet (`.xlsx`, optional) | `outputs/user-stories-agent/` |
 
 **Story format:** `As a [role], I want [feature], So that [benefit]` with Given/When/Then acceptance criteria
 
 **Naming:** Epics as `EPIC-[MODULE]`, Stories as `[EPIC-ID]-US-[NUMBER]`
+
+**Portal names:** Read from `## Portals` section in `project-context.md`. If not defined, agent asks the user and updates project-context.md.
 
 **Invoke:** `/user-stories-agent`
 
@@ -431,9 +433,13 @@ All 10 agents are **independent** — each agent saves outputs to its own folder
 **Produces:**
 | Output | Location |
 |--------|----------|
-| Test scenarios by module (positive, negative, edge, security, permission, integration) | `outputs/test-scenario-agent/` |
-| Traceability matrix | `outputs/test-scenario-agent/` |
-| Coverage summary | `outputs/test-scenario-agent/` |
+| Test scenarios per portal (`.csv`) | `outputs/test-scenario-agent/milestone-N/test-scenarios-[portal-name].csv` |
+| Traceability matrix | `outputs/test-scenario-agent/milestone-N/` |
+| Coverage summary | `outputs/test-scenario-agent/milestone-N/` |
+
+**Scenario categories:** Positive, Negative, Edge Case, Security, Permission, Integration, CRUD, Error Handling
+
+**Portal names:** Read from `project-context.md`. One CSV per portal per milestone.
 
 **Invoke:** `/test-scenario-agent`
 
@@ -441,23 +447,29 @@ All 10 agents are **independent** — each agent saves outputs to its own folder
 
 ### 6. Test Case Generator
 
-> **Role:** Senior QA Engineer — generates comprehensive manual test cases
+> **Role:** Senior QA Engineer — generates comprehensive manual test cases from user stories
 
 **Accepts:**
-- Frontend code (components, forms, validations)
-- Backend code (API handlers, business logic)
-- Requirements / user stories
+- User stories from `outputs/user-stories-agent/`
+- Test scenarios from `outputs/test-scenario-agent/`
+- Reference test cases from `project-docs/Milestone N/` (Excel format)
+- SRS documents from `outputs/srs-agent/`
 
 **Produces:**
 | Output | Location |
 |--------|----------|
-| Manual test cases (TC-MODULE-NNN format) | `outputs/test-case-generator/` |
-| Summary table (by priority & category) | `outputs/test-case-generator/` |
+| Test cases per portal (`.xlsx`) | `outputs/test-case-generator/milestone-N/[Portal-Name]_TestCases.xlsx` |
+| Test cases per portal (`.md`) | `outputs/test-case-generator/milestone-N/TestCases-[Portal]-Milestone-N.md` |
+
+**XLSX format (per portal):**
+- **Dashboard sheet** — COUNTIF summary by Type (Functional/Validation/UI/API), Issue Status (Pass/Fail), Severity (S0-S3)
+- **Feature sheets** — one sheet per feature/module with columns: Sr. No, MODULE, DESCRIPTION, TYPE, SEVERITY, PRE-REQUISITE, EXPECTATIONS/VERIFICATION POINTS, STATUS, Jira Link, Regression Status, Jira Link
 
 **Coverage per feature:**
 - 2-3 positive scenarios
 - 3-4 negative scenarios
 - 2-3 edge/boundary cases
+- 1 CRUD lifecycle scenario (where applicable)
 - 1 security scenario
 - 1 error handling scenario
 
@@ -536,21 +548,33 @@ All 10 agents are **independent** — each agent saves outputs to its own folder
 
 ### 9. Bug Reporter
 
-> **Role:** Senior QA Engineer — creates structured, actionable bug reports
+> **Role:** Senior QA Bug Hunter — analyzes issues and creates comprehensive bug reports with Jira integration
 
-**Accepts:**
-- Error messages and stack traces
-- Test failure output
-- Relevant source code
-- Screenshots / recordings
+**Three input modes:**
+
+| Mode | Source | What Happens |
+|------|--------|-------------|
+| **User Description** | User describes the bug in chat | Agent searches frontend/backend repos for root cause |
+| **Test Failure** | Automated Playwright test fails | Agent reads failed test, determines genuine bug vs flaky test |
+| **Manual Testing** | User provides steps + evidence | Agent analyzes evidence and searches codebase |
 
 **Produces:**
 | Output | Location |
 |--------|----------|
-| Bug reports (BUG-MODULE-NNN format) | `outputs/bug-reporter/` |
+| Bug reports (`.docx` + `.md`) | `outputs/bug-reporter/BugReport-[Module]-[Date].docx` |
 | Bug summary with trends | `outputs/bug-reporter/` |
+| Jira ticket (after user confirmation) | Created via Jira MCP or curl fallback |
 
-**Each report includes:** Summary, environment, severity/priority, steps to reproduce, expected vs actual, root cause analysis, suggested fix, test evidence
+**Bug report template:**
+- **Title:** `[BUG-MODULE-NNN] Feature Name || Summary`
+- **Bug Details:** Severity (S0-S3), Priority (P1-P4), Type, Sprint, Linked User Story, Portal, Module, Environment
+- **Steps to Reproduce** — specific, numbered steps
+- **Expected Result / Actual Result**
+- **Technical Analysis** — UI code analysis (component + line), API analysis (endpoint + response), Database analysis
+- **Evidence** — Test Case ID, screenshots, video, console errors, network logs, server logs
+- **Suggested Fix** — which files to change and why
+
+**Jira Integration:** After user confirms, logs bug to Jira with full field mapping (severity, priority, sprint, user story link, portal labels, component, environment). Falls back to curl if MCP unavailable.
 
 **Invoke:** `/bug-reporter`
 
@@ -560,27 +584,32 @@ All 10 agents are **independent** — each agent saves outputs to its own folder
 
 > **Role:** Senior Automation Engineer & Release Gatekeeper — validates bug fixes, verifies deployments, retests via browser, manages Jira lifecycle, reports to Google Chat
 
-**5-Phase Workflow:**
+**Two input modes:**
+1. **User provides specific ticket(s)** — paste Jira numbers (e.g., PROJ-123) or URLs
+2. **Auto-fetch** — agent fetches all bugs in "Ready for Testing" assigned to the current user
+
+**6-Phase Workflow:**
 
 | Phase | What it Does |
 |-------|-------------|
-| 1. Jira Query | Fetches "Ready for Testing" bug tickets |
-| 2. Deploy Check | Verifies fix commits exist in deployed branches (FE + BE repos) |
-| 3. Retest | Logs into QA env, replicates bug steps, verifies fix, checks for regressions |
-| 4. Ticket Update | Transitions tickets to DONE (fixed) or REOPEN (still broken) with evidence |
-| 5. Report | Sends Google Chat summary and saves detailed report |
+| 1. Load Config | Reads and validates `qa-retest-config.json` |
+| 2. Jira Query | Fetches tickets (user-provided or auto-fetch assigned to current user) |
+| 3. Deploy Check | Verifies fix commits exist in deployed branches (FE + BE repos) |
+| 4. Retest | Code analysis (diff review) → Browser retest (login → reproduce → verify) → Regression check → Evidence collection |
+| 5. Ticket Update | Attaches evidence to Jira, transitions to DONE/REOPEN, creates regression tickets |
+| 6. Report | Generates XLSX + MD report, sends Google Chat summary |
 
 **Accepts:**
-- Jira project with "Ready for Testing" bug tickets
+- Specific Jira ticket numbers/URLs OR auto-fetches assigned "Ready for Testing" bugs
 - Config file at `automation/config/qa-retest-config.json`
 
 **Produces:**
 | Output | Location |
 |--------|----------|
-| Retest sweep report | `outputs/retest-agent/retest-report-YYYY-MM-DD.md` |
-| Screenshots (fix evidence) | `automation/explorer/screenshots/` |
-| Google Chat notification | Sent to configured webhook |
-| Jira comments + transitions | Updated directly on tickets |
+| Retest sweep report (`.xlsx` + `.md`) | `outputs/retest-agent/retest-report-YYYY-MM-DD.*` |
+| Evidence per ticket | `outputs/retest-agent/evidence/{TICKET_ID}/` (screenshots, console errors, network logs, code diff) |
+| Google Chat notifications | Sent to configured webhook (summary + approval requests) |
+| Jira comments + transitions + attachments | Updated directly on tickets with evidence files attached |
 
 **Config file** (`automation/config/qa-retest-config.json`):
 ```json
@@ -600,6 +629,46 @@ All 10 agents are **independent** — each agent saves outputs to its own folder
 **Critical Rule:** Login failure = STOP (same rule as Automation Agent). Takes screenshot, saves failure report, halts all retesting.
 
 **Invoke:** `/retest-agent`
+
+---
+
+## Project Context (`project-context.md`)
+
+Before using any agent, fill in `project-context.md` at the project root. This file is loaded by **ALL agents** and defines:
+
+| Section | What it Configures |
+|---------|--------------------|
+| **Project Info** | Name, repo URL, team |
+| **Tech Stack** | Frontend/backend frameworks, database, API style, auth, hosting |
+| **URLs & Environments** | Local, QA, Staging, Production, API base URLs |
+| **Test Credentials** | Role-based test accounts (user, admin, read-only) |
+| **Portals** | Application portals (e.g., Super Admin Portal, Provider Portal, Patient App). Once set, ALL agents use these names consistently. |
+| **Conventions** | ID formats, locator strategy, branch strategy |
+| **Jira / Project Management** | Project key, bug workflow, sprint duration |
+| **Current Phase** | Which phase the project is in (Discovery, Planning, Test Design, Automation, Execution) |
+
+**Portal names are project-specific** — agents read them from project-context.md. If not defined, agents will ask you and update the file.
+
+---
+
+## Google Chat Notifications
+
+All agents send **Google Chat webhook notifications** when they need your approval — so you get alerted even if you're not watching the terminal.
+
+**Setup:** Add your webhook URL to `automation/config/qa-retest-config.json` or `.env`:
+```json
+{
+  "GOOGLE_CHAT_WEBHOOK_URL": "https://chat.googleapis.com/v1/spaces/..."
+}
+```
+
+**When notifications are sent:**
+- Config or settings need confirmation
+- Draft output ready for review (bug reports, test cases, SRS, etc.)
+- Agent needs you to choose between options
+- Any point where the agent is blocked waiting for your response
+
+If no webhook is configured, agents skip notifications silently.
 
 ---
 

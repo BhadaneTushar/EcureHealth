@@ -23,12 +23,25 @@
 ## Agent System (`_sdet/`)
 - `_sdet/agents/` — 10 YAML agent definitions (source of truth)
 - `_sdet/knowledge/` — 11 MD knowledge files (one per agent + shared.md)
-- `_sdet/workflows/` — 6 workflow packages (workflow.yaml + instructions.md + checklist.md)
+- `_sdet/workflows/` — 7 workflow packages (workflow.yaml + instructions.md + checklist.md)
 - `_sdet/teams/` — 5 team configs for party mode
 - `_sdet/tasks/` — 2 task files (project-state-scan, scale-check)
 - `_sdet/config/` — sdet-config.yaml + scale-profiles.yaml
 - `_sdet/data/` — templates, checklists, project-context template
 - `_sdet/skills/` — skill-manifest.yaml (internal mapping)
+
+## Project Context (`project-context.md`)
+- Single source of truth for project-specific settings loaded by ALL agents
+- **Portals section** — defines application portals (e.g., Super Admin Portal, Provider Portal); agents read portal names from here
+- **Tech Stack** — frontend/backend repo paths for Bug Reporter and Repo Analysis agents
+- **Jira / Project Management** — project key, sprint duration, bug workflow
+- **Test Credentials** — role-based credentials for automation
+- **Conventions** — ID formats, locator strategy, branch strategy
+
+## Google Chat Notifications
+- ALL agents send Google Chat webhook notifications when waiting for user approval
+- Webhook URL read from `automation/config/qa-retest-config.json` or `.env` (`GOOGLE_CHAT_WEBHOOK_URL`)
+- If no webhook configured, agents skip silently (no blocking)
 
 ## Automation Framework Conventions
 - **Language:** JavaScript (ES6+), CommonJS (`require`/`module.exports`)
