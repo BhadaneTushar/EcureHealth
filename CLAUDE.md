@@ -25,8 +25,8 @@
 - `_sdet/knowledge/` — 11 MD knowledge files (one per agent + shared.md)
 - `_sdet/workflows/` — 7 workflow packages (workflow.yaml + instructions.md + checklist.md)
 - `_sdet/teams/` — 5 team configs for party mode
-- `_sdet/tasks/` — 2 task files (project-state-scan, scale-check)
-- `_sdet/config/` — sdet-config.yaml + scale-profiles.yaml
+- `_sdet/tasks/` — 1 task file (project-state-scan)
+- `_sdet/config/` — sdet-config.yaml
 - `_sdet/data/` — templates, checklists, project-context template
 - `_sdet/skills/` — skill-manifest.yaml (internal mapping)
 
@@ -72,7 +72,6 @@
 | Workflows | `_sdet/workflows/<name>/` |
 | Agent manifest | `_sdet/agents/agent-manifest.yaml` |
 | System config | `_sdet/config/sdet-config.yaml` |
-| Scale profiles | `_sdet/config/scale-profiles.yaml` |
 | Templates | `_sdet/data/templates/` |
 | Checklists | `_sdet/data/checklists/` |
 | Automation code | `automation/` |
@@ -103,8 +102,3 @@ npm run test:firefox       # firefox only
 npm run test:webkit        # webkit only
 npm run report             # view HTML report
 ```
-
-## Scale System
-- **quick** — smoke test level, 3-5 test cases per feature, ~30 min
-- **standard** — balanced depth, 8-12 test cases per feature, 2-4 hours (default)
-- **enterprise** — full regression + security + performance, 15-25 test cases, 1-2 days

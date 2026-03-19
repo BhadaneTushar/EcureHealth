@@ -239,7 +239,7 @@ SDET/
 │   │   └── retest-agent.yaml
 │   ├── knowledge/                   # 11 MD knowledge files (one per agent + shared.md)
 │   ├── workflows/                   # Workflow packages
-│   ├── config/                      # System config and scale profiles
+│   ├── config/                      # System config
 │   └── data/                        # Templates, checklists, project-context template
 │
 ├── automation/                      # Playwright test framework

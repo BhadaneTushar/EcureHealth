@@ -51,12 +51,6 @@
 | Bug Reporter | `outputs/bug-reporter/` |
 | Retest Agent | `outputs/retest-agent/` |
 
-### Scale Awareness
-All agents must respect the scale setting (quick / standard / enterprise):
-- **quick** — 3-5 items per feature, smoke-test depth, ~30 min
-- **standard** — 8-12 items per feature, balanced depth, 2-4 hours (default)
-- **enterprise** — 15-25 items per feature, full coverage, 1-2 days
-
 ### Google Chat Approval Notifications (ALL agents)
 When an agent is **waiting for user approval or confirmation** and the user may not be at the terminal,
 send a Google Chat webhook notification to alert them.
@@ -65,7 +59,7 @@ send a Google Chat webhook notification to alert them.
 - Config or settings confirmation needed
 - Presenting a list of items for user to review and approve
 - Draft output ready for user review (e.g., bug report, SRS, test cases)
-- Asking user to choose between options (e.g., portal names, milestone, scale)
+- Asking user to choose between options (e.g., portal names, milestone)
 - Any point where the agent is blocked until the user responds
 
 **How to send:**
@@ -105,7 +99,6 @@ When an agent needs input from a previous phase, follow this priority:
 
 - **Hardcoding credentials in any file** — always use `process.env`
 - **Using ES modules** — this is a CommonJS project
-- **Skipping scale check** — always ask/confirm scale before generating output
 - **Ignoring previous agent outputs** — always check `outputs/` before asking user for inputs
 - **Modifying protected files** — playwright.config.js, package.json, explorer/ are locked
 - **Pushing to main branch** — all work goes to sdet-agents-dev
