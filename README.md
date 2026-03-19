@@ -12,24 +12,16 @@ A multi-agent QA testing system built for **Claude Code in VSCode**. Provide you
 - [Setup](#setup)
 - [Project Structure](#project-structure)
 - [Agents Overview](#agents-overview)
-  - [Automation Agent](#1-automation-agent)
-  - [API Test Agent](#2-api-test-agent)
-  - [QA Architect](#3-qa-architect)
-  - [Test Case Generator](#4-test-case-generator)
-  - [Test Data Agent](#5-test-data-agent)
-  - [Bug Reporter](#6-bug-reporter)
-  - [MOM Agent](#7-mom-agent)
-  - [User Stories Agent](#8-user-stories-agent)
-  - [Retest Agent](#9-retest-agent)
-  - [SRS Agent](#10-srs-agent)
-  - [Repo Analysis Agent](#11-repo-analysis-agent)
-  - [Risk Analysis Agent](#12-risk-analysis-agent)
-  - [Test Scenario Agent](#13-test-scenario-agent)
-  - [Security Test Agent](#14-security-test-agent)
-  - [Performance Test Agent](#15-performance-test-agent)
-  - [Change Impact Agent](#16-change-impact-agent)
-  - [Test Coverage Agent](#17-test-coverage-agent)
-  - [Knowledge Base Agent](#18-knowledge-base-agent)
+  - [MOM Agent](#1-mom-agent)
+  - [User Stories Agent](#2-user-stories-agent)
+  - [SRS Agent](#3-srs-agent)
+  - [Repo Analysis Agent](#4-repo-analysis-agent)
+  - [Test Scenario Agent](#5-test-scenario-agent)
+  - [Test Case Generator](#6-test-case-generator)
+  - [Automation Agent](#7-automation-agent)
+  - [API Test Agent](#8-api-test-agent)
+  - [Bug Reporter](#9-bug-reporter)
+  - [Retest Agent](#10-retest-agent)
 - [Agent Workflow](#agent-workflow)
 - [Automation Framework](#automation-framework)
   - [Site Explorer (Mode A)](#site-explorer-mode-a)
@@ -61,24 +53,16 @@ cd ..
 
 # 4. Open in VSCode with Claude Code extension
 # 5. Invoke any agent using slash commands:
-#    /automation-agent
-#    /api-test-agent
-#    /test-case-generator
-#    /qa-architect
-#    /bug-reporter
-#    /test-data-agent
 #    /mom-agent
 #    /user-stories-agent
-#    /retest-agent
 #    /srs-agent
 #    /repo-analysis-agent
-#    /risk-analysis-agent
 #    /test-scenario-agent
-#    /security-test-agent
-#    /performance-test-agent
-#    /change-impact-agent
-#    /test-coverage-agent
-#    /knowledge-base-agent
+#    /test-case-generator
+#    /automation-agent
+#    /api-test-agent
+#    /bug-reporter
+#    /retest-agent
 ```
 
 ---
@@ -143,24 +127,16 @@ All agents are registered as Claude Code slash commands via `.claude/commands/`:
 
 | Command | Agent |
 |---------|-------|
-| `/automation-agent` | Automation Agent |
-| `/api-test-agent` | API Test Agent |
-| `/test-case-generator` | Test Case Generator |
-| `/qa-architect` | QA Architect |
-| `/test-data-agent` | Test Data Agent |
-| `/bug-reporter` | Bug Reporter |
 | `/mom-agent` | MOM Agent |
 | `/user-stories-agent` | User Stories Agent |
-| `/retest-agent` | Retest Agent |
 | `/srs-agent` | SRS Agent |
 | `/repo-analysis-agent` | Repo Analysis Agent |
-| `/risk-analysis-agent` | Risk Analysis Agent |
 | `/test-scenario-agent` | Test Scenario Agent |
-| `/security-test-agent` | Security Test Agent |
-| `/performance-test-agent` | Performance Test Agent |
-| `/change-impact-agent` | Change Impact Agent |
-| `/test-coverage-agent` | Test Coverage Agent |
-| `/knowledge-base-agent` | Knowledge Base Agent |
+| `/test-case-generator` | Test Case Generator |
+| `/automation-agent` | Automation Agent |
+| `/api-test-agent` | API Test Agent |
+| `/bug-reporter` | Bug Reporter |
+| `/retest-agent` | Retest Agent |
 
 ### MCP Server Setup (Jira, Figma, GitHub)
 
@@ -246,19 +222,25 @@ github: npx -y @anthropic-ai/mcp-remote@latest https://api.githubcopilot.com/mcp
 ```
 SDET/
 ├── README.md                        # This file
-├── BMAD.md                          # Master guide for the agent system
+├── CLAUDE.md                        # Claude Code configuration
 ├── .claude/commands/                # Slash command definitions for Claude Code
 │
-├── agents/                          # Agent prompt definitions
-│   ├── automation-agent.md          # Playwright test automation (dual-mode)
-│   ├── qa-architect.md              # Test strategy and risk analysis
-│   ├── test-case-generator.md       # Manual test case generation
-│   ├── test-data-agent.md           # Test data and fixtures
-│   ├── bug-reporter.md              # Bug report generation
-│   ├── mom-agent.md                 # Minutes of Meeting
-│   ├── user-stories-agent.md        # User story extraction
-│   ├── retest-agent.md              # QA Retest Sentinel
-│   └── srs-agent.md                 # SRS document generator
+├── _sdet/                           # Agent system
+│   ├── agents/                      # 10 YAML agent definitions (source of truth)
+│   │   ├── mom-agent.yaml
+│   │   ├── user-stories-agent.yaml
+│   │   ├── srs-agent.yaml
+│   │   ├── repo-analysis-agent.yaml
+│   │   ├── test-scenario-agent.yaml
+│   │   ├── test-case-generator.yaml
+│   │   ├── automation-agent.yaml
+│   │   ├── api-test-agent.yaml
+│   │   ├── bug-reporter.yaml
+│   │   └── retest-agent.yaml
+│   ├── knowledge/                   # 11 MD knowledge files (one per agent + shared.md)
+│   ├── workflows/                   # Workflow packages
+│   ├── config/                      # System config and scale profiles
+│   └── data/                        # Templates, checklists, project-context template
 │
 ├── automation/                      # Playwright test framework
 │   ├── playwright.config.js         # Playwright configuration
@@ -292,24 +274,16 @@ SDET/
 │       └── screenshots/             # Captured screenshots (git-ignored)
 │
 ├── outputs/                         # Agent output files
-│   ├── automation-agent/            # Exploration reports, test coverage
-│   ├── api-test-agent/              # API test summaries and coverage
-│   ├── qa-architect/                # Test strategy documents
-│   ├── test-case-generator/         # Manual test cases
-│   ├── test-data-agent/             # Data model documentation
-│   ├── bug-reporter/                # Bug reports
 │   ├── mom-agent/                   # Minutes of Meeting (.md, .docx)
 │   ├── user-stories-agent/          # User stories (.md, .xlsx)
-│   ├── retest-agent/                # Retest sweep reports
 │   ├── srs-agent/                   # SRS documents
 │   ├── repo-analysis-agent/         # Architecture maps, component inventories
-│   ├── risk-analysis-agent/         # Risk matrices, heat maps
 │   ├── test-scenario-agent/         # High-level test scenarios
-│   ├── security-test-agent/         # Security assessments, OWASP reports
-│   ├── performance-test-agent/      # Performance plans, benchmarks
-│   ├── change-impact-agent/         # Impact analysis, regression scope
-│   ├── test-coverage-agent/         # Coverage reports, gap analysis
-│   └── knowledge-base-agent/        # Patterns, trends, lessons learned
+│   ├── test-case-generator/         # Manual test cases
+│   ├── automation-agent/            # Exploration reports, test coverage
+│   ├── api-test-agent/              # API test summaries and coverage
+│   ├── bug-reporter/                # Bug reports
+│   └── retest-agent/                # Retest sweep reports
 │
 ├── project-docs/                    # Input documents for MOM & User Stories agents
 │   ├── transcripts/                 # Meeting transcripts
@@ -347,7 +321,151 @@ SDET/
 
 ## Agents Overview
 
-### 1. Automation Agent
+All 10 agents are **independent** — each agent saves outputs to its own folder and does not trigger other agents.
+
+### 1. MOM Agent
+
+> **Role:** Senior Business Analyst — generates structured Minutes of Meeting
+
+**Accepts:**
+- Meeting transcripts (`.md`, `.txt`, `.docx`)
+- Call recordings / references
+- BA workflow documents
+- Client-shared documents
+- All from `project-docs/` folder
+
+**Produces:**
+| Output | Location |
+|--------|----------|
+| MOM document (`.md`) | `outputs/mom-agent/MOM-YYYY-MM-DD-topic.md` |
+| MOM document (`.docx`, optional) | `outputs/mom-agent/MOM-YYYY-MM-DD-topic.docx` |
+
+**MOM includes:** Header, executive summary, discussion summary, key decisions, action items (with owners & deadlines), open items
+
+**Invoke:** `/mom-agent`
+
+---
+
+### 2. User Stories Agent
+
+> **Role:** Senior Business Analyst & Product Owner — extracts user stories from project documents
+
+**Accepts:**
+- Meeting transcripts, MOMs
+- BA workflows, client documents
+- Any project materials from `project-docs/`
+
+**Produces:**
+| Output | Location |
+|--------|----------|
+| User stories grouped by epic (`.md`) | `outputs/user-stories-agent/` |
+| User stories spreadsheet (`.xlsx`, optional) | `outputs/user-stories-agent/` |
+
+**Story format:** `As a [role], I want [feature], So that [benefit]` with Given/When/Then acceptance criteria
+
+**Naming:** Epics as `EPIC-[MODULE]`, Stories as `[EPIC-ID]-US-[NUMBER]`
+
+**Invoke:** `/user-stories-agent`
+
+---
+
+### 3. SRS Agent
+
+> **Role:** Senior Business Analyst & Requirements Engineer — generates comprehensive SRS documents from project docs
+
+**Accepts:**
+- Documents from `project-docs/` only (MOMs, transcripts, BA workflows, client specs)
+- Supported formats: `.md`, `.txt`, `.docx`
+- Auto-scans `project-docs/` subfolders: `Existing-MoM/`, `transcripts/`, `ba-workflows/`, `client-documents/`, `screenshots/`
+
+**Process:**
+1. Scan `project-docs/` and ask user which documents to include
+2. Analyze all selected documents — extract requirements, actors, features, constraints
+3. Cross-reference across docs — flag conflicts and gaps
+4. Generate full SRS (IEEE 830 standard)
+5. Convert to DOCX using `python3 scripts/md-to-docx.py`
+6. Present for review and iteration
+
+**Produces:**
+| Output | Location |
+|--------|----------|
+| SRS document (`.docx`) — primary | `outputs/srs-agent/SRS-{project}-{date}.docx` |
+| SRS document (`.md`) — reference | `outputs/srs-agent/SRS-{project}-{date}.md` |
+
+**SRS includes:** Introduction & scope, functional requirements (FR-MODULE-NNN), non-functional requirements (NFR-CATEGORY-NNN), data model, API interfaces, use cases (UC-NNN), traceability matrix, open items & gaps
+
+**Requires:** `pip install -r scripts/requirements.txt` (python-docx)
+
+**Invoke:** `/srs-agent`
+
+---
+
+### 4. Repo Analysis Agent
+
+> **Role:** Senior Software Architect & Code Analyst — analyzes frontend and backend source code architecture
+
+**Accepts:**
+- Frontend source code (React, Vue, Angular, Next.js)
+- Backend source code (Express, Django, Spring Boot, NestJS, FastAPI)
+
+**Produces:**
+| Output | Location |
+|--------|----------|
+| Architecture map | `outputs/repo-analysis-agent/` |
+| Component inventory | `outputs/repo-analysis-agent/` |
+| Dependency graph | `outputs/repo-analysis-agent/` |
+| Testability assessment | `outputs/repo-analysis-agent/` |
+
+**Invoke:** `/repo-analysis-agent`
+
+---
+
+### 5. Test Scenario Agent
+
+> **Role:** Senior Test Design Strategist — creates high-level test scenarios before detailed test cases
+
+**Accepts:**
+- Architecture analysis outputs
+- User stories and SRS documents
+
+**Produces:**
+| Output | Location |
+|--------|----------|
+| Test scenarios by module (positive, negative, edge, security, permission, integration) | `outputs/test-scenario-agent/` |
+| Traceability matrix | `outputs/test-scenario-agent/` |
+| Coverage summary | `outputs/test-scenario-agent/` |
+
+**Invoke:** `/test-scenario-agent`
+
+---
+
+### 6. Test Case Generator
+
+> **Role:** Senior QA Engineer — generates comprehensive manual test cases
+
+**Accepts:**
+- Frontend code (components, forms, validations)
+- Backend code (API handlers, business logic)
+- Requirements / user stories
+
+**Produces:**
+| Output | Location |
+|--------|----------|
+| Manual test cases (TC-MODULE-NNN format) | `outputs/test-case-generator/` |
+| Summary table (by priority & category) | `outputs/test-case-generator/` |
+
+**Coverage per feature:**
+- 2-3 positive scenarios
+- 3-4 negative scenarios
+- 2-3 edge/boundary cases
+- 1 security scenario
+- 1 error handling scenario
+
+**Invoke:** `/test-case-generator`
+
+---
+
+### 7. Automation Agent
 
 > **Role:** Senior QA Automation Engineer — writes Playwright tests using Page Object Model (POM)
 
@@ -378,11 +496,9 @@ SDET/
 
 **Invoke:** `/automation-agent`
 
-**Hands off to:** Bug Reporter (bugs found), Test Data Agent (data needed), QA Architect (coverage gaps)
-
 ---
 
-### 2. API Test Agent
+### 8. API Test Agent
 
 > **Role:** Senior API Test Engineer — writes Playwright API tests from Swagger, Postman, source code, or manual specs
 
@@ -416,84 +532,9 @@ SDET/
 
 **Invoke:** `/api-test-agent`
 
-**Hands off to:** Bug Reporter (API bugs), Test Data Agent (API fixtures), Adversarial Reviewer (coverage review)
-
 ---
 
-### 3. QA Architect
-
-> **Role:** Senior QA Architect — creates test strategies and risk assessments
-
-**Accepts:**
-- Frontend code (components, routes, state management, API calls)
-- Backend code (controllers, services, models, routes, middleware)
-
-**Produces:**
-| Output | Location |
-|--------|----------|
-| Test strategy document | `outputs/qa-architect/` |
-| Feature-to-test mapping table | `outputs/qa-architect/` |
-| Risk assessment matrix | `outputs/qa-architect/` |
-| Recommended test counts per area | `outputs/qa-architect/` |
-
-**Invoke:** `/qa-architect`
-
-**Hands off to:** Test Case Generator, Automation Agent, Test Data Agent
-
----
-
-### 4. Test Case Generator
-
-> **Role:** Senior QA Engineer — generates comprehensive manual test cases
-
-**Accepts:**
-- Frontend code (components, forms, validations)
-- Backend code (API handlers, business logic)
-- Requirements / user stories
-
-**Produces:**
-| Output | Location |
-|--------|----------|
-| Manual test cases (TC-MODULE-NNN format) | `outputs/test-case-generator/` |
-| Summary table (by priority & category) | `outputs/test-case-generator/` |
-
-**Coverage per feature:**
-- 2-3 positive scenarios
-- 3-4 negative scenarios
-- 2-3 edge/boundary cases
-- 1 security scenario
-- 1 error handling scenario
-
-**Invoke:** `/test-case-generator`
-
-**Hands off to:** Automation Agent (automate cases), Test Data Agent (data needs)
-
----
-
-### 5. Test Data Agent
-
-> **Role:** Test Data Engineer — generates test data, fixtures, mocks, and factories
-
-**Accepts:**
-- Backend models/schemas (Mongoose, Sequelize, Prisma, SQL)
-- Entity relationships, field types, constraints
-
-**Produces:**
-| Output | Location |
-|--------|----------|
-| TestDataFactory (Faker.js) | `automation/fixtures/test-data.js` |
-| Mock API responses | `automation/fixtures/mock-responses.js` |
-| Auth setup fixture | `automation/fixtures/auth.setup.js` |
-| Per-entity data files | `automation/fixtures/[entity].data.js` |
-| Data model documentation | `outputs/test-data-agent/` |
-
-**Invoke:** `/test-data-agent`
-
-**Hands off to:** Automation Agent (E2E fixtures), QA Architect (data gaps)
-
----
-
-### 6. Bug Reporter
+### 9. Bug Reporter
 
 > **Role:** Senior QA Engineer — creates structured, actionable bug reports
 
@@ -513,61 +554,9 @@ SDET/
 
 **Invoke:** `/bug-reporter`
 
-**Hands off to:** QA Architect (critical bugs), Automation Agent (test bugs)
-
 ---
 
-### 7. MOM Agent
-
-> **Role:** Senior Business Analyst — generates structured Minutes of Meeting
-
-**Accepts:**
-- Meeting transcripts (`.md`, `.txt`, `.docx`)
-- Call recordings / references
-- BA workflow documents
-- Client-shared documents
-- All from `project-docs/` folder
-
-**Produces:**
-| Output | Location |
-|--------|----------|
-| MOM document (`.md`) | `outputs/mom-agent/MOM-YYYY-MM-DD-topic.md` |
-| MOM document (`.docx`, optional) | `outputs/mom-agent/MOM-YYYY-MM-DD-topic.docx` |
-
-**MOM includes:** Header, executive summary, discussion summary, key decisions, action items (with owners & deadlines), open items
-
-**Invoke:** `/mom-agent`
-
-**Hands off to:** User Stories Agent (extractable stories), Test Case Generator (test scenarios), QA Architect (technical requirements)
-
----
-
-### 8. User Stories Agent
-
-> **Role:** Senior Business Analyst & Product Owner — extracts user stories from project documents
-
-**Accepts:**
-- Meeting transcripts, MOMs
-- BA workflows, client documents
-- Any project materials from `project-docs/`
-
-**Produces:**
-| Output | Location |
-|--------|----------|
-| User stories grouped by epic (`.md`) | `outputs/user-stories-agent/` |
-| User stories spreadsheet (`.xlsx`, optional) | `outputs/user-stories-agent/` |
-
-**Story format:** `As a [role], I want [feature], So that [benefit]` with Given/When/Then acceptance criteria
-
-**Naming:** Epics as `EPIC-[MODULE]`, Stories as `[EPIC-ID]-US-[NUMBER]`
-
-**Invoke:** `/user-stories-agent`
-
-**Hands off to:** Test Case Generator, QA Architect, MOM Agent
-
----
-
-### 9. Retest Agent
+### 10. Retest Agent
 
 > **Role:** Senior Automation Engineer & Release Gatekeeper — validates bug fixes, verifies deployments, retests via browser, manages Jira lifecycle, reports to Google Chat
 
@@ -612,226 +601,6 @@ SDET/
 
 **Invoke:** `/retest-agent`
 
-**Hands off to:** Bug Reporter (reopened bugs), Automation Agent (regression test cases), QA Architect (strategy gaps)
-
----
-
-### 10. SRS Agent
-
-> **Role:** Senior Business Analyst & Requirements Engineer — generates comprehensive SRS documents from project docs
-
-**Accepts:**
-- Documents from `project-docs/` only (MOMs, transcripts, BA workflows, client specs)
-- Supported formats: `.md`, `.txt`, `.docx`
-- Auto-scans `project-docs/` subfolders: `Existing-MoM/`, `transcripts/`, `ba-workflows/`, `client-documents/`, `screenshots/`
-
-**Process:**
-1. Scan `project-docs/` and ask user which documents to include
-2. Analyze all selected documents — extract requirements, actors, features, constraints
-3. Cross-reference across docs — flag conflicts and gaps
-4. Generate full SRS (IEEE 830 standard)
-5. Convert to DOCX using `python3 scripts/md-to-docx.py`
-6. Present for review and iteration
-
-**Produces:**
-| Output | Location |
-|--------|----------|
-| SRS document (`.docx`) — primary | `outputs/srs-agent/SRS-{project}-{date}.docx` |
-| SRS document (`.md`) — reference | `outputs/srs-agent/SRS-{project}-{date}.md` |
-
-**SRS includes:** Introduction & scope, functional requirements (FR-MODULE-NNN), non-functional requirements (NFR-CATEGORY-NNN), data model, API interfaces, use cases (UC-NNN), traceability matrix, open items & gaps
-
-**Requires:** `pip install -r scripts/requirements.txt` (python-docx)
-
-**Invoke:** `/srs-agent`
-
-**Hands off to:** QA Architect (test strategy from SRS), Test Case Generator (test cases from requirements), Automation Agent (use cases for E2E tests)
-
----
-
-### 11. Repo Analysis Agent
-
-> **Role:** Senior Software Architect & Code Analyst — analyzes frontend and backend source code architecture
-
-**Accepts:**
-- Frontend source code (React, Vue, Angular, Next.js)
-- Backend source code (Express, Django, Spring Boot, NestJS, FastAPI)
-
-**Produces:**
-| Output | Location |
-|--------|----------|
-| Architecture map | `outputs/repo-analysis-agent/` |
-| Component inventory | `outputs/repo-analysis-agent/` |
-| Dependency graph | `outputs/repo-analysis-agent/` |
-| Testability assessment | `outputs/repo-analysis-agent/` |
-
-**Invoke:** `/repo-analysis-agent`
-
-**Hands off to:** QA Architect (strategy input), Risk Analysis Agent (risk areas), Test Scenario Agent (module inventory)
-
----
-
-### 12. Risk Analysis Agent
-
-> **Role:** Senior Risk Assessment Engineer — performs dedicated risk scoring per module
-
-**Accepts:**
-- Outputs from QA Architect, Repo Analysis Agent
-- Source code for complexity analysis
-- Historical bug data
-
-**Produces:**
-| Output | Location |
-|--------|----------|
-| Risk priority matrix | `outputs/risk-analysis-agent/` |
-| Risk heat map | `outputs/risk-analysis-agent/` |
-| Module risk scores | `outputs/risk-analysis-agent/` |
-
-**Invoke:** `/risk-analysis-agent`
-
-**Hands off to:** Test Scenario Agent (risk-based scenarios), QA Architect (strategy refinement), Test Case Generator (priority input)
-
----
-
-### 13. Test Scenario Agent
-
-> **Role:** Senior Test Design Strategist — creates high-level test scenarios before detailed test cases
-
-**Accepts:**
-- Risk analysis outputs
-- Architecture analysis
-- User stories and SRS documents
-
-**Produces:**
-| Output | Location |
-|--------|----------|
-| Test scenarios by module (positive, negative, edge, security, permission, integration) | `outputs/test-scenario-agent/` |
-| Traceability matrix | `outputs/test-scenario-agent/` |
-| Coverage summary | `outputs/test-scenario-agent/` |
-
-**Invoke:** `/test-scenario-agent`
-
-**Hands off to:** Test Case Generator (detailed test cases), Adversarial Reviewer (coverage review)
-
----
-
-### 14. Security Test Agent
-
-> **Role:** Senior Security Test Engineer — tests authentication, authorization, and OWASP Top 10 coverage
-
-**Accepts:**
-- Application source code and architecture
-- API endpoint inventory
-- Risk analysis outputs
-
-**Produces:**
-| Output | Location |
-|--------|----------|
-| OWASP coverage matrix | `outputs/security-test-agent/` |
-| Security test cases | `outputs/security-test-agent/` |
-| Vulnerability findings | `outputs/security-test-agent/` |
-| Hardening recommendations | `outputs/security-test-agent/` |
-
-**Test categories:** Authentication, Authorization (RBAC), Input Validation (XSS, SQLi), API Security, CORS, Session Management
-
-**Invoke:** `/security-test-agent`
-
-**Hands off to:** Bug Reporter (security bugs), Automation Agent (automated security tests), Knowledge Base Agent (security patterns)
-
----
-
-### 15. Performance Test Agent
-
-> **Role:** Senior Performance Test Engineer — designs load tests, defines SLAs, identifies bottlenecks
-
-**Accepts:**
-- Application architecture and tech stack
-- API endpoint inventory
-- Performance requirements
-
-**Produces:**
-| Output | Location |
-|--------|----------|
-| Performance SLA definitions | `outputs/performance-test-agent/` |
-| Load test scenarios | `outputs/performance-test-agent/` |
-| API benchmark specs | `outputs/performance-test-agent/` |
-| Frontend audit criteria | `outputs/performance-test-agent/` |
-
-**Test types:** Load testing, stress testing, spike testing, soak testing, API benchmarks, Lighthouse audits
-
-**Invoke:** `/performance-test-agent`
-
-**Hands off to:** Automation Agent (automated perf tests), Bug Reporter (performance bugs), Knowledge Base Agent (baselines)
-
----
-
-### 16. Change Impact Agent
-
-> **Role:** Senior Regression Analyst — analyzes code changes to identify regression scope
-
-**Accepts:**
-- Git diffs, PRs, commit hashes
-- Branch comparisons
-- Source code for dependency analysis
-
-**Produces:**
-| Output | Location |
-|--------|----------|
-| Impact analysis report | `outputs/change-impact-agent/` |
-| Affected module map | `outputs/change-impact-agent/` |
-| Regression test recommendations | `outputs/change-impact-agent/` |
-
-**Invoke:** `/change-impact-agent`
-
-**Hands off to:** Test Case Generator (regression cases), Automation Agent (regression suite), Retest Agent (targeted retesting)
-
----
-
-### 17. Test Coverage Agent
-
-> **Role:** Senior Test Coverage Analyst — tracks coverage, detects gaps, and produces coverage reports
-
-**Accepts:**
-- Test cases from Test Case Generator
-- Automation test results
-- Requirements from SRS
-- Risk analysis outputs
-
-**Produces:**
-| Output | Location |
-|--------|----------|
-| Coverage metrics report | `outputs/test-coverage-agent/` |
-| Gap analysis | `outputs/test-coverage-agent/` |
-| Requirements traceability | `outputs/test-coverage-agent/` |
-| Coverage recommendations | `outputs/test-coverage-agent/` |
-
-**Invoke:** `/test-coverage-agent`
-
-**Hands off to:** Test Case Generator (gap filling), QA Architect (strategy update), Knowledge Base Agent (metrics history)
-
----
-
-### 18. Knowledge Base Agent
-
-> **Role:** QA Knowledge Manager — indexes QA artifacts, extracts patterns, and maintains the knowledge base
-
-**Accepts:**
-- All agent outputs from `outputs/` directories
-- Bug reports, test results, coverage data
-- Historical QA data
-
-**Produces:**
-| Output | Location |
-|--------|----------|
-| Pattern analysis | `outputs/knowledge-base-agent/` |
-| Trend reports | `outputs/knowledge-base-agent/` |
-| Lessons learned | `outputs/knowledge-base-agent/` |
-| Knowledge updates to `_sdet/knowledge/` files | `_sdet/knowledge/` |
-
-**Invoke:** `/knowledge-base-agent`
-
-**Hands off to:** QA Architect (strategic insights), All agents (via updated knowledge files)
-
 ---
 
 ## Agent Workflow
@@ -853,41 +622,20 @@ Your Application (URL or source code)
  /repo-analysis-agent --> Architecture Map & Component Inventory
        |
        v
- /qa-architect ---------> Test Strategy & Risk Assessment
-       |
-       v
- /risk-analysis-agent --> Risk Priority Matrix & Heat Maps
-       |
-       v
  /test-scenario-agent --> High-Level Test Scenarios
        |
        v
  /test-case-generator --> Detailed Test Cases
        |
-       +---> /test-data-agent -----> Fixtures, Mocks & Factory Data
-       |
        +---> /automation-agent ----> Playwright E2E Tests
        |
        +---> /api-test-agent ------> Playwright API Tests
-       |
-       +---> /security-test-agent -> OWASP Security Tests
-       |
-       +---> /performance-test-agent -> Load & Performance Tests
-              |
-              v
-       /change-impact-agent ------> Regression Scope Analysis
               |
               v
        /bug-reporter --------------> Structured Bug Reports
               |
               v
        /retest-agent --------------> Verify Fixes, Update Jira, Report
-              |
-              v
-       /test-coverage-agent -------> Coverage Tracking & Gap Detection
-              |
-              v
-       /knowledge-base-agent ------> Patterns, Trends, Lessons Learned
 ```
 
 ### Recommended Order for New Projects
@@ -896,20 +644,12 @@ Your Application (URL or source code)
 2. `/user-stories-agent` — Extract user stories and acceptance criteria
 3. `/srs-agent` — Generate SRS from project documents
 4. `/repo-analysis-agent` — Analyze codebase architecture
-5. `/qa-architect` — Create test strategy and risk assessment
-6. `/risk-analysis-agent` — Dedicated risk scoring per module
-7. `/test-scenario-agent` — Create high-level test scenarios
-8. `/test-case-generator` — Generate detailed test cases
-9. `/test-data-agent` — Generate test data and fixtures
-10. `/automation-agent` — Automate E2E test cases with Playwright
-11. `/api-test-agent` — Write API tests from Swagger/Postman/source code
-12. `/security-test-agent` — Security testing (OWASP Top 10)
-13. `/performance-test-agent` — Load and performance testing
-14. `/change-impact-agent` — Analyze code changes for regression
-15. `/bug-reporter` — Report any bugs found
-16. `/retest-agent` — Verify bug fixes and close the loop
-17. `/test-coverage-agent` — Track coverage and detect gaps
-18. `/knowledge-base-agent` — Update knowledge base with learnings
+5. `/test-scenario-agent` — Create high-level test scenarios
+6. `/test-case-generator` — Generate detailed test cases
+7. `/automation-agent` — Automate E2E test cases with Playwright
+8. `/api-test-agent` — Write API tests from Swagger/Postman/source code
+9. `/bug-reporter` — Report any bugs found
+10. `/retest-agent` — Verify bug fixes and close the loop
 
 ---
 
@@ -1024,7 +764,7 @@ npm run codegen
 
 | Template | Used By |
 |----------|---------|
-| `test-strategy-template.md` | QA Architect |
+| `test-strategy-template.md` | Test Scenario Agent |
 | `test-case-template.md` | Test Case Generator |
 | `bug-report-template.md` | Bug Reporter |
 | `mom-template.md` | MOM Agent |
@@ -1044,7 +784,7 @@ Step-by-step guided workflows:
 
 | Task | Guides Through |
 |------|----------------|
-| `create-test-strategy.md` | Building a test strategy with QA Architect |
+| `create-test-strategy.md` | Building test scenarios with Test Scenario Agent |
 | `generate-test-cases.md` | Generating test cases with Test Case Generator |
 | `write-automation-tests.md` | Writing Playwright tests with Automation Agent |
 | `report-bugs.md` | Reporting bugs with Bug Reporter |
@@ -1086,7 +826,7 @@ The `automation/playwright.config.js` is pre-configured with:
 
 ## Contributing
 
-1. Keep agent definitions in `agents/` as Markdown files
+1. Keep agent definitions in `_sdet/agents/` as YAML files
 2. Keep slash commands in `.claude/commands/` mirroring agent names
 3. All agent outputs go to `outputs/<agent-name>/`
 4. Automation code follows CommonJS (`require/module.exports`), JavaScript ES6+
