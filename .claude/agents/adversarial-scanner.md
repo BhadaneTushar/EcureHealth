@@ -41,7 +41,7 @@ Issues found: N
 2. [HIGH] <Category>: <description>
    ...
 
-Recommendation: [PASS — minor issues only | REVIEW NEEDED — invoke /adversarial-reviewer for full review]
+Recommendation: [PASS — minor issues only | REVIEW NEEDED — needs full review]
 ```
 
 ## Memory

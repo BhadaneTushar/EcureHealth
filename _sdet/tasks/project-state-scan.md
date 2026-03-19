@@ -1,13 +1,13 @@
-# Task: Project State Scan (for /sdet-help)
+# Task: Project State Scan
 
 ## Overview
-Nexus executes this task when `/sdet-help` is invoked. It scans the project to determine current state and recommends the next action.
+This task scans the project to determine current state and recommends the next action.
 
 ## Execution Steps
 
 ### Step 1: Check Project Context
 - Does `project-context.md` exist at the project root?
-  - **If NO** → First recommendation: "Set up project context. Run `/sdet-master` and choose [PC] Project Context."
+  - **If NO** → First recommendation: "Set up project context by creating project-context.md."
   - **If YES** → Read it to understand the project and current phase
 
 ### Step 2: Scan Output Folders
@@ -18,13 +18,13 @@ Check each agent's output folder for existing files:
 | `outputs/mom-agent/` | Recorder (MOM) | Discovery |
 | `outputs/user-stories-agent/` | Narrator (User Stories) | Discovery |
 | `outputs/srs-agent/` | Specifier (SRS) | Discovery |
-| `outputs/qa-architect/` | Planner (Test Strategy) | Planning |
+| `outputs/repo-analysis-agent/` | Scanner (Repo Analysis) | Analysis |
+| `outputs/test-scenario-agent/` | Strategist (Test Scenarios) | Design |
 | `outputs/test-case-generator/` | Scriptor (Test Cases) | Design |
-| `outputs/automation-agent/` | Automator (E2E Tests) | Automation |
-| `outputs/test-data-agent/` | Feeder (Test Data) | Support |
+| `outputs/automation-agent/` | Automator (E2E Tests) | Execution |
+| `outputs/api-test-agent/` | Requester (API Tests) | Execution |
 | `outputs/bug-reporter/` | Catcher (Bug Reports) | Reporting |
 | `outputs/retest-agent/` | Gatekeeper (Retest) | Verification |
-| `outputs/adversarial-reviewer/` | Challenger (Reviews) | Quality Gate |
 
 For each folder:
 - **Empty or missing** → Phase not started
@@ -40,42 +40,42 @@ Based on the scan results, identify:
 Present to the user:
 
 ```markdown
-## 🔮 SDET Project Status
+## SDET Project Status
 
 ### Project: {name from project-context.md}
 
 ### Completed Phases
 | Phase | Agent | Status | Last Output |
 |-------|-------|--------|-------------|
-| Discovery | Recorder (MOM) | ✅ Done | 2026-03-05 |
-| Discovery | Narrator (User Stories) | ✅ Done | 2026-03-05 |
-| Planning | Planner (Test Strategy) | ❌ Not Started | — |
+| Discovery | Recorder (MOM) | Done | 2026-03-05 |
+| Discovery | Narrator (User Stories) | Done | 2026-03-05 |
+| Analysis | Scanner (Repo Analysis) | Not Started | — |
 
 ### Recommended Next Step
-**Invoke `/qa-architect`** — Planner will create a test strategy based on your application code.
-She'll analyze your frontend and backend, assess risks, and produce a prioritized test plan.
+**Invoke `/repo-analysis-agent`** — Scanner will analyze your codebase architecture.
 
 ### Quick Actions
-- `/qa-architect` — Create test strategy (recommended next)
-- `/adversarial-reviewer` — Review existing outputs
-- `/sdet-party` — Discuss strategy with multiple agents
+- `/repo-analysis-agent` — Analyze codebase (recommended next)
+- `/test-scenario-agent` — Create test scenarios
+- `/automation-agent` — Write E2E tests
 ```
 
 ### Step 5: Handle User Questions
-If the user asked a specific question with `/sdet-help`:
+If the user asked a specific question:
 - Answer the question using knowledge of all agents and workflows
 - Provide relevant agent recommendation
-- Example: `/sdet-help I just finished the test cases, what's next?` → Recommend Automator (Automation Agent)
+- Example: "I just finished the test cases, what's next?" → Recommend Automator (Automation Agent)
 
 ## Workflow Order (for recommendations)
 1. Recorder (MOM) → Document meetings
 2. Narrator (User Stories) → Extract stories
 3. Specifier (SRS) → Generate SRS
-4. Planner (QA Architect) → Test strategy
-5. Scriptor (Test Cases) → Manual test cases
-6. Automator (Automation) → E2E tests
-7. Feeder (Test Data) → Fixtures and data
-8. Catcher (Bug Reporter) → Bug reports
-9. Gatekeeper (Retest) → Verify fixes
+4. Scanner (Repo Analysis) → Analyze codebase
+5. Strategist (Test Scenarios) → Create test scenarios
+6. Scriptor (Test Cases) → Manual test cases
+7. Automator (Automation) → E2E tests
+8. Requester (API Tests) → API tests
+9. Catcher (Bug Reporter) → Bug reports
+10. Gatekeeper (Retest) → Verify fixes
 
-**Note:** Not all phases are required. Users can skip Discovery (MOM/Stories/SRS) if they already have requirements. The minimum path is: QA Architect → Test Cases → Automation.
+**Note:** Not all phases are required. Users can skip Discovery (MOM/Stories/SRS) if they already have requirements. The minimum path is: Test Scenarios → Test Cases → Automation.

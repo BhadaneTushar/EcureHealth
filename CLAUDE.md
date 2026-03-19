@@ -23,9 +23,9 @@
 ## Agent System (`_sdet/`)
 - `_sdet/agents/` — 10 YAML agent definitions (source of truth)
 - `_sdet/knowledge/` — 11 MD knowledge files (one per agent + shared.md)
-- `_sdet/workflows/` — 7 workflow packages (workflow.yaml + instructions.md + checklist.md)
-- `_sdet/teams/` — 7 team configs for party mode
-- `_sdet/tasks/` — 3 task files (adversarial-review, project-state-scan, scale-check)
+- `_sdet/workflows/` — 6 workflow packages (workflow.yaml + instructions.md + checklist.md)
+- `_sdet/teams/` — 5 team configs for party mode
+- `_sdet/tasks/` — 2 task files (project-state-scan, scale-check)
 - `_sdet/config/` — sdet-config.yaml + scale-profiles.yaml
 - `_sdet/data/` — templates, checklists, project-context template
 - `_sdet/skills/` — skill-manifest.yaml (internal mapping)

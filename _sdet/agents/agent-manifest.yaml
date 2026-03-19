@@ -4,19 +4,9 @@
 manifest:
   version: "3.0.0"
   module: "sdet"
-  total_agents: 20
+  total_agents: 10
 
 agents:
-  # === ORCHESTRATOR ===
-  - id: "sdet-master"
-    name: "Nexus"
-    icon: "🔮"
-    title: "SDET Master & Workflow Orchestrator"
-    file: "_sdet/agents/sdet-master.yaml"
-    command: "/sdet-master"
-    type: "orchestrator"
-    description: "Routes users to the right agent, provides guidance, manages party mode"
-
   # === DISCOVERY AGENTS ===
   - id: "mom-agent"
     name: "Recorder"
@@ -45,7 +35,7 @@ agents:
     type: "discovery"
     description: "Generates IEEE 830 SRS documents from project materials"
 
-  # === ANALYSIS AGENTS ===
+  # === ANALYSIS AGENT ===
   - id: "repo-analysis-agent"
     name: "Scanner"
     icon: "🔬"
@@ -54,34 +44,6 @@ agents:
     command: "/repo-analysis-agent"
     type: "analysis"
     description: "Analyzes frontend and backend source code architecture, components, and testability"
-
-  - id: "risk-analysis-agent"
-    name: "Sentinel"
-    icon: "🛡️"
-    title: "Senior Risk Assessment Engineer"
-    file: "_sdet/agents/risk-analysis-agent.yaml"
-    command: "/risk-analysis-agent"
-    type: "analysis"
-    description: "Dedicated risk scoring per module with risk priority numbers and heat maps"
-
-  - id: "change-impact-agent"
-    name: "Tracker"
-    icon: "🔍"
-    title: "Senior Regression Analyst"
-    file: "_sdet/agents/change-impact-agent.yaml"
-    command: "/change-impact-agent"
-    type: "analysis"
-    description: "Analyzes code changes to identify regression scope, affected modules, and impacted tests"
-
-  # === PLANNING AGENT ===
-  - id: "qa-architect"
-    name: "Planner"
-    icon: "🏛️"
-    title: "Senior QA Architect"
-    file: "_sdet/agents/qa-architect.yaml"
-    command: "/qa-architect"
-    type: "planning"
-    description: "Creates test strategies, risk assessments, and coverage plans"
 
   # === DESIGN AGENTS ===
   - id: "test-scenario-agent"
@@ -121,35 +83,7 @@ agents:
     type: "execution"
     description: "Writes Playwright API tests from Swagger, Postman, source code, or manual specs"
 
-  - id: "security-test-agent"
-    name: "Guardian"
-    icon: "🔐"
-    title: "Senior Security Test Engineer"
-    file: "_sdet/agents/security-test-agent.yaml"
-    command: "/security-test-agent"
-    type: "execution"
-    description: "Tests authentication, authorization, input validation, and OWASP Top 10 coverage"
-
-  - id: "performance-test-agent"
-    name: "Benchmark"
-    icon: "⚡"
-    title: "Senior Performance Test Engineer"
-    file: "_sdet/agents/performance-test-agent.yaml"
-    command: "/performance-test-agent"
-    type: "execution"
-    description: "Designs load tests, defines SLAs, identifies bottlenecks, and creates benchmarks"
-
-  # === SUPPORT AGENTS ===
-  - id: "test-data-agent"
-    name: "Feeder"
-    icon: "🧪"
-    title: "Test Data Engineer"
-    file: "_sdet/agents/test-data-agent.yaml"
-    command: "/test-data-agent"
-    type: "support"
-    description: "Generates test data, fixtures, mocks, and factory functions"
-
-  # === REPORTING AGENTS ===
+  # === REPORTING AGENT ===
   - id: "bug-reporter"
     name: "Catcher"
     icon: "🐛"
@@ -158,15 +92,6 @@ agents:
     command: "/bug-reporter"
     type: "reporting"
     description: "Creates structured, actionable bug reports with root cause analysis"
-
-  - id: "test-coverage-agent"
-    name: "Auditor"
-    icon: "📊"
-    title: "Senior Test Coverage Analyst"
-    file: "_sdet/agents/test-coverage-agent.yaml"
-    command: "/test-coverage-agent"
-    type: "reporting"
-    description: "Tracks test coverage, detects gaps, calculates metrics, and produces coverage reports"
 
   # === VERIFICATION AGENT ===
   - id: "retest-agent"
@@ -178,46 +103,18 @@ agents:
     type: "verification"
     description: "Validates bug fixes via Jira, deployment checks, and browser retesting"
 
-  # === KNOWLEDGE AGENT ===
-  - id: "knowledge-base-agent"
-    name: "Librarian"
-    icon: "📚"
-    title: "QA Knowledge Manager"
-    file: "_sdet/agents/knowledge-base-agent.yaml"
-    command: "/knowledge-base-agent"
-    type: "knowledge"
-    description: "Indexes QA artifacts, extracts patterns, and maintains the knowledge base"
-
-  # === QUALITY GATE AGENT ===
-  - id: "adversarial-reviewer"
-    name: "Challenger"
-    icon: "😈"
-    title: "QA Devil's Advocate"
-    file: "_sdet/agents/adversarial-reviewer.yaml"
-    command: "/adversarial-reviewer"
-    type: "quality-gate"
-    description: "Reviews agent outputs critically — must find 3-10 issues per review"
-
 # Workflow order (recommended sequence for new projects)
 workflow_order:
   - mom-agent              # 1. Document meetings
   - user-stories-agent     # 2. Extract user stories
   - srs-agent              # 3. Generate SRS
   - repo-analysis-agent    # 4. Analyze codebase architecture
-  - qa-architect           # 5. Create test strategy
-  - risk-analysis-agent    # 6. Dedicated risk scoring per module
-  - test-scenario-agent    # 7. Create high-level test scenarios
-  - test-case-generator    # 8. Generate detailed test cases
-  - test-data-agent        # 9. Generate test data
-  - automation-agent       # 10. Write E2E tests
-  - api-test-agent         # 11. Write API tests
-  - security-test-agent    # 12. Security testing
-  - performance-test-agent # 13. Performance testing
-  - change-impact-agent    # 14. Analyze code changes for regression
-  - bug-reporter           # 15. Report bugs
-  - retest-agent           # 16. Verify fixes
-  - test-coverage-agent    # 17. Track coverage and detect gaps
-  - knowledge-base-agent   # 18. Update knowledge base
+  - test-scenario-agent    # 5. Create high-level test scenarios
+  - test-case-generator    # 6. Generate detailed test cases
+  - automation-agent       # 7. Write E2E tests
+  - api-test-agent         # 8. Write API tests
+  - bug-reporter           # 9. Report bugs
+  - retest-agent           # 10. Verify fixes
 
 # Agent categories
 categories:
@@ -225,32 +122,17 @@ categories:
     agents: ["mom-agent", "user-stories-agent", "srs-agent"]
     description: "Requirements discovery and documentation"
   analysis:
-    agents: ["repo-analysis-agent", "risk-analysis-agent", "change-impact-agent"]
-    description: "Code analysis, risk assessment, and change impact"
-  planning:
-    agents: ["qa-architect"]
-    description: "Test strategy and risk planning"
+    agents: ["repo-analysis-agent"]
+    description: "Code analysis and architecture review"
   design:
     agents: ["test-scenario-agent", "test-case-generator"]
     description: "Test scenario and test case design"
   execution:
-    agents: ["automation-agent", "api-test-agent", "security-test-agent", "performance-test-agent"]
-    description: "Test automation, API, security, and performance execution"
-  support:
-    agents: ["test-data-agent"]
-    description: "Test data and fixture generation"
+    agents: ["automation-agent", "api-test-agent"]
+    description: "Test automation and API test execution"
   reporting:
-    agents: ["bug-reporter", "test-coverage-agent"]
-    description: "Bug reporting and coverage analysis"
+    agents: ["bug-reporter"]
+    description: "Bug reporting and defect tracking"
   verification:
     agents: ["retest-agent"]
     description: "Fix verification and release gating"
-  knowledge:
-    agents: ["knowledge-base-agent"]
-    description: "Historical patterns and QA knowledge management"
-  quality-gate:
-    agents: ["adversarial-reviewer"]
-    description: "Adversarial review and quality enforcement"
-  orchestrator:
-    agents: ["sdet-master"]
-    description: "System orchestration and user guidance"
