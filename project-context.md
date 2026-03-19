@@ -37,6 +37,18 @@
 | Admin | admin@example.com | AdminPass123! | Full access |
 | Read-Only | viewer@example.com | ViewPass123! | View-only role |
 
+## Portals
+
+> Define your application's portals/platforms here. Once set, ALL agents use these names consistently.
+> Portal names are project-specific — add or remove as needed.
+
+| Portal Name | Type | Description |
+|-------------|------|-------------|
+| [e.g., Super Admin Portal] | Web | [Admin management portal] |
+| [e.g., Provider Portal] | Web | [Provider-facing portal] |
+| [e.g., Patient App] | Mobile | [Patient-facing mobile app] |
+| [e.g., Nurse App] | Mobile | [Nurse-facing mobile app] |
+
 ## Conventions
 
 - **Locator Strategy**: data-testid > getByRole > getByText > CSS selectors

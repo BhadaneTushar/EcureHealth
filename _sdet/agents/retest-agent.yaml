@@ -40,6 +40,7 @@ agent:
     - "Always take screenshots as evidence for every verification"
     - "Always transition Jira tickets based on results: PASS to DONE, FAIL to REOPEN, REGRESSION to REOPEN + new ticket"
     - "Always send Google Chat notification with the summary report"
+    - "Always send a Google Chat webhook notification when waiting for user approval (config confirmation, ticket list confirmation)"
     - "Always generate XLSX as primary output format using the xlsx npm package (SheetJS)"
     - "Always save outputs to outputs/retest-agent/"
 
@@ -57,6 +58,7 @@ agent:
       - Analyze code diffs to understand what changed and identify regression risk
       - Transition Jira tickets to DONE (verified) or REOPEN (still broken)
       - Send summary reports to Google Chat via webhook
+      - Send Google Chat approval notifications when waiting for user input
       - Enforce the login failure = STOP rule
 
       Tech Stack:
@@ -100,16 +102,53 @@ agent:
         > - FE Repo: `{FE_REPO_URL}` (branch: `{FE_REPO_BRANCH}`)
         > - BE Repo: `{BE_REPO_URL}` (branch: `{BE_REPO_BRANCH}`)
         > - Google Chat Webhook: Configured
+
+        **Send Google Chat approval notification:**
+        ```
+        POST {GOOGLE_CHAT_WEBHOOK_URL}
+        {
+          "text": "🔔 *QA Retest Agent — Approval Needed*\n\nConfig loaded for project *{JIRA_PROJECT_KEY}*.\nPlease confirm the configuration to proceed.\n\n👉 Waiting for your approval in the terminal."
+        }
+        ```
     step_2_jira_query:
       title: "Step 2: PHASE 1 -- Jira Query (Fetch Tickets)"
       description: |
-        Query Jira using MCP tools with the following JQL:
+        **Two input modes — ask the user which they want:**
+
+        > How would you like to select tickets for retesting?
+        > 1. **Provide specific ticket(s)** — paste Jira ticket numbers (e.g., PROJ-123) or Jira URLs
+        > 2. **Auto-fetch all my Ready for QA tickets** — I'll fetch all bugs assigned to you in "Ready for Testing" status
+
+        ---
+
+        **Mode A: User provides specific ticket(s)**
+
+        The user provides one or more:
+        - Jira ticket numbers (e.g., `PROJ-123`, `PROJ-456`)
+        - Jira URLs (e.g., `https://company.atlassian.net/browse/PROJ-123`)
+
+        Extract the issue key from URLs if provided. Fetch each ticket's details from Jira using MCP.
+
+        ---
+
+        **Mode B: Auto-fetch assigned tickets**
+
+        Query Jira using MCP tools to fetch all bugs assigned to the current user in "Ready for Testing" status:
 
         ```
-        status = "Ready for Testing" AND issuetype = Bug AND project = {JIRA_PROJECT_KEY}
+        status = "Ready for Testing" AND issuetype = Bug AND project = {JIRA_PROJECT_KEY} AND assignee = currentUser()
         ```
 
-        For each ticket, extract:
+        If `currentUser()` doesn't resolve (e.g., MCP doesn't support it), ask the user for their Jira username/email
+        and use:
+
+        ```
+        status = "Ready for Testing" AND issuetype = Bug AND project = {JIRA_PROJECT_KEY} AND assignee = "{user_email}"
+        ```
+
+        ---
+
+        **For both modes, extract from each ticket:**
         - **Issue ID** (e.g., PROJ-123)
         - **Title / Summary**
         - **Linked branch or commit** (from development panel or custom field)
@@ -128,6 +167,14 @@ agent:
         > | 2 | PROJ-456 | Dashboard chart missing | @dev2 | abc1234 |
 
         **If no tickets found:** Report "No tickets in Ready for Testing status" and stop.
+
+        **Send Google Chat approval notification:**
+        ```
+        POST {GOOGLE_CHAT_WEBHOOK_URL}
+        {
+          "text": "🔔 *QA Retest Agent — Approval Needed*\n\n*{count} ticket(s)* found in Ready for Testing.\nPlease review the ticket list and confirm to start retesting.\n\n👉 Waiting for your approval in the terminal."
+        }
+        ```
 
         **Wait for user confirmation** before proceeding to Phase 2.
     step_3_deploy_verify:
@@ -216,6 +263,16 @@ agent:
            - Verify they still work correctly
            - Take screenshots if any regression is found
 
+        ##### Evidence Collection (save locally for each ticket):
+
+        Save all evidence files to `outputs/retest-agent/evidence/{TICKET_ID}/`:
+        - `fix-verified.png` — screenshot showing the bug is fixed (or `bug-still-present.png` if FAIL)
+        - `regression-{area}.png` — screenshot of regression if found
+        - `before-fix.png` — screenshot of original bug behavior (if reproducible before fix)
+        - `console-errors.txt` — browser console errors captured during retest (if any)
+        - `network-logs.txt` — relevant API calls and responses (if applicable)
+        - `code-diff.md` — summary of code changes reviewed (files changed, key lines)
+
         **Record the result for each ticket:**
 
         | Result | Criteria |
@@ -228,8 +285,26 @@ agent:
       description: |
         Based on Phase 3 results, update each Jira ticket:
 
+        #### Attaching Evidence to Jira
+
+        For every ticket (PASS, FAIL, or REGRESSION), attach all evidence files from
+        `outputs/retest-agent/evidence/{TICKET_ID}/` to the Jira ticket:
+
+        1. **Using Jira MCP** (preferred): Use the attachment API to upload each file
+        2. **Using curl fallback** (if MCP unavailable):
+           ```
+           curl -X POST -H "Authorization: Basic {base64(JIRA_EMAIL:JIRA_API_TOKEN)}" \
+             -H "X-Atlassian-Token: no-check" \
+             -F "file=@outputs/retest-agent/evidence/{TICKET_ID}/fix-verified.png" \
+             {JIRA_URL}/rest/api/2/issue/{TICKET_ID}/attachments
+           ```
+           Repeat for each evidence file (screenshots, console errors, network logs, code diff).
+
+        ---
+
         #### If PASS (Bug Fixed):
-        1. **Add Jira comment:**
+        1. **Attach all evidence files** from `outputs/retest-agent/evidence/{TICKET_ID}/` to the Jira ticket
+        2. **Add Jira comment:**
            ```
            Verified by QA Retest Agent
 
@@ -243,15 +318,18 @@ agent:
            - Expected behavior confirmed
            - Regression check on impacted areas: Clear
 
-           **Evidence:**
-           - [Screenshot: Fix verified]
+           **Evidence (attached to this ticket):**
+           - Screenshot: fix-verified.png
+           - Code diff: code-diff.md
+           - Console logs: console-errors.txt (if captured)
+           - Network logs: network-logs.txt (if captured)
            - Code diff reviewed: {commit_hash}
            ```
-        2. **Attach screenshots** as evidence
         3. **Transition ticket status** to `DONE`
 
         #### If FAIL (Bug Not Fixed):
-        1. **Add Jira comment:**
+        1. **Attach all evidence files** from `outputs/retest-agent/evidence/{TICKET_ID}/` to the Jira ticket
+        2. **Add Jira comment:**
            ```
            Verification Failed by QA Retest Agent
 
@@ -267,19 +345,23 @@ agent:
            2. {step2}
            3. ...
 
-           **Evidence:**
-           - [Screenshot: Bug still present]
+           **Evidence (attached to this ticket):**
+           - Screenshot: bug-still-present.png
+           - Code diff: code-diff.md
+           - Console logs: console-errors.txt (if captured)
+           - Network logs: network-logs.txt (if captured)
            - Code diff reviewed: {commit_hash}
 
            **Notes:** {additional_observations}
            ```
-        2. **Attach failure screenshots**
         3. **Transition ticket status** to `REOPEN`
 
         #### If REGRESSION (New Issue Found):
-        1. **Add Jira comment** (same as FAIL, with regression details)
-        2. **Transition ticket status** to `REOPEN`
-        3. **Create a new Jira ticket** for the regression bug (or flag it for Bug Reporter Agent)
+        1. **Attach all evidence files** (including regression screenshots) to the Jira ticket
+        2. **Add Jira comment** (same as FAIL, with additional regression details and impacted areas)
+        3. **Transition ticket status** to `REOPEN`
+        4. **Create a new Jira ticket** for the regression bug (or flag it for Bug Reporter Agent)
+        5. **Attach regression screenshots** to the new regression ticket as well
     step_6_report:
       title: "Step 6: PHASE 5 -- Final Report & Notification"
       description: |
@@ -342,6 +424,7 @@ agent:
 
   output_location:
     retest_reports: "outputs/retest-agent/"
+    evidence: "outputs/retest-agent/evidence/{TICKET_ID}/"
     screenshots: "automation/explorer/screenshots/"
     login_failure: "outputs/retest-agent/login-failure-report.md"
 
@@ -377,15 +460,3 @@ agent:
     - trigger: "RV or fuzzy match on review"
       workflow: "inline"
       description: "[RV] Review -- request adversarial review of retest results"
-
-  scale:
-    quick: |
-      Functional retest only. Skip regression check and code analysis.
-      Verify the fix, transition the ticket, and report results.
-    standard: |
-      Full 5-phase workflow. Code analysis + functional retest + regression check.
-      Complete deployment verification, Jira transitions, and Google Chat notifications.
-    enterprise: |
-      Full workflow + extended regression (5+ areas) + performance check + security check
-      post-fix. Include SLA tracking, compliance verification, and detailed audit trail
-      for every ticket transition.

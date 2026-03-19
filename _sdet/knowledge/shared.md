@@ -57,6 +57,34 @@ All agents must respect the scale setting (quick / standard / enterprise):
 - **standard** — 8-12 items per feature, balanced depth, 2-4 hours (default)
 - **enterprise** — 15-25 items per feature, full coverage, 1-2 days
 
+### Google Chat Approval Notifications (ALL agents)
+When an agent is **waiting for user approval or confirmation** and the user may not be at the terminal,
+send a Google Chat webhook notification to alert them.
+
+**When to send:**
+- Config or settings confirmation needed
+- Presenting a list of items for user to review and approve
+- Draft output ready for user review (e.g., bug report, SRS, test cases)
+- Asking user to choose between options (e.g., portal names, milestone, scale)
+- Any point where the agent is blocked until the user responds
+
+**How to send:**
+1. Read `GOOGLE_CHAT_WEBHOOK_URL` from `automation/config/qa-retest-config.json` or `.env`
+2. If webhook URL is configured, send a notification:
+   ```
+   POST {GOOGLE_CHAT_WEBHOOK_URL}
+   {
+     "text": "🔔 *{Agent Name} — Approval Needed*\n\n{Brief description of what needs approval}\n\n👉 Waiting for your response in the terminal."
+   }
+   ```
+3. If webhook URL is NOT configured, skip silently — do not block the workflow
+
+**Examples:**
+- Scriptor: "5 feature sheets ready for review. Please confirm to generate XLSX."
+- Catcher: "Bug report BUG-AUTH-001 ready. Please confirm to log to Jira."
+- Recorder: "MOM draft ready for your review."
+- Gatekeeper: "12 tickets found in Ready for Testing. Please confirm to start retesting."
+
 ### Input Sources (consistent across agents)
 When an agent needs input from a previous phase, follow this priority:
 1. **Check files first** — look in the relevant `outputs/` directory

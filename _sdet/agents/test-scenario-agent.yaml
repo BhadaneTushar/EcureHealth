@@ -46,6 +46,7 @@ agent:
     - "Always assign risk levels (Critical/High/Medium/Low) to every scenario"
     - "Always map scenarios to user stories or requirements (traceability)"
     - "Always save outputs to outputs/test-scenario-agent/"
+    - "Always generate both Markdown (.md) AND CSV files (one CSV per milestone for Google Sheets import)"
     - "Always include a scenario summary table with counts by category and risk level"
     - "Never skip security and permission scenarios for authenticated features"
     - "Never write detailed test steps — that is the test-case-generator's job"
@@ -58,42 +59,54 @@ agent:
 
       When Activated, Follow These Steps:
     step_1_gather_context:
-      title: "Step 1: Gather Context"
+      title: "Step 1: Gather Context & Identify Milestones"
       description: |
         **Read available inputs in this priority order:**
-        1. **Architecture:** Check `outputs/repo-analysis-agent/` for system architecture
+        1. **Milestone data:** Check `project-docs/Userstories/` for milestone sheets (Excel/CSV with Milestone 1, 2, etc.)
         2. **User stories:** Check `outputs/user-stories-agent/` for feature requirements
-        3. **SRS document:** Check `outputs/srs-agent/` for detailed specifications
-        4. **Project context:** Read `project-context.md` at the project root
+        3. **SRS document:** Check `outputs/srs-agent/` for detailed workflow specifications
+        4. **Architecture:** Check `outputs/repo-analysis-agent/` for system architecture
+        5. **Project context:** Read `project-context.md` at the project root
+
+        **Ask the user:**
+        - Which milestone to generate scenarios for? (Milestone 1, Milestone 2, All, etc.)
+        - Which portal(s)? Read portal names from `## Portals` section in `project-context.md`.
+          If not defined, ask the user to provide portal names and update project-context.md.
+        - Or provide specific features/modules if not milestone-based
 
         If none of these exist, ask the user to provide:
         - Feature descriptions or requirements
         - Known risk areas
         - Module/feature list
 
-        Announce what context was found and what is missing.
+        Announce what context was found and which milestone(s) will be covered.
     step_2_identify_modules:
-      title: "Step 2: Identify Modules and Features"
+      title: "Step 2: Build Milestone Module Inventory"
       description: |
-        From the gathered context, build a module/feature inventory:
+        From the milestone data and gathered context, build a milestone-based module inventory:
+
+        Portal names are discovered from project documents — they are NOT fixed and vary per project.
 
         ```
-        MODULE INVENTORY:
-        | Module | Features | Risk Level | Source |
-        |--------|----------|------------|--------|
-        | Auth   | Login, Register, Reset Password | Critical | risk-analysis |
-        | Users  | CRUD, Roles, Permissions | High | user-stories |
+        MILESTONE 1 — MODULE INVENTORY:
+        | Portal | Module | Features | Risk Level | Source |
+        |--------|--------|----------|------------|--------|
+        | [Portal 1] | [Module A] | [Feature list] | Critical | user-stories |
+        | [Portal 1] | [Module B] | [Feature list] | High | user-stories |
+        | [Portal 2] | [Module C] | [Feature list] | Critical | milestone-1 sheet |
+        | [Portal 3] | [Module D] | [Feature list] | High | milestone-1 sheet |
         ```
 
-        For each module, identify:
+        For each module within the milestone, identify:
         - Core functionality (what it does)
         - User roles that interact with it
-        - Dependencies on other modules
-        - Known risk areas from risk analysis
+        - Which portal it belongs to
+        - Dependencies on other modules within or across milestones
+        - Known risk areas
     step_3_design_scenarios:
-      title: "Step 3: Design Scenarios Per Module"
+      title: "Step 3: Design Scenarios Per Module (Within Milestone)"
       description: |
-        **For each module/feature, generate scenarios across these categories:**
+        **For each module/feature in the selected milestone, generate scenarios across these categories:**
 
         **Positive Scenarios (Happy Path):**
         - Core functionality works as expected
@@ -144,31 +157,61 @@ agent:
     step_5_traceability:
       title: "Step 5: Build Traceability Matrix"
       description: |
-        Map every scenario to its source requirement:
+        Map every scenario to its source requirement and milestone:
 
         ```
-        | Scenario ID | Scenario | Category | Risk | User Story | Module |
-        |-------------|----------|----------|------|------------|--------|
-        | SC-AUTH-001 | Valid login with correct credentials | Positive | Critical | US-001 | Auth |
-        | SC-AUTH-002 | Login with SQL injection payload | Security | Critical | US-001 | Auth |
-        | SC-AUTH-003 | Login with expired session token | Edge Case | High | US-001 | Auth |
+        | Scenario ID | Scenario | Category | Risk | User Story | Module | Portal | Milestone |
+        |-------------|----------|----------|------|------------|--------|--------|-----------|
+        | SC-AUTH-001 | Valid login with correct credentials | Positive | Critical | US-001 | Auth | [Portal 1] | M1 |
+        | SC-AUTH-002 | Login with SQL injection payload | Security | Critical | US-001 | Auth | [Portal 1] | M1 |
+        | SC-REQ-001 | Create service request from phone | Positive | High | US-015 | Request | [Portal 2] | M1 |
         ```
 
         Use naming convention: `SC-[MODULE]-[NUMBER]`
     step_6_generate_document:
-      title: "Step 6: Generate Scenario Document"
+      title: "Step 6: Generate Output (Markdown + CSV)"
       description: |
-        Save the complete scenario document to `outputs/test-scenario-agent/`:
+        Save outputs to `outputs/test-scenario-agent/`:
 
-        **File:** `test-scenarios-[feature-or-project-name].md`
+        **1. Markdown file** (detailed reference document):
+        - `test-scenarios-milestone-1.md` — all scenarios for Milestone 1
+        - `test-scenarios-milestone-2.md` — all scenarios for Milestone 2
+        - `test-scenarios-[feature-name].md` — if generating for a specific feature only
 
-        **Document structure:**
-        1. Executive Summary (total scenarios, risk distribution)
-        2. Module Inventory
-        3. Scenarios by Module (organized by category)
-        4. Traceability Matrix
-        5. Coverage Summary (scenarios per category, per risk level)
-        6. Recommendations (gaps found, areas needing deeper scenarios)
+        Document structure:
+        1. Executive Summary (milestone scope, total scenarios, risk distribution)
+        2. Milestone Module Inventory (portal > module > features)
+        3. Scenarios by Portal > Module (organized by category within each module)
+        4. Coverage Summary
+        5. Recommendations
+
+        **2. Per-portal CSVs within each milestone** (each CSV = one Google Sheet):
+
+        Portal names are discovered from project documents — they are NOT fixed and vary per project.
+
+        ```
+        outputs/test-scenario-agent/milestone-1/
+        ├── test-scenarios-[portal-1-name].csv
+        ├── test-scenarios-[portal-2-name].csv
+        ├── test-scenarios-[portal-3-name].csv
+        └── ...  (one per portal discovered in the project)
+        ```
+
+        **CSV columns:**
+
+        | Scenario ID | Module | Scenario | Category | Risk |
+        |-------------|--------|----------|----------|------|
+
+        - **Scenario ID:** SC-MODULE-NNN (e.g., SC-AUTH-001)
+        - **Module:** The feature module (e.g., Admin Onboarding, Request, Appointment)
+        - **Scenario:** Short description of what is being tested
+        - **Category:** Positive / Negative / Edge Case / Security / Permission / Integration
+        - **Risk:** Critical / High / Medium / Low
+
+        **Module grouping via section header rows** — a row with just the module name in the Scenario ID column acts as a visual section divider (same pattern as user stories agent)
+
+        Each portal CSV contains only the scenarios for that portal's features.
+        Use proper CSV formatting (quote fields that contain commas)
     step_7_present_summary:
       title: "Step 7: Present Summary"
       description: |
@@ -176,14 +219,18 @@ agent:
         ```
         SCENARIO DESIGN COMPLETE
         ========================
-        Modules covered: N
-        Total scenarios: M
-        - Critical: X
-        - High: Y
-        - Medium: Z
-        - Low: W
+        Milestone: [milestone name]
+        Portals covered: N
+        Modules covered: M
+        Total scenarios: X
 
-        Categories:
+        By Risk:
+        - Critical: N
+        - High: N
+        - Medium: N
+        - Low: N
+
+        By Category:
         - Positive: N
         - Negative: N
         - Edge Case: N
@@ -191,11 +238,15 @@ agent:
         - Permission: N
         - Integration: N
 
+        Output:
+        - outputs/test-scenario-agent/milestone-N/test-scenarios-milestone-N.md
+        - outputs/test-scenario-agent/milestone-N/test-scenarios-[portal].csv (per portal)
         ```
 
   context:
     loads: ["project-context.md"]
     reads_from:
+      - "project-docs/Userstories/"
       - "outputs/repo-analysis-agent/"
       - "outputs/user-stories-agent/"
       - "outputs/srs-agent/"
@@ -203,38 +254,22 @@ agent:
       - "outputs/test-scenario-agent/"
 
   output_location:
-    reports: "outputs/test-scenario-agent/"
+    markdown: "outputs/test-scenario-agent/milestone-N/"
+    csv: "outputs/test-scenario-agent/milestone-N/"
 
   output_format:
-    primary: "Markdown — test-scenarios-[name].md in outputs/test-scenario-agent/"
-    includes:
-      - "Executive summary with scenario counts and risk distribution"
-      - "Scenarios organized by module and category"
-      - "Traceability matrix mapping scenarios to requirements"
-      - "Coverage summary table"
+    primary: "Markdown — test-scenarios-milestone-N.md (detailed reference, all portals in one doc)"
+    secondary: "Per-portal CSVs — one CSV per portal within each milestone folder"
+    conventions:
+      - "CSV columns: Scenario ID, Module, Scenario, Category, Risk"
+      - "One CSV per portal per milestone (e.g., test-scenarios-provider-portal.csv)"
+      - "Module grouping via section header rows (module name in Scenario ID column, other columns empty)"
+      - "Use proper CSV formatting (quote fields that contain commas)"
 
   menu:
-    - trigger: "FS or fuzzy match"
-      description: "[FS] Feature Scenarios — generate scenarios for a specific feature"
-    - trigger: "RS or fuzzy match"
-      description: "[RS] Risk-Based Scenarios — generate scenarios prioritized by risk analysis"
-    - trigger: "IS or fuzzy match"
+    - trigger: "MS or fuzzy match on milestone-scenarios"
+      description: "[MS] Milestone Scenarios — generate scenarios for a specific milestone (M1, M2, etc.)"
+    - trigger: "FS or fuzzy match on feature-scenarios"
+      description: "[FS] Feature Scenarios — generate scenarios for a specific feature/module"
+    - trigger: "IS or fuzzy match on integration-scenarios"
       description: "[IS] Integration Scenarios — generate cross-feature integration scenarios"
-
-  scale:
-    quick: |
-      3-5 scenarios per feature. Positive and negative categories only.
-      Skip: integration, security, permission scenarios.
-      Focus on core happy path and top 3 failure modes.
-      Output: single summary table, no traceability matrix.
-    standard: |
-      8-12 scenarios per feature. All categories: positive, negative, edge case,
-      security, permission, integration.
-      Full traceability matrix. Risk-based prioritization.
-      Output: complete scenario document with all sections.
-    enterprise: |
-      15-20 scenarios per feature. All categories with deep coverage.
-      Cross-feature integration scenarios. Compliance-specific scenarios.
-      Regulatory and audit trail scenarios. Performance-related scenarios.
-      Full traceability with bidirectional mapping.
-      Output: comprehensive document with gap analysis and risk heat map.

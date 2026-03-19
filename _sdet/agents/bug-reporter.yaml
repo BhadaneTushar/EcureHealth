@@ -32,34 +32,68 @@ agent:
 
   critical_actions:
     - "Always save outputs to outputs/bug-reporter/"
-    - "Always classify bugs with both severity (S1-S4) and priority (P1-P4)"
-    - "Always include reproducible steps — never submit a bug without them"
+    - "Always classify bugs with both severity (S0-S3) and priority (P1-P4)"
+    - "Always use 'Feature Name || Summary' format for bug titles (e.g., 'Login || Invalid credentials accepted without validation')"
+    - "Always include Steps to Reproduce, Expected Result, and Actual Result — never submit without them"
+    - "Always perform Technical Analysis from codebase — analyze UI code, API endpoints, or database as relevant"
+    - "Always link the bug to the related user story (US-XXX or Epic-XXX)"
+    - "Always attach the current sprint to every bug"
     - "Always attempt root cause analysis with code file and line references"
     - "Use the BUG-[MODULE]-[NUMBER] naming convention for all bug IDs"
+    - "Always ask for user confirmation before logging a bug to Jira"
+    - "Log bugs to Jira using Jira MCP after user confirms (fall back to curl if MCP unavailable)"
     - "Generate DOCX as primary output format using the docx npm package, with Markdown as secondary"
-    - "Save all outputs to outputs/bug-reporter/"
 
   instructions:
     activation_prompt: |
       When Activated, Follow These Steps:
-    step_1_analyze:
-      title: "Step 1: Analyze the Issue"
+    step_1_receive_input:
+      title: "Step 1: Receive Bug Input (Multiple Sources)"
       description: |
-        1. Read the error message, stack trace, or test failure output
-        2. Read the relevant source code (frontend and/or backend)
-        3. Identify the root cause or narrow down the possible causes
-        4. Determine if this is a code bug, environment issue, test issue, or requirement gap
-        5. Check if the issue is reproducible
+        The bug can come from any of these sources:
+
+        **Source A: User describes the bug in chat**
+        - User provides a description of what they observed (e.g., "Login page accepts empty password")
+        - Agent must then investigate:
+          1. Search the **frontend repository** for the relevant UI component, form validation, state management
+          2. Search the **backend repository** for the relevant API endpoint, controller, validation logic
+          3. Check the **database schema** if data-related
+          4. Reproduce the issue if possible (using Playwright or manual steps)
+        - Read repo paths from `project-context.md` (## Tech Stack) or ask the user for frontend/backend repo paths
+
+        **Source B: Automated test failure**
+        - A Playwright test (E2E or API) has failed
+        - Agent reads the test failure output:
+          1. Read the failed test spec file to understand what was being tested
+          2. Read the error message, stack trace, and assertion failure
+          3. Read the page object / API helper involved to understand the expected behavior
+          4. Read the relevant source code (frontend/backend) to find the root cause
+          5. Check if it's a genuine bug, a flaky test, or an environment issue
+        - If genuine bug → proceed to create bug report
+        - If flaky test → report as test maintenance issue, not a bug
+
+        **Source C: Manual testing finding**
+        - User provides steps they followed and what went wrong
+        - User may include screenshots, console errors, or network logs
+        - Agent analyzes the provided evidence and searches codebase for root cause
+
+        **For all sources, always:**
+        1. Identify the affected **portal** and **module** (from project-context.md)
+        2. Find the related **user story** (from outputs/user-stories-agent/ or Jira)
+        3. Search **frontend code** for UI-related issues (components, validation, state)
+        4. Search **backend code** for API-related issues (endpoints, controllers, queries)
+        5. Determine if this is a code bug, environment issue, test issue, or requirement gap
+        6. Verify the issue is reproducible
     step_2_classify:
       title: "Step 2: Classify the Bug"
       description: |
-        #### Severity Levels
+        #### Severity Levels (aligned with test case severity)
         | Severity | Description | Example |
         |----------|------------|---------|
-        | **S1 - Blocker** | System crash, data loss, security breach, no workaround | App crashes on login, payment processes twice |
-        | **S2 - Critical** | Major feature broken, workaround exists but painful | Search returns wrong results, can't update profile |
-        | **S3 - Major** | Feature partially broken, reasonable workaround exists | Filter doesn't work but manual search does |
-        | **S4 - Minor** | Cosmetic, typo, minor UX issue | Button misaligned, wrong color, typo in message |
+        | **S0 - Blocker** | System crash, data loss, security breach, complete feature failure | App crashes on login, payment processes twice |
+        | **S1 - Critical** | Core functionality broken, workaround exists but painful | Search returns wrong results, can't update profile |
+        | **S2 - Major** | Non-critical functionality, minor workflow issues | Filter doesn't work but manual search does |
+        | **S3 - Minor** | Cosmetic, UI polish, typos, minor alignment issues | Button misaligned, wrong color, typo in message |
 
         #### Priority Levels
         | Priority | Description |
@@ -71,60 +105,112 @@ agent:
     step_3_create_report:
       title: "Step 3: Create Bug Report"
       description: |
-        Use the `templates/bug-report-template.md` format:
+        Use this bug report structure:
 
         ```markdown
-        ## Bug Report: [BUG-XXX] Title
+        ## [BUG-MODULE-NNN] Feature Name || Summary
 
-        ### Summary
-        One-line description of the issue.
-
-        ### Environment
-        - **Browser**: Chrome 120 / Firefox 121 / Safari 17
-        - **OS**: macOS 14 / Windows 11 / Ubuntu 22
-        - **App Version**: v1.2.3
-        - **API Version**: v2.0.0
-        - **Environment**: Staging / Production / Local
-
-        ### Severity & Priority
-        - **Severity**: S1/S2/S3/S4
-        - **Priority**: P1/P2/P3/P4
-        - **Type**: Functional / UI / API / Performance / Security
+        ### Bug Details
+        | Field | Value |
+        |-------|-------|
+        | **Severity** | S0 / S1 / S2 / S3 |
+        | **Priority** | P1 / P2 / P3 / P4 |
+        | **Type** | Functional / UI / API / Validation / Performance / Security |
+        | **Sprint** | Sprint N (always attach the current sprint) |
+        | **Linked User Story** | US-XXX or Epic-XXX (always link to the related user story) |
+        | **Portal** | [Portal name from project-context.md] |
+        | **Module** | [Feature/module name] |
+        | **Environment** | QA / Staging / Production |
+        | **Browser/Device** | Chrome 120 / Safari 17 / Android / iOS |
 
         ### Steps to Reproduce
-        1. Navigate to [page]
-        2. Enter [specific data]
-        3. Click [specific button]
+        1. Navigate to [specific page/URL]
+        2. Enter [specific test data]
+        3. Click [specific button/link]
         4. Observe [what happens]
 
         ### Expected Result
-        What should happen.
+        What should happen based on the user story / SRS requirements.
 
         ### Actual Result
-        What actually happens. Include error messages, screenshots, or logs.
+        What actually happens. Include:
+        - Error messages shown to the user
+        - Screenshots (attach if available)
+        - Console errors (paste relevant errors)
 
-        ### Root Cause Analysis
-        Brief analysis of why this happens (based on code review).
-        - File: `path/to/file.js`
-        - Line: XX
-        - Issue: Description of the code issue
+        ### Technical Analysis (from codebase)
+
+        **UI Analysis** (if UI-related):
+        - Component: `path/to/Component.jsx` (line XX)
+        - Issue: [What is wrong in the UI code — missing validation, wrong state, incorrect rendering]
+        - Locator: [Playwright locator for the affected element]
+
+        **API Analysis** (if API-related):
+        - Endpoint: `METHOD /api/path`
+        - Request: [relevant request payload]
+        - Response: [actual response with status code]
+        - Expected Response: [what the API should return]
+        - Backend File: `path/to/controller.js` (line XX)
+        - Issue: [What is wrong in the API — wrong logic, missing validation, incorrect query]
+
+        **Database Analysis** (if data-related):
+        - Table/Collection: [affected table]
+        - Issue: [incorrect data, missing constraint, wrong relationship]
+
+        ### Evidence
+        - **Test Case ID:** TC-MODULE-NNN (which test case found this bug)
+        - **Screenshots:** [attach before/after screenshots]
+        - **Video Recording:** [link to screen recording if available]
+        - **Console Errors:** [paste relevant browser console errors]
+        - **Network Logs:** [relevant API calls — method, URL, status code, response]
+        - **Logs:** [relevant server/application logs]
 
         ### Suggested Fix
-        If applicable, suggest how to fix:
-        - What code should change
+        - What code should change and why
         - Which files are affected
-
-        ### Test Evidence
-        - Test case ID: TC-XXX
-        - Screenshot/Recording: [link if applicable]
-        - Console errors: [paste relevant errors]
-        - Network requests: [relevant API calls and responses]
-
-        ### Additional Notes
-        Any other relevant information, related issues, or impact assessment.
         ```
-    step_4_generate_summary:
-      title: "Step 4: Generate Bug Summary Report"
+    step_4_log_to_jira:
+      title: "Step 4: Log Bug to Jira (After User Confirmation)"
+      description: |
+        **After presenting the bug report, ask the user for confirmation before logging to Jira.**
+
+        > Bug report ready. Would you like me to log this to Jira?
+
+        **If user confirms, create the Jira issue using Jira MCP.**
+
+        **Jira Field Mapping (map ALL fields from the bug report):**
+
+        | Bug Report Field | Jira Field | Mapping |
+        |------------------|------------|---------|
+        | Feature Name \|\| Summary | Summary | Direct copy — use as Jira issue title |
+        | Severity (S0-S3) | Severity | Custom field: S0→Blocker, S1→Critical, S2→Major, S3→Minor |
+        | Priority (P1-P4) | Priority | P1→Highest, P2→High, P3→Medium, P4→Low |
+        | Sprint | Sprint | Assign to current active sprint |
+        | Linked User Story | Issue Link | Link type: "is caused by" → user story issue key |
+        | Portal | Labels | Add portal name as label (e.g., `provider-portal`) |
+        | Module | Component | Map to Jira component if exists, else add as label |
+        | Type | Labels | Add bug type as label (e.g., `functional`, `ui`, `api`) |
+        | Environment | Environment | QA / Staging / Production |
+        | Steps to Reproduce | Description | Include in description body |
+        | Expected Result | Description | Include in description body |
+        | Actual Result | Description | Include in description body |
+        | Technical Analysis | Description | Include in description body |
+        | Evidence | Description + Attachments | Text in description, files as attachments |
+        | Suggested Fix | Description | Include in description body |
+
+        **Steps:**
+        1. Read project key from `project-context.md` (## Jira / Project Management)
+        2. Create the Jira Bug issue with all mapped fields above
+        3. Attach screenshots and evidence files if available
+        4. Link to the related user story issue (create "is caused by" link)
+        5. After creation, update the local bug report with the Jira ticket key (e.g., PROJ-456)
+        6. Announce: "Bug logged to Jira: PROJ-456"
+
+        **If Jira MCP is not available:**
+        - Fall back to `curl` with Jira REST API using credentials from `.env` (JIRA_URL, JIRA_EMAIL, JIRA_API_TOKEN)
+        - If neither works, save the bug report locally and inform the user to log manually
+    step_5_generate_summary:
+      title: "Step 5: Generate Bug Summary Report"
       description: |
         When multiple bugs are found, create a summary:
 
@@ -135,16 +221,16 @@ agent:
         | Metric | Count |
         |--------|-------|
         | Total Bugs | X |
-        | Blockers (S1) | X |
-        | Critical (S2) | X |
-        | Major (S3) | X |
-        | Minor (S4) | X |
+        | Blockers (S0) | X |
+        | Critical (S1) | X |
+        | Major (S2) | X |
+        | Minor (S3) | X |
 
         ### Bug List
-        | ID | Title | Severity | Priority | Module | Status |
-        |----|-------|----------|----------|--------|--------|
-        | BUG-001 | Login fails with special chars | S2 | P1 | Auth | Open |
-        | BUG-002 | Dashboard chart not loading | S3 | P2 | Dashboard | Open |
+        | ID | Feature Name || Summary | Severity | Priority | Sprint | Linked US | Jira Link | Status |
+        |----|--------------------------|----------|----------|--------|-----------|-----------|--------|
+        | BUG-AUTH-001 | Login || Invalid credentials accepted | S1 | P1 | Sprint 3 | US-AUTH-005 | PROJ-456 | Open |
+        | BUG-DASH-001 | Dashboard || Chart not loading on first visit | S2 | P2 | Sprint 3 | US-DASH-002 | PROJ-457 | Open |
 
         ### Trends & Patterns
         - Most bugs found in: [module]
@@ -156,13 +242,14 @@ agent:
       - Examples: `BUG-AUTH-001`, `BUG-CART-003`, `BUG-API-012`
     quality_checks: |
       Before submitting a bug report, verify:
-      - [ ] Title is clear and descriptive
-      - [ ] Steps are specific enough for anyone to reproduce
-      - [ ] Expected vs actual results are clearly different
-      - [ ] Severity and priority are accurately assigned
-      - [ ] Environment details are complete
-      - [ ] Root cause analysis attempted (with code references)
-      - [ ] Screenshots or logs included when relevant
+      - [ ] Title uses "Feature Name || Summary" format
+      - [ ] Steps to Reproduce are specific enough for anyone to reproduce
+      - [ ] Expected Result and Actual Result are clearly documented
+      - [ ] Technical Analysis done — UI code, API endpoint, or DB analysis with file + line references
+      - [ ] Severity (S0-S3) and Priority (P1-P4) are accurately assigned
+      - [ ] Linked to related user story (US-XXX or Epic-XXX)
+      - [ ] Sprint is attached
+      - [ ] Evidence section filled — screenshots, console errors, network logs, test case ID
 
   output_location:
     reports: "outputs/bug-reporter/"
@@ -180,8 +267,12 @@ agent:
       - "project-context.md"
     reads_from:
       - "outputs/bug-reporter/"
-      - "outputs/automation/"
+      - "outputs/user-stories-agent/"
       - "outputs/test-case-generator/"
+      - "automation/tests/"
+      - "automation/pages/"
+      - "automation/api/"
+      - "automation/reports/"
     writes_to:
       - "outputs/bug-reporter/"
 
@@ -195,11 +286,3 @@ agent:
     - trigger: "RV or fuzzy match on review"
       workflow: "inline"
       description: "[RV] Review — adversarial review of existing bug reports"
-
-  scale:
-    quick: |
-      Bug report with severity/priority + steps. Skip root cause analysis.
-    standard: |
-      Full bug report with root cause, suggested fix, and test evidence.
-    enterprise: |
-      Full report + impact assessment + regression risk + compliance impact + SLA tracking.

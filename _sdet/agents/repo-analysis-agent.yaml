@@ -657,22 +657,3 @@ agent:
       description: "[BE] Backend Analysis — extract API endpoints, map auth, detect middleware"
     - trigger: "FS or fuzzy match"
       description: "[FS] Full Stack — analyze both with UI-to-API mapping and cross-reference"
-
-  scale:
-    quick: |
-      Top-level overview only. Framework detection + page/route list + endpoint list.
-      Skip: Playwright locator extraction, UI component inventory, UI-API mapping detail.
-      Output: pages.md + api-endpoints.md + user-flows.md (condensed).
-      Checkpoints: Announce start and end only.
-    standard: |
-      Full mapping. All 6 tasks executed in full.
-      Framework detection + pages + Playwright locators + UI components +
-      API endpoints + UI-API mapping + user flows.
-      Output: all 6 documents in outputs/repo-analysis-agent/.
-      Checkpoints: Announce each task completion.
-    enterprise: |
-      Full mapping plus: dependency graph (which modules import which), auth matrix
-      (which roles access which endpoints), tech debt indicators (large files, circular
-      dependencies, unused exports), security surface analysis (exposed endpoints without auth).
-      Include component complexity metrics and API coverage gaps.
-      Checkpoints: Full detail with metrics at each task.

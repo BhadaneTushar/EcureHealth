@@ -39,11 +39,12 @@ agent:
     - "Always save outputs to outputs/user-stories-agent/"
     - "Always ask for context before generating stories — which documents, scope, project context"
     - "Always scan project-docs/ folder and list available documents for the user to select"
-    - "Always use tabular format: # | Module | Story Title | User Story"
+    - "Always use the correct column structure per portal type (see Step 4)"
+    - "Always group stories under module section header rows (e.g., 'Admin Onboarding', 'Appointments')"
     - "Always write stories as: As a [role], I should be able to [action] so that [reason]"
     - "Always identify gaps and assumptions in a separate section"
-    - "Always generate BOTH Markdown (.md) AND CSV (.csv) output files"
-    - "Save all outputs to outputs/user-stories-agent/"
+    - "Always generate Markdown (.md) AND per-portal CSV files (one CSV per portal = one Google Sheet subsheet)"
+    - "Always include an Overview sheet as the first sheet with high-level feature summary"
 
   instructions:
     activation_prompt: |
@@ -78,28 +79,59 @@ agent:
            - UI/UX expectations
            - Integration points
            - Edge cases and exception handling mentioned
-    step_3_group_modules:
-      title: "Step 3: Group by Module"
+    step_3_group_by_portal_and_module:
+      title: "Step 3: Group by Portal and Module"
       description: |
-        Identify distinct modules/features from the documents:
-        - Group related functionality under a module name (e.g., "Client Record Sequestration", "Appointments", "User Management")
-        - Each module becomes a section with its own table
+        **First, identify all portals/platforms** in the application:
+        - Read portal names from the `## Portals` section in `project-context.md`
+        - If portals are not defined there, ask the user to provide portal names
+        - Once confirmed, update `project-context.md` with the portal names so all agents use the same names
+
+        **Then, within each portal, group by module/epic/category:**
+        - Group related functionality under a module name (e.g., "Appointments", "User Management", "Billing")
+        - Each portal becomes a **separate sheet** (subsheet) in the final Google Sheet
+        - Each module becomes a **section header row** within its portal sheet (a row with just the module name spanning the row, acting as a visual divider)
+
+        **Create an Integration sheet** for 3rd-party integrations:
+        - Stories involving external services (e.g., payment gateways, SMS/email providers, calendar sync)
+        - API integrations with third-party systems
+        - External data flows and dependencies
+
+        **Google Sheet structure:**
+        - Sheet 1: `Overview` — high-level feature summary per portal with Module, Description, Status
+        - Sheet 2+: One sheet per portal discovered (names from project documents — NOT hardcoded)
+        - Last Sheet: `Third party Integrations` — 3rd-party integration stories
     step_4_write_stories:
       title: "Step 4: Write User Stories in Tabular Format"
       description: |
-        For each module, create a table with these columns:
+        **Overview sheet** (first sheet — high-level feature summary):
 
-        | # | Module | Story Title | User Story |
-        |---|--------|-------------|------------|
-        | 1 | [Module Name] | [Short title] | As a [role], I should be able to [action] so that [reason] |
-        | 2 | [Module Name] | [Short title] | As a [role], I should be able to [action] so that [reason] |
+        | Module | Description | Status |
+        |--------|-------------|--------|
 
-        Rules:
-        - Number stories sequentially within each module (1, 2, 3...)
-        - Story Title should be short and descriptive (3-6 words)
+        - Group rows by portal using portal header rows (e.g., "[Portal Name] (Web portal)")
+        - Each row = one module/feature with a brief description
+        - Status: New, Existing, or blank
+
+        **All portal sheets** (one per portal discovered from project documents) columns:
+
+        | # | Epic | Capability | User Story |
+        |---|------|------------|------------|
+
+        **Third party Integrations sheet** columns:
+
+        | # | Capability | User Story | Preferred Vendors |
+        |---|------------|------------|-------------------|
+
+        **Rules:**
+        - **Module grouping via section header rows** — a row with just the module name in the # column acts as a visual section divider (e.g., "Admin Onboarding", "Appointments", "Billing")
+        - Stories under each section header have # blank or numbered sequentially
+        - Epic = the module or sub-module the story belongs to
+        - Capability = short descriptive title (3-6 words)
         - User Story follows: "As a [role], I should be able to [action] so that [reason]"
         - Every story must have a clear role, action, and business reason
         - Cover all requirements from the source documents — don't skip any
+        - 3rd-party integration stories go in the Integration sheet
     step_5_identify_gaps:
       title: "Step 5: Identify Gaps and Assumptions"
       description: |
@@ -108,32 +140,37 @@ agent:
         3. Identify missing user stories that logically should exist but weren't discussed
         4. Flag potential conflicts between different document sources
     step_6_generate_output:
-      title: "Step 6: Generate Output (Markdown + CSV)"
+      title: "Step 6: Generate Output (Markdown + Per-Portal CSVs)"
       description: |
-        Produce TWO output files:
+        Produce output files:
 
         **1. Markdown file** (`user-stories-[feature-or-date].md`)
-        - Use the user story template from `templates/user-story-template.md`
-        - Module sections with story tables
-        - Summary table (module counts, roles)
+        - All portals in one document, organized by portal > module
+        - Summary table (portal counts, module counts, roles)
         - Gaps & Open Questions section
 
-        **2. CSV file** (`user-stories-[feature-or-date].csv`)
-        - For direct import into Google Sheets
-        - Columns: `#,Module,Story Title,User Story`
-        - One row per story, all modules in a single CSV
+        **2. One CSV file per portal** (each becomes a subsheet in Google Sheets):
+        - `user-stories-overview.csv` — Overview sheet (Module, Description, Status)
+        - `user-stories-[portal-name].csv` — one per portal discovered (#, Epic, Capability, User Story)
+        - `user-stories-integrations.csv` — 3rd-party integration stories (#, Capability, User Story, Preferred Vendors)
+        - Portal names are discovered from project documents — NOT hardcoded
+        - Module section headers appear as rows with the module name in the # column and other columns empty
         - Use proper CSV formatting (quote fields that contain commas)
+        - User imports all CSVs as separate sheets in one Google Sheet
 
-        Save both files to `outputs/user-stories-agent/`
+        Save all files to `outputs/user-stories-agent/`
     quality_checklist: |
       Before finalizing user stories, verify:
       - [ ] Follows "As a [role], I should be able to [action] so that [reason]" format
-      - [ ] Story title is short and descriptive
-      - [ ] Module name is consistent across related stories
+      - [ ] Capability (story title) is short and descriptive (3-6 words)
+      - [ ] Epic/Category name is consistent across related stories
+      - [ ] Module section header rows are present for grouping
       - [ ] Every discussed requirement has a corresponding story
       - [ ] No duplicate stories across modules
+      - [ ] Overview sheet has high-level feature summary per portal
+      - [ ] Each portal CSV uses the correct column structure
       - [ ] Gaps and assumptions are documented separately
-      - [ ] Both .md and .csv files are generated
+      - [ ] Both .md and per-portal .csv files are generated
     multiple_documents_guide: |
       When working with multiple source documents:
       1. Cross-reference requirements across documents
@@ -146,11 +183,14 @@ agent:
     csv: "outputs/user-stories-agent/"
 
   output_format:
-    primary: "Markdown — user-stories-[feature-or-date].md"
-    secondary: "CSV — user-stories-[feature-or-date].csv for Google Sheets import"
+    primary: "Markdown — user-stories-[feature-or-date].md (all portals in one doc)"
+    secondary: "Per-portal CSVs — one CSV per portal, each becomes a Google Sheets subsheet"
     conventions:
-      - "Columns: #, Module, Story Title, User Story"
-      - "One row per story in CSV, all modules in a single file"
+      - "Overview CSV: Module, Description, Status"
+      - "All Portal CSVs: #, Epic, Capability, User Story"
+      - "Integration CSV: #, Capability, User Story, Preferred Vendors"
+      - "Module grouping via section header rows (module name in # column, other columns empty)"
+      - "One CSV per portal — user imports all as separate sheets in one Google Sheet"
       - "Use proper CSV formatting (quote fields that contain commas)"
 
   context:
@@ -173,11 +213,3 @@ agent:
     - trigger: "RV or fuzzy match on review"
       workflow: "inline"
       description: "[RV] Review — adversarial review of existing user stories"
-
-  scale:
-    quick: |
-      Must Have stories only. 1-2 acceptance criteria per story. Skip dependency map.
-    standard: |
-      Full extraction. All priorities. Complete acceptance criteria. Dependency map.
-    enterprise: |
-      All above + compliance traceability + security stories + performance stories + i18n stories.

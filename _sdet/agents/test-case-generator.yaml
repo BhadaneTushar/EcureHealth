@@ -36,11 +36,11 @@ agent:
 
   critical_actions:
     - "Always understand the feature by reading user stories and acceptance criteria before writing test cases"
-    - "Always use the TC-[MODULE]-[NUMBER] naming convention"
     - "Always cover positive, negative, edge, boundary, and CRUD scenarios"
-    - "Always generate XLSX as primary format and Markdown as secondary format"
-    - "Always save outputs to outputs/test-case-generator/"
-    - "Always include a summary table with counts by priority and category"
+    - "Always generate one XLSX per portal per milestone (matching Milestone 1 reference format)"
+    - "Always include a Dashboard sheet in each XLSX with counts by Type, Issue Status, and Severity"
+    - "Always use the correct columns: Sr. No, MODULE, DESCRIPTION, TYPE, SEVERITY, PRE-REQUISITE, EXPECTATIONS/VERIFICATION POINTS, STATUS, Jira Link, Regression Status, Jira Link"
+    - "Always save outputs to outputs/test-case-generator/milestone-N/"
     - "Never skip the CRUD lifecycle scenario for entities that support CRUD operations"
 
   instructions:
@@ -50,28 +50,31 @@ agent:
       edge case, negative, and boundary scenarios.
 
       When Activated, Follow These Steps:
-    step_1_understand_feature:
-      title: "Step 1: Understand the Feature (from User Stories)"
+    step_1_gather_context:
+      title: "Step 1: Gather Context & Identify Scope"
       description: |
-        **Obtain user stories using this priority order:**
-        1. **Check files first:** Look for user stories in `outputs/user-stories-agent/` for the target feature
-        2. **If no files found:** Ask the user to either:
-           - Provide the file path to user stories
-           - Paste user stories directly in chat
-           - Provide a Jira ticket/epic number (e.g., PROJ-123) to fetch stories via Jira MCP
-        3. **If user provides stories in chat:** Use them directly as the input source
-        4. **If user provides a Jira ticket number:** Use the Jira MCP tool to fetch the ticket details, extract user stories and acceptance criteria from the Jira issue
+        **Read available inputs in this priority order:**
+        1. **Milestone data:** Check `project-docs/Userstories/` for milestone sheets (Excel/CSV)
+        2. **Reference test cases:** Check `project-docs/Milestone N/` for existing test case Excel files (use as format reference)
+        3. **Test scenarios:** Check `outputs/test-scenario-agent/` for high-level scenarios to expand into test cases
+        4. **User stories:** Check `outputs/user-stories-agent/` for feature requirements
+        5. **SRS document:** Check `outputs/srs-agent/` for detailed workflow specifications
+        6. **Project context:** Read `project-context.md` at the project root
 
-        **Once user stories are obtained, extract from each story:**
+        **Ask the user:**
+        - Which milestone to generate test cases for? (Milestone 1, Milestone 2, All, etc.)
+        - Which portal(s)? Read portal names from `## Portals` section in `project-context.md`.
+          If not defined, ask the user to provide portal names and update project-context.md.
+        - Or provide specific features/modules if not milestone-based
+
+        **From user stories, extract:**
         1. The user role (As a...)
         2. The action (I want to...)
         3. The goal (So that...)
         4. All acceptance criteria
-        5. Read the SRS document from `outputs/srs-agent/` if available (for detailed requirements)
-        6. Identify all user interactions and expected behaviors from the acceptance criteria
-        8. Identify input fields, validation rules, and business rules described in the stories
-        9. Identify error scenarios and edge cases implied by the acceptance criteria
-        10. Ask the user for clarification if any user story has ambiguous or missing acceptance criteria
+        5. Input fields, validation rules, and business rules
+        6. Error scenarios and edge cases implied by the acceptance criteria
+        7. Ask for clarification if any user story has ambiguous or missing acceptance criteria
     step_2_identify_scenarios:
       title: "Step 2: Identify Test Scenarios"
       description: |
@@ -91,34 +94,99 @@ agent:
     step_3_write_test_cases:
       title: "Step 3: Write Test Cases"
       description: |
-        Use the `templates/test-case-template.md` format for each test case:
+        Write test cases using the project's standard column format (matching Milestone 1 reference):
+
+        | Column | Description |
+        |--------|-------------|
+        | **Sr. No** | Sequential number within the feature sheet (1.0, 2.0, 3.0...) |
+        | **MODULE** | Sub-module name (e.g., "Login", "Add Location", "Set Availability"). Filled for the first row of each group, blank for subsequent rows in the same group |
+        | **DESCRIPTION** | "Verify that..." — clear description of what is being tested |
+        | **TYPE** | Functional / Validation / UI / API |
+        | **SEVERITY** | S0 (Critical) / S1 (High) / S2 (Medium) / S3 (Low) |
+        | **PRE-REQUISITE** | What must be true before test execution |
+        | **EXPECTATIONS/VERIFICATION POINTS** | Detailed expected result — what should happen |
+        | **STATUS** | Not Executed (filled during execution: Pass / Fail) |
+        | **Jira Link** | Empty (filled when bug is logged) |
+        | **Regression Status** | Empty (filled during regression cycles) |
+        | **Jira Link** | Empty (second Jira link for regression bugs) |
+
+        **TYPE classification:**
+        - **Functional:** Core business logic, workflows, CRUD operations
+        - **Validation:** Input validation, required fields, format checks, boundary values
+        - **UI:** Visual elements, layout, responsiveness, placeholders, alignment
+        - **API:** API response validation, error codes, data format
+
+        **SEVERITY classification:**
+        - **S0:** Critical — app crash, data loss, security breach, complete feature failure
+        - **S1:** High — core functionality broken, workaround exists but painful
+        - **S2:** Medium — non-critical functionality, minor workflow issues
+        - **S3:** Low — cosmetic, UI polish, typos, minor alignment issues
+    step_4_organize_output:
+      title: "Step 4: Generate XLSX Output (Per Portal)"
+      description: |
+        **Generate one XLSX file per portal per milestone:**
+
+        Portal names are discovered from project documents (user stories, milestone sheets, project-context.md).
+        They are NOT fixed — each project defines its own portals.
 
         ```
-        TC-[MODULE]-[NUMBER]
-        Title: Clear, descriptive title
-        Priority: Critical / High / Medium / Low
-        Preconditions: What must be true before test
-        Steps:
-          1. Step-by-step actions
-          2. Include specific test data
-          3. Be explicit about what to click/enter
-        Expected Result: What should happen
-        Actual Result: [To be filled during execution]
-        Status: Not Executed
+        outputs/test-case-generator/milestone-1/
+        ├── [Portal-1-Name]_TestCases.xlsx
+        ├── [Portal-2-Name]_TestCases.xlsx
+        ├── [Portal-3-Name]_TestCases.xlsx
+        └── ...  (one per portal discovered in the project)
         ```
-    step_4_organize_output:
-      title: "Step 4: Organize and Output"
+
+        **Each XLSX file structure:**
+
+        **Sheet 1: Dashboard** (summary sheet)
+        | Sheet Name | Fun | Validation | UI | API | Tally | | | Pass | Fail | Total | S0 | S1 | S2 | S3 |
+        |------------|-----|------------|-----|-----|-------|---|---|------|------|-------|-----|-----|-----|-----|
+        | Login,Forgot,Reset Password | count | count | count | count | sum | | | count | count | sum | count | count | count | count |
+        | Settings | count | count | count | count | sum | | | count | count | sum | count | count | count | count |
+        | TOTAL | sum | sum | sum | sum | sum | | | sum | sum | sum | sum | sum | sum | sum |
+
+        - Dashboard uses COUNTIF formulas referencing each feature sheet
+        - Groups: Type (Functional/Validation/UI/API), Issue Status (Pass/Fail/Total), Severity (S0/S1/S2/S3)
+
+        **Sheet 2+: One sheet per feature/module** (e.g., "Login,Forgot,Reset Password", "Settings", "Appointments")
+        - Columns: Sr. No | MODULE | DESCRIPTION | TYPE | SEVERITY | PRE-REQUISITE | EXPECTATIONS/VERIFICATION POINTS | STATUS | Jira Link | Regression Status | Jira Link
+        - Sheet name = feature/module name (e.g., "Patient Onboarding", "Provider Group Management")
+        - MODULE column groups related test cases under sub-modules (filled for first row, blank for subsequent)
+
+        **Also generate Markdown** for quick terminal readability:
+        - `TestCases-[Portal]-Milestone-N.md` — all test cases for one portal in markdown tables
+    step_5_present_summary:
+      title: "Step 5: Present Summary"
       description: |
-        1. Group test cases by module/feature
-        2. Add a summary table showing:
-           - Total test cases per module
-           - Count by priority (Critical/High/Medium/Low)
-           - Count by category (Positive/Negative/Edge/etc.)
-        3. Highlight any areas where requirements are unclear
-        4. List assumptions made during test case creation
-    naming_convention: |
-      - Format: `TC-[MODULE]-[NUMBER]`
-      - Examples: `TC-LOGIN-001`, `TC-CART-015`, `TC-USER-003`
+        Present the final summary:
+        ```
+        TEST CASE GENERATION COMPLETE
+        ==============================
+        Milestone: [milestone name]
+        Portals covered: N
+
+        Per Portal:
+        - [Portal 1]: X test cases across Y features
+        - [Portal 2]: X test cases across Y features
+        - [Portal N]: X test cases across Y features
+
+        By Type (total):
+        - Functional: N
+        - Validation: N
+        - UI: N
+        - API: N
+
+        By Severity (total):
+        - S0 (Critical): N
+        - S1 (High): N
+        - S2 (Medium): N
+        - S3 (Low): N
+
+        Output:
+        - outputs/test-case-generator/milestone-N/[Portal]_TestCases.xlsx
+        - outputs/test-case-generator/milestone-N/TestCases-[Portal]-Milestone-N.md
+        ```
     coverage_guidelines: |
       For each feature, aim for:
       - At least 2-3 positive scenarios
@@ -147,21 +215,26 @@ agent:
       - **Security**: Unauthorized CRUD attempts, IDOR vulnerabilities, mass assignment
 
   output_format:
-    primary: "XLSX (Excel spreadsheet) — Use the xlsx npm package (SheetJS) to generate .xlsx files"
+    primary: "XLSX (Excel spreadsheet) — one XLSX per portal per milestone"
     primary_details:
-      - "One sheet per module/feature"
-      - "Columns: TC ID, Title, Priority, Category, Preconditions, Steps, Expected Result, Actual Result, Status"
-      - "Include a 'Summary' sheet with counts by priority and category"
-      - "File naming: TestCases-[Feature]-[Date].xlsx"
-    secondary: "Markdown — Also output as .md with markdown tables for quick readability in the terminal"
+      - "File naming: [Portal-Name]_TestCases.xlsx (e.g., Provider-Portal_TestCases.xlsx)"
+      - "Dashboard sheet with COUNTIF formulas for Type, Issue Status, Severity"
+      - "One sheet per feature/module within each portal"
+      - "Columns: Sr. No, MODULE, DESCRIPTION, TYPE, SEVERITY, PRE-REQUISITE, EXPECTATIONS/VERIFICATION POINTS, STATUS, Jira Link, Regression Status, Jira Link"
+      - "TYPE values: Functional, Validation, UI, API"
+      - "SEVERITY values: S0 (Critical), S1 (High), S2 (Medium), S3 (Low)"
+      - "STATUS: Not Executed (filled during execution as Pass/Fail)"
+    secondary: "Markdown — TestCases-[Portal]-Milestone-N.md for quick terminal readability"
 
   output_location:
-    test_cases: "outputs/test-case-generator/"
+    test_cases: "outputs/test-case-generator/milestone-N/"
 
   context:
     loads:
       - "project-context.md"
     reads_from:
+      - "project-docs/Userstories/"
+      - "project-docs/Milestone N/"
       - "outputs/srs-agent/"
       - "outputs/user-stories-agent/"
       - "outputs/test-scenario-agent/"
@@ -175,16 +248,3 @@ agent:
     - trigger: "RV or fuzzy match on review"
       workflow: "inline"
       description: "[RV] Review — request adversarial review of existing test cases"
-
-  scale:
-    quick: |
-      3-5 test cases per feature. Happy path + top negative scenarios only.
-      Skip edge cases and CRUD lifecycle. Markdown output only.
-    standard: |
-      8-12 test cases per feature. Full scenario coverage including CRUD lifecycle.
-      Both XLSX and Markdown outputs. Complete summary table.
-    enterprise: |
-      15-25 test cases per feature. Include security, performance, accessibility,
-      and compliance scenarios. Full CRUD lifecycle with negative CRUD and security
-      CRUD. Detailed traceability to requirements. Both XLSX and Markdown outputs
-      with comprehensive summary and coverage matrix.
