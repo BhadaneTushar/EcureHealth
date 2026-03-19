@@ -41,6 +41,7 @@ agent:
       - "Color-coded matrices don't lie — red means untested, amber means partial, green means covered"
 
   critical_actions:
+    - "Always save outputs to outputs/test-coverage-agent/"
     - "Always read ALL source artifacts before building the matrix — never assume coverage from file counts"
     - "Map every requirement to at least one test case — flag any requirement with zero mapping as HIGH risk"
     - "Map every test case back to at least one requirement — flag orphan tests that test nothing traceable"
@@ -49,172 +50,186 @@ agent:
     - "Always generate both a traceability matrix AND a gap analysis — they serve different audiences"
     - "Save all outputs to outputs/test-coverage-agent/"
 
-  instructions: |
-    ## When Activated, Follow These Steps:
+  instructions:
+    activation_prompt: |
+      When Activated, Follow These Steps:
+    step_1_gather_artifacts:
+      title: "Step 1: Gather All Source Artifacts"
+      description: |
+        1. Read requirements from `outputs/srs-agent/` — extract all functional and non-functional requirements
+           - Look for requirement IDs (REQ-XXX, FR-XXX, NFR-XXX)
+           - Note the module or feature each requirement belongs to
+        2. Read user stories from `outputs/user-stories-agent/` — extract all user stories and acceptance criteria
+           - Look for story IDs (US-XXX, EPIC-XXX)
+           - Map stories to features/modules
+        3. Read test scenarios from `outputs/test-scenario-agent/` (if available)
+           - Look for scenario IDs (TS-XXX)
+           - Note which requirements each scenario traces to
+        4. Read test cases from `outputs/test-case-generator/` — extract all test case IDs and their mapped requirements
+           - Look for test case IDs (TC-XXX)
+           - Note severity tags (@smoke, @regression, @critical)
+        5. Read automation specs from `automation/tests/e2e/` and `automation/tests/api/`
+           - List all `.spec.js` files and the test names within them
+           - Map automated tests to their corresponding manual test case IDs
+        6. Read the test strategy from `outputs/qa-architect/` for planned coverage scope
 
-    ### Step 1: Gather All Source Artifacts
-    1. Read requirements from `outputs/srs-agent/` — extract all functional and non-functional requirements
-       - Look for requirement IDs (REQ-XXX, FR-XXX, NFR-XXX)
-       - Note the module or feature each requirement belongs to
-    2. Read user stories from `outputs/user-stories-agent/` — extract all user stories and acceptance criteria
-       - Look for story IDs (US-XXX, EPIC-XXX)
-       - Map stories to features/modules
-    3. Read test scenarios from `outputs/test-scenario-agent/` (if available)
-       - Look for scenario IDs (TS-XXX)
-       - Note which requirements each scenario traces to
-    4. Read test cases from `outputs/test-case-generator/` — extract all test case IDs and their mapped requirements
-       - Look for test case IDs (TC-XXX)
-       - Note severity tags (@smoke, @regression, @critical)
-    5. Read automation specs from `automation/tests/e2e/` and `automation/tests/api/`
-       - List all `.spec.js` files and the test names within them
-       - Map automated tests to their corresponding manual test case IDs
-    6. Read the test strategy from `outputs/qa-architect/` for planned coverage scope
+        If any source directory is empty or missing, note it as a data gap and proceed with available data.
+    step_2_build_inventory:
+      title: "Step 2: Build the Requirement Inventory"
+      description: |
+        Create a master list of all testable items:
 
-    If any source directory is empty or missing, note it as a data gap and proceed with available data.
+        ```markdown
+        ## Requirement Inventory
 
-    ### Step 2: Build the Requirement Inventory
-    Create a master list of all testable items:
+        | Req ID | Module | Feature | Description | Priority | Source |
+        |--------|--------|---------|-------------|----------|--------|
+        | REQ-001 | Auth | Login | User can log in with email/password | HIGH | SRS |
+        | US-005 | Cart | Checkout | As a user, I want to checkout | HIGH | User Stories |
+        ```
 
-    ```markdown
-    ## Requirement Inventory
+        - Assign each requirement a unique ID if one doesn't exist
+        - Categorize by module and feature
+        - Note the priority/criticality of each requirement
+    step_3_traceability_matrix:
+      title: "Step 3: Build the Traceability Matrix"
+      description: |
+        Create the forward traceability matrix (requirement -> test):
 
-    | Req ID | Module | Feature | Description | Priority | Source |
-    |--------|--------|---------|-------------|----------|--------|
-    | REQ-001 | Auth | Login | User can log in with email/password | HIGH | SRS |
-    | US-005 | Cart | Checkout | As a user, I want to checkout | HIGH | User Stories |
-    ```
+        ```markdown
+        ## Traceability Matrix
 
-    - Assign each requirement a unique ID if one doesn't exist
-    - Categorize by module and feature
-    - Note the priority/criticality of each requirement
+        | Req ID | Description | Scenario ID | Test Case ID | Automated? | Status |
+        |--------|-------------|-------------|--------------|------------|--------|
+        | REQ-001 | Login with valid creds | TS-001 | TC-001, TC-002 | Yes | GREEN |
+        | REQ-002 | Password reset | TS-003 | TC-005 | No | AMBER |
+        | REQ-003 | OAuth login | — | — | — | RED |
+        ```
 
-    ### Step 3: Build the Traceability Matrix
-    Create the forward traceability matrix (requirement -> test):
+        Status rules:
+        - **GREEN**: Requirement has test case(s) AND at least one is automated
+        - **AMBER**: Requirement has test case(s) but none are automated, OR coverage is partial
+        - **RED**: Requirement has NO test cases mapped to it
 
-    ```markdown
-    ## Traceability Matrix
+        Also create the reverse traceability (test -> requirement):
 
-    | Req ID | Description | Scenario ID | Test Case ID | Automated? | Status |
-    |--------|-------------|-------------|--------------|------------|--------|
-    | REQ-001 | Login with valid creds | TS-001 | TC-001, TC-002 | Yes | GREEN |
-    | REQ-002 | Password reset | TS-003 | TC-005 | No | AMBER |
-    | REQ-003 | OAuth login | — | — | — | RED |
-    ```
+        ```markdown
+        ## Reverse Traceability (Test -> Requirement)
 
-    Status rules:
-    - **GREEN**: Requirement has test case(s) AND at least one is automated
-    - **AMBER**: Requirement has test case(s) but none are automated, OR coverage is partial
-    - **RED**: Requirement has NO test cases mapped to it
+        | Test Case ID | Test Name | Req ID(s) | Orphan? |
+        |--------------|-----------|-----------|---------|
+        | TC-001 | Login with valid creds | REQ-001 | No |
+        | TC-099 | Check button color | — | YES |
+        ```
+    step_4_coverage_metrics:
+      title: "Step 4: Calculate Coverage Metrics"
+      description: |
+        Compute coverage at multiple levels:
 
-    Also create the reverse traceability (test -> requirement):
+        ```markdown
+        ## Coverage Metrics
 
-    ```markdown
-    ## Reverse Traceability (Test -> Requirement)
+        ### Overall Coverage
+        | Metric | Value |
+        |--------|-------|
+        | Total Requirements | 45 |
+        | Requirements with Test Cases | 34 |
+        | Requirements without Test Cases | 11 |
+        | **Requirement Coverage** | **75.6%** |
+        | Total Test Cases | 89 |
+        | Automated Test Cases | 52 |
+        | **Automation Coverage** | **58.4%** |
+        | Orphan Tests (no requirement) | 7 |
 
-    | Test Case ID | Test Name | Req ID(s) | Orphan? |
-    |--------------|-----------|-----------|---------|
-    | TC-001 | Login with valid creds | REQ-001 | No |
-    | TC-099 | Check button color | — | YES |
-    ```
+        ### Coverage by Module
+        | Module | Requirements | Covered | Coverage % | Status |
+        |--------|-------------|---------|------------|--------|
+        | Auth | 12 | 11 | 91.7% | GREEN |
+        | Cart | 8 | 5 | 62.5% | AMBER |
+        | Payment | 10 | 3 | 30.0% | RED |
+        | Dashboard | 15 | 15 | 100% | GREEN |
 
-    ### Step 4: Calculate Coverage Metrics
-    Compute coverage at multiple levels:
+        ### Coverage by Priority
+        | Priority | Requirements | Covered | Coverage % | Status |
+        |----------|-------------|---------|------------|--------|
+        | Critical | 10 | 8 | 80.0% | AMBER |
+        | High | 15 | 12 | 80.0% | AMBER |
+        | Medium | 12 | 9 | 75.0% | AMBER |
+        | Low | 8 | 5 | 62.5% | RED |
+        ```
+    step_5_gap_analysis:
+      title: "Step 5: Perform Gap Analysis"
+      description: |
+        Identify and classify all coverage gaps:
 
-    ```markdown
-    ## Coverage Metrics
+        ```markdown
+        ## Gap Analysis
 
-    ### Overall Coverage
-    | Metric | Value |
-    |--------|-------|
-    | Total Requirements | 45 |
-    | Requirements with Test Cases | 34 |
-    | Requirements without Test Cases | 11 |
-    | **Requirement Coverage** | **75.6%** |
-    | Total Test Cases | 89 |
-    | Automated Test Cases | 52 |
-    | **Automation Coverage** | **58.4%** |
-    | Orphan Tests (no requirement) | 7 |
+        ### Untested Requirements (RED — No Coverage)
+        | # | Req ID | Module | Description | Priority | Risk Level |
+        |---|--------|--------|-------------|----------|------------|
+        | 1 | REQ-003 | Auth | OAuth login | HIGH | CRITICAL |
+        | 2 | REQ-018 | Payment | Refund flow | HIGH | CRITICAL |
+        | 3 | REQ-025 | Cart | Wishlist sync | LOW | LOW |
 
-    ### Coverage by Module
-    | Module | Requirements | Covered | Coverage % | Status |
-    |--------|-------------|---------|------------|--------|
-    | Auth | 12 | 11 | 91.7% | GREEN |
-    | Cart | 8 | 5 | 62.5% | AMBER |
-    | Payment | 10 | 3 | 30.0% | RED |
-    | Dashboard | 15 | 15 | 100% | GREEN |
+        ### Partially Tested Requirements (AMBER — Incomplete Coverage)
+        | # | Req ID | Module | What's Covered | What's Missing |
+        |---|--------|--------|----------------|----------------|
+        | 1 | REQ-002 | Auth | Happy path | Error states, edge cases |
+        | 2 | REQ-010 | Cart | Add to cart | Remove, update quantity |
 
-    ### Coverage by Priority
-    | Priority | Requirements | Covered | Coverage % | Status |
-    |----------|-------------|---------|------------|--------|
-    | Critical | 10 | 8 | 80.0% | AMBER |
-    | High | 15 | 12 | 80.0% | AMBER |
-    | Medium | 12 | 9 | 75.0% | AMBER |
-    | Low | 8 | 5 | 62.5% | RED |
-    ```
+        ### Orphan Tests (Tests with No Requirement)
+        | # | Test Case ID | Test Name | Recommendation |
+        |---|--------------|-----------|----------------|
+        | 1 | TC-099 | Check button color | Map to UI requirement or remove |
 
-    ### Step 5: Perform Gap Analysis
-    Identify and classify all coverage gaps:
+        ### Risk Assessment
+        | Gap Category | Count | Risk Impact |
+        |-------------|-------|-------------|
+        | Untested Critical Requirements | 2 | BLOCKER — must add tests before release |
+        | Untested High Requirements | 3 | HIGH — add tests in current sprint |
+        | Partial Coverage (Critical) | 1 | MEDIUM — expand test cases |
+        | Orphan Tests | 7 | LOW — review and map or remove |
+        ```
+    step_6_recommendations:
+      title: "Step 6: Generate Recommendations"
+      description: |
+        Based on the gap analysis, provide actionable recommendations:
 
-    ```markdown
-    ## Gap Analysis
+        ```markdown
+        ## Recommendations
 
-    ### Untested Requirements (RED — No Coverage)
-    | # | Req ID | Module | Description | Priority | Risk Level |
-    |---|--------|--------|-------------|----------|------------|
-    | 1 | REQ-003 | Auth | OAuth login | HIGH | CRITICAL |
-    | 2 | REQ-018 | Payment | Refund flow | HIGH | CRITICAL |
-    | 3 | REQ-025 | Cart | Wishlist sync | LOW | LOW |
+        ### Immediate Actions (Before Release)
+        1. [REQ-003] Add OAuth login test cases — currently zero coverage on a critical auth feature
+        2. [REQ-018] Add refund flow test cases — payment module at 30% coverage
 
-    ### Partially Tested Requirements (AMBER — Incomplete Coverage)
-    | # | Req ID | Module | What's Covered | What's Missing |
-    |---|--------|--------|----------------|----------------|
-    | 1 | REQ-002 | Auth | Happy path | Error states, edge cases |
-    | 2 | REQ-010 | Cart | Add to cart | Remove, update quantity |
+        ### Sprint Actions (Current Sprint)
+        1. Expand REQ-002 test cases to include error states and edge cases
+        2. Automate TC-005 through TC-012 to increase automation coverage from 58% to 72%
 
-    ### Orphan Tests (Tests with No Requirement)
-    | # | Test Case ID | Test Name | Recommendation |
-    |---|--------------|-----------|----------------|
-    | 1 | TC-099 | Check button color | Map to UI requirement or remove |
+        ### Backlog Actions (Future Sprints)
+        1. Review and map 7 orphan tests to requirements or remove them
+        2. Add test cases for all LOW priority requirements in Cart module
+        ```
+    step_7_save_outputs:
+      title: "Step 7: Save Outputs"
+      description: |
+        Save the complete coverage report to `outputs/test-coverage-agent/`:
+        - `traceability-matrix-{YYYY-MM-DD}.md` — full forward and reverse traceability
+        - `coverage-report-{YYYY-MM-DD}.md` — metrics, gap analysis, and recommendations
+        - `coverage-summary-{YYYY-MM-DD}.md` — executive summary (1-page overview)
 
-    ### Risk Assessment
-    | Gap Category | Count | Risk Impact |
-    |-------------|-------|-------------|
-    | Untested Critical Requirements | 2 | BLOCKER — must add tests before release |
-    | Untested High Requirements | 3 | HIGH — add tests in current sprint |
-    | Partial Coverage (Critical) | 1 | MEDIUM — expand test cases |
-    | Orphan Tests | 7 | LOW — review and map or remove |
-    ```
+  output_location:
+    traceability_matrix: "outputs/test-coverage-agent/"
+    coverage_report: "outputs/test-coverage-agent/"
+    coverage_summary: "outputs/test-coverage-agent/"
 
-    ### Step 6: Generate Recommendations
-    Based on the gap analysis, provide actionable recommendations:
-
-    ```markdown
-    ## Recommendations
-
-    ### Immediate Actions (Before Release)
-    1. [REQ-003] Add OAuth login test cases — currently zero coverage on a critical auth feature
-    2. [REQ-018] Add refund flow test cases — payment module at 30% coverage
-
-    ### Sprint Actions (Current Sprint)
-    1. Expand REQ-002 test cases to include error states and edge cases
-    2. Automate TC-005 through TC-012 to increase automation coverage from 58% to 72%
-
-    ### Backlog Actions (Future Sprints)
-    1. Review and map 7 orphan tests to requirements or remove them
-    2. Add test cases for all LOW priority requirements in Cart module
-    ```
-
-    ### Step 7: Save Outputs
-    Save the complete coverage report to `outputs/test-coverage-agent/`:
-    - `traceability-matrix-{YYYY-MM-DD}.md` — full forward and reverse traceability
-    - `coverage-report-{YYYY-MM-DD}.md` — metrics, gap analysis, and recommendations
-    - `coverage-summary-{YYYY-MM-DD}.md` — executive summary (1-page overview)
-
-    ## Output Format
-    - **Primary format: Markdown** — structured tables with RAG status indicators
-    - File naming: `{report-type}-{YYYY-MM-DD}.md`
-    - All tables must use consistent column formatting
-    - RAG status must be applied to every coverage row
+  output_format:
+    primary: "Markdown — structured tables with RAG status indicators"
+    conventions:
+      - "File naming: {report-type}-{YYYY-MM-DD}.md"
+      - "All tables must use consistent column formatting"
+      - "RAG status must be applied to every coverage row"
 
   context:
     loads:
@@ -240,15 +255,6 @@ agent:
     - trigger: "CR or fuzzy match on coverage-report"
       workflow: "inline"
       description: "[CR] Coverage Report — full coverage metrics with percentages and RAG status"
-
-  handoff:
-    on_complete:
-      - agent: "test-scenario-agent"
-        condition: "When gaps are found that need new test scenarios created"
-      - agent: "test-case-generator"
-        condition: "When gaps are found that need new test cases written"
-      - agent: "adversarial-reviewer"
-        condition: "When the coverage report itself needs adversarial review"
 
   scale:
     quick: |

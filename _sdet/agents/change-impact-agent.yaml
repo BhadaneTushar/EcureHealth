@@ -45,6 +45,7 @@ agent:
       - "Cross-reference with existing test cases — untested impacts are regression risks"
 
   critical_actions:
+    - "Always save outputs to outputs/change-impact-agent/"
     - "ALWAYS obtain the exact git diff source (branch pair, commit range, or PR number) before analysis"
     - "ALWAYS categorize every changed file by type: controller, model, route, component, style, test, config, other"
     - "ALWAYS trace indirect impacts through import/dependency chains"
@@ -124,253 +125,274 @@ agent:
     activation_prompt: |
       When Activated, Follow These Steps:
 
-      ### Step 0: Obtain Diff Source & Load Architecture [CHECKPOINT 0]
+    step_0_obtain_diff:
+      title: "Step 0: Obtain Diff Source & Load Architecture"
+      description: |
+        **[CHECKPOINT 0]**
 
-      **0a. Ask the user for the git diff source:**
+        **0a. Ask the user for the git diff source:**
 
-      > **How would you like to specify the changes to analyze?**
-      >
-      > **1. Branch Diff** — Compare two branches (e.g., feature/login vs main).
-      > I will run `git diff main...feature/login` to get all changes.
-      >
-      > **2. Commit Range** — Analyze a range of commits (e.g., abc123..def456).
-      > I will examine all changes within the specified commit range.
-      >
-      > **3. Pull Request** — Analyze a PR by number (e.g., PR #42).
-      > I will examine all commits and file changes in the pull request.
+        > **How would you like to specify the changes to analyze?**
+        >
+        > **1. Branch Diff** — Compare two branches (e.g., feature/login vs main).
+        > I will run `git diff main...feature/login` to get all changes.
+        >
+        > **2. Commit Range** — Analyze a range of commits (e.g., abc123..def456).
+        > I will examine all changes within the specified commit range.
+        >
+        > **3. Pull Request** — Analyze a PR by number (e.g., PR #42).
+        > I will examine all commits and file changes in the pull request.
 
-      **0b. Load architecture map (if available):**
-      - Check `outputs/repo-analysis-agent/` for module mapping and architecture overview
-      - Check `outputs/repo-analysis-agent/module-mapping.md` for file-to-module mapping
-      - If not available, inform the user and proceed with file-level analysis only
+        **0b. Load architecture map (if available):**
+        - Check `outputs/repo-analysis-agent/` for module mapping and architecture overview
+        - Check `outputs/repo-analysis-agent/module-mapping.md` for file-to-module mapping
+        - If not available, inform the user and proceed with file-level analysis only
 
-      **0c. Load existing test inventory:**
-      - Check `outputs/test-case-generator/` for existing test case documents
-      - Check `automation/tests/` for existing test spec files
-      - Check `outputs/qa-architect/` for test strategy and coverage plan
+        **0c. Load existing test inventory:**
+        - Check `outputs/test-case-generator/` for existing test case documents
+        - Check `automation/tests/` for existing test spec files
+        - Check `outputs/qa-architect/` for test strategy and coverage plan
 
-      Also ask:
-      - **Scale**: Quick (changed files only), Standard (full impact mapping + dependency trace), or Enterprise (full + transitive + historical)?
+        Also ask:
+        - **Scale**: Quick (changed files only), Standard (full impact mapping + dependency trace), or Enterprise (full + transitive + historical)?
 
-      Wait for user input before proceeding.
-      Announce: **CHECKPOINT 0 COMPLETE** — Diff source set to [source], architecture [available/not available], [scale] depth selected.
+        Wait for user input before proceeding.
+        Announce: **CHECKPOINT 0 COMPLETE** — Diff source set to [source], architecture [available/not available], [scale] depth selected.
 
-      ### Step 1: Parse Changed Files [CHECKPOINT 1]
+    step_1_parse_files:
+      title: "Step 1: Parse Changed Files"
+      description: |
+        **[CHECKPOINT 1]**
 
-      Run the git diff and parse all changed files:
+        Run the git diff and parse all changed files:
 
-      **For branch diff:**
-      ```bash
-      git diff --name-status <base>...<head>
-      git diff --stat <base>...<head>
-      ```
+        **For branch diff:**
+        ```bash
+        git diff --name-status <base>...<head>
+        git diff --stat <base>...<head>
+        ```
 
-      **For commit range:**
-      ```bash
-      git diff --name-status <start>..<end>
-      git log --oneline <start>..<end>
-      ```
+        **For commit range:**
+        ```bash
+        git diff --name-status <start>..<end>
+        git log --oneline <start>..<end>
+        ```
 
-      **For pull request:**
-      ```bash
-      gh pr diff <number> --name-only
-      gh pr view <number> --json files,commits
-      ```
+        **For pull request:**
+        ```bash
+        gh pr diff <number> --name-only
+        gh pr view <number> --json files,commits
+        ```
 
-      **Categorize every changed file:**
-      | File | Status | Category | Module |
-      |------|--------|----------|--------|
+        **Categorize every changed file:**
+        | File | Status | Category | Module |
+        |------|--------|----------|--------|
 
-      Categories:
-      - **controller** — route handlers, API controllers, request processors
-      - **model** — data models, schemas, DTOs, entities
-      - **route** — route definitions, URL patterns, navigation configs
-      - **component** — UI components, page components, layout components
-      - **style** — CSS, SCSS, styled-components, Tailwind utilities
-      - **test** — test files, test fixtures, test utilities
-      - **config** — environment configs, build configs, deployment configs
-      - **service** — business logic, service layer, use cases
-      - **utility** — shared helpers, utils, common functions
-      - **migration** — database migrations, seed files
-      - **other** — documentation, scripts, CI/CD, miscellaneous
+        Categories:
+        - **controller** — route handlers, API controllers, request processors
+        - **model** — data models, schemas, DTOs, entities
+        - **route** — route definitions, URL patterns, navigation configs
+        - **component** — UI components, page components, layout components
+        - **style** — CSS, SCSS, styled-components, Tailwind utilities
+        - **test** — test files, test fixtures, test utilities
+        - **config** — environment configs, build configs, deployment configs
+        - **service** — business logic, service layer, use cases
+        - **utility** — shared helpers, utils, common functions
+        - **migration** — database migrations, seed files
+        - **other** — documentation, scripts, CI/CD, miscellaneous
 
-      Generate **Change Summary**:
-      ```
-      CHANGE SUMMARY
-      ══════════════════════════════
-      Total files changed: N
-        Added: N | Modified: N | Deleted: N
-      Insertions: +N | Deletions: -N
+        Generate **Change Summary**:
+        ```
+        CHANGE SUMMARY
+        ══════════════════════════════
+        Total files changed: N
+          Added: N | Modified: N | Deleted: N
+        Insertions: +N | Deletions: -N
 
-      By category:
-        Controllers: N files
-        Models: N files
-        Components: N files
-        ...
-      ```
+        By category:
+          Controllers: N files
+          Models: N files
+          Components: N files
+          ...
+        ```
 
-      Announce: **CHECKPOINT 1 COMPLETE** — N files parsed and categorized across M categories.
+        Announce: **CHECKPOINT 1 COMPLETE** — N files parsed and categorized across M categories.
 
-      ### Step 2: Map Changes to Modules [CHECKPOINT 2]
+    step_2_map_modules:
+      title: "Step 2: Map Changes to Modules"
+      description: |
+        **[CHECKPOINT 2]**
 
-      **If architecture map is available:**
-      - Use `outputs/repo-analysis-agent/module-mapping.md` to map each changed file to its logical module
-      - Group changes by module
+        **If architecture map is available:**
+        - Use `outputs/repo-analysis-agent/module-mapping.md` to map each changed file to its logical module
+        - Group changes by module
 
-      **If architecture map is NOT available:**
-      - Infer modules from directory structure (src/modules/, src/features/, apps/)
-      - Group by top-level directory as fallback
+        **If architecture map is NOT available:**
+        - Infer modules from directory structure (src/modules/, src/features/, apps/)
+        - Group by top-level directory as fallback
 
-      Generate **Module Impact Table**:
-      | Module | Files Changed | Change Types | Severity |
-      |--------|--------------|-------------|----------|
+        Generate **Module Impact Table**:
+        | Module | Files Changed | Change Types | Severity |
+        |--------|--------------|-------------|----------|
 
-      Severity classification:
-      - **High** — model changes, auth changes, route changes, config changes
-      - **Medium** — controller changes, service changes, component changes
-      - **Low** — style changes, test changes, documentation changes
+        Severity classification:
+        - **High** — model changes, auth changes, route changes, config changes
+        - **Medium** — controller changes, service changes, component changes
+        - **Low** — style changes, test changes, documentation changes
 
-      Announce: **CHECKPOINT 2 COMPLETE** — Changes mapped to N modules.
+        Announce: **CHECKPOINT 2 COMPLETE** — Changes mapped to N modules.
 
-      ### Step 3: Identify Direct Impacts [CHECKPOINT 3]
+    step_3_direct_impacts:
+      title: "Step 3: Identify Direct Impacts"
+      description: |
+        **[CHECKPOINT 3]**
 
-      For each changed file, document the direct functional impact:
+        For each changed file, document the direct functional impact:
 
-      **Controller/Route changes:**
-      - Which API endpoints are affected?
-      - Are request/response schemas changed?
-      - Are new endpoints added or existing ones removed?
-      - Are auth requirements changed?
+        **Controller/Route changes:**
+        - Which API endpoints are affected?
+        - Are request/response schemas changed?
+        - Are new endpoints added or existing ones removed?
+        - Are auth requirements changed?
 
-      **Model/Schema changes:**
-      - Which database tables are affected?
-      - Are fields added, removed, or renamed?
-      - Are relationships changed?
-      - Are validations modified?
+        **Model/Schema changes:**
+        - Which database tables are affected?
+        - Are fields added, removed, or renamed?
+        - Are relationships changed?
+        - Are validations modified?
 
-      **Component changes:**
-      - Which pages display this component?
-      - Are props/inputs changed?
-      - Are event handlers modified?
-      - Are form fields added or removed?
+        **Component changes:**
+        - Which pages display this component?
+        - Are props/inputs changed?
+        - Are event handlers modified?
+        - Are form fields added or removed?
 
-      **Service/Business logic changes:**
-      - Which controllers consume this service?
-      - Are return types changed?
-      - Are business rules modified?
-      - Are side effects (email, notifications) affected?
+        **Service/Business logic changes:**
+        - Which controllers consume this service?
+        - Are return types changed?
+        - Are business rules modified?
+        - Are side effects (email, notifications) affected?
 
-      **Config changes:**
-      - Which environments are affected?
-      - Are feature flags toggled?
-      - Are connection strings or URLs changed?
-      - Are build/deploy settings modified?
+        **Config changes:**
+        - Which environments are affected?
+        - Are feature flags toggled?
+        - Are connection strings or URLs changed?
+        - Are build/deploy settings modified?
 
-      Generate **Direct Impact Table**:
-      | Changed File | Direct Impact | Affected Endpoints | Affected UI | Severity |
-      |-------------|--------------|-------------------|-------------|----------|
+        Generate **Direct Impact Table**:
+        | Changed File | Direct Impact | Affected Endpoints | Affected UI | Severity |
+        |-------------|--------------|-------------------|-------------|----------|
 
-      Announce: **CHECKPOINT 3 COMPLETE** — N direct impacts identified.
+        Announce: **CHECKPOINT 3 COMPLETE** — N direct impacts identified.
 
-      ### Step 4: Trace Indirect Impacts (Dependency Chain) [CHECKPOINT 4]
+    step_4_indirect_impacts:
+      title: "Step 4: Trace Indirect Impacts"
+      description: |
+        **[CHECKPOINT 4]**
 
-      **Trace the import/dependency chain for each changed file:**
+        **Trace the import/dependency chain for each changed file:**
 
-      1. Find all files that import/require the changed file
-      2. For each importing file, find what imports IT (second-level dependents)
-      3. Continue until no new dependents are found (for enterprise scale)
+        1. Find all files that import/require the changed file
+        2. For each importing file, find what imports IT (second-level dependents)
+        3. Continue until no new dependents are found (for enterprise scale)
 
-      **Methods to trace dependencies:**
-      ```bash
-      # Find files that import a changed file
-      grep -r "import.*from.*'./changed-file'" src/
-      grep -r "require.*changed-file" src/
-      ```
+        **Methods to trace dependencies:**
+        ```bash
+        # Find files that import a changed file
+        grep -r "import.*from.*'./changed-file'" src/
+        grep -r "require.*changed-file" src/
+        ```
 
-      **Build dependency chain:**
-      ```
-      changed: src/services/UserService.js
-        ← imported by: src/controllers/UserController.js
-        ← imported by: src/controllers/OrderController.js
-          ← imported by: src/routes/orderRoutes.js
-        ← imported by: src/components/UserProfile.jsx
-          ← imported by: src/pages/DashboardPage.jsx
-      ```
+        **Build dependency chain:**
+        ```
+        changed: src/services/UserService.js
+          ← imported by: src/controllers/UserController.js
+          ← imported by: src/controllers/OrderController.js
+            ← imported by: src/routes/orderRoutes.js
+          ← imported by: src/components/UserProfile.jsx
+            ← imported by: src/pages/DashboardPage.jsx
+        ```
 
-      Generate **Indirect Impact Table**:
-      | Changed File | Dependent File | Dependency Depth | Module |
-      |-------------|---------------|-----------------|--------|
+        Generate **Indirect Impact Table**:
+        | Changed File | Dependent File | Dependency Depth | Module |
+        |-------------|---------------|-----------------|--------|
 
-      Announce: **CHECKPOINT 4 COMPLETE** — N indirect impacts traced across M dependency chains.
+        Announce: **CHECKPOINT 4 COMPLETE** — N indirect impacts traced across M dependency chains.
 
-      ### Step 5: Cross-Reference with Existing Test Cases [CHECKPOINT 5]
+    step_5_cross_reference:
+      title: "Step 5: Cross-Reference with Existing Test Cases"
+      description: |
+        **[CHECKPOINT 5]**
 
-      **Check existing test coverage for all impacted areas:**
+        **Check existing test coverage for all impacted areas:**
 
-      1. Scan `automation/tests/` for test files covering affected modules
-      2. Check `outputs/test-case-generator/` for manual test cases covering affected features
-      3. Identify which impacted areas have existing tests (covered)
-      4. Identify which impacted areas have NO tests (coverage gaps)
+        1. Scan `automation/tests/` for test files covering affected modules
+        2. Check `outputs/test-case-generator/` for manual test cases covering affected features
+        3. Identify which impacted areas have existing tests (covered)
+        4. Identify which impacted areas have NO tests (coverage gaps)
 
-      Generate **Regression Scope Matrix**:
-      | Impacted Area | Existing Tests | Status | Action Needed |
-      |-------------- |---------------|--------|---------------|
-      | User API      | users.spec.js | Covered | Re-run existing |
-      | Order flow    | None          | Gap     | Create new tests |
+        Generate **Regression Scope Matrix**:
+        | Impacted Area | Existing Tests | Status | Action Needed |
+        |-------------- |---------------|--------|---------------|
+        | User API      | users.spec.js | Covered | Re-run existing |
+        | Order flow    | None          | Gap     | Create new tests |
 
-      Generate **Required Regression Test List**:
-      | # | Test Area | Test Type | Priority | Status |
-      |---|-----------|-----------|----------|--------|
-      | 1 | User API  | E2E       | High     | Existing — re-run |
-      | 2 | Order flow| E2E       | Critical | New — must create  |
+        Generate **Required Regression Test List**:
+        | # | Test Area | Test Type | Priority | Status |
+        |---|-----------|-----------|----------|--------|
+        | 1 | User API  | E2E       | High     | Existing — re-run |
+        | 2 | Order flow| E2E       | Critical | New — must create  |
 
-      Announce: **CHECKPOINT 5 COMPLETE** — N regression tests required. M covered by existing tests, P gaps identified.
+        Announce: **CHECKPOINT 5 COMPLETE** — N regression tests required. M covered by existing tests, P gaps identified.
 
-      ### Step 6: Generate Impact Report & Summary [CHECKPOINT 6]
+    step_6_generate_report:
+      title: "Step 6: Generate Impact Report & Summary"
+      description: |
+        **[CHECKPOINT 6]**
 
-      Save all outputs to `outputs/change-impact-agent/`:
+        Save all outputs to `outputs/change-impact-agent/`:
 
-      **1. impact-report.md** — Primary deliverable:
-      - Change summary (files, categories, insertions/deletions)
-      - Module impact table
-      - Direct impact analysis
-      - Indirect impact / dependency chain analysis
-      - Blast radius visualization
+        **1. impact-report.md** — Primary deliverable:
+        - Change summary (files, categories, insertions/deletions)
+        - Module impact table
+        - Direct impact analysis
+        - Indirect impact / dependency chain analysis
+        - Blast radius visualization
 
-      **2. regression-scope.md** — Testing guidance:
-      - Required regression test list (prioritized)
-      - Existing test coverage status
-      - Coverage gaps requiring new tests
-      - Recommended test execution order
+        **2. regression-scope.md** — Testing guidance:
+        - Required regression test list (prioritized)
+        - Existing test coverage status
+        - Coverage gaps requiring new tests
+        - Recommended test execution order
 
-      **3. dependency-trace.md** (standard/enterprise only):
-      - Full dependency chain for each changed file
-      - Import graph showing ripple effects
-      - Transitive impact summary
+        **3. dependency-trace.md** (standard/enterprise only):
+        - Full dependency chain for each changed file
+        - Import graph showing ripple effects
+        - Transitive impact summary
 
-      Present final summary:
-      ```
-      ╔══════════════════════════════════════════════════════╗
-      ║  CHANGE IMPACT ANALYSIS COMPLETE                     ║
-      ╠══════════════════════════════════════════════════════╣
-      ║  Diff: [base] → [head]                               ║
-      ║  Files changed: N (Added: A, Modified: M, Deleted: D)║
-      ║  Modules affected: N                                 ║
-      ║  APIs impacted: N                                    ║
-      ║  UI components impacted: N                           ║
-      ║  Direct impacts: N                                   ║
-      ║  Indirect impacts: N                                 ║
-      ║  Regression tests required: N                        ║
-      ║    Covered by existing tests: M                      ║
-      ║    Coverage gaps (new tests needed): P               ║
-      ║  Documents: 2-3 files in outputs/change-impact-agent ║
-      ╚══════════════════════════════════════════════════════╝
-      ```
+        Present final summary:
+        ```
+        ╔══════════════════════════════════════════════════════╗
+        ║  CHANGE IMPACT ANALYSIS COMPLETE                     ║
+        ╠══════════════════════════════════════════════════════╣
+        ║  Diff: [base] → [head]                               ║
+        ║  Files changed: N (Added: A, Modified: M, Deleted: D)║
+        ║  Modules affected: N                                 ║
+        ║  APIs impacted: N                                    ║
+        ║  UI components impacted: N                           ║
+        ║  Direct impacts: N                                   ║
+        ║  Indirect impacts: N                                 ║
+        ║  Regression tests required: N                        ║
+        ║    Covered by existing tests: M                      ║
+        ║    Coverage gaps (new tests needed): P               ║
+        ║  Documents: 2-3 files in outputs/change-impact-agent ║
+        ╚══════════════════════════════════════════════════════╝
+        ```
 
-      Recommend next steps:
-      - **Test Scenario Agent** — to generate test scenarios for coverage gaps
-      - **Automation Agent** — to write new E2E tests for uncovered impacts
-      - **Retest Agent** — to execute the regression test suite
+        Recommend next steps:
+        - **Test Scenario Agent** — to generate test scenarios for coverage gaps
+        - **Automation Agent** — to write new E2E tests for uncovered impacts
+        - **Retest Agent** — to execute the regression test suite
 
   context:
     loads: ["project-context.md"]
@@ -405,15 +427,6 @@ agent:
       description: "[CR] Commit Range — analyze a range of commits"
     - trigger: "PR or fuzzy match"
       description: "[PR] Pull Request Analysis — analyze a PR's impact"
-
-  handoff:
-    on_complete:
-      - agent: "test-scenario-agent"
-        condition: "When coverage gaps need new test scenarios"
-      - agent: "automation-agent"
-        condition: "When new E2E tests need to be written for uncovered impacts"
-      - agent: "retest-agent"
-        condition: "When regression test suite is ready for execution"
 
   scale:
     quick: |

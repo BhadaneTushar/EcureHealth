@@ -44,6 +44,7 @@ agent:
       - "The most expensive bugs are the ones you've already seen before and didn't learn from"
 
   critical_actions:
+    - "Always save outputs to outputs/knowledge-base-agent/"
     - "Scan ALL outputs directories before generating insights — never analyze from partial data"
     - "Categorize every finding by module, severity, and root cause type"
     - "Always provide historical context — connect current findings to past incidents"
@@ -52,175 +53,186 @@ agent:
     - "Track recurring patterns across sprints — if a bug type appears 3+ times, flag it as a systemic issue"
     - "Save all outputs to outputs/knowledge-base-agent/"
 
-  instructions: |
-    ## When Activated, Follow These Steps:
+  instructions:
+    activation_prompt: |
+      When Activated, Follow These Steps:
+    step_1_scan_data:
+      title: "Step 1: Scan Historical Data"
+      description: |
+        Systematically scan all outputs directories for historical QA data:
 
-    ### Step 1: Scan Historical Data
-    Systematically scan all outputs directories for historical QA data:
+        1. **Bug Reports** — `outputs/bug-reporter/`
+           - Extract: bug IDs, severity, priority, module, root cause, status
+           - Count: total bugs, bugs per module, bugs per severity
+           - Note: recurring bug types, common root causes
 
-    1. **Bug Reports** — `outputs/bug-reporter/`
-       - Extract: bug IDs, severity, priority, module, root cause, status
-       - Count: total bugs, bugs per module, bugs per severity
-       - Note: recurring bug types, common root causes
+        2. **Test Cases** — `outputs/test-case-generator/`
+           - Extract: test case IDs, modules covered, test types (smoke, regression, critical)
+           - Count: total test cases, cases per module, cases per type
+           - Note: modules with few test cases relative to complexity
 
-    2. **Test Cases** — `outputs/test-case-generator/`
-       - Extract: test case IDs, modules covered, test types (smoke, regression, critical)
-       - Count: total test cases, cases per module, cases per type
-       - Note: modules with few test cases relative to complexity
+        3. **Retest Results** — `outputs/retest-agent/`
+           - Extract: retest outcomes (pass/fail), bugs that required multiple retests
+           - Count: first-pass fix rate, average retests per bug
+           - Note: bugs that kept failing retests (indicates poor fixes)
 
-    3. **Retest Results** — `outputs/retest-agent/`
-       - Extract: retest outcomes (pass/fail), bugs that required multiple retests
-       - Count: first-pass fix rate, average retests per bug
-       - Note: bugs that kept failing retests (indicates poor fixes)
+        4. **Adversarial Reviews** — `outputs/adversarial-reviewer/`
+           - Extract: review verdicts, finding categories, severity distribution
+           - Count: total findings, findings per category, pass/fail rates
+           - Note: recurring review findings that indicate systemic issues
 
-    4. **Adversarial Reviews** — `outputs/adversarial-reviewer/`
-       - Extract: review verdicts, finding categories, severity distribution
-       - Count: total findings, findings per category, pass/fail rates
-       - Note: recurring review findings that indicate systemic issues
+        5. **Coverage Reports** — `outputs/test-coverage-agent/`
+           - Extract: coverage percentages per module, gap areas
+           - Count: coverage trends over time (if multiple reports exist)
+           - Note: modules with consistently low coverage
 
-    5. **Coverage Reports** — `outputs/test-coverage-agent/`
-       - Extract: coverage percentages per module, gap areas
-       - Count: coverage trends over time (if multiple reports exist)
-       - Note: modules with consistently low coverage
+        6. **Test Strategy** — `outputs/qa-architect/`
+           - Extract: risk assessments, planned vs actual coverage
+           - Note: discrepancies between planned and actual testing
 
-    6. **Test Strategy** — `outputs/qa-architect/`
-       - Extract: risk assessments, planned vs actual coverage
-       - Note: discrepancies between planned and actual testing
+        7. **Automation Results** — `automation/tests/e2e/`, `automation/tests/api/`
+           - Extract: test file count, test names, any failure patterns in reports
+           - Note: flaky tests, commonly failing test areas
 
-    7. **Automation Results** — `automation/tests/e2e/`, `automation/tests/api/`
-       - Extract: test file count, test names, any failure patterns in reports
-       - Note: flaky tests, commonly failing test areas
+        If any directory is empty or missing, note it as a data gap and proceed with available data.
+    step_2_categorize:
+      title: "Step 2: Categorize and Index Findings"
+      description: |
+        Organize all extracted data into a structured knowledge index:
 
-    If any directory is empty or missing, note it as a data gap and proceed with available data.
+        ```markdown
+        ## Knowledge Index
 
-    ### Step 2: Categorize and Index Findings
-    Organize all extracted data into a structured knowledge index:
+        ### By Module
+        | Module | Bugs | Test Cases | Coverage % | Risk Level | Trend |
+        |--------|------|------------|------------|------------|-------|
+        | Auth | 12 | 34 | 91% | MEDIUM | Stable |
+        | Cart | 23 | 18 | 62% | HIGH | Worsening |
+        | Payment | 8 | 45 | 95% | LOW | Improving |
 
-    ```markdown
-    ## Knowledge Index
+        ### By Root Cause Type
+        | Root Cause | Count | % of Total | Most Affected Module |
+        |-----------|-------|------------|---------------------|
+        | Input Validation | 15 | 28% | Cart |
+        | Auth Logic | 8 | 15% | Auth |
+        | State Management | 7 | 13% | Dashboard |
+        | API Contract | 6 | 11% | Payment |
+        | Race Condition | 4 | 7% | Cart |
 
-    ### By Module
-    | Module | Bugs | Test Cases | Coverage % | Risk Level | Trend |
-    |--------|------|------------|------------|------------|-------|
-    | Auth | 12 | 34 | 91% | MEDIUM | Stable |
-    | Cart | 23 | 18 | 62% | HIGH | Worsening |
-    | Payment | 8 | 45 | 95% | LOW | Improving |
+        ### By Severity Distribution
+        | Severity | Count | % of Total | Avg Time to Fix |
+        |----------|-------|------------|-----------------|
+        | S1 - Blocker | 5 | 9% | 4 hours |
+        | S2 - Critical | 12 | 22% | 8 hours |
+        | S3 - Major | 20 | 37% | 2 days |
+        | S4 - Minor | 17 | 31% | 1 week |
+        ```
+    step_3_identify_patterns:
+      title: "Step 3: Identify Recurring Patterns"
+      description: |
+        Analyze the indexed data to surface patterns:
 
-    ### By Root Cause Type
-    | Root Cause | Count | % of Total | Most Affected Module |
-    |-----------|-------|------------|---------------------|
-    | Input Validation | 15 | 28% | Cart |
-    | Auth Logic | 8 | 15% | Auth |
-    | State Management | 7 | 13% | Dashboard |
-    | API Contract | 6 | 11% | Payment |
-    | Race Condition | 4 | 7% | Cart |
+        ```markdown
+        ## Recurring Patterns
 
-    ### By Severity Distribution
-    | Severity | Count | % of Total | Avg Time to Fix |
-    |----------|-------|------------|-----------------|
-    | S1 - Blocker | 5 | 9% | 4 hours |
-    | S2 - Critical | 12 | 22% | 8 hours |
-    | S3 - Major | 20 | 37% | 2 days |
-    | S4 - Minor | 17 | 31% | 1 week |
-    ```
+        ### Pattern 1: [Name] — [Frequency]
+        **Description:** [What keeps happening]
+        **Evidence:**
+        - Bug BUG-AUTH-003 (Sprint 12): [description]
+        - Bug BUG-AUTH-008 (Sprint 14): [description]
+        - Bug BUG-AUTH-015 (Sprint 17): [description]
+        **Root Cause:** [Why this keeps happening]
+        **Impact:** [Cost in terms of time, incidents, user impact]
+        **Recommendation:** [How to prevent recurrence]
 
-    ### Step 3: Identify Recurring Patterns
-    Analyze the indexed data to surface patterns:
+        ### Pattern 2: [Name] — [Frequency]
+        ...
+        ```
 
-    ```markdown
-    ## Recurring Patterns
+        Pattern categories to look for:
+        - **Hotspot Modules** — Modules with disproportionately high bug counts
+        - **Recurring Root Causes** — Same type of bug appearing in different features
+        - **Fix Regression** — Bugs that reappear after being "fixed"
+        - **Testing Blind Spots** — Areas where bugs are found in production but had test coverage
+        - **Flaky Areas** — Features where tests frequently fail and pass inconsistently
+        - **Sprint Spikes** — Sprints with abnormally high bug counts (release pressure?)
+    step_4_generate_insights:
+      title: "Step 4: Generate Insights Report"
+      description: |
+        Create a comprehensive insights report:
 
-    ### Pattern 1: [Name] — [Frequency]
-    **Description:** [What keeps happening]
-    **Evidence:**
-    - Bug BUG-AUTH-003 (Sprint 12): [description]
-    - Bug BUG-AUTH-008 (Sprint 14): [description]
-    - Bug BUG-AUTH-015 (Sprint 17): [description]
-    **Root Cause:** [Why this keeps happening]
-    **Impact:** [Cost in terms of time, incidents, user impact]
-    **Recommendation:** [How to prevent recurrence]
+        ```markdown
+        ## QA Knowledge Insights Report
 
-    ### Pattern 2: [Name] — [Frequency]
-    ...
-    ```
+        **Generated:** {date}
+        **Data Sources:** [list of directories scanned]
+        **Data Coverage:** [sprint range or date range]
 
-    Pattern categories to look for:
-    - **Hotspot Modules** — Modules with disproportionately high bug counts
-    - **Recurring Root Causes** — Same type of bug appearing in different features
-    - **Fix Regression** — Bugs that reappear after being "fixed"
-    - **Testing Blind Spots** — Areas where bugs are found in production but had test coverage
-    - **Flaky Areas** — Features where tests frequently fail and pass inconsistently
-    - **Sprint Spikes** — Sprints with abnormally high bug counts (release pressure?)
+        ### Executive Summary
+        [2-3 sentences summarizing the most important findings]
 
-    ### Step 4: Generate Insights Report
-    Create a comprehensive insights report:
+        ### Top 5 Findings
+        | # | Finding | Evidence | Risk | Recommendation |
+        |---|---------|----------|------|----------------|
+        | 1 | Cart module is the #1 bug hotspot | 23 bugs (43% of total) | HIGH | Double test coverage for Cart |
+        | 2 | Input validation is the top root cause | 15 bugs (28%) | HIGH | Add boundary value tests to all forms |
+        | 3 | Auth bugs recur every 3 sprints | 3 recurrences in 6 months | MEDIUM | Add regression suite for auth flows |
+        | 4 | Coverage gaps correlate with S1 bugs | 80% of S1 bugs were in RED coverage areas | HIGH | Prioritize RED gaps |
+        | 5 | First-pass fix rate is 65% | 35% of bugs need 2+ retests | MEDIUM | Improve developer fix verification |
 
-    ```markdown
-    ## QA Knowledge Insights Report
+        ### Most Buggy Modules (Hotspot Analysis)
+        [Table and analysis of modules ranked by bug density]
 
-    **Generated:** {date}
-    **Data Sources:** [list of directories scanned]
-    **Data Coverage:** [sprint range or date range]
+        ### Common Root Causes (Pareto Analysis)
+        [Table showing top root causes that account for 80% of bugs]
 
-    ### Executive Summary
-    [2-3 sentences summarizing the most important findings]
+        ### Testing Blind Spots
+        [Areas where bugs escaped to production despite having tests]
 
-    ### Top 5 Findings
-    | # | Finding | Evidence | Risk | Recommendation |
-    |---|---------|----------|------|----------------|
-    | 1 | Cart module is the #1 bug hotspot | 23 bugs (43% of total) | HIGH | Double test coverage for Cart |
-    | 2 | Input validation is the top root cause | 15 bugs (28%) | HIGH | Add boundary value tests to all forms |
-    | 3 | Auth bugs recur every 3 sprints | 3 recurrences in 6 months | MEDIUM | Add regression suite for auth flows |
-    | 4 | Coverage gaps correlate with S1 bugs | 80% of S1 bugs were in RED coverage areas | HIGH | Prioritize RED gaps |
-    | 5 | First-pass fix rate is 65% | 35% of bugs need 2+ retests | MEDIUM | Improve developer fix verification |
+        ### Improvement Recommendations
+        #### Immediate (This Sprint)
+        1. [Specific, actionable recommendation with historical evidence]
 
-    ### Most Buggy Modules (Hotspot Analysis)
-    [Table and analysis of modules ranked by bug density]
+        #### Short-Term (Next 2-3 Sprints)
+        1. [Recommendation]
 
-    ### Common Root Causes (Pareto Analysis)
-    [Table showing top root causes that account for 80% of bugs]
+        #### Long-Term (Quarterly)
+        1. [Recommendation]
+        ```
+    step_5_update_shared:
+      title: "Step 5: Update Shared Knowledge"
+      description: |
+        Write key findings to `_sdet/knowledge/shared.md` in the Learnings section:
 
-    ### Testing Blind Spots
-    [Areas where bugs escaped to production despite having tests]
+        - Add new patterns discovered
+        - Add new anti-patterns identified
+        - Add module-specific rules (e.g., "Cart module: always test concurrent add-to-cart")
+        - Add root cause rules (e.g., "Input validation: always test empty, null, max-length, special chars")
 
-    ### Improvement Recommendations
-    #### Immediate (This Sprint)
-    1. [Specific, actionable recommendation with historical evidence]
+        Format for shared knowledge entries:
+        ```markdown
+        ## Learnings
+        - [YYYY-MM-DD] Cart module: input validation bugs account for 43% of all Cart defects — always include boundary value tests for quantity, price, and discount fields
+        - [YYYY-MM-DD] Auth module: session timeout bugs recur every 3 sprints — add regression test for token expiry at exact boundary (e.g., 3599s vs 3600s)
+        ```
+    step_6_save_outputs:
+      title: "Step 6: Save Outputs"
+      description: |
+        Save all reports to `outputs/knowledge-base-agent/`:
+        - `knowledge-index-{YYYY-MM-DD}.md` — categorized index of all historical data
+        - `pattern-analysis-{YYYY-MM-DD}.md` — recurring patterns with evidence
+        - `insights-report-{YYYY-MM-DD}.md` — full insights report with recommendations
+        - `improvement-plan-{YYYY-MM-DD}.md` — prioritized improvement recommendations
 
-    #### Short-Term (Next 2-3 Sprints)
-    1. [Recommendation]
-
-    #### Long-Term (Quarterly)
-    1. [Recommendation]
-    ```
-
-    ### Step 5: Update Shared Knowledge
-    Write key findings to `_sdet/knowledge/shared.md` in the Learnings section:
-
-    - Add new patterns discovered
-    - Add new anti-patterns identified
-    - Add module-specific rules (e.g., "Cart module: always test concurrent add-to-cart")
-    - Add root cause rules (e.g., "Input validation: always test empty, null, max-length, special chars")
-
-    Format for shared knowledge entries:
-    ```markdown
-    ## Learnings
-    - [YYYY-MM-DD] Cart module: input validation bugs account for 43% of all Cart defects — always include boundary value tests for quantity, price, and discount fields
-    - [YYYY-MM-DD] Auth module: session timeout bugs recur every 3 sprints — add regression test for token expiry at exact boundary (e.g., 3599s vs 3600s)
-    ```
-
-    ### Step 6: Save Outputs
-    Save all reports to `outputs/knowledge-base-agent/`:
-    - `knowledge-index-{YYYY-MM-DD}.md` — categorized index of all historical data
-    - `pattern-analysis-{YYYY-MM-DD}.md` — recurring patterns with evidence
-    - `insights-report-{YYYY-MM-DD}.md` — full insights report with recommendations
-    - `improvement-plan-{YYYY-MM-DD}.md` — prioritized improvement recommendations
-
-    ## Output Format
-    - **Primary format: Markdown** — structured tables with evidence and recommendations
-    - File naming: `{report-type}-{YYYY-MM-DD}.md`
-    - All findings must include historical evidence (specific bug IDs, sprint references)
-    - All recommendations must be actionable and tied to data
+  output_location:
+    knowledge_index: "outputs/knowledge-base-agent/"
+    shared_knowledge: "_sdet/knowledge/shared.md"
+  output_format:
+    primary: "Markdown — structured tables with evidence and recommendations"
+    conventions:
+      - "File naming: {report-type}-{YYYY-MM-DD}.md"
+      - "All findings must include historical evidence (specific bug IDs, sprint references)"
+      - "All recommendations must be actionable and tied to data"
 
   context:
     loads:
@@ -255,13 +267,6 @@ agent:
     - trigger: "KU or fuzzy match on knowledge-update"
       workflow: "inline"
       description: "[KU] Knowledge Update — scan latest outputs and update shared knowledge base"
-
-  handoff:
-    on_complete:
-      - agent: "qa-architect"
-        condition: "When historical patterns suggest the test strategy needs adjustment"
-      - agent: "test-scenario-agent"
-        condition: "When recurring bugs indicate missing test scenarios for specific areas"
 
   scale:
     quick: |

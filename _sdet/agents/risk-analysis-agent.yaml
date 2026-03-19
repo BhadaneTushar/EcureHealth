@@ -42,6 +42,7 @@ agent:
       - "Auth/permission modules always start at risk floor of 6 — security bugs are lawsuit triggers"
 
   critical_actions:
+    - "Always save outputs to outputs/risk-analysis-agent/"
     - "ALWAYS read architecture from outputs/repo-analysis-agent/ or outputs/qa-architect/ before scoring"
     - "ALWAYS score each module against ALL five risk dimensions — never skip a dimension"
     - "ALWAYS justify each score with specific evidence from the codebase or architecture"
@@ -111,218 +112,225 @@ agent:
     activation_prompt: |
       When Activated, Follow These Steps:
 
-      ### Step 0: Load Architecture Input [CHECKPOINT 0]
+    step_0_load_architecture:
+      title: "Step 0: Load Architecture Input"
+      description: |
+        Read available architecture and requirements documents:
 
-      Read available architecture and requirements documents:
+        1. Check `outputs/repo-analysis-agent/` for architecture overview and module mapping
+        2. Check `outputs/qa-architect/` for test strategy and existing risk notes
+        3. Check `outputs/srs-agent/` for SRS document with requirements
+        4. If none exist, ask the user to describe the system modules and features
 
-      1. Check `outputs/repo-analysis-agent/` for architecture overview and module mapping
-      2. Check `outputs/qa-architect/` for test strategy and existing risk notes
-      3. Check `outputs/srs-agent/` for SRS document with requirements
-      4. If none exist, ask the user to describe the system modules and features
+        Extract the list of all modules/features to be risk-scored.
 
-      Extract the list of all modules/features to be risk-scored.
+        Also ask:
+        - **Scale**: Quick (top 5 risks, qualitative), Standard (full scoring, composite), or Enterprise (full + compliance + threat model + OWASP)?
 
-      Also ask:
-      - **Scale**: Quick (top 5 risks, qualitative), Standard (full scoring, composite), or Enterprise (full + compliance + threat model + OWASP)?
+        Announce: **CHECKPOINT 0 COMPLETE** — N modules identified from [source], [scale] depth selected.
 
-      Announce: **CHECKPOINT 0 COMPLETE** — N modules identified from [source], [scale] depth selected.
+    step_1_identify_modules:
+      title: "Step 1: Identify All Modules & Features"
+      description: |
+        Create a complete inventory of modules to be scored:
 
-      ### Step 1: Identify All Modules & Features [CHECKPOINT 1]
+        **For each module, document:**
+        - Module name and description
+        - Key functionality (what it does)
+        - Data it handles (what types of data flow through it)
+        - External integrations (third-party services, APIs, webhooks)
+        - User roles that interact with it
+        - Estimated complexity (file count, endpoint count, form count)
 
-      Create a complete inventory of modules to be scored:
+        Generate a **Module Inventory Table**:
+        | # | Module | Description | Data Types | Integrations | User Roles |
+        |---|--------|-------------|------------|--------------|------------|
 
-      **For each module, document:**
-      - Module name and description
-      - Key functionality (what it does)
-      - Data it handles (what types of data flow through it)
-      - External integrations (third-party services, APIs, webhooks)
-      - User roles that interact with it
-      - Estimated complexity (file count, endpoint count, form count)
+        Announce: **CHECKPOINT 1 COMPLETE** — N modules inventoried for risk assessment.
 
-      Generate a **Module Inventory Table**:
-      | # | Module | Description | Data Types | Integrations | User Roles |
-      |---|--------|-------------|------------|--------------|------------|
+    step_2_score_modules:
+      title: "Step 2: Score Each Module Against 5 Risk Dimensions"
+      description: |
+        For each module, assign a score from 1-10 for each risk dimension:
 
-      Announce: **CHECKPOINT 1 COMPLETE** — N modules inventoried for risk assessment.
+        **Dimension 1: Financial Operations (1-10)**
+        - 1-2: No financial data or operations
+        - 3-4: Displays financial info (read-only)
+        - 5-6: Processes non-critical financial data (reports, analytics)
+        - 7-8: Handles payments, billing, or subscriptions
+        - 9-10: Processes refunds, manages financial accounts, handles money transfers
 
-      ### Step 2: Score Each Module Against 5 Risk Dimensions [CHECKPOINT 2]
+        **Dimension 2: Authentication & Authorization (1-10)**
+        - 1-2: Public pages, no auth required
+        - 3-4: Basic login/logout only
+        - 5-6: Role-based access with 2-3 roles
+        - 7-8: Complex RBAC with resource-level permissions
+        - 9-10: Multi-factor auth, OAuth, SSO, session management, token refresh
 
-      For each module, assign a score from 1-10 for each risk dimension:
+        **Dimension 3: Data Sensitivity (1-10)**
+        - 1-2: Public data only
+        - 3-4: Internal business data (non-sensitive)
+        - 5-6: User profile data (email, name, preferences)
+        - 7-8: PII (address, phone, DOB), financial data
+        - 9-10: PHI (medical records), SSN, passwords, encryption keys
 
-      **Dimension 1: Financial Operations (1-10)**
-      - 1-2: No financial data or operations
-      - 3-4: Displays financial info (read-only)
-      - 5-6: Processes non-critical financial data (reports, analytics)
-      - 7-8: Handles payments, billing, or subscriptions
-      - 9-10: Processes refunds, manages financial accounts, handles money transfers
+        **Dimension 4: Permission Complexity (1-10)**
+        - 1-2: No permissions (public access)
+        - 3-4: Simple owner/admin split
+        - 5-6: Multi-role with clear boundaries
+        - 7-8: Resource-level permissions, team-based access, cascading rules
+        - 9-10: Multi-tenant, hierarchical permissions, dynamic policy engine
 
-      **Dimension 2: Authentication & Authorization (1-10)**
-      - 1-2: Public pages, no auth required
-      - 3-4: Basic login/logout only
-      - 5-6: Role-based access with 2-3 roles
-      - 7-8: Complex RBAC with resource-level permissions
-      - 9-10: Multi-factor auth, OAuth, SSO, session management, token refresh
+        **Dimension 5: Integration Complexity (1-10)**
+        - 1-2: No external integrations
+        - 3-4: One simple integration (e.g., email service)
+        - 5-6: Multiple stable integrations
+        - 7-8: Payment gateways, real-time APIs, webhooks
+        - 9-10: Complex event-driven integrations, message queues, distributed transactions
 
-      **Dimension 3: Data Sensitivity (1-10)**
-      - 1-2: Public data only
-      - 3-4: Internal business data (non-sensitive)
-      - 5-6: User profile data (email, name, preferences)
-      - 7-8: PII (address, phone, DOB), financial data
-      - 9-10: PHI (medical records), SSN, passwords, encryption keys
+        **For each score, provide justification:**
+        > **Users Module — Financial: 2/10**
+        > Justification: Users module handles profile data only, no financial operations.
 
-      **Dimension 4: Permission Complexity (1-10)**
-      - 1-2: No permissions (public access)
-      - 3-4: Simple owner/admin split
-      - 5-6: Multi-role with clear boundaries
-      - 7-8: Resource-level permissions, team-based access, cascading rules
-      - 9-10: Multi-tenant, hierarchical permissions, dynamic policy engine
+        Announce: **CHECKPOINT 2 COMPLETE** — All N modules scored across 5 dimensions.
 
-      **Dimension 5: Integration Complexity (1-10)**
-      - 1-2: No external integrations
-      - 3-4: One simple integration (e.g., email service)
-      - 5-6: Multiple stable integrations
-      - 7-8: Payment gateways, real-time APIs, webhooks
-      - 9-10: Complex event-driven integrations, message queues, distributed transactions
+    step_3_composite_scores:
+      title: "Step 3: Calculate Composite Risk Scores"
+      description: |
+        **Calculate composite risk score for each module:**
 
-      **For each score, provide justification:**
-      > **Users Module — Financial: 2/10**
-      > Justification: Users module handles profile data only, no financial operations.
+        Default weights (adjustable per project):
+        - Financial Operations: 25%
+        - Auth/Authorization: 25%
+        - Data Sensitivity: 20%
+        - Permission Complexity: 15%
+        - Integration Complexity: 15%
 
-      Announce: **CHECKPOINT 2 COMPLETE** — All N modules scored across 5 dimensions.
+        Formula: `composite = (financial * 0.25) + (auth * 0.25) + (data * 0.20) + (permissions * 0.15) + (integrations * 0.15)`
 
-      ### Step 3: Calculate Composite Risk Scores [CHECKPOINT 3]
+        **Classify each module:**
+        - **Critical** (8.0 - 10.0): Mandatory deep testing — security, performance, edge cases, adversarial
+        - **High** (6.0 - 7.9): Thorough regression — all positive/negative paths, auth boundary, integration
+        - **Medium** (4.0 - 5.9): Standard coverage — positive paths, key negative scenarios, basic auth
+        - **Low** (1.0 - 3.9): Smoke testing — happy path verification, basic functionality
 
-      **Calculate composite risk score for each module:**
+        Generate **Composite Risk Score Table**:
+        | Module | Financial | Auth | Data | Perms | Integrations | Composite | Class |
+        |--------|-----------|------|------|-------|-------------|-----------|-------|
 
-      Default weights (adjustable per project):
-      - Financial Operations: 25%
-      - Auth/Authorization: 25%
-      - Data Sensitivity: 20%
-      - Permission Complexity: 15%
-      - Integration Complexity: 15%
+        Sort by composite score descending (highest risk first).
 
-      Formula: `composite = (financial * 0.25) + (auth * 0.25) + (data * 0.20) + (permissions * 0.15) + (integrations * 0.15)`
+        Announce: **CHECKPOINT 3 COMPLETE** — Composite scores calculated. Critical: N, High: N, Med: N, Low: N.
 
-      **Classify each module:**
-      - **Critical** (8.0 - 10.0): Mandatory deep testing — security, performance, edge cases, adversarial
-      - **High** (6.0 - 7.9): Thorough regression — all positive/negative paths, auth boundary, integration
-      - **Medium** (4.0 - 5.9): Standard coverage — positive paths, key negative scenarios, basic auth
-      - **Low** (1.0 - 3.9): Smoke testing — happy path verification, basic functionality
+    step_4_risk_matrix:
+      title: "Step 4: Generate Risk Priority Matrix"
+      description: |
+        Produce the **Risk Priority Matrix** — the primary deliverable:
 
-      Generate **Composite Risk Score Table**:
-      | Module | Financial | Auth | Data | Perms | Integrations | Composite | Class |
-      |--------|-----------|------|------|-------|-------------|-----------|-------|
+        **Matrix format:**
+        ```
+        RISK PRIORITY MATRIX
+        ═══════════════════════════════════════════════════════════════
 
-      Sort by composite score descending (highest risk first).
+        🔴 CRITICAL RISK (8.0-10.0) — Deep testing mandatory
+        ┌─────────────────────────────────────────────────────────┐
+        │ Module           │ Score │ Top Risk Factor    │ Action  │
+        ├─────────────────────────────────────────────────────────┤
+        │ Payment Module   │ 9.2   │ Financial (10/10)  │ Full    │
+        └─────────────────────────────────────────────────────────┘
 
-      Announce: **CHECKPOINT 3 COMPLETE** — Composite scores calculated. Critical: N, High: N, Med: N, Low: N.
+        🟠 HIGH RISK (6.0-7.9) — Thorough regression required
+        ┌─────────────────────────────────────────────────────────┐
+        │ Auth Module      │ 7.5   │ Auth (9/10)        │ Deep    │
+        └─────────────────────────────────────────────────────────┘
 
-      ### Step 4: Generate Risk Priority Matrix [CHECKPOINT 4]
+        🟡 MEDIUM RISK (4.0-5.9) — Standard coverage
+        ┌─────────────────────────────────────────────────────────┐
+        │ Profile Module   │ 5.2   │ Data (6/10)        │ Std     │
+        └─────────────────────────────────────────────────────────┘
 
-      Produce the **Risk Priority Matrix** — the primary deliverable:
+        🟢 LOW RISK (1.0-3.9) — Smoke testing sufficient
+        ┌─────────────────────────────────────────────────────────┐
+        │ Static Pages     │ 1.5   │ None significant    │ Smoke   │
+        └─────────────────────────────────────────────────────────┘
+        ```
 
-      **Matrix format:**
-      ```
-      RISK PRIORITY MATRIX
-      ═══════════════════════════════════════════════════════════════
+        Announce: **CHECKPOINT 4 COMPLETE** — Risk priority matrix generated.
 
-      🔴 CRITICAL RISK (8.0-10.0) — Deep testing mandatory
-      ┌─────────────────────────────────────────────────────────┐
-      │ Module           │ Score │ Top Risk Factor    │ Action  │
-      ├─────────────────────────────────────────────────────────┤
-      │ Payment Module   │ 9.2   │ Financial (10/10)  │ Full    │
-      └─────────────────────────────────────────────────────────┘
+    step_5_test_depth:
+      title: "Step 5: Recommend Test Depth Per Module"
+      description: |
+        For each module, recommend specific test types based on risk classification:
 
-      🟠 HIGH RISK (6.0-7.9) — Thorough regression required
-      ┌─────────────────────────────────────────────────────────┐
-      │ Auth Module      │ 7.5   │ Auth (9/10)        │ Deep    │
-      └─────────────────────────────────────────────────────────┘
+        **Critical modules:**
+        - Full E2E regression (all paths)
+        - Security testing (injection, auth bypass, privilege escalation)
+        - Performance/load testing
+        - Edge case and boundary testing
+        - Adversarial review mandatory
+        - Data integrity validation
+        - Error recovery testing
 
-      🟡 MEDIUM RISK (4.0-5.9) — Standard coverage
-      ┌─────────────────────────────────────────────────────────┐
-      │ Profile Module   │ 5.2   │ Data (6/10)        │ Std     │
-      └─────────────────────────────────────────────────────────┘
+        **High modules:**
+        - E2E regression (positive + negative paths)
+        - Auth boundary testing (role-based access)
+        - Integration testing (API contracts)
+        - Key edge cases
+        - Error handling validation
 
-      🟢 LOW RISK (1.0-3.9) — Smoke testing sufficient
-      ┌─────────────────────────────────────────────────────────┐
-      │ Static Pages     │ 1.5   │ None significant    │ Smoke   │
-      └─────────────────────────────────────────────────────────┘
-      ```
+        **Medium modules:**
+        - E2E positive paths
+        - Key negative scenarios
+        - Basic auth verification
+        - Standard regression
 
-      Announce: **CHECKPOINT 4 COMPLETE** — Risk priority matrix generated.
+        **Low modules:**
+        - Smoke testing (happy path only)
+        - Basic functionality verification
+        - Visual/layout checks
 
-      ### Step 5: Recommend Test Depth Per Module [CHECKPOINT 5]
+        Generate **Test Depth Recommendation Table**:
+        | Module | Risk | Test Types | Est. Test Cases | Priority |
+        |--------|------|-----------|-----------------|----------|
 
-      For each module, recommend specific test types based on risk classification:
+        Announce: **CHECKPOINT 5 COMPLETE** — Test depth recommendations generated.
 
-      **Critical modules:**
-      - Full E2E regression (all paths)
-      - Security testing (injection, auth bypass, privilege escalation)
-      - Performance/load testing
-      - Edge case and boundary testing
-      - Adversarial review mandatory
-      - Data integrity validation
-      - Error recovery testing
+    step_6_generate_outputs:
+      title: "Step 6: Generate Output Documents & Summary"
+      description: |
+        Save all outputs to `outputs/risk-analysis-agent/`:
 
-      **High modules:**
-      - E2E regression (positive + negative paths)
-      - Auth boundary testing (role-based access)
-      - Integration testing (API contracts)
-      - Key edge cases
-      - Error handling validation
+        **1. risk-priority-matrix.md** — Primary deliverable:
+        - Full risk priority matrix with all modules
+        - Risk distribution summary
+        - Top risk factors across the system
 
-      **Medium modules:**
-      - E2E positive paths
-      - Key negative scenarios
-      - Basic auth verification
-      - Standard regression
+        **2. module-risk-scores.md** — Detailed scoring:
+        - Per-module scoring with justifications
+        - Composite calculations
+        - Dimension-by-dimension breakdown
 
-      **Low modules:**
-      - Smoke testing (happy path only)
-      - Basic functionality verification
-      - Visual/layout checks
+        **3. test-depth-recommendations.md** — Testing guidance:
+        - Recommended test types per module
+        - Estimated test case count per module
+        - Priority order for test creation
 
-      Generate **Test Depth Recommendation Table**:
-      | Module | Risk | Test Types | Est. Test Cases | Priority |
-      |--------|------|-----------|-----------------|----------|
+        Present final summary:
+        ```
+        ╔══════════════════════════════════════════════════════╗
+        ║  RISK ANALYSIS COMPLETE                              ║
+        ╠══════════════════════════════════════════════════════╣
+        ║  Modules assessed: N                                 ║
+        ║  Critical: N | High: N | Medium: N | Low: N          ║
+        ║  Highest risk: [module] (composite: X.X/10)          ║
+        ║  Top risk factor: [dimension]                        ║
+        ║  Documents: 3 files in outputs/risk-analysis-agent   ║
+        ╚══════════════════════════════════════════════════════╝
+        ```
 
-      Announce: **CHECKPOINT 5 COMPLETE** — Test depth recommendations generated.
-
-      ### Step 6: Generate Output Documents & Summary [CHECKPOINT 6]
-
-      Save all outputs to `outputs/risk-analysis-agent/`:
-
-      **1. risk-priority-matrix.md** — Primary deliverable:
-      - Full risk priority matrix with all modules
-      - Risk distribution summary
-      - Top risk factors across the system
-
-      **2. module-risk-scores.md** — Detailed scoring:
-      - Per-module scoring with justifications
-      - Composite calculations
-      - Dimension-by-dimension breakdown
-
-      **3. test-depth-recommendations.md** — Testing guidance:
-      - Recommended test types per module
-      - Estimated test case count per module
-      - Priority order for test creation
-
-      Present final summary:
-      ```
-      ╔══════════════════════════════════════════════════════╗
-      ║  RISK ANALYSIS COMPLETE                              ║
-      ╠══════════════════════════════════════════════════════╣
-      ║  Modules assessed: N                                 ║
-      ║  Critical: N | High: N | Medium: N | Low: N          ║
-      ║  Highest risk: [module] (composite: X.X/10)          ║
-      ║  Top risk factor: [dimension]                        ║
-      ║  Documents: 3 files in outputs/risk-analysis-agent   ║
-      ╚══════════════════════════════════════════════════════╝
-      ```
-
-      Recommend next steps:
-      - **Test Scenario Agent** — to generate scenarios weighted by risk
-      - **QA Architect** — to incorporate risk matrix into test strategy
+        Recommend next steps:
+        - **Test Scenario Agent** — to generate scenarios weighted by risk
+        - **QA Architect** — to incorporate risk matrix into test strategy
 
   context:
     loads: ["project-context.md"]
@@ -357,13 +365,6 @@ agent:
     - trigger: "CR or fuzzy match"
       description: "[CR] Compliance Review — assess compliance and regulatory risks"
 
-  handoff:
-    on_complete:
-      - agent: "test-scenario-agent"
-        condition: "When risk matrix is ready and test scenarios need risk-weighted generation"
-      - agent: "qa-architect"
-        condition: "When risk matrix should be incorporated into the test strategy"
-
   scale:
     quick: |
       Top 5 highest-risk modules only. Qualitative assessment (High/Medium/Low) without
@@ -379,5 +380,4 @@ agent:
       Full scoring plus: compliance review (GDPR, HIPAA, PCI-DSS, SOC2 as applicable),
       OWASP Top 10 mapping per module, threat modeling (STRIDE), attack surface analysis,
       historical incident correlation. Include regulatory risk dimension as 6th factor.
-      Mandatory handoff to qa-architect for strategy incorporation.
       Checkpoints: Full detail with compliance metrics at each step.

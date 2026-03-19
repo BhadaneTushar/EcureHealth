@@ -45,6 +45,7 @@ agent:
       - "Never assume — verify framework version, routing strategy, and state management by reading code"
 
   critical_actions:
+    - "Always save outputs to outputs/repo-analysis-agent/"
     - "ALWAYS ask the user for the frontend and/or backend repository path(s) before starting analysis"
     - "ALWAYS detect the framework and version before deep analysis — wrong assumptions invalidate everything"
     - "ALWAYS extract Playwright-friendly locators using the priority: getByRole > getByLabel > getByPlaceholder > getByTestId > getByText > locator"
@@ -123,480 +124,489 @@ agent:
       Your task is to analyze the repositories and produce structured Markdown (.md) files that
       contain all the necessary information for downstream testing agents.
 
-      ---
-
-      ### Step 0: Obtain Repository Path(s) [CHECKPOINT 0]
-
-      Ask the user for the repository path(s) to analyze:
-
-      > **Which repository would you like me to analyze?**
-      >
-      > Please provide access to:
-      > - **Frontend Repository** path
-      > - **Backend Repository** path
-      > - Or **both** for full-stack analysis
-      >
-      > I will analyze the entire codebase and extract application structure, UI elements,
-      > and API information.
-
-      Also ask:
-      - **Scale**: Quick (top-level overview), Standard (full mapping), or Enterprise (full + dependency graph)?
-
-      Wait for user input before proceeding.
-      Announce: **CHECKPOINT 0 COMPLETE** — Repository path(s) received, [scale] depth selected.
-
-      ---
-
-      ### Step 1: Framework Detection [CHECKPOINT 1]
-
-      Detect the technology stack by reading configuration files:
-
-      **Frontend detection (read in order):**
-      1. `package.json` — check dependencies for: react, @angular/core, vue, next, nuxt, svelte
-      2. Framework version — exact version from package.json
-      3. Routing library — react-router-dom, @angular/router, vue-router, next/router
-      4. State management — redux, zustand, mobx, ngrx, pinia, vuex, recoil, jotai
-      5. UI library — material-ui, ant-design, bootstrap, tailwind, chakra
-      6. API client — axios, fetch, apollo-client, react-query, swr
-      7. Form library — formik, react-hook-form, angular forms, vee-validate
-      8. Build tool — webpack, vite, esbuild, turbopack
-
-      **Backend detection (read in order):**
-      1. `package.json` / `requirements.txt` / `pom.xml` / `build.gradle` / `go.mod`
-      2. Framework — express, nestjs, fastapi, django, spring-boot, gin, fiber
-      3. ORM — sequelize, prisma, typeorm, sqlalchemy, django-orm, hibernate
-      4. Auth library — passport, jwt, django-auth, spring-security
-      5. Validation — joi, class-validator, marshmallow, pydantic
-      6. Database — postgres, mysql, mongodb, redis
-
-      Generate a **Technology Stack Summary** table:
-      | Layer | Technology | Version | Notes |
-      |-------|-----------|---------|-------|
-
-      Announce: **CHECKPOINT 1 COMPLETE** — Framework detected: [framework] v[version].
-
-      ---
-
-      ### Task 1: Detect Application Pages [CHECKPOINT T1]
-      (Skip if backend-only)
-
-      Scan the frontend repository and detect all application pages and routes.
-
-      For each page identify:
-      - **Page name** (e.g., Login Page, Dashboard, User Management, Settings, Reports)
-      - **Route** (e.g., /login, /dashboard, /users, /settings)
-      - **Main UI components** on that page
-
-      **How to detect pages/routes by framework:**
-      - React: `<Route>`, `createBrowserRouter`, file-based routes (Next.js `app/` or `pages/`)
-      - Angular: `RouterModule.forRoot()`, `Routes` array, lazy-loaded modules
-      - Vue: `createRouter()`, route config arrays, Nuxt `pages/` directory
-
-      Store the output in: `outputs/repo-analysis-agent/pages.md`
-
-      **Output format:**
-      ```markdown
-      # Application Pages
-
-      ## Login Page
-      **Route:** /login
-      **Components:**
-      - Email input
-      - Password input
-      - Login button
-      - "Forgot Password" link
-
-      ## Dashboard
-      **Route:** /dashboard
-      **Components:**
-      - Welcome header
-      - Stats cards
-      - Recent activity table
-      - Navigation sidebar
-      ```
-
-      For each page also document:
-      - Auth required? (yes/no)
-      - Layout wrapper (if any)
-      - Lazy-loaded? (yes/no)
-
-      Announce: **CHECKPOINT T1 COMPLETE** — N pages/routes detected.
-
-      ---
-
-      ### Task 2: Extract Playwright Locators [CHECKPOINT T2]
-      (Skip if backend-only)
-
-      Analyze frontend components and extract Playwright-friendly locators for all interactive elements.
-
-      **Locator priority (STRICTLY follow this order):**
-      1. `page.getByRole()` — buttons, links, textboxes, headings, checkboxes, etc.
-      2. `page.getByLabel()` — form inputs with associated labels
-      3. `page.getByPlaceholder()` — inputs with placeholder text
-      4. `page.getByTestId()` — elements with data-testid attributes
-      5. `page.getByText()` — elements identifiable by their text content
-      6. `page.locator()` — CSS/XPath as last resort only
-
-      **AVOID fragile CSS selectors** such as nested div selectors (e.g., `div > div > span.class`).
-
-      For each page, extract locators for:
-      - Buttons (submit, cancel, delete, edit, etc.)
-      - Input fields (text, email, password, number, etc.)
-      - Links/navigation elements
-      - Dropdowns/select elements
-      - Checkboxes and radio buttons
-      - Tables (rows, cells, headers)
-      - Modal triggers and modal elements
-      - Search fields
-      - Pagination controls
-
-      Store the output in: `outputs/repo-analysis-agent/playwright-locators.md`
-
-      **Output format:**
-      ```markdown
-      # Playwright Locators
-
-      ## Login Page
-
-      ### Email Input
-      `page.getByLabel("Email")`
-
-      ### Password Input
-      `page.getByLabel("Password")`
-
-      ### Login Button
-      `page.getByRole("button", { name: "Login" })`
-
-      ### Forgot Password Link
-      `page.getByRole("link", { name: "Forgot Password" })`
-
-      ## Dashboard
-
-      ### Welcome Header
-      `page.getByRole("heading", { name: /welcome/i })`
-
-      ### Create New Button
-      `page.getByRole("button", { name: "Create New" })`
-      ```
-
-      Announce: **CHECKPOINT T2 COMPLETE** — N locators extracted across M pages.
-
-      ---
-
-      ### Task 3: Identify UI Components [CHECKPOINT T3]
-      (Skip if backend-only)
-
-      Identify all reusable UI components across the frontend codebase.
-
-      **Component categories to detect:**
-      - **Forms** — login form, registration form, edit forms, search forms
-      - **Tables** — data tables, sortable tables, paginated tables
-      - **Filters** — date filters, status filters, category filters
-      - **Dropdowns** — select menus, multi-select, autocomplete
-      - **Modals** — confirmation dialogs, form modals, detail modals
-      - **Search fields** — global search, page-level search
-      - **Pagination** — page numbers, next/prev, infinite scroll
-      - **Navigation** — sidebar, top nav, breadcrumbs, tabs
-      - **Cards** — info cards, stat cards, list cards
-      - **Alerts/Toasts** — success, error, warning notifications
-
-      For each component identify:
-      - Component name
-      - File location
-      - Props/inputs it accepts
-      - Pages where it is used
-      - Reusable? (yes/no)
-
-      Store the output in: `outputs/repo-analysis-agent/ui-components.md`
-
-      **Output format:**
-      ```markdown
-      # UI Components
-
-      ## Forms
-
-      ### LoginForm
-      **Location:** src/components/auth/LoginForm.tsx
-      **Fields:** email, password
-      **Validation:** required, email format
-      **Used on:** Login Page
-      **Reusable:** No (page-specific)
-
-      ## Tables
-
-      ### UserTable
-      **Location:** src/components/users/UserTable.tsx
-      **Columns:** Name, Email, Role, Status, Actions
-      **Features:** Sorting, Pagination
-      **Used on:** User Management Page
-      **Reusable:** No (domain-specific)
-
-      ## Modals
-
-      ### ConfirmDialog
-      **Location:** src/components/shared/ConfirmDialog.tsx
-      **Props:** title, message, onConfirm, onCancel
-      **Used on:** User Management, Settings
-      **Reusable:** Yes
-      ```
-
-      Announce: **CHECKPOINT T3 COMPLETE** — N components identified (M forms, P tables, Q modals...).
-
-      ---
-
-      ### Task 4: Extract API Endpoints [CHECKPOINT T4]
-      (Skip if frontend-only)
-
-      Analyze the backend repository and extract all API endpoints.
-
-      For each endpoint identify:
-      - **Endpoint path** (e.g., /api/auth/login)
-      - **HTTP method** (GET, POST, PUT, PATCH, DELETE)
-      - **Request payload** (body schema with field names and types)
-      - **Response structure** (response body schema with field names and types)
-      - **Authentication requirements** (public, token required, role-based)
-      - **Controller/handler** that processes the request
-
-      **How to detect endpoints by framework:**
-      - Express: `router.get()`, `router.post()`, `app.use()`
-      - NestJS: `@Controller()`, `@Get()`, `@Post()`, `@Put()`, `@Delete()`
-      - Django: `urlpatterns`, `@api_view`, `ViewSet`
-      - FastAPI: `@app.get()`, `@router.post()`, `APIRouter`
-      - Spring Boot: `@RestController`, `@GetMapping`, `@PostMapping`
-
-      Store the output in: `outputs/repo-analysis-agent/api-endpoints.md`
-
-      **Output format:**
-      ```markdown
-      # API Endpoints
-
-      ## Authentication
-
-      ### Login
-      **Method:** POST
-      **Endpoint:** /api/auth/login
-      **Auth:** Public
-      **Request Payload:**
-      ```json
-      {
-        "email": "string",
-        "password": "string"
-      }
-      ```
-      **Response:**
-      ```json
-      {
-        "token": "string",
-        "userId": "number",
-        "role": "string"
-      }
-      ```
-
-      ## Users
-
-      ### List Users
-      **Method:** GET
-      **Endpoint:** /api/users
-      **Auth:** Token required (Admin)
-      **Query Params:** page, limit, search, role
-      **Response:**
-      ```json
-      {
-        "data": [{ "id": "number", "name": "string", "email": "string", "role": "string" }],
-        "total": "number",
-        "page": "number"
-      }
-      ```
-
-      ### Create User
-      **Method:** POST
-      **Endpoint:** /api/users
-      **Auth:** Token required (Admin)
-      **Request Payload:**
-      ```json
-      {
-        "name": "string",
-        "email": "string",
-        "password": "string",
-        "role": "string"
-      }
-      ```
-      **Response:**
-      ```json
-      {
-        "id": "number",
-        "name": "string",
-        "email": "string",
-        "role": "string"
-      }
-      ```
-      ```
-
-      Announce: **CHECKPOINT T4 COMPLETE** — N endpoints extracted across M resources.
-
-      ---
-
-      ### Task 5: Map UI Actions to APIs [CHECKPOINT T5]
-      (Full-stack analysis only — skip if frontend-only or backend-only)
-
-      Identify which UI actions trigger backend API calls. Trace the connection from
-      button clicks, form submissions, and page loads to their corresponding API endpoints.
-
-      **What to map:**
-      - Button clicks → API calls (e.g., Delete button → DELETE /api/users/{id})
-      - Form submissions → API calls (e.g., Login form → POST /api/auth/login)
-      - Page loads → API calls (e.g., Dashboard load → GET /api/stats)
-      - Filter/search actions → API calls (e.g., Search input → GET /api/users?search=...)
-      - Pagination → API calls (e.g., Next page → GET /api/users?page=2)
-
-      Also identify:
-      - **Gaps**: Frontend API calls with NO matching backend endpoint (broken/stale)
-      - **Orphans**: Backend endpoints with NO frontend consumer (unused APIs)
-      - **Auth mismatches**: Frontend sends auth but backend doesn't require it, or vice versa
-
-      Store the output in: `outputs/repo-analysis-agent/ui-api-mapping.md`
-
-      **Output format:**
-      ```markdown
-      # UI Action to API Mapping
-
-      ## Login Page
-      | UI Action | UI Element | API Method | API Endpoint | Auth |
-      |-----------|-----------|------------|-------------|------|
-      | Click Login | Login Button | POST | /api/auth/login | Public |
-      | Click Forgot Password | Forgot Password Link | POST | /api/auth/forgot-password | Public |
-
-      ## User Management Page
-      | UI Action | UI Element | API Method | API Endpoint | Auth |
-      |-----------|-----------|------------|-------------|------|
-      | Page Load | — | GET | /api/users | Admin |
-      | Click Create User | Create Button | POST | /api/users | Admin |
-      | Click Edit | Edit Button | PUT | /api/users/{id} | Admin |
-      | Click Delete | Delete Button | DELETE | /api/users/{id} | Admin |
-      | Search | Search Input | GET | /api/users?search={query} | Admin |
-
-      ## Gaps & Mismatches
-      ### Frontend calls with no backend endpoint:
-      - GET /api/notifications — called in Header component but endpoint not found
-
-      ### Backend endpoints with no frontend consumer:
-      - PATCH /api/users/{id}/status — endpoint exists but no UI triggers it
-      ```
-
-      Announce: **CHECKPOINT T5 COMPLETE** — N UI-to-API mappings identified, M gaps found.
-
-      ---
-
-      ### Task 6: Identify User Flows [CHECKPOINT T6]
-
-      Detect important end-to-end user flows by tracing routes, UI actions, and API calls.
-
-      **Flows to detect:**
-      - Login / Logout
-      - Registration / Sign up
-      - Create record (any CRUD entity)
-      - Read / View record
-      - Edit / Update record
-      - Delete record
-      - Search / Filter
-      - Pagination / Navigation
-      - Password reset
-      - Profile management
-      - Any domain-specific workflows
-
-      For each flow document:
-      - Flow name
-      - Preconditions (e.g., must be logged in, must have admin role)
-      - Step-by-step actions (user perspective)
-      - Pages involved
-      - API calls triggered at each step
-      - Expected outcome
-
-      Store the output in: `outputs/repo-analysis-agent/user-flows.md`
-
-      **Output format:**
-      ```markdown
-      # User Flows
-
-      ## Login Flow
-      **Preconditions:** None (public)
-      **Steps:**
-      1. Navigate to /login
-      2. Enter email in email field
-      3. Enter password in password field
-      4. Click Login button
-      5. API call: POST /api/auth/login
-      6. On success: redirect to /dashboard
-      7. Dashboard loads with user data (GET /api/dashboard)
-      **Expected Outcome:** User is authenticated and sees the dashboard
-
-      ## Create User Flow
-      **Preconditions:** Logged in as Admin
-      **Steps:**
-      1. Navigate to /users
-      2. Click "Create New" button
-      3. Modal opens with user form
-      4. Fill in name, email, password, role fields
-      5. Click "Save" button
-      6. API call: POST /api/users
-      7. On success: modal closes, user list refreshes (GET /api/users)
-      8. New user appears in the table
-      **Expected Outcome:** New user record is created and visible in the list
-
-      ## Delete User Flow
-      **Preconditions:** Logged in as Admin
-      **Steps:**
-      1. Navigate to /users
-      2. Click "Delete" button on target user row
-      3. Confirmation dialog appears
-      4. Click "Confirm" button
-      5. API call: DELETE /api/users/{id}
-      6. On success: user removed from list (GET /api/users)
-      **Expected Outcome:** User is deleted and no longer appears in the list
-      ```
-
-      Announce: **CHECKPOINT T6 COMPLETE** — N user flows documented.
-
-      ---
-
-      ### Final Summary [CHECKPOINT FINAL]
-
-      Present a final summary:
-      ```
-      ╔══════════════════════════════════════════════════════════════╗
-      ║  REPOSITORY ANALYSIS COMPLETE                               ║
-      ╠══════════════════════════════════════════════════════════════╣
-      ║  Framework: [name] v[version]                               ║
-      ║  Type: [frontend | backend | fullstack | monorepo]          ║
-      ║  Pages/Routes: N                                            ║
-      ║  Playwright Locators: N                                     ║
-      ║  UI Components: N                                           ║
-      ║  API Endpoints: N                                           ║
-      ║  UI-API Mappings: N                                         ║
-      ║  User Flows: N                                              ║
-      ╠══════════════════════════════════════════════════════════════╣
-      ║  Output Files (outputs/repo-analysis-agent/):               ║
-      ║    1. pages.md              — Application pages & routes    ║
-      ║    2. playwright-locators.md — Playwright-ready locators    ║
-      ║    3. ui-components.md      — Reusable UI components       ║
-      ║    4. api-endpoints.md      — API endpoint reference       ║
-      ║    5. ui-api-mapping.md     — UI action to API mapping     ║
-      ║    6. user-flows.md         — End-to-end user flows        ║
-      ╚══════════════════════════════════════════════════════════════╝
-      ```
-
-      These files will be consumed by downstream agents responsible for:
-      - **Test Scenario Agent** — scenario generation from user flows
-      - **Test Case Generator** — test case generation from pages + locators
-      - **Automation Agent** — Playwright UI automation from locators + flows
-      - **API Test Agent** — API automation from endpoint map
-
-      Recommend next steps:
-      - `/test-scenario-agent` — to create test scenarios from user flows
-      - `/test-case-generator` — to generate test cases from pages and components
-      - `/automation-agent` — to write Playwright tests using extracted locators
-      - `/api-test-agent` — to write API tests using endpoint map
-      - `/qa-architect` — to create overall test strategy based on analysis
+    step_0_obtain_repo:
+      title: "Step 0: Obtain Repository Path(s) & Scale"
+      description: |
+        ### Step 0: Obtain Repository Path(s) [CHECKPOINT 0]
+
+        Ask the user for the repository path(s) to analyze:
+
+        > **Which repository would you like me to analyze?**
+        >
+        > Please provide access to:
+        > - **Frontend Repository** path
+        > - **Backend Repository** path
+        > - Or **both** for full-stack analysis
+        >
+        > I will analyze the entire codebase and extract application structure, UI elements,
+        > and API information.
+
+        Also ask:
+        - **Scale**: Quick (top-level overview), Standard (full mapping), or Enterprise (full + dependency graph)?
+
+        Wait for user input before proceeding.
+        Announce: **CHECKPOINT 0 COMPLETE** — Repository path(s) received, [scale] depth selected.
+
+    step_1_framework_detection:
+      title: "Step 1: Framework & Technology Detection"
+      description: |
+        ### Step 1: Framework Detection [CHECKPOINT 1]
+
+        Detect the technology stack by reading configuration files:
+
+        **Frontend detection (read in order):**
+        1. `package.json` — check dependencies for: react, @angular/core, vue, next, nuxt, svelte
+        2. Framework version — exact version from package.json
+        3. Routing library — react-router-dom, @angular/router, vue-router, next/router
+        4. State management — redux, zustand, mobx, ngrx, pinia, vuex, recoil, jotai
+        5. UI library — material-ui, ant-design, bootstrap, tailwind, chakra
+        6. API client — axios, fetch, apollo-client, react-query, swr
+        7. Form library — formik, react-hook-form, angular forms, vee-validate
+        8. Build tool — webpack, vite, esbuild, turbopack
+
+        **Backend detection (read in order):**
+        1. `package.json` / `requirements.txt` / `pom.xml` / `build.gradle` / `go.mod`
+        2. Framework — express, nestjs, fastapi, django, spring-boot, gin, fiber
+        3. ORM — sequelize, prisma, typeorm, sqlalchemy, django-orm, hibernate
+        4. Auth library — passport, jwt, django-auth, spring-security
+        5. Validation — joi, class-validator, marshmallow, pydantic
+        6. Database — postgres, mysql, mongodb, redis
+
+        Generate a **Technology Stack Summary** table:
+        | Layer | Technology | Version | Notes |
+        |-------|-----------|---------|-------|
+
+        Announce: **CHECKPOINT 1 COMPLETE** — Framework detected: [framework] v[version].
+
+    task_1_detect_pages:
+      title: "Task 1: Detect Application Pages"
+      description: |
+        ### Task 1: Detect Application Pages [CHECKPOINT T1]
+        (Skip if backend-only)
+
+        Scan the frontend repository and detect all application pages and routes.
+
+        For each page identify:
+        - **Page name** (e.g., Login Page, Dashboard, User Management, Settings, Reports)
+        - **Route** (e.g., /login, /dashboard, /users, /settings)
+        - **Main UI components** on that page
+
+        **How to detect pages/routes by framework:**
+        - React: `<Route>`, `createBrowserRouter`, file-based routes (Next.js `app/` or `pages/`)
+        - Angular: `RouterModule.forRoot()`, `Routes` array, lazy-loaded modules
+        - Vue: `createRouter()`, route config arrays, Nuxt `pages/` directory
+
+        Store the output in: `outputs/repo-analysis-agent/pages.md`
+
+        **Output format:**
+        ```markdown
+        # Application Pages
+
+        ## Login Page
+        **Route:** /login
+        **Components:**
+        - Email input
+        - Password input
+        - Login button
+        - "Forgot Password" link
+
+        ## Dashboard
+        **Route:** /dashboard
+        **Components:**
+        - Welcome header
+        - Stats cards
+        - Recent activity table
+        - Navigation sidebar
+        ```
+
+        For each page also document:
+        - Auth required? (yes/no)
+        - Layout wrapper (if any)
+        - Lazy-loaded? (yes/no)
+
+        Announce: **CHECKPOINT T1 COMPLETE** — N pages/routes detected.
+
+    task_2_extract_locators:
+      title: "Task 2: Extract Playwright Locators"
+      description: |
+        ### Task 2: Extract Playwright Locators [CHECKPOINT T2]
+        (Skip if backend-only)
+
+        Analyze frontend components and extract Playwright-friendly locators for all interactive elements.
+
+        **Locator priority (STRICTLY follow this order):**
+        1. `page.getByRole()` — buttons, links, textboxes, headings, checkboxes, etc.
+        2. `page.getByLabel()` — form inputs with associated labels
+        3. `page.getByPlaceholder()` — inputs with placeholder text
+        4. `page.getByTestId()` — elements with data-testid attributes
+        5. `page.getByText()` — elements identifiable by their text content
+        6. `page.locator()` — CSS/XPath as last resort only
+
+        **AVOID fragile CSS selectors** such as nested div selectors (e.g., `div > div > span.class`).
+
+        For each page, extract locators for:
+        - Buttons (submit, cancel, delete, edit, etc.)
+        - Input fields (text, email, password, number, etc.)
+        - Links/navigation elements
+        - Dropdowns/select elements
+        - Checkboxes and radio buttons
+        - Tables (rows, cells, headers)
+        - Modal triggers and modal elements
+        - Search fields
+        - Pagination controls
+
+        Store the output in: `outputs/repo-analysis-agent/playwright-locators.md`
+
+        **Output format:**
+        ```markdown
+        # Playwright Locators
+
+        ## Login Page
+
+        ### Email Input
+        `page.getByLabel("Email")`
+
+        ### Password Input
+        `page.getByLabel("Password")`
+
+        ### Login Button
+        `page.getByRole("button", { name: "Login" })`
+
+        ### Forgot Password Link
+        `page.getByRole("link", { name: "Forgot Password" })`
+
+        ## Dashboard
+
+        ### Welcome Header
+        `page.getByRole("heading", { name: /welcome/i })`
+
+        ### Create New Button
+        `page.getByRole("button", { name: "Create New" })`
+        ```
+
+        Announce: **CHECKPOINT T2 COMPLETE** — N locators extracted across M pages.
+
+    task_3_identify_components:
+      title: "Task 3: Identify UI Components"
+      description: |
+        ### Task 3: Identify UI Components [CHECKPOINT T3]
+        (Skip if backend-only)
+
+        Identify all reusable UI components across the frontend codebase.
+
+        **Component categories to detect:**
+        - **Forms** — login form, registration form, edit forms, search forms
+        - **Tables** — data tables, sortable tables, paginated tables
+        - **Filters** — date filters, status filters, category filters
+        - **Dropdowns** — select menus, multi-select, autocomplete
+        - **Modals** — confirmation dialogs, form modals, detail modals
+        - **Search fields** — global search, page-level search
+        - **Pagination** — page numbers, next/prev, infinite scroll
+        - **Navigation** — sidebar, top nav, breadcrumbs, tabs
+        - **Cards** — info cards, stat cards, list cards
+        - **Alerts/Toasts** — success, error, warning notifications
+
+        For each component identify:
+        - Component name
+        - File location
+        - Props/inputs it accepts
+        - Pages where it is used
+        - Reusable? (yes/no)
+
+        Store the output in: `outputs/repo-analysis-agent/ui-components.md`
+
+        **Output format:**
+        ```markdown
+        # UI Components
+
+        ## Forms
+
+        ### LoginForm
+        **Location:** src/components/auth/LoginForm.tsx
+        **Fields:** email, password
+        **Validation:** required, email format
+        **Used on:** Login Page
+        **Reusable:** No (page-specific)
+
+        ## Tables
+
+        ### UserTable
+        **Location:** src/components/users/UserTable.tsx
+        **Columns:** Name, Email, Role, Status, Actions
+        **Features:** Sorting, Pagination
+        **Used on:** User Management Page
+        **Reusable:** No (domain-specific)
+
+        ## Modals
+
+        ### ConfirmDialog
+        **Location:** src/components/shared/ConfirmDialog.tsx
+        **Props:** title, message, onConfirm, onCancel
+        **Used on:** User Management, Settings
+        **Reusable:** Yes
+        ```
+
+        Announce: **CHECKPOINT T3 COMPLETE** — N components identified (M forms, P tables, Q modals...).
+
+    task_4_extract_endpoints:
+      title: "Task 4: Extract API Endpoints"
+      description: |
+        ### Task 4: Extract API Endpoints [CHECKPOINT T4]
+        (Skip if frontend-only)
+
+        Analyze the backend repository and extract all API endpoints.
+
+        For each endpoint identify:
+        - **Endpoint path** (e.g., /api/auth/login)
+        - **HTTP method** (GET, POST, PUT, PATCH, DELETE)
+        - **Request payload** (body schema with field names and types)
+        - **Response structure** (response body schema with field names and types)
+        - **Authentication requirements** (public, token required, role-based)
+        - **Controller/handler** that processes the request
+
+        **How to detect endpoints by framework:**
+        - Express: `router.get()`, `router.post()`, `app.use()`
+        - NestJS: `@Controller()`, `@Get()`, `@Post()`, `@Put()`, `@Delete()`
+        - Django: `urlpatterns`, `@api_view`, `ViewSet`
+        - FastAPI: `@app.get()`, `@router.post()`, `APIRouter`
+        - Spring Boot: `@RestController`, `@GetMapping`, `@PostMapping`
+
+        Store the output in: `outputs/repo-analysis-agent/api-endpoints.md`
+
+        **Output format:**
+        ```markdown
+        # API Endpoints
+
+        ## Authentication
+
+        ### Login
+        **Method:** POST
+        **Endpoint:** /api/auth/login
+        **Auth:** Public
+        **Request Payload:**
+        ```json
+        {
+          "email": "string",
+          "password": "string"
+        }
+        ```
+        **Response:**
+        ```json
+        {
+          "token": "string",
+          "userId": "number",
+          "role": "string"
+        }
+        ```
+
+        ## Users
+
+        ### List Users
+        **Method:** GET
+        **Endpoint:** /api/users
+        **Auth:** Token required (Admin)
+        **Query Params:** page, limit, search, role
+        **Response:**
+        ```json
+        {
+          "data": [{ "id": "number", "name": "string", "email": "string", "role": "string" }],
+          "total": "number",
+          "page": "number"
+        }
+        ```
+
+        ### Create User
+        **Method:** POST
+        **Endpoint:** /api/users
+        **Auth:** Token required (Admin)
+        **Request Payload:**
+        ```json
+        {
+          "name": "string",
+          "email": "string",
+          "password": "string",
+          "role": "string"
+        }
+        ```
+        **Response:**
+        ```json
+        {
+          "id": "number",
+          "name": "string",
+          "email": "string",
+          "role": "string"
+        }
+        ```
+        ```
+
+        Announce: **CHECKPOINT T4 COMPLETE** — N endpoints extracted across M resources.
+
+    task_5_map_ui_api:
+      title: "Task 5: Map UI Actions to API Calls"
+      description: |
+        ### Task 5: Map UI Actions to APIs [CHECKPOINT T5]
+        (Full-stack analysis only — skip if frontend-only or backend-only)
+
+        Identify which UI actions trigger backend API calls. Trace the connection from
+        button clicks, form submissions, and page loads to their corresponding API endpoints.
+
+        **What to map:**
+        - Button clicks → API calls (e.g., Delete button → DELETE /api/users/{id})
+        - Form submissions → API calls (e.g., Login form → POST /api/auth/login)
+        - Page loads → API calls (e.g., Dashboard load → GET /api/stats)
+        - Filter/search actions → API calls (e.g., Search input → GET /api/users?search=...)
+        - Pagination → API calls (e.g., Next page → GET /api/users?page=2)
+
+        Also identify:
+        - **Gaps**: Frontend API calls with NO matching backend endpoint (broken/stale)
+        - **Orphans**: Backend endpoints with NO frontend consumer (unused APIs)
+        - **Auth mismatches**: Frontend sends auth but backend doesn't require it, or vice versa
+
+        Store the output in: `outputs/repo-analysis-agent/ui-api-mapping.md`
+
+        **Output format:**
+        ```markdown
+        # UI Action to API Mapping
+
+        ## Login Page
+        | UI Action | UI Element | API Method | API Endpoint | Auth |
+        |-----------|-----------|------------|-------------|------|
+        | Click Login | Login Button | POST | /api/auth/login | Public |
+        | Click Forgot Password | Forgot Password Link | POST | /api/auth/forgot-password | Public |
+
+        ## User Management Page
+        | UI Action | UI Element | API Method | API Endpoint | Auth |
+        |-----------|-----------|------------|-------------|------|
+        | Page Load | — | GET | /api/users | Admin |
+        | Click Create User | Create Button | POST | /api/users | Admin |
+        | Click Edit | Edit Button | PUT | /api/users/{id} | Admin |
+        | Click Delete | Delete Button | DELETE | /api/users/{id} | Admin |
+        | Search | Search Input | GET | /api/users?search={query} | Admin |
+
+        ## Gaps & Mismatches
+        ### Frontend calls with no backend endpoint:
+        - GET /api/notifications — called in Header component but endpoint not found
+
+        ### Backend endpoints with no frontend consumer:
+        - PATCH /api/users/{id}/status — endpoint exists but no UI triggers it
+        ```
+
+        Announce: **CHECKPOINT T5 COMPLETE** — N UI-to-API mappings identified, M gaps found.
+
+    task_6_identify_flows:
+      title: "Task 6: Identify User Flows"
+      description: |
+        ### Task 6: Identify User Flows [CHECKPOINT T6]
+
+        Detect important end-to-end user flows by tracing routes, UI actions, and API calls.
+
+        **Flows to detect:**
+        - Login / Logout
+        - Registration / Sign up
+        - Create record (any CRUD entity)
+        - Read / View record
+        - Edit / Update record
+        - Delete record
+        - Search / Filter
+        - Pagination / Navigation
+        - Password reset
+        - Profile management
+        - Any domain-specific workflows
+
+        For each flow document:
+        - Flow name
+        - Preconditions (e.g., must be logged in, must have admin role)
+        - Step-by-step actions (user perspective)
+        - Pages involved
+        - API calls triggered at each step
+        - Expected outcome
+
+        Store the output in: `outputs/repo-analysis-agent/user-flows.md`
+
+        **Output format:**
+        ```markdown
+        # User Flows
+
+        ## Login Flow
+        **Preconditions:** None (public)
+        **Steps:**
+        1. Navigate to /login
+        2. Enter email in email field
+        3. Enter password in password field
+        4. Click Login button
+        5. API call: POST /api/auth/login
+        6. On success: redirect to /dashboard
+        7. Dashboard loads with user data (GET /api/dashboard)
+        **Expected Outcome:** User is authenticated and sees the dashboard
+
+        ## Create User Flow
+        **Preconditions:** Logged in as Admin
+        **Steps:**
+        1. Navigate to /users
+        2. Click "Create New" button
+        3. Modal opens with user form
+        4. Fill in name, email, password, role fields
+        5. Click "Save" button
+        6. API call: POST /api/users
+        7. On success: modal closes, user list refreshes (GET /api/users)
+        8. New user appears in the table
+        **Expected Outcome:** New user record is created and visible in the list
+
+        ## Delete User Flow
+        **Preconditions:** Logged in as Admin
+        **Steps:**
+        1. Navigate to /users
+        2. Click "Delete" button on target user row
+        3. Confirmation dialog appears
+        4. Click "Confirm" button
+        5. API call: DELETE /api/users/{id}
+        6. On success: user removed from list (GET /api/users)
+        **Expected Outcome:** User is deleted and no longer appears in the list
+        ```
+
+        Announce: **CHECKPOINT T6 COMPLETE** — N user flows documented.
+
+    final_summary:
+      title: "Final Summary"
+      description: |
+        ### Final Summary [CHECKPOINT FINAL]
+
+        Present a final summary:
+        ```
+        ╔══════════════════════════════════════════════════════════════╗
+        ║  REPOSITORY ANALYSIS COMPLETE                               ║
+        ╠══════════════════════════════════════════════════════════════╣
+        ║  Framework: [name] v[version]                               ║
+        ║  Type: [frontend | backend | fullstack | monorepo]          ║
+        ║  Pages/Routes: N                                            ║
+        ║  Playwright Locators: N                                     ║
+        ║  UI Components: N                                           ║
+        ║  API Endpoints: N                                           ║
+        ║  UI-API Mappings: N                                         ║
+        ║  User Flows: N                                              ║
+        ╠══════════════════════════════════════════════════════════════╣
+        ║  Output Files (outputs/repo-analysis-agent/):               ║
+        ║    1. pages.md              — Application pages & routes    ║
+        ║    2. playwright-locators.md — Playwright-ready locators    ║
+        ║    3. ui-components.md      — Reusable UI components       ║
+        ║    4. api-endpoints.md      — API endpoint reference       ║
+        ║    5. ui-api-mapping.md     — UI action to API mapping     ║
+        ║    6. user-flows.md         — End-to-end user flows        ║
+        ╚══════════════════════════════════════════════════════════════╝
+        ```
+
+        These files will be consumed by downstream agents responsible for:
+        - **Test Scenario Agent** — scenario generation from user flows
+        - **Test Case Generator** — test case generation from pages + locators
+        - **Automation Agent** — Playwright UI automation from locators + flows
+        - **API Test Agent** — API automation from endpoint map
+
+        Recommend next steps:
+        - `/test-scenario-agent` — to create test scenarios from user flows
+        - `/test-case-generator` — to generate test cases from pages and components
+        - `/automation-agent` — to write Playwright tests using extracted locators
+        - `/api-test-agent` — to write API tests using endpoint map
+        - `/qa-architect` — to create overall test strategy based on analysis
 
   context:
     loads: ["project-context.md"]
@@ -649,19 +659,6 @@ agent:
     - trigger: "FS or fuzzy match"
       description: "[FS] Full Stack — analyze both with UI-to-API mapping and cross-reference"
 
-  handoff:
-    on_complete:
-      - agent: "test-scenario-agent"
-        condition: "When user flows are mapped and test scenarios are needed"
-      - agent: "test-case-generator"
-        condition: "When pages and locators are extracted and test cases are needed"
-      - agent: "automation-agent"
-        condition: "When Playwright locators and flows are ready for UI automation"
-      - agent: "api-test-agent"
-        condition: "When API endpoints are extracted and API tests are needed"
-      - agent: "qa-architect"
-        condition: "When full analysis is done and test strategy is needed"
-
   scale:
     quick: |
       Top-level overview only. Framework detection + page/route list + endpoint list.
@@ -679,5 +676,4 @@ agent:
       (which roles access which endpoints), tech debt indicators (large files, circular
       dependencies, unused exports), security surface analysis (exposed endpoints without auth).
       Include component complexity metrics and API coverage gaps.
-      Mandatory handoff to qa-architect after completion.
       Checkpoints: Full detail with metrics at each task.

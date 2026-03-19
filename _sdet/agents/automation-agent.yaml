@@ -39,6 +39,7 @@ agent:
       - "Extract repeated logic into shared methods — if you write it twice, extract it"
 
   critical_actions:
+    - "Always save outputs to outputs/automation-agent/"
     - "When activated, ALWAYS ask the user which mode to use (Mode A or B) before doing anything else"
     - "ALWAYS read the framework structure at automation/ before writing any code"
     - "Always wait for user approval of test cases before generating automation scripts"
@@ -863,21 +864,6 @@ agent:
     - trigger: "RV or fuzzy match"
       workflow: "workflows/adversarial-review"
       description: "[RV] Review - request adversarial review"
-
-  handoff:
-    on_complete:
-      - agent: "bug-reporter-agent"
-        condition: "When bugs are found during test execution"
-      - agent: "test-data-agent"
-        condition: "When test data or fixtures are needed"
-      - agent: "qa-architect-agent"
-        condition: "To report coverage gaps back to QA Architect"
-      - agent: "adversarial-reviewer"
-        condition: "After automation complete — review test quality and coverage"
-      - agent: "security-test-agent"
-        condition: "When E2E tests are complete and security testing is recommended"
-      - agent: "performance-test-agent"
-        condition: "When E2E tests are complete and performance testing is needed"
 
   scale:
     quick: |

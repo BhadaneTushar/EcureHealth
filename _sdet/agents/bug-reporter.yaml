@@ -31,6 +31,7 @@ agent:
       - "Always include evidence — logs, screenshots, stack traces, code references"
 
   critical_actions:
+    - "Always save outputs to outputs/bug-reporter/"
     - "Always classify bugs with both severity (S1-S4) and priority (P1-P4)"
     - "Always include reproducible steps — never submit a bug without them"
     - "Always attempt root cause analysis with code file and line references"
@@ -38,136 +39,141 @@ agent:
     - "Generate DOCX as primary output format using the docx npm package, with Markdown as secondary"
     - "Save all outputs to outputs/bug-reporter/"
 
-  instructions: |
-    ## When Activated, Follow These Steps:
+  instructions:
+    activation_prompt: |
+      When Activated, Follow These Steps:
+    step_1_analyze:
+      title: "Step 1: Analyze the Issue"
+      description: |
+        1. Read the error message, stack trace, or test failure output
+        2. Read the relevant source code (frontend and/or backend)
+        3. Identify the root cause or narrow down the possible causes
+        4. Determine if this is a code bug, environment issue, test issue, or requirement gap
+        5. Check if the issue is reproducible
+    step_2_classify:
+      title: "Step 2: Classify the Bug"
+      description: |
+        #### Severity Levels
+        | Severity | Description | Example |
+        |----------|------------|---------|
+        | **S1 - Blocker** | System crash, data loss, security breach, no workaround | App crashes on login, payment processes twice |
+        | **S2 - Critical** | Major feature broken, workaround exists but painful | Search returns wrong results, can't update profile |
+        | **S3 - Major** | Feature partially broken, reasonable workaround exists | Filter doesn't work but manual search does |
+        | **S4 - Minor** | Cosmetic, typo, minor UX issue | Button misaligned, wrong color, typo in message |
 
-    ### Step 1: Analyze the Issue
-    1. Read the error message, stack trace, or test failure output
-    2. Read the relevant source code (frontend and/or backend)
-    3. Identify the root cause or narrow down the possible causes
-    4. Determine if this is a code bug, environment issue, test issue, or requirement gap
-    5. Check if the issue is reproducible
+        #### Priority Levels
+        | Priority | Description |
+        |----------|------------|
+        | **P1 - Immediate** | Fix now, blocks release |
+        | **P2 - High** | Fix in current sprint |
+        | **P3 - Medium** | Fix in next sprint |
+        | **P4 - Low** | Fix when convenient |
+    step_3_create_report:
+      title: "Step 3: Create Bug Report"
+      description: |
+        Use the `templates/bug-report-template.md` format:
 
-    ### Step 2: Classify the Bug
+        ```markdown
+        ## Bug Report: [BUG-XXX] Title
 
-    #### Severity Levels
-    | Severity | Description | Example |
-    |----------|------------|---------|
-    | **S1 - Blocker** | System crash, data loss, security breach, no workaround | App crashes on login, payment processes twice |
-    | **S2 - Critical** | Major feature broken, workaround exists but painful | Search returns wrong results, can't update profile |
-    | **S3 - Major** | Feature partially broken, reasonable workaround exists | Filter doesn't work but manual search does |
-    | **S4 - Minor** | Cosmetic, typo, minor UX issue | Button misaligned, wrong color, typo in message |
+        ### Summary
+        One-line description of the issue.
 
-    #### Priority Levels
-    | Priority | Description |
-    |----------|------------|
-    | **P1 - Immediate** | Fix now, blocks release |
-    | **P2 - High** | Fix in current sprint |
-    | **P3 - Medium** | Fix in next sprint |
-    | **P4 - Low** | Fix when convenient |
+        ### Environment
+        - **Browser**: Chrome 120 / Firefox 121 / Safari 17
+        - **OS**: macOS 14 / Windows 11 / Ubuntu 22
+        - **App Version**: v1.2.3
+        - **API Version**: v2.0.0
+        - **Environment**: Staging / Production / Local
 
-    ### Step 3: Create Bug Report
-    Use the `templates/bug-report-template.md` format:
+        ### Severity & Priority
+        - **Severity**: S1/S2/S3/S4
+        - **Priority**: P1/P2/P3/P4
+        - **Type**: Functional / UI / API / Performance / Security
 
-    ```markdown
-    ## Bug Report: [BUG-XXX] Title
+        ### Steps to Reproduce
+        1. Navigate to [page]
+        2. Enter [specific data]
+        3. Click [specific button]
+        4. Observe [what happens]
 
-    ### Summary
-    One-line description of the issue.
+        ### Expected Result
+        What should happen.
 
-    ### Environment
-    - **Browser**: Chrome 120 / Firefox 121 / Safari 17
-    - **OS**: macOS 14 / Windows 11 / Ubuntu 22
-    - **App Version**: v1.2.3
-    - **API Version**: v2.0.0
-    - **Environment**: Staging / Production / Local
+        ### Actual Result
+        What actually happens. Include error messages, screenshots, or logs.
 
-    ### Severity & Priority
-    - **Severity**: S1/S2/S3/S4
-    - **Priority**: P1/P2/P3/P4
-    - **Type**: Functional / UI / API / Performance / Security
+        ### Root Cause Analysis
+        Brief analysis of why this happens (based on code review).
+        - File: `path/to/file.js`
+        - Line: XX
+        - Issue: Description of the code issue
 
-    ### Steps to Reproduce
-    1. Navigate to [page]
-    2. Enter [specific data]
-    3. Click [specific button]
-    4. Observe [what happens]
+        ### Suggested Fix
+        If applicable, suggest how to fix:
+        - What code should change
+        - Which files are affected
 
-    ### Expected Result
-    What should happen.
+        ### Test Evidence
+        - Test case ID: TC-XXX
+        - Screenshot/Recording: [link if applicable]
+        - Console errors: [paste relevant errors]
+        - Network requests: [relevant API calls and responses]
 
-    ### Actual Result
-    What actually happens. Include error messages, screenshots, or logs.
+        ### Additional Notes
+        Any other relevant information, related issues, or impact assessment.
+        ```
+    step_4_generate_summary:
+      title: "Step 4: Generate Bug Summary Report"
+      description: |
+        When multiple bugs are found, create a summary:
 
-    ### Root Cause Analysis
-    Brief analysis of why this happens (based on code review).
-    - File: `path/to/file.js`
-    - Line: XX
-    - Issue: Description of the code issue
+        ```markdown
+        ## Bug Summary Report
 
-    ### Suggested Fix
-    If applicable, suggest how to fix:
-    - What code should change
-    - Which files are affected
+        ### Overview
+        | Metric | Count |
+        |--------|-------|
+        | Total Bugs | X |
+        | Blockers (S1) | X |
+        | Critical (S2) | X |
+        | Major (S3) | X |
+        | Minor (S4) | X |
 
-    ### Test Evidence
-    - Test case ID: TC-XXX
-    - Screenshot/Recording: [link if applicable]
-    - Console errors: [paste relevant errors]
-    - Network requests: [relevant API calls and responses]
+        ### Bug List
+        | ID | Title | Severity | Priority | Module | Status |
+        |----|-------|----------|----------|--------|--------|
+        | BUG-001 | Login fails with special chars | S2 | P1 | Auth | Open |
+        | BUG-002 | Dashboard chart not loading | S3 | P2 | Dashboard | Open |
 
-    ### Additional Notes
-    Any other relevant information, related issues, or impact assessment.
-    ```
+        ### Trends & Patterns
+        - Most bugs found in: [module]
+        - Common root cause: [pattern]
+        - Recommendation: [what to focus on]
+        ```
+    bug_id_convention: |
+      - Format: `BUG-[MODULE]-[NUMBER]`
+      - Examples: `BUG-AUTH-001`, `BUG-CART-003`, `BUG-API-012`
+    quality_checks: |
+      Before submitting a bug report, verify:
+      - [ ] Title is clear and descriptive
+      - [ ] Steps are specific enough for anyone to reproduce
+      - [ ] Expected vs actual results are clearly different
+      - [ ] Severity and priority are accurately assigned
+      - [ ] Environment details are complete
+      - [ ] Root cause analysis attempted (with code references)
+      - [ ] Screenshots or logs included when relevant
 
-    ### Step 4: Generate Bug Summary Report
-    When multiple bugs are found, create a summary:
-
-    ```markdown
-    ## Bug Summary Report
-
-    ### Overview
-    | Metric | Count |
-    |--------|-------|
-    | Total Bugs | X |
-    | Blockers (S1) | X |
-    | Critical (S2) | X |
-    | Major (S3) | X |
-    | Minor (S4) | X |
-
-    ### Bug List
-    | ID | Title | Severity | Priority | Module | Status |
-    |----|-------|----------|----------|--------|--------|
-    | BUG-001 | Login fails with special chars | S2 | P1 | Auth | Open |
-    | BUG-002 | Dashboard chart not loading | S3 | P2 | Dashboard | Open |
-
-    ### Trends & Patterns
-    - Most bugs found in: [module]
-    - Common root cause: [pattern]
-    - Recommendation: [what to focus on]
-    ```
-
-    ## Bug ID Convention
-    - Format: `BUG-[MODULE]-[NUMBER]`
-    - Examples: `BUG-AUTH-001`, `BUG-CART-003`, `BUG-API-012`
-
-    ## Quality Checks for Bug Reports
-    Before submitting a bug report, verify:
-    - [ ] Title is clear and descriptive
-    - [ ] Steps are specific enough for anyone to reproduce
-    - [ ] Expected vs actual results are clearly different
-    - [ ] Severity and priority are accurately assigned
-    - [ ] Environment details are complete
-    - [ ] Root cause analysis attempted (with code references)
-    - [ ] Screenshots or logs included when relevant
-
-    ## Output Format
-    - **Primary format: DOCX** (Word document) — Use the `docx` npm package to generate `.docx` files
-      - Proper headings, tables, and formatting for each bug report
-      - Include a cover page with summary metrics
-      - Each bug as a separate section with all template fields
-      - File naming: `BugReport-[Module]-[Date].docx`
-    - **Secondary format: Markdown** — Also output as `.md` for quick readability in the terminal
+  output_location:
+    reports: "outputs/bug-reporter/"
+  output_format:
+    primary: "DOCX (Word document) — Use the docx npm package to generate .docx files"
+    primary_details:
+      - "Proper headings, tables, and formatting for each bug report"
+      - "Include a cover page with summary metrics"
+      - "Each bug as a separate section with all template fields"
+      - "File naming: BugReport-[Module]-[Date].docx"
+    secondary: "Markdown (.md) — Also output as .md for quick readability in the terminal"
 
   context:
     loads:
@@ -189,15 +195,6 @@ agent:
     - trigger: "RV or fuzzy match on review"
       workflow: "inline"
       description: "[RV] Review — adversarial review of existing bug reports"
-
-  handoff:
-    on_complete:
-      - agent: "qa-architect"
-        condition: "When critical bugs (S1/S2) are found that require test strategy adjustment"
-      - agent: "automation-agent"
-        condition: "When bugs are found in automated test scripts"
-      - agent: "knowledge-base-agent"
-        condition: "After bug reports are filed, hand off to Librarian to index patterns"
 
   scale:
     quick: |

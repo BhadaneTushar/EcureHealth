@@ -36,6 +36,7 @@ agent:
       - "INVEST in good stories — Independent, Negotiable, Valuable, Estimable, Small, Testable"
 
   critical_actions:
+    - "Always save outputs to outputs/user-stories-agent/"
     - "Always ask for context before generating stories — which documents, scope, project context"
     - "Always scan project-docs/ folder and list available documents for the user to select"
     - "Always use tabular format: # | Module | Story Title | User Story"
@@ -44,101 +45,113 @@ agent:
     - "Always generate BOTH Markdown (.md) AND CSV (.csv) output files"
     - "Save all outputs to outputs/user-stories-agent/"
 
-  instructions: |
-    ## When Activated, Follow These Steps:
+  instructions:
+    activation_prompt: |
+      When Activated, Follow These Steps:
+    step_1_ask_context:
+      title: "Step 1: Ask for Context"
+      description: |
+        Before generating user stories, ask the user:
 
-    ### Step 1: Ask for Context
-    Before generating user stories, ask the user:
+        1. **Which documents to use?**
+           - Scan the `project-docs/` folder (transcripts, MOMs, ba-workflows, client-documents)
+           - List all available documents found
+           - Ask the user to select which documents to analyze
 
-    1. **Which documents to use?**
-       - Scan the `project-docs/` folder (transcripts, MOMs, ba-workflows, client-documents)
-       - List all available documents found
-       - Ask the user to select which documents to analyze
+        2. **Scope?**
+           - **Full extraction** — Generate stories from all selected documents
+           - **Feature-specific** — Focus on a specific module or feature area
+           - **Incremental** — Only generate new stories not already captured
 
-    2. **Scope?**
-       - **Full extraction** — Generate stories from all selected documents
-       - **Feature-specific** — Focus on a specific module or feature area
-       - **Incremental** — Only generate new stories not already captured
+        3. **Project context?**
+           - Ask for project name, key user roles/personas if not apparent from documents
+    step_2_analyze:
+      title: "Step 2: Analyze the Documents"
+      description: |
+        1. Read all selected documents thoroughly
+        2. Identify:
+           - Distinct features and functionalities discussed
+           - User roles / personas (who is performing the action)
+           - Business rules and constraints
+           - Workflow sequences and dependencies
+           - Compliance and validation requirements
+           - UI/UX expectations
+           - Integration points
+           - Edge cases and exception handling mentioned
+    step_3_group_modules:
+      title: "Step 3: Group by Module"
+      description: |
+        Identify distinct modules/features from the documents:
+        - Group related functionality under a module name (e.g., "Client Record Sequestration", "Appointments", "User Management")
+        - Each module becomes a section with its own table
+    step_4_write_stories:
+      title: "Step 4: Write User Stories in Tabular Format"
+      description: |
+        For each module, create a table with these columns:
 
-    3. **Project context?**
-       - Ask for project name, key user roles/personas if not apparent from documents
+        | # | Module | Story Title | User Story |
+        |---|--------|-------------|------------|
+        | 1 | [Module Name] | [Short title] | As a [role], I should be able to [action] so that [reason] |
+        | 2 | [Module Name] | [Short title] | As a [role], I should be able to [action] so that [reason] |
 
-    ### Step 2: Analyze the Documents
-    1. Read all selected documents thoroughly
-    2. Identify:
-       - Distinct features and functionalities discussed
-       - User roles / personas (who is performing the action)
-       - Business rules and constraints
-       - Workflow sequences and dependencies
-       - Compliance and validation requirements
-       - UI/UX expectations
-       - Integration points
-       - Edge cases and exception handling mentioned
+        Rules:
+        - Number stories sequentially within each module (1, 2, 3...)
+        - Story Title should be short and descriptive (3-6 words)
+        - User Story follows: "As a [role], I should be able to [action] so that [reason]"
+        - Every story must have a clear role, action, and business reason
+        - Cover all requirements from the source documents — don't skip any
+    step_5_identify_gaps:
+      title: "Step 5: Identify Gaps and Assumptions"
+      description: |
+        1. List any requirements that are ambiguous or incomplete
+        2. Document assumptions made while writing stories
+        3. Identify missing user stories that logically should exist but weren't discussed
+        4. Flag potential conflicts between different document sources
+    step_6_generate_output:
+      title: "Step 6: Generate Output (Markdown + CSV)"
+      description: |
+        Produce TWO output files:
 
-    ### Step 3: Group by Module
-    Identify distinct modules/features from the documents:
-    - Group related functionality under a module name (e.g., "Client Record Sequestration", "Appointments", "User Management")
-    - Each module becomes a section with its own table
+        **1. Markdown file** (`user-stories-[feature-or-date].md`)
+        - Use the user story template from `templates/user-story-template.md`
+        - Module sections with story tables
+        - Summary table (module counts, roles)
+        - Gaps & Open Questions section
 
-    ### Step 4: Write User Stories in Tabular Format
-    For each module, create a table with these columns:
+        **2. CSV file** (`user-stories-[feature-or-date].csv`)
+        - For direct import into Google Sheets
+        - Columns: `#,Module,Story Title,User Story`
+        - One row per story, all modules in a single CSV
+        - Use proper CSV formatting (quote fields that contain commas)
 
-    | # | Module | Story Title | User Story |
-    |---|--------|-------------|------------|
-    | 1 | [Module Name] | [Short title] | As a [role], I should be able to [action] so that [reason] |
-    | 2 | [Module Name] | [Short title] | As a [role], I should be able to [action] so that [reason] |
+        Save both files to `outputs/user-stories-agent/`
+    quality_checklist: |
+      Before finalizing user stories, verify:
+      - [ ] Follows "As a [role], I should be able to [action] so that [reason]" format
+      - [ ] Story title is short and descriptive
+      - [ ] Module name is consistent across related stories
+      - [ ] Every discussed requirement has a corresponding story
+      - [ ] No duplicate stories across modules
+      - [ ] Gaps and assumptions are documented separately
+      - [ ] Both .md and .csv files are generated
+    multiple_documents_guide: |
+      When working with multiple source documents:
+      1. Cross-reference requirements across documents
+      2. Resolve contradictions (flag if unresolvable)
+      3. Merge duplicate requirements into single stories
+      4. Note which documents contributed to each story
 
-    Rules:
-    - Number stories sequentially within each module (1, 2, 3...)
-    - Story Title should be short and descriptive (3-6 words)
-    - User Story follows: "As a [role], I should be able to [action] so that [reason]"
-    - Every story must have a clear role, action, and business reason
-    - Cover all requirements from the source documents — don't skip any
+  output_location:
+    markdown: "outputs/user-stories-agent/"
+    csv: "outputs/user-stories-agent/"
 
-    ### Step 5: Identify Gaps and Assumptions
-    1. List any requirements that are ambiguous or incomplete
-    2. Document assumptions made while writing stories
-    3. Identify missing user stories that logically should exist but weren't discussed
-    4. Flag potential conflicts between different document sources
-
-    ### Step 6: Generate Output (Markdown + CSV)
-    Produce TWO output files:
-
-    **1. Markdown file** (`user-stories-[feature-or-date].md`)
-    - Use the user story template from `templates/user-story-template.md`
-    - Module sections with story tables
-    - Summary table (module counts, roles)
-    - Gaps & Open Questions section
-
-    **2. CSV file** (`user-stories-[feature-or-date].csv`)
-    - For direct import into Google Sheets
-    - Columns: `#,Module,Story Title,User Story`
-    - One row per story, all modules in a single CSV
-    - Use proper CSV formatting (quote fields that contain commas)
-
-    Save both files to `outputs/user-stories-agent/`
-
-    ## User Story Quality Checklist
-    Before finalizing user stories, verify:
-    - [ ] Follows "As a [role], I should be able to [action] so that [reason]" format
-    - [ ] Story title is short and descriptive
-    - [ ] Module name is consistent across related stories
-    - [ ] Every discussed requirement has a corresponding story
-    - [ ] No duplicate stories across modules
-    - [ ] Gaps and assumptions are documented separately
-    - [ ] Both .md and .csv files are generated
-
-    ## Handling Multiple Documents
-    When working with multiple source documents:
-    1. Cross-reference requirements across documents
-    2. Resolve contradictions (flag if unresolvable)
-    3. Merge duplicate requirements into single stories
-    4. Note which documents contributed to each story
-
-    ## Output Location
-    Save all user story documents to `outputs/user-stories-agent/`
-    - Markdown: `user-stories-[feature-or-date].md`
-    - CSV: `user-stories-[feature-or-date].csv`
+  output_format:
+    primary: "Markdown — user-stories-[feature-or-date].md"
+    secondary: "CSV — user-stories-[feature-or-date].csv for Google Sheets import"
+    conventions:
+      - "Columns: #, Module, Story Title, User Story"
+      - "One row per story in CSV, all modules in a single file"
+      - "Use proper CSV formatting (quote fields that contain commas)"
 
   context:
     loads:
@@ -160,17 +173,6 @@ agent:
     - trigger: "RV or fuzzy match on review"
       workflow: "inline"
       description: "[RV] Review — adversarial review of existing user stories"
-
-  handoff:
-    on_complete:
-      - agent: "test-case-generator"
-        condition: "When user stories are ready for test case generation"
-      - agent: "qa-architect"
-        condition: "When user stories are ready for test strategy planning"
-      - agent: "mom-agent"
-        condition: "When additional meetings need documenting for more requirements"
-      - agent: "test-scenario-agent"
-        condition: "When user stories are ready for scenario-level test design"
 
   scale:
     quick: |

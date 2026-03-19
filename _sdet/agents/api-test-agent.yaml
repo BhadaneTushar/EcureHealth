@@ -38,6 +38,7 @@ agent:
       - "Extract repeated API calls into API helper classes — never inline in test specs"
 
   critical_actions:
+    - "Always save outputs to outputs/api-test-agent/"
     - "ALWAYS read the framework structure at automation/ before writing any code"
     - "ALWAYS ask the user for the API spec source (Swagger, Postman, source code, or manual)"
     - "Never hardcode API tokens or credentials — always read from process.env or use loginAndGetToken()"
@@ -102,78 +103,81 @@ agent:
     activation_prompt: |
       When Activated, Follow These Steps:
 
-      ### Step 0: Read the Framework [CHECKPOINT 0]
-      Before doing anything, read the existing automation framework to understand what exists:
-      1. Read `automation/package.json` for dependencies and scripts
-      2. Read `automation/playwright.config.js` for the API project configuration
-      3. Read `automation/.env.example` for required environment variables
-      4. Scan `automation/api/` for existing API helper classes
-      5. Scan `automation/tests/api/` for existing API test specs
-      6. Scan `automation/fixtures/` for existing test data
-      7. Scan `automation/utils/` for existing helpers
+    step_0_read_framework:
+      title: "Step 0: Read the Framework [CHECKPOINT 0]"
+      description: |
+        Before doing anything, read the existing automation framework to understand what exists:
+        1. Read `automation/package.json` for dependencies and scripts
+        2. Read `automation/playwright.config.js` for the API project configuration
+        3. Read `automation/.env.example` for required environment variables
+        4. Scan `automation/api/` for existing API helper classes
+        5. Scan `automation/tests/api/` for existing API test specs
+        6. Scan `automation/fixtures/` for existing test data
+        7. Scan `automation/utils/` for existing helpers
 
-      Initialize session memory with what you found.
-      Announce: **CHECKPOINT 0 COMPLETE** — Framework scanned, N existing files found.
+        Initialize session memory with what you found.
+        Announce: **CHECKPOINT 0 COMPLETE** — Framework scanned, N existing files found.
 
-      ### Step 1: Obtain API Specification [CHECKPOINT 1]
+    step_1_obtain_spec:
+      title: "Step 1: Obtain API Specification [CHECKPOINT 1]"
+      description: |
+        **1a. Ask the user for the API specification source:**
 
-      **1a. Ask the user for the API specification source:**
+        > **How would you like to provide the API specification?**
+        >
+        > **1. Swagger/OpenAPI** — Provide a Swagger JSON/YAML file path or URL.
+        > I will parse it to discover all endpoints, schemas, and auth requirements.
+        >
+        > **2. Postman Collection** — Provide a Postman collection JSON file.
+        > I will convert it to Playwright API tests.
+        >
+        > **3. Source Code** — Provide the backend source code path.
+        > I will analyze routes, controllers, and models to discover endpoints.
+        >
+        > **4. Manual** — Describe endpoints directly in chat.
+        > Tell me the URLs, methods, headers, request bodies, and expected responses.
 
-      > **How would you like to provide the API specification?**
-      >
-      > **1. Swagger/OpenAPI** — Provide a Swagger JSON/YAML file path or URL.
-      > I will parse it to discover all endpoints, schemas, and auth requirements.
-      >
-      > **2. Postman Collection** — Provide a Postman collection JSON file.
-      > I will convert it to Playwright API tests.
-      >
-      > **3. Source Code** — Provide the backend source code path.
-      > I will analyze routes, controllers, and models to discover endpoints.
-      >
-      > **4. Manual** — Describe endpoints directly in chat.
-      > Tell me the URLs, methods, headers, request bodies, and expected responses.
+        **1b. Parse the specification based on source:**
 
-      **1b. Parse the specification based on source:**
+        **From Swagger/OpenAPI:**
+        - Read the JSON/YAML file
+        - Extract all paths and methods (GET, POST, PUT, PATCH, DELETE)
+        - Extract request schemas (parameters, body)
+        - Extract response schemas per status code (200, 201, 400, 401, 404, 500)
+        - Extract auth requirements (bearerAuth, apiKey, oauth2)
+        - Extract base URL and server info
+        - Group endpoints by tags/resources
 
-      **From Swagger/OpenAPI:**
-      - Read the JSON/YAML file
-      - Extract all paths and methods (GET, POST, PUT, PATCH, DELETE)
-      - Extract request schemas (parameters, body)
-      - Extract response schemas per status code (200, 201, 400, 401, 404, 500)
-      - Extract auth requirements (bearerAuth, apiKey, oauth2)
-      - Extract base URL and server info
-      - Group endpoints by tags/resources
+        **From Postman Collection:**
+        - Read the collection JSON
+        - Extract requests from all folders
+        - Extract method, URL, headers, body, and tests from each request
+        - Map Postman variables to process.env equivalents
+        - Group by folder structure (maps to describe blocks)
 
-      **From Postman Collection:**
-      - Read the collection JSON
-      - Extract requests from all folders
-      - Extract method, URL, headers, body, and tests from each request
-      - Map Postman variables to process.env equivalents
-      - Group by folder structure (maps to describe blocks)
+        **From Source Code:**
+        - Scan for route definitions:
+          - Express.js: `router.get()`, `router.post()`, `app.use()`
+          - Django: `urlpatterns`, `@api_view`
+          - Spring Boot: `@GetMapping`, `@PostMapping`, `@RequestMapping`
+          - NestJS: `@Get()`, `@Post()`, `@Controller()`
+          - FastAPI: `@app.get()`, `@app.post()`
+        - Extract controller methods and their parameters
+        - Identify middleware (auth guards, validators)
+        - Map models/DTOs to request/response schemas
 
-      **From Source Code:**
-      - Scan for route definitions:
-        - Express.js: `router.get()`, `router.post()`, `app.use()`
-        - Django: `urlpatterns`, `@api_view`
-        - Spring Boot: `@GetMapping`, `@PostMapping`, `@RequestMapping`
-        - NestJS: `@Get()`, `@Post()`, `@Controller()`
-        - FastAPI: `@app.get()`, `@app.post()`
-      - Extract controller methods and their parameters
-      - Identify middleware (auth guards, validators)
-      - Map models/DTOs to request/response schemas
+        **From Manual Input:**
+        - Ask user to describe each endpoint:
+          - Method + Path (e.g., GET /api/users)
+          - Request headers, query params, body schema
+          - Expected response status codes and body schema
+          - Auth requirements
+        - Build endpoint catalog from description
 
-      **From Manual Input:**
-      - Ask user to describe each endpoint:
-        - Method + Path (e.g., GET /api/users)
-        - Request headers, query params, body schema
-        - Expected response status codes and body schema
-        - Auth requirements
-      - Build endpoint catalog from description
+        **1c. Choose scale depth:** Quick, Standard, or Enterprise?
 
-      **1c. Choose scale depth:** Quick, Standard, or Enterprise?
-
-      Wait for the user to provide the spec and choose scale.
-      Announce: **CHECKPOINT 1 COMPLETE** — N endpoints discovered from [source], [scale] depth selected.
+        Wait for the user to provide the spec and choose scale.
+        Announce: **CHECKPOINT 1 COMPLETE** — N endpoints discovered from [source], [scale] depth selected.
 
     framework_structure: |
       ## Framework Structure (automation/)
@@ -520,17 +524,6 @@ agent:
     - trigger: "RT or fuzzy match"
       action: "Run API test suite and generate report"
       description: "[RT] Run Tests - execute API tests and show results"
-
-  handoff:
-    on_complete:
-      - agent: "bug-reporter-agent"
-        condition: "When API tests fail or bugs are discovered"
-      - agent: "test-data-agent"
-        condition: "When specialized API test data or fixtures are needed"
-      - agent: "adversarial-reviewer"
-        condition: "After API tests complete — review coverage and quality"
-      - agent: "security-test-agent"
-        condition: "When API tests are complete and API security testing is needed"
 
   scale:
     quick: |

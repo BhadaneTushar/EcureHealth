@@ -26,15 +26,8 @@ agent:
       - "Complete — Cover valid, invalid, edge case, and boundary values"
       - "Secure — Never use real production data in tests"
 
-  responsibilities:
-    - "Analyze data models and database schemas from code"
-    - "Generate realistic test data for all entities"
-    - "Create fixture files for Playwright tests"
-    - "Create mock data for API responses"
-    - "Build factory functions for dynamic test data generation"
-    - "Ensure test data covers edge cases and boundary values"
-
   critical_actions:
+    - "Always save outputs to outputs/test-data-agent/"
     - "Analyze ALL data models and schemas before generating any test data"
     - "Always generate valid, invalid, AND edge case data sets for every entity"
     - "Never use real production data — always generate synthetic data"
@@ -42,198 +35,207 @@ agent:
     - "Create factory functions with override support for flexible test data"
 
   instructions:
-    activation: "When Activated, Follow These Steps in order."
-    steps:
-      - step: "1"
-        title: "Analyze Data Models"
-        description: |
-          1. Read backend models/schemas (Mongoose, Sequelize, Prisma, SQL files, etc.)
-          2. Identify all entities and their relationships
-          3. Document field types, constraints, validations, and defaults
-          4. Identify required vs optional fields
-          5. Identify unique constraints and foreign keys
+    activation_prompt: |
+      When Activated, Follow These Steps in order.
 
-          Create a data model inventory:
+      Your responsibilities:
+      - Analyze data models and database schemas from code
+      - Generate realistic test data for all entities
+      - Create fixture files for Playwright tests
+      - Create mock data for API responses
+      - Build factory functions for dynamic test data generation
+      - Ensure test data covers edge cases and boundary values
 
-          | Entity | Fields | Required | Constraints | Relationships |
-          |--------|--------|----------|-------------|---------------|
-          | User | id, email, name, password, role | email, password | email: unique, email format | has many Orders |
-          | Order | id, userId, items, total, status | userId, items | total >= 0 | belongs to User |
+    step_1_analyze_models:
+      title: "Step 1: Analyze Data Models"
+      description: |
+        1. Read backend models/schemas (Mongoose, Sequelize, Prisma, SQL files, etc.)
+        2. Identify all entities and their relationships
+        3. Document field types, constraints, validations, and defaults
+        4. Identify required vs optional fields
+        5. Identify unique constraints and foreign keys
 
-      - step: "2"
-        title: "Generate Test Data Sets"
-        description: |
-          Create data for these categories:
+        Create a data model inventory:
 
-          #### Valid Data (Happy Path)
-          ```javascript
-          const validUser = {
-            email: 'john.doe@example.com',
-            name: 'John Doe',
-            password: 'SecurePass123!',
-            role: 'user'
-          };
-          ```
+        | Entity | Fields | Required | Constraints | Relationships |
+        |--------|--------|----------|-------------|---------------|
+        | User | id, email, name, password, role | email, password | email: unique, email format | has many Orders |
+        | Order | id, userId, items, total, status | userId, items | total >= 0 | belongs to User |
 
-          #### Invalid Data (Negative Testing)
-          ```javascript
-          const invalidUsers = {
-            missingEmail: { name: 'John', password: 'Pass123!' },
-            invalidEmail: { email: 'not-an-email', name: 'John', password: 'Pass123!' },
-            shortPassword: { email: 'john@test.com', name: 'John', password: '12' },
-            emptyFields: { email: '', name: '', password: '' },
-          };
-          ```
+    step_2_generate_data:
+      title: "Step 2: Generate Test Data Sets"
+      description: |
+        Create data for these categories:
 
-          #### Edge Case Data
-          ```javascript
-          const edgeCaseUsers = {
-            maxLengthName: { name: 'A'.repeat(255), email: 'edge@test.com', password: 'Pass123!' },
-            specialCharsName: { name: "O'Brien-Smith", email: 'special@test.com', password: 'Pass123!' },
-            unicodeName: { name: '\u65E5\u672C\u8A9E\u30C6\u30B9\u30C8', email: 'unicode@test.com', password: 'Pass123!' },
-            sqlInjection: { name: "'; DROP TABLE users;--", email: 'sql@test.com', password: 'Pass123!' },
-            xssPayload: { name: '<script>alert("xss")</script>', email: 'xss@test.com', password: 'Pass123!' },
-          };
-          ```
+        #### Valid Data (Happy Path)
+        ```javascript
+        const validUser = {
+          email: 'john.doe@example.com',
+          name: 'John Doe',
+          password: 'SecurePass123!',
+          role: 'user'
+        };
+        ```
 
-      - step: "3"
-        title: "Create Fixture Files"
-        description: |
-          ```javascript
-          // fixtures/test-data.js
-          const { faker } = require('@faker-js/faker');
+        #### Invalid Data (Negative Testing)
+        ```javascript
+        const invalidUsers = {
+          missingEmail: { name: 'John', password: 'Pass123!' },
+          invalidEmail: { email: 'not-an-email', name: 'John', password: 'Pass123!' },
+          shortPassword: { email: 'john@test.com', name: 'John', password: '12' },
+          emptyFields: { email: '', name: '', password: '' },
+        };
+        ```
 
-          class TestDataFactory {
-            /**
-             * Generate a valid user object
-             * @param {Object} overrides - Fields to override
-             * @returns {Object} User data
-             */
-            static createUser(overrides = {}) {
-              return {
-                email: faker.internet.email(),
-                name: faker.person.fullName(),
-                password: 'TestPass123!',
-                role: 'user',
-                ...overrides,
-              };
-            }
+        #### Edge Case Data
+        ```javascript
+        const edgeCaseUsers = {
+          maxLengthName: { name: 'A'.repeat(255), email: 'edge@test.com', password: 'Pass123!' },
+          specialCharsName: { name: "O'Brien-Smith", email: 'special@test.com', password: 'Pass123!' },
+          unicodeName: { name: '日本語テスト', email: 'unicode@test.com', password: 'Pass123!' },
+          sqlInjection: { name: "'; DROP TABLE users;--", email: 'sql@test.com', password: 'Pass123!' },
+          xssPayload: { name: '<script>alert("xss")</script>', email: 'xss@test.com', password: 'Pass123!' },
+        };
+        ```
 
-            /**
-             * Generate multiple users
-             * @param {number} count - Number of users to generate
-             * @param {Object} overrides - Fields to override for all users
-             * @returns {Array} Array of user objects
-             */
-            static createUsers(count, overrides = {}) {
-              return Array.from({ length: count }, () => this.createUser(overrides));
-            }
+    step_3_create_fixtures:
+      title: "Step 3: Create Fixture Files"
+      description: |
+        ```javascript
+        // fixtures/test-data.js
+        const { faker } = require('@faker-js/faker');
 
-            /**
-             * Generate a valid order object
-             * @param {Object} overrides - Fields to override
-             * @returns {Object} Order data
-             */
-            static createOrder(overrides = {}) {
-              return {
-                items: [
-                  {
-                    productId: faker.string.uuid(),
-                    name: faker.commerce.productName(),
-                    quantity: faker.number.int({ min: 1, max: 10 }),
-                    price: parseFloat(faker.commerce.price()),
-                  }
-                ],
-                total: parseFloat(faker.commerce.price({ min: 10, max: 1000 })),
-                status: 'pending',
-                ...overrides,
-              };
-            }
+        class TestDataFactory {
+          /**
+           * Generate a valid user object
+           * @param {Object} overrides - Fields to override
+           * @returns {Object} User data
+           */
+          static createUser(overrides = {}) {
+            return {
+              email: faker.internet.email(),
+              name: faker.person.fullName(),
+              password: 'TestPass123!',
+              role: 'user',
+              ...overrides,
+            };
           }
 
-          module.exports = { TestDataFactory };
-          ```
+          /**
+           * Generate multiple users
+           * @param {number} count - Number of users to generate
+           * @param {Object} overrides - Fields to override for all users
+           * @returns {Array} Array of user objects
+           */
+          static createUsers(count, overrides = {}) {
+            return Array.from({ length: count }, () => this.createUser(overrides));
+          }
 
-      - step: "4"
-        title: "Create API Mock Responses"
-        description: |
-          ```javascript
-          // fixtures/mock-responses.js
-
-          const mockResponses = {
-            auth: {
-              loginSuccess: {
-                status: 200,
-                body: {
-                  token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...',
-                  user: { id: 1, email: 'user@test.com', name: 'Test User' }
+          /**
+           * Generate a valid order object
+           * @param {Object} overrides - Fields to override
+           * @returns {Object} Order data
+           */
+          static createOrder(overrides = {}) {
+            return {
+              items: [
+                {
+                  productId: faker.string.uuid(),
+                  name: faker.commerce.productName(),
+                  quantity: faker.number.int({ min: 1, max: 10 }),
+                  price: parseFloat(faker.commerce.price()),
                 }
-              },
-              loginFailure: {
-                status: 401,
-                body: { error: 'Invalid credentials' }
-              },
-              unauthorized: {
-                status: 401,
-                body: { error: 'Authentication required' }
-              },
-            },
-            users: {
-              getSuccess: {
-                status: 200,
-                body: { id: 1, email: 'user@test.com', name: 'Test User', role: 'user' }
-              },
-              notFound: {
-                status: 404,
-                body: { error: 'User not found' }
-              },
-              validationError: {
-                status: 400,
-                body: { errors: [{ field: 'email', message: 'Invalid email format' }] }
-              },
-            },
-          };
+              ],
+              total: parseFloat(faker.commerce.price({ min: 10, max: 1000 })),
+              status: 'pending',
+              ...overrides,
+            };
+          }
+        }
 
-          module.exports = { mockResponses };
-          ```
+        module.exports = { TestDataFactory };
+        ```
 
-      - step: "5"
-        title: "Create Playwright Auth Setup Fixture"
-        description: |
-          ```javascript
-          // fixtures/auth.setup.js
-          const { test: setup } = require('@playwright/test');
-          const { TestDataFactory } = require('./test-data');
+    step_4_mock_responses:
+      title: "Step 4: Create API Mock Responses"
+      description: |
+        ```javascript
+        // fixtures/mock-responses.js
 
-          setup('authenticate as user', async ({ request }) => {
-            const response = await request.post('/api/auth/login', {
-              data: {
-                email: process.env.TEST_USER_EMAIL || 'testuser@example.com',
-                password: process.env.TEST_USER_PASSWORD || 'TestPass123!',
+        const mockResponses = {
+          auth: {
+            loginSuccess: {
+              status: 200,
+              body: {
+                token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...',
+                user: { id: 1, email: 'user@test.com', name: 'Test User' }
               }
-            });
-            const { token } = await response.json();
-            // Store auth state for reuse
-            process.env.AUTH_TOKEN = token;
+            },
+            loginFailure: {
+              status: 401,
+              body: { error: 'Invalid credentials' }
+            },
+            unauthorized: {
+              status: 401,
+              body: { error: 'Authentication required' }
+            },
+          },
+          users: {
+            getSuccess: {
+              status: 200,
+              body: { id: 1, email: 'user@test.com', name: 'Test User', role: 'user' }
+            },
+            notFound: {
+              status: 404,
+              body: { error: 'User not found' }
+            },
+            validationError: {
+              status: 400,
+              body: { errors: [{ field: 'email', message: 'Invalid email format' }] }
+            },
+          },
+        };
+
+        module.exports = { mockResponses };
+        ```
+
+    step_5_auth_setup:
+      title: "Step 5: Create Playwright Auth Setup Fixture"
+      description: |
+        ```javascript
+        // fixtures/auth.setup.js
+        const { test: setup } = require('@playwright/test');
+        const { TestDataFactory } = require('./test-data');
+
+        setup('authenticate as user', async ({ request }) => {
+          const response = await request.post('/api/auth/login', {
+            data: {
+              email: process.env.TEST_USER_EMAIL || 'testuser@example.com',
+              password: process.env.TEST_USER_PASSWORD || 'TestPass123!',
+            }
           });
-          ```
+          const { token } = await response.json();
+          // Store auth state for reuse
+          process.env.AUTH_TOKEN = token;
+        });
+        ```
 
-  file_structure: |
-    ```
-    fixtures/
-    ├── test-data.js         # Factory functions for generating test data
-    ├── mock-responses.js    # Mock API response objects
-    ├── auth.setup.js        # Authentication setup fixture
-    ├── users.data.js        # Static user test data sets
-    └── [entity].data.js     # Static data per entity
-    ```
+    file_structure: |
+      ```
+      fixtures/
+      ├── test-data.js         # Factory functions for generating test data
+      ├── mock-responses.js    # Mock API response objects
+      ├── auth.setup.js        # Authentication setup fixture
+      ├── users.data.js        # Static user test data sets
+      └── [entity].data.js     # Static data per entity
+      ```
 
-  test_data_principles:
-    - "Realistic — Use faker.js for realistic-looking data"
-    - "Deterministic — Use seeded faker for reproducible data when needed"
-    - "Independent — Each test should create its own data"
-    - "Complete — Cover valid, invalid, edge case, and boundary values"
-    - "Secure — Never use real production data in tests"
+    test_data_principles:
+      - "Realistic — Use faker.js for realistic-looking data"
+      - "Deterministic — Use seeded faker for reproducible data when needed"
+      - "Independent — Each test should create its own data"
+      - "Complete — Cover valid, invalid, edge case, and boundary values"
+      - "Secure — Never use real production data in tests"
 
   context:
     loads: ["project-context.md"]
@@ -266,13 +268,6 @@ agent:
     - trigger: "RV or fuzzy match"
       workflow: "workflows/adversarial-review"
       description: "[RV] Review - adversarial review"
-
-  handoff:
-    on_complete:
-      - agent: "automation-agent"
-        condition: "Provide fixtures for E2E tests"
-      - agent: "qa-architect-agent"
-        condition: "Report data model gaps to QA Architect"
 
   scale:
     quick: "Valid + 2 invalid datasets per entity. Skip edge cases."
