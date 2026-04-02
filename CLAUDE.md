@@ -10,8 +10,9 @@
 - **NEVER push to `main`** — main is frozen
 - ALL work goes to `sdet-agents-dev` branch
 - Branch from main, push to sdet-agents-dev only
+- **NEVER auto-push after commits** — only push when the user explicitly asks
 - Tushar merges to main when ready
-- Use: `git push origin sdet-agents-dev`
+- Use: `git push origin sdet-agents-dev` (only when user requests)
 
 ## Workflow Conventions
 - When asked to review or process items one-by-one, DO NOT batch-process all items at once. Wait for user feedback/discussion on each item before proceeding to the next.

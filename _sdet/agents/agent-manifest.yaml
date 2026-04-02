@@ -4,7 +4,7 @@
 manifest:
   version: "3.0.0"
   module: "sdet"
-  total_agents: 10
+  total_agents: 11
 
 agents:
   # === DISCOVERY AGENTS ===
@@ -34,6 +34,15 @@ agents:
     command: "/srs-agent"
     type: "discovery"
     description: "Generates IEEE 830 SRS documents from project materials"
+
+  - id: "knowledge-search-agent"
+    name: "Finder"
+    icon: "🔍"
+    title: "Project Knowledge Search Specialist"
+    file: "_sdet/agents/knowledge-search-agent.yaml"
+    command: "/knowledge-search-agent"
+    type: "discovery"
+    description: "Searches MOMs, transcripts, and project docs to answer questions with date references"
 
   # === ANALYSIS AGENT ===
   - id: "repo-analysis-agent"
@@ -119,7 +128,7 @@ workflow_order:
 # Agent categories
 categories:
   discovery:
-    agents: ["mom-agent", "user-stories-agent", "srs-agent"]
+    agents: ["mom-agent", "user-stories-agent", "srs-agent", "knowledge-search-agent"]
     description: "Requirements discovery and documentation"
   analysis:
     agents: ["repo-analysis-agent"]

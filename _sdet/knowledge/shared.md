@@ -88,7 +88,8 @@ When an agent needs input from a previous phase, follow this priority:
 ### Git Rules
 - **NEVER push to `main`** — main is frozen
 - **ALL work goes to `sdet-agents-dev` branch**
-- Use: `git push origin sdet-agents-dev`
+- **NEVER auto-push after commits** — only push when the user explicitly asks to push
+- Use: `git push origin sdet-agents-dev` (only when user requests)
 
 ## Learnings
 
