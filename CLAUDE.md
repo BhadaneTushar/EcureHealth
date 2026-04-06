@@ -2,9 +2,9 @@
 
 ## Project Overview
 - BMAD-inspired multi-agent QA testing system
-- 10 specialized agents — each independent, no inter-agent handoffs
+- 12 specialized agents — each independent, no inter-agent handoffs
 - Built for Claude Code in VSCode
-- Agents: Recorder, Narrator, Specifier, Scanner, Strategist, Scriptor, Automator, Requester, Catcher, Gatekeeper
+- Agents: Recorder, Narrator, Specifier, Definer, Finder, Scanner, Strategist, Scriptor, Automator, Requester, Catcher, Gatekeeper
 
 ## Git Rules (CRITICAL)
 - **NEVER push to `main`** — main is frozen
@@ -22,9 +22,9 @@
 - When working with Git branches, always confirm the target branch name with the user before pushing to any branch other than `sdet-agents-dev`.
 
 ## Agent System (`_sdet/`)
-- `_sdet/agents/` — 10 YAML agent definitions (source of truth)
-- `_sdet/knowledge/` — 11 MD knowledge files (one per agent + shared.md)
-- `_sdet/workflows/` — 7 workflow packages (workflow.yaml + instructions.md + checklist.md)
+- `_sdet/agents/` — 12 YAML agent definitions (source of truth)
+- `_sdet/knowledge/` — 13 MD knowledge files (one per agent + shared.md)
+- `_sdet/workflows/` — 8 workflow packages (workflow.yaml + instructions.md + checklist.md)
 - `_sdet/teams/` — 5 team configs for party mode
 - `_sdet/tasks/` — 1 task file (project-state-scan)
 - `_sdet/config/` — sdet-config.yaml
@@ -83,13 +83,14 @@
 1. `/mom-agent` — capture meeting notes
 2. `/user-stories-agent` — extract user stories
 3. `/srs-agent` — generate SRS document
-4. `/repo-analysis-agent` — analyze codebase architecture
-5. `/test-scenario-agent` — create high-level test scenarios
-6. `/test-case-generator` — generate detailed test cases
-7. `/automation-agent` — write Playwright E2E tests
-8. `/api-test-agent` — write API tests
-9. `/bug-reporter` — report bugs found
-10. `/retest-agent` — verify bug fixes & release gate
+4. `/acceptance-criteria-agent` — write acceptance criteria & create Jira stories
+5. `/repo-analysis-agent` — analyze codebase architecture
+6. `/test-scenario-agent` — create high-level test scenarios
+7. `/test-case-generator` — generate detailed test cases
+8. `/automation-agent` — write Playwright E2E tests
+9. `/api-test-agent` — write API tests
+10. `/bug-reporter` — report bugs found
+11. `/retest-agent` — verify bug fixes & release gate
 
 ## Running Tests
 ```bash

@@ -43,6 +43,8 @@
 | MOM Agent | `outputs/mom-agent/` |
 | User Stories Agent | `outputs/user-stories-agent/` |
 | SRS Agent | `outputs/srs-agent/` |
+| Knowledge Search Agent | `outputs/knowledge-search-agent/` |
+| Acceptance Criteria Agent | `outputs/acceptance-criteria-agent/` |
 | Repo Analysis Agent | `outputs/repo-analysis-agent/` |
 | Test Scenario Agent | `outputs/test-scenario-agent/` |
 | Test Case Generator | `outputs/test-case-generator/` |

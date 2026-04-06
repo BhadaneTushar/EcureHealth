@@ -4,7 +4,7 @@
 manifest:
   version: "3.0.0"
   module: "sdet"
-  total_agents: 11
+  total_agents: 12
 
 agents:
   # === DISCOVERY AGENTS ===
@@ -43,6 +43,15 @@ agents:
     command: "/knowledge-search-agent"
     type: "discovery"
     description: "Searches MOMs, transcripts, and project docs to answer questions with date references"
+
+  - id: "acceptance-criteria-agent"
+    name: "Definer"
+    icon: "\u2705"
+    title: "Senior Business Analyst & AC Specialist"
+    file: "_sdet/agents/acceptance-criteria-agent.yaml"
+    command: "/acceptance-criteria-agent"
+    type: "discovery"
+    description: "Writes acceptance criteria for user stories and creates them in Jira epics"
 
   # === ANALYSIS AGENT ===
   - id: "repo-analysis-agent"
@@ -116,19 +125,20 @@ agents:
 workflow_order:
   - mom-agent              # 1. Document meetings
   - user-stories-agent     # 2. Extract user stories
-  - srs-agent              # 3. Generate SRS
-  - repo-analysis-agent    # 4. Analyze codebase architecture
-  - test-scenario-agent    # 5. Create high-level test scenarios
-  - test-case-generator    # 6. Generate detailed test cases
-  - automation-agent       # 7. Write E2E tests
-  - api-test-agent         # 8. Write API tests
-  - bug-reporter           # 9. Report bugs
-  - retest-agent           # 10. Verify fixes
+  - srs-agent                    # 3. Generate SRS
+  - acceptance-criteria-agent    # 4. Write acceptance criteria & create Jira stories
+  - repo-analysis-agent          # 5. Analyze codebase architecture
+  - test-scenario-agent          # 6. Create high-level test scenarios
+  - test-case-generator          # 7. Generate detailed test cases
+  - automation-agent             # 8. Write E2E tests
+  - api-test-agent               # 9. Write API tests
+  - bug-reporter                 # 10. Report bugs
+  - retest-agent                 # 11. Verify fixes
 
 # Agent categories
 categories:
   discovery:
-    agents: ["mom-agent", "user-stories-agent", "srs-agent", "knowledge-search-agent"]
+    agents: ["mom-agent", "user-stories-agent", "srs-agent", "knowledge-search-agent", "acceptance-criteria-agent"]
     description: "Requirements discovery and documentation"
   analysis:
     agents: ["repo-analysis-agent"]

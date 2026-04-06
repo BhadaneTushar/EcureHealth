@@ -1,0 +1,42 @@
+# Write Acceptance Criteria Workflow
+# Agent: Definer (Acceptance Criteria Agent)
+# Purpose: Research project documents and write acceptance criteria for user stories in a Jira epic
+
+workflow:
+  metadata:
+    id: "write-acceptance-criteria"
+    name: "Write Acceptance Criteria"
+    trigger: "write acceptance criteria, create AC, acceptance criteria, write AC"
+    agent: "acceptance-criteria-agent"
+
+  config:
+    loads:
+      - "{project-root}/project-context.md"
+
+  inputs:
+    - name: "epic_key"
+      description: "Jira epic key to create stories under (e.g., PROJ-123)"
+      required: true
+    - name: "story_details"
+      description: "User story details: title, user role, goal, benefit"
+      required: true
+    - name: "screenshots"
+      description: "Screenshots or screen references to embed in AC (file paths or names)"
+      required: false
+
+  instructions: "instructions.md"
+  checklist: "checklist.md"
+
+  outputs:
+    - path: "outputs/acceptance-criteria-agent/"
+      files:
+        - "AC-{epic-key}-{date}.md"
+
+  handoff:
+    suggest:
+      - workflow: "generate-test-cases"
+        agent: "test-case-generator"
+        message: "Acceptance criteria are complete. Recommend activating Scriptor (Test Case Generator) to generate test cases from the acceptance criteria."
+      - workflow: "write-automation-tests"
+        agent: "automation-agent"
+        message: "Acceptance criteria are complete. Recommend activating Automator (Automation Agent) to write E2E tests based on the acceptance criteria."
