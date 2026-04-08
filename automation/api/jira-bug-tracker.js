@@ -1,13 +1,14 @@
-// @ts-check
 const fs = require('fs');
 const path = require('path');
 require('dotenv').config({ path: path.resolve(__dirname, '..', '.env') });
 
+const PRIORITIES = ['Highest', 'High', 'Medium', 'Low'];
+
 // ─── Logging ──────────────────────────────────────────────────
 function log(level, message) {
   const timestamp = new Date().toISOString();
-  const prefix = level === 'ERROR' ? '[Tracker] [ERROR]' : '[Tracker] [INFO]';
-  console.log(`${prefix} ${timestamp} — ${message}`);
+  const tag = level === 'ERROR' ? '[ERROR]' : level === 'WARN' ? '[WARN]' : '[INFO]';
+  console.log(`[Tracker] ${tag} ${timestamp} — ${message}`);
 }
 
 // ─── Config ───────────────────────────────────────────────────
@@ -45,27 +46,21 @@ async function fetchAllBugs(config) {
 
     log('INFO', `Fetching bugs: startAt=${startAt}, maxResults=${maxResults}...`);
 
+    const fetchOptions = {
+      method: 'GET',
+      headers: {
+        'Authorization': `Basic ${config.auth}`,
+        'Accept': 'application/json',
+      },
+    };
+
     let response;
     try {
-      response = await fetch(url, {
-        method: 'GET',
-        headers: {
-          'Authorization': `Basic ${config.auth}`,
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
-      });
+      response = await fetch(url, fetchOptions);
     } catch (networkError) {
-      log('INFO', 'Network error, retrying once after 3s...');
+      log('WARN', 'Network error encountered, retrying once after 3s...');
       await new Promise((resolve) => setTimeout(resolve, 3000));
-      response = await fetch(url, {
-        method: 'GET',
-        headers: {
-          'Authorization': `Basic ${config.auth}`,
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
-      });
+      response = await fetch(url, fetchOptions);
     }
 
     if (response.status === 401) {
@@ -95,13 +90,12 @@ async function fetchAllBugs(config) {
 function processData(issues) {
   const now = new Date();
   const oneWeekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
-  const priorities = ['Highest', 'High', 'Medium', 'Low'];
   const remainingStatuses = ['To Do', 'In Progress'];
 
   // Initialize counters
   const remaining = {};
   const completed = {};
-  priorities.forEach((p) => {
+  PRIORITIES.forEach((p) => {
     remaining[p] = { 'To Do': 0, 'In Progress': 0 };
     completed[p] = 0;
   });
@@ -118,7 +112,6 @@ function processData(issues) {
     const assignee = issue.fields.assignee ? issue.fields.assignee.displayName : 'Unassigned';
     const created = new Date(issue.fields.created);
     const resolved = issue.fields.resolutiondate ? new Date(issue.fields.resolutiondate) : null;
-    const updated = new Date(issue.fields.updated);
 
     // Trend: created this week
     if (created >= oneWeekAgo) {
@@ -145,7 +138,7 @@ function processData(issues) {
         resolutionTime: resolutionDays === '-' ? '-' : `${resolutionDays}d`,
       });
 
-      if (priorities.includes(priority)) {
+      if (PRIORITIES.includes(priority)) {
         completed[priority]++;
       }
     } else if (remainingStatuses.includes(status)) {
@@ -162,7 +155,7 @@ function processData(issues) {
         age: ageDays,
       });
 
-      if (priorities.includes(priority) && remaining[priority][status] !== undefined) {
+      if (PRIORITIES.includes(priority) && remaining[priority][status] !== undefined) {
         remaining[priority][status]++;
       }
 
@@ -175,7 +168,7 @@ function processData(issues) {
   remainingBugs.sort((a, b) => b.age - a.age);
 
   // Sort completed bugs by resolved date descending (most recent first)
-  completedBugs.sort((a, b) => (b.resolved > a.resolved ? 1 : -1));
+  completedBugs.sort((a, b) => b.resolved.localeCompare(a.resolved));
 
   // Find top assignee
   let topAssignee = { name: 'N/A', count: 0 };
@@ -187,7 +180,7 @@ function processData(issues) {
 
   // Find most affected priority
   let mostAffectedPriority = { name: 'N/A', count: 0 };
-  priorities.forEach((p) => {
+  PRIORITIES.forEach((p) => {
     const total = remaining[p]['To Do'] + remaining[p]['In Progress'];
     if (total > mostAffectedPriority.count) {
       mostAffectedPriority = { name: p, count: total };
@@ -221,7 +214,6 @@ function generateReport(data, projectKey) {
   const now = new Date();
   const dateStr = now.toISOString().split('T')[0];
   const timeStr = now.toTimeString().split(' ')[0];
-  const priorities = ['Highest', 'High', 'Medium', 'Low'];
 
   let md = '';
 
@@ -244,7 +236,7 @@ function generateReport(data, projectKey) {
     let todoTotal = 0;
     let inProgressTotal = 0;
 
-    priorities.forEach((p) => {
+    PRIORITIES.forEach((p) => {
       const todo = data.remaining[p]['To Do'];
       const inProgress = data.remaining[p]['In Progress'];
       const total = todo + inProgress;
@@ -258,7 +250,7 @@ function generateReport(data, projectKey) {
 
   // Part 3 — Remaining Bugs by Priority (separate section per priority)
   if (data.totalRemaining > 0) {
-    priorities.forEach((p) => {
+    PRIORITIES.forEach((p) => {
       const priorityBugs = data.remainingBugs.filter((bug) => bug.priority === p);
       if (priorityBugs.length === 0) return;
 
@@ -270,7 +262,8 @@ function generateReport(data, projectKey) {
       md += `|---|-----|---------|--------|----------|---------|------------|\n`;
 
       priorityBugs.forEach((bug, i) => {
-        const summary = bug.summary.length > 60 ? bug.summary.substring(0, 57) + '...' : bug.summary;
+        const raw = bug.summary.replace(/\|/g, '-');
+        const summary = raw.length > 60 ? raw.substring(0, 57) + '...' : raw;
         md += `| ${i + 1} | ${bug.key} | ${summary} | ${bug.status} | ${bug.assignee} | ${bug.created} | ${bug.age} |\n`;
       });
 
@@ -288,7 +281,7 @@ function generateReport(data, projectKey) {
     md += `| Priority | Count |\n`;
     md += `|----------|-------|\n`;
 
-    priorities.forEach((p) => {
+    PRIORITIES.forEach((p) => {
       md += `| ${p} | ${data.completed[p]} |\n`;
     });
 
@@ -342,7 +335,7 @@ function generateReport(data, projectKey) {
   console.log(`  Remaining:  ${data.totalRemaining} (To Do + In Progress)`);
   console.log(`  Completed:  ${data.totalCompleted} (Done)`);
   console.log('-'.repeat(50));
-  priorities.forEach((p) => {
+  PRIORITIES.forEach((p) => {
     const total = data.remaining[p]['To Do'] + data.remaining[p]['In Progress'];
     if (total > 0) {
       console.log(`  ${p}: ${total} remaining (${data.remaining[p]['To Do']} To Do, ${data.remaining[p]['In Progress']} In Progress)`);
@@ -371,4 +364,8 @@ async function main() {
   }
 }
 
-main();
+module.exports = { loadConfig, fetchAllBugs, processData, generateReport };
+
+if (require.main === module) {
+  main();
+}
