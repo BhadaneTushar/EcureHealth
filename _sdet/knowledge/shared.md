@@ -52,6 +52,7 @@
 | API Test Agent | `outputs/api-test-agent/` |
 | Bug Reporter | `outputs/bug-reporter/` |
 | Retest Agent | `outputs/retest-agent/` |
+| Jira Bug Tracker | `outputs/jira-bug-tracker/` |
 
 ### Google Chat Approval Notifications (ALL agents)
 When an agent is **waiting for user approval or confirmation** and the user may not be at the terminal,
