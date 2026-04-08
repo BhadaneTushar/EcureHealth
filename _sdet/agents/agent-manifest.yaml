@@ -4,7 +4,7 @@
 manifest:
   version: "3.0.0"
   module: "sdet"
-  total_agents: 12
+  total_agents: 13
 
 agents:
   # === DISCOVERY AGENTS ===
@@ -121,6 +121,16 @@ agents:
     type: "verification"
     description: "Validates bug fixes via Jira, deployment checks, and browser retesting"
 
+  # === METRICS AGENT ===
+  - id: "jira-bug-tracker"
+    name: "Tracker"
+    icon: "📊"
+    title: "Senior QA Metrics Analyst"
+    file: "_sdet/agents/jira-bug-tracker.yaml"
+    command: "/jira-bug-tracker"
+    type: "reporting"
+    description: "Fetches bug data from Jira and generates dashboard reports with status/priority metrics"
+
 # Workflow order (recommended sequence for new projects)
 workflow_order:
   - mom-agent              # 1. Document meetings
@@ -134,6 +144,7 @@ workflow_order:
   - api-test-agent               # 9. Write API tests
   - bug-reporter                 # 10. Report bugs
   - retest-agent                 # 11. Verify fixes
+  - jira-bug-tracker         # 12. Bug metrics dashboard
 
 # Agent categories
 categories:
@@ -150,8 +161,8 @@ categories:
     agents: ["automation-agent", "api-test-agent"]
     description: "Test automation and API test execution"
   reporting:
-    agents: ["bug-reporter"]
-    description: "Bug reporting and defect tracking"
+    agents: ["bug-reporter", "jira-bug-tracker"]
+    description: "Bug reporting, defect tracking, and metrics"
   verification:
     agents: ["retest-agent"]
     description: "Fix verification and release gating"
