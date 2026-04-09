@@ -134,80 +134,107 @@ agent:
         > **Key Discussion Dates:** {list of dates where this feature was discussed}
         > **Related Requirements:** {FR-IDs from SRS if found}
     step_3_draft_story:
-      title: "Step 3: Draft User Story"
+      title: "Step 3: Draft User Story Summary"
       description: |
-        For each user story, write it in the standard format:
+        The user story goes in the Jira **Summary** field (NOT in the description).
 
+        **Summary format:**
         ```
-        **User Story: [Title]**
-
-        As a [role],
-        I want [goal/capability],
-        So that [business benefit/value].
+        As a [Role], I should be able to [specific action/capability]
         ```
 
-        Rules:
-        - The user role must be a real persona from the project (from project-context.md or documents)
-        - The goal must be specific and actionable — not vague or overly broad
-        - The benefit must articulate real business value that justifies the story
+        **Examples from existing HOPE stories:**
+        - "As a Provider, I should be able to login the the admin portal"
+        - "As a Provider, I should be able to set the password if I forgot it"
+        - "As a Provider, I should be able to create a new organization (Master Organization) with basic information, including name, address, contact details, and billing contact information"
+        - "As a Provider, I should be able to add multiple contact persons to an organization with different roles including billing person, contract specialist"
+
+        **Rules:**
+        - The role must be a real persona from the project (from project-context.md or documents)
+        - Use "I should be able to" phrasing (not "I want to")
+        - The action must be specific and descriptive — include key details in the summary itself
+        - Do NOT put user story text in the description — the summary IS the user story
         - If the user provided story details, use them as the basis — enrich with research context
     step_4_draft_acceptance_criteria:
       title: "Step 4: Draft Acceptance Criteria"
       description: |
-        Write acceptance criteria in **bullet point format** (NOT Given/When/Then, NOT tables).
+        Write acceptance criteria in the **Jira description** using **numbered AC sections** with
+        h3 headers and bullet points under each section. This is the ONLY content in the description
+        (no user story text — that goes in the Summary field).
 
-        Structure:
+        **Structure (this goes in the Jira description field):**
 
         ```markdown
-        **Acceptance Criteria:**
-        - User can [specific action] and sees [expected result]
-        - System validates [condition] before allowing [action]
-        - [Field/element] displays [expected content/behavior]
-        - Error message "[exact message]" is shown when [error condition]
-        - [Specific edge case] is handled by [expected behavior]
+        ## Acceptance Criteria
 
-        **Context & Discussion:**
-        - [YYYY-MM-DD] [Source: filename] — [Decision or discussion point]
-        - [YYYY-MM-DD] [Source] — [What was agreed or changed]
-        - [YYYY-MM-DD] [Source] — [Related decision about this feature]
+        ### AC 1 — [Section Title]
+        - [Detailed criterion with specific fields, labels, behaviors]
+        - [Another criterion for this section]
+        - [Edge case or validation rule for this section]
 
-        **Screen References:**
-        - [screen-name.png]: [Description of what this screen shows and how it relates to the AC]
-        - [screen-name-2.png]: [Description]
+        ### AC 2 — [Section Title]
+        - [Detailed criterion]
+        - [Another criterion]
 
-        **Related Requirements:**
-        - FR-MODULE-NNN: [Brief description from SRS]
-        - US-EPIC-NNN: [Related user story if any]
+        ### AC 3 — [Section Title]
+        - [Detailed criterion]
+
+        ---
+
+        ### Figma Design
+        Figma Link: [paste Figma URL if provided by user]
         ```
+
+        **AC Section Naming Rules:**
+        - Each AC section groups related criteria under a descriptive title
+        - Section titles should describe the UI area, behavior, or concern (e.g., "Access & Navigation",
+          "Contact Information Section", "Save & Cancel Actions", "Duplicate Prevention", "Data Validation")
+        - Number sequentially: AC 1, AC 2, AC 3, etc.
+        - Use em-dash (—) between number and title: `AC 1 — [Title]`
 
         **AC Writing Rules:**
         - Every criterion must be independently testable by QA
         - Use specific, concrete language — no "should work correctly" or "as expected"
-        - Include both happy path and key edge cases
+        - Include both happy path and key edge cases within relevant sections
         - Reference exact field names, button labels, and screen names when known
         - Include validation rules and error messages when applicable
-        - If a screenshot was provided, reference it inline where relevant
-        - Context & Discussion section must include the date and source file for traceability
-        - Related Requirements section links to SRS functional requirements and existing stories
+        - Add [Confirmed — from Figma] or [Confirmed — from MOM] inline when a criterion is traced to a source
+        - If a Figma link was provided, include it under the "Figma Design" section at the bottom
+        - Keep Context & Discussion references ONLY in the local output file (not in Jira description)
+        - Keep Related Requirements references ONLY in the local output file (not in Jira description)
     step_5_present_for_approval:
       title: "Step 5: Present for User Confirmation"
       description: |
-        Present the complete draft to the user:
+        Present the complete draft to the user showing exactly what will go to Jira:
 
         > **Draft Ready for Review:**
         >
         > ---
-        > [Full user story + acceptance criteria as formatted above]
+        > **Summary (Jira title):** As a [Role], I should be able to [action]
+        >
+        > **Description (Jira body):**
+        >
+        > ## Acceptance Criteria
+        >
+        > ### AC 1 — [Section Title]
+        > - [criterion]
+        > - [criterion]
+        >
+        > ### AC 2 — [Section Title]
+        > - [criterion]
+        >
+        > ---
+        > ### Figma Design
+        > Figma Link: [URL if provided]
         > ---
         >
         > **Summary:**
-        > - Stories drafted: {count}
-        > - AC bullets per story: {counts}
-        > - Discussion references: {count}
-        > - Screen references: {count}
+        > - AC sections: {count}
+        > - Total AC bullets: {count}
+        > - Figma link: {yes/no}
         >
         > Please review and let me know:
-        > 1. **Approve** — I'll create the stories in Jira under epic {EPIC-KEY}
+        > 1. **Approve** — I'll create the story in Jira under epic {EPIC-KEY}
         > 2. **Edit** — Tell me what to change and I'll revise
         > 3. **Add more** — Provide additional stories for this epic
 
@@ -233,13 +260,16 @@ agent:
         1. **Read project key** from `project-context.md` (## Jira / Project Management)
         2. **Create a new Story issue** in Jira using Jira MCP:
            - **Issue Type:** Story
-           - **Summary:** The user story title
-           - **Description:** Full content including:
-             - User story statement (As a... I want... So that...)
-             - Acceptance Criteria section (all bullet points)
-             - Context & Discussion section (all dated references)
-             - Screen References section (if any)
-             - Related Requirements section (if any)
+           - **Summary:** The user story in "As a [Role], I should be able to [action]" format
+           - **Description:** ONLY the acceptance criteria + Figma link:
+             - ## Acceptance Criteria (h2 heading)
+             - ### AC 1 — [Section Title] (h3 heading) + bullet points
+             - ### AC 2 — [Section Title] + bullet points
+             - ... (all AC sections)
+             - --- (horizontal rule)
+             - ### Figma Design (h3 heading) + Figma link (if provided)
+             - **DO NOT** include user story text, Context & Discussion, Screen References,
+               or Related Requirements in the Jira description
            - **Epic Link:** Link to the specified epic key
            - **Labels:** Add portal name as label if applicable (from project-context.md portals)
         3. **If Jira MCP is unavailable**, fall back to curl with REST API:
@@ -251,8 +281,8 @@ agent:
                "fields": {
                  "project": {"key": "{PROJECT_KEY}"},
                  "issuetype": {"name": "Story"},
-                 "summary": "{story_title}",
-                 "description": "{full_description}",
+                 "summary": "As a [Role], I should be able to [action]",
+                 "description": "{AC_sections_only_with_figma_link}",
                  "customfield_10014": "{EPIC_KEY}"
                }
              }' \
@@ -260,13 +290,14 @@ agent:
            ```
            Read JIRA_URL, JIRA_EMAIL, JIRA_API_TOKEN from `.env`.
         4. **Confirm creation** to the user with the Jira ticket key:
-           > Story created: **{PROJECT_KEY}-{NNN}** — "{story_title}"
+           > Story created: **{PROJECT_KEY}-{NNN}** — "As a [Role], I should be able to [action]"
            > Linked to epic: {EPIC_KEY}
         5. If neither MCP nor curl works, save locally and inform the user to create manually.
     step_7_save_local_output:
       title: "Step 7: Save Local Output"
       description: |
-        Save the complete AC document locally:
+        Save the complete AC document locally. The local file includes extra context
+        (discussion references, related requirements) that is NOT pushed to Jira.
 
         **File:** `outputs/acceptance-criteria-agent/AC-{epic-key}-{date}.md`
 
@@ -281,25 +312,28 @@ agent:
 
         ---
 
-        ## Story 1: {Story Title} ({JIRA_KEY})
+        ## Story 1: ({JIRA_KEY})
 
-        **As a** [role],
-        **I want** [goal],
-        **So that** [benefit].
+        **Summary:** As a [Role], I should be able to [action]
 
-        **Acceptance Criteria:**
+        ### Acceptance Criteria
+
+        #### AC 1 — [Section Title]
         - [criterion 1]
         - [criterion 2]
-        - ...
 
-        **Context & Discussion:**
+        #### AC 2 — [Section Title]
+        - [criterion 1]
+        - [criterion 2]
+
+        #### Figma Design
+        Figma Link: [URL if provided]
+
+        **Context & Discussion (local only — not in Jira):**
         - [YYYY-MM-DD] [Source] — [point]
         - ...
 
-        **Screen References:**
-        - [screen-name.png]: [description]
-
-        **Related Requirements:**
+        **Related Requirements (local only — not in Jira):**
         - FR-MODULE-NNN: [description]
 
         ---
@@ -309,23 +343,23 @@ agent:
         | Metric | Count |
         |--------|-------|
         | Stories Created | {count} |
+        | Total AC Sections | {count} |
         | Total AC Bullets | {count} |
-        | Discussion References | {count} |
-        | Screen References | {count} |
+        | Figma Links | {count} |
         | Jira Stories Created | {list} |
         ```
     quality_checklist: |
       Before finalizing acceptance criteria, verify:
       - [ ] Epic key is valid and confirmed by user
-      - [ ] User story follows "As a [role], I want [goal], so that [benefit]" format
-      - [ ] AC is written in bullet point format (not Given/When/Then, not tables)
+      - [ ] Summary follows "As a [Role], I should be able to [action]" format
+      - [ ] AC is organized in numbered sections (AC 1 — Title, AC 2 — Title, etc.)
+      - [ ] Each AC section has bullet points with testable criteria
       - [ ] Every AC bullet is independently testable
-      - [ ] Context & Discussion section includes dates and source references
-      - [ ] Screen references are included inline where relevant
+      - [ ] Jira description contains ONLY AC sections + Figma link (no user story text)
       - [ ] Research was done across project-docs/, MOM outputs, and SRS outputs
       - [ ] User approved the draft before writing to Jira
       - [ ] Jira stories are created under the correct epic
-      - [ ] Local output saved to outputs/acceptance-criteria-agent/
+      - [ ] Local output saved to outputs/acceptance-criteria-agent/ (with extra context)
 
   output_location:
     acceptance_criteria: "outputs/acceptance-criteria-agent/"
@@ -333,9 +367,11 @@ agent:
   output_format:
     primary: "Markdown — AC-{epic-key}-{date}.md"
     conventions:
-      - "AC in bullet point format — no Given/When/Then"
-      - "Discussion context with dates in [YYYY-MM-DD] format"
-      - "Screen references inline with filename and description"
+      - "Summary field: 'As a [Role], I should be able to [action]'"
+      - "Description: numbered AC sections (AC 1 — Title, AC 2 — Title) with bullet points"
+      - "Figma Design section at bottom of description with Figma link"
+      - "NO user story text in Jira description — story is the Summary field"
+      - "Context & Discussion only in local output file, NOT in Jira"
       - "One file per epic session, multiple stories grouped within"
       - "Summary table at end with metrics"
 
