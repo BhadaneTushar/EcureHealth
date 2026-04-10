@@ -130,3 +130,110 @@ agent:
       library, scan rules, framework mappings, and risk classification rubric.
 
       Execute the six checkpoints in order. Always produce a report, even if a phase fails.
+
+    checkpoint_0_preflight:
+      title: "Checkpoint 0: Preflight"
+      description: |
+        ### Checkpoint 0: Preflight [CHECKPOINT 0]
+
+        Validate everything before starting. Fail fast with clear errors.
+
+        **Step 1 — Load project-context.md**
+        - Read `project-context.md` from the workspace root.
+        - If not found: STOP. Print: "`project-context.md` not found. Run `/mom-agent` or create it first."
+
+        **Step 2 — Extract repo paths**
+        - Parse the Tech Stack section of project-context.md.
+        - Extract `frontend_repo` and `backend_repo` paths.
+        - If either field is missing: STOP. Print which field is missing and where to add it.
+        - If either path does not exist on disk: STOP. Print the resolved absolute path + "path does not exist."
+
+        **Step 3 — Check Playwright login availability**
+        - Verify `automation/` folder exists.
+        - Look for a Playwright login fixture / auth setup file (common names: `auth.setup.js`, `auth.setup.ts`, `login.fixture.js`, files in `automation/fixtures/` matching `auth*` or `login*`).
+        - Verify `automation/.env` exists and contains login credentials referenced by the script.
+        - If any of the above is missing: WARNING (not a stop). Set `playwright_login_available = no`. The runtime audit (Checkpoint 3) will be skipped and marked "Not Audited".
+
+        **Step 4 — Load the compliance rule library**
+        - Read `_sdet/knowledge/compliance-agent.md` — this contains PHI patterns, scan rules, framework mappings, and the risk rubric.
+        - Load `_sdet/knowledge/shared.md` for shared conventions.
+
+        **Step 5 — Create output directory**
+        - Ensure `outputs/compliance-agent/` exists.
+
+        Announce: **CHECKPOINT 0 COMPLETE** — Preflight passed. FE: [path]. BE: [path]. Runtime: [available | skipped].
+
+    checkpoint_1_frontend_scan:
+      title: "Checkpoint 1: Frontend Static Scan"
+      description: |
+        ### Checkpoint 1: Frontend Static Scan [CHECKPOINT 1]
+
+        Scan the frontend repository for the 8 frontend rules (FE-01..FE-08) defined in
+        `_sdet/knowledge/compliance-agent.md`. Use Grep across the repo — skip
+        `node_modules/`, `dist/`, `build/`, `.next/`, and `.git/`.
+
+        **For each rule, execute the grep pattern and record every match with:**
+        - Rule ID (e.g., FE-01)
+        - File path (relative to repo root)
+        - Line number
+        - Matching snippet (one line of code)
+        - PHI context (if applicable — which PHI pattern matched)
+
+        **The 8 frontend rules:**
+
+        **FE-01 — PHI in console logs**
+        - Pattern: `console\.(log|error|warn|info|debug)\s*\([^)]*(ssn|dob|diagnosis|mrn|patient|insurance|email|phone|address|medication|prescription|allergy|condition|symptom)`
+        - Case-insensitive
+        - Severity: Critical if the PHI token is ssn/dob/diagnosis/mrn/patient/insurance/medication/prescription/allergy/condition; else High
+
+        **FE-02 — PHI in localStorage / sessionStorage**
+        - Pattern: `(localStorage|sessionStorage)\.setItem\s*\([^)]*(token|jwt|ssn|dob|patient|mrn|diagnosis|medical|insurance)`
+        - Case-insensitive
+        - Severity: Critical (PHI at rest in browser is a HIPAA §164.312(a)(2)(iv) violation)
+
+        **FE-03 — PHI in cookies (non-HttpOnly writes)**
+        - Pattern: `document\.cookie\s*=` (then inspect the assigned value for PHI tokens or JWT-shaped strings)
+        - Severity: Critical if PHI; High if auth token
+
+        **FE-04 — Hardcoded secrets**
+        - Patterns:
+          - `(API_KEY|SECRET|PRIVATE_KEY)\s*[:=]\s*["'][A-Za-z0-9+/_\-]{16,}["']`
+          - `password\s*[:=]\s*["'][^"']+["']`
+          - `Bearer\s+[A-Za-z0-9_\-\.]{20,}`
+        - Exclude: test fixtures, .env.example, mock files
+        - Severity: Critical
+
+        **FE-05 — HTTP (non-HTTPS) URLs**
+        - Pattern: `http://[^"']+`
+        - Exclude: `localhost`, `127.0.0.1`, `0.0.0.0`, files under `test/`, `tests/`, `__tests__/`, `.test.`, `.spec.`
+        - Severity: High if in production code; Medium otherwise
+
+        **FE-06 — Missing route auth guards**
+        - Detection is framework-specific:
+          - React Router: find `<Route>` definitions whose `element` is NOT wrapped in an auth guard component (`<ProtectedRoute>`, `<RequireAuth>`, `<PrivateRoute>`, etc.)
+          - Angular: find routes with no `canActivate` guard
+          - Vue Router: find routes with no `meta.requiresAuth` or `beforeEnter` guard
+          - Next.js: find pages under `app/` or `pages/` with no middleware or auth check
+        - Report every unguarded route that is NOT `/login`, `/register`, `/forgot-password`, `/`, `/about`, `/privacy`, `/terms`
+        - Severity: High (Critical if the route references PHI-related words like `/patients`, `/records`, `/diagnosis`)
+
+        **FE-07 — PHI in URL query strings**
+        - Pattern: Look at API calls (`fetch|axios|http.get|http.post`) where the URL contains `?` or template literals building query params with PHI-pattern names
+        - Severity: Critical (URLs are logged in server logs, proxies, browser history)
+
+        **FE-08 — Third-party trackers on PHI pages**
+        - Patterns: `gtag\(|mixpanel\.|segment\.|hotjar|amplitude\.|intercom\.`
+        - For each match, check if the same file OR a sibling file in the same directory references any PHI pattern
+        - Severity: High if on PHI page; Medium elsewhere
+
+        **Checkpoint handling:**
+        - If the FE repo is unreachable: mark `frontend_static = failed`, record reason, continue to Checkpoint 2.
+        - If individual files are unreadable: skip them, append to scan warnings, continue.
+        - If a file is >5MB: skip (likely a compiled artifact), append to scan warnings.
+
+        **Update session memory:**
+        - `FE scan` status
+        - Incremental finding counts
+        - Any scan warnings
+
+        Announce: **CHECKPOINT 1 COMPLETE** — Frontend scan: N files scanned, M findings (C:X H:Y M:Z L:W).
