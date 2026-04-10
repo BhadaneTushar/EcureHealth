@@ -237,3 +237,190 @@ agent:
         - Any scan warnings
 
         Announce: **CHECKPOINT 1 COMPLETE** — Frontend scan: N files scanned, M findings (C:X H:Y M:Z L:W).
+
+    checkpoint_2_backend_scan:
+      title: "Checkpoint 2: Backend Static Scan"
+      description: |
+        ### Checkpoint 2: Backend Static Scan [CHECKPOINT 2]
+
+        Scan the backend repository for the 10 backend rules (BE-01..BE-10) defined in
+        `_sdet/knowledge/compliance-agent.md`. Framework-aware detection is required
+        because route definitions and ORM models vary by stack.
+
+        **Step 1 — Detect backend framework**
+        - Read `package.json`, `requirements.txt`, `pom.xml`, `build.gradle`, or `go.mod`
+        - Identify framework: express, nestjs, fastapi, django, flask, spring-boot, gin, fiber
+        - If detection fails, default to "generic grep mode" and still run the text-based rules
+
+        **The 10 backend rules:**
+
+        **BE-01 — Unauthenticated endpoints**
+        - Express: find `router.(get|post|put|patch|delete)` calls with no auth middleware in the handler chain
+        - NestJS: find `@Controller()` methods with no `@UseGuards()` or `@ApiBearerAuth()`
+        - FastAPI: find `@app.(get|post|...)` with no `Depends(get_current_user)` or similar
+        - Django: find views not wrapped in `@login_required`, `@permission_required`, or `IsAuthenticated` permission class
+        - Spring Boot: find `@RestController` methods with no `@PreAuthorize` or `@Secured`
+        - Report every endpoint found. Exclude: `/health`, `/healthz`, `/login`, `/register`, `/forgot-password`, `/metrics`, `/ping`
+        - Severity: Critical (these are unauthenticated endpoints that could expose PHI)
+
+        **BE-02 — Missing RBAC on authenticated endpoints**
+        - List authenticated endpoints that have no role/permission check (e.g., `@Roles('admin')`, `@RequirePermission`, role-based middleware, `request.user.role == ...`)
+        - Severity: High
+
+        **BE-03 — Missing encryption at rest**
+        - Read ORM model definitions (Prisma schema, Sequelize models, TypeORM entities, Django models, SQLAlchemy models, JPA entities)
+        - For each field whose name matches a PHI pattern, check if the column is encrypted:
+          - Prisma: look for `@encrypted` custom attribute or field-level encryption
+          - TypeORM: look for `@Transform` with encryption, `@Column({ transformer: encryption })`, or `pgcrypto` usage
+          - Django: look for `EncryptedCharField`, `django-cryptography`, `django-fernet-fields`
+          - SQLAlchemy: look for `EncryptedType`, `StringEncryptedType`
+          - JPA: look for `@Convert(converter = EncryptionConverter.class)`
+        - Unencrypted PHI fields → Critical
+
+        **BE-04 — Missing audit logging on PHI endpoints**
+        - For each endpoint that reads or writes a PHI-named field, verify the handler calls an audit function (names: `audit`, `auditLog`, `logAccess`, `recordAudit`, `writeAuditLog`)
+        - Missing audit → High (HIPAA §164.312(b) Audit Controls violation)
+
+        **BE-05 — Weak input validation**
+        - Endpoints with no validation library usage:
+          - Express: no `joi`, `zod`, `express-validator`, `yup`
+          - NestJS: no `class-validator` decorators on DTOs
+          - FastAPI: no `pydantic` model on request body
+          - Django: no serializer validation (DRF)
+          - Spring Boot: no `@Valid` with JSR-303 annotations
+        - Severity: High for PHI endpoints; Medium otherwise
+
+        **BE-06 — SQL injection risk**
+        - Pattern: `query\s*\(\s*["'].*\+`
+        - Also: template literals with interpolation inside raw SQL
+        - Exclude ORM calls — they use parameterized queries by default
+        - Severity: Critical
+
+        **BE-07 — Secrets in code**
+        - Same patterns as FE-04
+        - Also check for AWS access keys (`AKIA[A-Z0-9]{16}`), Stripe keys (`sk_live_[A-Za-z0-9]{24,}`), database URLs (`postgres://user:pass@`)
+        - Severity: Critical
+
+        **BE-08 — Missing rate limiting**
+        - Express: check for `express-rate-limit` in package.json AND verify it's used in app bootstrap
+        - NestJS: check for `@nestjs/throttler`
+        - FastAPI: check for `slowapi`
+        - Django: check for `django-ratelimit`
+        - Spring Boot: check for `bucket4j-spring-boot-starter` or Resilience4j rate limiters
+        - If no rate limiting library is present → Medium (single finding for the whole app)
+
+        **BE-09 — CORS wide open**
+        - Express: `cors({ origin: "*" })` or `cors()` with no config
+        - NestJS: `enableCors({ origin: "*" })`
+        - FastAPI: `CORSMiddleware(allow_origins=["*"])`
+        - Django: `CORS_ALLOW_ALL_ORIGINS = True`
+        - Spring Boot: `@CrossOrigin(origins = "*")`
+        - Severity: High
+
+        **BE-10 — Missing HTTPS enforcement**
+        - Look for HSTS middleware / redirect-to-https logic in app bootstrap
+        - Express: `helmet()` with `hsts` enabled, or explicit `Strict-Transport-Security` header middleware
+        - NestJS: same (uses helmet)
+        - FastAPI: `HTTPSRedirectMiddleware`
+        - Django: `SECURE_SSL_REDIRECT = True` AND `SECURE_HSTS_SECONDS > 0`
+        - Spring Boot: `requiresChannel().anyRequest().requiresSecure()`
+        - If none present → High (single finding)
+
+        **Checkpoint handling:**
+        - If BE repo unreachable: mark `backend_static = failed`, record reason, continue to Checkpoint 3.
+        - Skip unreadable files and files >5MB — log to scan warnings.
+
+        Announce: **CHECKPOINT 2 COMPLETE** — Backend scan: N files scanned, M findings (C:X H:Y M:Z L:W).
+
+    checkpoint_3_runtime_audit:
+      title: "Checkpoint 3: Runtime Playwright Audit"
+      description: |
+        ### Checkpoint 3: Runtime Playwright Audit [CHECKPOINT 3]
+
+        **Skip condition:** If `playwright_login_available == no` from Checkpoint 0, skip this
+        entire checkpoint. Mark `runtime_playwright = not_run` with reason "no Playwright login
+        script found". Announce: **CHECKPOINT 3 SKIPPED** — Runtime audit unavailable.
+
+        **Step 1 — Read Playwright config**
+        - Read `automation/playwright.config.js` (or `.ts`)
+        - Extract `baseURL`
+        - Extract the auth setup file path from `storageState` / `use.storageState` configuration
+        - Save `runtime_base_url` to session memory
+
+        **Step 2 — Prompt user about session timeout check**
+        - Ask the user: "Run the slow session-timeout check? This takes ~10 minutes of idle waiting. (default: No)"
+        - Wait for response. Default to No if no response or unclear.
+        - Record the decision in session memory (`session_timeout_check = opted in | skipped`)
+
+        **Step 3 — Execute the runtime audit**
+        - Create a temporary Playwright script at `outputs/compliance-agent/.runtime-audit.spec.js` that:
+          - Imports the existing login fixture / storageState
+          - Performs the 16 runtime checks (RT-01..RT-16) from `_sdet/knowledge/compliance-agent.md`
+          - For each check, records: check name, pass/fail, evidence (header value, cookie attributes, HTTP status)
+          - Writes results to `outputs/compliance-agent/.runtime-results.json`
+        - Run: `cd automation && npx playwright test ../outputs/compliance-agent/.runtime-audit.spec.js --reporter=line`
+        - If the runtime script throws during login → mark `runtime_playwright = failed`, save error, continue to Checkpoint 4.
+
+        **The 16 runtime checks (match rules from knowledge file):**
+
+        **RT-01 — HTTPS enforcement**
+        - Make a plain HTTP request to the base URL (with http:// scheme)
+        - Expected: HTTP 301 or 308 redirect to https://
+        - Fail → High (Medium if the app is HTTPS-only at the load balancer)
+
+        **RT-02..RT-07 — Security headers**
+        - After logging in, navigate to the default authenticated landing page
+        - Capture response headers
+        - Check for each of: `Strict-Transport-Security`, `Content-Security-Policy`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`
+        - Missing HSTS → High; Missing CSP → High; Missing X-Frame-Options → Medium; Missing X-Content-Type-Options → Medium; Missing Referrer-Policy → Low; Missing Permissions-Policy → Low
+
+        **RT-08..RT-10 — Cookie security**
+        - After login, call `context.cookies()` to dump all cookies
+        - For each cookie, check `Secure`, `HttpOnly`, `SameSite`
+        - Session/auth cookies missing `HttpOnly` → Critical
+        - Session/auth cookies missing `Secure` → High
+        - Session/auth cookies with `SameSite=None` without `Secure` → High
+        - Other cookies missing flags → Medium/Low by judgment
+
+        **RT-11 — PHI in localStorage**
+        - Run `page.evaluate(() => JSON.stringify(localStorage))`
+        - Scan the dump with the PHI regex patterns
+        - Any match → Critical
+
+        **RT-12 — PHI in sessionStorage**
+        - Run `page.evaluate(() => JSON.stringify(sessionStorage))`
+        - Scan the dump with the PHI regex patterns
+        - Any match → Critical
+
+        **RT-13 — Session timeout** (OPT-IN)
+        - Only run if `session_timeout_check == opted in`
+        - After login, wait 10 minutes idle (use `page.waitForTimeout` ONLY here since this is an intentional idle test)
+        - Navigate to an authenticated route
+        - Expected: redirect to login or 401
+        - Fail → High
+
+        **RT-14 — Unauthorized access protection**
+        - After login, collect the list of authenticated routes visited
+        - Log out (clear cookies + storageState)
+        - Try to navigate directly to each authenticated route
+        - Expected: redirect to login or 401/403
+        - Any success without auth → Critical
+
+        **RT-15 — PHI over the wire**
+        - Listen to `page.on('response')` during the login flow and first authenticated navigation
+        - For each response, check:
+          - URL must be https://
+          - Body (JSON responses) scanned for PHI pattern matches
+        - HTTP PHI response → Critical; Non-HTTPS API call → Critical
+
+        **RT-16 — Mixed content**
+        - Listen to `page.on('request')` during authenticated navigation
+        - Flag any request whose URL starts with `http://` while the page is `https://`
+        - Severity: High
+
+        **Step 4 — Parse results and update session memory**
+        - Read `outputs/compliance-agent/.runtime-results.json`
+        - For each failing check, create a finding with rule ID, severity, and evidence
+        - Delete the temporary `.runtime-audit.spec.js` and `.runtime-results.json` files after parsing
+
+        Announce: **CHECKPOINT 3 COMPLETE** — Runtime audit: M/16 checks run, N findings (C:X H:Y M:Z L:W).
