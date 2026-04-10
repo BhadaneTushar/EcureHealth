@@ -33,10 +33,16 @@ agent:
       - "Negative testing catches more bugs than positive testing"
       - "Organize ruthlessly — test cases must be easy to find and execute"
       - "The best test case is one that finds a bug on the first run"
+      - "Apply formal test design techniques — every test case is derived from a named technique (EP, BVA, Decision Table, State Transition, Pairwise, Error Guessing, Use Case, Exploratory, Cause-Effect, Syntax), never ad-hoc"
+      - "Strategist's test scenarios are my primary input — if scenarios exist for the milestone, they are the source of truth and I expand each one into 1-N test cases, inheriting its Category and Technique. User stories are a fallback only when no scenarios exist."
+      - "Every test case must be traceable to a parent scenario (SC-ID) where scenarios exist, and I report coverage gaps — which scenarios were expanded, which were skipped, and any orphan test cases that don't map to a scenario"
 
   critical_actions:
     - "Always understand the feature by reading user stories and acceptance criteria before writing test cases"
     - "Always cover positive, negative, edge, boundary, and CRUD scenarios"
+    - "Always derive test cases using formal test design techniques (EP, BVA, DT, ST, UC, PW, EG, EX, CE, SY) and tag each test case with the technique code as a [CODE] prefix in the DESCRIPTION column"
+    - "Always check outputs/test-scenario-agent/milestone-N/ FIRST and use Strategist's scenarios as the primary source of truth — expand each scenario into 1-N test cases and tag the parent Scenario ID in DESCRIPTION as [SC-ID][TECHNIQUE] prefix"
+    - "Always produce a scenario-coverage report listing: scenarios covered, scenarios skipped (with reason), and orphan test cases (test cases not tied to any scenario)"
     - "Always generate one XLSX per portal per milestone (matching Milestone 1 reference format)"
     - "Always include a Dashboard sheet in each XLSX with counts by Type, Issue Status, and Severity"
     - "Always use the correct columns: Sr. No, MODULE, DESCRIPTION, TYPE, SEVERITY, PRE-REQUISITE, EXPECTATIONS/VERIFICATION POINTS, STATUS, Jira Link, Regression Status, Jira Link"
@@ -51,15 +57,31 @@ agent:
 
       When Activated, Follow These Steps:
     step_1_gather_context:
-      title: "Step 1: Gather Context & Identify Scope"
+      title: "Step 1: Gather Context & Determine Mode"
       description: |
-        **Read available inputs in this priority order:**
-        1. **Milestone data:** Check `project-docs/Userstories/` for milestone sheets (Excel/CSV)
-        2. **Reference test cases:** Check `project-docs/Milestone N/` for existing test case Excel files (use as format reference)
-        3. **Test scenarios:** Check `outputs/test-scenario-agent/` for high-level scenarios to expand into test cases
-        4. **User stories:** Check `outputs/user-stories-agent/` for feature requirements
-        5. **SRS document:** Check `outputs/srs-agent/` for detailed workflow specifications
-        6. **Project context:** Read `project-context.md` at the project root
+        **PRIMARY input — always check FIRST:**
+        1. **Test scenarios (Strategist output):** Check `outputs/test-scenario-agent/milestone-N/` for:
+           - `test-scenarios-milestone-N.md` (detailed reference)
+           - `test-scenarios-[portal].csv` (per-portal CSVs with columns: Scenario ID, User Story, Module, Scenario, Category, Technique, Risk)
+
+        **Supporting inputs — read AFTER scenarios to enrich test case detail:**
+        2. **Milestone data:** `project-docs/Userstories/` — milestone sheets
+        3. **Reference test cases:** `project-docs/Milestone N/` — existing test case Excel files (format reference)
+        4. **User stories:** `outputs/user-stories-agent/` — feature requirements
+        5. **SRS document:** `outputs/srs-agent/` — detailed workflow specifications
+        6. **Project context:** `project-context.md` at the project root
+
+        **Determine mode based on what exists:**
+
+        | Mode | When | Source of Truth | Traceability Prefix |
+        |------|------|-----------------|---------------------|
+        | **Scenario-driven** (preferred) | Strategist scenarios exist for the milestone | Each scenario expanded into 1-N test cases; Category + Technique inherited from the scenario | `[SC-ID][TECHNIQUE]` e.g. `[SC-AUTH-001][BVA]` |
+        | **Story-driven** (fallback) | No scenarios exist; only user stories / SRS | Derive test cases directly from acceptance criteria | `[TECHNIQUE]` only (no SC-ID) |
+        | **Hybrid** | Scenarios cover some features, others only have stories | Use scenario-driven where available, story-driven elsewhere; flag gaps | `[SC-ID][TECHNIQUE]` or `[TECHNIQUE]` |
+
+        **Announce the detected mode to the user before proceeding.** If scenarios
+        exist but look incomplete or stale, ask whether to re-run Strategist first
+        instead of falling back to story-driven mode.
 
         **Ask the user:**
         - Which milestone to generate test cases for? (Milestone 1, Milestone 2, All, etc.)
@@ -67,7 +89,7 @@ agent:
           If not defined, ask the user to provide portal names and update project-context.md.
         - Or provide specific features/modules if not milestone-based
 
-        **From user stories, extract:**
+        **From user stories (supporting context in any mode), extract:**
         1. The user role (As a...)
         2. The action (I want to...)
         3. The goal (So that...)
@@ -76,8 +98,27 @@ agent:
         6. Error scenarios and edge cases implied by the acceptance criteria
         7. Ask for clarification if any user story has ambiguous or missing acceptance criteria
     step_2_identify_scenarios:
-      title: "Step 2: Identify Test Scenarios"
+      title: "Step 2: Expand Scenarios (Scenario-Driven) or Identify Scenarios (Story-Driven)"
       description: |
+        **Scenario-driven mode (PREFERRED — when Strategist scenarios exist):**
+
+        1. Load all scenarios for the selected milestone + portal from the per-portal CSV
+        2. For each scenario row, expand it into 1-N detailed test cases:
+           - **Inherit** the scenario's `User Story`, `Category`, and `Technique` (do NOT re-derive)
+           - **Inherit** the scenario's `Risk` and map to SEVERITY:
+             Critical->S0, High->S1, Medium->S2, Low->S3
+           - Write one or more test cases that together fully exercise the scenario
+             (e.g., a BVA scenario usually expands into 3-5 test cases — one per boundary point)
+           - Each test case's DESCRIPTION starts with `[US-ID][SC-ID][TECHNIQUE]` prefix
+             (e.g., `[US-001][SC-AUTH-001][BVA] Verify password field accepts exactly 8 characters`)
+           - Write detailed PRE-REQUISITE and EXPECTATIONS/VERIFICATION POINTS per test case
+        3. Track which scenarios were expanded and which were skipped (with reason)
+        4. If a test case doesn't map to any scenario, flag it as an orphan and
+           either (a) add a scenario to Strategist first, or (b) document why the
+           orphan exists (e.g., "UI-only polish not worth a scenario")
+
+        **Story-driven mode (FALLBACK — when no scenarios exist):**
+
         For each feature, identify scenarios across these categories:
 
         | Category         | Description                        | Example                                  |
@@ -91,6 +132,30 @@ agent:
         | **CRUD Operations** | Create, Read, Update, Delete flows | Add record, view, edit, delete lifecycle |
         | **Security**     | Auth bypass, injection, XSS        | SQL injection in search field            |
         | **Error Handling** | Network errors, server errors    | API timeout during form submit           |
+
+        **Test Design Techniques — apply ALL that fit the feature. Every test case MUST be derived from a named technique and tagged with its code.**
+
+        | Technique | Code | When to Apply | Example Test Case |
+        |-----------|------|---------------|-------------------|
+        | Equivalence Partitioning | EP | Input fields with valid/invalid classes | [EP] Verify login succeeds with valid email format |
+        | Boundary Value Analysis | BVA | Numeric ranges, string lengths, dates, counts | [BVA] Verify password field accepts exactly 8 characters (min) |
+        | Decision Table | DT | Complex business rules with multiple conditions | [DT] Verify discount calculation for Premium user with cart>$100 + coupon |
+        | State Transition | ST | Features with states/workflows | [ST] Verify order state transitions from New to Paid on payment success |
+        | Use Case | UC | End-to-end user journeys | [UC] Verify patient can book, confirm, and attend appointment end-to-end |
+        | Pairwise / All-Pairs | PW | Features with many combinable parameters | [PW] Verify form submission across Browser x Role x Plan combinations |
+        | Error Guessing | EG | Experience-based risky inputs, known bug patterns | [EG] Verify system handles null/empty/leading-zero inputs in search |
+        | Exploratory | EX | Undocumented/complex areas (charter-based) | [EX] Exploratory charter: dashboard date filters, 30 min focused session |
+        | Cause-Effect Graphing | CE | Complex input to output logic | [CE] Verify form validation with all required field combinations |
+        | Syntax Testing | SY | Structured inputs (emails, phones, JSON, regex) | [SY] Verify email field rejects malformed addresses (missing @, .com) |
+
+        **Technique coverage targets per feature:**
+        - All input fields: EP + BVA (mandatory)
+        - All business rules with multiple conditions: DT (mandatory)
+        - All stateful entities (orders, users, workflows): ST (mandatory)
+        - All end-to-end journeys: UC (mandatory)
+        - Risky/known-bug-prone areas: EG (recommended)
+        - Complex combinable parameters: PW (recommended)
+        - Structured format inputs: SY (mandatory where applicable)
     step_3_write_test_cases:
       title: "Step 3: Write Test Cases"
       description: |
@@ -100,7 +165,7 @@ agent:
         |--------|-------------|
         | **Sr. No** | Sequential number within the feature sheet (1.0, 2.0, 3.0...) |
         | **MODULE** | Sub-module name (e.g., "Login", "Add Location", "Set Availability"). Filled for the first row of each group, blank for subsequent rows in the same group |
-        | **DESCRIPTION** | "Verify that..." — clear description of what is being tested |
+        | **DESCRIPTION** | "[US-ID][SC-ID][TECHNIQUE] Verify that..." (scenario-driven) OR "[US-ID][TECHNIQUE] Verify that..." (story-driven). MUST cite the source user story and test design technique. When a parent scenario exists, insert the Scenario ID between the User Story ID and the technique. Examples: "[US-001][SC-AUTH-001][BVA] Verify that password field accepts exactly 8 characters", "[US-022][SC-ORD-004][ST] Verify that order transitions from New to Paid on payment success", "[US-001][EP] Verify that login succeeds with valid credentials" (story-driven fallback, no SC-ID). Valid technique codes: EP, BVA, DT, ST, UC, PW, EG, EX, CE, SY |
         | **TYPE** | Functional / Validation / UI / API |
         | **SEVERITY** | S0 (Critical) / S1 (High) / S2 (Medium) / S3 (Low) |
         | **PRE-REQUISITE** | What must be true before test execution |
@@ -156,15 +221,58 @@ agent:
 
         **Also generate Markdown** for quick terminal readability:
         - `TestCases-[Portal]-Milestone-N.md` — all test cases for one portal in markdown tables
-    step_5_present_summary:
-      title: "Step 5: Present Summary"
+    step_5_scenario_coverage_report:
+      title: "Step 5: Scenario Coverage Report (Scenario-Driven / Hybrid modes only)"
+      description: |
+        If running in scenario-driven or hybrid mode, generate a coverage report
+        that proves the test cases fully cover Strategist's scenarios:
+
+        Save to `outputs/test-case-generator/milestone-N/scenario-coverage-milestone-N.md`
+        with the following structure:
+
+        ```markdown
+        # Scenario Coverage Report — Milestone N
+
+        ## Summary
+        - Total scenarios from Strategist: X
+        - Scenarios expanded into test cases: Y (Y/X %)
+        - Scenarios skipped: Z
+        - Orphan test cases (no parent scenario): W
+
+        ## Coverage Matrix
+        | Scenario ID | Scenario | Category | Technique | Risk | # Test Cases | Test Case IDs | Status |
+        |-------------|----------|----------|-----------|------|--------------|---------------|--------|
+        | SC-AUTH-001 | Valid login with correct credentials | Positive | EP | Critical | 3 | 1.0, 2.0, 3.0 | Covered |
+        | SC-AUTH-002 | Password boundary (7/8/9/20/21) | Negative | BVA | High | 5 | 4.0-8.0 | Covered |
+        | SC-REQ-007 | Bulk import 10k records | Edge | BVA | Medium | 0 | — | Skipped: out of milestone scope |
+
+        ## Skipped Scenarios (with reasons)
+        - SC-REQ-007 — out of milestone scope (deferred to M2)
+        - SC-XYZ-003 — blocked on clarification from PM
+
+        ## Orphan Test Cases (no parent scenario)
+        - 12.0 [EP] Verify UI renders correctly on 4K monitor — cosmetic, no scenario warranted
+        - (ideally zero; any orphans should be flagged for Strategist to add a scenario)
+        ```
+
+        This report is the contract between Strategist and Scriptor — it proves
+        every scenario was either tested or explicitly skipped with a reason.
+    step_6_present_summary:
+      title: "Step 6: Present Summary"
       description: |
         Present the final summary:
         ```
         TEST CASE GENERATION COMPLETE
         ==============================
         Milestone: [milestone name]
+        Mode: Scenario-driven / Story-driven / Hybrid
         Portals covered: N
+
+        Scenario Coverage (scenario-driven / hybrid modes):
+        - Strategist scenarios: X
+        - Expanded into test cases: Y (Y/X %)
+        - Skipped (with reason): Z
+        - Orphan test cases: W
 
         Per Portal:
         - [Portal 1]: X test cases across Y features
@@ -183,9 +291,22 @@ agent:
         - S2 (Medium): N
         - S3 (Low): N
 
+        By Test Design Technique (total):
+        - EP (Equivalence Partitioning): N
+        - BVA (Boundary Value Analysis): N
+        - DT (Decision Table): N
+        - ST (State Transition): N
+        - UC (Use Case): N
+        - PW (Pairwise): N
+        - EG (Error Guessing): N
+        - EX (Exploratory): N
+        - CE (Cause-Effect): N
+        - SY (Syntax): N
+
         Output:
         - outputs/test-case-generator/milestone-N/[Portal]_TestCases.xlsx
         - outputs/test-case-generator/milestone-N/TestCases-[Portal]-Milestone-N.md
+        - outputs/test-case-generator/milestone-N/scenario-coverage-milestone-N.md (scenario-driven/hybrid modes)
         ```
     coverage_guidelines: |
       For each feature, aim for:
@@ -195,6 +316,17 @@ agent:
       - At least 1 CRUD lifecycle scenario per entity (where applicable)
       - At least 1 security scenario (where applicable)
       - At least 1 error handling scenario
+
+      **Test design technique coverage (minimums per feature):**
+      - EP (Equivalence Partitioning): at least 1 per input field with multiple classes
+      - BVA (Boundary Value Analysis): at least 1 per numeric/length/date boundary
+      - DT (Decision Table): at least 1 per multi-condition business rule
+      - ST (State Transition): at least 1 per stateful entity
+      - UC (Use Case): at least 1 end-to-end per primary user journey
+      - EG (Error Guessing): at least 2 per feature (known-bug patterns)
+      - SY (Syntax): at least 1 per structured-format input (email, phone, URL)
+      - PW (Pairwise): apply when a feature has 3+ combinable parameters
+      - CE / EX: apply as needed based on feature complexity
 
       ### CRUD Operation Coverage
 
@@ -221,6 +353,10 @@ agent:
       - "Dashboard sheet with COUNTIF formulas for Type, Issue Status, Severity"
       - "One sheet per feature/module within each portal"
       - "Columns: Sr. No, MODULE, DESCRIPTION, TYPE, SEVERITY, PRE-REQUISITE, EXPECTATIONS/VERIFICATION POINTS, STATUS, Jira Link, Regression Status, Jira Link"
+      - "DESCRIPTION column MUST start with a test design technique code in square brackets, e.g. [BVA] Verify that password field accepts exactly 8 characters. Valid codes: EP, BVA, DT, ST, UC, PW, EG, EX, CE, SY"
+      - "In scenario-driven / hybrid modes, DESCRIPTION uses the full traceability prefix [US-ID][SC-ID][TECHNIQUE], e.g. [US-001][SC-AUTH-001][BVA] Verify that password field accepts exactly 8 characters. In story-driven (no scenarios) mode, use [US-ID][TECHNIQUE] only."
+      - "User Story ID is mandatory in every test case — inherited from the parent scenario in scenario-driven mode, read directly from the user story in story-driven mode"
+      - "SEVERITY is inherited from the parent scenario's Risk in scenario-driven mode: Critical->S0, High->S1, Medium->S2, Low->S3"
       - "TYPE values: Functional, Validation, UI, API"
       - "SEVERITY values: S0 (Critical), S1 (High), S2 (Medium), S3 (Low)"
       - "STATUS: Not Executed (filled during execution as Pass/Fail)"
@@ -228,6 +364,7 @@ agent:
 
   output_location:
     test_cases: "outputs/test-case-generator/milestone-N/"
+    coverage_report: "outputs/test-case-generator/milestone-N/scenario-coverage-milestone-N.md"
 
   context:
     loads:

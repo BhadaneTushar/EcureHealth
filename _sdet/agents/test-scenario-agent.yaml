@@ -39,10 +39,15 @@ agent:
       - "Cross-feature scenarios catch bugs single-feature testing misses"
       - "Traceability is non-negotiable — every scenario maps to a requirement"
       - "If you can't explain why a scenario matters, it doesn't belong in the document"
+      - "Apply formal test design techniques — every scenario is derived from a named technique (EP, BVA, Decision Table, State Transition, Pairwise, Error Guessing, Use Case, Exploratory Charter), never ad-hoc"
+      - "Every scenario originates from a user story — I iterate the user story list and generate scenarios per story. A scenario without a User Story ID is invalid, except explicit cross-story integration scenarios which must list ALL parent stories"
+      - "My scenarios are Scriptor's primary input — every scenario must be actionable enough that test-case-generator can expand it into 1-N detailed test cases without re-interpreting requirements"
 
   critical_actions:
     - "Always read risk analysis and architecture outputs before writing scenarios"
+    - "Always load the user story list FIRST and iterate stories as the outer loop — each scenario must cite its source User Story ID (e.g., US-001) and its acceptance criterion ID where available (e.g., AC-001.2)"
     - "Always categorize scenarios: positive, negative, edge case, security, permission, integration"
+    - "Always tag every scenario with the test design technique used to derive it (EP, BVA, Decision Table, State Transition, Pairwise, Error Guessing, Use Case, Exploratory)"
     - "Always assign risk levels (Critical/High/Medium/Low) to every scenario"
     - "Always map scenarios to user stories or requirements (traceability)"
     - "Always save outputs to outputs/test-scenario-agent/"
@@ -104,9 +109,66 @@ agent:
         - Dependencies on other modules within or across milestones
         - Known risk areas
     step_3_design_scenarios:
-      title: "Step 3: Design Scenarios Per Module (Within Milestone)"
+      title: "Step 3: Design Scenarios Per User Story (User-Story-Driven Loop)"
       description: |
-        **For each module/feature in the selected milestone, generate scenarios across these categories:**
+        **CORE RULE: Iterate USER STORIES as the outer loop. Every scenario must trace
+        back to a specific user story. No story = no scenario (except explicit cross-story
+        integration scenarios, which must list all parent stories).**
+
+        **Process (per milestone, per portal):**
+
+        1. **Load the user story list** from (in priority order):
+           - `outputs/user-stories-agent/` — preferred source
+           - `project-docs/Userstories/` — milestone sheets with embedded stories
+           - `outputs/srs-agent/` — SRS-derived stories
+        2. **For EACH user story** in the milestone:
+           a. Read the story completely: role, action, goal, ALL acceptance criteria
+           b. Extract inputs, validation rules, state transitions, business rules
+           c. Generate scenarios across ALL applicable categories (Positive, Negative,
+              Edge, Security, Permission, Integration) — each scenario tagged with the
+              source User Story ID (e.g., US-001) and acceptance criterion ID where
+              available (e.g., AC-001.2)
+           d. Pick the right test design technique(s) for each scenario from the
+              techniques table below — a single story typically produces scenarios
+              across multiple techniques (e.g., one story with a password field yields
+              EP + BVA + SY + EG scenarios)
+           e. Do NOT skip a category unless the user story genuinely does not warrant
+              it (e.g., a read-only story may not need Negative scenarios) — if you
+              skip, document why
+        3. **After all stories are processed**, add cross-story integration scenarios
+           in a separate pass. These must list ALL parent User Story IDs (e.g.,
+           "US-001, US-015") and be tagged Category=Integration.
+        4. **Validate**: every row in the final scenario list must have a non-empty
+           User Story column. Scenarios without a source story are bugs in Strategist's
+           output and must be removed or have a story added.
+
+        **Coverage check per user story:**
+        Before marking a user story as "scenarios complete", verify it has:
+        - At least 1 Positive scenario (happy path)
+        - At least 1 Negative scenario (if the story accepts input)
+        - At least 1 Edge/Boundary scenario (if the story has numeric/length limits)
+        - At least 1 Security scenario (if the story is authenticated)
+        - At least 1 Permission scenario (if the story involves RBAC)
+        - At least 1 Integration scenario (if the story touches other modules)
+
+        **For each module/feature in the selected milestone, generate scenarios using formal test design techniques across these categories.**
+
+        **Test Design Techniques — apply ALL that fit the feature. Every scenario must be derived from a named technique.**
+
+        | Technique | Code | When to Apply | Example |
+        |-----------|------|---------------|---------|
+        | Equivalence Partitioning | EP | Any input field with valid/invalid classes | Age field: valid (18-65), invalid (<18, >65, non-numeric) |
+        | Boundary Value Analysis | BVA | Numeric ranges, string lengths, dates, counts | Password length 8-20 → test 7, 8, 9, 19, 20, 21 |
+        | Decision Table | DT | Complex business rules with multiple conditions | Discount = f(user type, cart value, coupon) |
+        | State Transition | ST | Features with states (order status, user status, workflow) | Order: New → Paid → Shipped → Delivered, invalid transitions |
+        | Use Case / Scenario | UC | End-to-end user journeys | Patient books appointment → confirms → attends |
+        | Pairwise / All-Pairs | PW | Features with many combinable parameters | Browser × OS × Role × Plan combinations |
+        | Error Guessing | EG | Experience-based risky inputs, known bug patterns | Nulls, empty strings, leading zeros, SQL meta-chars |
+        | Exploratory Charter | EX | Undocumented/complex areas needing investigation | "Explore dashboard filters for 30 min, focus on date edges" |
+        | Cause-Effect Graphing | CE | Features with complex input→output logic | Multi-condition form validation |
+        | Syntax Testing | SY | Structured inputs (emails, phone, JSON, regex) | Valid/invalid email formats |
+
+        **Then organize scenarios into these categories (every scenario has BOTH a category AND a technique):**
 
         **Positive Scenarios (Happy Path):**
         - Core functionality works as expected
@@ -160,11 +222,13 @@ agent:
         Map every scenario to its source requirement and milestone:
 
         ```
-        | Scenario ID | Scenario | Category | Risk | User Story | Module | Portal | Milestone |
-        |-------------|----------|----------|------|------------|--------|--------|-----------|
-        | SC-AUTH-001 | Valid login with correct credentials | Positive | Critical | US-001 | Auth | [Portal 1] | M1 |
-        | SC-AUTH-002 | Login with SQL injection payload | Security | Critical | US-001 | Auth | [Portal 1] | M1 |
-        | SC-REQ-001 | Create service request from phone | Positive | High | US-015 | Request | [Portal 2] | M1 |
+        | Scenario ID | Scenario | Category | Technique | Risk | User Story | Module | Portal | Milestone |
+        |-------------|----------|----------|-----------|------|------------|--------|--------|-----------|
+        | SC-AUTH-001 | Valid login with correct credentials | Positive | EP | Critical | US-001 | Auth | [Portal 1] | M1 |
+        | SC-AUTH-002 | Password field at 7/8/9/20/21 chars | Negative | BVA | High | US-001 | Auth | [Portal 1] | M1 |
+        | SC-AUTH-003 | Login with SQL injection payload | Security | EG | Critical | US-001 | Auth | [Portal 1] | M1 |
+        | SC-REQ-001 | Create service request from phone | Positive | UC | High | US-015 | Request | [Portal 2] | M1 |
+        | SC-ORD-004 | Order state transitions (New→Paid→Shipped) | Positive | ST | Critical | US-022 | Order | [Portal 2] | M1 |
         ```
 
         Use naming convention: `SC-[MODULE]-[NUMBER]`
@@ -199,13 +263,15 @@ agent:
 
         **CSV columns:**
 
-        | Scenario ID | Module | Scenario | Category | Risk |
-        |-------------|--------|----------|----------|------|
+        | Scenario ID | User Story | Module | Scenario | Category | Technique | Risk |
+        |-------------|------------|--------|----------|----------|-----------|------|
 
         - **Scenario ID:** SC-MODULE-NNN (e.g., SC-AUTH-001)
+        - **User Story:** Source user story ID (e.g., US-001). For cross-story integration scenarios, comma-separated list of all parent stories (e.g., "US-001, US-015"). MUST NOT be empty.
         - **Module:** The feature module (e.g., Admin Onboarding, Request, Appointment)
         - **Scenario:** Short description of what is being tested
         - **Category:** Positive / Negative / Edge Case / Security / Permission / Integration
+        - **Technique:** EP / BVA / DT / ST / UC / PW / EG / EX / CE / SY (test design technique used to derive the scenario)
         - **Risk:** Critical / High / Medium / Low
 
         **Module grouping via section header rows** — a row with just the module name in the Scenario ID column acts as a visual section divider (same pattern as user stories agent)
@@ -222,7 +288,13 @@ agent:
         Milestone: [milestone name]
         Portals covered: N
         Modules covered: M
+        User stories covered: S (out of T in this milestone)
         Total scenarios: X
+
+        User Story Coverage:
+        - Stories with full coverage (pos+neg+edge+sec+perm where applicable): N
+        - Stories with partial coverage: N (list them with missing categories)
+        - Stories with zero scenarios: N (BLOCKER — must not ship without scenarios)
 
         By Risk:
         - Critical: N
@@ -238,9 +310,25 @@ agent:
         - Permission: N
         - Integration: N
 
+        By Technique:
+        - EP (Equivalence Partitioning): N
+        - BVA (Boundary Value Analysis): N
+        - DT (Decision Table): N
+        - ST (State Transition): N
+        - UC (Use Case): N
+        - PW (Pairwise): N
+        - EG (Error Guessing): N
+        - EX (Exploratory): N
+        - CE (Cause-Effect): N
+        - SY (Syntax): N
+
         Output:
         - outputs/test-scenario-agent/milestone-N/test-scenarios-milestone-N.md
         - outputs/test-scenario-agent/milestone-N/test-scenarios-[portal].csv (per portal)
+
+        Next step: run /test-case-generator on the same milestone to expand these
+        scenarios into detailed manual test cases. Scriptor will read this output,
+        inherit Category + Technique from each scenario, and report coverage gaps.
         ```
 
   context:
@@ -261,7 +349,9 @@ agent:
     primary: "Markdown — test-scenarios-milestone-N.md (detailed reference, all portals in one doc)"
     secondary: "Per-portal CSVs — one CSV per portal within each milestone folder"
     conventions:
-      - "CSV columns: Scenario ID, Module, Scenario, Category, Risk"
+      - "CSV columns: Scenario ID, User Story, Module, Scenario, Category, Technique, Risk"
+      - "User Story column is mandatory — every scenario must cite its source user story (e.g., US-001). Cross-story integration scenarios list all parent stories comma-separated (e.g., \"US-001, US-015\")."
+      - "Technique codes: EP (Equivalence Partitioning), BVA (Boundary Value Analysis), DT (Decision Table), ST (State Transition), UC (Use Case), PW (Pairwise), EG (Error Guessing), EX (Exploratory), CE (Cause-Effect), SY (Syntax)"
       - "One CSV per portal per milestone (e.g., test-scenarios-provider-portal.csv)"
       - "Module grouping via section header rows (module name in Scenario ID column, other columns empty)"
       - "Use proper CSV formatting (quote fields that contain commas)"
