@@ -377,7 +377,7 @@ agent:
         **RT-08..RT-10 — Cookie security**
         - After login, call `context.cookies()` to dump all cookies
         - For each cookie, check `Secure`, `HttpOnly`, `SameSite`
-        - Session/auth cookies missing `HttpOnly` → Critical
+        - Session/auth cookies missing `HttpOnly` → High (per rubric: "insecure cookies (no HttpOnly/Secure)")
         - Session/auth cookies missing `Secure` → High
         - Session/auth cookies with `SameSite=None` without `Secure` → High
         - Other cookies missing flags → Medium/Low by judgment
@@ -406,12 +406,13 @@ agent:
         - Expected: redirect to login or 401/403
         - Any success without auth → Critical
 
-        **RT-15 — PHI over the wire**
+        **RT-15 — PHI over the wire (cleartext)**
         - Listen to `page.on('response')` during the login flow and first authenticated navigation
-        - For each response, check:
-          - URL must be https://
-          - Body (JSON responses) scanned for PHI pattern matches
-        - HTTP PHI response → Critical; Non-HTTPS API call → Critical
+        - For each response, record: request URL scheme (http/https) and response body (for JSON content types)
+        - **Violation conditions (do NOT flag PHI responses over HTTPS — that is normal operation):**
+          - Any API call whose URL is `http://` (not `https://`) → Critical (regardless of body content)
+          - A `http://` response whose body contains PHI-pattern matches → Critical (upgraded emphasis — PHI in cleartext on wire)
+        - PHI delivered over HTTPS is the expected behavior for healthcare apps — do NOT flag it.
 
         **RT-16 — Mixed content**
         - Listen to `page.on('request')` during authenticated navigation
