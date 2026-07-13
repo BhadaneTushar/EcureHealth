@@ -1,19 +1,21 @@
 # Project Context
 
 > This file is loaded by ALL SDET agents to maintain consistency across the QA lifecycle.
-> Copy this template to `project-context.md` in the project root and fill in your values.
+> This is the GENERAL HEALTHCARE TEMPLATE — when a new project starts, copy this folder,
+> then fill in every [bracketed] value below before running any agent.
 
 ## Project Info
 
 - **Name**: [Project Name]
-- **Description**: [Brief description of the application]
-- **Repository**: [Git URL]
+- **Description**: [Brief description — e.g., "Healthcare EMR / practice management web application for a multi-specialty clinic"]
+- **Repository**: [Frontend Git URL] / [Backend Git URL]
 - **Team**: [Team name or organization]
+- **Client**: [Client name]
 
 ## Tech Stack
 
-- **Frontend**: [React/Vue/Angular/Next.js/etc] [version]
-- **Backend**: [Node.js/Django/Spring Boot/etc] [version]
+- **Frontend**: [React/Vue/Angular/Next.js/etc] [version] — local path: [path to cloned FE repo]
+- **Backend**: [Node.js/Django/Spring Boot/etc] [version] — local path: [path to cloned BE repo]
 - **Database**: [PostgreSQL/MongoDB/MySQL/etc]
 - **API Style**: [REST/GraphQL/gRPC]
 - **Auth**: [JWT/Session/OAuth2/SAML]
@@ -31,29 +33,46 @@
 
 ## Test Credentials
 
+> NEVER put real passwords in this file — reference `.env` keys and keep values in `automation/.env` (never committed).
+
 | Role | Email | Password | Notes |
 |------|-------|----------|-------|
-| Test User | testuser@example.com | TestPass123! | Standard user |
-| Admin | admin@example.com | AdminPass123! | Full access |
-| Read-Only | viewer@example.com | ViewPass123! | View-only role |
+| Provider | `process.env.PROVIDER_EMAIL` | `process.env.PROVIDER_PASSWORD` | Rendering provider |
+| Clinical Staff | `process.env.STAFF_EMAIL` | `process.env.STAFF_PASSWORD` | Nurse / attending staff |
+| Admin | `process.env.ADMIN_EMAIL` | `process.env.ADMIN_PASSWORD` | Full access |
+| Patient | `process.env.PATIENT_EMAIL` | `process.env.PATIENT_PASSWORD` | Patient-facing role (if applicable) |
 
 ## Portals
 
 > Define your application's portals/platforms here. Once set, ALL agents use these names consistently.
-> Portal names are project-specific — add or remove as needed.
+> Common healthcare portals shown as examples — add or remove per project.
 
 | Portal Name | Type | Description |
 |-------------|------|-------------|
 | [e.g., Super Admin Portal] | Web | [Admin management portal] |
-| [e.g., Provider Portal] | Web | [Provider-facing portal] |
+| [e.g., Provider Portal] | Web | [Provider-facing portal — encounters, notes, orders] |
 | [e.g., Patient App] | Mobile | [Patient-facing mobile app] |
 | [e.g., Nurse App] | Mobile | [Nurse-facing mobile app] |
+
+## Key Modules
+
+> List the application's functional modules here — agents use these for ID prefixes (TC-MODULE-NNN)
+> and coverage planning. Typical healthcare examples:
+
+- **AUTH** — Login, roles, session handling
+- **[PAT]** — [Patient management / demographics]
+- **[APPT]** — [Scheduling / appointments]
+- **[ENC]** — [Encounters / visits]
+- **[NOTES]** — [Clinical documentation]
+- **[PA]** — [Prior authorization]
+- **[CLAIMS]** — [Billing / claims]
+- **[INS]** — [Insurance management]
 
 ## Conventions
 
 - **Locator Strategy**: data-testid > getByRole > getByText > CSS selectors
 - **Test Case IDs**: TC-MODULE-NNN (e.g., TC-AUTH-001)
-- **Bug IDs**: BUG-MODULE-NNN (e.g., BUG-CART-003)
+- **Bug IDs**: BUG-MODULE-NNN (e.g., BUG-APPT-003)
 - **User Story IDs**: EPIC-MODULE / EPIC-ID-US-NNN
 - **Requirement IDs**: FR-MODULE-NNN / NFR-CATEGORY-NNN
 - **Branch Strategy**: [git flow / trunk-based / feature branches]
@@ -61,11 +80,14 @@
 
 ## Critical Rules
 
-> Project-specific rules that ALL agents must follow. Add your own below.
+> Healthcare defaults — keep these in every project; add project-specific rules below.
 
-- [e.g., "Never test against production database"]
-- [e.g., "All test data must be cleaned up after test runs"]
-- [e.g., "Use staging environment for API tests, not QA"]
+- Never test against the production database.
+- Treat ALL patient data as PHI — never commit, log, or screenshot real patient data (HIPAA). Use synthetic test data only.
+- All test data must be cleaned up after test runs.
+- Never hardcode credentials — always `process.env` via `.env`.
+- Never use `page.waitForTimeout()` — use Playwright auto-waiting.
+- [Add project-specific rules here]
 
 ## Jira / Project Management
 

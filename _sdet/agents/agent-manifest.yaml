@@ -4,7 +4,7 @@
 manifest:
   version: "3.0.0"
   module: "sdet"
-  total_agents: 13
+  total_agents: 15
 
 agents:
   # === DISCOVERY AGENTS ===
@@ -121,6 +121,26 @@ agents:
     type: "verification"
     description: "Validates bug fixes via Jira, deployment checks, and browser retesting"
 
+  # === COMPLIANCE AGENT ===
+  - id: "compliance-agent"
+    name: "Guardian"
+    icon: "🛡️"
+    title: "Healthcare Compliance Auditor"
+    file: "_sdet/agents/compliance-agent.yaml"
+    command: "/compliance-agent"
+    type: "compliance"
+    description: "Audits frontend, backend, and runtime for HIPAA/SOC 2/HITRUST compliance, PHI exposure, and security gaps"
+
+  # === RELEASE DOCUMENTATION AGENT ===
+  - id: "release-note-agent"
+    name: "Releaser"
+    icon: "📦"
+    title: "Senior Release Documentation Specialist"
+    file: "_sdet/agents/release-note-agent.yaml"
+    command: "/release-note-agent"
+    type: "reporting"
+    description: "Generates milestone-based release notes with test summaries and Jira bug data, exported as Markdown and Word"
+
   # === METRICS AGENT ===
   - id: "jira-bug-tracker"
     name: "Tracker"
@@ -144,7 +164,9 @@ workflow_order:
   - api-test-agent               # 9. Write API tests
   - bug-reporter                 # 10. Report bugs
   - retest-agent                 # 11. Verify fixes
-  - jira-bug-tracker         # 12. Bug metrics dashboard
+  - jira-bug-tracker             # 12. Bug metrics dashboard
+  - compliance-agent             # 13. Compliance & security audit (any time after repo analysis)
+  - release-note-agent           # 14. Milestone release notes
 
 # Agent categories
 categories:
@@ -161,8 +183,11 @@ categories:
     agents: ["automation-agent", "api-test-agent"]
     description: "Test automation and API test execution"
   reporting:
-    agents: ["bug-reporter", "jira-bug-tracker"]
-    description: "Bug reporting, defect tracking, and metrics"
+    agents: ["bug-reporter", "jira-bug-tracker", "release-note-agent"]
+    description: "Bug reporting, defect tracking, metrics, and release documentation"
   verification:
     agents: ["retest-agent"]
     description: "Fix verification and release gating"
+  compliance:
+    agents: ["compliance-agent"]
+    description: "HIPAA/SOC 2/HITRUST compliance auditing and PHI exposure detection"
