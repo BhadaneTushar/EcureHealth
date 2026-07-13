@@ -44,18 +44,10 @@
 - Webhook URL read from `automation/config/qa-retest-config.json` or `.env` (`GOOGLE_CHAT_WEBHOOK_URL`)
 - If no webhook configured, agents skip silently (no blocking)
 
-## Automation Framework Conventions
-- **Language:** JavaScript (ES6+), CommonJS (`require`/`module.exports`)
-- **Framework:** Playwright (in `automation/`)
-- **Pattern:** Page Object Model (POM) — all pages extend BasePage.js
-- **Locator priority:** data-testid > getByRole > getByText > CSS (last resort)
-- **NEVER** hardcode credentials — always use `process.env` via `.env`
-- **NEVER** use `page.waitForTimeout()` — use Playwright auto-waiting
-- **Test files:** `automation/tests/e2e/feature-name.spec.js` (kebab-case)
-- **Page objects:** `automation/pages/PageName.js` (PascalCase, extends BasePage)
-- **Fixtures:** `automation/fixtures/` (test-data.js, auth.setup.js)
-- **Test naming:** `should [expected behavior] when [condition]`
-- **Test tags:** `@smoke`, `@regression`, `@critical` for suite building
+## Path-Scoped Rules (loaded on demand)
+- `automation/CLAUDE.md` — Playwright conventions (POM, locator priority, naming, tags) + test commands
+- `_sdet/CLAUDE.md` — agent-system editing rules (YAML source of truth, manifest sync, template hygiene)
+- Run the **automation-reviewer** subagent on any Playwright test/page-object diff before finishing
 
 ## Protected Files (DO NOT MODIFY unless user explicitly asks)
 - `automation/playwright.config.js` — browser projects pre-configured
@@ -93,14 +85,4 @@
 11. `/retest-agent` — verify bug fixes & release gate
 
 ## Running Tests
-```bash
-cd automation
-npm test                    # all tests
-npm run test:e2e           # E2E tests only
-npm run test:headed        # with visible browser
-npm run test:ui            # interactive Playwright UI
-npm run test:chromium      # chromium only
-npm run test:firefox       # firefox only
-npm run test:webkit        # webkit only
-npm run report             # view HTML report
-```
+- `cd automation && npm test` — full command list in `automation/CLAUDE.md`
