@@ -61,14 +61,14 @@ Existing agents marked ✔.
 | Command                 | Codename    | Notes                                                                                                               |
 | ----------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------- |
 | /test-scenario-agent ✔  | Strategist  | existing                                                                                                            |
-| /test-case-generator ✔  | Scriptor    | existing — template-driven test case producer                                                                       |
+| /test-case-agent ✔      | Scriptor    | existing — template-driven test case producer (renamed from test-case-generator by parallel session)                |
 | /workflow-agent ✔       | Pathfinder  | existing                                                                                                            |
 | /test-plan-agent        | Charter     | IEEE 829-style test plans                                                                                           |
 | /test-estimation-agent  | Estimator   | effort estimation (WBS, 3-point, test-point)                                                                        |
 | /test-strategy-agent    | Tactician   | org/project-level test strategy                                                                                     |
 | /environment-agent      | Provisioner | test environment planning & readiness checks                                                                        |
 | /test-data-agent        | Fabricator  | test data design, synthesis, masking                                                                                |
-| /test-case-agent        | Designer    | test _design techniques_ applied to suites; reviews/optimizes coverage — distinct from Scriptor's template pipeline |
+| /test-design-agent      | Designer    | test _design techniques_ applied to suites; reviews/optimizes coverage — distinct from Scriptor's template pipeline |
 | /exploratory-test-agent | Explorer    | SBTM charters, tours, session notes                                                                                 |
 | /negative-test-agent    | Contrarian  | negative & error-path test design                                                                                   |
 | /boundary-test-agent    | Brink       | BVA-focused test design                                                                                             |
@@ -100,17 +100,17 @@ Existing agents marked ✔.
 
 ### 📊 Reporting & Documentation (9)
 
-| Command                 | Codename | Notes                                 |
-| ----------------------- | -------- | ------------------------------------- |
-| /bug-reporter ✔         | Catcher  | existing                              |
-| /bugreport ✔            | Spotter  | existing                              |
-| /jira-bug-tracker ✔     | Tracker  | existing                              |
-| /release-note-agent ✔   | Releaser | existing                              |
-| /root-cause-agent       | Digger   | RCA (5 Whys, fishbone, timeline)      |
-| /test-summary-agent     | Digest   | test summary reports (IEEE 829 TSR)   |
-| /execution-report-agent | Reporter | execution/cycle reports from run data |
-| /qa-dashboard-agent     | Gauge    | QA metrics dashboards                 |
-| /documentation-agent    | Scribe   | QA process & framework documentation  |
+| Command                   | Codename | Notes                                    |
+| ------------------------- | -------- | ---------------------------------------- |
+| /bug-report-agent ✔       | Catcher  | existing (renamed from bug-reporter)     |
+| /bugreport ✔              | Spotter  | existing (agent simple-bug-report-agent) |
+| /jira-bug-tracker-agent ✔ | Tracker  | existing (renamed from jira-bug-tracker) |
+| /release-note-agent ✔     | Releaser | existing                                 |
+| /root-cause-agent         | Digger   | RCA (5 Whys, fishbone, timeline)         |
+| /test-summary-agent       | Digest   | test summary reports (IEEE 829 TSR)      |
+| /execution-report-agent   | Reporter | execution/cycle reports from run data    |
+| /qa-dashboard-agent       | Gauge    | QA metrics dashboards                    |
+| /documentation-agent      | Scribe   | QA process & framework documentation     |
 
 ### 🛡 Quality & Compliance (12)
 

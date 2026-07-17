@@ -206,7 +206,7 @@ Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 2. `test-strategy-agent` → Tactician → org/project-level test strategy
 3. `environment-agent` → Provisioner → test environment planning & readiness checks
 4. `test-data-agent` → Fabricator → test data design, synthesis, masking
-5. `test-case-agent` → Designer → test _design techniques_ applied to suites; coverage review/optimization — distinct from Scriptor's template pipeline
+5. `test-design-agent` → Designer → test _design techniques_ applied to suites; coverage review/optimization — distinct from Scriptor's template pipeline (renamed from test-case-agent, which the parallel session took for the existing Scriptor)
 6. `exploratory-test-agent` → Explorer → SBTM charters, tours, session notes
 7. `negative-test-agent` → Contrarian → negative & error-path test design
 8. `boundary-test-agent` → Brink → BVA-focused test design
@@ -362,7 +362,7 @@ Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 
 - Consumes: all agent entries added in Tasks 1–7.
 
-- [ ] **Step 1: Re-tag existing 18 agents' `type` values** in `_sdet/agents/agent-manifest.yaml` to the 6 new taxonomy values per spec §2/§4 (e.g. repo-analysis-agent → `requirements-engineering`; test-scenario-agent, test-case-generator, workflow-agent → `test-design`; api-test-agent, automation-agent, performance-test-agent → `test-automation`; bug-reporter, simple-bug-reporter, jira-bug-tracker, release-note-agent → `reporting-documentation`; retest-agent, compliance-agent → `quality-compliance`).
+- [ ] **Step 1: Re-tag existing 18 agents' `type` values** in `_sdet/agents/agent-manifest.yaml` to the 6 new taxonomy values per spec §2/§4. NOTE: the parallel session renamed four existing agents on disk — use these current names: `test-case-agent` (Scriptor, was test-case-generator), `bug-report-agent` (was bug-reporter), `simple-bug-report-agent` (was simple-bug-reporter), `jira-bug-tracker-agent` (was jira-bug-tracker). Mapping: repo-analysis-agent → `requirements-engineering`; test-scenario-agent, test-case-agent, workflow-agent → `test-design`; api-test-agent, automation-agent, performance-test-agent → `test-automation`; bug-report-agent, simple-bug-report-agent, jira-bug-tracker-agent, release-note-agent → `reporting-documentation`; retest-agent, compliance-agent → `quality-compliance`.
 
 - [ ] **Step 2: Set final counts and version**
 
