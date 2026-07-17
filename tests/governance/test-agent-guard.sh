@@ -1,0 +1,56 @@
+#!/bin/bash
+# Unit tests for .claude/hooks/agent-guard.sh — run from repo root:
+#   bash tests/governance/test-agent-guard.sh
+set -u
+HOOK="bash .claude/hooks/agent-guard.sh"
+FLAGS="outputs/_system/flags"
+PASS=0; FAIL=0
+
+check() { # name expected_exit json
+  local name="$1" expected="$2" json="$3"
+  echo "$json" | $HOOK >/dev/null 2>&1
+  local actual=$?
+  if [ "$actual" -eq "$expected" ]; then PASS=$((PASS+1)); echo "ok   $name"
+  else FAIL=$((FAIL+1)); echo "FAIL $name (expected exit $expected, got $actual)"; fi
+}
+cleanup() { rm -rf "$FLAGS"; }
+
+# 1. No active agent -> everything allowed (zero impact on normal work)
+cleanup
+check "no-flag passthrough (jira POST)" 0 '{"tool_name":"Bash","tool_input":{"command":"curl -X POST https://x.atlassian.net/rest/api/3/issue"}}'
+
+# Activate an agent for the remaining tests
+mkdir -p "$FLAGS"; printf 'bug-reporter' > "$FLAGS/.active-agent"
+
+# 2. Jira write without approval flag -> block
+check "jira POST blocked without approval" 2 '{"tool_name":"Bash","tool_input":{"command":"curl -X POST https://x.atlassian.net/rest/api/3/issue"}}'
+
+# 3. Jira read (GET) -> allowed
+check "jira GET allowed" 0 '{"tool_name":"Bash","tool_input":{"command":"curl https://x.atlassian.net/rest/api/3/issue/PROJ-1"}}'
+
+# 4. Jira write WITH fresh approval flag -> allowed
+touch "$FLAGS/.jira-approved"
+check "jira POST allowed with approval" 0 '{"tool_name":"Bash","tool_input":{"command":"curl -X POST https://x.atlassian.net/rest/api/3/issue"}}'
+rm -f "$FLAGS/.jira-approved"
+
+# 5. Write inside the agent allowlist -> allowed
+check "in-bounds write allowed" 0 '{"tool_name":"Write","tool_input":{"file_path":"outputs/bug-reporter/report.md"}}'
+
+# 6. Write outside the allowlist -> block
+check "out-of-bounds write blocked" 2 '{"tool_name":"Write","tool_input":{"file_path":"_sdet/agents/bug-reporter.yaml"}}'
+
+# 7. outputs/_system/ always writable (memory, logs)
+check "governance runtime write allowed" 0 '{"tool_name":"Write","tool_input":{"file_path":"outputs/_system/memory/bug-reporter.md"}}'
+
+# 8. Tool-call hard cap: counter at 249, next call is 250 -> block
+printf '249' > "$FLAGS/.tool-count-bug-reporter"
+check "hard cap blocks at 250 calls" 2 '{"tool_name":"Bash","tool_input":{"command":"echo hi"}}'
+
+# 9. Malformed JSON -> fail open
+rm -f "$FLAGS/.tool-count-bug-reporter"
+check "malformed json fails open" 0 'this is not json'
+
+cleanup
+echo "----"
+echo "PASS=$PASS FAIL=$FAIL"
+[ "$FAIL" -eq 0 ]
