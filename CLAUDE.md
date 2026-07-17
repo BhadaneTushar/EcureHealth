@@ -1,12 +1,21 @@
 # SDET Multi-Agent QA System
 
 ## Project Overview
+
 - BMAD-inspired multi-agent QA testing system
-- 12 specialized agents — each independent, no inter-agent handoffs
+- **74 specialized agents (v4.0)** — each independent, no inter-agent handoffs
 - Built for Claude Code in VSCode
-- Agents: Recorder, Narrator, Specifier, Definer, Finder, Scanner, Strategist, Scriptor, Automator, Requester, Catcher, Gatekeeper
+- Organized under a 6-category taxonomy:
+  - 📋 **Requirements Engineering** (13) — Recorder, Narrator, Specifier, Finder, Definer, Scanner, Elicitor, Weaver, Mapper, Inspector, Schemist, Blueprint, Assessor
+  - 🧪 **Test Design** (15) — Charter, Strategist, Scriptor, Pathfinder, Tactician, Estimator, Provisioner, Fabricator, Designer, Explorer, Contrarian, Brink, Partitioner, Tabulator, Switcher
+  - 🤖 **Test Automation** (17) — Automator, Requester, Benchmark, Pactkeeper, Curator, Courier, Stagehand, Pixel, Meter, Surge, Hauler, Crusher, Spiker, Endurer, Querier, Verifier, Migrator
+  - 📊 **Reporting & Documentation** (9) — Catcher, Spotter, Tracker, Releaser, Digger, Digest, Reporter, Gauge, Scribe
+  - 🛡 **Quality & Compliance** (12) — Gatekeeper, Sentinel, Shield, Breaker, Keymaster, Advocate, Auditor, Guardian, Attestor, Steward, Interop, Critic
+  - ☁ **DevOps & CI/CD** (8) — Conductor, Octo, Butler, Stevedore, Helmsman, Promptsmith, Sculptor, Mentor
+- Agent registry: `_sdet/agents/agent-manifest.yaml` (source of truth); slash commands in `_sdet/skills/skill-manifest.yaml`
 
 ## Git Rules (CRITICAL)
+
 - **NEVER push to `main`** — main is frozen
 - ALL work goes to `sdet-agents-dev` branch
 - Branch from main, push to sdet-agents-dev only
@@ -15,6 +24,7 @@
 - Use: `git push origin sdet-agents-dev` (only when user requests)
 
 ## Workflow Conventions
+
 - When asked to review or process items one-by-one, DO NOT batch-process all items at once. Wait for user feedback/discussion on each item before proceeding to the next.
 - When asked to write a bug report or file a Jira ticket, START WRITING the report immediately after minimal analysis. Do not spend excessive time analyzing code, asking clarifying questions, or loading context before producing the deliverable.
 - When the user shares a design preference or rejects an approach (e.g., 'I don't like this flow'), immediately pivot to asking what they want instead. Do not re-explain or defend the rejected approach.
@@ -22,8 +32,9 @@
 - When working with Git branches, always confirm the target branch name with the user before pushing to any branch other than `sdet-agents-dev`.
 
 ## Agent System (`_sdet/`)
-- `_sdet/agents/` — 12 YAML agent definitions (source of truth)
-- `_sdet/knowledge/` — 13 MD knowledge files (one per agent + shared.md)
+
+- `_sdet/agents/` — 74 YAML agent definitions (source of truth)
+- `_sdet/knowledge/` — 75 MD knowledge files (one per agent + shared.md)
 - `_sdet/workflows/` — 8 workflow packages (workflow.yaml + instructions.md + checklist.md)
 - `_sdet/teams/` — 5 team configs for party mode
 - `_sdet/tasks/` — 1 task file (project-state-scan)
@@ -32,6 +43,7 @@
 - `_sdet/skills/` — skill-manifest.yaml (internal mapping)
 
 ## Project Context (`project-context.md`)
+
 - Single source of truth for project-specific settings loaded by ALL agents
 - **Portals section** — defines application portals (e.g., Super Admin Portal, Provider Portal); agents read portal names from here
 - **Tech Stack** — frontend/backend repo paths for Bug Reporter and Repo Analysis agents
@@ -40,16 +52,19 @@
 - **Conventions** — ID formats, locator strategy, branch strategy
 
 ## Google Chat Notifications
+
 - ALL agents send Google Chat webhook notifications when waiting for user approval
 - Webhook URL read from `automation/config/qa-retest-config.json` or `.env` (`GOOGLE_CHAT_WEBHOOK_URL`)
 - If no webhook configured, agents skip silently (no blocking)
 
 ## Path-Scoped Rules (loaded on demand)
+
 - `automation/CLAUDE.md` — Playwright conventions (POM, locator priority, naming, tags) + test commands
 - `_sdet/CLAUDE.md` — agent-system editing rules (YAML source of truth, manifest sync, template hygiene)
 - Run the **automation-reviewer** subagent on any Playwright test/page-object diff before finishing
 
 ## Protected Files (DO NOT MODIFY unless user explicitly asks)
+
 - `automation/playwright.config.js` — browser projects pre-configured
 - `automation/package.json` — dependencies pre-configured
 - `automation/explorer/` — site crawler is pre-built (entire directory)
@@ -57,21 +72,23 @@
 - `.env` files — never commit credentials
 
 ## Key Paths
-| Purpose | Path |
-|---------|------|
-| Agent definitions | `_sdet/agents/<name>.yaml` |
-| Agent knowledge | `_sdet/knowledge/<name>.md` |
-| Shared knowledge | `_sdet/knowledge/shared.md` |
-| Workflows | `_sdet/workflows/<name>/` |
-| Agent manifest | `_sdet/agents/agent-manifest.yaml` |
-| System config | `_sdet/config/sdet-config.yaml` |
-| Templates | `_sdet/data/templates/` |
-| Checklists | `_sdet/data/checklists/` |
-| Automation code | `automation/` |
-| Agent outputs | `outputs/<agent-name>/` |
-| Project context | `project-context.md` (root) |
+
+| Purpose           | Path                               |
+| ----------------- | ---------------------------------- |
+| Agent definitions | `_sdet/agents/<name>.yaml`         |
+| Agent knowledge   | `_sdet/knowledge/<name>.md`        |
+| Shared knowledge  | `_sdet/knowledge/shared.md`        |
+| Workflows         | `_sdet/workflows/<name>/`          |
+| Agent manifest    | `_sdet/agents/agent-manifest.yaml` |
+| System config     | `_sdet/config/sdet-config.yaml`    |
+| Templates         | `_sdet/data/templates/`            |
+| Checklists        | `_sdet/data/checklists/`           |
+| Automation code   | `automation/`                      |
+| Agent outputs     | `outputs/<agent-name>/`            |
+| Project context   | `project-context.md` (root)        |
 
 ## Workflow Order (recommended for new projects)
+
 1. `/mom-agent` — capture meeting notes
 2. `/user-stories-agent` — extract user stories
 3. `/srs-agent` — generate SRS document
@@ -85,4 +102,5 @@
 11. `/retest-agent` — verify bug fixes & release gate
 
 ## Running Tests
+
 - `cd automation && npm test` — full command list in `automation/CLAUDE.md`
