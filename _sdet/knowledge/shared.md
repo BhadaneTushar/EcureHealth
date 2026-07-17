@@ -94,7 +94,7 @@ When an agent needs input from a previous phase, follow this priority:
 - **NEVER auto-push after commits** — only push when the user explicitly asks to push
 - Use: `git push origin sdet-agents-dev` (only when user requests)
 
-## Governance Protocol (v3.3 — ALL agents MUST follow)
+## Governance Protocol (v4.1 — ALL agents MUST follow)
 
 Full config: `_sdet/config/governance.yaml`. Runtime data: `outputs/_system/`.
 
@@ -103,7 +103,7 @@ Full config: `_sdet/config/governance.yaml`. Runtime data: `outputs/_system/`.
 1. Create `outputs/_system/flags/` if needed. Write your agent id (e.g. `bug-report-agent`) to `outputs/_system/flags/.active-agent`. Reset `outputs/_system/flags/.tool-count-<your-id>` to `0`.
 2. Read your memory file `outputs/_system/memory/<your-id>.md` and `outputs/_system/memory/shared.md` (skip silently if they don't exist yet).
 3. If any lesson's **Rule** applies to the current task, follow it and log a `lesson_applied` event.
-4. Append a `run_start` event to today's run log: `outputs/_system/logs/<YYYY-MM-DD>-<your-id>.jsonl`.
+4. Append a `run_start` event to today's run log: `outputs/_system/logs/<YYYY-MM-DD>-<your-id>.jsonl` (dates are UTC).
 
 ### Decision gate (before EACH major workflow step)
 

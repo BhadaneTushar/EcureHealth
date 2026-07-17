@@ -5,7 +5,7 @@ set -u
 HOOK="bash .claude/hooks/run-logger.sh"
 FLAGS="outputs/_system/flags"
 LOGS="outputs/_system/logs"
-DAY=$(date +%F)
+DAY=$(date -u +%F)
 PASS=0; FAIL=0
 ok()   { PASS=$((PASS+1)); echo "ok   $1"; }
 fail() { FAIL=$((FAIL+1)); echo "FAIL $1"; }

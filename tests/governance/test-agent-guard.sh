@@ -33,20 +33,28 @@ touch "$FLAGS/.jira-approved"
 check "jira POST allowed with approval" 0 '{"tool_name":"Bash","tool_input":{"command":"curl -X POST https://x.atlassian.net/rest/api/3/issue"}}'
 rm -f "$FLAGS/.jira-approved"
 
-# 5. Write inside the agent allowlist -> allowed
+# 5. Jira implicit POST via curl -d (no -X) without approval -> block
+check "jira implicit POST (-d) blocked" 2 '{"tool_name":"Bash","tool_input":{"command":"curl -d '\''{}'\'' https://x.atlassian.net/rest/api/3/issue"}}'
+
+# 6. Stale .active-agent flag (older than active_flag_max_age_minutes) -> treated as no active agent
+touch -t 202601010000 "$FLAGS/.active-agent"
+check "stale active-agent flag ignored" 0 '{"tool_name":"Write","tool_input":{"file_path":"_sdet/agents/mom-agent.yaml"}}'
+rm -f "$FLAGS/.active-agent"; printf 'bug-report-agent' > "$FLAGS/.active-agent"
+
+# 7. Write inside the agent allowlist -> allowed
 check "in-bounds write allowed" 0 '{"tool_name":"Write","tool_input":{"file_path":"outputs/bug-report-agent/report.md"}}'
 
-# 6. Write outside the allowlist -> block
+# 8. Write outside the allowlist -> block
 check "out-of-bounds write blocked" 2 '{"tool_name":"Write","tool_input":{"file_path":"_sdet/agents/bug-report-agent.yaml"}}'
 
-# 7. outputs/_system/ always writable (memory, logs)
+# 9. outputs/_system/ always writable (memory, logs)
 check "governance runtime write allowed" 0 '{"tool_name":"Write","tool_input":{"file_path":"outputs/_system/memory/bug-report-agent.md"}}'
 
-# 8. Tool-call hard cap: counter at 249, next call is 250 -> block
+# 10. Tool-call hard cap: counter at 249, next call is 250 -> block
 printf '249' > "$FLAGS/.tool-count-bug-report-agent"
 check "hard cap blocks at 250 calls" 2 '{"tool_name":"Bash","tool_input":{"command":"echo hi"}}'
 
-# 9. Malformed JSON -> fail open
+# 11. Malformed JSON -> fail open
 rm -f "$FLAGS/.tool-count-bug-report-agent"
 check "malformed json fails open" 0 'this is not json'
 

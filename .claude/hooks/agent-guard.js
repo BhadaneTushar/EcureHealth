@@ -43,16 +43,6 @@ process.stdin.on('end', () => {
 });
 
 function main(hook) {
-  if (!fs.existsSync(ACTIVE)) {
-    allow();
-    return;
-  }
-  const agentId = fs.readFileSync(ACTIVE, 'utf8').trim();
-  if (!agentId) {
-    allow();
-    return;
-  }
-
   let gov = {};
   try {
     gov = JSON.parse(fs.readFileSync(GOV, 'utf8'));
@@ -60,6 +50,33 @@ function main(hook) {
     gov = {};
   }
   const caps = gov.caps || {};
+
+  if (!fs.existsSync(ACTIVE)) {
+    allow();
+    return;
+  }
+
+  // A stale flag (agent crashed / forgot to clean up) must not brick normal work.
+  try {
+    const activeStat = fs.statSync(ACTIVE);
+    const flagAgeMin = (Date.now() - activeStat.mtimeMs) / 60000;
+    const maxFlagAge =
+      caps.active_flag_max_age_minutes != null ? caps.active_flag_max_age_minutes : 240;
+    if (flagAgeMin > maxFlagAge) {
+      allow();
+      return;
+    }
+  } catch (_) {
+    allow();
+    return;
+  }
+
+  const agentId = fs.readFileSync(ACTIVE, 'utf8').trim();
+  if (!agentId) {
+    allow();
+    return;
+  }
+
   const warnAt = caps.tool_calls_warn || 150;
   const stopAt = caps.tool_calls_stop || 250;
 
@@ -91,7 +108,8 @@ function main(hook) {
     const jiraTarget =
       /atlassian\.net\/rest\/api|\$JIRA_URL[^\n]*\/rest\/api|\/rest\/api\/[23]\//i.test(cmd);
     const writeVerb = /(-X|--request)[\s='"]*(POST|PUT|DELETE)/i.test(cmd);
-    if (jiraTarget && writeVerb) {
+    const impliedWrite = /(^|\s)(-d|--data(-[a-z]+)?|--json)\b/i.test(cmd);
+    if (jiraTarget && (writeVerb || impliedWrite)) {
       let approved = false;
       try {
         const st = fs.statSync(JIRA_OK);
@@ -124,7 +142,8 @@ function main(hook) {
         if (!okWrite) {
           block(
             `Agent '${agentId}' may not write to '${rel}'. Allowed paths: ${allowed.join(', ')}. ` +
-              '(governance boundaries — see _sdet/config/governance.json)'
+              '(governance boundaries — see _sdet/config/governance.json) ' +
+              'If no agent run is actually active, delete outputs/_system/flags/.active-agent to clear a stale flag.'
           );
           return;
         }
