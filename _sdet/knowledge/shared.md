@@ -47,12 +47,12 @@
 | Acceptance Criteria Agent | `outputs/acceptance-criteria-agent/` |
 | Repo Analysis Agent | `outputs/repo-analysis-agent/` |
 | Test Scenario Agent | `outputs/test-scenario-agent/` |
-| Test Case Generator | `outputs/test-case-generator/` |
+| Test Case Generator | `outputs/test-case-agent/` |
 | Automation Agent | `outputs/automation-agent/` |
 | API Test Agent | `outputs/api-test-agent/` |
-| Bug Reporter | `outputs/bug-reporter/` |
+| Bug Reporter | `outputs/bug-report-agent/` |
 | Retest Agent | `outputs/retest-agent/` |
-| Jira Bug Tracker | `outputs/jira-bug-tracker/` |
+| Jira Bug Tracker | `outputs/jira-bug-tracker-agent/` |
 
 ### Google Chat Approval Notifications (ALL agents)
 When an agent is **waiting for user approval or confirmation** and the user may not be at the terminal,
@@ -93,6 +93,48 @@ When an agent needs input from a previous phase, follow this priority:
 - **ALL work goes to `sdet-agents-dev` branch**
 - **NEVER auto-push after commits** — only push when the user explicitly asks to push
 - Use: `git push origin sdet-agents-dev` (only when user requests)
+
+## Governance Protocol (v3.3 — ALL agents MUST follow)
+
+Full config: `_sdet/config/governance.yaml`. Runtime data: `outputs/_system/`.
+
+### On activation (before Step 1 of any workflow)
+
+1. Create `outputs/_system/flags/` if needed. Write your agent id (e.g. `bug-report-agent`) to `outputs/_system/flags/.active-agent`. Reset `outputs/_system/flags/.tool-count-<your-id>` to `0`.
+2. Read your memory file `outputs/_system/memory/<your-id>.md` and `outputs/_system/memory/shared.md` (skip silently if they don't exist yet).
+3. If any lesson's **Rule** applies to the current task, follow it and log a `lesson_applied` event.
+4. Append a `run_start` event to today's run log: `outputs/_system/logs/<YYYY-MM-DD>-<your-id>.jsonl`.
+
+### Decision gate (before EACH major workflow step)
+
+Evaluate and append ONE `decision` event covering:
+
+- **memory** — does a recorded lesson apply here?
+- **inputs** — do required inputs exist (see `decision_gate.requires` in governance.yaml)? If missing: STOP, recommend the prerequisite agent/command, never fabricate inputs.
+- **route** — which workflow route/menu item applies, in one line.
+
+Event shape: `{"ts":"<ISO8601>","agent":"<id>","event":"decision","detail":"memory: none apply; inputs: outputs/test-scenario-agent/ present; route: GT generate-tests"}`
+
+### Memory (failures → lessons)
+
+- When a failure is RESOLVED (broken locator fixed, wrong assumption corrected, user correction received), append a lesson to your memory file using the `lesson_format` in governance.yaml (L-<agent>-<NNN>, Failure/Fix/Rule/Occurrences/Promoted).
+- If an equivalent lesson exists, increment its **Occurrences** instead of duplicating.
+- Cross-agent lessons (environment quirks, project-wide conventions) go to `outputs/_system/memory/shared.md`.
+- NEVER edit `_sdet/knowledge/*` from a run. When a lesson reaches Occurrences ≥ 3, suggest the user run `_sdet/tasks/promote-lessons.md`.
+
+### Cost caps (per run)
+
+Tool calls: warn at 150, HARD STOP at 250 (enforced by hook). Playwright script runs: max 5. Jira API calls: max 10. Retries per failing step: max 2. On any breach: halt, report consumed budget and remaining work, ask the user.
+
+### Boundaries
+
+- Write only inside your YAML's `writes_to` paths plus `outputs/_system/` (enforced by the agent-guard hook).
+- Jira writes (POST/PUT/DELETE) are blocked unless `outputs/_system/flags/.jira-approved` exists. Create that flag ONLY after explicit user approval in the current turn. It expires after 60 minutes.
+
+### On run end (always, even after failure)
+
+1. Append a `run_end` event with a one-line outcome summary.
+2. Delete `outputs/_system/flags/.active-agent` and, if present, `outputs/_system/flags/.jira-approved`.
 
 ## Learnings
 
