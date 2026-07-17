@@ -55,7 +55,7 @@ Existing agents marked ✔.
 | /architecture-agent          | Blueprint | system architecture documentation & review   |
 | /risk-analysis-agent         | Assessor  | product/quality risk register & scoring      |
 
-### 🧪 Test Design (14)
+### 🧪 Test Design (15)
 
 | Command                 | Codename    | Notes                                                                                                               |
 | ----------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------- |
@@ -132,7 +132,7 @@ Existing agents marked ✔.
 | /fhir-agent           | Interop    | FHIR conformance testing                    |
 | /code-review-agent    | Critic     | QA-lens code review of test & app code      |
 
-### ☁ DevOps & CI/CD (10)
+### ☁ DevOps & CI/CD (9)
 
 | Command             | Codename    | Notes                                 |
 | ------------------- | ----------- | ------------------------------------- |
