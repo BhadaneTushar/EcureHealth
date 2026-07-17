@@ -11,8 +11,11 @@ Scope: loaded when working under `_sdet/`. Root `CLAUDE.md` still applies.
 - Keep this template project-agnostic: no client names, no real URLs, no real credentials anywhere in `_sdet/`.
 - Do not reformat YAML files here — indentation and key order are intentional (the auto-format hook already skips `_sdet/`).
 - Workflows live in `_sdet/workflows/<name>/` as a package: `workflow.yaml` + `instructions.md` + `checklist.md`. Keep all three in sync.
+- Governance: `_sdet/config/governance.yaml` is the human/agent source; `_sdet/config/governance.json` is the hook-consumed mirror — when you change `writes_to` in any agent YAML or any boundary/cap, update BOTH governance files (or re-run `node tests/governance/wire-governance.js` to regenerate the mirror).
+- Never hand-edit `outputs/_system/` (runtime data). Lessons are promoted into knowledge files ONLY via `_sdet/tasks/promote-lessons.md` with per-lesson user approval.
 
 ## Layout
 - `agents/` 12 YAML agent definitions · `knowledge/` 13 MD files (one per agent + shared.md)
 - `workflows/` workflow packages · `teams/` party-mode configs · `tasks/` task files
 - `config/sdet-config.yaml` system config · `data/` templates, checklists, project-context template
+- `config/governance.yaml` + `config/governance.json` governance layer · `tasks/promote-lessons.md` feedback loop

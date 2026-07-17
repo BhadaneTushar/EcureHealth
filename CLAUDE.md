@@ -57,6 +57,13 @@
 - Webhook URL read from `automation/config/qa-retest-config.json` or `.env` (`GOOGLE_CHAT_WEBHOOK_URL`)
 - If no webhook configured, agents skip silently (no blocking)
 
+## Governance Layer (v4.1)
+
+- All agents follow the Governance Protocol in `_sdet/knowledge/shared.md`: memory read on activation, decision gate per step, run logging, lesson capture on failures
+- Config: `_sdet/config/governance.yaml` (+ `governance.json` mirror for hooks) · Runtime: `outputs/_system/` (memory, logs, flags — git-ignored)
+- Hooks: `agent-guard` (blocks unapproved Jira writes, out-of-bounds writes, >250 tool calls/run) and `run-logger` (auto run log) — both no-op when no agent is active
+- Promote proven lessons into knowledge files via `_sdet/tasks/promote-lessons.md` (one at a time, user-approved)
+
 ## Path-Scoped Rules (loaded on demand)
 
 - `automation/CLAUDE.md` — Playwright conventions (POM, locator priority, naming, tags) + test commands
