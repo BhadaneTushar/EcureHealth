@@ -31,7 +31,7 @@ workflow:
       description: "Path to user stories file, pasted in chat, OR Jira ticket number. Used in Mode B to guide codegen recording. If not provided, Automator checks outputs/user-stories-agent/ first, then asks the user."
       required: false
     - name: "test_cases"
-      description: "Path to test cases file, pasted in chat, OR Jira ticket number. Used in Mode A. If not provided, Automator checks outputs/test-case-generator/ first, then asks the user."
+      description: "Path to test cases file, pasted in chat, OR Jira ticket number. Used in Mode A. If not provided, Automator checks outputs/test-case-agent/ first, then asks the user."
       required: false
     - name: "scale"
       description: "Depth level — quick (3-5 tests), standard (8-12 tests), or enterprise (full coverage). If not provided, Automator asks the user."
@@ -56,5 +56,5 @@ workflow:
   handoff:
     suggest:
       - workflow: "report-bugs"
-        agent: "bug-reporter"
+        agent: "bug-report-agent"
         message: "Test execution complete. Recommend activating Catcher (Bug Reporter) to create structured bug reports for any failing tests or discovered issues."

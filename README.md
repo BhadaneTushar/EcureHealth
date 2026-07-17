@@ -17,10 +17,10 @@ A multi-agent QA testing system built for **Claude Code in VSCode**. Provide you
   - [SRS Agent](#3-srs-agent)
   - [Repo Analysis Agent](#4-repo-analysis-agent)
   - [Test Scenario Agent](#5-test-scenario-agent)
-  - [Test Case Generator](#6-test-case-generator)
+  - [Test Case Generator](#6-test-case-agent)
   - [Automation Agent](#7-automation-agent)
   - [API Test Agent](#8-api-test-agent)
-  - [Bug Reporter](#9-bug-reporter)
+  - [Bug Reporter](#9-bug-report-agent)
   - [Retest Agent](#10-retest-agent)
 - [Agent Workflow](#agent-workflow)
 - [Automation Framework](#automation-framework)
@@ -58,10 +58,10 @@ cd ..
 #    /srs-agent
 #    /repo-analysis-agent
 #    /test-scenario-agent
-#    /test-case-generator
+#    /test-case-agent
 #    /automation-agent
 #    /api-test-agent
-#    /bug-reporter
+#    /bug-report-agent
 #    /retest-agent
 ```
 
@@ -132,10 +132,10 @@ All agents are registered as Claude Code slash commands via `.claude/commands/`:
 | `/srs-agent` | SRS Agent |
 | `/repo-analysis-agent` | Repo Analysis Agent |
 | `/test-scenario-agent` | Test Scenario Agent |
-| `/test-case-generator` | Test Case Generator |
+| `/test-case-agent` | Test Case Generator |
 | `/automation-agent` | Automation Agent |
 | `/api-test-agent` | API Test Agent |
-| `/bug-reporter` | Bug Reporter |
+| `/bug-report-agent` | Bug Reporter |
 | `/retest-agent` | Retest Agent |
 
 ### MCP Server Setup (Jira, Figma, GitHub)
@@ -232,10 +232,10 @@ SDET/
 │   │   ├── srs-agent.yaml
 │   │   ├── repo-analysis-agent.yaml
 │   │   ├── test-scenario-agent.yaml
-│   │   ├── test-case-generator.yaml
+│   │   ├── test-case-agent.yaml
 │   │   ├── automation-agent.yaml
 │   │   ├── api-test-agent.yaml
-│   │   ├── bug-reporter.yaml
+│   │   ├── bug-report-agent.yaml
 │   │   └── retest-agent.yaml
 │   ├── knowledge/                   # 11 MD knowledge files (one per agent + shared.md)
 │   ├── workflows/                   # Workflow packages
@@ -279,10 +279,10 @@ SDET/
 │   ├── srs-agent/                   # SRS documents
 │   ├── repo-analysis-agent/         # Architecture maps, component inventories
 │   ├── test-scenario-agent/         # High-level test scenarios
-│   ├── test-case-generator/         # Manual test cases
+│   ├── test-case-agent/         # Manual test cases
 │   ├── automation-agent/            # Exploration reports, test coverage
 │   ├── api-test-agent/              # API test summaries and coverage
-│   ├── bug-reporter/                # Bug reports
+│   ├── bug-report-agent/                # Bug reports
 │   └── retest-agent/                # Retest sweep reports
 │
 ├── project-docs/                    # Input documents for MOM & User Stories agents
@@ -458,8 +458,8 @@ All 10 agents are **independent** — each agent saves outputs to its own folder
 **Produces:**
 | Output | Location |
 |--------|----------|
-| Test cases per portal (`.xlsx`) | `outputs/test-case-generator/milestone-N/[Portal-Name]_TestCases.xlsx` |
-| Test cases per portal (`.md`) | `outputs/test-case-generator/milestone-N/TestCases-[Portal]-Milestone-N.md` |
+| Test cases per portal (`.xlsx`) | `outputs/test-case-agent/milestone-N/[Portal-Name]_TestCases.xlsx` |
+| Test cases per portal (`.md`) | `outputs/test-case-agent/milestone-N/TestCases-[Portal]-Milestone-N.md` |
 
 **XLSX format (per portal):**
 - **Dashboard sheet** — COUNTIF summary by Type (Functional/Validation/UI/API), Issue Status (Pass/Fail), Severity (S0-S3)
@@ -473,7 +473,7 @@ All 10 agents are **independent** — each agent saves outputs to its own folder
 - 1 security scenario
 - 1 error handling scenario
 
-**Invoke:** `/test-case-generator`
+**Invoke:** `/test-case-agent`
 
 ---
 
@@ -561,8 +561,8 @@ All 10 agents are **independent** — each agent saves outputs to its own folder
 **Produces:**
 | Output | Location |
 |--------|----------|
-| Bug reports (`.docx` + `.md`) | `outputs/bug-reporter/BugReport-[Module]-[Date].docx` |
-| Bug summary with trends | `outputs/bug-reporter/` |
+| Bug reports (`.docx` + `.md`) | `outputs/bug-report-agent/BugReport-[Module]-[Date].docx` |
+| Bug summary with trends | `outputs/bug-report-agent/` |
 | Jira ticket (after user confirmation) | Created via Jira MCP or curl fallback |
 
 **Bug report template:**
@@ -576,7 +576,7 @@ All 10 agents are **independent** — each agent saves outputs to its own folder
 
 **Jira Integration:** After user confirms, logs bug to Jira with full field mapping (severity, priority, sprint, user story link, portal labels, component, environment). Falls back to curl if MCP unavailable.
 
-**Invoke:** `/bug-reporter`
+**Invoke:** `/bug-report-agent`
 
 ---
 
@@ -694,14 +694,14 @@ Your Application (URL or source code)
  /test-scenario-agent --> High-Level Test Scenarios
        |
        v
- /test-case-generator --> Detailed Test Cases
+ /test-case-agent --> Detailed Test Cases
        |
        +---> /automation-agent ----> Playwright E2E Tests
        |
        +---> /api-test-agent ------> Playwright API Tests
               |
               v
-       /bug-reporter --------------> Structured Bug Reports
+       /bug-report-agent --------------> Structured Bug Reports
               |
               v
        /retest-agent --------------> Verify Fixes, Update Jira, Report
@@ -714,10 +714,10 @@ Your Application (URL or source code)
 3. `/srs-agent` — Generate SRS from project documents
 4. `/repo-analysis-agent` — Analyze codebase architecture
 5. `/test-scenario-agent` — Create high-level test scenarios
-6. `/test-case-generator` — Generate detailed test cases
+6. `/test-case-agent` — Generate detailed test cases
 7. `/automation-agent` — Automate E2E test cases with Playwright
 8. `/api-test-agent` — Write API tests from Swagger/Postman/source code
-9. `/bug-reporter` — Report any bugs found
+9. `/bug-report-agent` — Report any bugs found
 10. `/retest-agent` — Verify bug fixes and close the loop
 
 ---

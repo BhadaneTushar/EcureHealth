@@ -78,10 +78,10 @@
 4. `/acceptance-criteria-agent` — write acceptance criteria & create Jira stories
 5. `/repo-analysis-agent` — analyze codebase architecture
 6. `/test-scenario-agent` — create high-level test scenarios
-7. `/test-case-generator` — generate detailed test cases
+7. `/test-case-agent` — generate detailed test cases
 8. `/automation-agent` — write Playwright E2E tests
 9. `/api-test-agent` — write API tests
-10. `/bug-reporter` — report bugs found
+10. `/bug-report-agent` — report bugs found
 11. `/retest-agent` — verify bug fixes & release gate
 
 ## Running Tests

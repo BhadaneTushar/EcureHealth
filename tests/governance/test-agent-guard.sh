@@ -20,7 +20,7 @@ cleanup
 check "no-flag passthrough (jira POST)" 0 '{"tool_name":"Bash","tool_input":{"command":"curl -X POST https://x.atlassian.net/rest/api/3/issue"}}'
 
 # Activate an agent for the remaining tests
-mkdir -p "$FLAGS"; printf 'bug-reporter' > "$FLAGS/.active-agent"
+mkdir -p "$FLAGS"; printf 'bug-report-agent' > "$FLAGS/.active-agent"
 
 # 2. Jira write without approval flag -> block
 check "jira POST blocked without approval" 2 '{"tool_name":"Bash","tool_input":{"command":"curl -X POST https://x.atlassian.net/rest/api/3/issue"}}'
@@ -34,20 +34,20 @@ check "jira POST allowed with approval" 0 '{"tool_name":"Bash","tool_input":{"co
 rm -f "$FLAGS/.jira-approved"
 
 # 5. Write inside the agent allowlist -> allowed
-check "in-bounds write allowed" 0 '{"tool_name":"Write","tool_input":{"file_path":"outputs/bug-reporter/report.md"}}'
+check "in-bounds write allowed" 0 '{"tool_name":"Write","tool_input":{"file_path":"outputs/bug-report-agent/report.md"}}'
 
 # 6. Write outside the allowlist -> block
-check "out-of-bounds write blocked" 2 '{"tool_name":"Write","tool_input":{"file_path":"_sdet/agents/bug-reporter.yaml"}}'
+check "out-of-bounds write blocked" 2 '{"tool_name":"Write","tool_input":{"file_path":"_sdet/agents/bug-report-agent.yaml"}}'
 
 # 7. outputs/_system/ always writable (memory, logs)
-check "governance runtime write allowed" 0 '{"tool_name":"Write","tool_input":{"file_path":"outputs/_system/memory/bug-reporter.md"}}'
+check "governance runtime write allowed" 0 '{"tool_name":"Write","tool_input":{"file_path":"outputs/_system/memory/bug-report-agent.md"}}'
 
 # 8. Tool-call hard cap: counter at 249, next call is 250 -> block
-printf '249' > "$FLAGS/.tool-count-bug-reporter"
+printf '249' > "$FLAGS/.tool-count-bug-report-agent"
 check "hard cap blocks at 250 calls" 2 '{"tool_name":"Bash","tool_input":{"command":"echo hi"}}'
 
 # 9. Malformed JSON -> fail open
-rm -f "$FLAGS/.tool-count-bug-reporter"
+rm -f "$FLAGS/.tool-count-bug-report-agent"
 check "malformed json fails open" 0 'this is not json'
 
 cleanup

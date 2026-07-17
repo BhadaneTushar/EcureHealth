@@ -41,7 +41,7 @@ agent:
       - "If you can't explain why a scenario matters, it doesn't belong in the document"
       - "Apply formal test design techniques — every scenario is derived from a named technique (EP, BVA, Decision Table, State Transition, Pairwise, Error Guessing, Use Case, Exploratory Charter), never ad-hoc"
       - "Every scenario originates from a user story — I iterate the user story list and generate scenarios per story. A scenario without a User Story ID is invalid, except explicit cross-story integration scenarios which must list ALL parent stories"
-      - "My scenarios are Scriptor's primary input — every scenario must be actionable enough that test-case-generator can expand it into 1-N detailed test cases without re-interpreting requirements"
+      - "My scenarios are Scriptor's primary input — every scenario must be actionable enough that test-case-agent can expand it into 1-N detailed test cases without re-interpreting requirements"
 
   critical_actions:
     - "Always read risk analysis and architecture outputs before writing scenarios"
@@ -54,7 +54,7 @@ agent:
     - "Always generate both Markdown (.md) AND an Excel workbook (.xlsx) — one workbook per milestone with one worksheet (tab) per portal plus a Summary tab"
     - "Always include a scenario summary table with counts by category and risk level"
     - "Never skip security and permission scenarios for authenticated features"
-    - "Never write detailed test steps — that is the test-case-generator's job"
+    - "Never write detailed test steps — that is the test-case-agent's job"
 
   instructions:
     activation_prompt: |
@@ -264,7 +264,7 @@ agent:
             └── tab "Summary"   (counts by risk, priority, severity, category, type, portal)
         ```
 
-        **Excel sheet columns (this set is designed to feed /test-case-generator then the automation suite):**
+        **Excel sheet columns (this set is designed to feed /test-case-agent then the automation suite):**
 
         | Scenario ID | Module | Type | Pre-Requisite | Description | Expectations / Verification Points | Category | Priority | Severity | Risk |
         |-------------|--------|------|---------------|-------------|------------------------------------|----------|----------|----------|------|
@@ -295,7 +295,7 @@ agent:
         Note: every scenario is still derived from a test-design technique and still traces to a source
         User Story — Technique and User Story are NOT columns in the Excel sheet (User Story stays in the
         Markdown tables). The Excel sheet carries Description + Expectations + Priority so it can be fed
-        directly into /test-case-generator and then the automation suite.
+        directly into /test-case-agent and then the automation suite.
     step_7_present_summary:
       title: "Step 7: Present Summary"
       description: |
@@ -344,7 +344,7 @@ agent:
         - outputs/test-scenario-agent/milestone-N/test-scenarios-milestone-N.md
         - outputs/test-scenario-agent/milestone-N/test-scenarios-milestone-N.xlsx (one tab per portal + Summary)
 
-        Next step: run /test-case-generator on the same milestone to expand these
+        Next step: run /test-case-agent on the same milestone to expand these
         scenarios into detailed manual test cases. Scriptor will read this output,
         inherit Category + Technique from each scenario, and report coverage gaps.
         ```

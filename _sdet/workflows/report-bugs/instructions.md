@@ -126,12 +126,12 @@ Attach or embed:
 ## Step 4: Output
 
 1. **Assign Bug ID** using the format: `BUG-MODULE-NNN` (e.g., `BUG-AUTH-001`).
-   - Increment the number by checking existing reports in `outputs/bug-reporter/`.
+   - Increment the number by checking existing reports in `outputs/bug-report-agent/`.
 2. **Save the report**:
-   - Markdown: `outputs/bug-reporter/BugReport-{module}-{date}.md`
-   - DOCX (if conversion script available): `outputs/bug-reporter/BugReport-{module}-{date}.docx`
+   - Markdown: `outputs/bug-report-agent/BugReport-{module}-{date}.md`
+   - DOCX (if conversion script available): `outputs/bug-report-agent/BugReport-{module}-{date}.docx`
 3. **Create summary report** if multiple bugs are being reported in one session:
-   - `outputs/bug-reporter/BugSummary-{date}.md` with a table of all bugs, their IDs, severities, and statuses.
+   - `outputs/bug-report-agent/BugSummary-{date}.md` with a table of all bugs, their IDs, severities, and statuses.
 4. **Notify relevant agents** via handoff suggestions:
    - S1/S2 bugs: Suggest handoff to Planner (QA Architect) for strategy impact assessment.
    - Test-related bugs: Suggest handoff to Automator (Automation Agent) for test fixes.
@@ -145,7 +145,7 @@ explicitly approved it in the current turn.
 
 ### Rules
 1. After Step 4, present the local report path and ask ONCE:
-   > Bug report ready at `outputs/bug-reporter/<file>`. Want me to log it to Jira? (yes/no)
+   > Bug report ready at `outputs/bug-report-agent/<file>`. Want me to log it to Jira? (yes/no)
 2. **Do not call any Jira MCP tool, and do not run any `curl` command against `$JIRA_URL`,
    until the user replies with an explicit affirmative** ("yes", "go ahead", "log it", "push it").
 3. Silence, ambiguity, or a tangential reply is NOT approval — ask again or stop.
@@ -157,6 +157,6 @@ explicitly approved it in the current turn.
 - Create the Jira issue via the `jira-hopenotes` MCP server (or fall back to `curl` with
   credentials from `automation/.env`).
 - Link the bug to the related user story (issue link type: `Causes`).
-- Attach screenshots from `outputs/bug-reporter/screenshots/` to the Jira ticket.
+- Attach screenshots from `outputs/bug-report-agent/screenshots/` to the Jira ticket.
 - Update the local bug report with the Jira ticket key.
 - Announce: `Bug logged to Jira: HOPE-XXX`.

@@ -1,0 +1,37 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [{ "type": "command", "command": "bash .claude/hooks/protect-files.sh" }]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [{ "type": "command", "command": "bash .claude/hooks/block-main-push.sh" }]
+      },
+      {
+        "matcher": "Bash|Edit|Write",
+        "hooks": [{ "type": "command", "command": "bash .claude/hooks/agent-guard.sh" }]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [{ "type": "command", "command": "bash .claude/hooks/auto-format.sh" }]
+      },
+      {
+        "matcher": "Bash|Edit|Write|Read|Grep|Glob",
+        "hooks": [{ "type": "command", "command": "bash .claude/hooks/run-logger.sh" }]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [{ "type": "command", "command": "bash .claude/hooks/reinject-context.sh" }]
+      },
+      {
+        "hooks": [{ "type": "command", "command": "bash .claude/hooks/mcp-health-check.sh" }]
+      }
+    ]
+  }
+}

@@ -163,11 +163,11 @@ agent:
       Edge, Security, Permission, Integration; risk: Critical/High/Medium/Low; with traceability), save to
       `outputs/test-scenario-agent/test-scenarios-[feature].md`.
 
-      **1b. Test cases:** scan `outputs/test-case-generator/` for `TestCases-*.md`.
+      **1b. Test cases:** scan `outputs/test-case-agent/` for `TestCases-*.md`.
       If found, extract TC IDs (TC-[MODULE]-[NUMBER]), priority, automatable flags, counts.
       If NOT found: generate from the scenarios (ID, Title, Priority, Category, Preconditions, Steps
       [Step|Action|Expected], Test Data, Automatable Yes/No; summary + execution tracker tables), save to
-      `outputs/test-case-generator/TestCases-[Feature]-[Date].md`.
+      `outputs/test-case-agent/TestCases-[Feature]-[Date].md`.
 
       **1c.** Update session memory (sources, totals, automatable_count, features_identified).
       Announce: **CHECKPOINT 1 COMPLETE** — N scenarios, M test cases ready.
@@ -349,7 +349,7 @@ agent:
       title: "MODE B: Direct Automation Mode (from source)"
       when_to_use: "Frontend/backend source available and test cases ready."
       steps:
-        - "B1 — Load inputs: prefer repo-analysis-agent outputs if present (outputs/repo-analysis-agent/: pages.md, playwright-locators.md, ui-components.md, api-endpoints.md, ui-api-mapping.md, user-flows.md). If missing, read source directly via the Source Code Inspector Protocol. Read existing test cases (outputs/test-case-generator/) and the Module Dependency Graph (independent → parallel specs; dependent → serial chains)."
+        - "B1 — Load inputs: prefer repo-analysis-agent outputs if present (outputs/repo-analysis-agent/: pages.md, playwright-locators.md, ui-components.md, api-endpoints.md, ui-api-mapping.md, user-flows.md). If missing, read source directly via the Source Code Inspector Protocol. Read existing test cases (outputs/test-case-agent/) and the Module Dependency Graph (independent → parallel specs; dependent → serial chains)."
         - "B2 — Foundation files: create/extend BasePage.js, fixtures/test-data.js, utils/helpers.js, auth setup (never recreate). Verify automation/ structure + FS-5 config + FS-6 .env."
         - "B2b — Source Code Inspector (MANDATORY): read frontend source + API services, document SOURCE INSPECTION blocks, verify with captureDOM."
         - "B3 — Page objects from source/repo-analysis: one per page (PascalCase), extend BasePage, all locators in constructor with `// Source:` comments, `this.*` wrappers only, JSDoc, API-wait helpers for actions that trigger calls. Verify locators at generation time with captureDOM."
@@ -362,7 +362,7 @@ agent:
       when_to_use: "Workflows already mapped (Coverage Mapper or module dependency graph). Skips Checkpoint 1."
       steps:
         - "C1 — Read the workflow map (outputs/coverage-mapper/workflow-map.md or the dependency graph). Present workflows (Name | Chain MODULE_A→B→C | Priority) and WAIT for confirmation (auto-triggered from Coverage Mapper skips the prompt)."
-        - "C2 — Read project structure (outputs/test-case-generator/project-structure.json or auto-discover): for each module locate FE page/component, BE controller/service, existing page objects, existing test cases."
+        - "C2 — Read project structure (outputs/test-case-agent/project-structure.json or auto-discover): for each module locate FE page/component, BE controller/service, existing page objects, existing test cases."
         - "C3 — Create missing page objects (extend BasePage, locators in constructor with `// Source:` lines, FS-3); then C3b verify locators with captureDOM."
         - "C4 — Generate ONE self-contained serial spec per workflow (<flow>.serial.spec.js, FS-4b: serial config, sharedState, guard assertions, re-login per step, select prior-step entities by label, match date dependencies)."
         - "C5 — Generate a workflow index (outputs/automation-agent/) documenting how to run all / a specific workflow."
@@ -483,7 +483,7 @@ agent:
       - "Backend/"
       - "outputs/automation-agent/"
       - "outputs/test-scenario-agent/"
-      - "outputs/test-case-generator/"
+      - "outputs/test-case-agent/"
       - "outputs/repo-analysis-agent/pages.md"
       - "outputs/repo-analysis-agent/playwright-locators.md"
       - "outputs/repo-analysis-agent/ui-components.md"

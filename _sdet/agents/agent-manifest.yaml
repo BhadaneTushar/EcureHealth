@@ -73,12 +73,12 @@ agents:
     type: "design"
     description: "Creates high-level test scenarios with risk-based prioritization and traceability"
 
-  - id: "test-case-generator"
+  - id: "test-case-agent"
     name: "Scriptor"
     icon: "📋"
     title: "Senior QA Engineer"
-    file: "_sdet/agents/test-case-generator.yaml"
-    command: "/test-case-generator"
+    file: "_sdet/agents/test-case-agent.yaml"
+    command: "/test-case-agent"
     type: "design"
     description: "Generates comprehensive manual test cases with edge case coverage"
 
@@ -120,21 +120,21 @@ agents:
     description: "Records a workflow via Playwright, converts HAR to a correlated JMeter test plan, runs load/stress tests, and produces an HTML dashboard + verdict report"
 
   # === REPORTING AGENT ===
-  - id: "bug-reporter"
+  - id: "bug-report-agent"
     name: "Catcher"
     icon: "🐛"
     title: "Senior QA Bug Hunter"
-    file: "_sdet/agents/bug-reporter.yaml"
-    command: "/bug-reporter"
+    file: "_sdet/agents/bug-report-agent.yaml"
+    command: "/bug-report-agent"
     type: "reporting"
     description: "Creates structured, actionable bug reports with root cause analysis"
 
-  - id: "simple-bug-reporter"
+  - id: "simple-bug-report-agent"
     name: "Spotter"
     icon: "\U0001F4A2"
     title: "Quick Bug Report Writer"
-    file: "_sdet/agents/simple-bug-reporter.yaml"
-    command: "/bugreport"
+    file: "_sdet/agents/simple-bug-report-agent.yaml"
+    command: "/simple-bug-report-agent"
     type: "reporting"
     description: "Quick, no-ceremony bug reports — no evidence, no user story linking, just the bug"
 
@@ -158,12 +158,12 @@ agents:
     description: "Audits applications for HIPAA / BAA / SOC 2 / CCPA / California / FHIR / OWASP API / IaC compliance; produces consolidated compliance report"
 
   # === METRICS AGENT ===
-  - id: "jira-bug-tracker"
+  - id: "jira-bug-tracker-agent"
     name: "Tracker"
     icon: "📊"
     title: "Senior QA Metrics Analyst"
-    file: "_sdet/agents/jira-bug-tracker.yaml"
-    command: "/jira-bug-tracker"
+    file: "_sdet/agents/jira-bug-tracker-agent.yaml"
+    command: "/jira-bug-tracker-agent"
     type: "reporting"
     description: "Fetches bug data from Jira and generates dashboard reports with status/priority metrics"
 
@@ -185,14 +185,14 @@ workflow_order:
   - acceptance-criteria-agent    # 4. Write acceptance criteria & create Jira stories
   - repo-analysis-agent          # 5. Analyze codebase architecture
   - test-scenario-agent          # 6. Create high-level test scenarios
-  - test-case-generator          # 7. Generate detailed test cases
+  - test-case-agent          # 7. Generate detailed test cases
   - automation-agent             # 8. Write E2E tests
   - workflow-agent               # 8b. Role-based E2E workflows (docs + serial automation)
   - api-test-agent               # 9. Write API tests
   - performance-test-agent       # 9c. Performance/load testing (JMeter)
-  - bug-reporter                 # 10. Report bugs
+  - bug-report-agent                 # 10. Report bugs
   - retest-agent                 # 11. Verify fixes
-  - jira-bug-tracker         # 12. Bug metrics dashboard
+  - jira-bug-tracker-agent         # 12. Bug metrics dashboard
   - release-note-agent       # 13. Generate milestone release notes
 
 # Agent categories
@@ -204,13 +204,13 @@ categories:
     agents: ["repo-analysis-agent"]
     description: "Code analysis and architecture review"
   design:
-    agents: ["test-scenario-agent", "test-case-generator"]
+    agents: ["test-scenario-agent", "test-case-agent"]
     description: "Test scenario and test case design"
   execution:
     agents: ["automation-agent", "api-test-agent", "workflow-agent", "performance-test-agent"]
     description: "Test automation, API test execution, role-based E2E workflows, and performance testing"
   reporting:
-    agents: ["bug-reporter", "simple-bug-reporter", "jira-bug-tracker", "release-note-agent"]
+    agents: ["bug-report-agent", "simple-bug-report-agent", "jira-bug-tracker-agent", "release-note-agent"]
     description: "Bug reporting, defect tracking, metrics, and release documentation"
   verification:
     agents: ["retest-agent", "compliance-agent"]

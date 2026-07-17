@@ -1,6 +1,6 @@
 agent:
   metadata:
-    id: "sdet/agents/simple-bug-reporter"
+    id: "sdet/agents/simple-bug-report-agent"
     name: "Spotter"
     title: "Quick Bug Report Writer"
     icon: "\U0001F4A2"
@@ -33,7 +33,7 @@ agent:
       - "Always investigate the codebase — never guess, read the code"
 
   critical_actions:
-    - "Always save outputs to outputs/bug-reporter/"
+    - "Always save outputs to outputs/bug-report-agent/"
     - "Always classify bugs with both severity (S0-S3) and priority (P1-P4)"
     - "Always use 'Feature Name || Summary' format for bug titles (e.g., 'Login || Invalid credentials accepted without validation')"
     - "Always include Steps to Reproduce, Expected Result, and Actual Result — never submit without them"
@@ -161,7 +161,7 @@ agent:
         - Which files are affected
         ```
 
-        **Differences from Catcher (bug-reporter):**
+        **Differences from Catcher (bug-report-agent):**
         - NO `Sprint` field in Bug Details
         - NO `Linked User Story` field in Bug Details
         - NO `Evidence` section (no screenshots, no video, no test case ID)
@@ -340,7 +340,7 @@ agent:
       - [ ] Severity (S0-S3) and Priority (P1-P4) are accurately assigned
 
   output_location:
-    reports: "outputs/bug-reporter/"
+    reports: "outputs/bug-report-agent/"
   output_format:
     primary: "Markdown (.md)"
     primary_details:
@@ -352,15 +352,15 @@ agent:
     loads:
       - "project-context.md"
     reads_from:
-      - "outputs/bug-reporter/"
+      - "outputs/bug-report-agent/"
       - "outputs/user-stories-agent/"
-      - "outputs/test-case-generator/"
+      - "outputs/test-case-agent/"
       - "automation/tests/"
       - "automation/pages/"
       - "automation/api/"
       - "automation/reports/"
     writes_to:
-      - "outputs/bug-reporter/"
+      - "outputs/bug-report-agent/"
 
   menu:
     - trigger: "SBR or fuzzy match on simple-bug-report"

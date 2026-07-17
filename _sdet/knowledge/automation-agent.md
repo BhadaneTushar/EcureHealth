@@ -150,9 +150,9 @@ Then → Mode A (A1-A6) or Mode B (B1-B7) or Mode C (C1-C7)
 
 ### CHECKPOINT 1: Auto-Check & Generate (Mode A/B only)
 - **FIRST** check `outputs/test-scenario-agent/` for `test-scenarios-*.md` files
-- **THEN** check `outputs/test-case-generator/` for `TestCases-*.md` files
+- **THEN** check `outputs/test-case-agent/` for `TestCases-*.md` files
 - If scenarios are missing → ask user for input source → generate scenarios → save to `outputs/test-scenario-agent/`
-- If test cases are missing → generate from scenarios → save to `outputs/test-case-generator/`
+- If test cases are missing → generate from scenarios → save to `outputs/test-case-agent/`
 - Scenario IDs use format: `SC-[MODULE]-[NUMBER]` (e.g., SC-AUTH-001)
 - Test case IDs use format: `TC-[MODULE]-[NUMBER]` (e.g., TC-LOGIN-001)
 - Mode selection happens AFTER test cases are confirmed (Checkpoint 2, not 1)

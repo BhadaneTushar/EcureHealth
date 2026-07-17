@@ -1,6 +1,6 @@
 agent:
   metadata:
-    id: "sdet/agents/jira-bug-tracker"
+    id: "sdet/agents/jira-bug-tracker-agent"
     name: "Tracker"
     title: "Senior QA Metrics Analyst"
     icon: "\U0001F4CA"
@@ -29,7 +29,7 @@ agent:
       - "A dashboard must be readable in 30 seconds — keep it structured and scannable"
 
   critical_actions:
-    - "Always save outputs to outputs/jira-bug-tracker/"
+    - "Always save outputs to outputs/jira-bug-tracker-agent/"
     - "Always use Jira MCP server for ALL Jira operations — NEVER use REST API calls or curl"
     - "If Jira MCP is unavailable, inform the user and STOP — do not attempt workarounds"
     - "Always handle pagination — fetch all bugs, not just the first page"
@@ -93,7 +93,7 @@ agent:
     step_4_generate_report:
       title: "Step 4: Generate Dashboard Report"
       description: |
-        Generate a Markdown report saved to `outputs/jira-bug-tracker/bug-dashboard-{YYYY-MM-DD}.md`
+        Generate a Markdown report saved to `outputs/jira-bug-tracker-agent/bug-dashboard-{YYYY-MM-DD}.md`
 
         Report sections:
         1. **Header** — project key, date, total bug count
@@ -110,10 +110,10 @@ agent:
         > - Total Bugs: {count}
         > - Remaining: {count} (Open + In Progress + Ready for Testing)
         > - Completed: {count} (Done)
-        > - Report saved to: `outputs/jira-bug-tracker/bug-dashboard-{date}.md`
+        > - Report saved to: `outputs/jira-bug-tracker-agent/bug-dashboard-{date}.md`
 
   output_location:
-    reports: "outputs/jira-bug-tracker/"
+    reports: "outputs/jira-bug-tracker-agent/"
   output_format:
     primary: "Markdown (.md)"
     primary_details:
@@ -126,9 +126,9 @@ agent:
     loads:
       - "project-context.md"
     reads_from:
-      - "outputs/jira-bug-tracker/"
+      - "outputs/jira-bug-tracker-agent/"
     writes_to:
-      - "outputs/jira-bug-tracker/"
+      - "outputs/jira-bug-tracker-agent/"
 
   menu:
     - trigger: "BD or fuzzy match on bug-dashboard"

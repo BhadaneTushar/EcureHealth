@@ -4,7 +4,7 @@
 
 Follow these steps in order to produce a complete, risk-prioritized test scenario document.
 
-**IMPORTANT**: Strategist designs scenarios at the STORY level — WHAT to test and WHY. Never write detailed test steps; that is the test-case-generator's job.
+**IMPORTANT**: Strategist designs scenarios at the STORY level — WHAT to test and WHY. Never write detailed test steps; that is the test-case-agent's job.
 
 ---
 

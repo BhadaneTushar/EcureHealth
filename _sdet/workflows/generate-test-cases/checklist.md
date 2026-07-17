@@ -46,8 +46,8 @@
 
 ## Output
 
-- [ ] XLSX file generated and saved to `outputs/test-case-generator/TestCases-{feature}-{date}.xlsx`
-- [ ] Markdown file generated and saved to `outputs/test-case-generator/TestCases-{feature}-{date}.md`
+- [ ] XLSX file generated and saved to `outputs/test-case-agent/TestCases-{feature}-{date}.xlsx`
+- [ ] Markdown file generated and saved to `outputs/test-case-agent/TestCases-{feature}-{date}.md`
 - [ ] Summary sheet included in XLSX with counts by priority and category
 - [ ] Output files are well-formatted and readable
 

@@ -164,7 +164,7 @@ Document any assumptions or ambiguities with `[ASSUMPTION]` tag. List all assump
 
 ## Step 5: Output
 
-Save all outputs to `outputs/test-case-generator/`.
+Save all outputs to `outputs/test-case-agent/`.
 
 ### 5.1 XLSX Output (Primary)
 Generate an Excel file using the `xlsx` npm package (SheetJS):

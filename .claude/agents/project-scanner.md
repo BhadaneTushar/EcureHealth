@@ -17,10 +17,10 @@ Scan each subdirectory in `outputs/` for files:
 - `outputs/srs-agent/` — SRS documents (Phase 3: Discovery)
 - `outputs/repo-analysis-agent/` — Repo analysis (Phase 4: Analysis)
 - `outputs/test-scenario-agent/` — Test scenarios (Phase 5: Design)
-- `outputs/test-case-generator/` — Test cases (Phase 6: Design)
+- `outputs/test-case-agent/` — Test cases (Phase 6: Design)
 - `outputs/automation-agent/` — Automation reports (Phase 7: Execution)
 - `outputs/api-test-agent/` — API test reports (Phase 8: Execution)
-- `outputs/bug-reporter/` — Bug reports (Phase 9: Reporting)
+- `outputs/bug-report-agent/` — Bug reports (Phase 9: Reporting)
 - `outputs/retest-agent/` — Retest results (Phase 10: Verification)
 
 ## 2. Check automation/ for framework state

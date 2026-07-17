@@ -20,10 +20,10 @@ Check each agent's output folder for existing files:
 | `outputs/srs-agent/` | Specifier (SRS) | Discovery |
 | `outputs/repo-analysis-agent/` | Scanner (Repo Analysis) | Analysis |
 | `outputs/test-scenario-agent/` | Strategist (Test Scenarios) | Design |
-| `outputs/test-case-generator/` | Scriptor (Test Cases) | Design |
+| `outputs/test-case-agent/` | Scriptor (Test Cases) | Design |
 | `outputs/automation-agent/` | Automator (E2E Tests) | Execution |
 | `outputs/api-test-agent/` | Requester (API Tests) | Execution |
-| `outputs/bug-reporter/` | Catcher (Bug Reports) | Reporting |
+| `outputs/bug-report-agent/` | Catcher (Bug Reports) | Reporting |
 | `outputs/retest-agent/` | Gatekeeper (Retest) | Verification |
 
 For each folder:

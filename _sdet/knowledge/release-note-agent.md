@@ -18,8 +18,8 @@ the Jira Bug Tracker agent output, and exports both Markdown and Word (.docx) fo
 | Scope & features per portal | User input | — |
 | Test types | Template defaults | User override |
 | Test summary (pass/fail counts) | User input | — |
-| Bug severity counts | `outputs/jira-bug-tracker/bug-dashboard-*.md` | Ask user to run `/jira-bug-tracker` first |
-| Known issues | `outputs/jira-bug-tracker/bug-dashboard-*.md` | Ask user |
+| Bug severity counts | `outputs/jira-bug-tracker-agent/bug-dashboard-*.md` | Ask user to run `/jira-bug-tracker-agent` first |
+| Known issues | `outputs/jira-bug-tracker-agent/bug-dashboard-*.md` | Ask user |
 | Release checklist | User Y/N answers | — |
 
 ## Bug Data Mapping

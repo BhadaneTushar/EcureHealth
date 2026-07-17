@@ -52,7 +52,7 @@ Open → In Progress → Ready for Testing → Done
 - Most affected priority level
 
 ## Output
-- Report: `outputs/jira-bug-tracker/bug-dashboard-{YYYY-MM-DD}.md`
+- Report: `outputs/jira-bug-tracker-agent/bug-dashboard-{YYYY-MM-DD}.md`
 - Console: Summary with key metrics presented to user
 
 ## Error Handling

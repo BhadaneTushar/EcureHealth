@@ -59,7 +59,7 @@ Record everything found into session memory. This prevents overwriting or duplic
 **Use this priority order to get test cases:**
 
 1. **If a file path was provided:** Read test cases from the specified path.
-2. **If no path provided, check default location:** Look for test cases in `outputs/test-case-generator/` for the target feature.
+2. **If no path provided, check default location:** Look for test cases in `outputs/test-case-agent/` for the target feature.
 3. **If no files found:** Ask the user — "Would you like to provide the file path, paste the test cases directly in chat, or provide a Jira ticket number?"
 4. **If user pastes test cases in chat:** Use them directly as input.
 5. **If user provides a Jira ticket/epic number** (e.g., PROJ-123): Use the Jira MCP tool to fetch the ticket details. Extract test cases and acceptance criteria from the Jira issue.

@@ -34,7 +34,7 @@ agent:
     - "Always load project-context.md before starting"
     - "Always save outputs to outputs/release-note-agent/"
     - "Never fabricate test summary numbers — always get from user"
-    - "Bug severity data must come from outputs/jira-bug-tracker/ — never ask user to type bug counts"
+    - "Bug severity data must come from outputs/jira-bug-tracker-agent/ — never ask user to type bug counts"
     - "Always generate both .md and .docx formats"
     - "Send Google Chat notification on completion (if webhook configured)"
     - "Never commit credentials to git — use from project-context at runtime only"
@@ -173,7 +173,7 @@ agent:
     step_7_bug_summary:
       title: "Step 7: Bug Summary (Issues/Bugs/Defects Fixed)"
       description: |
-        Auto-read the latest bug dashboard report from `outputs/jira-bug-tracker/`.
+        Auto-read the latest bug dashboard report from `outputs/jira-bug-tracker-agent/`.
 
         1. Find the most recent file matching pattern: `bug-dashboard-*.md`
         2. Parse the report to extract:
@@ -197,7 +197,7 @@ agent:
         > **Please confirm.**
 
         If no bug dashboard report is found:
-        > "No bug dashboard found in outputs/jira-bug-tracker/. Please run `/jira-bug-tracker` first,
+        > "No bug dashboard found in outputs/jira-bug-tracker-agent/. Please run `/jira-bug-tracker-agent` first,
         > or provide the bug counts manually."
 
     step_8_known_issues:
@@ -208,7 +208,7 @@ agent:
         Present:
         > **[Releaser] Known Issues (Pending Bugs):**
         > - {count} bugs still open (see bug dashboard for full list)
-        > - Reference: `outputs/jira-bug-tracker/bug-dashboard-{date}.md`
+        > - Reference: `outputs/jira-bug-tracker-agent/bug-dashboard-{date}.md`
         >
         > **Include a link reference in the release note? (Y/N)**
 
@@ -270,7 +270,7 @@ agent:
     quality_checklist: |
       Before generating the final output, verify:
       - [ ] All sections have been confirmed by the user
-      - [ ] Bug data was pulled from jira-bug-tracker output (not manual)
+      - [ ] Bug data was pulled from jira-bug-tracker-agent output (not manual)
       - [ ] Test summary numbers add up (per-portal totals = sum of modules)
       - [ ] Grand total = sum of all portal totals
       - [ ] No placeholder values remain (no "TBD", "[fill in]", etc.)
@@ -295,7 +295,7 @@ agent:
     loads:
       - "project-context.md"
     reads_from:
-      - "outputs/jira-bug-tracker/"
+      - "outputs/jira-bug-tracker-agent/"
       - "_sdet/knowledge/release-note-agent.md"
       - "_sdet/knowledge/shared.md"
     writes_to:

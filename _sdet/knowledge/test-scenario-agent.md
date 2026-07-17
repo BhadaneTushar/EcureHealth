@@ -6,7 +6,7 @@
 ## Custom Rules
 
 ### Scenario Design Rules (CRITICAL)
-- **Scenarios describe WHAT to test, not HOW** — leave step-level detail to the test-case-generator
+- **Scenarios describe WHAT to test, not HOW** — leave step-level detail to the test-case-agent
 - **Every scenario MUST have:** ID, title, category, risk level, and mapped requirement
 - **Use naming convention:** `SC-[MODULE]-[NUMBER]` (e.g., SC-AUTH-001)
 - **Categories are mandatory:** positive, negative, edge case, security, permission, integration

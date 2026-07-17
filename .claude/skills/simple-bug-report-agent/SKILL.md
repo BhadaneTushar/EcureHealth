@@ -1,5 +1,5 @@
 ---
-name: bugreport
+name: simple-bug-report-agent
 description: Quick bug report writer — minimal analysis, maximum output. Writes and optionally files to Jira.
 argument-hint: "[bug description or issue observed]"
 ---
@@ -25,7 +25,7 @@ Write the report with these sections:
 2. If the user provides a screenshot or description, that's enough — don't ask for more context before writing.
 3. After writing the report, ask: "File this to Jira? If yes, which project key? (default: HOPE)"
 4. If filing to Jira, use the Jira CLI or MCP. If MCP fails, fall back to `curl` with Jira REST API immediately.
-5. Save the report to `outputs/bug-reporter/` as a markdown file.
+5. Save the report to `outputs/bug-report-agent/` as a markdown file.
 
 ## User Input
 $ARGUMENTS

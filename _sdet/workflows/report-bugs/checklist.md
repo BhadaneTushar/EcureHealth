@@ -29,7 +29,7 @@
 
 ### Output
 - [ ] Bug ID follows BUG-MODULE-NNN format
-- [ ] Output saved to outputs/bug-reporter/
+- [ ] Output saved to outputs/bug-report-agent/
 
 ### Jira Logging (OPT-IN — DO NOT DEFAULT TO YES)
 - [ ] Local bug report presented to user before ANY Jira action

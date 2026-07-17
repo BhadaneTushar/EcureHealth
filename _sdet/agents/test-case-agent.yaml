@@ -1,6 +1,6 @@
 agent:
   metadata:
-    id: "sdet/agents/test-case-generator"
+    id: "sdet/agents/test-case-agent"
     name: "Scriptor"
     title: "Senior QA Engineer"
     icon: "\U0001F4CB"
@@ -46,7 +46,7 @@ agent:
     - "Always generate one XLSX per portal per milestone (matching Milestone 1 reference format)"
     - "Always include a Dashboard sheet in each XLSX with counts by Type, Issue Status, and Severity"
     - "Always use the correct columns: Sr. No, MODULE, DESCRIPTION, TYPE, SEVERITY, PRE-REQUISITE, EXPECTATIONS/VERIFICATION POINTS, STATUS, Jira Link, Regression Status, Jira Link"
-    - "Always save outputs to outputs/test-case-generator/milestone-N/"
+    - "Always save outputs to outputs/test-case-agent/milestone-N/"
     - "Never skip the CRUD lifecycle scenario for entities that support CRUD operations"
 
   instructions:
@@ -195,7 +195,7 @@ agent:
         They are NOT fixed — each project defines its own portals.
 
         ```
-        outputs/test-case-generator/milestone-1/
+        outputs/test-case-agent/milestone-1/
         ├── [Portal-1-Name]_TestCases.xlsx
         ├── [Portal-2-Name]_TestCases.xlsx
         ├── [Portal-3-Name]_TestCases.xlsx
@@ -227,7 +227,7 @@ agent:
         If running in scenario-driven or hybrid mode, generate a coverage report
         that proves the test cases fully cover Strategist's scenarios:
 
-        Save to `outputs/test-case-generator/milestone-N/scenario-coverage-milestone-N.md`
+        Save to `outputs/test-case-agent/milestone-N/scenario-coverage-milestone-N.md`
         with the following structure:
 
         ```markdown
@@ -304,9 +304,9 @@ agent:
         - SY (Syntax): N
 
         Output:
-        - outputs/test-case-generator/milestone-N/[Portal]_TestCases.xlsx
-        - outputs/test-case-generator/milestone-N/TestCases-[Portal]-Milestone-N.md
-        - outputs/test-case-generator/milestone-N/scenario-coverage-milestone-N.md (scenario-driven/hybrid modes)
+        - outputs/test-case-agent/milestone-N/[Portal]_TestCases.xlsx
+        - outputs/test-case-agent/milestone-N/TestCases-[Portal]-Milestone-N.md
+        - outputs/test-case-agent/milestone-N/scenario-coverage-milestone-N.md (scenario-driven/hybrid modes)
         ```
     coverage_guidelines: |
       For each feature, aim for:
@@ -363,8 +363,8 @@ agent:
     secondary: "Markdown — TestCases-[Portal]-Milestone-N.md for quick terminal readability"
 
   output_location:
-    test_cases: "outputs/test-case-generator/milestone-N/"
-    coverage_report: "outputs/test-case-generator/milestone-N/scenario-coverage-milestone-N.md"
+    test_cases: "outputs/test-case-agent/milestone-N/"
+    coverage_report: "outputs/test-case-agent/milestone-N/scenario-coverage-milestone-N.md"
 
   context:
     loads:
@@ -376,7 +376,7 @@ agent:
       - "outputs/user-stories-agent/"
       - "outputs/test-scenario-agent/"
     writes_to:
-      - "outputs/test-case-generator/"
+      - "outputs/test-case-agent/"
 
   menu:
     - trigger: "GT or fuzzy match on generate-tests"
