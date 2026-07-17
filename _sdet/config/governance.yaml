@@ -59,10 +59,11 @@ governance:
     playwright_runs_max: 5 # instructional
     jira_api_calls_max: 10 # instructional
     retries_per_step_max: 2 # instructional
+    active_flag_max_age_minutes: 240 # agent-guard ignores a .active-agent flag older than this (stale-run protection)
     on_breach: 'Halt, report consumed budget and remaining work, ask the user how to proceed.'
 
   flags:
     dir: 'outputs/_system/flags'
-    active_agent: '.active-agent' # contains the agent id; written on activation, deleted at run end
+    active_agent: '.active-agent' # contains the agent id; written on activation, deleted at run end; ignored by hooks when older than active_flag_max_age_minutes
     jira_approved: '.jira-approved' # create ONLY after explicit user approval in the current turn; hook rejects flags older than 60 minutes; delete at run end
     tool_counter: '.tool-count-<agent-id>' # reset to 0 on activation
