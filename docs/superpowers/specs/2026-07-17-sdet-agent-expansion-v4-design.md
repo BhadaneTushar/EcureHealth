@@ -1,4 +1,4 @@
-# SDET Agent System v4.0 — 79-Agent Expansion Design
+# SDET Agent System v4.0 — 76-Agent Expansion Design
 
 **Date:** 2026-07-17
 **Status:** Approved by Tushar (design review 2026-07-17)
@@ -6,7 +6,7 @@
 
 ## 1. Goal
 
-Expand the SDET multi-agent QA system from 18 agents to **79 standalone agents** (61 new), reorganized under a 6-category taxonomy. Every agent is a full standalone agent at parity with the existing 18 — no aliases, no thin wrappers.
+Expand the SDET multi-agent QA system from 18 agents to **76 standalone agents** (58 new), reorganized under a 6-category taxonomy. Every agent is a full standalone agent at parity with the existing 18 — no aliases, no thin wrappers.
 
 ## 2. Taxonomy (manifest `type` values)
 
@@ -19,21 +19,22 @@ Expand the SDET multi-agent QA system from 18 agents to **79 standalone agents**
 | Quality & Compliance      | `quality-compliance`       | 🛡    |
 | DevOps & CI/CD            | `devops-cicd`              | ☁    |
 
-Existing 18 agents keep their YAML content but are re-tagged to these categories. Manifest version bumps to **4.0.0**, `total_agents: 79`.
+Existing 18 agents keep their YAML content but are re-tagged to these categories. Manifest version bumps to **4.0.0**, `total_agents: 76`.
 
-## 3. Per-agent deliverables (× 61 new)
+## 3. Per-agent deliverables (× 58 new)
 
 Each new agent ships the same artifact set as the existing 18:
 
 1. `_sdet/agents/<name>.yaml` — persona (unique codename, icon, title), activation flow (load `project-context.md`, load knowledge file), command menu, detailed workflow steps, Google Chat notification convention (skip silently if no webhook), output conventions to `outputs/<agent-name>/`.
 2. `_sdet/knowledge/<name>.md` — 60–150 lines of real domain content (checklists, technique references, format specs). No placeholder text.
 3. `.claude/skills/<name>/SKILL.md` — slash command that loads the agent definition and adopts the persona.
-4. Entry in `_sdet/agents/agent-manifest.yaml`.
-5. Entry in `_sdet/skills/skill-manifest.yaml`.
+4. `.claude/commands/<name>.md` — plain command wrapper mirroring the SKILL body.
+5. Entry in `_sdet/agents/agent-manifest.yaml`.
+6. Entry in `_sdet/skills/skill-manifest.yaml`.
 
 Updated once centrally at the end: root `CLAUDE.md`, `_sdet/config/sdet-config.yaml`.
 
-## 4. Full roster (79 agents)
+## 4. Full roster (76 agents)
 
 Existing agents marked ✔.
 
@@ -75,7 +76,7 @@ Existing agents marked ✔.
 | /decision-table-agent   | Tabulator   | decision table technique                                                                                            |
 | /state-transition-agent | Switcher    | state transition technique                                                                                          |
 
-### 🤖 Test Automation (20)
+### 🤖 Test Automation (17)
 
 | Command                    | Codename   | Notes                                                                                                         |
 | -------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------- |
@@ -86,9 +87,6 @@ Existing agents marked ✔.
 | /swagger-agent             | Curator    | OpenAPI/Swagger spec-driven test generation & spec linting                                                    |
 | /postman-agent             | Courier    | Postman collection authoring/conversion                                                                       |
 | /playwright-agent          | Stagehand  | Playwright _framework specialist_: config, fixtures, flaky-test debugging, upgrades — distinct from Automator |
-| /selenium-agent            | Gridmaster | Selenium WebDriver/Grid automation                                                                            |
-| /cypress-agent             | Runner     | Cypress automation                                                                                            |
-| /mobile-automation-agent   | Mobilizer  | Appium/mobile automation                                                                                      |
 | /visual-testing-agent      | Pixel      | visual regression testing                                                                                     |
 | /jmeter-agent              | Meter      | JMeter test plan specialist                                                                                   |
 | /k6-agent                  | Surge      | k6 scripting specialist                                                                                       |
