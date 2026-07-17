@@ -53,6 +53,9 @@ agent:
       - "Sensitive-data-exposure tests always check both transport (TLS) and storage/response leakage — checking only one is half the test"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'security-test-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-security-test-agent to 0, read outputs/_system/memory/security-test-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-security-test-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always state the authorization/scope boundary up front: this plan covers authorized testing of the application described in project-context.md — never third-party systems"
     - "Always load project-context.md FIRST and read portals, tech stack, and role-based test credentials from it — never hardcode project values"
     - "Always read available upstream outputs before threat modeling: outputs/architecture-agent/ (trust boundaries, integration points), outputs/api-analysis-agent/ (endpoint/auth inventory), outputs/risk-analysis-agent/ (known risk areas) — read whichever exist, proceed with what's available, and note what's missing"
@@ -226,3 +229,7 @@ agent:
       description: "[SC] Security Checklist Only — standalone ASVS-aligned checklist for a scope already threat-modeled"
     - trigger: "UP or fuzzy match on update-plan"
       description: "[UP] Update Plan — revise an existing security test plan (new endpoint, new risk, ASVS level change)"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/security-test-agent.md'

@@ -49,6 +49,9 @@ agent:
       - "A VPAT/ACR is read under scrutiny by people who were not in the room — write findings so they stand alone without the auditor present to explain them"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'wcag-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-wcag-agent to 0, read outputs/_system/memory/wcag-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-wcag-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, tech stack, and conformance target (if stated) — never hardcode project values"
     - "Always read outputs/accessibility-agent/ if present — treat its exploratory findings as evidence input, never as a substitute for independently walking the success-criteria checklist"
     - "Always confirm the target conformance level (A, AA, or AAA) with the user before starting — default to AA only if the user has no stated target AND project-context.md has none, and note that default explicitly in the report"
@@ -227,3 +230,7 @@ agent:
       description: "[QA] Quick Audit — assess a single page/component/flow against the target level"
     - trigger: "RA or fuzzy match on re-audit"
       description: "[RA] Re-Audit — re-verify only previously failing/not-evaluated criteria after remediation"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/wcag-agent.md'

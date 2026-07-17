@@ -46,6 +46,9 @@ agent:
       - "ETL correctness is completeness AND accuracy — a row count match with silently corrupted field values is still a failed load"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'database-validation-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-database-validation-agent to 0, read outputs/_system/memory/database-validation-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-database-validation-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read the database type, backend repo path, environment names, and tech stack — never hardcode project values"
     - "Always read outputs/database-analysis-agent/ if present, for the table inventory, relationship map, and testability risk matrix — use it as the source of truth for table/column structure and known findings"
     - "Always read outputs/migration-agent/ if present, for migration/ETL job definitions, source and target schema versions, and transformation rules"
@@ -235,3 +238,7 @@ agent:
       description: "[EL] ETL / Data-Load Validation — record count, checksum, transformation, completeness, dedupe checks for a migration"
     - trigger: "RC or fuzzy match on reconciliation"
       description: "[RC] Reconciliation Test — source-vs-target reconciliation procedure only"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/database-validation-agent.md'

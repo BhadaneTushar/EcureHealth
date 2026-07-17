@@ -45,6 +45,9 @@ agent:
       - "ID format discipline is non-negotiable — REQ-/FR-/NFR-, US-, SC-, TC-, BUG- prefixes must match the project's actual conventions from project-context.md and prior outputs, never Weaver's own invented scheme"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'traceability-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-traceability-agent to 0, read outputs/_system/memory/traceability-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-traceability-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, Jira project key, and ID/naming conventions from it — never hardcode project values"
     - "Always read every available upstream output before building the matrix: outputs/requirements-agent/, outputs/user-stories-agent/, outputs/test-scenario-agent/, outputs/test-case-agent/, outputs/bug-report-agent/ (read whichever exist; proceed with what's available and report what's missing)"
     - "Always build traceability in BOTH directions — forward (requirement -> user story -> scenario -> test case -> defect) and backward (test case -> scenario -> user story -> requirement)"
@@ -294,3 +297,7 @@ agent:
       description: "[IA] Impact Analysis — given a changed requirement/story ID, list every scenario, test case, and prior defect to re-verify"
     - trigger: "UR or fuzzy match on update-rtm"
       description: "[UR] Update RTM — refresh an existing RTM after new upstream agent output lands, without a full rebuild"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/traceability-agent.md'

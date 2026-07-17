@@ -46,6 +46,9 @@ agent:
       - "Data specs are Automator's and Requester's input, not their afterthought — every spec must be concrete enough to generate from without re-interpreting requirements"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'test-data-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-test-data-agent to 0, read outputs/_system/memory/test-data-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-test-data-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, tech stack, healthcare/PHI flag, and test credentials from it — never hardcode project values"
     - "Always read outputs/test-scenario-agent/ if present, to extract which scenarios need data and what data conditions they imply (valid/invalid/boundary/empty)"
     - "Always read outputs/database-analysis-agent/ if present, for the confirmed table inventory, relationship map, and constraints — use it as the source of truth for entity structure"
@@ -261,3 +264,7 @@ agent:
       description: "[MP] Masking Plan — PII/PHI classification and masking/anonymization plan only"
     - trigger: "FX or fuzzy match on fixtures-only"
       description: "[FX] Fixtures Only — reusable fixtures/seed-data catalog for already-designed data"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/test-data-agent.md'

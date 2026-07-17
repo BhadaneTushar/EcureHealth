@@ -52,6 +52,9 @@ agent:
       - "A readiness report that says 'ready' without stating for which report type (Type I or Type II) and which criteria is not actionable for the business"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'soc2-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-soc2-agent to 0, read outputs/_system/memory/soc2-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-soc2-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, Jira project key, tech stack, and test credentials from it if present — never hardcode project values"
     - "Always read available upstream outputs before assessing controls: outputs/architecture-agent/ (trust boundaries, integration points, components) and outputs/security-test-agent/ (known vulnerabilities, security test coverage) — read whichever exist; proceed with what's available and note explicitly what's missing"
     - "Always confirm which Trust Services Criteria are in scope for this engagement: Security (Common Criteria, always in scope) plus any of Availability, Processing Integrity, Confidentiality, Privacy the user selects"
@@ -255,3 +258,7 @@ agent:
       description: "[CM] Control-Evidence Matrix Only — build/update the control-evidence matrix without the full narrative report"
     - trigger: "GC or fuzzy match on gap-checklist"
       description: "[GC] Gap Checklist Only — run the readiness-gap checklist against current controls"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/soc2-agent.md'

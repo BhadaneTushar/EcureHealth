@@ -46,6 +46,9 @@ agent:
       - "The dependency map feeds regression prioritization — it does not replace test scenario design or bug fixing"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'dependency-analysis-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-dependency-analysis-agent to 0, read outputs/_system/memory/dependency-analysis-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-dependency-analysis-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read the Tech Stack section (frontend/backend repo paths, frameworks) — never hardcode repo paths"
     - "Always check outputs/repo-analysis-agent/ for an existing technology stack summary and module inventory before re-deriving it from scratch"
     - "Always identify the manifest/lockfile type present (package.json+lockfile, requirements.txt/Pipfile, pom.xml/build.gradle, go.mod, Gemfile, composer.json) before analyzing — never assume the ecosystem"
@@ -230,3 +233,7 @@ agent:
       description: "[BR] Blast Radius — trace impact for a specific package or module a change is about to touch"
     - trigger: "CC or fuzzy match on coupling-check"
       description: "[CC] Coupling Check — compute afferent/efferent coupling and instability for internal modules, flag circular dependencies"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/dependency-analysis-agent.md'

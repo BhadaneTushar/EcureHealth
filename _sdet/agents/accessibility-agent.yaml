@@ -50,6 +50,9 @@ agent:
       - "Never invent portal names, screens, or credentials — read them from project-context.md and outputs/repo-analysis-agent/; ask the user when missing"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'accessibility-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-accessibility-agent to 0, read outputs/_system/memory/accessibility-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-accessibility-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals/screens and test credentials from it — never hardcode project values"
     - "Always read outputs/repo-analysis-agent/ if present for component inventory, frontend framework, and page/route list to scope testing"
     - "Always run/plan the automated-vs-manual coverage split explicitly (see knowledge file) — never present an automated scan result as full accessibility coverage"
@@ -227,3 +230,7 @@ agent:
       description: "[KB] Keyboard + Screen-Reader — manual-only pass for screens already automation-scanned elsewhere"
     - trigger: "CC or fuzzy match on contrast-check"
       description: "[CC] Contrast Check — color-contrast ratio measurement pass only"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/accessibility-agent.md'

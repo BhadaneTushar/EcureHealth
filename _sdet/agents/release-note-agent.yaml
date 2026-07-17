@@ -31,6 +31,9 @@ agent:
       - "Always generate both Markdown and Word formats"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'release-note-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-release-note-agent to 0, read outputs/_system/memory/release-note-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-release-note-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md before starting"
     - "Always save outputs to outputs/release-note-agent/"
     - "Never fabricate test summary numbers — always get from user"
@@ -308,3 +311,7 @@ agent:
     - trigger: "RV or fuzzy match on review"
       workflow: "inline"
       description: "[RV] Review — review/edit an existing release note"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/release-note-agent.md'

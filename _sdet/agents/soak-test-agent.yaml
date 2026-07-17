@@ -44,6 +44,9 @@ agent:
       - "Endurer defines the profile and reads it back for load/stress/spike testing to execute against — he does not run load generation or invoke other agents himself"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'soak-test-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-soak-test-agent to 0, read outputs/_system/memory/soak-test-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-soak-test-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, tech stack, and any defined SLAs/NFR thresholds from it — never hardcode project values"
     - "Always read available upstream outputs before drafting a soak profile: outputs/load-test-agent/ and outputs/performance-test-agent/ (read whichever exist; proceed with what's available and note what's missing)"
     - "Always state soak duration and sustained load level as explicit, checkable numbers (e.g. '48 hours at 60% of peak throughput'), never as vague language like 'a long time' or 'moderate load'"
@@ -219,3 +222,7 @@ agent:
       description: "[TG] Trend Guide — produce only the monitoring cadence & trend-threshold guide for an existing soak run"
     - trigger: "LC or fuzzy match on leak-confirm"
       description: "[LC] Leak Confirmation — walk a flagged metric through the GC-adjusted leak-confirmation procedure"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/soak-test-agent.md'

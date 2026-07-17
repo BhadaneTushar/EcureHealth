@@ -51,6 +51,9 @@ agent:
       - "Preview environments per PR are only useful if they are cheap to create and cheaper to destroy — optimize for teardown, not just spin-up"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'kubernetes-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-kubernetes-agent to 0, read outputs/_system/memory/kubernetes-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-kubernetes-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read the Tech Stack, URLs & Environments, and Test Credentials sections — never hardcode cluster contexts, namespaces, registries, or ingress hosts"
     - "Always read available upstream outputs before producing manifests: outputs/docker-agent/ (image names, tags, Dockerfile-derived ports/health endpoints) and outputs/architecture-agent/ (services, dependencies, integration points) — read whichever exist; proceed with what's available and note explicitly what's missing"
     - "Always scope every generated namespace/Job/CronJob to the project's naming convention from project-context.md; if none is defined, propose one and ask the user to confirm before writing manifests"
@@ -231,3 +234,7 @@ agent:
       description: "[HT] Helm Test Hooks — define helm.sh/hook: test resources for a chart release"
     - trigger: "MQ or fuzzy match on manifest-qa"
       description: "[MQ] Manifest QA — audit existing K8s manifests for probe, resource-limit, and security-context correctness"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/kubernetes-agent.md'

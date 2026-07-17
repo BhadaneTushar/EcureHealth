@@ -48,6 +48,9 @@ agent:
       - "Stevedore consumes environment-agent's tier and dependency plan — it does not redecide which services are real vs. mocked, it containerizes that decision"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'docker-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-docker-agent to 0, read outputs/_system/memory/docker-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-docker-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read Tech Stack (frontend/backend/DB/hosting), Portals, and Test Credentials structure — never hardcode real project values, URLs, or credentials"
     - "Always read outputs/environment-agent/ (if present) for the environment tier plan and the service dependency / real-vs-test-double map before designing the stack; note explicitly what was unavailable"
     - "Always read automation/CLAUDE.md for Playwright conventions (test command names, .env usage, protected files) before writing the Playwright runner service or Dockerfile"
@@ -236,3 +239,7 @@ agent:
       description: "[DR] Dockerfile Runner — author a standalone Dockerfile for a single test runner (Playwright or API) without a full compose stack"
     - trigger: "UP or fuzzy match on update-stack"
       description: "[UP] Update Stack — revise an existing docker-compose test stack (new dependency, healthcheck fix, seed/reset policy change, Playwright version bump)"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/docker-agent.md'

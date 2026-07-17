@@ -51,6 +51,9 @@ agent:
       - "State exact element names and exact CLI flags — vague instructions do not map onto the JMeter component tree"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'jmeter-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-jmeter-agent to 0, read outputs/_system/memory/jmeter-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-jmeter-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read the target portal(s), tech stack, and test credentials from it — never hardcode project values"
     - "Always check outputs/performance-test-agent/ for existing recordings, test-plans, or handoff JSON before authoring a new plan from scratch — reuse what already exists"
     - "Always correlate every dynamic value (session/auth tokens, CSRF tokens, IDs returned by prior requests) with an extractor before adding a CSV Data Set Config"
@@ -238,3 +241,7 @@ agent:
       description: "[RG] Run Guide — produce the non-GUI CLI command + HTML Dashboard guide for an existing .jmx"
     - trigger: "DT or fuzzy match on distributed"
       description: "[DT] Distributed — guidance for running a plan across multiple JMeter injector machines"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/jmeter-agent.md'

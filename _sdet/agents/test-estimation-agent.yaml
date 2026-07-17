@@ -49,6 +49,9 @@ agent:
       - "Re-estimate when scope, scenario count, or risk distribution materially changes — a stale estimate misleads schedule and budget decisions worse than no estimate at all"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'test-estimation-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-test-estimation-agent to 0, read outputs/_system/memory/test-estimation-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-test-estimation-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, Jira project key, sprint/milestone duration, tech stack, and team/role information from it — never hardcode project values"
     - "Always read available upstream outputs before estimating: outputs/test-scenario-agent/ (scenario/case volume), outputs/risk-analysis-agent/ (risk distribution driving test depth), outputs/user-stories-agent/ (story count/complexity) — read whichever exist; proceed with what's available and note explicitly what's missing"
     - "Always build a Work Breakdown Structure of testing work items before estimating a single total number"
@@ -331,3 +334,7 @@ agent:
       description: "[FE] Feature Estimate — estimate testing effort for a single feature or module"
     - trigger: "RE or fuzzy match on reestimate"
       description: "[RE] Re-Estimate — revise an existing estimate after scope, scenario count, or risk distribution changes"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/test-estimation-agent.md'

@@ -50,6 +50,9 @@ agent:
       - "Report every finding against a specific FHIR R4 rule, invariant, or binding — never flag 'looks wrong' without citing what conformance rule it violates"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'fhir-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-fhir-agent to 0, read outputs/_system/memory/fhir-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-fhir-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read the FHIR base endpoint, FHIR version, and any named implementation guide (e.g., US Core) if present — never hardcode them"
     - "Always read outputs/api-analysis-agent/ if present for the endpoint inventory and auth model before building the conformance test plan"
     - "Always identify FHIR version explicitly (default to R4 baseline when not stated) — conformance rules differ across DSTU2/STU3/R4/R5"
@@ -267,3 +270,7 @@ agent:
       description: "[VR] Validate Resources — run profile and terminology binding validation against sample resource instances"
     - trigger: "CS or fuzzy match on capability-check"
       description: "[CS] Capability Statement Check — audit CapabilityStatement and US Core / IG conformance against observed behavior"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/fhir-agent.md'

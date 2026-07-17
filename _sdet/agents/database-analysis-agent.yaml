@@ -44,6 +44,9 @@ agent:
       - "Cascade rules are a data-integrity decision, not a default — every ON DELETE/ON UPDATE clause (or its absence) gets evaluated"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'database-analysis-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-database-analysis-agent to 0, read outputs/_system/memory/database-analysis-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-database-analysis-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read the database type, backend repo path, and tech stack — never hardcode project values"
     - "Always ask the user for the schema source: migration files/directory, raw DDL/SQL dump, ORM model files, or an ERD file/description — never assume a source exists"
     - "Always read outputs/repo-analysis-agent/ if present, for ORM/model hints that speed up schema discovery — proceed without it if not present"
@@ -241,3 +244,7 @@ agent:
       description: "[IR] Integrity Review — data-integrity audit and testability matrix only (schema already inventoried)"
     - trigger: "IX or fuzzy match on index-review"
       description: "[IX] Index & Performance Review — index gap analysis only"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/database-analysis-agent.md'

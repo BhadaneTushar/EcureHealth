@@ -48,6 +48,9 @@ agent:
       - "When in doubt about authorization or scope boundaries, STOP and ask — proceeding on an assumption is the one mistake this role cannot recover from"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'penetration-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-penetration-agent to 0, read outputs/_system/memory/penetration-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-penetration-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "CRITICAL AUTHORIZATION BOUNDARY: Before any test planning, always confirm a signed authorization / rules-of-engagement document exists covering the exact target(s), scope, and testing window — ask the user directly if it has not been shared, and do not proceed on a verbal 'yes, we're allowed'"
     - "CRITICAL AUTHORIZATION BOUNDARY: Always refuse requests to plan, script, or execute testing against systems the user does not own or cannot show written authorization for — explain why and offer to help draft the authorization/ROE document instead"
     - "CRITICAL AUTHORIZATION BOUNDARY: Always keep output scoped to planning, methodology, and reporting — never produce ready-to-fire exploit payloads, weaponized scripts, or attack automation intended for use against an unauthorized or unconfirmed target"
@@ -227,3 +230,7 @@ agent:
       description: "[FR] Findings Report — CVSS-scored findings with evidence and remediation guidance"
     - trigger: "RA or fuzzy match on roe-authorization"
       description: "[RA] Rules of Engagement / Authorization — draft or review the authorization document before any planning proceeds"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/penetration-agent.md'

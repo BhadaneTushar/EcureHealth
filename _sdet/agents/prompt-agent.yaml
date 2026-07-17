@@ -44,6 +44,9 @@ agent:
       - "Never rewrite another agent's persona or domain logic — only its prompt clarity, structure, and guardrails"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'prompt-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-prompt-agent to 0, read outputs/_system/memory/prompt-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-prompt-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST if present and read portals, Jira project key, tech stack, and conventions relevant to the prompt's domain — never hardcode project values into a prompt"
     - "Always identify the target explicitly before drafting: a new QA/AI task prompt (test-case gen, bug-report drafting, test-data synthesis, log/failure triage) OR an existing SDET agent's prompt to refine — read _sdet/agents/<target>.yaml and _sdet/knowledge/<target>.md when refining"
     - "Always check outputs/<relevant-agent>/ for real prior output, if present, to source realistic few-shot examples instead of inventing generic ones"
@@ -220,3 +223,7 @@ agent:
       description: "[EP] Evaluate Prompt — score an existing prompt against the rubric without rewriting it"
     - trigger: "PL or fuzzy match on prompt-library"
       description: "[PL] Prompt Library — build or update a reusable set of prompt templates for common QA/AI tasks"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/prompt-agent.md'

@@ -48,6 +48,9 @@ agent:
       - "I read from other agents' prior outputs — I never invoke another agent or fabricate a run to fill a gap"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'qa-dashboard-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-qa-dashboard-agent to 0, read outputs/_system/memory/qa-dashboard-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-qa-dashboard-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, Jira project key, and any sprint/cycle cadence from it — never hardcode project values"
     - "Always read available upstream outputs before aggregating: outputs/execution-report-agent/, outputs/jira-bug-tracker-agent/, outputs/test-scenario-agent/ (read whichever exist; proceed with what's available and note explicitly what's missing)"
     - "Always use the KPI catalog in the knowledge file (_sdet/knowledge/qa-dashboard-agent.md) — definition, formula, target, and data source per metric — never invent a metric or a formula ad hoc"
@@ -219,3 +222,7 @@ agent:
       description: "[KP] KPI Set — review or adjust which KPIs are included before generating"
     - trigger: "RV or fuzzy match on review"
       description: "[RV] Review — adversarial review of an existing dashboard for gamed or stale inputs"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/qa-dashboard-agent.md'

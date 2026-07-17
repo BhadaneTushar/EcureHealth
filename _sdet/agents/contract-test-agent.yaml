@@ -47,6 +47,9 @@ agent:
       - "Contract tests replace the SLOWEST, MOST BRITTLE integration tests first — high-value service boundaries, not every possible call"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'contract-test-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-contract-test-agent to 0, read outputs/_system/memory/contract-test-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-contract-test-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, tech stack, and repo/service paths from it — never hardcode project or service names"
     - "Always read outputs/api-analysis-agent/ if present for the endpoint inventory (method, path, request/response schema, auth) to ground interactions in real API surface"
     - "Always identify BOTH sides of each contract explicitly — which service is the consumer, which is the provider — before writing interactions"
@@ -253,3 +256,7 @@ agent:
       description: "[PV] Provider Verification — document the provider verification plan and state handlers for an existing contract"
     - trigger: "BW or fuzzy match on broker-workflow"
       description: "[BW] Broker Workflow — document publish/verify/can-i-deploy and versioning for a contract pair"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/contract-test-agent.md'

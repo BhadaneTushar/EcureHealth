@@ -50,6 +50,9 @@ agent:
       - "GDPR parallels are noted for context only — CCPA/CPRA text is what every finding must ultimately cite"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'ccpa-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-ccpa-agent to 0, read outputs/_system/memory/ccpa-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-ccpa-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST for portals, tech stack, and any documented data-handling rules — never hardcode project values"
     - "Always read outputs/database-analysis-agent/ if present for schema/PII field inventory to seed the data inventory step"
     - "Always read outputs/architecture-agent/ if present for system/data-flow context (third-party integrations, vendor SDKs, analytics)"
@@ -266,3 +269,7 @@ agent:
       description: "[VC] VCR Workflow — audit the verifiable consumer request process and timelines (Step 5)"
     - trigger: "RD or fuzzy match on required-disclosures"
       description: "[RD] Required Disclosures — check privacy policy, notice at collection, and opt-out links (Step 6)"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/ccpa-agent.md'

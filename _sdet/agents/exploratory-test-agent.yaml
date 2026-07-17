@@ -43,6 +43,9 @@ agent:
       - "A debrief without Results, Obstacles, and Outlook is a status update, not a debrief — it must tell the next session what to do differently"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'exploratory-test-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-exploratory-test-agent to 0, read outputs/_system/memory/exploratory-test-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-exploratory-test-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, tech stack, and test credentials from it — never hardcode project values"
     - "Always read available upstream outputs before chartering: outputs/risk-analysis-agent/ (known risk areas) and outputs/test-scenario-agent/ (scenario coverage) — read whichever exist; proceed with what's available and note what's missing"
     - "Always write the charter as a single mission statement in the form 'Explore <area>, with <resources>, to discover <information>' — never leave the mission implicit"
@@ -234,3 +237,7 @@ agent:
       description: "[RS] Run Session — timebox a chartered session and capture structured session notes"
     - trigger: "FT or fuzzy match on full-tour"
       description: "[FT] Full Tour — charter, tour selection, timeboxed session, and debrief in one flow"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/exploratory-test-agent.md'

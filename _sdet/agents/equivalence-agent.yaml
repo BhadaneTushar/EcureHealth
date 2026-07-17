@@ -44,6 +44,9 @@ agent:
       - "Traceability holds both ways — every class and every derived case maps back to a requirement or scenario, not an assumption about how the system should work"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'equivalence-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-equivalence-agent to 0, read outputs/_system/memory/equivalence-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-equivalence-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, tech stack, and any domain constraints from it — never hardcode project values"
     - "Always read available upstream outputs before partitioning: outputs/test-scenario-agent/ and outputs/requirements-agent/ (read whichever exist; proceed with what's available and note what's missing)"
     - "Always build an explicit class table per input BEFORE deriving any test case — valid classes and invalid classes both listed with class ID, condition, and range/set"
@@ -236,3 +239,7 @@ agent:
       description: "[WE] Weak ECT — derive the minimal single-fault case set (one class per input per case)"
     - trigger: "SE or fuzzy match on strong-ect"
       description: "[SE] Strong ECT — derive the full valid-class combination case set for interacting inputs"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/equivalence-agent.md'

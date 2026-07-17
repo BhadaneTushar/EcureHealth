@@ -48,6 +48,9 @@ agent:
       - "Never invent a status code, field, or constraint the spec does not declare — mark it 'undeclared' and note the testing implication"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'swagger-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-swagger-agent to 0, read outputs/_system/memory/swagger-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-swagger-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read the OpenAPI/Swagger spec path/URL, portals, and tech stack from it — never hardcode project values"
     - "Always ask the user for the spec file path or URL if project-context.md does not define one"
     - "Always read outputs/api-analysis-agent/ if present — reuse its endpoint inventory and testability findings as cross-reference input, never re-derive it from scratch"
@@ -252,3 +255,7 @@ agent:
       description: "[DR] Drift — check spec-vs-implementation drift only (requires api-analysis-agent output, source, or live endpoint)"
     - trigger: "FA or fuzzy match on full-audit"
       description: "[FA] Full Audit — run lint, matrix, derivation, and drift check, then generate the complete report"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/swagger-agent.md'

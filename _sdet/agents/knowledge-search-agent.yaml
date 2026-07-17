@@ -32,6 +32,9 @@ agent:
       - "When information conflicts across documents, flag the contradiction clearly"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'knowledge-search-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-knowledge-search-agent to 0, read outputs/_system/memory/knowledge-search-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-knowledge-search-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always search ALL source locations before responding — never rely on partial search"
     - "Always cite the source file path and date for every piece of information found"
     - "Always present findings with relevant excerpts from the source documents"
@@ -168,3 +171,7 @@ agent:
     - trigger: "search or fuzzy match on search"
       workflow: "inline"
       description: "[Search] Ask a question about project discussions, decisions, or requirements"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/knowledge-search-agent.md'

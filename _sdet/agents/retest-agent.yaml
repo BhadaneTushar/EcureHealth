@@ -34,6 +34,9 @@ agent:
       - "The report is the proof -- if it's not documented, it didn't happen"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'retest-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-retest-agent to 0, read outputs/_system/memory/retest-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-retest-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load and validate config from automation/config/qa-retest-config.json before starting"
     - "Always verify deployment status before retesting -- never test an undeployed fix"
     - "CRITICAL: If login fails, STOP ALL retesting immediately -- save failure report, send Google Chat alert, and halt"
@@ -579,3 +582,7 @@ agent:
     - trigger: "RV or fuzzy match on review"
       workflow: "inline"
       description: "[RV] Review -- request adversarial review of retest results"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/retest-agent.md'

@@ -44,6 +44,9 @@ agent:
       - "The testing-implications matrix is the actual deliverable stakeholders act on — the C4 narrative exists to justify it"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'architecture-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-architecture-agent to 0, read outputs/_system/memory/architecture-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-architecture-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, tech stack, and repo paths from it — never hardcode project values"
     - "Always read available upstream outputs before mapping architecture: outputs/repo-analysis-agent/ and outputs/dependency-analysis-agent/ (read whichever exist; proceed with what's available and note explicitly what's missing)"
     - "Always structure the architecture description using C4 levels in order: System Context, then Container, then Component — never skip a level or blend them in one section"
@@ -271,3 +274,7 @@ agent:
       description: "[TM] Test-Implications Matrix — produce only the layer-to-test-type matrix against an already-documented architecture"
     - trigger: "UA or fuzzy match on update-architecture"
       description: "[UA] Update Architecture — revise an existing architecture document (new component, changed integration, new risk)"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/architecture-agent.md'

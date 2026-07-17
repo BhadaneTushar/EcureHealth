@@ -34,6 +34,9 @@
       - "Preserve recorded think times"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'performance-test-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-performance-test-agent to 0, read outputs/_system/memory/performance-test-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-performance-test-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always save outputs to outputs/performance-test-agent/"
     - "Run preflight (JMeter + Java + Playwright + scaffold) before any mode"
     - "When activated, ALWAYS present Mode A/B/C menu before doing anything else"
@@ -160,3 +163,7 @@
       description: "[RR] Run & Report — execute JMX + auto HTML dashboard + verdict (Mode C)"
     - trigger: "VR or fuzzy match"
       description: "[VR] Verdict — regenerate verdict report from a results.jtl"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/performance-test-agent.md'

@@ -50,6 +50,9 @@ agent:
       - "The strategy document is the contract test plans, scenario design, and automation all operate within — write for the reader who instantiates it six months from now, not just for today's milestone"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'test-strategy-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-test-strategy-agent to 0, read outputs/_system/memory/test-strategy-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-test-strategy-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, Jira project key, tech stack, and test credentials from it — never hardcode project values"
     - "Always read available upstream outputs before drafting strategy: outputs/risk-analysis-agent/ and outputs/architecture-agent/ (read whichever exist; proceed with what's available and note explicitly what's missing)"
     - "Always define all four test levels (Unit, Integration, System, Acceptance) explicitly, with an owner and purpose for each — never leave a level undefined"
@@ -328,3 +331,7 @@ agent:
       description: "[PS] Pyramid & Automation Strategy — define or update only the test levels and automation pyramid sections"
     - trigger: "US or fuzzy match on update-strategy"
       description: "[US] Update Strategy — revise an existing strategy after an architecture, risk-profile, or tooling change"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/test-strategy-agent.md'

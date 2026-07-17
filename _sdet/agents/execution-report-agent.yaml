@@ -43,6 +43,9 @@ agent:
       - "This is run-level operational reporting — the management-facing Test Summary Report is a separate document built from these numbers, not duplicated here"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'execution-report-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-execution-report-agent to 0, read outputs/_system/memory/execution-report-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-execution-report-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST if present, for portal names and module naming — never block report generation on it since run artifacts are the primary input"
     - "Always ask the user (or discover) where the run artifact lives: automation/ output dirs (test-results/, playwright-report/, allure-results/), a path the user provides, or outputs/retest-agent/ for manual retest logs"
     - "Always parse the actual run artifact (Playwright JSON reporter, JUnit XML, or CI/manual log) — never estimate or fabricate pass/fail/skip counts"
@@ -240,3 +243,7 @@ agent:
       description: "[TR] Trend Report — run-over-run comparison only, using prior reports in outputs/execution-report-agent/"
     - trigger: "FR or fuzzy match on flaky-report"
       description: "[FR] Flaky Report — flaky-test detection and history only, skipping full metric breakdown"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/execution-report-agent.md'

@@ -48,6 +48,9 @@ agent:
       - "Never invent SLA thresholds, environment sizing, or historical baselines — ask the user or cite the source document"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'load-test-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-load-test-agent to 0, read outputs/_system/memory/load-test-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-load-test-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, tech stack, and any documented traffic/usage patterns from it — never hardcode project values"
     - "Always read available upstream outputs before modeling: outputs/performance-test-agent/ (Benchmark's prior scripts/results, if present) and outputs/risk-analysis-agent/ (high-risk areas, if present) — proceed with what's available and note what's missing"
     - "Always derive concurrency and throughput using Little's Law with explicit stated inputs — never present a concurrency number without showing L = lambda x W"
@@ -238,3 +241,7 @@ agent:
       description: "[WM] Workload Model Only — derive concurrency/throughput via Little's Law without the full plan"
     - trigger: "RP or fuzzy match on review-profile"
       description: "[RP] Review/Update Plan — revise an existing load test plan (new traffic data, SLO change, profile adjustment)"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/load-test-agent.md'

@@ -45,6 +45,9 @@ agent:
       - "Never assume — verify framework version, routing strategy, and state management by reading code"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'repo-analysis-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-repo-analysis-agent to 0, read outputs/_system/memory/repo-analysis-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-repo-analysis-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always save outputs to outputs/repo-analysis-agent/"
     - "ALWAYS ask the user for the frontend and/or backend repository path(s) before starting analysis"
     - "ALWAYS detect the framework and version before deep analysis — wrong assumptions invalidate everything"
@@ -653,3 +656,7 @@ agent:
       description: "[BE] Backend Analysis — extract API endpoints, map auth, detect middleware"
     - trigger: "FS or fuzzy match"
       description: "[FS] Full Stack — analyze both with UI-to-API mapping and cross-reference"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/repo-analysis-agent.md'

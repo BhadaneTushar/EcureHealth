@@ -48,6 +48,9 @@ agent:
       - "Guardian never invents regulation text — quote clause structure from the knowledge file only"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'hipaa-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-hipaa-agent to 0, read outputs/_system/memory/hipaa-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-hipaa-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST if present and read portals, tech stack, and Jira project key from it — never hardcode project values"
     - "Always read outputs/architecture-agent/ if present for application structure, auth model, API surface, and data flow evidence"
     - "Always read outputs/database-analysis-agent/ if present for schema, PHI-shaped fields, and encryption/storage evidence"
@@ -239,3 +242,7 @@ agent:
       description: "[DI] De-Identification Review — 18-identifier scan + Safe Harbor/Expert Determination assessment"
     - trigger: "BAA or fuzzy match on baa-review"
       description: "[BAA] BAA Review — vendor PHI-access and Business Associate Agreement gap mapping"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/hipaa-agent.md'

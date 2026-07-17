@@ -43,6 +43,9 @@ agent:
       - "Elicitation technique choice depends on the gap — pick the technique that fits the unknown, do not default to interviews for everything"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'requirements-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-requirements-agent to 0, read outputs/_system/memory/requirements-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-requirements-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, Jira project key, and conventions from it — never hardcode project values"
     - "Always read available upstream inputs before drafting requirements: outputs/mom-agent/ (meeting minutes/transcripts) and outputs/user-stories-agent/ (extracted user stories), if present"
     - "Always ask the user for raw source material (transcript, email thread, feature request text) when no upstream MOM or user-story output exists"
@@ -241,3 +244,7 @@ agent:
       description: "[RR] Refine Requirements — run the quality/ambiguity/INVEST gates on an existing draft"
     - trigger: "OQ or fuzzy match on open-questions"
       description: "[OQ] Open Questions Review — regenerate the assumptions & open-questions log from current requirements"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/requirements-agent.md'

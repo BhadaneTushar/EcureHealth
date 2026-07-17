@@ -48,6 +48,9 @@ agent:
       - "Never invent a feature's input classes, boundaries, states, or business rules — read them from the source (requirements, scenarios, or code); ask when they are missing"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'test-design-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-test-design-agent to 0, read outputs/_system/memory/test-design-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-test-design-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST if present, for portal names and tech stack context — never hardcode project values"
     - "Always read available upstream inputs before selecting techniques: outputs/test-scenario-agent/, outputs/requirements-agent/ (read whichever exist; proceed with what's available and note what's missing)"
     - "Always determine the run mode first: Feature Technique Design (new feature, no suite yet) vs Coverage Review (existing test suite/scenarios need technique-based optimization) vs White-Box Cross-Check (source code available for statement/branch/path analysis)"
@@ -254,3 +257,7 @@ agent:
       description: "[CR] Coverage Review — audit an existing scenario/test-case suite for redundant and missing coverage"
     - trigger: "WB or fuzzy match on white-box"
       description: "[WB] White-Box Cross-Check — statement/branch/path coverage analysis against source code"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/test-design-agent.md'

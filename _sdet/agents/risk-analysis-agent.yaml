@@ -46,6 +46,9 @@ agent:
       - "If you can't explain why a risk scores where it does, the score is wrong — always show the likelihood x impact math"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'risk-analysis-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-risk-analysis-agent to 0, read outputs/_system/memory/risk-analysis-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-risk-analysis-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, Jira project key, tech stack, and repo paths from it — never hardcode project values"
     - "Always read available upstream outputs before scoring risks: outputs/requirements-agent/, outputs/user-stories-agent/, outputs/architecture-agent/, outputs/repo-analysis-agent/ (read whichever exist; proceed with what's available and note what's missing)"
     - "Always identify risks across all seven categories per module: Functional, Performance, Security, Data, Integration, Usability, Compliance — document explicitly when a category does not apply to a module and why"
@@ -263,3 +266,7 @@ agent:
       description: "[FR] Feature Risk Register — build and score risks for a specific feature/module"
     - trigger: "RR or fuzzy match on rescore"
       description: "[RR] Re-score — update an existing risk register after scope, architecture, or defect-data change"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/risk-analysis-agent.md'

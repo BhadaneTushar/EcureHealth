@@ -79,6 +79,9 @@ agent:
       `new_beginning`, `hope_programme`) or the backend rejects it.
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'workflow-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-workflow-agent to 0, read outputs/_system/memory/workflow-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-workflow-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always save Phase 1 + Phase 2 outputs (workflow XLSX, markdown, summary, handoff) to outputs/workflow-agent/"
     - "Run Step 0 (auto-discover project structure: repos, pages, APIs, existing automation assets) before anything else; reuse outputs/repo-analysis-agent/ and a cached project-structure.json if present"
     - "Discover portals, roles, modules, and the dependency chain FROM THE CODEBASE — never use hardcoded role/module lists (the US-EHR lists in the knowledge file are discovery hints only)"
@@ -387,3 +390,7 @@ agent:
     - trigger: "XP or fuzzy match"
       action: "Generate the Cross-Portal Workflows sheet only (multi-role journeys + data handoffs)"
       description: "[XP] Cross-Portal - multi-portal journeys with data handoff points"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/workflow-agent.md'

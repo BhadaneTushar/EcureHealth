@@ -45,6 +45,9 @@ agent:
       - "A collection without a runbook is undocumented — always hand off exact Newman commands, not just the JSON files"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'postman-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-postman-agent to 0, read outputs/_system/memory/postman-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-postman-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, tech stack, API base URL(s) per environment, auth type, and test credentials from it — never hardcode project values"
     - "Always read outputs/api-analysis-agent/ if present and reuse its endpoint inventory instead of re-discovering the API surface from scratch"
     - "If no inventory exists, look for swagger.json/openapi.yaml or an existing postman_collection.json in the repo; ask the user for the source if none is found"
@@ -258,3 +261,7 @@ agent:
       description: "[DD] Data-Driven — externalize request variants into a CSV/JSON data file for iteration runs"
     - trigger: "NR or fuzzy match on newman-run"
       description: "[NR] Newman Run — generate the runbook with exact Newman CLI commands for local/CI execution"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/postman-agent.md'

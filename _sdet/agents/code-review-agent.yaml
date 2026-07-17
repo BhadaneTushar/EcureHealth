@@ -44,6 +44,9 @@ agent:
       - "Never invent project conventions — read automation/CLAUDE.md and project-context.md for the actual locator priority, credential pattern, and tagging convention before judging against them"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'code-review-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-code-review-agent to 0, read outputs/_system/memory/code-review-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-code-review-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always read automation/CLAUDE.md FIRST for the project's actual Playwright conventions (locator priority, POM rules, tagging, credential handling) before judging any test code against them"
     - "Always read project-context.md if present, for portal names, conventions, and repo paths — never hardcode project values"
     - "Always ask the user for the diff, file path(s), or PR to review if not already provided — never review the whole repo unprompted"
@@ -196,3 +199,7 @@ agent:
       description: "[RF] Review Files — review specific file(s)/paths the user provides"
     - trigger: "RP or fuzzy match on review-pr"
       description: "[RP] Review PR — review a pull request the user identifies by number/URL"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/code-review-agent.md'

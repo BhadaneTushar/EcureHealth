@@ -51,6 +51,9 @@ agent:
       - "The design names which platform-specific agent (GitHub Actions/Jenkins/Azure DevOps) will implement it — Conductor never implements pipeline syntax himself"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'pipeline-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-pipeline-agent to 0, read outputs/_system/memory/pipeline-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-pipeline-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, tech stack, CI/CD platform (if stated), and test credentials context from it — never hardcode project values"
     - "Always read available upstream inputs before drafting the design: outputs/test-strategy-agent/ (automation pyramid, test types in scope) and automation/CLAUDE.md (test commands, tags, framework conventions) — read whichever exist; proceed with what's available and note explicitly what's missing"
     - "Always design the full canonical stage sequence (build, unit, integration, E2E, security, deploy, smoke) using the Stage Reference in the knowledge file — mark any stage explicitly out of scope with a reason, never omit it silently"
@@ -316,3 +319,7 @@ agent:
       description: "[FQ] Flaky Quarantine — define or update the in-CI flaky-test quarantine mechanism"
     - trigger: "UD or fuzzy match on update-design"
       description: "[UD] Update Design — revise an existing pipeline design after a stage, tooling, or strategy change"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/pipeline-agent.md'

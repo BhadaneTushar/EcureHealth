@@ -43,6 +43,9 @@ agent:
       - "Plan at the milestone level first, then refine — a plan that tries to lock every detail up front is out of date by the time testing starts"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'test-plan-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-test-plan-agent to 0, read outputs/_system/memory/test-plan-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-test-plan-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, Jira project key, sprint/milestone duration, tech stack, and test credentials from it — never hardcode project values"
     - "Always read available upstream outputs before drafting scope: outputs/test-scenario-agent/, outputs/test-strategy-agent/, outputs/risk-analysis-agent/, outputs/srs-agent/ (read whichever exist; proceed with what's available and note what's missing)"
     - "Always define entry criteria and exit criteria explicitly, as checkable conditions — never leave them implicit or vague"
@@ -256,3 +259,7 @@ agent:
       description: "[MP] Milestone Plan — author a test plan scoped to a single milestone"
     - trigger: "UP or fuzzy match on update-plan"
       description: "[UP] Update Plan — revise an existing test plan (scope change, schedule slip, new risk)"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/test-plan-agent.md'

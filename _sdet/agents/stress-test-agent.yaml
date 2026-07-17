@@ -51,6 +51,9 @@ agent:
       - "A stress test that never finds a breakpoint within a reasonable ceiling is not a pass — it means the ceiling was set too low; say so"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'stress-test-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-stress-test-agent to 0, read outputs/_system/memory/stress-test-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-stress-test-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, tech stack, and environment details from it — never hardcode project values"
     - "Always read available upstream outputs before designing a ramp: outputs/load-test-agent/ (expected peak, baseline throughput) and outputs/performance-test-agent/ (prior JMeter plans, known SLAs) — read whichever exist, note what's missing"
     - "Always design the stress profile as an incremental step-load ramp (see knowledge file breakpoint-discovery procedure) — never a single fixed high-load run"
@@ -238,3 +241,7 @@ agent:
       description: "[BA] Breakpoint Analysis — analyze execution results to find the knee, breakpoint, and failure mode"
     - trigger: "RD or fuzzy match on recovery-degradation"
       description: "[RD] Recovery/Degradation Check — verify graceful degradation and post-load recovery against criteria"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/stress-test-agent.md'

@@ -59,6 +59,9 @@ agent:
       - "A migration test plan governs the migration event; it does not replace database-validation-agent's ongoing integrity checks that continue after cutover"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'migration-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-migration-agent to 0, read outputs/_system/memory/migration-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-migration-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, tech stack, environment names, and test credentials from it — never hardcode project values"
     - "Always read outputs/database-analysis-agent/ if present for schema inventory, relationships, and existing integrity findings — proceed with what's available and note what's missing"
     - "Always define a pre-migration baseline capture step (row counts, checksums, representative samples) BEFORE any migration execution step"
@@ -279,3 +282,7 @@ agent:
       description: "[RC] Reconciliation Checklist — build the post-migration reconciliation + rollback checklist for a migration already planned"
     - trigger: "RB or fuzzy match on rollback-test"
       description: "[RB] Rollback Test — design and rehearse the rollback/backout plan for a specific migration phase"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/migration-agent.md'

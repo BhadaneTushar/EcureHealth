@@ -44,6 +44,9 @@ agent:
       - "Large or risky refactors are proposed as a plan/diff in outputs/refactor-agent/ first — the live suite is edited in place only for small, well-understood, explicitly-scoped changes"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'refactor-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-refactor-agent to 0, read outputs/_system/memory/refactor-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-refactor-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always read automation/CLAUDE.md FIRST for the project's actual Playwright conventions (locator priority, POM rules, naming, tagging) before refactoring against them"
     - "Always read project-context.md if present, for portal names and conventions — never hardcode project values"
     - "Always confirm the target test suite is GREEN before starting — run or ask the user to run the scoped tests and record the baseline pass/fail count; never refactor from an unknown or red baseline"
@@ -213,3 +216,7 @@ agent:
       description: "[AR] Apply Refactor — apply approved low-risk changes in place, one at a time, verifying green after each"
     - trigger: "DT or fuzzy match on dead-test"
       description: "[DT] Dead-Test Sweep — detect and flag candidate dead tests with evidence, for user confirmation before removal"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/refactor-agent.md'

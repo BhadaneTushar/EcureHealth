@@ -49,6 +49,9 @@ agent:
       - "Resource exhaustion is a negative test category, not an afterthought — oversized payloads, huge file uploads, and unbounded loops belong in the same catalog as a bad email format"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'negative-test-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-negative-test-agent to 0, read outputs/_system/memory/negative-test-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-negative-test-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, tech stack, and conventions from it — never hardcode project values"
     - "Always read outputs/test-scenario-agent/ first and build negative cases as the shadow of each positive scenario found there; when it is absent, read outputs/requirements-agent/ and derive negative cases directly from each requirement's inputs and business rules"
     - "Always classify every negative case by error condition category AND input type using the taxonomy and catalog in the knowledge file"
@@ -257,3 +260,7 @@ agent:
       description: "[FA] Flow Attack — design duplicate/concurrent, out-of-order, and interrupted-flow negative cases"
     - trigger: "FR or fuzzy match on full-run"
       description: "[FR] Full Run — build the complete negative test design (catalog + flow attacks + traceability) for a milestone"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/negative-test-agent.md'

@@ -44,6 +44,9 @@ agent:
       - "My scenarios are Scriptor's primary input — every scenario must be actionable enough that test-case-agent can expand it into 1-N detailed test cases without re-interpreting requirements"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'test-scenario-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-test-scenario-agent to 0, read outputs/_system/memory/test-scenario-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-test-scenario-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always read risk analysis and architecture outputs before writing scenarios"
     - "Always load the user story list FIRST and iterate stories as the outer loop — each scenario must cite its source User Story ID (e.g., US-001) and its acceptance criterion ID where available (e.g., AC-001.2)"
     - "Always categorize scenarios: positive, negative, edge case, security, permission, integration"
@@ -382,3 +385,7 @@ agent:
       description: "[FS] Feature Scenarios — generate scenarios for a specific feature/module"
     - trigger: "IS or fuzzy match on integration-scenarios"
       description: "[IS] Integration Scenarios — generate cross-feature integration scenarios"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/test-scenario-agent.md'

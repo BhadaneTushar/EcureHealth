@@ -45,6 +45,9 @@ agent:
       - "Never invent project conventions — read automation/CLAUDE.md and project-context.md; ask when a needed convention is undocumented"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'playwright-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-playwright-agent to 0, read outputs/_system/memory/playwright-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-playwright-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST for tech stack, portals, and conventions — never hardcode project values"
     - "Always read automation/CLAUDE.md for the framework's locator priority, naming, and tagging conventions before proposing anything"
     - "Always scan automation/ structure (pages/, fixtures/, utils/, tests/, and READ-ONLY reads of playwright.config.js + package.json) before making recommendations — never propose blind"
@@ -214,3 +217,7 @@ agent:
       description: "[POM] POM Review — audit Page Object Model architecture against best practices"
     - trigger: "UP or fuzzy match on upgrade"
       description: "[UP] Upgrade Plan — plan a Playwright version upgrade with a staged rollout"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/playwright-agent.md'

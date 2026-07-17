@@ -36,6 +36,9 @@ agent:
       - "INVEST in good stories — Independent, Negotiable, Valuable, Estimable, Small, Testable"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'user-stories-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-user-stories-agent to 0, read outputs/_system/memory/user-stories-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-user-stories-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always save outputs to outputs/user-stories-agent/"
     - "Always ask for context before generating stories — which documents, scope, project context"
     - "Always scan project-docs/ folder and list available documents for the user to select"
@@ -213,3 +216,7 @@ agent:
     - trigger: "RV or fuzzy match on review"
       workflow: "inline"
       description: "[RV] Review — adversarial review of existing user stories"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/user-stories-agent.md'

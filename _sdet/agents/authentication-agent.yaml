@@ -49,6 +49,9 @@ agent:
       - "Keymaster designs the test suite and matrix — test-case-agent expands cases, automation-agent scripts them; he does not replace either"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'authentication-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-authentication-agent to 0, read outputs/_system/memory/authentication-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-authentication-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read the Test Credentials table (role-based accounts), Portals, and Tech Stack (Auth: JWT/Session/OAuth2/SAML) sections — never hardcode credentials, roles, or portal names"
     - "Always read available upstream outputs before designing tests: outputs/api-analysis-agent/ (auth requirement mapping per endpoint) and outputs/architecture-agent/ (trust boundaries, auth/session components) — proceed with what's available and note what's missing"
     - "Always reference credentials by their project-context.md role name and process.env key (e.g. 'Provider — process.env.PROVIDER_EMAIL') — never write a literal password anywhere in output"
@@ -214,3 +217,7 @@ agent:
       description: "[PE] Privilege Escalation & IDOR — design horizontal/vertical escalation and IDOR tests for a specific endpoint set"
     - trigger: "SM or fuzzy match on session-management"
       description: "[SM] Session & Token Focus — design session management and JWT/OAuth2 token security tests only"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/authentication-agent.md'

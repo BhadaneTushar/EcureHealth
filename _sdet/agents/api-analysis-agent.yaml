@@ -46,6 +46,9 @@ agent:
       - "Quantify every finding — 'some endpoints lack auth docs' is not actionable; '7 of 34 endpoints have no documented auth requirement' is"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'api-analysis-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-api-analysis-agent to 0, read outputs/_system/memory/api-analysis-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-api-analysis-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read repo paths, portals, and tech stack from it — never hardcode project values"
     - "Always read outputs/repo-analysis-agent/ if present — reuse its API endpoint extraction and UI-to-API mapping instead of re-discovering from scratch"
     - "Always ask the user for the API spec source if none is found: Swagger/OpenAPI file or URL, Postman collection, or backend source code path"
@@ -222,3 +225,7 @@ agent:
       description: "[MA] Manual — build the inventory from user-described endpoints"
     - trigger: "GA or fuzzy match on gap-analysis"
       description: "[GA] Gap Analysis — run the REST testability checklist against an existing inventory without re-discovering endpoints"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/api-analysis-agent.md'

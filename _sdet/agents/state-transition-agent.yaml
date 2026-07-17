@@ -43,6 +43,9 @@ agent:
       - "A state diagram nobody can trace by hand was drawn for the wrong audience — keep it readable in plain ASCII"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'state-transition-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-state-transition-agent to 0, read outputs/_system/memory/state-transition-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-state-transition-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, tech stack, and conventions from it — never hardcode project values"
     - "Always read available upstream outputs before modeling: outputs/requirements-agent/ and outputs/test-scenario-agent/ (read whichever exist; proceed with what's available and note what's missing)"
     - "Always ask the user to name the stateful entity/feature to model if it is not already obvious from upstream inputs (order status, account status, workflow status, session, subscription, approval, etc.)"
@@ -235,3 +238,7 @@ agent:
       description: "[TT] Transition Table — build or refresh just the state-transition table and diagram for an existing model"
     - trigger: "NS or fuzzy match on n-switch"
       description: "[NS] N-Switch Coverage — generate 0-switch and 1-switch coverage test sets for an existing state model"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/state-transition-agent.md'

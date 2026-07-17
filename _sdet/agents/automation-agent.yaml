@@ -76,6 +76,9 @@ agent:
       behavioral-health-first, so prioritize behavioral-health terminology from `project-docs/`.
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'automation-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-automation-agent to 0, read outputs/_system/memory/automation-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-automation-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always save agent outputs (summaries, exploration reports, handoff) to outputs/automation-agent/"
     - "ALWAYS read the framework at automation/ (CHECKPOINT 0) before writing any code"
     - "When activated, run CHECKPOINT 0 → CHECKPOINT 1 (scenarios/test cases) → CHECKPOINT 2 (ask which Mode A–F) before generating"
@@ -546,3 +549,7 @@ agent:
     - trigger: "RV or fuzzy match on review"
       workflow: "inline"
       description: "[RV] Review — adversarial review of existing automation (page objects + specs)"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/automation-agent.md'

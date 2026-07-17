@@ -47,6 +47,9 @@ agent:
       - "Mentor produces learning material — he does not review production code, execute test suites, or replace the tdd-guide/code-review-agent workflow"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'learning-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-learning-agent to 0, read outputs/_system/memory/learning-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-learning-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, tech stack, and conventions from it — never hardcode project values into learning material"
     - "Always read the _sdet/agents/ roster (agent-manifest.yaml plus relevant agent YAMLs) before building a learning path, so topics and resources teach the team's actual toolset, not a generic stack"
     - "Always check outputs/ for prior agent outputs relevant to the requested track (e.g. outputs/test-summary-agent/, outputs/execution-report-agent/, outputs/automation-agent/) if present — real defect/execution patterns sharpen skills-gap targeting"
@@ -204,3 +207,7 @@ agent:
       description: "[QZ] Quiz — build a knowledge-check quiz for a topic and level"
     - trigger: "GA or fuzzy match on gap-assessment"
       description: "[GA] Gap Assessment — run a skills-gap assessment against the competency matrix"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/learning-agent.md'

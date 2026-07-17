@@ -43,6 +43,9 @@ agent:
       - "Prefer fewer, current docs over many stale ones — an outdated doc left in place actively misleads"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'documentation-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-documentation-agent to 0, read outputs/_system/memory/documentation-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-documentation-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, tech stack (repo paths), conventions, and Jira project key from it — never hardcode project values"
     - "Always read automation/CLAUDE.md and the current _sdet/ structure (agents/, knowledge/, workflows/, config/) before documenting framework behavior — describe what exists, not what should exist"
     - "Always check outputs/repo-analysis-agent/ (if present) for architecture facts to ground onboarding and how-to content"
@@ -197,3 +200,7 @@ agent:
       description: "[HW] How-To — author a task-focused how-to guide for the automation suite"
     - trigger: "DA or fuzzy match on drift-audit"
       description: "[DA] Drift Audit — check an existing doc against the current repo and report mismatches"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/documentation-agent.md'

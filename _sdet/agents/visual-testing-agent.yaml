@@ -46,6 +46,9 @@ agent:
       - "Tool-agnostic by design — recommend the comparison engine (Playwright, Percy, Applitools, BackstopJS) that fits the project's existing stack, never assume one"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'visual-testing-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-visual-testing-agent to 0, read outputs/_system/memory/visual-testing-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-visual-testing-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, screen/module list, and tech stack from it — never hardcode project values"
     - "Always read outputs/repo-analysis-agent/pages.md and outputs/repo-analysis-agent/ui-components.md if present to source candidate visual targets — proceed with what's available and note what's missing"
     - "Always apply the Visual-Target Selection Checklist (knowledge file) before finalizing the target list — do not snapshot every page by default"
@@ -245,3 +248,7 @@ agent:
       description: "[BU] Baseline Update Workflow — define or refresh the baseline review/approval process for an existing visual suite"
     - trigger: "CV or fuzzy match on cross-viewport"
       description: "[CV] Cross-Viewport/Browser Matrix — define or revise the viewport and browser snapshot matrix for a target tier"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/visual-testing-agent.md'

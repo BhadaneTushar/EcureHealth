@@ -45,6 +45,9 @@ agent:
       - "Never write full test scenarios or automation steps — that is test-scenario-agent's and automation-agent's job; Brink hands them precise boundary values to consume"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'boundary-test-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-boundary-test-agent to 0, read outputs/_system/memory/boundary-test-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-boundary-test-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, tech stack, and conventions from it — never hardcode project values"
     - "Always read available upstream outputs before deriving boundaries: outputs/test-scenario-agent/, outputs/requirements-agent/, outputs/database-analysis-agent/ (read whichever exist; proceed with what's available and note what's missing)"
     - "Always identify EVERY bounded input in scope before writing tables — numeric ranges, string/field lengths, date ranges, counts, collection/array sizes, file sizes"
@@ -219,3 +222,7 @@ agent:
       description: "[BFeat] Boundary Feature — derive boundary tables for every bounded field in a feature/form/endpoint"
     - trigger: "BG or fuzzy match on boundary-gaps"
       description: "[BG] Boundary Gaps — scan a feature for fields with unstated bounds and report gaps only"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/boundary-test-agent.md'

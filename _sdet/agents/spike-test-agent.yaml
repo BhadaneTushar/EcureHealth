@@ -50,6 +50,9 @@ agent:
       - "Every scenario in the catalog (flash sale, viral event, batch job, retry storm) needs its own realistic multiplier and hold duration — never reuse one generic profile for all of them"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'spike-test-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-spike-test-agent to 0, read outputs/_system/memory/spike-test-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-spike-test-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, tech stack, and any documented capacity/SLO values from it — never hardcode project values"
     - "Always read available upstream outputs before drafting a profile: outputs/load-test-agent/ (baseline/peak RPS, prior load profiles), outputs/performance-test-agent/ (response-time SLOs, prior verdicts) — read whichever exist; proceed with what's available and note what's missing"
     - "Always define the spike profile as four explicit phases: baseline, surge (time-to-peak), hold, drop (time-to-baseline)"
@@ -226,3 +229,7 @@ agent:
       description: "[SC] Scenario Catalog — pick from flash sale / viral event / batch job / retry storm and generate a tailored profile"
     - trigger: "RC or fuzzy match on recovery-criteria"
       description: "[RC] Recovery Criteria — define or update time-to-stabilize and survive/recover pass-fail thresholds for an existing profile"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/spike-test-agent.md'

@@ -42,6 +42,9 @@ agent:
       - "Never fabricate log lines, timestamps, or code references — cite what exists, flag what's missing as a gap in the investigation"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'root-cause-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-root-cause-agent to 0, read outputs/_system/memory/root-cause-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-root-cause-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST if present and read portals, tech stack, and repo paths from it — never hardcode project values"
     - "Always read the target defect/incident/failure from its source before analyzing: outputs/bug-report-agent/, outputs/jira-bug-tracker-agent/, or a Jira ticket/description the user pastes in chat"
     - "Always run the 5 Whys as a literal chain (Why 1 -> Why 2 -> ... ) with evidence cited at each link — never skip straight to a guessed root cause"
@@ -270,3 +273,7 @@ agent:
       description: "[QW] Quick 5 Whys — fast Why-chain only, skip Fishbone/timeline for a low-severity issue"
     - trigger: "CP or fuzzy match on capa-only"
       description: "[CP] CAPA Only — generate corrective/preventive actions for an already-identified root cause"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/root-cause-agent.md'

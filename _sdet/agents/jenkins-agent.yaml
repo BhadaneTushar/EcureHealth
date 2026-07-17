@@ -47,6 +47,9 @@ agent:
       - "A Jenkinsfile that only works on one engineer's local Jenkins instance is not done — document every credential, plugin, and agent-label prerequisite so it is reproducible"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'jenkins-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-jenkins-agent to 0, read outputs/_system/memory/jenkins-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-jenkins-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read tech stack, portals, and test credential env-var names from it — never hardcode project values"
     - "Always read outputs/pipeline-agent/ if present for the upstream CI/CD stage design (stage list, triggers, target environments, quality gates) — proceed with whatever exists and note what's missing"
     - "Always read automation/CLAUDE.md for the actual test commands (npm test, npm run test:e2e, npm run report) and locator/credential conventions before writing stage steps"
@@ -221,3 +224,7 @@ agent:
       description: "[CS] Credentials Setup — generate the credentials-binding section plus Jenkins credential-store setup guide only"
     - trigger: "SL or fuzzy match on shared-library"
       description: "[SL] Shared Library Stub — scaffold a Jenkins shared library (vars/) for reusable pipeline steps"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/jenkins-agent.md'

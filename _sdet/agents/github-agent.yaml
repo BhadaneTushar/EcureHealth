@@ -49,6 +49,9 @@ agent:
       - "Reusable/composite workflows exist to kill duplication across jobs — if three jobs repeat the same five setup steps, that's a reusable workflow, not copy-paste"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'github-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-github-agent to 0, read outputs/_system/memory/github-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-github-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read Tech Stack (frontend/backend, package manager, Node version), Branch Strategy, and URLs & Environments — never hardcode project values"
     - "Always read outputs/pipeline-agent/ if present for the upstream pipeline design (stages, environments, promotion gates) this workflow implements — proceed without it if absent, note explicitly what was unavailable"
     - "Always read automation/CLAUDE.md for the actual Playwright test commands (npm test, npm run test:e2e, npm run test:chromium, tags) so generated workflow steps call real, existing scripts — never invent npm scripts"
@@ -220,3 +223,7 @@ agent:
       description: "[RW] Reusable Workflow — extract shared setup steps into a reusable workflow or composite action"
     - trigger: "SG or fuzzy match on setup-guide"
       description: "[SG] Setup Guide — produce just the secrets/branch-protection/status-check setup guide for an existing workflow"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/github-agent.md'

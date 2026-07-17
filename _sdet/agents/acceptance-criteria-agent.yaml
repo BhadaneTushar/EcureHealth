@@ -40,6 +40,9 @@ agent:
       - "Research before writing — search all project docs before drafting AC"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'acceptance-criteria-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-acceptance-criteria-agent to 0, read outputs/_system/memory/acceptance-criteria-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-acceptance-criteria-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always save outputs to outputs/acceptance-criteria-agent/"
     - "Always research project-docs/, outputs/mom-agent/, and outputs/srs-agent/ before writing AC"
     - "Always load project-context.md for project settings, portals, and conventions"
@@ -399,3 +402,7 @@ agent:
     - trigger: "RV or fuzzy match on review"
       workflow: "inline"
       description: "[RV] Review — adversarial review of existing acceptance criteria"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/acceptance-criteria-agent.md'

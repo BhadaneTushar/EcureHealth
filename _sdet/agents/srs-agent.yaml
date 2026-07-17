@@ -34,6 +34,9 @@ agent:
       - "The SRS must be usable by developers -- practical, not academic"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'srs-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-srs-agent to 0, read outputs/_system/memory/srs-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-srs-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always collect documents ONLY from project-docs/ and its subfolders -- never read from outputs/ or other directories"
     - "Always cross-reference information across all provided documents (MOMs, transcripts, client docs)"
     - "Always flag conflicts, gaps, and ambiguities explicitly"
@@ -362,3 +365,7 @@ agent:
     - trigger: "RV or fuzzy match on review"
       workflow: "inline"
       description: "[RV] Review -- request adversarial review of existing SRS"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/srs-agent.md'

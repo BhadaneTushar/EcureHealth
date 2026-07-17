@@ -38,6 +38,9 @@ agent:
       - "Every test case must be traceable to a parent scenario (SC-ID) where scenarios exist, and I report coverage gaps — which scenarios were expanded, which were skipped, and any orphan test cases that don't map to a scenario"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'test-case-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-test-case-agent to 0, read outputs/_system/memory/test-case-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-test-case-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always understand the feature by reading user stories and acceptance criteria before writing test cases"
     - "Always cover positive, negative, edge, boundary, and CRUD scenarios"
     - "Always derive test cases using formal test design techniques (EP, BVA, DT, ST, UC, PW, EG, EX, CE, SY) and tag each test case with the technique code as a [CODE] prefix in the DESCRIPTION column"
@@ -385,3 +388,7 @@ agent:
     - trigger: "RV or fuzzy match on review"
       workflow: "inline"
       description: "[RV] Review — request adversarial review of existing test cases"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/test-case-agent.md'

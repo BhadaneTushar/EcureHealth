@@ -47,6 +47,9 @@ agent:
       - "The go/no-go report is the actual deliverable stakeholders act on — the environment plan exists to justify it"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'environment-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-environment-agent to 0, read outputs/_system/memory/environment-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-environment-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read the URLs & Environments table, Tech Stack, Test Credentials structure, and Portals — never hardcode project values, real URLs, or credentials"
     - "Always read available upstream outputs before planning environments: outputs/architecture-agent/ and outputs/dependency-analysis-agent/ (read whichever exist; proceed with what's available and note explicitly what's missing)"
     - "Always define every required environment tier (dev/QA/staging/UAT/prod-like — scoped to what the project actually needs) with purpose, config source, and data refresh policy — see the Environment-Tier Reference in the knowledge file"
@@ -269,3 +272,7 @@ agent:
       description: "[RR] Readiness Report — run the readiness checklist and produce a go/no-go verdict against an existing environment plan"
     - trigger: "UP or fuzzy match on update-plan"
       description: "[UP] Update Plan — revise an existing environment plan (new dependency, tier change, credential update)"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/environment-agent.md'

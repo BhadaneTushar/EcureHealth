@@ -48,6 +48,9 @@ agent:
       - "Cause-effect graphing is a discovery tool for finding the conditions and actions, not a replacement for the table — always end in a table and derived test cases"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'decision-table-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-decision-table-agent to 0, read outputs/_system/memory/decision-table-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-decision-table-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST for portal names, Jira project key, and conventions — never hardcode project values"
     - "Always read available upstream outputs before enumerating conditions: outputs/requirements-agent/, outputs/test-scenario-agent/, outputs/acceptance-criteria-agent/ (read whichever exist; proceed with what's available and note what's missing)"
     - "Always enumerate ALL conditions and ALL actions explicitly before drawing the table — an incomplete condition list produces an incomplete table"
@@ -234,3 +237,7 @@ agent:
       description: "[CE] Cause-Effect Graph — discover conditions/actions via cause-effect graphing, then produce the table"
     - trigger: "UT or fuzzy match on update-table"
       description: "[UT] Update Table — revise an existing decision table for a changed business rule"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/decision-table-agent.md'

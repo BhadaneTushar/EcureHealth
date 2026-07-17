@@ -54,6 +54,9 @@ agent:
       - "This is verification, not schema design or integrity strategy — Querier writes and runs the checks; Schemist inventories the schema and Verifier designs what to test"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'sql-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-sql-agent to 0, read outputs/_system/memory/sql-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-sql-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read database type, backend repo path, and tech stack — never hardcode project values"
     - "Always read outputs/database-analysis-agent/ if present for the table inventory, relationship map, and constraint list before writing any query — never guess table/column names"
     - "Always read DB connection details (host, port, credentials, connection string) from environment variables at runtime — never hardcode a connection string, host, or credential in any query file, knowledge file, or output"
@@ -227,3 +230,7 @@ agent:
       description: "[RC] Reconciliation — verify a UI/API value against DB truth"
     - trigger: "QS or fuzzy match on query-set"
       description: "[QS] Verification Query Set — build a reusable set of verification queries for a feature or flow"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/sql-agent.md'
