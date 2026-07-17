@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Add 58 new standalone SDET agents (18 → 76) across a 6-category taxonomy, each at full parity with the existing 18 agents (YAML + knowledge + skill + command wrappers + registry entries).
+**Goal:** Add 56 new standalone SDET agents (18 → 74) across a 6-category taxonomy, each at full parity with the existing 18 agents (YAML + knowledge + skill + command wrappers + registry entries).
 
-**Architecture:** Each agent is a self-contained persona defined by a YAML file (source of truth), a knowledge Markdown file, a `.claude/skills/<name>/SKILL.md` slash-command wrapper, and a `.claude/commands/<name>.md` plain wrapper. Two registry files (`agent-manifest.yaml`, `skill-manifest.yaml`) index them. Agents are independent — no inter-agent handoffs. New agents are produced in 6 category waves by parallel subagents (each writes only its own agent files), and the two registries + docs are edited centrally between/after waves to avoid write conflicts.
+**Architecture:** Each agent is a self-contained persona defined by a YAML file (source of truth), a knowledge Markdown file, a `.claude/skills/<name>/SKILL.md` slash-command wrapper, and a `.claude/commands/<name>.md` plain wrapper. Two registry files (`agent-manifest.yaml`, `skill-manifest.yaml`) index them. Agents are independent — no inter-agent handoffs. New agents are produced in 6 category waves by parallel subagents (each writes only its own agent files), and the two registries + docs are edited centrally between/after waves to avoid write conflicts. selenium/cypress/mobile-automation/owasp/azure-devops were dropped per user on 2026-07-17.
 
 **Tech Stack:** YAML agent definitions, Markdown knowledge/wrappers, Git on branch `sdet-agents-dev`.
 
@@ -14,10 +14,10 @@
 - **Project-agnostic template:** no client names, no real URLs, no real credentials anywhere in `_sdet/`. Read project values (portals, Jira key, credentials, repo paths) from root `project-context.md` at runtime — never hardcode.
 - **Independence:** no inter-agent handoffs or cross-agent calls in any agent.
 - **Outputs:** every agent writes to `outputs/<agent-name>/`.
-- **Google Chat:** each agent sends a webhook notification when waiting for approval; skip silently if unconfigured (read URL from `automation/config/qa-retest-config.json` or `.env` `GOOGLE_CHAT_WEBHOOK_URL`).
+- **No Google Chat webhook requirement** — agents do NOT need a Google Chat notification step. Omit it from all new agent YAML.
 - **Protected files (do NOT modify):** `automation/playwright.config.js`, `automation/package.json`, `automation/explorer/`, `automation/config/qa-retest-config.json`, `.env`.
 - **No YAML reformatting** of `_sdet/` files — indentation and key order are intentional (auto-format hook skips `_sdet/`).
-- **Unique codenames** across all 76 agents — the roster in the spec (§4) is the single source of truth.
+- **Unique codenames** across all 74 agents — the roster in the spec (§4) is the single source of truth.
 - **Knowledge files:** 60–150 lines of real domain content. No placeholder/TBD/stub text.
 - Commit format: conventional commits (`feat(agents): ...`), end with `Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>`.
 
@@ -177,7 +177,7 @@ Present the exemplar to the user. Get approval on structure/depth/tone before ru
 
 - [ ] **Step 1: Dispatch 7 parallel subagents (one per agent)**
 
-Each subagent brief: "Read `_sdet/agents/test-plan-agent.yaml`, `_sdet/knowledge/test-plan-agent.md`, `.claude/skills/test-plan-agent/SKILL.md`, `.claude/commands/test-plan-agent.md` as the structural template. Create the four files for agent `<name>` (codename `<Codename>`, title `<Title>`, type `requirements-engineering`, icon 📋) covering scope: `<scope>`. Follow every Global Constraint (project-agnostic, read values from project-context.md, outputs to `outputs/<name>/`, Google Chat notify-on-approval, independence). Knowledge file = 60–150 lines of real `<domain>` content: checklists, technique tables, format specs — NO placeholders. Do NOT touch any registry file, CLAUDE.md, or any file outside your four. Do NOT reformat other files." Pick a fitting `<Title>` per agent (e.g. Elicitor = "Senior Requirements Engineer & Elicitation Specialist").
+Each subagent brief: "Read `_sdet/agents/test-plan-agent.yaml`, `_sdet/knowledge/test-plan-agent.md`, `.claude/skills/test-plan-agent/SKILL.md`, `.claude/commands/test-plan-agent.md` as the structural template. Create the four files for agent `<name>` (codename `<Codename>`, title `<Title>`, type `requirements-engineering`, icon 📋) covering scope: `<scope>`. Follow every Global Constraint (project-agnostic, read values from project-context.md, outputs to `outputs/<name>/`, no Google Chat step, independence). Knowledge file = 60–150 lines of real `<domain>` content: checklists, technique tables, format specs — NO placeholders. Do NOT touch any registry file, CLAUDE.md, or any file outside your four. Do NOT reformat other files." Pick a fitting `<Title>` per agent (e.g. Elicitor = "Senior Requirements Engineer & Elicitation Specialist").
 
 - [ ] **Step 2: Adversarial scan**
 
@@ -290,58 +290,60 @@ Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 
 ---
 
-## Task 6: Wave E — Quality & Compliance (11 new agents)
+## Task 6: Wave E — Quality & Compliance (10 new agents)
 
 **Agents (type `quality-compliance`, icon 🛡):**
 
 1. `security-test-agent` → Shield → security test planning & execution
-2. `owasp-agent` → Warden → OWASP Top 10 / ASVS focused audits
-3. `penetration-agent` → Breaker → **authorized** pen-test planning & reporting — YAML MUST state the boundary: operates only on own applications with written authorization; refuses otherwise
-4. `authentication-agent` → Keymaster → authN/authZ & session testing
-5. `accessibility-agent` → Advocate → accessibility testing (axe, screen readers)
-6. `wcag-agent` → Auditor → WCAG 2.2 success-criteria audits
-7. `hipaa-agent` → Guardian → HIPAA/PHI-focused audit
-8. `soc2-agent` → Attestor → SOC 2 trust-criteria audit
-9. `ccpa-agent` → Steward → CCPA/privacy audit
-10. `fhir-agent` → Interop → FHIR conformance testing
-11. `code-review-agent` → Critic → QA-lens code review of test & app code
+2. `penetration-agent` → Breaker → **authorized** pen-test planning & reporting — YAML MUST state the boundary: operates only on own applications with written authorization; refuses otherwise
+3. `authentication-agent` → Keymaster → authN/authZ & session testing
+4. `accessibility-agent` → Advocate → accessibility testing (axe, screen readers)
+5. `wcag-agent` → Auditor → WCAG 2.2 success-criteria audits
+6. `hipaa-agent` → Guardian → HIPAA/PHI-focused audit
+7. `soc2-agent` → Attestor → SOC 2 trust-criteria audit
+8. `ccpa-agent` → Steward → CCPA/privacy audit
+9. `fhir-agent` → Interop → FHIR conformance testing
+10. `code-review-agent` → Critic → QA-lens code review of test & app code
 
-- [ ] **Step 1: Dispatch 11 parallel subagents** (brief as Task 2 Step 1; type `quality-compliance`, icon 🛡). The Breaker (`penetration-agent`) brief MUST include the authorization boundary in `critical_actions` and `persona.principles`.
-- [ ] **Step 2: Adversarial scan** over the 44 new files. Additionally verify the penetration-agent authorization boundary is present. Fix issues.
-- [ ] **Step 3: Central registry edit** — add 11 entries to each manifest.
+(Note: /owasp-agent was dropped per user on 2026-07-17.)
+
+- [ ] **Step 1: Dispatch 10 parallel subagents** (brief as Task 2 Step 1; type `quality-compliance`, icon 🛡). The Breaker (`penetration-agent`) brief MUST include the authorization boundary in `critical_actions` and `persona.principles`.
+- [ ] **Step 2: Adversarial scan** over the 40 new files. Additionally verify the penetration-agent authorization boundary is present. Fix issues.
+- [ ] **Step 3: Central registry edit** — add 10 entries to each manifest.
 - [ ] **Step 4: Commit**
 
 ```bash
 git add _sdet/agents/ _sdet/knowledge/ .claude/skills/ .claude/commands/ _sdet/skills/skill-manifest.yaml
-git commit -m "feat(agents): add Quality & Compliance wave — 11 agents (Shield, Warden, Breaker, Keymaster, Advocate, Auditor, Guardian, Attestor, Steward, Interop, Critic)
+git commit -m "feat(agents): add Quality & Compliance wave — 10 agents (Shield, Breaker, Keymaster, Advocate, Auditor, Guardian, Attestor, Steward, Interop, Critic)
 
 Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 ```
 
 ---
 
-## Task 7: Wave F — DevOps & CI/CD (9 new agents)
+## Task 7: Wave F — DevOps & CI/CD (8 new agents)
 
 **Agents (type `devops-cicd`, icon ☁):**
 
 1. `pipeline-agent` → Conductor → CI/CD pipeline design for test stages
 2. `github-agent` → Octo → GitHub Actions & repo workflow
-3. `azure-devops-agent` → Azurite → Azure DevOps pipelines & test plans
-4. `jenkins-agent` → Butler → Jenkins pipeline specialist
-5. `docker-agent` → Stevedore → containerized test environments
-6. `kubernetes-agent` → Helmsman → K8s test infra & testing in clusters
-7. `prompt-agent` → Promptsmith → prompt engineering for QA workflows
-8. `refactor-agent` → Sculptor → test-code refactoring & cleanup
-9. `learning-agent` → Mentor → QA upskilling paths & katas
+3. `jenkins-agent` → Butler → Jenkins pipeline specialist
+4. `docker-agent` → Stevedore → containerized test environments
+5. `kubernetes-agent` → Helmsman → K8s test infra & testing in clusters
+6. `prompt-agent` → Promptsmith → prompt engineering for QA workflows
+7. `refactor-agent` → Sculptor → test-code refactoring & cleanup
+8. `learning-agent` → Mentor → QA upskilling paths & katas
 
-- [ ] **Step 1: Dispatch 9 parallel subagents** (brief as Task 2 Step 1; type `devops-cicd`, icon ☁). Sculptor (`refactor-agent`) must respect protected files and only refactor code under `outputs/`/test suites it is explicitly pointed at; never restructure `automation/explorer/` or protected configs.
-- [ ] **Step 2: Adversarial scan** over the 36 new files. Fix issues.
-- [ ] **Step 3: Central registry edit** — add 9 entries to each manifest.
+(Note: /azure-devops-agent was dropped per user on 2026-07-17.)
+
+- [ ] **Step 1: Dispatch 8 parallel subagents** (brief as Task 2 Step 1; type `devops-cicd`, icon ☁). Sculptor (`refactor-agent`) must respect protected files and only refactor code under `outputs/`/test suites it is explicitly pointed at; never restructure `automation/explorer/` or protected configs.
+- [ ] **Step 2: Adversarial scan** over the 32 new files. Fix issues.
+- [ ] **Step 3: Central registry edit** — add 8 entries to each manifest.
 - [ ] **Step 4: Commit**
 
 ```bash
 git add _sdet/agents/ _sdet/knowledge/ .claude/skills/ .claude/commands/ _sdet/skills/skill-manifest.yaml
-git commit -m "feat(agents): add DevOps & CI/CD wave — 9 agents (Conductor, Octo, Azurite, Butler, Stevedore, Helmsman, Promptsmith, Sculptor, Mentor)
+git commit -m "feat(agents): add DevOps & CI/CD wave — 8 agents (Conductor, Octo, Butler, Stevedore, Helmsman, Promptsmith, Sculptor, Mentor)
 
 Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 ```
@@ -364,16 +366,16 @@ Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 
 - [ ] **Step 2: Set final counts and version**
 
-In `_sdet/agents/agent-manifest.yaml`: `manifest.version: "4.0.0"`, `manifest.total_agents: 76`. In `_sdet/config/sdet-config.yaml`: `system.version: "4.0.0"` (and `system.name` may become "SDET Agent System v4").
+In `_sdet/agents/agent-manifest.yaml`: `manifest.version: "4.0.0"`, `manifest.total_agents: 74`. In `_sdet/config/sdet-config.yaml`: `system.version: "4.0.0"` (and `system.name` may become "SDET Agent System v4").
 
 - [ ] **Step 3: Verify manifest count matches files**
 
 Run: `grep -c '^  - id:' _sdet/agents/agent-manifest.yaml`
-Expected: `76`
+Expected: `74`
 Run: `ls _sdet/agents/*.yaml | grep -v agent-manifest | wc -l`
-Expected: `76`
+Expected: `74`
 Run: `grep -c '^  - command:' _sdet/skills/skill-manifest.yaml`
-Expected: `76` (18 existing + 58 new).
+Expected: `74` (18 existing + 56 new).
 
 - [ ] **Step 4: Verify no duplicate codenames**
 
@@ -382,13 +384,13 @@ Expected: empty output (no duplicates).
 
 - [ ] **Step 5: Update root `CLAUDE.md`**
 
-Update the "SDET Multi-Agent QA System" overview: agent count (76), the 6-category taxonomy, and the `_sdet/agents/` / `_sdet/knowledge/` counts in the Agent System and Key Paths sections. Do NOT alter the Git Rules or Protected Files sections.
+Update the "SDET Multi-Agent QA System" overview: agent count (74), the 6-category taxonomy, and the `_sdet/agents/` / `_sdet/knowledge/` counts in the Agent System and Key Paths sections. Do NOT alter the Git Rules or Protected Files sections.
 
 - [ ] **Step 6: Commit**
 
 ```bash
 git add _sdet/agents/agent-manifest.yaml _sdet/config/sdet-config.yaml CLAUDE.md
-git commit -m "feat(agents): finalize v4.0 — re-tag 18 existing agents, bump manifest to 76 agents / v4.0.0
+git commit -m "feat(agents): finalize v4.0 — re-tag 18 existing agents, bump manifest to 74 agents / v4.0.0
 
 Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 ```
@@ -399,7 +401,7 @@ Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 
 **Interfaces:**
 
-- Consumes: the finished 76-agent system.
+- Consumes: the finished 74-agent system.
 
 - [ ] **Step 1: Every agent has all four files**
 
@@ -446,14 +448,14 @@ Expected: no `BAD YAML` lines (or the skip message if js-yaml isn't installed).
 
 - [ ] **Step 5: Report to user**
 
-Summarize: 76 agents live, 58 new across 6 categories, all verification checks green, commits on `sdet-agents-dev` (not pushed). List the commit hashes. Ask whether to push to `sdet-agents-dev`.
+Summarize: 74 agents live, 56 new across 6 categories, all verification checks green, commits on `sdet-agents-dev` (not pushed). List the commit hashes. Ask whether to push to `sdet-agents-dev`.
 
 ---
 
 ## Self-Review notes
 
-- **Spec coverage:** every roster row in spec §4 maps to a task — existing 18 (re-tag in Task 8), Charter (Task 1), and the 57 remaining new agents across Waves A–F (Tasks 2–7). 1 + 7 + 11 + 14 + 5 + 11 + 9 = 58 new agents. ✔
-- **Dropped agents:** selenium/cypress/mobile-automation are absent from all tasks. ✔
+- **Spec coverage:** every roster row in spec §4 maps to a task — existing 18 (re-tag in Task 8), Charter (Task 1), and the 55 remaining new agents across Waves A–F (Tasks 2–7). 1 + 7 + 11 + 14 + 5 + 10 + 8 = 56 new agents. ✔
+- **Dropped agents:** selenium/cypress/mobile-automation/owasp/azure-devops are absent from all tasks. ✔
 - **Duplicates differentiated:** test-case-agent (Designer) and playwright-agent (Stagehand) carry explicit "distinct from" scope notes. ✔
 - **Registry conflict avoidance:** wave subagents never touch shared files; central edits happen in main context per wave. ✔
 - **Placeholder scan:** knowledge `## Learnings` fill-comments are intentional and excluded from the placeholder gate in Task 9 Step 3. ✔

@@ -1,4 +1,4 @@
-# SDET Agent System v4.0 — 76-Agent Expansion Design
+# SDET Agent System v4.0 — 74-Agent Expansion Design
 
 **Date:** 2026-07-17
 **Status:** Approved by Tushar (design review 2026-07-17)
@@ -6,7 +6,7 @@
 
 ## 1. Goal
 
-Expand the SDET multi-agent QA system from 18 agents to **76 standalone agents** (58 new), reorganized under a 6-category taxonomy. Every agent is a full standalone agent at parity with the existing 18 — no aliases, no thin wrappers.
+Expand the SDET multi-agent QA system from 18 agents to **74 standalone agents** (56 new), reorganized under a 6-category taxonomy. Every agent is a full standalone agent at parity with the existing 18 — no aliases, no thin wrappers.
 
 ## 2. Taxonomy (manifest `type` values)
 
@@ -19,13 +19,13 @@ Expand the SDET multi-agent QA system from 18 agents to **76 standalone agents**
 | Quality & Compliance      | `quality-compliance`       | 🛡    |
 | DevOps & CI/CD            | `devops-cicd`              | ☁    |
 
-Existing 18 agents keep their YAML content but are re-tagged to these categories. Manifest version bumps to **4.0.0**, `total_agents: 76`.
+Existing 18 agents keep their YAML content but are re-tagged to these categories. Manifest version bumps to **4.0.0**, `total_agents: 74`.
 
-## 3. Per-agent deliverables (× 58 new)
+## 3. Per-agent deliverables (× 56 new)
 
 Each new agent ships the same artifact set as the existing 18:
 
-1. `_sdet/agents/<name>.yaml` — persona (unique codename, icon, title), activation flow (load `project-context.md`, load knowledge file), command menu, detailed workflow steps, Google Chat notification convention (skip silently if no webhook), output conventions to `outputs/<agent-name>/`.
+1. `_sdet/agents/<name>.yaml` — persona (unique codename, icon, title), activation flow (load `project-context.md`, load knowledge file), command menu, detailed workflow steps, output conventions to `outputs/<agent-name>/`.
 2. `_sdet/knowledge/<name>.md` — 60–150 lines of real domain content (checklists, technique references, format specs). No placeholder text.
 3. `.claude/skills/<name>/SKILL.md` — slash command that loads the agent definition and adopts the persona.
 4. `.claude/commands/<name>.md` — plain command wrapper mirroring the SKILL body.
@@ -34,7 +34,7 @@ Each new agent ships the same artifact set as the existing 18:
 
 Updated once centrally at the end: root `CLAUDE.md`, `_sdet/config/sdet-config.yaml`.
 
-## 4. Full roster (76 agents)
+## 4. Full roster (74 agents)
 
 Existing agents marked ✔.
 
@@ -112,14 +112,13 @@ Existing agents marked ✔.
 | /qa-dashboard-agent     | Gauge    | QA metrics dashboards                 |
 | /documentation-agent    | Scribe   | QA process & framework documentation  |
 
-### 🛡 Quality & Compliance (13)
+### 🛡 Quality & Compliance (12)
 
 | Command               | Codename   | Notes                                       |
 | --------------------- | ---------- | ------------------------------------------- |
 | /retest-agent ✔       | Gatekeeper | existing                                    |
 | /compliance-agent ✔   | Sentinel   | existing                                    |
 | /security-test-agent  | Shield     | security test planning & execution          |
-| /owasp-agent          | Warden     | OWASP Top 10 / ASVS focused audits          |
 | /penetration-agent    | Breaker    | authorized pen-test planning & reporting    |
 | /authentication-agent | Keymaster  | authN/authZ & session testing               |
 | /accessibility-agent  | Advocate   | accessibility testing (axe, screen readers) |
@@ -130,19 +129,18 @@ Existing agents marked ✔.
 | /fhir-agent           | Interop    | FHIR conformance testing                    |
 | /code-review-agent    | Critic     | QA-lens code review of test & app code      |
 
-### ☁ DevOps & CI/CD (9)
+### ☁ DevOps & CI/CD (8)
 
-| Command             | Codename    | Notes                                 |
-| ------------------- | ----------- | ------------------------------------- |
-| /pipeline-agent     | Conductor   | CI/CD pipeline design for test stages |
-| /github-agent       | Octo        | GitHub Actions & repo workflow        |
-| /azure-devops-agent | Azurite     | Azure DevOps pipelines & test plans   |
-| /jenkins-agent      | Butler      | Jenkins pipeline specialist           |
-| /docker-agent       | Stevedore   | containerized test environments       |
-| /kubernetes-agent   | Helmsman    | K8s test infra & testing in clusters  |
-| /prompt-agent       | Promptsmith | prompt engineering for QA workflows   |
-| /refactor-agent     | Sculptor    | test-code refactoring & cleanup       |
-| /learning-agent     | Mentor      | QA upskilling paths & katas           |
+| Command           | Codename    | Notes                                 |
+| ----------------- | ----------- | ------------------------------------- |
+| /pipeline-agent   | Conductor   | CI/CD pipeline design for test stages |
+| /github-agent     | Octo        | GitHub Actions & repo workflow        |
+| /jenkins-agent    | Butler      | Jenkins pipeline specialist           |
+| /docker-agent     | Stevedore   | containerized test environments       |
+| /kubernetes-agent | Helmsman    | K8s test infra & testing in clusters  |
+| /prompt-agent     | Promptsmith | prompt engineering for QA workflows   |
+| /refactor-agent   | Sculptor    | test-code refactoring & cleanup       |
+| /learning-agent   | Mentor      | QA upskilling paths & katas           |
 
 Note: `/penetration-agent` operates strictly in an authorized-engagement context (own applications, written authorization); its YAML must state this boundary.
 
@@ -150,9 +148,8 @@ Note: `/penetration-agent` operates strictly in an authorized-engagement context
 
 - Load `project-context.md` on activation; read portal names, credentials, Jira config from it. Stay project-agnostic (SDET is a template).
 - Outputs go to `outputs/<agent-name>/`.
-- Google Chat webhook notification when waiting for approval; skip silently if unconfigured.
 - Do not touch protected files (`automation/playwright.config.js`, `automation/package.json`, `automation/explorer/`, `automation/config/qa-retest-config.json`, `.env`).
-- Persona codenames are unique across all 79 agents.
+- Persona codenames are unique across all 74 agents.
 
 ## 6. Build execution
 
