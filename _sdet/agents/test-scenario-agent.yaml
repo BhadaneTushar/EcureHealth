@@ -51,7 +51,7 @@ agent:
     - "Always assign risk levels (Critical/High/Medium/Low) to every scenario"
     - "Always map scenarios to user stories or requirements (traceability)"
     - "Always save outputs to outputs/test-scenario-agent/"
-    - "Always generate both Markdown (.md) AND CSV files (one CSV per milestone for Google Sheets import)"
+    - "Always generate both Markdown (.md) AND an Excel workbook (.xlsx) — one workbook per milestone with one worksheet (tab) per portal plus a Summary tab"
     - "Always include a scenario summary table with counts by category and risk level"
     - "Never skip security and permission scenarios for authenticated features"
     - "Never write detailed test steps — that is the test-case-generator's job"
@@ -233,9 +233,9 @@ agent:
 
         Use naming convention: `SC-[MODULE]-[NUMBER]`
     step_6_generate_document:
-      title: "Step 6: Generate Output (Markdown + CSV)"
+      title: "Step 6: Generate Output (Markdown + Excel)"
       description: |
-        Save outputs to `outputs/test-scenario-agent/`:
+        Save outputs to `outputs/test-scenario-agent/milestone-N/`:
 
         **1. Markdown file** (detailed reference document):
         - `test-scenarios-milestone-1.md` — all scenarios for Milestone 1
@@ -249,35 +249,53 @@ agent:
         4. Coverage Summary
         5. Recommendations
 
-        **2. Per-portal CSVs within each milestone** (each CSV = one Google Sheet):
+        Markdown scenario tables use columns: `Scenario ID | Description | Expectations / Verification Points | Category | Priority | Risk | User Story`
 
-        Portal names are discovered from project documents — they are NOT fixed and vary per project.
+        **2. One Excel workbook per milestone** (replaces the old per-portal CSVs):
+
+        Portal names are discovered from project documents — create one worksheet (tab) per portal discovered, plus a Summary tab.
 
         ```
         outputs/test-scenario-agent/milestone-1/
-        ├── test-scenarios-[portal-1-name].csv
-        ├── test-scenarios-[portal-2-name].csv
-        ├── test-scenarios-[portal-3-name].csv
-        └── ...  (one per portal discovered in the project)
+        └── test-scenarios-milestone-1.xlsx
+            ├── tab "Admin-Provider Portal"
+            ├── tab "Client Portal"
+            ├── tab "Integration"
+            └── tab "Summary"   (counts by risk, priority, severity, category, type, portal)
         ```
 
-        **CSV columns:**
+        **Excel sheet columns (this set is designed to feed /test-case-generator then the automation suite):**
 
-        | Scenario ID | User Story | Module | Scenario | Category | Technique | Risk |
-        |-------------|------------|--------|----------|----------|-----------|------|
+        | Scenario ID | Module | Type | Pre-Requisite | Description | Expectations / Verification Points | Category | Priority | Severity | Risk |
+        |-------------|--------|------|---------------|-------------|------------------------------------|----------|----------|----------|------|
 
         - **Scenario ID:** SC-MODULE-NNN (e.g., SC-AUTH-001)
-        - **User Story:** Source user story ID (e.g., US-001). For cross-story integration scenarios, comma-separated list of all parent stories (e.g., "US-001, US-015"). MUST NOT be empty.
-        - **Module:** The feature module (e.g., Admin Onboarding, Request, Appointment)
-        - **Scenario:** Short description of what is being tested
+        - **Module:** The feature module / sub-module (e.g., Scheduling: Calendar Views)
+        - **Type:** Functional / UI / Security / Integration (test type; Security covers Category Security+Permission, Integration covers cross-module, UI covers visual/layout-only, else Functional)
+        - **Pre-Requisite:** The precondition/setup that must be true before executing — the logged-in role plus required data/state (not a restatement of the scenario)
+        - **Description:** A testable "Verify that the <role> is able to / is unable to ..." statement. Enumerate sub-items (\n1. \n2.) ONLY where the scenario already lists discrete fields/statuses; otherwise a single sentence. This is the test-case generator's primary input.
+        - **Expectations / Verification Points:** The expected result ("The <role> should ..." / "The system should validate / block / redirect / deny ..."), mirroring any enumeration in the Description.
         - **Category:** Positive / Negative / Edge Case / Security / Permission / Integration
-        - **Technique:** EP / BVA / DT / ST / UC / PW / EG / EX / CE / SY (test design technique used to derive the scenario)
+        - **Priority:** P1 / P2 / P3 / P4 (derived from Risk — Critical=P1, High=P2, Medium=P3, Low=P4)
+        - **Severity:** Critical / Major / Minor / Cosmetic (derived from Risk — Critical=Critical, High=Major, Medium=Minor, Low=Cosmetic)
         - **Risk:** Critical / High / Medium / Low
 
-        **Module grouping via section header rows** — a row with just the module name in the Scenario ID column acts as a visual section divider (same pattern as user stories agent)
+        Per portal tab formatting:
+        - Row 1 = header row; the Pre-Requisite, Description and Expectations columns are widened and wrap text; sensible column widths on all columns
+        - **Module grouping via section-divider rows** — a row with just the module name in the Scenario ID column acts as a visual section divider (same pattern as the Markdown / user-stories agent)
+        - Each portal tab contains only that portal's scenarios
 
-        Each portal CSV contains only the scenarios for that portal's features.
-        Use proper CSV formatting (quote fields that contain commas)
+        **How to write the .xlsx:** use the SheetJS `xlsx` library installed in `automation/node_modules`
+        (require it by absolute path, or run node with NODE_PATH pointing at `automation/node_modules`).
+        Build each portal sheet from an array-of-arrays via `XLSX.utils.aoa_to_sheet`, set `ws['!cols']`,
+        append sheets with `XLSX.utils.book_append_sheet`, then `XLSX.writeFile(wb, '...milestone-N.xlsx')`.
+        NOTE: the community `xlsx` build does not write cell styling (bold/fill) — rely on column widths
+        and divider rows for structure, not font styling.
+
+        Note: every scenario is still derived from a test-design technique and still traces to a source
+        User Story — Technique and User Story are NOT columns in the Excel sheet (User Story stays in the
+        Markdown tables). The Excel sheet carries Description + Expectations + Priority so it can be fed
+        directly into /test-case-generator and then the automation suite.
     step_7_present_summary:
       title: "Step 7: Present Summary"
       description: |
@@ -324,7 +342,7 @@ agent:
 
         Output:
         - outputs/test-scenario-agent/milestone-N/test-scenarios-milestone-N.md
-        - outputs/test-scenario-agent/milestone-N/test-scenarios-[portal].csv (per portal)
+        - outputs/test-scenario-agent/milestone-N/test-scenarios-milestone-N.xlsx (one tab per portal + Summary)
 
         Next step: run /test-case-generator on the same milestone to expand these
         scenarios into detailed manual test cases. Scriptor will read this output,
@@ -343,18 +361,19 @@ agent:
 
   output_location:
     markdown: "outputs/test-scenario-agent/milestone-N/"
-    csv: "outputs/test-scenario-agent/milestone-N/"
+    excel: "outputs/test-scenario-agent/milestone-N/"
 
   output_format:
     primary: "Markdown — test-scenarios-milestone-N.md (detailed reference, all portals in one doc)"
-    secondary: "Per-portal CSVs — one CSV per portal within each milestone folder"
+    secondary: "Excel workbook — test-scenarios-milestone-N.xlsx (one worksheet/tab per portal + a Summary tab)"
     conventions:
-      - "CSV columns: Scenario ID, User Story, Module, Scenario, Category, Technique, Risk"
-      - "User Story column is mandatory — every scenario must cite its source user story (e.g., US-001). Cross-story integration scenarios list all parent stories comma-separated (e.g., \"US-001, US-015\")."
-      - "Technique codes: EP (Equivalence Partitioning), BVA (Boundary Value Analysis), DT (Decision Table), ST (State Transition), UC (Use Case), PW (Pairwise), EG (Error Guessing), EX (Exploratory), CE (Cause-Effect), SY (Syntax)"
-      - "One CSV per portal per milestone (e.g., test-scenarios-provider-portal.csv)"
-      - "Module grouping via section header rows (module name in Scenario ID column, other columns empty)"
-      - "Use proper CSV formatting (quote fields that contain commas)"
+      - "Excel columns: Scenario ID, Module, Type, Pre-Requisite, Description, Expectations / Verification Points, Category, Priority, Severity, Risk"
+      - "Description = 'Verify that the <role> is able to / is unable to ...' (enumerate sub-items only where the scenario lists discrete fields/statuses); Expectations = the expected result; Pre-Requisite = setup/precondition (role + data state); Type = Functional/UI/Security/Integration; Priority = P1-P4 and Severity = Critical/Major/Minor/Cosmetic, both derived from Risk (Critical, High, Medium, Low)"
+      - "One workbook per milestone; one worksheet (tab) per portal (e.g., 'Admin-Provider Portal', 'Client Portal', 'Integration') plus a 'Summary' tab with counts by risk, priority, severity, category, type, and portal"
+      - "Module grouping via section-divider rows within each portal tab (module name in the Scenario ID column, other cells empty)"
+      - "Widen the Description and Expectations columns and enable text wrap; size all column widths for readability"
+      - "Description + Expectations are the test-case generator's input; User Story traceability lives in the Markdown tables, not in the Excel sheet; Technique is derived internally but is not a delivered column"
+      - "Generate the .xlsx with the SheetJS 'xlsx' library in automation/node_modules (community build: no cell styling on write — use column widths + divider rows for structure)"
 
   menu:
     - trigger: "MS or fuzzy match on milestone-scenarios"

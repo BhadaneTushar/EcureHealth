@@ -2,9 +2,9 @@
 # Central registry of all agents in the system
 
 manifest:
-  version: "3.0.0"
+  version: "3.2.0"
   module: "sdet"
-  total_agents: 15
+  total_agents: 18
 
 agents:
   # === DISCOVERY AGENTS ===
@@ -90,7 +90,7 @@ agents:
     file: "_sdet/agents/automation-agent.yaml"
     command: "/automation-agent"
     type: "execution"
-    description: "Writes Playwright E2E tests using POM pattern (Direct Automation or Codegen Capture)"
+    description: "Writes Playwright E2E tests using POM across 6 modes (Exploratory, Direct-from-source, Workflow chains, Record+Smart-Fill, Chrome Live/Observe, Record-First codegen) with MUI/Keycloak mastery + data verification"
 
   - id: "api-test-agent"
     name: "Requester"
@@ -100,6 +100,24 @@ agents:
     command: "/api-test-agent"
     type: "execution"
     description: "Writes Playwright API tests from Swagger, Postman, source code, or manual specs"
+
+  - id: "workflow-agent"
+    name: "Pathfinder"
+    icon: "\U0001F9ED"
+    title: "Senior QA Workflow Analyst & Behavioral Health E2E Journey Specialist"
+    file: "_sdet/agents/workflow-agent.yaml"
+    command: "/workflow-agent"
+    type: "execution"
+    description: "Two-phase role-based E2E workflows: Phase 1 generates role-wise workflow docs (multi-sheet XLSX + markdown with Priority/Automatable/Route-API + Coverage Matrix); Phase 2 (after approval) builds API precondition fixtures, page objects, and serial Playwright specs"
+
+  - id: "performance-test-agent"
+    name: "Benchmark"
+    icon: "⚡"
+    title: "Senior Performance Test Engineer"
+    file: "_sdet/agents/performance-test-agent.yaml"
+    command: "/performance-test-agent"
+    type: "execution"
+    description: "Records a workflow via Playwright, converts HAR to a correlated JMeter test plan, runs load/stress tests, and produces an HTML dashboard + verdict report"
 
   # === REPORTING AGENT ===
   - id: "bug-reporter"
@@ -111,6 +129,15 @@ agents:
     type: "reporting"
     description: "Creates structured, actionable bug reports with root cause analysis"
 
+  - id: "simple-bug-reporter"
+    name: "Spotter"
+    icon: "\U0001F4A2"
+    title: "Quick Bug Report Writer"
+    file: "_sdet/agents/simple-bug-reporter.yaml"
+    command: "/bugreport"
+    type: "reporting"
+    description: "Quick, no-ceremony bug reports — no evidence, no user story linking, just the bug"
+
   # === VERIFICATION AGENT ===
   - id: "retest-agent"
     name: "Gatekeeper"
@@ -121,25 +148,14 @@ agents:
     type: "verification"
     description: "Validates bug fixes via Jira, deployment checks, and browser retesting"
 
-  # === COMPLIANCE AGENT ===
   - id: "compliance-agent"
-    name: "Guardian"
-    icon: "🛡️"
-    title: "Healthcare Compliance Auditor"
+    name: "Sentinel"
+    icon: "\U0001F6E1️"
+    title: "Senior Healthcare Compliance Auditor"
     file: "_sdet/agents/compliance-agent.yaml"
     command: "/compliance-agent"
-    type: "compliance"
-    description: "Audits frontend, backend, and runtime for HIPAA/SOC 2/HITRUST compliance, PHI exposure, and security gaps"
-
-  # === RELEASE DOCUMENTATION AGENT ===
-  - id: "release-note-agent"
-    name: "Releaser"
-    icon: "📦"
-    title: "Senior Release Documentation Specialist"
-    file: "_sdet/agents/release-note-agent.yaml"
-    command: "/release-note-agent"
-    type: "reporting"
-    description: "Generates milestone-based release notes with test summaries and Jira bug data, exported as Markdown and Word"
+    type: "verification"
+    description: "Audits applications for HIPAA / BAA / SOC 2 / CCPA / California / FHIR / OWASP API / IaC compliance; produces consolidated compliance report"
 
   # === METRICS AGENT ===
   - id: "jira-bug-tracker"
@@ -151,6 +167,16 @@ agents:
     type: "reporting"
     description: "Fetches bug data from Jira and generates dashboard reports with status/priority metrics"
 
+  # === DOCUMENTATION AGENT ===
+  - id: "release-note-agent"
+    name: "Releaser"
+    icon: "📦"
+    title: "Senior Release Documentation Specialist"
+    file: "_sdet/agents/release-note-agent.yaml"
+    command: "/release-note-agent"
+    type: "reporting"
+    description: "Generates milestone-based release notes as Markdown + Word (.docx) from project context and Jira bug data"
+
 # Workflow order (recommended sequence for new projects)
 workflow_order:
   - mom-agent              # 1. Document meetings
@@ -161,12 +187,13 @@ workflow_order:
   - test-scenario-agent          # 6. Create high-level test scenarios
   - test-case-generator          # 7. Generate detailed test cases
   - automation-agent             # 8. Write E2E tests
+  - workflow-agent               # 8b. Role-based E2E workflows (docs + serial automation)
   - api-test-agent               # 9. Write API tests
+  - performance-test-agent       # 9c. Performance/load testing (JMeter)
   - bug-reporter                 # 10. Report bugs
   - retest-agent                 # 11. Verify fixes
-  - jira-bug-tracker             # 12. Bug metrics dashboard
-  - compliance-agent             # 13. Compliance & security audit (any time after repo analysis)
-  - release-note-agent           # 14. Milestone release notes
+  - jira-bug-tracker         # 12. Bug metrics dashboard
+  - release-note-agent       # 13. Generate milestone release notes
 
 # Agent categories
 categories:
@@ -180,14 +207,11 @@ categories:
     agents: ["test-scenario-agent", "test-case-generator"]
     description: "Test scenario and test case design"
   execution:
-    agents: ["automation-agent", "api-test-agent"]
-    description: "Test automation and API test execution"
+    agents: ["automation-agent", "api-test-agent", "workflow-agent", "performance-test-agent"]
+    description: "Test automation, API test execution, role-based E2E workflows, and performance testing"
   reporting:
-    agents: ["bug-reporter", "jira-bug-tracker", "release-note-agent"]
+    agents: ["bug-reporter", "simple-bug-reporter", "jira-bug-tracker", "release-note-agent"]
     description: "Bug reporting, defect tracking, metrics, and release documentation"
   verification:
-    agents: ["retest-agent"]
-    description: "Fix verification and release gating"
-  compliance:
-    agents: ["compliance-agent"]
-    description: "HIPAA/SOC 2/HITRUST compliance auditing and PHI exposure detection"
+    agents: ["retest-agent", "compliance-agent"]
+    description: "Fix verification, release gating, and healthcare compliance auditing"

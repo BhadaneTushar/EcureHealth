@@ -54,6 +54,23 @@ Identify the application module (e.g., Auth, Dashboard, Payments, Reports, User 
 
 ## Step 3: Create Bug Report
 
+### Consolidation Rule (READ FIRST)
+
+**One page = one bug report.** If multiple issues are found on the same page, screen, drawer, form, or modal, DO NOT create separate bug reports for each issue. Instead:
+
+- Write a **single consolidated bug report** for that page.
+- List every issue inside an **"Issues Found"** section as numbered items (Issue 1, Issue 2, …).
+- Use ONE `BUG-MODULE-NNN` ID for the whole report.
+- Use the **highest** severity and priority among the grouped issues as the report-level severity/priority.
+- Each issue inside the report still gets its own Steps / Expected / Actual / Technical Analysis / Evidence.
+
+**When to split into separate reports:**
+- Issues are on **different pages** within the same module → separate reports.
+- Issues are in **different modules** → separate reports.
+- When in doubt → consolidate.
+
+### Template
+
 Use the `bug-report-template.md` template if available. If not, structure the report with the following sections:
 
 ### 3.1 Title
@@ -118,3 +135,28 @@ Attach or embed:
 4. **Notify relevant agents** via handoff suggestions:
    - S1/S2 bugs: Suggest handoff to Planner (QA Architect) for strategy impact assessment.
    - Test-related bugs: Suggest handoff to Automator (Automation Agent) for test fixes.
+
+---
+
+## Step 5: Jira Logging — OPT-IN ONLY (DO NOT RUN BY DEFAULT)
+
+**The default bug report workflow ENDS at Step 4.** Do NOT touch Jira unless the user has
+explicitly approved it in the current turn.
+
+### Rules
+1. After Step 4, present the local report path and ask ONCE:
+   > Bug report ready at `outputs/bug-reporter/<file>`. Want me to log it to Jira? (yes/no)
+2. **Do not call any Jira MCP tool, and do not run any `curl` command against `$JIRA_URL`,
+   until the user replies with an explicit affirmative** ("yes", "go ahead", "log it", "push it").
+3. Silence, ambiguity, or a tangential reply is NOT approval — ask again or stop.
+4. Approval for a previous bug does NOT carry over. Each bug needs its own explicit approval.
+5. If the user says "no", "not yet", "hold", "wait", or anything non-affirmative → STOP. Keep
+   the local report only. Do not retry, do not auto-escalate.
+
+### Only after explicit approval
+- Create the Jira issue via the `jira-hopenotes` MCP server (or fall back to `curl` with
+  credentials from `automation/.env`).
+- Link the bug to the related user story (issue link type: `Causes`).
+- Attach screenshots from `outputs/bug-reporter/screenshots/` to the Jira ticket.
+- Update the local bug report with the Jira ticket key.
+- Announce: `Bug logged to Jira: HOPE-XXX`.

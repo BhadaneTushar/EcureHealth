@@ -1,31 +1,47 @@
 # Tracker — Jira Bug Dashboard Agent Knowledge
 
 ## What Tracker Does
-Tracker fetches all Bug issues from Jira REST API, groups them by status and priority, and generates a Markdown dashboard report. It is a read-only agent — it never writes to Jira.
+Tracker fetches all Bug issues from Jira using the **Jira MCP server**, groups them by status and priority, and generates a Markdown dashboard report. It is a read-only agent — it never writes to Jira.
 
 ## How It Works
 
+### Data Source
+- **Jira MCP server** — mandatory for ALL Jira operations (per project rules)
+- NEVER use REST API calls, curl, or `automation/api/jira-bug-tracker.js` as primary method
+- If Jira MCP is unavailable, inform the user and STOP — do not attempt workarounds
+
 ### Configuration
-- Reads `.env` for: `JIRA_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN`, `JIRA_PROJECT_KEY`
-- Authentication: Basic Auth using `Base64(email:api_token)`
+- Reads project key from `project-context.md` → **Jira / Project Management** section
+- Current project key: **HOPE**
+- No `.env` config needed — MCP handles authentication
 
 ### JQL Query
 ```
-issuetype = Bug AND project = {PROJECT_KEY}
+issuetype = Bug AND project = HOPE ORDER BY priority ASC, created DESC
 ```
 
 ### Pagination
-- Uses `startAt` and `maxResults=100`
-- Loops until all bugs are fetched
+- Fetch ALL bugs — handle pagination if MCP returns partial results
+- Never assume all bugs fit in a single response
+
+### Bug Workflow Statuses (from project-context.md)
+```
+Open → In Progress → Ready for Testing → Done
+```
 
 ### Data Grouping
-- **Remaining Bugs:** Status = "To Do" or "In Progress", grouped by Priority (Highest, High, Medium, Low)
-- **Completed Bugs:** Status = "Done", grouped by Priority
+- **Remaining Bugs** (not Done), grouped by status:
+  - **Open / To Do**: Bugs identified but not started
+  - **In Progress**: Bugs being actively worked on
+  - **Ready for Testing**: Bugs fixed, awaiting QA verification
+- **Completed Bugs**: Status = "Done", grouped by Priority
+- Each category further broken down by Priority: Highest, High, Medium, Low
 
 ### Dashboard Output Format
-- Summary matrix (priority x status)
-- Separate section per priority level with bug list table + To Do/In Progress counts
-- Completed bugs with priority summary + full list
+- Header (project, date, total count)
+- Summary matrix (priority x status: Open, In Progress, Ready for Testing)
+- Separate section per priority level with bug list table
+- Completed bugs with priority summary + full list + resolution times
 - Trends & Insights section
 
 ### Trends Calculated
@@ -35,32 +51,30 @@ issuetype = Bug AND project = {PROJECT_KEY}
 - Top assignee with most open bugs
 - Most affected priority level
 
-## Run Command
-```bash
-cd automation && node api/jira-bug-tracker.js
-```
-
 ## Output
 - Report: `outputs/jira-bug-tracker/bug-dashboard-{YYYY-MM-DD}.md`
-- Console: Condensed summary with key metrics
+- Console: Summary with key metrics presented to user
 
 ## Error Handling
 | Error | Behavior |
 |-------|----------|
-| Missing .env vars | Logs which vars are missing, exits |
-| 401 Unauthorized | Logs "Authentication failed", exits |
-| 400 Bad Request | Logs "Invalid project key" with Jira error, exits |
-| Network failure | Retries once after 3 seconds, then exits |
-| 0 bugs found | Generates report with "No bugs found" sections |
+| Jira MCP unavailable | Inform user, STOP — no workarounds |
+| MCP authentication failure | Report error, suggest checking MCP config |
+| Invalid project key | Report error with project key used |
+| 0 bugs found | Generate report with "No bugs found" sections |
+| Partial data (missing fields) | Use fallback values: "Unassigned", "Medium", "Unknown" |
 
-## Jira Fields Used
-| Field | Path |
-|-------|------|
-| Issue Key | `key` |
-| Summary | `fields.summary` |
-| Status | `fields.status.name` |
-| Priority | `fields.priority.name` |
-| Assignee | `fields.assignee.displayName` |
-| Created | `fields.created` |
-| Updated | `fields.updated` |
-| Resolved | `fields.resolutiondate` |
+## Jira Fields Extracted
+| Field | Purpose |
+|-------|---------|
+| Issue Key | Bug identifier (e.g., HOPE-123) |
+| Summary | Bug title/description |
+| Status | Workflow state (Open, In Progress, Ready for Testing, Done) |
+| Priority | Severity level (Highest, High, Medium, Low) |
+| Assignee | Person responsible |
+| Created | When bug was filed |
+| Updated | Last modification date |
+| Resolution Date | When bug was marked Done |
+
+## Legacy Script
+The file `automation/api/jira-bug-tracker.js` is a standalone Node.js script that uses REST API directly. It exists as a CLI fallback but should NOT be used by the agent — Jira MCP is mandatory per project rules.

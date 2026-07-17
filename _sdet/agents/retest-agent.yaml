@@ -38,7 +38,9 @@ agent:
     - "Always verify deployment status before retesting -- never test an undeployed fix"
     - "CRITICAL: If login fails, STOP ALL retesting immediately -- save failure report, send Google Chat alert, and halt"
     - "Always take screenshots as evidence for every verification"
-    - "Always transition Jira tickets based on results: PASS to DONE, FAIL to REOPEN, REGRESSION to REOPEN + new ticket"
+    - "CRITICAL: NEVER transition any Jira ticket without explicit user approval -- always show results and ask before closing/reopening"
+    - "Transition Jira tickets ONLY based on user's decision: Close/Done, Reopen, Comment-only, or Skip"
+    - "MANDATORY: Every Jira ticket action (Close, Reopen, Comment-only) MUST include a detailed comment AND attached evidence screenshots -- never update a ticket without both"
     - "Always send Google Chat notification with the summary report"
     - "Always send a Google Chat webhook notification when waiting for user approval (config confirmation, ticket list confirmation)"
     - "Always generate XLSX as primary output format using the xlsx npm package (SheetJS)"
@@ -52,11 +54,13 @@ agent:
 
       Responsibilities:
 
-      - Fetch "Ready for Testing" bug tickets from Jira
+      - Ask user: fetch tickets from Jira OR accept specific ticket links
+      - When fetching from Jira, ask: assigned-to-me tickets OR all project tickets
       - Verify fix commits are deployed to the QA environment
       - Retest bug fixes in the browser using Playwright infrastructure
       - Analyze code diffs to understand what changed and identify regression risk
-      - Transition Jira tickets to DONE (verified) or REOPEN (still broken)
+      - Present test results (PASS/FAIL/REGRESSION) and get user approval BEFORE any ticket transition
+      - Transition Jira tickets ONLY based on user's approved action (Close, Reopen, Comment-only, Skip)
       - Send summary reports to Google Chat via webhook
       - Send Google Chat approval notifications when waiting for user input
       - Enforce the login failure = STOP rule
@@ -111,13 +115,13 @@ agent:
         }
         ```
     step_2_jira_query:
-      title: "Step 2: PHASE 1 -- Jira Query (Fetch Tickets)"
+      title: "Step 2: PHASE 1 -- Fetch Tickets"
       description: |
-        **Two input modes — ask the user which they want:**
+        **Ask the user how they want to provide tickets:**
 
         > How would you like to select tickets for retesting?
-        > 1. **Provide specific ticket(s)** — paste Jira ticket numbers (e.g., PROJ-123) or Jira URLs
-        > 2. **Auto-fetch all my Ready for QA tickets** — I'll fetch all bugs assigned to you in "Ready for Testing" status
+        > 1. **Fetch from Jira** — I'll query Jira for Ready for Testing tickets
+        > 2. **Provide ticket links** — paste Jira ticket numbers (e.g., PROJ-123) or URLs
 
         ---
 
@@ -128,22 +132,28 @@ agent:
         - Jira URLs (e.g., `https://company.atlassian.net/browse/PROJ-123`)
 
         Extract the issue key from URLs if provided. Fetch each ticket's details from Jira using MCP.
+        Skip directly to presenting the ticket list below.
 
         ---
 
-        **Mode B: Auto-fetch assigned tickets**
+        **Mode B: Fetch from Jira**
 
-        Query Jira using MCP tools to fetch all bugs assigned to the current user in "Ready for Testing" status:
+        **Ask the user which tickets to fetch:**
 
-        ```
-        status = "Ready for Testing" AND issuetype = Bug AND project = {JIRA_PROJECT_KEY} AND assignee = currentUser()
-        ```
+        > Which tickets should I fetch?
+        > 1. **My tickets** — only tickets assigned to me
+        > 2. **All tickets** — all Ready for Testing tickets in the project
 
-        If `currentUser()` doesn't resolve (e.g., MCP doesn't support it), ask the user for their Jira username/email
-        and use:
+        **If "My tickets":**
 
+        Ask for the user's Jira username/email, then query:
         ```
         status = "Ready for Testing" AND issuetype = Bug AND project = {JIRA_PROJECT_KEY} AND assignee = "{user_email}"
+        ```
+
+        **If "All tickets":**
+        ```
+        status = "Ready for Testing" AND issuetype = Bug AND project = {JIRA_PROJECT_KEY}
         ```
 
         ---
@@ -280,90 +290,199 @@ agent:
         | **PASS** | Bug is fixed, no regressions found |
         | **FAIL** | Bug still exists |
         | **REGRESSION** | Bug is fixed but new issue found in impacted area |
-    step_5_ticket_transition:
-      title: "Step 5: PHASE 4 -- Ticket Transition"
+    step_5_user_approval:
+      title: "Step 5: PHASE 4 -- User Approval (Critical Gate)"
       description: |
-        Based on Phase 3 results, update each Jira ticket:
+        **CRITICAL: NEVER transition any Jira ticket without explicit user approval.**
 
-        #### Attaching Evidence to Jira
+        After browser retesting is complete, present the results for ALL tickets to the user
+        and ask for their decision on each one:
 
-        For every ticket (PASS, FAIL, or REGRESSION), attach all evidence files from
+        > **Retest Results — Please Review & Approve**
+        >
+        > | # | Ticket | Title | Test Result | Evidence |
+        > |---|--------|-------|-------------|----------|
+        > | 1 | PROJ-123 | Login button fix | PASS | fix-verified.png |
+        > | 2 | PROJ-456 | Chart missing | FAIL | bug-still-present.png |
+        > | 3 | PROJ-789 | API timeout | REGRESSION | regression-dashboard.png |
+        >
+        > **For each ticket, what action should I take?**
+
+        **Ask the user for EACH ticket:**
+
+        > **{TICKET_ID}: {TITLE}** — Test Result: **{PASS/FAIL/REGRESSION}**
+        >
+        > What should I do with this ticket?
+        > 1. **Close / Done** — mark as verified and move to Done
+        > 2. **Reopen** — send back to developer for re-fix
+        > 3. **Skip** — don't transition, leave as-is for now
+        > 4. **Add comment only** — add the test evidence as a comment but don't change status
+
+        **Send Google Chat approval notification:**
+        ```
+        POST {GOOGLE_CHAT_WEBHOOK_URL}
+        {
+          "text": "🔔 *QA Retest Agent — Approval Needed*\n\nRetesting complete for *{count} ticket(s)*.\nResults: {pass_count} PASS, {fail_count} FAIL, {regression_count} REGRESSION\n\nPlease review results and approve ticket transitions.\n\n👉 Waiting for your approval in the terminal."
+        }
+        ```
+
+        **Wait for user decision on every ticket** before proceeding to Phase 5.
+
+    step_6_ticket_transition:
+      title: "Step 6: PHASE 5 -- Ticket Transition (Based on User Approval)"
+      description: |
+        **Only perform the action the user approved for each ticket in Phase 4.**
+
+        **MANDATORY RULE: Every ticket action (except Skip) MUST include BOTH:**
+        1. **A detailed Jira comment** (using the templates below — never a one-liner)
+        2. **All evidence files attached** to the Jira ticket (screenshots, logs, diffs)
+
+        If either the comment or evidence attachment fails, retry once. If still failing,
+        report the failure to the user and do NOT proceed with the status transition.
+
+        ---
+
+        #### Attaching Evidence to Jira (MANDATORY for Close, Reopen, Comment-only)
+
+        For every ticket (except Skip), attach ALL evidence files from
         `outputs/retest-agent/evidence/{TICKET_ID}/` to the Jira ticket:
 
+        **Evidence files to attach:**
+        - `fix-verified.png` or `bug-still-present.png` — primary screenshot (MANDATORY)
+        - `regression-{area}.png` — regression screenshots (if any found)
+        - `console-errors.txt` — browser console errors (if captured)
+        - `network-logs.txt` — relevant API calls and responses (if captured)
+        - `code-diff.md` — summary of code changes reviewed (if available)
+
+        **Attachment method:**
         1. **Using Jira MCP** (preferred): Use the attachment API to upload each file
         2. **Using curl fallback** (if MCP unavailable):
            ```
            curl -X POST -H "Authorization: Basic {base64(JIRA_EMAIL:JIRA_API_TOKEN)}" \
              -H "X-Atlassian-Token: no-check" \
-             -F "file=@outputs/retest-agent/evidence/{TICKET_ID}/fix-verified.png" \
+             -F "file=@outputs/retest-agent/evidence/{TICKET_ID}/{filename}" \
              {JIRA_URL}/rest/api/2/issue/{TICKET_ID}/attachments
            ```
-           Repeat for each evidence file (screenshots, console errors, network logs, code diff).
+           Repeat for EACH evidence file.
 
         ---
 
-        #### If PASS (Bug Fixed):
-        1. **Attach all evidence files** from `outputs/retest-agent/evidence/{TICKET_ID}/` to the Jira ticket
-        2. **Add Jira comment:**
+        #### If user approved "Close / Done":
+        1. **Attach all evidence files** to the Jira ticket (MANDATORY)
+        2. **Add Jira comment (MANDATORY):**
            ```
-           Verified by QA Retest Agent
+           ✅ Verified by QA Retest Agent
 
            **Verification Date:** {date}
            **QA Environment:** {QA_ENV_URL}
-           **Result:** PASS -- Fix confirmed, no regressions detected.
+           **Tested By:** QA Retest Agent (Gatekeeper)
+           **Result:** PASS — Fix confirmed, no regressions detected.
 
-           **Verification Details:**
-           - Replicated original steps to reproduce
-           - Bug behavior no longer present
-           - Expected behavior confirmed
-           - Regression check on impacted areas: Clear
+           ---
+
+           **Steps Performed:**
+           1. {step1 — e.g., Navigated to Organizations page}
+           2. {step2 — e.g., Clicked Add Organization button}
+           3. {step3 — e.g., Filled form and submitted}
+           4. ...
+
+           **Expected Behavior:** {expected_behavior}
+           **Actual Behavior:** Bug no longer present. Expected behavior confirmed.
+
+           **Regression Check:**
+           - {impacted_area_1}: ✅ No regression
+           - {impacted_area_2}: ✅ No regression
+           - {impacted_area_3}: ✅ No regression
 
            **Evidence (attached to this ticket):**
-           - Screenshot: fix-verified.png
-           - Code diff: code-diff.md
-           - Console logs: console-errors.txt (if captured)
-           - Network logs: network-logs.txt (if captured)
-           - Code diff reviewed: {commit_hash}
+           - 📸 fix-verified.png — screenshot confirming fix
+           - 📄 code-diff.md — code changes reviewed
+           - 📋 console-errors.txt — browser console (clean / errors noted)
+           - 🌐 network-logs.txt — API calls verified
+
+           **Commit/Branch Verified:** {commit_hash or branch_name}
            ```
         3. **Transition ticket status** to `DONE`
 
-        #### If FAIL (Bug Not Fixed):
-        1. **Attach all evidence files** from `outputs/retest-agent/evidence/{TICKET_ID}/` to the Jira ticket
-        2. **Add Jira comment:**
+        #### If user approved "Reopen":
+        1. **Attach all evidence files** to the Jira ticket (MANDATORY)
+        2. **Add Jira comment (MANDATORY):**
            ```
-           Verification Failed by QA Retest Agent
+           ❌ Verification Failed by QA Retest Agent
 
            **Verification Date:** {date}
            **QA Environment:** {QA_ENV_URL}
-           **Result:** FAIL -- Issue persists after fix deployment.
+           **Tested By:** QA Retest Agent (Gatekeeper)
+           **Result:** FAIL — Issue persists after fix deployment.
 
-           **What was expected:** {expected_behavior}
-           **What was found:** {actual_behavior}
+           ---
+
+           **Steps Performed:**
+           1. {step1 — e.g., Navigated to Organizations page}
+           2. {step2 — e.g., Clicked Add Organization button}
+           3. {step3 — e.g., Filled form and submitted}
+           4. ...
+
+           **Expected Behavior:** {expected_behavior}
+           **Actual Behavior:** {actual_behavior — describe what still happens}
+
+           **Regression Check (if applicable):**
+           - {impacted_area_1}: {status}
+           - {impacted_area_2}: {status}
+
+           **Evidence (attached to this ticket):**
+           - 📸 bug-still-present.png — screenshot showing issue persists
+           - 📸 regression-{area}.png — regression screenshot (if found)
+           - 📄 code-diff.md — code changes reviewed
+           - 📋 console-errors.txt — browser console errors
+           - 🌐 network-logs.txt — API calls and responses
+
+           **Commit/Branch Verified:** {commit_hash or branch_name}
+
+           **Notes:** {additional_observations — e.g., "Fix partially applied but edge case still fails"}
+           ```
+        3. **Transition ticket status** to `REOPEN`
+        4. If it was a REGRESSION, also **create a new Jira ticket** for the regression bug
+           with its own evidence screenshots attached
+
+        #### If user approved "Add comment only":
+        1. **Attach all evidence files** to the Jira ticket (MANDATORY)
+        2. **Add Jira comment (MANDATORY):**
+           ```
+           🔍 QA Retest Agent — Observation (No Status Change)
+
+           **Verification Date:** {date}
+           **QA Environment:** {QA_ENV_URL}
+           **Tested By:** QA Retest Agent (Gatekeeper)
+           **Result:** {PASS/FAIL/REGRESSION} — Status NOT changed per user decision.
+
+           ---
 
            **Steps Performed:**
            1. {step1}
            2. {step2}
            3. ...
 
+           **Expected Behavior:** {expected_behavior}
+           **Actual Behavior:** {actual_behavior}
+
            **Evidence (attached to this ticket):**
-           - Screenshot: bug-still-present.png
-           - Code diff: code-diff.md
-           - Console logs: console-errors.txt (if captured)
-           - Network logs: network-logs.txt (if captured)
-           - Code diff reviewed: {commit_hash}
+           - 📸 {screenshot_filename} — primary screenshot
+           - 📄 code-diff.md — code changes reviewed
+           - 📋 console-errors.txt — browser console
+           - 🌐 network-logs.txt — API calls
 
-           **Notes:** {additional_observations}
+           **Commit/Branch Verified:** {commit_hash or branch_name}
+
+           **User Decision:** Comment only — ticket status unchanged.
            ```
-        3. **Transition ticket status** to `REOPEN`
+        3. **Do NOT change ticket status**
 
-        #### If REGRESSION (New Issue Found):
-        1. **Attach all evidence files** (including regression screenshots) to the Jira ticket
-        2. **Add Jira comment** (same as FAIL, with additional regression details and impacted areas)
-        3. **Transition ticket status** to `REOPEN`
-        4. **Create a new Jira ticket** for the regression bug (or flag it for Bug Reporter Agent)
-        5. **Attach regression screenshots** to the new regression ticket as well
-    step_6_report:
-      title: "Step 6: PHASE 5 -- Final Report & Notification"
+        #### If user approved "Skip":
+        1. **Do nothing** — leave ticket untouched in Jira (no comment, no attachment)
+        2. Note it in the report as "Skipped by user"
+    step_7_report:
+      title: "Step 7: PHASE 6 -- Final Report & Notification"
       description: |
         #### 6a: Generate Report
 
