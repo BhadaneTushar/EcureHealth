@@ -52,6 +52,7 @@
 | API Test Agent | `outputs/api-test-agent/` |
 | Bug Reporter | `outputs/bug-report-agent/` |
 | Retest Agent | `outputs/retest-agent/` |
+| Scenario Runner | `outputs/scenario-runner-agent/` |
 | Jira Bug Tracker | `outputs/jira-bug-tracker-agent/` |
 
 ### Google Chat Approval Notifications (ALL agents)

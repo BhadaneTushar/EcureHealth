@@ -1,0 +1,41 @@
+# Run Scenario Sheet Workflow
+# Agent: Runner (Scenario Runner Agent)
+# Purpose: Execute every scenario in a scenario sheet against the QA application, record results in the sheet, and save a summary of all failed scenarios for bug reporting
+
+workflow:
+  metadata:
+    id: "run-scenario-sheet"
+    name: "Run Scenario Sheet"
+    trigger: "run scenarios, execute scenario sheet, test scenarios from sheet, scenario run"
+    agent: "scenario-runner-agent"
+
+  config:
+    loads:
+      - "{project-root}/project-context.md"
+      - "{project-root}/_sdet/knowledge/scenario-runner-agent.md"
+    scale_aware: false
+
+  inputs:
+    - name: "sheet"
+      description: "Google Sheets URL (with #gid= for the tab), sheet ID, or path to a local .xlsx file"
+      required: true
+    - name: "tabs"
+      description: "Tab name(s) or gid(s) to run; defaults to the tab in the URL, otherwise the user is asked"
+      required: false
+
+  instructions: "instructions.md"
+  checklist: "checklist.md"
+
+  outputs:
+    - path: "outputs/scenario-runner-agent/{tab-kebab}-{date}/"
+      files:
+        - "scenarios.json"
+        - "results.json"
+        - "report.md"
+        - "evidence/"
+        - "failed-scenarios.md"
+        - "failed-scenarios.json"
+    - path: "the scenario sheet"
+      files:
+        - "Status column (dropdown value)"
+        - "Comments column (non-Pass rows only)"

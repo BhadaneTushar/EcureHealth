@@ -25,6 +25,7 @@ Check each agent's output folder for existing files:
 | `outputs/api-test-agent/` | Requester (API Tests) | Execution |
 | `outputs/bug-report-agent/` | Catcher (Bug Reports) | Reporting |
 | `outputs/retest-agent/` | Gatekeeper (Retest) | Verification |
+| `outputs/scenario-runner-agent/` | Runner (Scenario Execution) | Execution |
 
 For each folder:
 - **Empty or missing** → Phase not started

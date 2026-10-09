@@ -148,6 +148,15 @@ agents:
     type: "quality-compliance"
     description: "Validates bug fixes via Jira, deployment checks, and browser retesting"
 
+  - id: "scenario-runner-agent"
+    name: "Runner"
+    icon: "🏃"
+    title: "Scenario Execution Engineer"
+    file: "_sdet/agents/scenario-runner-agent.yaml"
+    command: "/scenario-runner-agent"
+    type: "quality-compliance"
+    description: "Executes a scenario sheet against the app via UI, records Pass/Fail in the sheet, then saves a summary of all failed scenarios for bug reporting"
+
   - id: "compliance-agent"
     name: "Sentinel"
     icon: "\U0001F6E1️"
@@ -702,6 +711,7 @@ workflow_order:
   - performance-test-agent       # 9c. Performance/load testing (JMeter)
   - bug-report-agent                 # 10. Report bugs
   - retest-agent                 # 11. Verify fixes
+  - scenario-runner-agent        # 11b. Execute a scenario sheet via UI, record Pass/Fail, save failed-scenarios summary
   - jira-bug-tracker-agent         # 12. Bug metrics dashboard
   - release-note-agent       # 13. Generate milestone release notes
 
@@ -725,7 +735,7 @@ categories:
     description: "Bug reporting, RCA, execution/summary reports, dashboards, and documentation"
   quality-compliance:
     icon: "🛡"
-    agents: ["retest-agent", "compliance-agent", "security-test-agent", "penetration-agent", "authentication-agent", "accessibility-agent", "wcag-agent", "hipaa-agent", "soc2-agent", "ccpa-agent", "fhir-agent", "code-review-agent"]
+    agents: ["retest-agent", "scenario-runner-agent", "compliance-agent", "security-test-agent", "penetration-agent", "authentication-agent", "accessibility-agent", "wcag-agent", "hipaa-agent", "soc2-agent", "ccpa-agent", "fhir-agent", "code-review-agent"]
     description: "Release gating, security, accessibility, compliance auditing, and QA code review"
   devops-cicd:
     icon: "☁"

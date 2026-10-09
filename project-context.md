@@ -95,6 +95,15 @@
 - **Bug Workflow**: Open → In Progress → Ready for Testing → Done
 - **Sprint Duration**: [2 weeks]
 
+## Scenario Runner
+
+- Command: `/scenario-runner-agent <sheet URL | .xlsx path> [tab]`
+- Scenario workbook: [Google Sheet URL or .xlsx path] (one tab per module)
+- Environment: [QA URL] only · timezone [e.g. Asia/Kolkata] · UI-only verdicts
+- Helpers: `automation/scripts/scenario-runner/sheet.js` (sheet I/O), `session.js` (role logins from `automation/.env`), `failed-json.js`
+- App notes (role accounts, routes, quirks): `automation/scripts/scenario-runner/APP-NOTES.md`
+- Output for bug reporting: `outputs/scenario-runner-agent/<tab>-<date>/failed-scenarios.md` → give it to `/bug-report-agent` (Runner never writes to Jira)
+
 ## Current Phase
 
 > Check the box for your current project phase. Agents use this to provide contextual guidance.

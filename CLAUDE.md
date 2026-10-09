@@ -107,6 +107,7 @@
 9. `/api-test-agent` — write API tests
 10. `/bug-report-agent` — report bugs found
 11. `/retest-agent` — verify bug fixes & release gate
+    11b. `/scenario-runner-agent` — Runner: execute a scenario sheet via UI → Pass/Fail in sheet → failed-scenarios.md for the bug report agent
 
 ## Running Tests
 

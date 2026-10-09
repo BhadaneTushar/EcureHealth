@@ -137,6 +137,7 @@ All agents are registered as Claude Code slash commands via `.claude/commands/`:
 | `/api-test-agent` | API Test Agent |
 | `/bug-report-agent` | Bug Reporter |
 | `/retest-agent` | Retest Agent |
+| `/scenario-runner-agent` | Scenario Runner |
 
 ### MCP Server Setup (Jira, Figma, GitHub)
 
