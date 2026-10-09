@@ -31,6 +31,8 @@
 | Production | [Prod URL] | Live (read-only for testing) |
 | API Base | [API URL] | Backend API |
 
+- **Deployed branch** (what QA runs; agents read source from here, e.g. `git show <branch>:<file>`): [e.g. origin/qa]
+
 ## Test Credentials
 
 > NEVER put real passwords in this file — reference `.env` keys and keep values in `automation/.env` (never committed).
