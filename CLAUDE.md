@@ -12,11 +12,12 @@
 ## Git Rules (CRITICAL)
 
 - **NEVER push to `main`** — main is frozen
-- ALL work goes to `sdet-agents-dev` branch
-- Branch from main, push to sdet-agents-dev only
+- ALL work goes to the `Development` branch (capital D; replaced `sdet-agents-dev`, which was deleted)
+- Push to `Development` only
 - **NEVER auto-push after commits** — only push when the user explicitly asks
 - Tushar merges to main when ready
-- Use: `git push origin sdet-agents-dev` (only when user requests)
+- Use: `git push origin Development` (only when user requests)
+- Commit author: `Tushar Bhadane <tushar.bhadane@thinkitive.com>` — never use the claude.ai account email as the author
 
 ## Workflow Conventions
 
@@ -24,7 +25,7 @@
 - When asked to write a bug report or file a Jira ticket, START WRITING the report immediately after minimal analysis. Do not spend excessive time analyzing code, asking clarifying questions, or loading context before producing the deliverable.
 - When the user shares a design preference or rejects an approach (e.g., 'I don't like this flow'), immediately pivot to asking what they want instead. Do not re-explain or defend the rejected approach.
 - When MCP servers fail to connect, immediately fall back to CLI workarounds (e.g., curl for Jira API, gcloud CLI for Google Drive) rather than repeatedly retrying the MCP connection.
-- When working with Git branches, always confirm the target branch name with the user before pushing to any branch other than `sdet-agents-dev`.
+- When working with Git branches, always confirm the target branch name with the user before pushing to any branch other than `Development`.
 
 ## Agent System (`_sdet/`)
 

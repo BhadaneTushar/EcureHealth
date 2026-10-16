@@ -20,13 +20,13 @@ fi
 
 # Block: git push to main (any form that mentions main)
 if echo "$COMMAND" | grep -qiE 'git\s+push\s+[^;|&]*\bmain\b'; then
-  echo "BLOCKED: Pushing to main is FORBIDDEN. The main branch is frozen. Use: git push origin sdet-agents-dev" >&2
+  echo "BLOCKED: Pushing to main is FORBIDDEN. The main branch is frozen. Use: git push origin Development" >&2
   exit 2
 fi
 
 # Block: bare git push (could default to main), including inside compound commands
 if echo "$COMMAND" | grep -qiE '(^|[;&|]\s*)git\s+push\s*(--force\s*|-f\s*)?($|[;&|])'; then
-  echo "BLOCKED: Bare 'git push' without specifying a branch could push to main. Use: git push origin sdet-agents-dev" >&2
+  echo "BLOCKED: Bare 'git push' without specifying a branch could push to main. Use: git push origin Development" >&2
   exit 2
 fi
 

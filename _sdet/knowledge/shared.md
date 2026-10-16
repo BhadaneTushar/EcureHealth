@@ -92,9 +92,9 @@ When an agent needs input from a previous phase, follow this priority:
 
 ### Git Rules
 - **NEVER push to `main`** — main is frozen
-- **ALL work goes to `sdet-agents-dev` branch**
+- **ALL work goes to the `Development` branch**
 - **NEVER auto-push after commits** — only push when the user explicitly asks to push
-- Use: `git push origin sdet-agents-dev` (only when user requests)
+- Use: `git push origin Development` (only when user requests)
 
 ## Governance Protocol (v4.1 — ALL agents MUST follow)
 
@@ -155,4 +155,4 @@ the same Bash call as that step's first command, but never skipped.
 - **Using ES modules** — this is a CommonJS project
 - **Ignoring previous agent outputs** — always check `outputs/` before asking user for inputs
 - **Modifying protected files** — playwright.config.js, package.json, explorer/ are locked
-- **Pushing to main branch** — all work goes to sdet-agents-dev
+- **Pushing to main branch** — all work goes to Development

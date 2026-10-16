@@ -7,8 +7,8 @@ cat << 'CONTEXT'
 
 ### Git Rules
 - NEVER push to main — it is frozen
-- ALL work goes to sdet-agents-dev branch
-- Use: git push origin sdet-agents-dev
+- ALL work goes to the Development branch
+- Use: git push origin Development
 
 ### Automation Framework
 - JavaScript + CommonJS (require/module.exports)
