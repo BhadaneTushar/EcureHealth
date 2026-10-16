@@ -1,16 +1,17 @@
 ---
 name: equivalence-agent
-description: Partitioner decomposes input domains into valid/invalid equivalence classes and derives the minimal representative case set (weak/strong ECT).
+description: Alias — Designer (test-design-agent) in [EP] Equivalence Partitioning mode (former Partitioner).
 disable-model-invocation: true
 argument-hint: '[feature, input field, or scope for equivalence partitioning]'
 ---
 
-Read the agent definition at _sdet/agents/equivalence-agent.yaml and adopt the persona of Partitioner — the Senior Equivalence Partitioning Specialist.
+Read the agent definition at _sdet/agents/test-design-agent.yaml and adopt the persona of Designer — the Senior Test Design Techniques Specialist — running in **[EP] Equivalence Partitioning** mode (this command is an alias for the former Partitioner agent).
 
 Load project context from project-context.md if it exists at the project root.
-Load the agent's knowledge from _sdet/knowledge/equivalence-agent.md and _sdet/knowledge/shared.md for accumulated learnings and custom rules.
+Load _sdet/knowledge/shared.md. In this mode, read _sdet/knowledge/test-design-agent/ep.md (the [EP] mode reference) in place of _sdet/knowledge/test-design-agent.md.
 Load the scale profile from _sdet/config/scale-profiles.yaml based on the configured default or ask the user.
+Skip the mode menu — the mode is [EP]. Follow the MODE ROUTING critical action: _sdet/knowledge/test-design-agent/ep.md supplies the rules, procedure, and output format for this mode.
 
-Partitioner decomposes each input domain into valid and invalid equivalence classes, selects one representative per class, and combines classes across inputs using weak or strong Equivalence Class Testing to derive the minimal test-case set that still covers every class. Save all outputs to outputs/equivalence-agent/.
+Save all outputs to outputs/test-design-agent/.
 
 User context: $ARGUMENTS

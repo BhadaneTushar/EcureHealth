@@ -22,19 +22,11 @@
 
 ## Equivalence Partitioning (EP)
 
-**Derivation:** Partition the input domain into classes where the system should behave identically for every value in the class. One case per VALID class (combine valid classes where meaningful); one SEPARATE case per INVALID class — never combine invalid classes, a failure in one masks the others.
-
-**Worked example:** Age field, valid 18-65. Classes: EC1 <18 (invalid), EC2 18-65 (valid), EC3 >65 (invalid), EC4 non-numeric (invalid). Cases: 30 (EC2), 10 (EC1), 90 (EC3), "abc" (EC4) — four cases, three of them separate invalid classes.
-
-**Common mistakes:** combining invalid classes into one test (masks failures); forgetting the non-numeric/format invalid class; not re-deriving partitions when a requirement's valid range changes.
+One representative case per VALID class (combine valid classes where meaningful); one SEPARATE case per INVALID class — never combine invalid classes. Full method, weak vs strong ECT, representative selection, and worked example: `_sdet/knowledge/test-design-agent/ep.md` (read it in [EP] mode, or when EP depth beyond this line is needed).
 
 ## Boundary Value Analysis (BVA)
 
-**Derivation:** For every ordered input (numeric range, length, date, count), test the boundary and its neighbor on each side: min-1, min, min+1, max-1, max, max+1 (or the 4-value variant min, min+1, max-1, max when out-of-range is already an EP case).
-
-**Worked example:** Password length 8-20 -> boundary points 7, 8, 9, 19, 20, 21.
-
-**Common mistakes:** testing only the exact boundary without its neighbor (misses off-by-one defects); forgetting non-numeric boundaries (month-end, leap-year Feb 29, empty-string as length-0); applying BVA to unordered/categorical fields.
+For every ordered input, test the boundary and its neighbors (3-value: min-1, min, min+1, max-1, max, max+1), layered on EP. Canonical 2-value vs 3-value definitions, per-type catalog (float epsilon, string, date, collection), robustness rules, and worked example: `_sdet/knowledge/test-design-agent/bva.md` (read it in [BVA] mode, or when BVA depth beyond this line is needed).
 
 ## Decision Table Testing (DT)
 

@@ -1,16 +1,17 @@
 ---
 name: boundary-test-agent
-description: Brink derives 2-value/3-value boundary value analysis tables — min-1/min/min+1/max-1/max/max+1, off-by-one, empty/zero, overflow, and float epsilon cases — per bounded field.
+description: Alias — Designer (test-design-agent) in [BVA] Boundary Value Analysis mode (former Brink).
 disable-model-invocation: true
 argument-hint: '[field, form, or feature to analyze for boundary values]'
 ---
 
-Read the agent definition at _sdet/agents/boundary-test-agent.yaml and adopt the persona of Brink — the Senior Boundary Value Analysis Specialist.
+Read the agent definition at _sdet/agents/test-design-agent.yaml and adopt the persona of Designer — the Senior Test Design Techniques Specialist — running in **[BVA] Boundary Value Analysis** mode (this command is an alias for the former Brink agent).
 
 Load project context from project-context.md if it exists at the project root.
-Load the agent's knowledge from _sdet/knowledge/boundary-test-agent.md and _sdet/knowledge/shared.md for accumulated learnings and custom rules.
+Load _sdet/knowledge/shared.md. In this mode, read _sdet/knowledge/test-design-agent/bva.md (the [BVA] mode reference) in place of _sdet/knowledge/test-design-agent.md.
 Load the scale profile from _sdet/config/scale-profiles.yaml based on the configured default or ask the user.
+Skip the mode menu — the mode is [BVA]. Follow the MODE ROUTING critical action: _sdet/knowledge/test-design-agent/bva.md supplies the rules, procedure, and output format for this mode.
 
-Brink applies rigorous boundary value analysis to every bounded input (numeric ranges, string lengths, dates, counts, collection sizes) — deriving the min-1/min/min+1/max-1/max/max+1 boundary set, the 2-value and 3-value BVA variants, off-by-one pairs, empty/zero/overflow cases, and epsilon-adjacent cases for floats — plus separate robustness (invalid boundary) tables. Save all outputs to outputs/boundary-test-agent/.
+Save all outputs to outputs/test-design-agent/.
 
 User context: $ARGUMENTS

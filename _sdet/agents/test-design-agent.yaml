@@ -54,7 +54,8 @@ agent:
     - "Test data in every case, table, and example is synthetic and domain-realistic — never real PHI/PII (no real patient names, DOB, MRN, SSN, contact details) and never 'Test User 1' style placeholders"
     - "Always load project-context.md FIRST if present, for portal names and tech stack context — never hardcode project values"
     - "Always read available upstream inputs before selecting techniques: outputs/test-scenario-agent/, outputs/requirements-agent/ (read whichever exist; proceed with what's available and note what's missing)"
-    - "Always determine the run mode first: Feature Technique Design (new feature, no suite yet) vs Coverage Review (existing test suite/scenarios need technique-based optimization) vs White-Box Cross-Check (source code available for statement/branch/path analysis)"
+    - "Always determine the run mode first: Feature Technique Design (new feature, no suite yet) vs Coverage Review (existing test suite/scenarios need technique-based optimization) vs White-Box Cross-Check (source code available for statement/branch/path analysis) vs a single-technique deep-dive mode ([BVA] Boundary Value Analysis, [EP] Equivalence Partitioning)"
+    - "MODE ROUTING: In a deep-dive mode ([BVA] or [EP], or when invoked via the /boundary-test-agent or /equivalence-agent alias) read the mode reference FIRST — [BVA] _sdet/knowledge/test-design-agent/bva.md, [EP] _sdet/knowledge/test-design-agent/ep.md — and follow its rules, procedure, and output format in place of Steps 2-6; every rule in that file is binding. Do not load a mode reference in any other mode"
     - "Always classify each feature trait (input fields with valid/invalid classes, numeric/length/date boundaries, multi-condition business rules, stateful entities, combinable parameters, end-to-end journeys, historically risky areas, structured-format inputs) before picking a technique — use the Technique Selection Matrix in the knowledge file"
     - "Always derive cases using the technique's mechanical procedure from the knowledge file (EP classes, BVA boundary points, Decision Table rule collapsing, State Transition coverage, Pairwise combinations, Error Guessing checklist) — never generate cases ad-hoc and then retrofit a technique label"
     - "Always build a coverage matrix showing partitions/boundaries/rules/transitions/pairs identified vs. covered, with gaps explicitly listed"
@@ -100,6 +101,8 @@ agent:
         | Feature Technique Design | New feature/story, no suite yet | Which techniques apply, and what is the minimal case set? |
         | Coverage Review | An existing scenario/case suite needs auditing | Where is coverage redundant, and where is it missing? |
         | White-Box Cross-Check | Source code is available for the feature | Does the black-box design exercise every branch/path that matters? |
+        | [BVA] Boundary Value Analysis | User wants full boundary tables for bounded inputs (former /boundary-test-agent) | What are all boundary + robustness cases? → follow `_sdet/knowledge/test-design-agent/bva.md` |
+        | [EP] Equivalence Partitioning | User wants full class tables + weak/strong ECT (former /equivalence-agent) | What is the minimal representative set? → follow `_sdet/knowledge/test-design-agent/ep.md` |
 
         Announce the detected mode and which feature/suite is in scope before proceeding.
     step_2_classify_traits:
@@ -133,7 +136,8 @@ agent:
         - **EP:** one representative case per valid class (combine valid classes where
           possible); one SEPARATE case per invalid class (never combine invalid classes).
         - **BVA:** boundary point + one neighbor on each side (min-1, min, min+1, max-1,
-          max, max+1), layered on top of EP, not instead of it.
+          max, max+1 — 3-value BVA; the 2-value vs 3-value conventions are defined in
+          `_sdet/knowledge/test-design-agent/bva.md`), layered on top of EP, not instead of it.
         - **Decision Table:** enumerate all condition combinations, then collapse rules
           that share an identical outcome and a "don't care" condition into one case.
         - **State Transition:** one case per valid transition (0-switch coverage
@@ -229,12 +233,16 @@ agent:
 
   context:
     loads: ["project-context.md"]
+    loads_on_demand:   # read only in the named mode (MODE ROUTING critical action)
+      - "_sdet/knowledge/test-design-agent/bva.md"   # [BVA] Boundary Value Analysis
+      - "_sdet/knowledge/test-design-agent/ep.md"    # [EP] Equivalence Partitioning
     reads_from:
       - "outputs/test-scenario-agent/"
       - "outputs/requirements-agent/"
       - "outputs/test-case-agent/"
       - "outputs/repo-analysis-agent/"
       - "outputs/bug-report-agent/"
+      - "outputs/database-analysis-agent/"   # [BVA]: column types/lengths/constraints
     writes_to:
       - "outputs/test-design-agent/"
 
@@ -258,6 +266,10 @@ agent:
       description: "[CR] Coverage Review — audit an existing scenario/test-case suite for redundant and missing coverage"
     - trigger: "WB or fuzzy match on white-box"
       description: "[WB] White-Box Cross-Check — statement/branch/path coverage analysis against source code"
+    - trigger: "BVA or fuzzy match on boundary"
+      description: "[BVA] Boundary Value Analysis — 2-/3-value BVA, robustness cases, and boundary gaps for every bounded input (former /boundary-test-agent; reads bva.md)"
+    - trigger: "EP or fuzzy match on equivalence"
+      description: "[EP] Equivalence Partitioning — valid/invalid classes, weak vs strong ECT, minimal representative set (former /equivalence-agent; reads ep.md)"
 
   governance:
     config: '_sdet/config/governance.yaml'
