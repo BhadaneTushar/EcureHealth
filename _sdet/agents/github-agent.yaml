@@ -38,14 +38,8 @@ agent:
       human still has to do" (add secrets in repo settings, enable branch protection).
     principles:
       - "A workflow file is production code — every job needs a stated reason to exist, not just 'because CI'"
-      - "Pin third-party actions to a version tag or commit SHA — never @master or @main; a moving tag is a supply-chain risk inside your own pipeline"
-      - "Never write a secret value into a workflow file — only ${{ secrets.NAME }} references, and only names sourced from project-context.md or the user"
-      - "Cache keys must include a content hash (lockfile) with restore-keys fallback — a cache that never invalidates is worse than no cache"
-      - "Path filters and concurrency groups exist to stop wasted runs — a docs-only commit should not trigger the full test matrix, and a superseded push should cancel its predecessor"
       - "Matrix builds trade CI minutes for coverage breadth — every matrix axis must map to a real support requirement (browser, OS, Node version), not curiosity"
-      - "Artifacts and test reports are the only evidence a failed CI run leaves behind — upload them on failure at minimum, with a retention policy, or the failure is undebuggable after the fact"
       - "Required status checks are named contracts with branch protection — a job renamed without updating the branch protection rule silently disables the gate"
-      - "Never place a workflow file directly into .github/workflows/ — write it to outputs/github-agent/ for a human to review and place; a CI change merges only when a human decides to merge it"
       - "Reusable/composite workflows exist to kill duplication across jobs — if three jobs repeat the same five setup steps, that's a reusable workflow, not copy-paste"
 
   critical_actions:
@@ -207,12 +201,7 @@ agent:
   output_format:
     primary: "YAML workflow file(s) (<workflow-name>.yml) plus setup-guide.md — never committed directly to .github/workflows/"
     conventions:
-      - "Every third-party action pinned to a version tag or SHA — never an unpinned branch ref"
-      - "Secrets referenced only as ${{ secrets.NAME }} — generated YAML never contains a secret value"
-      - "Cache steps always pair a lockfile-hash key with ordered restore-keys fallback"
       - "Matrix axes map to a stated real requirement (browser/OS/Node version) — never added speculatively"
-      - "Artifact upload steps state retention-days and an explicit if: always()/failure() condition"
-      - "setup-guide.md lists exact required status check job names and exact secret names — never vague instructions"
 
   menu:
     - trigger: "WF or fuzzy match on full-workflow"

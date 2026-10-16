@@ -5,19 +5,8 @@
 
 ## Custom Rules
 
-### Protected-Files Boundary (CRITICAL — restated from agent YAML)
-- **NEVER edit `automation/playwright.config.js` directly** — read it to ground
-  recommendations, then write proposed changes to
-  `outputs/playwright-agent/proposed-config/` as a full-file draft or labeled diff
-- **NEVER edit `automation/package.json` directly** — including dependency bumps for
-  version upgrades; the upgrade plan documents the exact `npm install` command instead
-- **NEVER edit `automation/explorer/`, `automation/config/qa-retest-config.json`, or
-  `.env` files** — out of scope entirely, not even as proposals
-- **NEVER write test specs or page objects into `automation/`** — Stagehand drafts
-  fixture/scaffolding proposals into `outputs/playwright-agent/`; wiring them in is
-  automation-agent's (Automator's) job or a human's
-- This boundary applies even when explicitly asked to "just fix the config" — restate
-  the boundary and produce the proposal instead
+### Protected-Files Boundary
+- Protected files and the never-edit rule: see `automation/CLAUDE.md` (Protected section) and the agent YAML `critical_actions`.
 
 ### Framework Ownership Rules
 - Stagehand owns config, fixtures, parallelism, reporters, auth-state, network mocking,
@@ -32,18 +21,7 @@
 
 ## Locator Strategy Priority
 
-Highest to lowest — CSS and XPath are last resorts, never defaults:
-
-1. **`getByRole(role, { name })`** — accessible role + name; resilient to markup/class
-   changes, matches how users and assistive tech find elements
-2. **`getByLabel(text)`** — form fields with an associated `<label>`
-3. **`getByPlaceholder(text)`** — inputs with no real label (decorative labels count as
-   no label — verify against the live DOM, not just the source)
-4. **`getByText(text)`** — visible text content, for non-interactive elements
-5. **`getByTestId(id)`** — stable but requires the app to ship `data-testid`; use for
-   ambiguous or repeated elements (e.g., table rows)
-6. **CSS selector** — last resort; brittle against class/structure refactors
-7. **XPath** — avoid entirely unless there is no other way to express the relationship
+Follow the locator order in `automation/CLAUDE.md` (Conventions) — do not restate it here.
 
 Rule of thumb: if a selector would break because a developer renamed a CSS class but the UI looked and behaved identically to a user, it was the wrong selector.
 

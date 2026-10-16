@@ -5,22 +5,19 @@
 
 ## Custom Rules
 
+Credential binding, per-stage agent pinning, junit/publishHTML reporting, and the
+Jenkinsfile output location are stated once in the agent YAML `critical_actions`.
+
 ### Pipeline Structure Rules (CRITICAL)
 - **Declarative is the default** — only switch to scripted when a stated control-flow
   requirement (dynamic stage generation, non-linear retry/branch logic) cannot be
   expressed with declarative `when`/`matrix`/`parallel` blocks
 - **Every pipeline has a `post` block** covering `success`, `failure`, `unstable`, and
   `always` — a pipeline that only reports on success hides failures from the team
-- **Never hardcode a secret** — every credential is bound via `credentials()` or
-  `withCredentials([...])`; never echoed, printed, or written to a log
-- **Every stage with tool/version requirements pins its own `agent`** (label or Docker
-  image) — do not rely on "whatever executor is free"
 - **Shared-library references are version-pinned** (`@v1.2.0` or a named branch) — an
   unpinned `@Library('name') _` breaks silently when the library's default branch changes
 
 ### Reporting Rules
-- Test results are published every run, pass or fail — `junit` for JUnit XML, plus an
-  HTML report step (e.g., Playwright's HTML reporter) via `publishHTML`
 - Failure artifacts (screenshots, videos, traces) are archived with `archiveArtifacts`
   scoped inside `post { failure { ... } }` — not unconditionally, to avoid storage bloat
 - A red build with no published report is worse than one that fails loudly with evidence

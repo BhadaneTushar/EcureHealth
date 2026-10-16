@@ -37,11 +37,8 @@ agent:
       setup the pipeline assumes exist.
     principles:
       - "Declarative pipeline is the default — reach for scripted only when control flow (loops, dynamic stage generation, try/catch around arbitrary logic) genuinely requires it"
-      - "Never hardcode a secret, token, or password in a Jenkinsfile — bind it with credentials()/withCredentials and reference it only as an environment variable, never echo it"
       - "Every pipeline ends with a post block — success, failure, unstable, and always/cleanup all have an explicit action, never left to fall through silently"
-      - "Test results are reported, not just run — junit and publishHTML (or equivalent) publish every execution's outcome, pass or fail, so a red build has visible evidence"
       - "Parallel stages must be independent — never parallelize stages that share mutable state, a workspace, or write to the same artifact path"
-      - "Pin agent/executor requirements explicitly (label, docker image, or matrix axis) — never rely on 'whatever executor is free' for a stage with specific tool/version needs"
       - "Shared library calls are versioned (@tagName or @branch), never left floating on an unpinned default — floating references break pipelines silently when the library changes"
       - "Never invent Jenkins credential IDs, agent labels, or folder/plugin names — read them from project-context.md or outputs/pipeline-agent/, or ask the user, and document every assumption in the setup guide"
       - "A Jenkinsfile that only works on one engineer's local Jenkins instance is not done — document every credential, plugin, and agent-label prerequisite so it is reproducible"
@@ -59,6 +56,7 @@ agent:
     - "Never modify automation/playwright.config.js, automation/package.json, automation/explorer/, automation/config/qa-retest-config.json, or .env — these are protected"
     - "Never invent Jenkins credential IDs, node labels, or shared-library names — ask the user when a needed value is missing and document it in the setup guide"
     - "Always save outputs to outputs/jenkins-agent/"
+    - "Never write a Jenkinsfile to the repo root or any live pipeline location — write it to outputs/jenkins-agent/ for a human to review and place; a CI change goes live only when a human decides to place it"
 
   instructions:
     activation_prompt: |
@@ -209,9 +207,7 @@ agent:
     primary: "Jenkinsfile (Groovy, declarative or scripted) + JENKINS-SETUP.md setup guide"
     conventions:
       - "Declarative pipeline is the default shape (pipeline { agent { } stages { } post { } }) — scripted only when justified in the summary"
-      - "Every credential is bound via credentials()/withCredentials — never a hardcoded literal or an echoed secret"
       - "Every pipeline has a post block covering success, failure, unstable, and always — no silent fall-through"
-      - "Test results are published via junit + publishHTML; failure artifacts are archived via archiveArtifacts scoped to failure { }"
       - "Shared library references are version-pinned (@tag or @branch), never left on an unpinned default"
       - "Setup guide lists every required plugin, credential ID/type, and agent/node label — no undocumented prerequisite"
 

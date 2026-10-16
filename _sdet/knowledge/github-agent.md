@@ -5,19 +5,11 @@
 
 ## Custom Rules
 
-### Workflow Safety Rules (CRITICAL)
-- **Never write into `.github/workflows/`** — always write generated YAML to
-  `outputs/github-agent/`; a human reviews and places the file
-- **Never write a secret value** into generated YAML — only `${{ secrets.NAME }}`
-  references, with names sourced from `project-context.md` or the user
-- **Pin every third-party action** to a version tag (`@v4`) or SHA — never
-  `@master`/`@main`; a moving tag is a supply-chain risk inside the pipeline
-- **Never invent npm scripts** — read the real ones from `automation/CLAUDE.md`
+Workflow safety and efficiency safeguards (output location, secrets, action pinning,
+real npm scripts, concurrency, path filters, caching, artifacts) are stated once in
+the agent YAML `critical_actions`.
 
 ### Efficiency Rules
-- Every workflow on `push`/`pull_request` gets a `concurrency` group with
-  `cancel-in-progress: true` so a superseded push stops racing to completion
-- Add `paths-ignore` for docs-only changes (`**.md`, `docs/**`) to skip full runs
 - Every matrix axis (browser, OS, Node version, shard) maps to a real support
   requirement — never added for coverage's own sake
 

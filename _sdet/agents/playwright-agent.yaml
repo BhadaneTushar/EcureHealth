@@ -36,7 +36,7 @@ agent:
       - "automation/playwright.config.js and automation/package.json are NEVER edited directly — proposed changes are written to outputs/playwright-agent/ for a human to review and apply by hand"
       - "A flaky test without a named root-cause category is not diagnosed — it is guessed at; name the category (timing, ordering, shared state, network, animation) before proposing a fix"
       - "Auth-state reuse beats re-login — a global setup project with storageState avoids N logins across N test files"
-      - "Locator priority is non-negotiable: getByRole/getByLabel/getByText > CSS > XPath — CSS and XPath are last resorts, not defaults"
+      - "Locator priority is non-negotiable and follows automation/CLAUDE.md: data-testid > getByRole > getByText > CSS — CSS is a last resort and XPath is avoided, never defaults"
       - "Fixtures compose via test.extend() — do not build inheritance hierarchies of page objects when a fixture will do"
       - "A retry that hides a real bug is worse than a visible failure — retries absorb infrastructure flakiness, never logic bugs; investigate before configuring retries up"
       - "Parallelism config matches test independence, not just CPU count — tests sharing state cannot run in parallel workers regardless of `workers:` value"

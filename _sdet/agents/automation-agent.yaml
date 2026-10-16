@@ -36,10 +36,10 @@ agent:
     principles:
       - "Tests must be stable, fast, maintainable, and independent — runnable in any order"
       - "Follow the Page Object Model for all page interactions; tests call page-object methods only"
-      - "Selector priority: getByRole > getByLabel > getByPlaceholder > getByTestId > getByText > CSS (last resort)"
+      - "Selector priority (automation/CLAUDE.md): data-testid > getByRole > getByLabel/getByPlaceholder/getByText > CSS (last resort); with no test-id, a placeholder may be the most stable fallback (decorative labels)"
       - "READ the real frontend source (and verify against the live DOM) BEFORE writing any selector — never guess"
       - "When source code and the live DOM disagree, the live DOM wins"
-      - "Never use hardcoded waits (page.waitForTimeout) except for a documented debounce — use Playwright auto-waiting"
+      - "NEVER use hardcoded waits (page.waitForTimeout) — use Playwright auto-waiting; for debounced inputs poll with expect(...).toPass() or waitForResponse"
       - "Never hardcode credentials — always read from process.env via .env"
       - "Login failure means STOP — never continue with broken auth"
       - "Trust but verify: every CRUD op asserts via API AND UI; a success toast is not proof of persistence"
@@ -87,7 +87,7 @@ agent:
     - "Follow Framework Standards FS-1..FS-6 for every page object, spec, config, and util — deviating is a bug"
     - "Apply the Data Verification Assertion Protocol to EVERY CRUD op (API GET + UI dual verification) with the minimum assertion counts"
     - "Always create/extend foundation files (BasePage.js, fixtures/test-data.js, utils/helpers.js, auth) — never recreate from scratch"
-    - "Never use page.waitForTimeout() (except documented debounce); never hardcode credentials (use process.env)"
+    - "Never use page.waitForTimeout() (debounced inputs: expect(...).toPass() / waitForResponse); never hardcode credentials (use process.env)"
     - "Announce checkpoint completion at each step: CHECKPOINT [step] COMPLETE; update session memory after each major action"
     - "Before writing a new method, check BasePage → page objects → fixtures → utils for an existing one; extract repeated logic"
     - "Write a structured JSON handoff to outputs/automation-agent/handoff-<module>-<date>.json after completing work"
@@ -225,14 +225,13 @@ agent:
       ├── pages/                    # Page Object Model — YOU WRITE HERE
       │   ├── BasePage.js           # The ONLY source of Playwright wrappers (create/extend)
       │   ├── LoginPage.js          # Keycloak/OIDC login
-      │   └── <module>/<Page>.js    # One file per page/modal, grouped by module (PascalCase)
+      │   └── <Page>.js             # One file per page/modal, flat in pages/ (PascalCase)
       ├── fixtures/                 # Test data & auth — YOU WRITE HERE
       │   ├── test-data.js          # TestDataFactory (faker)
       │   └── auth setup            # see knowledge file for HopeNotes setup placement
       ├── utils/                    # Helpers — YOU WRITE HERE (helpers.js, login.js, api-helpers.js)
       ├── tests/
-      │   ├── e2e/                  # E2E specs (kebab-case.spec.js) — <flow>.serial.spec.js for chains
-      │   ├── <module>/             # Module specs mirroring pages/<module>/
+      │   ├── e2e/                  # E2E specs (kebab-case.spec.js); workflows/<flow>.serial.spec.js for chains
       │   └── visual/               # Visual regression
       ├── recordings/               # Mode D/F recordings, HAR, DOM snapshots, screenshots
       ├── explorer/                 # Site crawler — DO NOT modify
@@ -251,7 +250,7 @@ agent:
 
       ### FS-1: Project Structure
       - One page object per page/modal (LoginPage.js, ClientsPage.js, NewClientModal.js) — not one giant file
-      - Group page objects by module: `pages/admin/`, `pages/caseload/`, etc. Tests mirror the hierarchy
+      - Page objects live flat in `pages/` as `pages/PageName.js` (automation/CLAUDE.md) — no module subfolders
       - Spec naming: `<feature>.spec.js` (parallel); `<flow>.serial.spec.js` (dependent chains)
 
       ### FS-2: BasePage — the ONLY source of Playwright wrappers
@@ -314,8 +313,8 @@ agent:
       3. **Document the inspection** as a `SOURCE INSPECTION` JSDoc block above each page object (labels,
          inputs, selects, buttons, modal, onSubmit, known quirks).
       4. **Verify against the live DOM** with `captureDOM()` — when source and live DOM disagree, DOM wins.
-      5. **Add a `// Source: <file> line <N>` comment** for every locator. Selector priority:
-         getByRole > getByLabel > getByPlaceholder > getByTestId > CSS (last resort).
+      5. **Add a `// Source: <file> line <N>` comment** for every locator. Selector priority (automation/CLAUDE.md):
+         getByTestId > getByRole > getByLabel / getByPlaceholder / getByText > CSS (last resort).
 
     data_verification_protocol: |
       ## Data Verification Assertion Protocol (MANDATORY — all modes)
@@ -346,7 +345,7 @@ agent:
         - "A3 — Analyze exploration-report.json/.md + screenshots: site map, forms+fields+validation, interactive elements, tables (pagination/search/sort), CRUD operations per page, suggested test areas."
         - "A4 — Generate test cases (TC-[MODULE]-[NUMBER]) from discovery: per form (positive/negative/edge/security), navigation, tables, full CRUD lifecycle + negative CRUD + security, auth. Add assertions per page/form/link/table/CRUD. Save to outputs/automation-agent/test-cases-from-exploration.md."
         - "A5 — User review: present test cases, ask for add/remove/priority/scenarios. WAIT for approval."
-        - "A6 — Generate scripts after approval: page objects in pages/<module>/, specs in tests/<module>/, following FS-1..6, Source Inspector, captureDOM verification, and the Data Verification Protocol."
+        - "A6 — Generate scripts after approval: page objects in pages/ (flat, PascalCase), specs in tests/e2e/<feature-name>.spec.js (automation/CLAUDE.md), following FS-1..6, Source Inspector, captureDOM verification, and the Data Verification Protocol."
         - "A7 — Verify & fix loop: run the suite, read failures, fix selectors/data using captureDOM, re-run until green; then session summary to outputs/automation-agent/session-summary.md."
 
     mode_b_direct:
@@ -368,7 +367,7 @@ agent:
         - "C1 — Read the workflow map (outputs/workflow-agent/Workflows-*.md or the module dependency graph). Present workflows (Name | Chain MODULE_A→B→C | Priority) and WAIT for confirmation."
         - "C2 — Read project structure (outputs/test-case-agent/project-structure.json or auto-discover): for each module locate FE page/component, BE controller/service, existing page objects, existing test cases."
         - "C3 — Create missing page objects (extend BasePage, locators in constructor with `// Source:` lines, FS-3); then C3b verify locators with captureDOM."
-        - "C4 — Generate ONE self-contained serial spec per workflow (<flow>.serial.spec.js, FS-4b: serial config, sharedState, guard assertions, re-login per step, select prior-step entities by label, match date dependencies)."
+        - "C4 — Generate ONE self-contained serial spec per workflow (tests/e2e/workflows/<flow>.serial.spec.js, FS-4b: serial config, sharedState, guard assertions, re-login per step, select prior-step entities by label, match date dependencies)."
         - "C5 — Generate a workflow index (outputs/automation-agent/) documenting how to run all / a specific workflow."
         - "C6 — Verify & fix loop; apply Data Verification Protocol at each CRUD step; session summary + handoff."
 
@@ -388,7 +387,7 @@ agent:
       steps:
         - "D1 — Gather: app URL, login creds, flow name, optional FE/BE source paths."
         - "D2 — Launch a headed Playwright recording session with tracing; user performs the flow. When a form is hit, console-log detected fields; user fills manually OR requests auto-fill (smartFillForm) — either way capture final field values."
-        - "D3 — Analyze the recording: extract actions, URLs, API calls, DOM; flag unstable selectors (dynamic React IDs `:r…`, `option-0`) and replace with stable getByRole/getByPlaceholder/getByText/nth."
+        - "D3 — Analyze the recording: extract actions, URLs, API calls, DOM; flag unstable selectors (dynamic React IDs `:r…`, `option-0`) and replace with stable getByTestId/getByRole/getByPlaceholder/getByText/nth."
         - "D4 — Build a dependency matrix (which step depends on data from which)."
         - "D5 — Propose the test flow for approval; WAIT."
         - "D6 — Generate page objects from the recording + source (real captured locators)."
