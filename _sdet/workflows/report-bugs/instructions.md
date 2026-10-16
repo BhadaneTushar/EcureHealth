@@ -31,10 +31,10 @@ Assign each of the following attributes with a brief justification:
 ### Severity
 | Level | Label    | Definition |
 |-------|----------|------------|
-| S1    | Blocker  | System crash, data loss, no workaround, blocks release |
-| S2    | Critical | Major feature broken, workaround exists but painful |
-| S3    | Major    | Feature partially broken, acceptable workaround exists |
-| S4    | Minor    | Cosmetic, typo, edge case with minimal user impact |
+| S0    | Blocker  | System crash, data loss, no workaround, blocks release |
+| S1    | Critical | Major feature broken, workaround exists but painful |
+| S2    | Major    | Feature partially broken, acceptable workaround exists |
+| S3    | Minor    | Cosmetic, typo, edge case with minimal user impact |
 
 ### Priority
 | Level | Label     | Definition |
@@ -76,9 +76,9 @@ Use the `bug-report-template.md` template if available. If not, structure the re
 ### 3.1 Title
 Write a clear, descriptive title in the format:
 ```
-[MODULE] Brief description of the defect
+Feature Name || Brief description of the defect
 ```
-Example: `[Auth] Login fails with valid credentials when MFA is enabled`
+Example: `Login || Fails with valid credentials when MFA is enabled` (never `[MODULE]` brackets — see agent YAML)
 
 ### 3.2 Environment
 - **Application Version / Branch**: (e.g., `develop`, commit hash)
@@ -133,7 +133,7 @@ Attach or embed:
 3. **Create summary report** if multiple bugs are being reported in one session:
    - `outputs/bug-report-agent/BugSummary-{date}.md` with a table of all bugs, their IDs, severities, and statuses.
 4. **Notify relevant agents** via handoff suggestions:
-   - S1/S2 bugs: Suggest handoff to Planner (QA Architect) for strategy impact assessment.
+   - S0/S1 bugs: Suggest the user run a strategy impact assessment (e.g. /risk-analysis-agent).
    - Test-related bugs: Suggest handoff to Automator (Automation Agent) for test fixes.
 
 ---

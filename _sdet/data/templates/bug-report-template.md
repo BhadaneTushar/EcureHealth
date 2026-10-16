@@ -13,7 +13,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Severity** | S1 (Blocker) / S2 (Critical) / S3 (Major) / S4 (Minor) |
+| **Severity** | S0 (Blocker) / S1 (Critical) / S2 (Major) / S3 (Minor) |
 | **Priority** | P1 (Immediate) / P2 (High) / P3 (Medium) / P4 (Low) |
 | **Type** | Functional / UI / API / Performance / Security |
 | **Module** | [Module Name] |

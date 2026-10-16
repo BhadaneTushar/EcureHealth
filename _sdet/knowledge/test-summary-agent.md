@@ -72,10 +72,10 @@ Defect summary is ALWAYS a Severity x Status matrix, never a single total:
 ```
 | Severity | Open | In Progress | Fixed (unverified) | Verified/Closed | Reopened | Total |
 |----------|------|-------------|---------------------|-------------------|----------|-------|
-| S0 - Critical | | | | | | |
-| S1 - High | | | | | | |
-| S2 - Medium | | | | | | |
-| S3 - Low | | | | | | |
+| S0 - Blocker | | | | | | |
+| S1 - Critical | | | | | | |
+| S2 - Major | | | | | | |
+| S3 - Minor | | | | | | |
 | Total | | | | | | |
 ```
 

@@ -9,7 +9,7 @@
 - [ ] Bug classified (code bug / test issue / environment / requirement gap)
 
 ### Classification
-- [ ] Severity assigned (S1-S4) with justification
+- [ ] Severity assigned (S0-S3, per agent YAML Step 2) with justification
 - [ ] Priority assigned (P1-P4) with justification
 
 ### Consolidation (One Page = One Report)
