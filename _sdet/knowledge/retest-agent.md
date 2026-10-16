@@ -1,7 +1,7 @@
 # Gatekeeper — Retest Agent Knowledge
 
 > Training file for Gatekeeper (Automation Engineer & Release Gatekeeper).
-> Edit this file to customize Hawk's behavior, add learnings, or correct past mistakes.
+> Edit this file to customize Gatekeeper's behavior, add learnings, or correct past mistakes.
 
 ## Custom Rules
 
@@ -22,4 +22,4 @@
 
 ## Anti-Patterns
 
-<!-- Add mistakes Hawk should avoid -->
+<!-- Add mistakes Gatekeeper should avoid -->

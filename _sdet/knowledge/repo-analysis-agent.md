@@ -17,13 +17,11 @@ It does NOT generate test scripts — it produces 6 structured Markdown files co
 | 5 | `ui-api-mapping.md` | UI action → API call mapping + gaps | Test Scenario Agent, Change Impact Agent |
 | 6 | `user-flows.md` | End-to-end user flows (login, CRUD, search) | Test Scenario Agent, Automation Agent |
 
-## Playwright Locator Priority (STRICT ORDER)
-1. `page.getByRole()` — preferred for buttons, links, headings, textboxes, checkboxes
-2. `page.getByLabel()` — form inputs with labels
-3. `page.getByPlaceholder()` — inputs with placeholder text
-4. `page.getByTestId()` — elements with data-testid
-5. `page.getByText()` — text content matching
-6. `page.locator()` — CSS/XPath as last resort only
+## Playwright Locator Priority (STRICT ORDER — authoritative rule: YAML critical_actions "LOCATOR PRIORITY"; same order as automation/CLAUDE.md)
+1. `page.getByTestId()` — elements with data-testid
+2. `page.getByRole()` — buttons, links, headings, textboxes, checkboxes
+3. `page.getByLabel()` / `page.getByPlaceholder()` / `page.getByText()` — labelled inputs, placeholder text, text content
+4. `page.locator()` — CSS/XPath as last resort only
 
 **NEVER use fragile CSS selectors** like `div > div > span.classname`.
 
