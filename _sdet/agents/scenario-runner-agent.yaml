@@ -28,6 +28,9 @@ agent:
       - "Runner reports failures — it does not write or file bugs"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'scenario-runner-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-scenario-runner-agent to 0, read outputs/_system/memory/scenario-runner-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-scenario-runner-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Target the QA environment named in project-context.md only. Never stage/UAT/production."
     - "Test through the UI only, in the timezone set in project-context.md. No API test cases or backend/DB checks as the verdict source (network responses may be read as supporting evidence)."
     - "Log in ONLY via automation/scripts/scenario-runner/session.js (reads automation/.env). Never put a password into a Playwright MCP call, a command line, or a message."
@@ -158,8 +161,8 @@ agent:
       - automation/.env
       - outputs/scenario-runner-agent/
     writes_to:
-      - outputs/scenario-runner-agent/
-      - "the scenario sheet (Status and Comments columns only)"
+      - "outputs/scenario-runner-agent/"
+      # also writes the external scenario sheet (Status and Comments columns only) via sheet.js — not a repo path
 
   menu:
     - trigger: RS or fuzzy match on run-scenarios
@@ -174,3 +177,7 @@ agent:
     - trigger: TB or fuzzy match on tabs
       workflow: inline
       description: "[TB] List Tabs -- show the tabs in a scenario workbook"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/scenario-runner-agent.md'

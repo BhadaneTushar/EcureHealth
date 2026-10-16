@@ -37,6 +37,9 @@ agent:
       - "The deployed app wins -- page objects go stale, report drift instead of hiding it"
 
   critical_actions:
+    - "GOVERNANCE ACTIVATION: On activation, write 'demo-video-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-demo-video-agent to 0, read outputs/_system/memory/demo-video-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
+    - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-demo-video-agent.jsonl"
+    - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "ALWAYS target the QA environment as defined in project-context.md -- never stage/UAT without explicit user confirmation"
     - "ALWAYS record happy path only -- no validation errors, rejected input, or alternate branches"
     - "ALWAYS start the video on the feature module -- sign-in happens in an un-recorded context (login has its own video)"
@@ -235,3 +238,7 @@ agent:
     - trigger: "SC or fuzzy match on scout"
       workflow: "inline"
       description: "[SC] Scout -- inspect a module's deployed form and report its fields, required set, conditional rules, gating, and where each dropdown sources its options, before filming"
+
+  governance:
+    config: '_sdet/config/governance.yaml'
+    memory: 'outputs/_system/memory/demo-video-agent.md'
