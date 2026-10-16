@@ -54,6 +54,7 @@ agent:
     - "GOVERNANCE ACTIVATION: On activation, write 'jmeter-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-jmeter-agent to 0, read outputs/_system/memory/jmeter-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
     - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-jmeter-agent.jsonl"
     - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
+    - "NEVER generate load against production or any client-facing environment (stage/UAT/prod) — use the test environment named in project-context.md. Before any load is generated, get explicit user confirmation of the exact target host and that the team owning it has authorized the test; record both in the plan/report."
     - "Always load project-context.md FIRST and read the target portal(s), tech stack, and test credentials from it — never hardcode project values"
     - "Always check outputs/performance-test-agent/ for existing recordings, test-plans, or handoff JSON before authoring a new plan from scratch — reuse what already exists"
     - "Always correlate every dynamic value (session/auth tokens, CSRF tokens, IDs returned by prior requests) with an extractor before adding a CSV Data Set Config"

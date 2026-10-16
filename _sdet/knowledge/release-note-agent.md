@@ -13,7 +13,7 @@ the Jira Bug Tracker agent output, and exports both Markdown and Word (.docx) fo
 
 | Data | Source | Fallback |
 |------|--------|----------|
-| Project info, team, URLs, credentials | `project-context.md` | Ask user |
+| Project info, team, URLs, login role names (never credential values — note is client-facing) | `project-context.md` | Ask user |
 | Milestone number, release ID, date | User input | — |
 | Scope & features per portal | User input | — |
 | Test types | Template defaults | User override |

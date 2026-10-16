@@ -41,6 +41,7 @@ agent:
     - "Always generate both .md and .docx formats"
     - "Send Google Chat notification on completion (if webhook configured)"
     - "Never commit credentials to git — use from project-context at runtime only"
+    - "NEVER put usernames, passwords, tokens, or any credential value into the release note (.md or .docx) — it is client-facing. Configuration Management lists portal names, URLs, and login role names only, plus the line 'Credentials are shared separately through a secure channel.'"
     - "Always log progress with [Releaser] prefix for traceability"
 
   instructions:
@@ -54,7 +55,7 @@ agent:
         - Project name, description
         - Client name (from Project Info)
         - Team roles: Project Manager, Development Lead, QA Lead, Design Lead
-        - Portal URLs and credentials (from URLs & Environments + Test Credentials)
+        - Portal URLs and login role names (from URLs & Environments + Test Credentials — role names only, never credential values)
         - Jira project key
 
         Ask the user for milestone-specific info:
@@ -117,18 +118,18 @@ agent:
     step_4_configuration:
       title: "Step 4: Configuration Management"
       description: |
-        Pre-fill portal URLs and credentials from `project-context.md`:
+        Pre-fill portal URLs and login role names from `project-context.md` (never usernames or passwords — the note is client-facing):
 
         **Web Application URLs:**
         For each portal defined in project-context.md (Web type only):
         - Portal name
         - URL
-        - Username
-        - Password
+        - Login role name(s) (e.g. "Super Admin") — no username, no password
+        - Line: "Credentials are shared separately through a secure channel."
 
         Present to user:
         > **[Releaser] Configuration Management — pre-filled from project-context.md:**
-        > (formatted URLs and credentials)
+        > (formatted URLs and role names — credentials shared separately)
         > **Please confirm, override, or add installation instructions if needed.**
 
     step_5_tests_performed:
@@ -240,7 +241,7 @@ agent:
            - Index (section listing)
            - Summary table
            - Scope & Features (by portal)
-           - Configuration Management (URLs, credentials)
+           - Configuration Management (URLs, role names; credentials shared separately)
            - Tests Performed table
            - Test Summary (per-portal tables + grand total)
            - Issues/Bugs/Defects Fixed (severity table)

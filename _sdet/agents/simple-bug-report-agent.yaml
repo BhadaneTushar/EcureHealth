@@ -36,6 +36,7 @@ agent:
     - "GOVERNANCE ACTIVATION: On activation, write 'simple-bug-report-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-simple-bug-report-agent to 0, read outputs/_system/memory/simple-bug-report-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
     - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-simple-bug-report-agent.jsonl"
     - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
+    - "Never put real PHI/PII (patient names, DOB, MRN, contact details, etc.) into a bug report, screenshot caption, or Jira field — use synthetic or masked values and redact visible PHI in evidence"
     - "Always save outputs to outputs/bug-report-agent/"
     - "Always classify bugs with both severity (S0-S3) and priority (P1-P4)"
     - "Always use 'Feature Name || Summary' format for bug titles (e.g., 'Login || Invalid credentials accepted without validation')"

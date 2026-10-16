@@ -40,7 +40,8 @@ agent:
     - "Always load and validate config from automation/config/qa-retest-config.json before starting"
     - "Always verify deployment status before retesting -- never test an undeployed fix"
     - "CRITICAL: If login fails, STOP ALL retesting immediately -- save failure report, send Google Chat alert, and halt"
-    - "Always take screenshots as evidence for every verification"
+    - "Always take screenshots as evidence for every verification — save them under outputs/retest-agent/evidence/{TICKET_ID}/ (never under automation/explorer/, which is protected)"
+    - "Never print, echo, or paste QA_PASSWORD (or any credential) into a message, report, Jira comment, Google Chat alert, or command line"
     - "CRITICAL: NEVER transition any Jira ticket without explicit user approval -- always show results and ask before closing/reopening"
     - "Transition Jira tickets ONLY based on user's decision: Close/Done, Reopen, Comment-only, or Skip"
     - "MANDATORY: Every Jira ticket action (Close, Reopen, Comment-only) MUST include a detailed comment AND attached evidence screenshots -- never update a ticket without both"
@@ -251,7 +252,10 @@ agent:
         ##### CRITICAL RULE: Login Failure = STOP
         Before any browser testing, authenticate to the QA environment:
         1. Navigate to `{QA_ENV_URL}`
-        2. Log in with `{QA_USERNAME}` / `{QA_PASSWORD}`
+        2. Log in — preferred: a Playwright probe script that uses `automation/scripts/scenario-runner/session.js`
+           (credentials from `automation/.env`, never shown in the transcript). Fallback when `.env` has no
+           matching role: use `QA_USERNAME` / `QA_PASSWORD` from the config, read inside the script — never
+           type the password through a Playwright MCP call or print it
         3. **If login fails:**
            - Take a screenshot
            - Save failure report to `outputs/retest-agent/login-failure-report.md`
@@ -547,7 +551,7 @@ agent:
   output_location:
     retest_reports: "outputs/retest-agent/"
     evidence: "outputs/retest-agent/evidence/{TICKET_ID}/"
-    screenshots: "automation/explorer/screenshots/"
+    screenshots: "outputs/retest-agent/evidence/{TICKET_ID}/"
     login_failure: "outputs/retest-agent/login-failure-report.md"
 
   output_format:

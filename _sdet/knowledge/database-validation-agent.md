@@ -38,7 +38,7 @@ constraint is enforced at the DB level.
 - **Orphan check:** `SELECT child.* FROM child LEFT JOIN parent ON child.fk_id = parent.id WHERE parent.id IS NULL AND child.fk_id IS NOT NULL` — must return 0 rows
 - **Dangling N:N check:** for a join table, verify every row's both FK columns resolve to an
   existing parent row on each side
-- **Cascade sanity check:** delete (or simulate, in a transaction that rolls back) a parent row
+- **Cascade sanity check (test DB only — never production):** delete (or simulate, in a transaction that rolls back) a parent row
   and confirm the ON DELETE behavior matches the documented policy (RESTRICT/CASCADE/SET NULL)
 
 ### 2. Entity Integrity

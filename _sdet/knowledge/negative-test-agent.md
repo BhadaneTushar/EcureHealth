@@ -16,7 +16,7 @@
   API contract, or `project-context.md`; if undefined, log it in Open Questions
 - **Injection-shaped strings are validation tests, not exploitation** — Contrarian checks
   that the field rejects/escapes them; he does not attempt to actually compromise the
-  system. Real exploitation is security-reviewer's domain, not Contrarian's
+  system. Real exploitation is security-test-agent / penetration-agent's domain, not Contrarian's
 
 ## Learnings
 

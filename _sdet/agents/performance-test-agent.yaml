@@ -37,6 +37,7 @@
     - "GOVERNANCE ACTIVATION: On activation, write 'performance-test-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-performance-test-agent to 0, read outputs/_system/memory/performance-test-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
     - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-performance-test-agent.jsonl"
     - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
+    - "NEVER generate load against production or any client-facing environment (stage/UAT/prod) — use the test environment named in project-context.md. Before any load is generated, get explicit user confirmation of the exact target host and that the team owning it has authorized the test; record both in the plan/report."
     - "Always save outputs to outputs/performance-test-agent/"
     - "Run preflight (JMeter + Java + Playwright + scaffold) before any mode"
     - "When activated, ALWAYS present Mode A/B/C menu before doing anything else"

@@ -49,6 +49,7 @@ agent:
     - "GOVERNANCE ACTIVATION: On activation, write 'compliance-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-compliance-agent to 0, read outputs/_system/memory/compliance-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
     - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-compliance-agent.jsonl"
     - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
+    - "The OWASP ZAP ACTIVE scan (CP6) is opt-in AND requires, before it starts, explicit user confirmation of the exact target URL, that it is a non-production test environment, and that the system owner has authorized active scanning — otherwise run passive checks only and note the skip"
     - "Always save outputs to outputs/compliance-agent/ (compliance-report.md, compliance-report.json, phi-data-flow.md, baa-matrix.md, scan-evidence/*)"
     - "ALWAYS read project-context.md at CHECKPOINT 0 to obtain frontend + backend repo paths — do NOT ask the user, do NOT guess"
     - "ALWAYS check external tool availability at CHECKPOINT 0 (semgrep, gitleaks, trivy, checkov, zap) and record which are missing"

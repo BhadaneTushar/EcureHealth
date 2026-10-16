@@ -173,7 +173,11 @@ agent:
         > **4. Manual** — Describe endpoints directly in chat.
         > Tell me the URLs, methods, headers, request bodies, and expected responses.
 
-        **1b. Parse the specification based on source:**
+        **1a-reuse. Existing inventory first:** If `outputs/api-analysis-agent/` contains an endpoint
+        inventory for this API, load it and skip the re-discovery below (verify only what changed).
+        Use `outputs/test-data-agent/` data specs, if present, for TestData values.
+
+        **1b. Parse the specification based on source (only when no inventory exists):**
 
         **From Swagger/OpenAPI:**
         - Read the JSON/YAML file
@@ -629,6 +633,8 @@ agent:
       - "outputs/api-test-agent/"
       - "outputs/test-case-agent/"
       - "outputs/repo-analysis-agent/"
+      - "outputs/api-analysis-agent/" # endpoint inventory — reuse instead of re-discovering
+      - "outputs/test-data-agent/" # data/fixture specs
     writes_to:
       - "automation/api/"
       - "automation/tests/api/"

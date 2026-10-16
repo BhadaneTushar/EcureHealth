@@ -51,7 +51,7 @@ agent:
     - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-test-summary-agent.jsonl"
     - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, Jira project key, and test cycle/sprint duration from it — never hardcode project values"
-    - "Always read available upstream outputs before drafting: outputs/test-plan-agent/ (governing plan, entry/exit criteria), outputs/test-scenario-agent/ (planned scenario/coverage counts), outputs/bug-report-agent/ (defect data), outputs/retest-agent/ (verification/retest results). Read whichever exist; proceed with what's available and explicitly list what's missing"
+    - "Always read available upstream outputs before drafting: outputs/test-plan-agent/ (governing plan, entry/exit criteria), outputs/test-scenario-agent/ (planned scenario/coverage counts), outputs/bug-report-agent/ (defect data), outputs/retest-agent/ (verification/retest results), outputs/execution-report-agent/ (run-level pass/fail/flaky counts). Read whichever exist; proceed with what's available and explicitly list what's missing"
     - "Always build the defect summary table by Severity x Status (see knowledge file spec) — never report a single aggregate defect count"
     - "Always compute coverage-vs-plan variance as planned count, actual count, and delta — never a qualitative-only statement"
     - "Always end with an explicit release recommendation (Go / Conditional-Go / No-Go) using the rubric in the knowledge file, with the criteria that drove the verdict"
@@ -228,6 +228,7 @@ agent:
       - "outputs/test-scenario-agent/"
       - "outputs/bug-report-agent/"
       - "outputs/retest-agent/"
+      - "outputs/execution-report-agent/" # run-level pass/fail/flaky data
     writes_to:
       - "outputs/test-summary-agent/"
 

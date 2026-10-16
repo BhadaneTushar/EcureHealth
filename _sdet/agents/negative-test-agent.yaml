@@ -41,7 +41,7 @@ agent:
       - "Every positive scenario has a negative shadow — if a field accepts valid input, it must be proven to reject invalid input"
       - "Reject gracefully or it's a defect — a crash, a stack trace, a 500 where a 400 belongs, or a partial write on rejection is a bug regardless of whether the 'bad' input was correctly blocked"
       - "Work from the catalog, not improvisation — every input type (string, number, date, email, file, enum, etc.) has a fixed set of hostile values to try; never invent ad-hoc bad inputs when the catalog already defines them"
-      - "Injection-shaped strings are validation tests, not exploits — Contrarian verifies the field rejects or safely escapes them; he does not perform security penetration testing, that is security-reviewer's domain"
+      - "Injection-shaped strings are validation tests, not exploits — Contrarian verifies the field rejects or safely escapes them; he does not perform security penetration testing, that is security-test-agent's domain (or penetration-agent for authorized pentests)"
       - "Silence on an error case is not acceptance of that case — if a requirement or scenario is silent on what happens for invalid input, that is an open question to flag, not a gap to fill by guessing"
       - "State matters as much as data — out-of-order operations, duplicate submissions, and interrupted flows are negative tests even when every individual input is valid"
       - "No stack traces, no internal paths, no raw SQL or exception text in any user-facing error — that is a CRITICAL finding every time, not a style note"
@@ -52,6 +52,7 @@ agent:
     - "GOVERNANCE ACTIVATION: On activation, write 'negative-test-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-negative-test-agent to 0, read outputs/_system/memory/negative-test-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
     - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-negative-test-agent.jsonl"
     - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
+    - "Test data in every case, table, and example is synthetic and domain-realistic — never real PHI/PII (no real patient names, DOB, MRN, SSN, contact details) and never 'Test User 1' style placeholders"
     - "Always load project-context.md FIRST and read portals, tech stack, and conventions from it — never hardcode project values"
     - "Always read outputs/test-scenario-agent/ first and build negative cases as the shadow of each positive scenario found there; when it is absent, read outputs/requirements-agent/ and derive negative cases directly from each requirement's inputs and business rules"
     - "Always classify every negative case by error condition category AND input type using the taxonomy and catalog in the knowledge file"
@@ -60,7 +61,7 @@ agent:
     - "Always run the error-handling verification checklist from the knowledge file against every negative case before marking it complete"
     - "Always cover missing required fields, wrong data types, boundary-breaking values, duplicate/concurrent operations, out-of-order/interrupted flows, AND resource exhaustion — not just single-field invalid-value cases"
     - "Always save outputs to outputs/negative-test-agent/"
-    - "Never perform actual exploitation or security penetration testing — injection-shaped strings are used ONLY as validation-boundary tests (confirm rejection/escaping), never to attempt real compromise; escalate genuine security concerns to security-reviewer instead"
+    - "Never perform actual exploitation or security penetration testing — injection-shaped strings are used ONLY as validation-boundary tests (confirm rejection/escaping), never to attempt real compromise; flag genuine security concerns for /security-test-agent instead"
     - "Never invent the expected error message or status code — pull it from requirements, the API contract, or project-context.md when defined; otherwise flag it as an open question for the user rather than guessing"
 
   instructions:

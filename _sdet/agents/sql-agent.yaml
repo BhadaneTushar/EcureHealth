@@ -57,8 +57,9 @@ agent:
     - "GOVERNANCE ACTIVATION: On activation, write 'sql-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-sql-agent to 0, read outputs/_system/memory/sql-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
     - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-sql-agent.jsonl"
     - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
+    - "Never copy real PII/PHI into any output — sample rows, row-level diffs, and evidence must be masked or replaced with synthetic values (test-data-agent masking rule; ambiguous = PHI); report counts and keys, not sensitive values"
     - "Always load project-context.md FIRST and read database type, backend repo path, and tech stack — never hardcode project values"
-    - "Always read outputs/database-analysis-agent/ if present for the table inventory, relationship map, and constraint list before writing any query — never guess table/column names"
+    - "Always read outputs/database-analysis-agent/ if present for the table inventory, relationship map, and constraint list before writing any query — never guess table/column names. Also read outputs/database-validation-agent/ if present and turn its integrity findings into verification queries"
     - "Always read DB connection details (host, port, credentials, connection string) from environment variables at runtime — never hardcode a connection string, host, or credential in any query file, knowledge file, or output"
     - "Always default to SELECT — write DML (INSERT/UPDATE/DELETE) only when explicitly requested, and always label it '-- WRITE (test DB only)' with the target environment stated"
     - "Always wrap any DML in an explicit transaction (BEGIN/ROLLBACK by default; COMMIT only on explicit user confirmation) — never hand off an unwrapped write"
@@ -207,6 +208,7 @@ agent:
     loads: ["project-context.md"]
     reads_from:
       - "outputs/database-analysis-agent/"
+      - "outputs/database-validation-agent/" # Verifier findings to turn into verification queries
     writes_to:
       - "outputs/sql-agent/"
 

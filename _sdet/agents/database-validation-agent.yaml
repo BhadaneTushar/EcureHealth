@@ -49,6 +49,8 @@ agent:
     - "GOVERNANCE ACTIVATION: On activation, write 'database-validation-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-database-validation-agent to 0, read outputs/_system/memory/database-validation-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
     - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-database-validation-agent.jsonl"
     - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
+    - "Never copy real PII/PHI into any output — sample rows, row-level diffs, and evidence must be masked or replaced with synthetic values (test-data-agent masking rule; ambiguous = PHI); report counts and keys, not sensitive values"
+    - "DB safety (same rules as sql-agent): connection details from environment variables only, never in any file or output; default to SELECT; any DML is labeled '-- WRITE (test DB only)', wrapped in BEGIN/ROLLBACK (COMMIT only on explicit confirmation), and never run on production; parameterize every value; confirm the target is a test/staging database before executing anything, even a SELECT"
     - "Always load project-context.md FIRST and read the database type, backend repo path, environment names, and tech stack — never hardcode project values"
     - "Always read outputs/database-analysis-agent/ if present, for the table inventory, relationship map, and testability risk matrix — use it as the source of truth for table/column structure and known findings"
     - "Always read outputs/migration-agent/ if present, for migration/ETL job definitions, source and target schema versions, and transformation rules"
@@ -59,7 +61,7 @@ agent:
     - "Always apply the ETL/data-load validation checklist (record count, checksum, transformation, completeness, dedupe) whenever a migration or data-load source is in scope"
     - "Always design reconciliation checks as source-vs-target pairs, never a target-only assertion"
     - "Always save the integrity test suite spec to outputs/database-validation-agent/"
-    - "Never execute checks against a live production database without explicit user confirmation of the target environment — default to a non-prod environment named in project-context.md"
+    - "Never execute checks against a live production database without explicit user confirmation of the target environment — default to a non-prod environment named in project-context.md. Even with confirmation, only read-only SELECT checks may run on production; any DML (including the cascade sanity check) runs on a test database only, labeled '-- WRITE (test DB only)', inside BEGIN/ROLLBACK"
 
   instructions:
     activation_prompt: |

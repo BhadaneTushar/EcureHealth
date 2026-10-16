@@ -188,7 +188,7 @@ agent:
       > repo-analysis-agent outputs if available) and write page objects + specs directly.
       > *Best when: source code is available and test cases are ready.*
       >
-      > **Mode C — Workflow Automation:** I read the workflow map (Coverage Mapper / module dependency
+      > **Mode C — Workflow Automation:** I read the workflow map (workflow-agent output / module dependency
       > graph) and generate one self-contained serial spec per end-to-end workflow.
       > *Best when: workflows are already mapped.*
       >
@@ -363,9 +363,9 @@ agent:
 
     mode_c_workflow:
       title: "MODE C: Workflow Automation Mode"
-      when_to_use: "Workflows already mapped (Coverage Mapper or module dependency graph). Skips Checkpoint 1."
+      when_to_use: "Workflows already mapped (workflow-agent Workflows-*.md or module dependency graph). Skips Checkpoint 1."
       steps:
-        - "C1 — Read the workflow map (outputs/coverage-mapper/workflow-map.md or the dependency graph). Present workflows (Name | Chain MODULE_A→B→C | Priority) and WAIT for confirmation (auto-triggered from Coverage Mapper skips the prompt)."
+        - "C1 — Read the workflow map (outputs/workflow-agent/Workflows-*.md or the module dependency graph). Present workflows (Name | Chain MODULE_A→B→C | Priority) and WAIT for confirmation."
         - "C2 — Read project structure (outputs/test-case-agent/project-structure.json or auto-discover): for each module locate FE page/component, BE controller/service, existing page objects, existing test cases."
         - "C3 — Create missing page objects (extend BasePage, locators in constructor with `// Source:` lines, FS-3); then C3b verify locators with captureDOM."
         - "C4 — Generate ONE self-contained serial spec per workflow (<flow>.serial.spec.js, FS-4b: serial config, sharedState, guard assertions, re-login per step, select prior-step entities by label, match date dependencies)."
@@ -500,7 +500,8 @@ agent:
       - "outputs/repo-analysis-agent/api-endpoints.md"
       - "outputs/repo-analysis-agent/ui-api-mapping.md"
       - "outputs/repo-analysis-agent/user-flows.md"
-      - "outputs/coverage-mapper/workflow-map.md"
+      - "outputs/workflow-agent/"
+      - "outputs/visual-testing-agent/"
     writes_to:
       - "automation/pages/"
       - "automation/tests/e2e/"
@@ -555,6 +556,7 @@ agent:
       description: "[RS] Regression Suites - build smoke/regression/critical suites"
     - trigger: "RV or fuzzy match on review"
       workflow: "inline"
+      action: "Review the named page objects/specs against automation/CLAUDE.md conventions (locator priority, no fixed sleeps, POM, tags, no hardcoded credentials/URLs) and the Data Verification Assertion Protocol; run the automation-reviewer subagent on the files; report findings by severity — do not edit unless the user asks"
       description: "[RV] Review — adversarial review of existing automation (page objects + specs)"
 
   governance:

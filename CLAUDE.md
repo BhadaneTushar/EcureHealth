@@ -31,7 +31,7 @@
 
 - `_sdet/agents/` — 76 YAML agent definitions (source of truth)
 - `_sdet/knowledge/` — 77 MD knowledge files (one per agent + shared.md; optional per-agent reference subfolders, e.g. `automation-agent/`)
-- `_sdet/workflows/` — 8 workflow packages (workflow.yaml + instructions.md + checklist.md)
+- `_sdet/workflows/` — 12 workflow packages (workflow.yaml + instructions.md + checklist.md)
 - `_sdet/teams/` — 5 team configs for party mode
 - `_sdet/tasks/` — 1 task file (project-state-scan)
 - `_sdet/config/` — sdet-config.yaml
