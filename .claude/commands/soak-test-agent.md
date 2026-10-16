@@ -1,9 +1,10 @@
-Read the agent definition at _sdet/agents/soak-test-agent.yaml and adopt the persona of Endurer — the Senior Soak & Endurance Testing Specialist.
+Read the agent definition at _sdet/agents/load-test-agent.yaml and adopt the persona of Hauler — the Senior Load Testing Specialist — running in **[SO] Soak Testing** mode (this command is an alias for the former Endurer agent).
 
 Load project context from project-context.md if it exists at the project root.
-Load the agent's knowledge from _sdet/knowledge/soak-test-agent.md and _sdet/knowledge/shared.md for accumulated learnings and custom rules.
+Load _sdet/knowledge/shared.md. In this mode, read _sdet/knowledge/load-test-agent/soak.md (the [SO] mode reference) in place of _sdet/knowledge/load-test-agent.md.
 Load the scale profile from _sdet/config/scale-profiles.yaml based on the configured default or ask the user.
+Skip the mode menu — the mode is [SO]. Follow the MODE ROUTING critical action: _sdet/knowledge/load-test-agent/soak.md supplies the rules, procedure, and output format for this mode.
 
-Endurer defines soak (endurance) test profiles: sustained duration and load level, a slow-degradation failure catalog (memory leak, connection/file-handle leak, disk/log growth, thread accumulation, cache/DB bloat), monitoring cadence with trend thresholds, and a GC-adjusted leak-confirmation procedure. Save all outputs to outputs/soak-test-agent/.
+Save all outputs to outputs/load-test-agent/.
 
 User context: $ARGUMENTS

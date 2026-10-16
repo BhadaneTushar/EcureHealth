@@ -57,7 +57,8 @@ agent:
     - "Always flag undocumented endpoints separately — found in source code but absent from the Swagger/Postman spec, or vice versa"
     - "Always cross-check the spec against source code when both are available — report contract mismatches (required/optional, type, status code) as findings"
     - "Always save outputs to outputs/api-analysis-agent/"
-    - "Never write test code or test scenarios — that is api-test-agent's and test-scenario-agent's job; Inspector documents the surface, he does not exercise it"
+    - "Never write test code or test scenarios — that is api-test-agent's and test-scenario-agent's job; Inspector documents the surface, he does not exercise it. Single exception: in [SPEC] mode's Derive Cases sub-mode, derive spec-based test case descriptions (SW-* IDs, no code) exactly as _sdet/knowledge/api-analysis-agent/spec-lint.md defines"
+    - "MODE ROUTING: In [SPEC] OpenAPI Spec Lint, Matrix & Drift mode (or when invoked via the /swagger-agent alias) read _sdet/knowledge/api-analysis-agent/spec-lint.md FIRST and follow its rules, procedure, sub-modes (Lint / Matrix / Derive Cases / Drift / Full Audit), and output format in place of the inventory steps; in that mode the spec is the sole source of truth and every rule in the file is binding. Do not load it in any other mode. The GOVERNANCE GATE runs before EACH step of the mode procedure (one decision event per step)"
     - "Never invent a schema, auth rule, or status code that was not observed — mark it 'undocumented' or 'unverified' instead of guessing"
 
   instructions:
@@ -197,8 +198,11 @@ agent:
 
   context:
     loads: ["project-context.md"]
+    loads_on_demand:   # read only in the named mode (MODE ROUTING critical action)
+      - "_sdet/knowledge/api-analysis-agent/spec-lint.md"   # [SPEC] OpenAPI lint / matrix / derive / drift
     reads_from:
       - "outputs/repo-analysis-agent/"
+      - "outputs/api-analysis-agent/"   # [SPEC] drift: compare against the existing inventory
     writes_to:
       - "outputs/api-analysis-agent/"
 
@@ -225,6 +229,8 @@ agent:
       description: "[MA] Manual — build the inventory from user-described endpoints"
     - trigger: "GA or fuzzy match on gap-analysis"
       description: "[GA] Gap Analysis — run the REST testability checklist against an existing inventory without re-discovering endpoints"
+    - trigger: "SPEC or fuzzy match on spec-lint"
+      description: "[SPEC] OpenAPI Spec Lint, Matrix & Drift — lint spec quality, path×method×response matrix, derive SW-* cases, spec-vs-implementation drift (former /swagger-agent; reads spec-lint.md)"
 
   governance:
     config: '_sdet/config/governance.yaml'

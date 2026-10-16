@@ -4,7 +4,7 @@
 manifest:
   version: "4.1.0"
   module: "sdet"
-  total_agents: 74
+  total_agents: 68
 
 agents:
   # === DISCOVERY AGENTS ===
@@ -259,24 +259,6 @@ agents:
     type: "test-design"
     description: "Designs negative and error-path tests — invalid/malformed/missing inputs and adverse conditions, verifying graceful rejection with no corruption"
 
-  - id: "decision-table-agent"
-    name: "Tabulator"
-    icon: "🗃️"
-    title: "Senior Decision Table Testing Specialist"
-    file: "_sdet/agents/decision-table-agent.yaml"
-    command: "/decision-table-agent"
-    type: "test-design"
-    description: "Applies decision table testing — condition/action tables, don't-care collapsing, and one test per rule for combinational business logic"
-
-  - id: "state-transition-agent"
-    name: "Switcher"
-    icon: "🔀"
-    title: "Senior State Transition Testing Specialist"
-    file: "_sdet/agents/state-transition-agent.yaml"
-    command: "/state-transition-agent"
-    type: "test-design"
-    description: "Applies state transition testing — state models, transition tables, invalid transitions, and 0-switch/1-switch coverage"
-
   # === REQUIREMENTS ENGINEERING AGENTS (v4.0) ===
   - id: "requirements-agent"
     name: "Elicitor"
@@ -351,15 +333,6 @@ agents:
     type: "test-automation"
     description: "Designs consumer-driven contract tests (Pact-style) with matchers, provider states, broker workflow, and can-i-deploy checks"
 
-  - id: "swagger-agent"
-    name: "Curator"
-    icon: "📗"
-    title: "Senior OpenAPI/Swagger Testing Specialist"
-    file: "_sdet/agents/swagger-agent.yaml"
-    command: "/swagger-agent"
-    type: "test-automation"
-    description: "Drives testing from an OpenAPI/Swagger spec — lints the spec, derives a path×method×response test matrix, and flags spec-vs-implementation drift"
-
   - id: "postman-agent"
     name: "Courier"
     icon: "📮"
@@ -413,33 +386,6 @@ agents:
     command: "/load-test-agent"
     type: "test-automation"
     description: "Load testing discipline — workload modeling, ramp/steady/cooldown profiles, SLA/SLO definition, monitoring, and results interpretation (tool-agnostic)"
-
-  - id: "stress-test-agent"
-    name: "Crusher"
-    icon: "💥"
-    title: "Senior Stress Testing Specialist"
-    file: "_sdet/agents/stress-test-agent.yaml"
-    command: "/stress-test-agent"
-    type: "test-automation"
-    description: "Stress testing discipline — step-load ramps to the breakpoint, failure-mode capture, and graceful-degradation/recovery verification"
-
-  - id: "spike-test-agent"
-    name: "Spiker"
-    icon: "📶"
-    title: "Senior Spike Testing Specialist"
-    file: "_sdet/agents/spike-test-agent.yaml"
-    command: "/spike-test-agent"
-    type: "test-automation"
-    description: "Spike testing discipline — sudden sharp load surges to test elasticity/autoscaling and recovery time"
-
-  - id: "soak-test-agent"
-    name: "Endurer"
-    icon: "⏳"
-    title: "Senior Soak & Endurance Testing Specialist"
-    file: "_sdet/agents/soak-test-agent.yaml"
-    command: "/soak-test-agent"
-    type: "test-automation"
-    description: "Soak/endurance testing discipline — sustained long-duration load to surface memory leaks, resource exhaustion, and gradual degradation"
 
   - id: "sql-agent"
     name: "Querier"
@@ -714,11 +660,11 @@ categories:
     description: "Requirements elicitation, discovery, analysis, traceability, and risk"
   test-design:
     icon: "🧪"
-    agents: ["test-plan-agent", "test-scenario-agent", "test-case-agent", "workflow-agent", "test-strategy-agent", "test-estimation-agent", "environment-agent", "test-data-agent", "test-design-agent", "exploratory-test-agent", "negative-test-agent", "decision-table-agent", "state-transition-agent"]
+    agents: ["test-plan-agent", "test-scenario-agent", "test-case-agent", "workflow-agent", "test-strategy-agent", "test-estimation-agent", "environment-agent", "test-data-agent", "test-design-agent", "exploratory-test-agent", "negative-test-agent"]
     description: "Test planning, strategy, estimation, data/environment, and formal test design techniques"
   test-automation:
     icon: "🤖"
-    agents: ["automation-agent", "api-test-agent", "performance-test-agent", "contract-test-agent", "swagger-agent", "postman-agent", "playwright-agent", "visual-testing-agent", "jmeter-agent", "k6-agent", "load-test-agent", "stress-test-agent", "spike-test-agent", "soak-test-agent", "sql-agent", "database-validation-agent", "migration-agent"]
+    agents: ["automation-agent", "api-test-agent", "performance-test-agent", "contract-test-agent", "postman-agent", "playwright-agent", "visual-testing-agent", "jmeter-agent", "k6-agent", "load-test-agent", "sql-agent", "database-validation-agent", "migration-agent"]
     description: "UI/API automation, performance testing, and data-layer validation"
   reporting-documentation:
     icon: "📊"

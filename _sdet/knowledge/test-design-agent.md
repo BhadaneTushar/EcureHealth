@@ -30,19 +30,11 @@ For every ordered input, test the boundary and its neighbors (3-value: min-1, mi
 
 ## Decision Table Testing (DT)
 
-**Derivation:** List every condition (row) driving an outcome, enumerate all combinations as columns (rules), assign the resulting action, then COLLAPSE rules that share an identical action where one condition is a "don't care" into one rule.
-
-**Worked example:** Discount = f(User Type[Regular/Premium], Cart Value[<$100/>=$100], Coupon[Yes/No]) -> 2x2x2 = 8 raw rules, collapsing don't-care conditions to ~5-6 effective rules covering every distinct outcome.
-
-**Common mistakes:** missing a condition combination (drops a business rule silently); collapsing rules that coincidentally share test data instead of the same outcome; forgetting the default/else rule.
+List every condition, enumerate all combinations as rules, assign actions, then collapse rules that share an identical action with a don't-care condition. Full method (extended entry, IMPOSSIBLE columns, dependent conditions, cause-effect graphing) and worked example: `_sdet/knowledge/test-design-agent/decision-table.md` (read it in [DT] mode, or when DT depth beyond this line is needed).
 
 ## State Transition Testing (ST)
 
-**Derivation:** Model the entity as states + valid transitions. Derive one case per valid transition (0-switch coverage), one case per attempted INVALID transition (must be rejected), and coverage of any state with no valid exit. Add n-switch (multi-step sequence) coverage for higher-risk entities.
-
-**Worked example:** Order: New->Paid->Shipped->Delivered, New->Cancelled, Paid->Cancelled. Valid-transition cases: 5. Invalid-attempt cases: Delivered->Paid, Shipped->Cancelled (if disallowed) = 2. Total 7 cases for 0-switch + invalid coverage.
-
-**Common mistakes:** testing only the happy-path chain and skipping invalid branches; not verifying a rejected transition leaves the entity in its ORIGINAL state; missing n-switch coverage where a multi-step sequence, not a single transition, is the risk.
+One case per valid transition (0-switch), one per attempted invalid transition (entity must stay in its original state), plus states with no valid exit; add n-switch for high-risk entities. Full method (transition matrix, guards, 1-switch via Chow's method) and worked example: `_sdet/knowledge/test-design-agent/state-transition.md` (read it in [ST] mode, or when ST depth beyond this line is needed).
 
 ## Pairwise / All-Pairs Testing (PW)
 

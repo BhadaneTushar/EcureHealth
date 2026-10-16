@@ -16,7 +16,7 @@ Scope: loaded when working under `_sdet/`. Root `CLAUDE.md` still applies.
 - Never hand-edit `outputs/_system/` (runtime data). Lessons are promoted into knowledge files ONLY via `_sdet/tasks/promote-lessons.md` with per-lesson user approval.
 
 ## Layout
-- `agents/` 74 YAML agent definitions · `knowledge/` 75 MD files (one per agent + shared.md) + optional per-agent reference subfolders loaded on demand
+- `agents/` 68 YAML agent definitions · `knowledge/` 69 MD files (one per agent + shared.md) + optional per-agent reference subfolders loaded on demand
 - `workflows/` workflow packages · `teams/` party-mode configs · `tasks/` task files
 - `config/sdet-config.yaml` system config · `data/` templates, checklists, project-context template
 - `config/governance.yaml` + `config/governance.json` governance layer · `tasks/promote-lessons.md` feedback loop

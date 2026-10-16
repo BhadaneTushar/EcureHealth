@@ -3,9 +3,9 @@
 ## Project Overview
 
 - BMAD-inspired multi-agent QA testing system
-- **74 specialized agents (v4.1)** — each independent, no inter-agent handoffs
+- **68 specialized agents (v4.1)** — each independent, no inter-agent handoffs
 - Built for Claude Code in VSCode
-- 6-category taxonomy: 📋 Requirements Engineering (13) · 🧪 Test Design (13) · 🤖 Test Automation (17) · 📊 Reporting & Documentation (10) · 🛡 Quality & Compliance (13) · ☁ DevOps & CI/CD (8)
+- 6-category taxonomy: 📋 Requirements Engineering (13) · 🧪 Test Design (11) · 🤖 Test Automation (13) · 📊 Reporting & Documentation (10) · 🛡 Quality & Compliance (13) · ☁ DevOps & CI/CD (8)
 - Persona names (e.g. Catcher, Scriptor, Automator) → agent id: look up `name:` in the agent manifest
 - Agent registry: `_sdet/agents/agent-manifest.yaml` (source of truth); slash commands in `_sdet/skills/skill-manifest.yaml`
 
@@ -29,8 +29,8 @@
 
 ## Agent System (`_sdet/`)
 
-- `_sdet/agents/` — 74 YAML agent definitions (source of truth)
-- `_sdet/knowledge/` — 75 MD knowledge files (one per agent + shared.md; optional per-agent reference subfolders, e.g. `automation-agent/`)
+- `_sdet/agents/` — 68 YAML agent definitions (source of truth)
+- `_sdet/knowledge/` — 69 MD knowledge files (one per agent + shared.md; optional per-agent reference subfolders, e.g. `automation-agent/`)
 - `_sdet/workflows/` — 12 workflow packages (workflow.yaml + instructions.md + checklist.md)
 - `_sdet/teams/` — 5 team configs for party mode
 - `_sdet/tasks/` — 1 task file (project-state-scan)

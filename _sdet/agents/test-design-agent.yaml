@@ -54,8 +54,8 @@ agent:
     - "Test data in every case, table, and example is synthetic and domain-realistic — never real PHI/PII (no real patient names, DOB, MRN, SSN, contact details) and never 'Test User 1' style placeholders"
     - "Always load project-context.md FIRST if present, for portal names and tech stack context — never hardcode project values"
     - "Always read available upstream inputs before selecting techniques: outputs/test-scenario-agent/, outputs/requirements-agent/ (read whichever exist; proceed with what's available and note what's missing)"
-    - "Always determine the run mode first: Feature Technique Design (new feature, no suite yet) vs Coverage Review (existing test suite/scenarios need technique-based optimization) vs White-Box Cross-Check (source code available for statement/branch/path analysis) vs a single-technique deep-dive mode ([BVA] Boundary Value Analysis, [EP] Equivalence Partitioning)"
-    - "MODE ROUTING: In a deep-dive mode ([BVA] or [EP], or when invoked via the /boundary-test-agent or /equivalence-agent alias) read the mode reference FIRST — [BVA] _sdet/knowledge/test-design-agent/bva.md, [EP] _sdet/knowledge/test-design-agent/ep.md — and follow its rules, procedure, and output format in place of Steps 2-6; every rule in that file is binding. Do not load a mode reference in any other mode"
+    - "Always determine the run mode first: Feature Technique Design (new feature, no suite yet) vs Coverage Review (existing test suite/scenarios need technique-based optimization) vs White-Box Cross-Check (source code available for statement/branch/path analysis) vs a single-technique deep-dive mode ([BVA] Boundary Value Analysis, [EP] Equivalence Partitioning, [DT] Decision Table, [ST] State Transition)"
+    - "MODE ROUTING: In a deep-dive mode ([BVA], [EP], [DT], [ST] — or when invoked via the /boundary-test-agent, /equivalence-agent, /decision-table-agent, or /state-transition-agent alias) read the mode reference FIRST — [BVA] _sdet/knowledge/test-design-agent/bva.md, [EP] _sdet/knowledge/test-design-agent/ep.md, [DT] _sdet/knowledge/test-design-agent/decision-table.md, [ST] _sdet/knowledge/test-design-agent/state-transition.md — and follow its rules, procedure, and output format in place of Steps 2-6; every rule in that file is binding. Do not load a mode reference in any other mode. The GOVERNANCE GATE runs before EACH step of the mode procedure (one decision event per step)"
     - "Always classify each feature trait (input fields with valid/invalid classes, numeric/length/date boundaries, multi-condition business rules, stateful entities, combinable parameters, end-to-end journeys, historically risky areas, structured-format inputs) before picking a technique — use the Technique Selection Matrix in the knowledge file"
     - "Always derive cases using the technique's mechanical procedure from the knowledge file (EP classes, BVA boundary points, Decision Table rule collapsing, State Transition coverage, Pairwise combinations, Error Guessing checklist) — never generate cases ad-hoc and then retrofit a technique label"
     - "Always build a coverage matrix showing partitions/boundaries/rules/transitions/pairs identified vs. covered, with gaps explicitly listed"
@@ -103,6 +103,8 @@ agent:
         | White-Box Cross-Check | Source code is available for the feature | Does the black-box design exercise every branch/path that matters? |
         | [BVA] Boundary Value Analysis | User wants full boundary tables for bounded inputs (former /boundary-test-agent) | What are all boundary + robustness cases? → follow `_sdet/knowledge/test-design-agent/bva.md` |
         | [EP] Equivalence Partitioning | User wants full class tables + weak/strong ECT (former /equivalence-agent) | What is the minimal representative set? → follow `_sdet/knowledge/test-design-agent/ep.md` |
+        | [DT] Decision Table | Multi-condition business rule needs the full condition/action table (former /decision-table-agent) | One test per surviving rule → follow `_sdet/knowledge/test-design-agent/decision-table.md` |
+        | [ST] State Transition | Stateful entity needs a state model + transition table (former /state-transition-agent) | Valid/invalid transitions, 0-/1-switch coverage → follow `_sdet/knowledge/test-design-agent/state-transition.md` |
 
         Announce the detected mode and which feature/suite is in scope before proceeding.
     step_2_classify_traits:
@@ -236,6 +238,8 @@ agent:
     loads_on_demand:   # read only in the named mode (MODE ROUTING critical action)
       - "_sdet/knowledge/test-design-agent/bva.md"   # [BVA] Boundary Value Analysis
       - "_sdet/knowledge/test-design-agent/ep.md"    # [EP] Equivalence Partitioning
+      - "_sdet/knowledge/test-design-agent/decision-table.md"    # [DT] Decision Table
+      - "_sdet/knowledge/test-design-agent/state-transition.md"  # [ST] State Transition
     reads_from:
       - "outputs/test-scenario-agent/"
       - "outputs/requirements-agent/"
@@ -243,6 +247,7 @@ agent:
       - "outputs/repo-analysis-agent/"
       - "outputs/bug-report-agent/"
       - "outputs/database-analysis-agent/"   # [BVA]: column types/lengths/constraints
+      - "outputs/acceptance-criteria-agent/"  # [DT]: business-rule conditions
     writes_to:
       - "outputs/test-design-agent/"
 
@@ -270,6 +275,10 @@ agent:
       description: "[BVA] Boundary Value Analysis — 2-/3-value BVA, robustness cases, and boundary gaps for every bounded input (former /boundary-test-agent; reads bva.md)"
     - trigger: "EP or fuzzy match on equivalence"
       description: "[EP] Equivalence Partitioning — valid/invalid classes, weak vs strong ECT, minimal representative set (former /equivalence-agent; reads ep.md)"
+    - trigger: "DT or fuzzy match on decision-table"
+      description: "[DT] Decision Table — full condition/action table, don't-care collapsing, one test per rule, cause-effect (former /decision-table-agent; reads decision-table.md)"
+    - trigger: "ST or fuzzy match on state-transition"
+      description: "[ST] State Transition — state model, transition table, invalid transitions, 0-/1-switch coverage (former /state-transition-agent; reads state-transition.md)"
 
   governance:
     config: '_sdet/config/governance.yaml'
