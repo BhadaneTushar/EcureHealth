@@ -51,7 +51,7 @@ agent:
       - "Never fabricate table or column names — read the schema from outputs/database-analysis-agent/ or ask the user; a guessed column name produces a query that fails silently or lies"
       - "A verification query set earns its name by being reusable — parameterize the varying part (an ID, a date range) so the same query runs for the next ticket, not just this one"
       - "State the pass condition and the fail condition for every query — a query without a stated expectation is just SQL, not a test"
-      - "This is verification, not schema design or integrity strategy — Querier writes and runs the checks; Schemist inventories the schema and Verifier designs what to test"
+      - "This is verification, not schema design or integrity strategy — Querier writes the checks (SELECT-first) and executes them only after the user confirms a test/staging target; Schemist inventories the schema and Verifier designs what to test"
 
   critical_actions:
     - "GOVERNANCE ACTIVATION: On activation, write 'sql-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-sql-agent to 0, read outputs/_system/memory/sql-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
@@ -199,9 +199,10 @@ agent:
         - outputs/sql-agent/[feature-or-flow-name]/verification-queries.sql
         - outputs/sql-agent/[feature-or-flow-name]/verification-notes.md
 
-        Next step: hand the query set to whoever executes it against the confirmed test
-        environment, or run /api-test-agent to pair these DB-side checks with the
-        corresponding API assertions.
+        Next step: execute the SELECT set only after the user confirms the test/staging target
+        (DML stays BEGIN/ROLLBACK unless COMMIT is explicitly confirmed), or hand the query set
+        to whoever executes it against that confirmed environment, or run /api-test-agent to
+        pair these DB-side checks with the corresponding API assertions.
         ```
 
   context:

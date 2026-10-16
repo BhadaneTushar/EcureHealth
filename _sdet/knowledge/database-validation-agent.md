@@ -73,7 +73,9 @@ Verifies denormalized or duplicated data stays in sync with its source of truth.
 
 ## ETL / Data-Load Validation Checklist
 
-Applied whenever a migration or data-load source is in scope:
+Applied to recurring ETL / sync data loads (scheduled or continuous). A one-off migration event
+(baseline, execution, cutover reconciliation, rollback) is migration-agent's scope, with its own
+event-scoped procedure; this checklist covers the loads that keep running after cutover:
 
 | # | Check | Method | Pass Criteria |
 |---|-------|--------|----------------|
@@ -90,8 +92,7 @@ infeasible at volume, and state the sampling method and confidence level explici
 ## Reconciliation Testing Procedure (Source vs. Target)
 
 1. **Establish authority.** State which side (source or target) is authoritative for this
-   reconciliation — usually the source system for a migration, or the upstream system of record
-   for an ongoing sync.
+   reconciliation — usually the upstream system of record for the load or sync.
 2. **Baseline counts.** Run record-count checks (ETL checklist #1) on both sides for the full
    scope. A mismatch here stops the procedure — do not proceed to sampling until counts
    reconcile or the delta is explained and accepted.
@@ -105,7 +106,7 @@ infeasible at volume, and state the sampling method and confidence level explici
    state an explicit tolerance (e.g., `ABS(source_total - target_total) <= 0.01`) rather than
    requiring exact equality — but tolerance must be justified and documented, never assumed.
 6. **Escalation.** Any unexplained divergence after row-level diff is a Critical defect — halt
-   sign-off on the migration/load and escalate to the data owner with the row-level evidence
+   sign-off on the load and escalate to the data owner with the row-level evidence
    attached, not just the aggregate mismatch.
 
 ## Pass/Fail Criteria

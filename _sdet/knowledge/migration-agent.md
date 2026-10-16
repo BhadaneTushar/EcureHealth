@@ -144,3 +144,6 @@ reconciliation, and rollback — bounded by that migration's start and sign-off.
 database-validation-agent (Verifier) owns ongoing, steady-state integrity testing once the
 system is running normally after cutover. Migrator hands off to Verifier's ongoing checks
 rather than replacing them, and never invokes Verifier directly (agents stay independent).
+Verifier's ETL/reconciliation modes cover recurring loads; the baseline-vs-target
+Reconciliation Procedure above stays here because it is event-scoped (it diffs the
+pre-migration baseline and sample set, which a recurring load does not have).
