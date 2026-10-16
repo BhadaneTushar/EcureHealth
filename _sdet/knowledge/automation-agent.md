@@ -78,7 +78,7 @@ Default name matching is a substring/regex match, so `'Archive'` matches `'Unarc
 When asserting that the Archive menu item is gone after archiving, use `exact: true` on
 BOTH the Unarchive (visible) and Archive (hidden) assertions.
 
-### Mode A pre-flight, MANDATORY for OrganizationsPage-style CRUD forms
+### Mode B (Direct — formerly "Mode A") pre-flight, MANDATORY for OrganizationsPage-style CRUD forms
 Beyond reading the route + leaf input components, also read:
 - The `CommonTable` (`Frontend/src/shared/table/index.tsx`) to learn the action-menu pattern: row action button is `aria-label="More actions"`, items become `<MenuItem>` with text labels matching the `label` prop in `actions=[{...}]`.
 - Any confirm-modal component (e.g. `common/ArchiveConfirmModal.tsx`) — confirm-action button text varies (`Archive` vs `Unarchive`). Scope to `getByRole('dialog')` to avoid matching same-named buttons on the underlying page.
@@ -129,7 +129,7 @@ click a neutral element inside the drawer (e.g. the drawer title heading) as a c
 | MUI `TextField` error text | sibling `.MuiFormHelperText-root[.Mui-error]` inside the input's `.MuiTextField-root` ancestor |
 | `<Typography onClick={...}>` (e.g. "Forgot Password ?") | `getByText('<text>', { exact: false })` — it's clickable but NOT a `<button>` / `<a>` |
 
-### Mode A pre-flight (MANDATORY for any HopeNotes page)
+### Mode B (Direct — formerly "Mode A") pre-flight (MANDATORY for any HopeNotes page)
 Before writing a page object, open AND read:
 1. The route component (e.g. `Login.tsx`)
 2. The layout component if one is referenced (e.g. `AuthLayout.tsx`)
@@ -143,12 +143,12 @@ Locators are only as good as the leaf components. Reading the page file alone is
 ### Checkpoint Flow (Updated)
 ```
 CHECKPOINT 0 → Scan automation/ framework
-CHECKPOINT 1 → Check for test scenarios + test cases → generate if missing (SKIP for Mode C)
-CHECKPOINT 2 → Ask user for Mode (A/B/C) — scale is always standard
-Then → Mode A (A1-A6) or Mode B (B1-B7) or Mode C (C1-C7)
+CHECKPOINT 1 → Check for test scenarios + test cases → generate if missing (SKIP for Mode C — Workflow Automation)
+CHECKPOINT 2 → Ask user for Mode (A–F, see agent YAML menu) — scale is always standard
+Then → run the chosen mode's steps from the agent YAML
 ```
 
-### CHECKPOINT 1: Auto-Check & Generate (Mode A/B only)
+### CHECKPOINT 1: Auto-Check & Generate (all modes except C)
 - **FIRST** check `outputs/test-scenario-agent/` for `test-scenarios-*.md` files
 - **THEN** check `outputs/test-case-agent/` for `TestCases-*.md` files
 - If scenarios are missing → ask user for input source → generate scenarios → save to `outputs/test-scenario-agent/`
@@ -156,7 +156,7 @@ Then → Mode A (A1-A6) or Mode B (B1-B7) or Mode C (C1-C7)
 - Scenario IDs use format: `SC-[MODULE]-[NUMBER]` (e.g., SC-AUTH-001)
 - Test case IDs use format: `TC-[MODULE]-[NUMBER]` (e.g., TC-LOGIN-001)
 - Mode selection happens AFTER test cases are confirmed (Checkpoint 2, not 1)
-- **Mode C skips Step 1 entirely** — the user story is the input, test cases are generated at C4
+- **Mode C (Workflow Automation) skips Step 1** — the workflow map is the input. For a story-driven Mode B run, the user story is the input and test cases are generated from it (see `automation-agent/mode-b-source-analysis.md`)
 
 ## Framework Notes
 
@@ -277,80 +277,9 @@ automation/
 - **Committing `.env` files** — credentials must never be committed
 - **Modifying protected files** — `playwright.config.js`, `package.json`, `explorer/` are locked
 
-## Mode C: Story-Driven Source Analysis Rules
+## Mode B Source-Analysis Rules (formerly "Mode C: Story-Driven Source Analysis")
 
-### When to Use Mode C
-- User has a Jira ticket, user story, or epic with acceptance criteria
-- Frontend and/or backend source code is available locally
-- No need to pre-run `/repo-analysis-agent` or `/test-scenario-agent`
-- Want tests written directly from story + codebase in a single session
-
-### Mode C Checkpoint Flow
-```
-CHECKPOINT 0 → Scan automation/ framework
-(Skip Step 1)
-CHECKPOINT 2 → Mode C ("SD") selected
-C1 → Receive & parse user story (Jira ID / pasted text / file / URL)
-C2 → Analyze frontend source code (routes, components, locators, Zod schemas)
-C3 → Analyze backend source + API endpoints (controllers, DTOs, services)
-C4 → Generate inline test cases from AC + source analysis → user approval
-C5 → Write foundation files (if needed) + page objects from source-derived locators
-C6 → Write test specs from approved test cases
-C7 → Best practices checklist + session summary
-```
-
-### Frontend Source Reading Cheat Sheet
-
-| File | What to Extract |
-|------|----------------|
-| `routes/paths.ts` | Route constants (e.g., `PATHS.ORGANIZATIONS = 'organizations'`) |
-| `routes/router.tsx` | Route-to-component mapping (which component renders at which route) |
-| `components/[module]/[Feature].tsx` | JSX elements, locator candidates, table columns, actions |
-| `components/[module]/AddEdit[Feature].tsx` | Form fields, drawer/modal structure, submit handlers |
-| `schemas/formSchemas.ts` | Zod validation rules (required fields, regex, min/max) |
-| `services/index.ts` | API endpoint base paths (e.g., `createService<T>('/master/resource')`) |
-| `services/CreateService.ts` | CRUD pattern (getAll, getById, create, update, delete, toggleStatus, archive) |
-| `hooks/query/index.ts` | Query hooks revealing which mutations exist |
-| `shared/table/index.tsx` | CommonTable props (columns, actions, pagination) |
-| `shared/Inputs/FormField.tsx` | Form field types (text, select, date, phone, etc.) |
-
-### Locator Derivation from Source Code
-
-| JSX Pattern | Playwright Locator |
-|-------------|-------------------|
-| `<AddButton label="Add Organization" />` | `page.getByRole('button', { name: /Add Organization/i })` |
-| `<SearchField placeholder="Search" />` | `page.getByPlaceholder('Search')` |
-| `<Typography>All Organizations</Typography>` | `page.getByText('All Organizations')` |
-| `<TextField label="Organization Name" />` | `page.getByLabel('Organization Name')` |
-| `<FormField config={{ label: 'Email', type: 'email' }} />` | `page.getByLabel('Email')` |
-| `<Select label="Status" />` | `page.getByLabel('Status')` |
-| `data-testid="org-table"` | `page.getByTestId('org-table')` |
-| `<IconButton aria-label="edit">` | `page.getByRole('button', { name: 'edit' })` |
-| `CommonTable actions [{ label: 'View' }]` | `page.getByRole('menuitem', { name: 'View' })` |
-| `<Tab label="Overview" />` | `page.getByRole('tab', { name: 'Overview' })` |
-| `<Checkbox label="Active" />` | `page.getByRole('checkbox', { name: 'Active' })` |
-| `<Radio label="Percentage" />` | `page.getByRole('radio', { name: 'Percentage' })` |
-
-### Test Case Generation from Zod Schemas
-
-| Zod Rule | Test Case Type | Example Test |
-|----------|---------------|-------------|
-| `z.string().min(1, "Required")` | Negative | Submit with empty field → expect validation error |
-| `z.string().email("Invalid email")` | Negative | Submit with "not-an-email" → expect error |
-| `z.string().regex(phoneRegex)` | Negative | Submit with "12345" (too short) → expect error |
-| `z.string().max(255, "Too long")` | Edge Case | Submit with 256-char string → expect error |
-| `z.string().optional()` | Positive | Submit without this field → should succeed |
-| `z.number().min(0)` | Edge Case | Submit with -1 → expect error; 0 → should pass |
-| `z.array().min(1)` | Negative | Submit with empty array → expect error |
-| `z.enum(["A", "B", "C"])` | Negative | Submit with "D" (invalid enum) → expect error |
-
-### Mode C Edge Cases
-- **Frontend source not available**: Ask user to clone repo or provide alternate path, or switch to Mode B
-- **Backend source not available**: Use frontend service definitions to derive API endpoints instead
-- **No Jira access**: Fall back to pasted text or file path
-- **Vague acceptance criteria**: Use frontend component analysis to infer testable behaviors, confirm with user
-- **Locators cannot be determined**: Use best-guess with `// TODO: Verify locator against live app` comment
-- **Feature has no backend yet**: Skip C3, generate test cases from AC + frontend only, note API assertions pending
+→ In Mode B ([WA] Direct from source / story), BEFORE reading Frontend source or deriving locators, read `_sdet/knowledge/automation-agent/mode-b-source-analysis.md` (when-to-use, checkpoint flow, Frontend source cheat sheet, locator derivation, Zod-schema test cases, edge cases). HOPE-specific and authoritative.
 
 ---
 
@@ -373,8 +302,8 @@ C7 → Best practices checklist + session summary
 | F | Record-First codegen (codegen + Action Timeline) | old Mode B (Codegen) |
 
 The older "Frontend Source Reading Cheat Sheet", "Locator Derivation from Source Code", and "Test Case
-Generation from Zod Schemas" tables (under *Mode C: Story-Driven Source Analysis* above) now apply to the
-new **Mode B**. Keep using them — they are HOPE-specific and accurate.
+Generation from Zod Schemas" tables (formerly *Mode C: Story-Driven Source Analysis*, now in
+`_sdet/knowledge/automation-agent/mode-b-source-analysis.md`) apply to the new **Mode B**. Keep using them — they are HOPE-specific and accurate.
 
 ## BasePage Wrapper Method Catalog (FS-2)
 
@@ -421,133 +350,9 @@ async selectFromDropdown(locator, value, options = {}) {
 }
 ```
 
-### Canonical BasePage implementations (inline — the shipped `automation/pages/BasePage.js` is minimal)
+### Canonical BasePage implementations
 
-The framework's `BasePage.js` ships with only basic navigation/fill/assert helpers. The FS-2 MANDATORY
-interaction + DOM-capture methods below are NOT in it yet — generate them into `BasePage.js` the first
-time a mode needs them. These are the canonical bodies; reuse them verbatim so generated code does not
-drift into subtly-wrong MUI/React handling.
-
-```javascript
-// Define once on the class so selectFromDropdown / waitForToast etc. resolve.
-static DEFAULT_TIMEOUT = 15000;
-
-// ---- core interaction wrappers (page objects call this.<method>, never raw Playwright) ----
-async click(locator)             { await locator.waitFor({ state: 'visible', timeout: BasePage.DEFAULT_TIMEOUT }); await locator.click(); }
-async fill(locator, value)       { await locator.fill(''); await locator.fill(String(value)); }   // clear then fill
-async sendKeys(locator, value)   { await this.fill(locator, value); }                              // alias for fill
-async typeText(locator, value)   { await locator.click(); await locator.pressSequentially(String(value)); } // React-controlled + masked inputs
-async pressKey(key)              { await this.page.keyboard.press(key); }                          // Enter/Escape/Tab
-async scrollIntoView(locator)    { await locator.scrollIntoViewIfNeeded(); }                       // works inside modals
-async uploadFile(locator, paths) { await locator.setInputFiles(paths); }
-async selectOption(locator, label) { await locator.selectOption({ label }); }                      // native <select>
-
-// MUI/custom combobox: click the trigger, then click the rendered option
-async selectMUIOption(combobox, text) {
-  await combobox.click();
-  await this.page.getByRole('option', { name: text }).first().click();
-}
-// MUI Autocomplete typeahead: type to trigger the list, then click the result
-async searchAndSelect(input, text) {
-  await input.click();
-  await input.pressSequentially(String(text));
-  await this.page.getByRole('option', { name: text }).first().click();
-}
-// API-populated dropdown where any valid option is acceptable
-async selectFirstAvailableOption(trigger) {
-  await trigger.click();
-  await this.page.getByRole('option').first().click();
-}
-async waitForToast(timeout = BasePage.DEFAULT_TIMEOUT) {
-  const toast = this.page.locator('[role="alert"]').first();
-  await toast.waitFor({ state: 'visible', timeout });
-  return (await toast.textContent())?.trim();
-}
-async waitForApiResponse(urlPattern, method) {
-  return this.page.waitForResponse(r =>
-    (typeof urlPattern === 'string' ? r.url().includes(urlPattern) : urlPattern.test(r.url()))
-    && (method ? r.request().method() === method : true));
-}
-async clickAndWaitForApi(locator, urlPattern, method) {
-  const [response] = await Promise.all([this.waitForApiResponse(urlPattern, method), locator.click()]);
-  return response;
-}
-
-// ---- captureDOM: dump a simplified, interactive-element-focused DOM tree for locator discovery ----
-// MANDATORY before finalizing selectors. Returns an indented text tree; pass { saveToFile:true } to also
-// write it under reports/dom-snapshots/. Generic — no domain coupling.
-async captureDOM(options = {}) {
-  const { scope = 'main', maxDepth = 8, visibleOnly = true } = options;
-  return await this.page.evaluate(({ scope, maxDepth, visibleOnly }) => {
-    const INTERACTIVE_TAGS = new Set([
-      'a','button','input','select','textarea','option','label','form','table','tr','td','th',
-      'h1','h2','h3','h4','h5','h6','img','dialog','nav','main','header','footer','section','ul','li',
-    ]);
-    const ATTR_PICK = [
-      'role','id','name','class','type','placeholder','value','aria-label','aria-labelledby',
-      'aria-describedby','data-testid','data-cy','href','for','disabled','checked','selected','readonly','required',
-    ];
-    const isVis = (el) => {
-      const s = window.getComputedStyle(el);
-      return s.display !== 'none' && s.visibility !== 'hidden' && s.opacity !== '0' && el.offsetWidth > 0;
-    };
-    function walk(el, depth) {
-      if (depth > maxDepth) return '';
-      if (el.nodeType === Node.TEXT_NODE) { const t = el.textContent.trim(); return t && t.length < 200 ? t : ''; }
-      if (el.nodeType !== Node.ELEMENT_NODE) return '';
-      if (visibleOnly && !isVis(el)) return '';
-      const tag = el.tagName.toLowerCase();
-      const hasRole = el.getAttribute('role');
-      const isI = INTERACTIVE_TAGS.has(tag) || hasRole;
-      let attrs = '';
-      if (isI) {
-        const parts = [];
-        for (const a of ATTR_PICK) { const v = el.getAttribute(a); if (v) parts.push(a + '="' + v.substring(0, 100) + '"'); }
-        if (parts.length) attrs = ' ' + parts.join(' ');
-      }
-      const kids = [];
-      for (const c of el.childNodes) { const l = walk(c, depth + 1); if (l) kids.push(l); }
-      const indent = '  '.repeat(depth);
-      if (!isI && !hasRole && ['div', 'span'].includes(tag)) return kids.join('\n');
-      if (!kids.length) { const t = (el.textContent || '').trim().slice(0, 100); return (t || attrs) ? indent + '<' + tag + attrs + '>' + t + '</' + tag + '>' : ''; }
-      return [indent + '<' + tag + attrs + '>', ...kids, indent + '</' + tag + '>'].join('\n');
-    }
-    return walk(document.querySelector(scope) || document.body, 0);
-  }, { scope, maxDepth, visibleOnly });
-}
-// capture-after-action variants — act, then snapshot the resulting DOM
-async clickAndCaptureDOM(locator, opts)         { await this.click(locator); return this.captureDOM(opts); }
-async fillAndCaptureDOM(locator, value, opts)   { await this.fill(locator, value); return this.captureDOM(opts); }
-async selectAndCaptureDOM(locator, value, opts) { await this.selectFromDropdown(locator, value); return this.captureDOM(opts); }
-```
-
-**Mode F option-label harvester** (the reason the headless replay exists — capture every dropdown's
-`value → visible label` so generated specs select by label, not by recorded numeric index). Run this inside
-`page.evaluate()` at each replay step and store the result on the timeline entry:
-
-```javascript
-const selectOptions = await page.evaluate(() => {
-  const result = {};
-  document.querySelectorAll('select').forEach((sel, i) => {
-    const lbl = sel.getAttribute('aria-label')
-      || (sel.labels && sel.labels[0] ? sel.labels[0].textContent.trim() : '')
-      || sel.name || 'select-' + i;
-    result[lbl] = Array.from(sel.options).map(o => ({ value: o.value, label: o.text.trim(), selected: o.selected }));
-  });
-  document.querySelectorAll('[role="listbox"] [role="option"]').forEach((opt) => {
-    const lbl = opt.closest('[role="listbox"]')?.getAttribute('aria-label') || 'custom-dropdown';
-    (result[lbl] ||= []).push({
-      value: opt.getAttribute('data-value') || opt.textContent.trim(),
-      label: opt.textContent.trim(),
-      selected: opt.getAttribute('aria-selected') === 'true',
-    });
-  });
-  return result;
-});
-```
-
-> Capture/replay harness scripts are one-shot tooling, so a small `waitForTimeout` between steps there is
-> acceptable — but NEVER use `waitForTimeout` inside test-path BasePage methods or specs (use auto-waiting).
+→ BEFORE creating or extending `automation/pages/BasePage.js` (or adding any FS-2 wrapper / DOM-capture method), read `_sdet/knowledge/automation-agent/basepage-implementations.md` (full inline code). The catalog above lists what must exist.
 
 ## Data Verification Assertion Protocol (full recipes — MANDATORY for all modes)
 
@@ -586,29 +391,7 @@ UPDATE; cascade verification for parent deletes; data-type/format checks.
 
 ## Smart Form Fill — Field Classification (Mode D/E)
 
-`smartFillForm(overrides?, scope?)` on BasePage scans the DOM, classifies each field, generates realistic
-data, and fills with the right method. Overrides win. Classification (label/name/type → value):
-
-| Pattern | Value |
-|---------|-------|
-| first/last/middle name | `faker.person.firstName/lastName`, `string.alpha(1)` |
-| email | `faker.internet.email()` |
-| phone/mobile/tel/fax | `(555) NNN-NNNN` (pass plain digits; masked inputs use `typeText`) |
-| dob/date of birth | past date `1985-06-15` / `faker.date.birthdate()` |
-| gender/sex | select first non-placeholder option |
-| address/city/state/zip | `faker.location.*` (state may be `'CA'`) |
-| npi (10) / tin (9) / ssn (9) | `faker.string.numeric(n)` |
-| credential | MD/DO/NP/PA |
-| specialty | first available option |
-| icd/diagnosis · cpt/procedure | `J06.9` · `99213` |
-| vitals (bp/hr/temp/wt/ht/spo2/rr/pain) | `120/80, 72, 98.6, 170, 70, 98, 16, 2` |
-| currency/amount/price | `0.00` / `faker.finance.amount()` |
-| `[type=date]`/`[type=time]`/`[type=number]` | today / `09:00` / `1` |
-| checkbox | check if label ~ default/active/agree |
-| unrecognized text / select | `'Test ' + alphanumeric(6)` / `selectFirstAvailableOption()` |
-
-Repeatable "+ Add More" groups: fill only the first row unless the user asks for more; check a
-"Mark as Default" if present.
+→ In Mode D or E, or BEFORE generating/using `smartFillForm()`, read `_sdet/knowledge/automation-agent/smart-fill.md` (full field-classification table).
 
 ## Lessons Learned & Common Pitfalls (generic MUI/React/Keycloak — apply proactively)
 
@@ -713,122 +496,7 @@ button); 3 icon buttons near the header (find the prev/next PAIR sharing a paren
 range uses en-dash `–` (U+2013), parse `[–\-]`; days 1–7/25–31 appear twice (overflow) — use
 `{ exact: true }` and prefer days 8–24.
 
-**Full Playwright climb implementation** (inlined — self-contained, no external repo dependency).
-The header-detection helpers run inside `page.evaluate()` because they must scan rendered text across
-unknown MUI markup; the click helpers stay in the browser context for the same reason:
-
-```javascript
-const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-
-async function selectDOB(page, dob) {
-  // dob = "MM/DD/YYYY", e.g. "03/12/1993"
-  const [m, d, y] = dob.split('/').map(Number);
-
-  // 1. Open the calendar via the icon button next to the DOB input.
-  await page.getByRole('button', { name: /date of birth/i }).click();
-
-  // 2. Climb to YEAR view: click header up to 2 times (DAY → MONTH → YEAR).
-  for (let i = 0; i < 3; i++) {
-    if (await detectView(page) === 'year') break;
-    await clickCalendarHeader(page);
-  }
-
-  // 3. Decade-step until target year is in the displayed range.
-  while (true) {
-    const range = await readYearRange(page);  // { start, end }
-    if (y >= range.start && y <= range.end) break;
-    await clickArrow(page, y < range.start ? 'prev' : 'next');
-  }
-
-  // 4. Click year → goes to MONTH view of that year.
-  await page.getByRole('button', { name: String(y), exact: true }).click();
-
-  // 5. Click month abbr → goes to DAY view.
-  await page.getByRole('button', { name: MONTHS_SHORT[m - 1], exact: true }).click();
-
-  // 6. Click day (exact:true avoids matching "12" inside "12:00 AM" elsewhere).
-  await page.getByRole('button', { name: String(d), exact: true }).click();
-}
-
-async function detectView(page) {
-  return await page.evaluate(() => {
-    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    const rxMY = new RegExp('^(' + months.join('|') + ')\\s+\\d{4}$');
-    const rxR  = /^\d{4}\s*[–\-]\s*\d{4}$/;
-    const rxY  = /^\d{4}$/;
-    for (const el of document.querySelectorAll('button, div, span, h1, h2, h3, h4, h5, h6')) {
-      const t = (el.textContent || '').trim();
-      if (t.length <= 25 && rxMY.test(t)) return 'day';
-      if (t.length <= 14 && rxR.test(t))  return 'year';
-      if (t.length <= 6  && rxY.test(t))  return 'month';
-    }
-    return null;
-  });
-}
-
-async function readYearRange(page) {
-  return await page.evaluate(() => {
-    const rxR = /^(\d{4})\s*[–\-]\s*(\d{4})$/;
-    for (const el of document.querySelectorAll('button, div, span, h1, h2, h3, h4, h5, h6')) {
-      const t = (el.textContent || '').trim();
-      const m = rxR.exec(t);
-      if (m && t.length <= 14) return { start: +m[1], end: +m[2] };
-    }
-    return null;
-  });
-}
-
-async function clickCalendarHeader(page) {
-  // Click the BUTTON whose text matches a header pattern — not an outer div wrapper.
-  await page.evaluate(() => {
-    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    const rx = new RegExp(
-      '^((' + months.join('|') + ')\\s+\\d{4}|\\d{4}|\\d{4}\\s*[\\u2013\\-]\\s*\\d{4})$'
-    );
-    for (const btn of document.querySelectorAll('button')) {
-      const t = (btn.textContent || '').trim();
-      if (t.length <= 25 && rx.test(t)) { btn.click(); return; }
-    }
-  });
-}
-
-async function clickArrow(page, direction) {
-  // Find the prev/next pair: icon-only buttons sharing a parent, sorted by X-coord.
-  await page.evaluate((dir) => {
-    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    const rx = new RegExp('^((' + months.join('|') + ')\\s+\\d{4}|\\d{4}|\\d{4}\\s*[\\u2013\\-]\\s*\\d{4})$');
-    let headerEl = null;
-    for (const el of document.querySelectorAll('button, div, span, h1, h2, h3, h4, h5, h6')) {
-      const t = (el.textContent || '').trim();
-      if (t.length <= 25 && rx.test(t)) { headerEl = el; break; }
-    }
-    if (!headerEl) return;
-    let node = headerEl.parentElement;
-    while (node && node !== document.body) {
-      const iconBtns = [...node.querySelectorAll('button')].filter(
-        b => !b.disabled && b.offsetParent && (b.textContent || '').trim() === ''
-      );
-      const byParent = new Map();
-      iconBtns.forEach(b => {
-        const arr = byParent.get(b.parentElement) || [];
-        arr.push(b);
-        byParent.set(b.parentElement, arr);
-      });
-      for (const [, group] of byParent) {
-        if (group.length === 2) {
-          group.sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
-          (dir === 'prev' ? group[0] : group[1]).click();
-          return;
-        }
-      }
-      node = node.parentElement;
-    }
-  }, direction);
-}
-```
-
-Wire it into BasePage as `async selectDOB(locator, dob)` (open via the locator passed in rather than a
-hardcoded `name: /date of birth/i`) so page objects call `this.selectDOB(this.dobInput, '03/12/1993')`.
+**Full Playwright climb implementation + BasePage `selectDOB` wiring** → BEFORE automating any MUI X DatePicker, read `_sdet/knowledge/automation-agent/datepicker-climb.md`.
 
 **What Playwright handles natively (don't over-engineer):** `getByRole('button')` matches `<div role=button>`;
 auto-wait before clicks; `getByLabel` normalizes trailing-space/asterisk variants.

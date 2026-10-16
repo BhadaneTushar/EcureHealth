@@ -246,7 +246,8 @@ agent:
       ## FRAMEWORK STANDARDS (MANDATORY — all modes, all generated code)
 
       Deviating from these is a bug in the generated code. See `_sdet/knowledge/automation-agent.md`
-      for the full BasePage wrapper catalog and code recipes.
+      for the full BasePage wrapper catalog, and `_sdet/knowledge/automation-agent/basepage-implementations.md`
+      for the code recipes (read BEFORE creating or extending BasePage.js).
 
       ### FS-1: Project Structure
       - One page object per page/modal (LoginPage.js, ClientsPage.js, NewClientModal.js) — not one giant file
@@ -381,7 +382,7 @@ agent:
         realistic data (faker + healthcare patterns), (4) fills with the correct method (fill / selectOption /
         typeText for React+masked / click for checkbox/radio). User overrides take priority; returns the filled
         data map. Repeatable "+ Add More" groups: fill only the first row unless the user asks for more; check
-        a "Mark as Default" if present. See the full Field Classification table in the knowledge file
+        a "Mark as Default" if present. See the full Field Classification table in `_sdet/knowledge/automation-agent/smart-fill.md`
         (first/last/middle name, email, US phone, DOB, gender, address/city/state/zip, NPI/TIN/SSN, credential,
         specialty, ICD-10/CPT, vitals, currency, dates/times/numbers, checkboxes, generic fallbacks).
       steps:
@@ -480,6 +481,12 @@ agent:
 
   context:
     loads: ["project-context.md", "_sdet/knowledge/shared.md", "_sdet/knowledge/automation-agent.md"]
+    loads_on_demand:   # read only when the trigger applies (pointers in the knowledge file)
+      - "_sdet/knowledge/automation-agent/basepage-implementations.md"   # creating/extending BasePage.js
+      - "_sdet/knowledge/automation-agent/mode-b-source-analysis.md"    # Mode B (source / story-driven)
+      - "_sdet/knowledge/automation-agent/smart-fill.md"                # Mode D / E, smartFillForm()
+      - "_sdet/knowledge/automation-agent/datepicker-climb.md"          # any MUI X DatePicker
+      - "_sdet/workflows/write-automation-tests/instructions.md"        # Mode B ([WA]) only
     reads_from:
       - "automation/"
       - "Frontend/"

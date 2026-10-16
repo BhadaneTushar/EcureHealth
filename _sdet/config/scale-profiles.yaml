@@ -1,0 +1,18 @@
+# SDET Scale Profiles
+# Referenced by every agent wrapper ("Load the scale profile from _sdet/config/scale-profiles.yaml").
+# Per-agent depth details live in each workflow's "Scale-Aware Behavior" section — this file only
+# names the levels and the default.
+
+scale:
+  # ask      → agent asks the user to pick a level (current behavior)
+  # quick | standard | enterprise → agent uses that level without asking
+  # A level given in the command arguments (e.g. "/test-case-agent standard ...") always wins.
+  default: ask
+
+  profiles:
+    quick:
+      summary: "Critical/happy path + top negatives only; smallest output."
+    standard:
+      summary: "Full scenario/flow coverage incl. error paths; normal deliverables."
+    enterprise:
+      summary: "Full coverage + security, accessibility, compliance, traceability; most detail."

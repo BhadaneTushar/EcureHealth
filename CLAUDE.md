@@ -3,15 +3,10 @@
 ## Project Overview
 
 - BMAD-inspired multi-agent QA testing system
-- **74 specialized agents (v4.0)** — each independent, no inter-agent handoffs
+- **76 specialized agents (v4.1)** — each independent, no inter-agent handoffs
 - Built for Claude Code in VSCode
-- Organized under a 6-category taxonomy:
-  - 📋 **Requirements Engineering** (13) — Recorder, Narrator, Specifier, Finder, Definer, Scanner, Elicitor, Weaver, Mapper, Inspector, Schemist, Blueprint, Assessor
-  - 🧪 **Test Design** (15) — Charter, Strategist, Scriptor, Pathfinder, Tactician, Estimator, Provisioner, Fabricator, Designer, Explorer, Contrarian, Brink, Partitioner, Tabulator, Switcher
-  - 🤖 **Test Automation** (17) — Automator, Requester, Benchmark, Pactkeeper, Curator, Courier, Stagehand, Pixel, Meter, Surge, Hauler, Crusher, Spiker, Endurer, Querier, Verifier, Migrator
-  - 📊 **Reporting & Documentation** (9) — Catcher, Spotter, Tracker, Releaser, Digger, Digest, Reporter, Gauge, Scribe
-  - 🛡 **Quality & Compliance** (12) — Gatekeeper, Sentinel, Shield, Breaker, Keymaster, Advocate, Auditor, Guardian, Attestor, Steward, Interop, Critic
-  - ☁ **DevOps & CI/CD** (8) — Conductor, Octo, Butler, Stevedore, Helmsman, Promptsmith, Sculptor, Mentor
+- 6-category taxonomy: 📋 Requirements Engineering (13) · 🧪 Test Design (15) · 🤖 Test Automation (17) · 📊 Reporting & Documentation (10) · 🛡 Quality & Compliance (13) · ☁ DevOps & CI/CD (8)
+- Persona names (e.g. Catcher, Scriptor, Automator) → agent id: look up `name:` in the agent manifest
 - Agent registry: `_sdet/agents/agent-manifest.yaml` (source of truth); slash commands in `_sdet/skills/skill-manifest.yaml`
 
 ## Git Rules (CRITICAL)
@@ -33,8 +28,8 @@
 
 ## Agent System (`_sdet/`)
 
-- `_sdet/agents/` — 74 YAML agent definitions (source of truth)
-- `_sdet/knowledge/` — 75 MD knowledge files (one per agent + shared.md)
+- `_sdet/agents/` — 76 YAML agent definitions (source of truth)
+- `_sdet/knowledge/` — 77 MD knowledge files (one per agent + shared.md; optional per-agent reference subfolders, e.g. `automation-agent/`)
 - `_sdet/workflows/` — 8 workflow packages (workflow.yaml + instructions.md + checklist.md)
 - `_sdet/teams/` — 5 team configs for party mode
 - `_sdet/tasks/` — 1 task file (project-state-scan)

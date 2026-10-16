@@ -4,6 +4,11 @@
 **Agent:** Automator (Automation Agent)
 **Purpose:** Create Playwright E2E automation tests using the Page Object Model (POM) design pattern.
 
+> **Scope (v4.1):** The agent YAML (`_sdet/agents/automation-agent.yaml`) defines modes **A–F** and is the
+> source of truth. This workflow is loaded only for **agent Mode B — Direct Automation ([WA])**.
+> Step IDs A1–A6 below are kept for checklist compatibility. The "Legacy Codegen Capture" section (B1–B6)
+> is superseded by agent **Mode F** and kept for reference only. Scale is always **standard** (agent YAML).
+
 ---
 
 ## Step 0: Read the Framework [CHECKPOINT 0]
@@ -64,29 +69,23 @@ Record everything found into session memory. This prevents overwriting or duplic
 4. **If user pastes test cases in chat:** Use them directly as input.
 5. **If user provides a Jira ticket/epic number** (e.g., PROJ-123): Use the Jira MCP tool to fetch the ticket details. Extract test cases and acceptance criteria from the Jira issue.
 
-### 1.2 Choose Automation Mode
+### 1.2 Automation Mode
 
-Present this choice to the user:
+The mode was already chosen at agent CHECKPOINT 2 (A–F menu in the agent YAML). This workflow runs for
+**agent Mode B — Direct Automation**: analyze the application source code (plus repo-analysis-agent outputs
+if available), map test cases to pages and user flows, and write page objects + test scripts
+(steps A1–A6 below).
 
-> **Which mode would you like to use?**
->
-> **Mode A: Direct Automation** — I will analyze your application source code, map test cases to pages and user flows, and write page objects + test scripts.
-> *Best when: You have source code available and test cases ready.*
->
-> **Mode B: Codegen Capture** — I will launch Playwright codegen so you can interact with your app in a live browser. I will capture the recorded selectors and actions, then convert them into proper POM page objects + test scripts.
-> *Best when: You want to record real interactions and convert them to robust tests.*
+### 1.3 Scale Depth
 
-### 1.3 Choose Scale Depth
+Scale is always **standard** (agent YAML) — do not ask. Use Quick/Enterprise only if the user explicitly
+requests it in their command arguments.
 
-Ask: **Quick, Standard, or Enterprise depth?**
-
-Wait for the user to choose before proceeding.
-
-**Announce:** **CHECKPOINT 1 COMPLETE** — N test cases loaded, Mode [X] selected, [scale] depth.
+**Announce:** **CHECKPOINT 1 COMPLETE** — N test cases loaded, Mode B (Direct) selected, [scale] depth.
 
 ---
 
-## Mode A: Direct Automation
+## Direct Automation (agent Mode B) — steps A1–A6
 
 ### Step A1: Analyze Source Code & Map Test Cases [CHECKPOINT A1]
 
@@ -278,7 +277,7 @@ Before finishing, verify:
 Print final session summary:
 ```
 ╔══════════════════════════════════════════╗
-║  SESSION COMPLETE — Mode A              ║
+║  SESSION COMPLETE — Mode B (Direct)     ║
 ╠══════════════════════════════════════════╣
 ║  Features automated: N                  ║
 ║  Page objects created: N                ║
@@ -295,13 +294,13 @@ Save session summary to `outputs/automation-agent/session-summary.md`.
 
 ---
 
-## Mode B: Codegen Capture (User Stories + Live Recording)
+## Legacy Codegen Capture (User Stories + Live Recording) — superseded by agent Mode F, reference only
 
 ### Step B1: Gather Inputs [CHECKPOINT B1]
 
 Collect the following from the user:
 
-**1. User stories (required for Mode B):**
+**1. User stories (required for the legacy codegen path):**
 - Check `outputs/user-stories-agent/` for existing user stories
 - If not found, ask the user to either:
   - Provide the file path to user stories
@@ -391,7 +390,7 @@ Update session memory with identified pages and flows.
 
 Convert the recorded interactions into proper framework code:
 
-**1. Foundation files** — Create BasePage.js, test-data.js, auth.setup.js, helpers.js if they don't exist (same as Mode A, Step A2)
+**1. Foundation files** — Create BasePage.js, test-data.js, auth.setup.js, helpers.js if they don't exist (same as Direct Automation, Step A2)
 
 **2. Page Objects** — Create one per page visited during recording:
 - Extract selectors from the codegen output
@@ -478,7 +477,7 @@ Save a suite manifest to `outputs/automation-agent/regression-suites.md` with co
 
 ## Scale-Aware Behavior
 
-Adjust depth based on the active scale profile:
+Default is **Standard** (agent YAML). Use another level only when the user explicitly asks for it:
 
 - **Quick:** Critical path only. 3-5 test specs. Happy path + login. Chromium only. `@smoke` suite only. Skip scenario repository. Announce start and end only.
 - **Standard:** All user flows. Full POM coverage. Error paths included. Chromium + Firefox. `@smoke` + `@regression` suites. Build scenario repository. Announce each checkpoint.

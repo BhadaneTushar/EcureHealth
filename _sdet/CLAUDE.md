@@ -6,6 +6,7 @@ Scope: loaded when working under `_sdet/`. Root `CLAUDE.md` still applies.
 - Treat `_sdet/agents/<name>.yaml` as the source of truth for each agent. Edit YAML first, then sync dependents.
 - When you change an agent YAML, update the matching `_sdet/knowledge/<name>.md` if behavior/knowledge changed.
 - When you add or rename an agent, update `_sdet/agents/agent-manifest.yaml`, `_sdet/skills/skill-manifest.yaml`, and the `.claude/skills/<agent>/SKILL.md` + `.claude/commands/<agent>.md` wrappers.
+- After adding/renaming an agent or changing wrapper paths, run `node tests/manifest/check-manifest-sync.js` (read-only) and fix any FAIL.
 - Keep agents independent — NO inter-agent handoffs or cross-agent calls.
 - Read project-specific values (portals, Jira key, credentials, repo paths) from root `project-context.md` — never hardcode them into agent YAML or knowledge files.
 - Keep this template project-agnostic: no client names, no real URLs, no real credentials anywhere in `_sdet/`.
@@ -15,7 +16,7 @@ Scope: loaded when working under `_sdet/`. Root `CLAUDE.md` still applies.
 - Never hand-edit `outputs/_system/` (runtime data). Lessons are promoted into knowledge files ONLY via `_sdet/tasks/promote-lessons.md` with per-lesson user approval.
 
 ## Layout
-- `agents/` 74 YAML agent definitions · `knowledge/` 75 MD files (one per agent + shared.md)
+- `agents/` 76 YAML agent definitions · `knowledge/` 77 MD files (one per agent + shared.md) + optional per-agent reference subfolders loaded on demand
 - `workflows/` workflow packages · `teams/` party-mode configs · `tasks/` task files
 - `config/sdet-config.yaml` system config · `data/` templates, checklists, project-context template
 - `config/governance.yaml` + `config/governance.json` governance layer · `tasks/promote-lessons.md` feedback loop

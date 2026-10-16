@@ -18,10 +18,13 @@
 ## Checkpoint 1: Test Cases, Mode & Scale Selection
 
 - [ ] Test cases obtained (from files, pasted in chat, fetched from Jira via MCP)
-- [ ] Mode selected (A: Direct Automation or B: Codegen Capture)
-- [ ] Scale selected (quick / standard / enterprise)
+- [ ] Mode selected at agent CHECKPOINT 2 (A–F; this workflow = agent Mode B, Direct Automation)
+- [ ] Scale = standard unless the user explicitly requested quick / enterprise
 
-## Mode A Checkpoints
+> For agent modes other than B, apply the sections below that match the work done (foundation files,
+> page objects, specs, best practices, session summary) as the quality gate.
+
+## Direct Automation (agent Mode B) Checkpoints
 
 ### Checkpoint A1: Source Code Analysis & Test Case Mapping
 
@@ -82,7 +85,7 @@
 - [ ] BasePage contains all common methods used by 2+ page objects
 - [ ] utils/helpers.js contains all shared assertion/utility functions
 
-## Mode B Checkpoints
+## Legacy Codegen Capture Checkpoints (superseded by agent Mode F — only if this legacy path was used)
 
 ### Checkpoint B1: Inputs Gathered
 
