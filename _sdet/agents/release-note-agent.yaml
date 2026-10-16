@@ -181,9 +181,11 @@ agent:
 
         1. Find the most recent file matching pattern: `bug-dashboard-*.md`
         2. Parse the report to extract:
-           - Per-severity counts: S0, S1, S2, S3 (or Highest, High, Medium, Low)
+           - Per-severity counts S0-S3 if the dashboard has a severity field; otherwise per-priority counts (Highest, High, Medium, Low)
            - Status breakdown: Total, Fixed (Done), Pending (To Do + In Progress)
-        3. Map Jira priorities to severity: Highest->S0, High->S1, Medium->S2, Low->S3
+        3. Severity and priority are separate axes (_sdet/knowledge/shared.md › Shared Scales & Metrics):
+           never relabel a Jira priority as a severity. If only priority exists, map Highest->P1,
+           High->P2, Medium->P3, Low->P4 and title the column "Priority" (rows P1-P4) instead.
 
         Format into:
 

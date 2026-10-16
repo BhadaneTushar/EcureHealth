@@ -24,13 +24,14 @@ the Jira Bug Tracker agent output, and exports both Markdown and Word (.docx) fo
 
 ## Bug Data Mapping
 
-Map Jira priorities to severity codes:
-| Jira Priority | Severity |
+Severity (S0-S3) and priority (P1-P4) are separate axes — never relabel a Jira priority as a severity
+(`_sdet/knowledge/shared.md` › Shared Scales & Metrics). When the dashboard has no severity field, report priority:
+| Jira Priority | Priority |
 |---------------|----------|
-| Highest | S0 |
-| High | S1 |
-| Medium | S2 |
-| Low | S3 |
+| Highest | P1 |
+| High | P2 |
+| Medium | P3 |
+| Low | P4 |
 
 Status mapping:
 - **Fixed** = Jira status "Done"

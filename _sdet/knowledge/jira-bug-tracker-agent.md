@@ -70,7 +70,7 @@ Open → In Progress → Ready for Testing → Done
 | Issue Key | Bug identifier (e.g., HOPE-123) |
 | Summary | Bug title/description |
 | Status | Workflow state (Open, In Progress, Ready for Testing, Done) |
-| Priority | Severity level (Highest, High, Medium, Low) |
+| Priority | Jira priority (Highest, High, Medium, Low) → P1-P4; not a severity (see shared.md › Shared Scales & Metrics) |
 | Assignee | Person responsible |
 | Created | When bug was filed |
 | Updated | Last modification date |

@@ -57,8 +57,8 @@ Given `total`, `passed`, `failed`, `skipped`, `flaky` (flaky counted separately 
 failed once identified — a test that eventually passed on retry is NOT counted in the
 final `failed` total, but is tracked in `flaky`):
 
-- **Pass rate** = `passed / total * 100`
-- **Fail rate** = `failed / total * 100`
+- **Pass rate** = `passed / executed * 100` (executed = total - skipped; shared definition in `_sdet/knowledge/shared.md` › Shared Scales & Metrics)
+- **Fail rate** = `failed / executed * 100`
 - **Skip rate** = `skipped / total * 100`
 - **Flaky rate** = `flaky / total * 100` (flaky is informational — a flaky test that
   passed on retry still counts toward `passed`, but must ALSO be surfaced in the flaky

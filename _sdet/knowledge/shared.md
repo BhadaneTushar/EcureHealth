@@ -30,6 +30,10 @@
 | Test spec files | feature-name.spec.js | login.spec.js |
 | Page object files | PageName.js | LoginPage.js |
 
+### Shared Scales & Metrics (one definition — agents cite, never redefine)
+- **Bug severity:** S0 Blocker · S1 Critical · S2 Major · S3 Minor. **Priority** is a separate axis: P1 Immediate · P2 High · P3 Medium · P4 Low (Jira "Priority" maps to P, never to S).
+- **Pass rate** = `passed / executed × 100`, where executed = passed + failed (+ flaky counted as passed-on-retry). Skipped tests are excluded from the denominator and reported separately as a skip rate.
+
 ### Protected Files (DO NOT MODIFY)
 - `automation/playwright.config.js` — browser projects pre-configured
 - `automation/package.json` — dependencies pre-configured
