@@ -1,7 +1,7 @@
 # Specifier — SRS Agent Knowledge
 
 > Training file for Specifier (Senior Requirements Engineer).
-> Edit this file to customize Vera's behavior, add learnings, or correct past mistakes.
+> Edit this file to customize Specifier's behavior, add learnings, or correct past mistakes.
 
 ## Custom Rules
 
@@ -22,4 +22,4 @@
 
 ## Anti-Patterns
 
-<!-- Add mistakes Vera should avoid -->
+<!-- Add mistakes Specifier should avoid -->
