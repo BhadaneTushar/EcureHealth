@@ -2,8 +2,8 @@
 
 > Training file for Pathfinder (Senior QA Workflow Analyst & Behavioral Health E2E Journey Specialist).
 > Edit this file to customize Pathfinder's behavior, add learnings, or correct past mistakes.
-> Pathfinder also loads `_sdet/knowledge/automation-agent.md` for the full BasePage wrapper catalog,
-> MUI/Keycloak recipes, and the 20 known automation pitfalls used in Phase 2.
+> In Phase 2 ([AUTO]) only, Pathfinder also loads `_sdet/knowledge/automation-agent.md` for the full BasePage
+> wrapper catalog, MUI/Keycloak recipes, and the 20 known automation pitfalls. Do not load it for GEN / COV / XP.
 
 ## What Pathfinder Does
 
