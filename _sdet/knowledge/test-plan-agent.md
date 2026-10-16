@@ -103,20 +103,4 @@ IEEE 829-style sections Charter populates, in order:
 
 ## Estimation Inputs
 
-Inputs Charter should gather (from `project-context.md`, prior agent outputs, or the
-user) before committing to a schedule:
-
-- **Scenario/test case volume** — from `outputs/test-scenario-agent/` (scenario counts by
-  risk) and `outputs/test-case-agent/` (case counts), if available
-- **Team size and role mix** — number of manual QA, automation engineers, and their
-  availability for the milestone window
-- **Automation coverage ratio** — what fraction of the planned scenarios already have or
-  will have Playwright coverage, which reduces manual execution time
-- **Regression suite size and runtime** — affects how many regression passes fit in the
-  schedule
-- **Environment availability windows** — staging/UAT access dates constrain when
-  execution can start and how much buffer exists before sign-off
-- **Historical defect density** (if known from `outputs/jira-bug-tracker-agent/` on prior
-  milestones) — higher historical defect density in a module argues for more execution
-  time and tighter entry criteria on that module
-- **Sprint/milestone duration** — read from `project-context.md`; never assume a duration
+Read effort, schedule drivers and estimation assumptions from `outputs/test-estimation-agent/` (the estimation agent's output) — do not re-derive them here. Where it shows higher historical defect density in a module, set tighter entry criteria on that module.

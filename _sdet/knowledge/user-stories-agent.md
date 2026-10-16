@@ -1,7 +1,7 @@
 # Narrator — User Stories Agent Knowledge
 
 > Training file for Narrator (Senior BA & Product Owner).
-> Edit this file to customize Sage's behavior, add learnings, or correct past mistakes.
+> Edit this file to customize Narrator's behavior, add learnings, or correct past mistakes.
 
 ## Custom Rules
 
@@ -22,4 +22,4 @@
 
 ## Anti-Patterns
 
-<!-- Add mistakes Sage should avoid -->
+<!-- Add mistakes Narrator should avoid -->

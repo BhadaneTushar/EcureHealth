@@ -7,19 +7,14 @@
 
 ## Custom Rules
 
-- **Happy path only.** No validation errors, rejected input, or alternate branches (Forgot
-  Password, duplicate-name rejection). Error states read as defects to a client audience.
+The hard rules are the YAML `critical_actions` (source of truth). Notes that add to them:
+
+- **Happy path only** — e.g. no Forgot Password, no duplicate-name rejection.
   Negative coverage stays in `automation/tests/e2e/`, never in a demo recorder.
-- **No login footage except in the login video.** Every feature demo opens on its module.
-  `recordDemo` pre-authenticates in a separate un-recorded context; video is captured per
+- **No login footage:** `recordDemo` pre-authenticates in a separate un-recorded context; video is captured per
   browser context, so the sign-in never reaches the file.
-- **Narration text is sent to Microsoft's TTS service.** Generic product copy only — never
-  PHI, real client names, credentials, ticket IDs, or internal tooling names.
-- **Never edit `automation/pages/*.js` or `tests/e2e/*.spec.js` to make a demo work.**
-  Override the drifted locators locally inside the recorder and report the drift to the user.
-  Fixing the test suite is a separate, explicitly-requested job.
-- **Never claim a step worked from a toast.** Verify with `apiGet()` and report the status code.
-- **QA only.** Stage/UAT is client-facing; needs explicit confirmation.
+- **Narration text:** Generic product copy only — also no internal tooling names.
+- **Page-object drift:** Fixing the test suite is a separate, explicitly-requested job.
 
 ## The Sync Method (do not reinvent)
 
@@ -60,24 +55,8 @@ offsets need no correction factor.
 
 ## Field Validation & Data Lineage (source of truth)
 
-Before narrating any form, read the rule in the source — do not infer it from the rendered
-field. Narration should tell the client **where a field's options come from** and **what
-business rule governs it**, which is exactly what a click-through cannot show.
-
-**Where to read (deployed branch from project-context.md, never the dirty local checkout):**
-
-| What | Where (fill in for the project) |
-|------|------|
-| FE field rules, required set, conditional rules | [frontend form-schema file(s), e.g. Zod / Yup schemas] |
-| Shared FE message copy | [validation-messages constants] |
-| Where a dropdown sources its options | [query hooks / API service layer] |
-| Server-side contract | [backend request DTOs / validation annotations] |
-
-A query hook scoped by a parent record (`useBy<Parent>()` style) is the lineage signal — the list
-is **scoped**, not global, and that scoping is a narratable sentence.
-
-Where FE and BE disagree, **narrate the FE rule** (it is what the viewer sees) and report the
-mismatch to the user as drift.
+The procedure (where to read, the field table, `useBy<Parent>` lineage hooks, FE-vs-BE drift) is
+YAML `instructions.workflow` Phase 2b. One trap it does not cover:
 
 **Trap:** schemas often mark a field `.optional()` on the base object and make it required in a
 refinement (`superRefine` / `when`). Grepping only for `.min(1` under-reports the required set —
@@ -85,11 +64,9 @@ read the whole block.
 
 ## Narration Guardrails for Rules
 
-- State the rule **positively** — what the system guarantees, never what it rejects.
-- **Never demonstrate** a rule by triggering it. Happy path only.
-- At most one lineage-or-rule beat per screen. A walkthrough is not a schema reading.
+The core guardrails are YAML `instructions.workflow` Phase 4. Additions:
+
 - Skip mechanical rules (trim, max length, decimal places) unless the client asked for them.
-- Never speak a field's internal `name`, a UUID, an endpoint path, or a schema/DTO filename.
 - Before writing a "default value" beat, check whether the module feeds a form elsewhere in the
   product — the downstream use is usually where the narration value lives.
 
