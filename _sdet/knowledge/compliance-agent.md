@@ -96,6 +96,22 @@ If unsure whether a file is test data, scan and report the finding but mark it `
 | HIPAA-016 | PHI in analytics / 3rd-party tracker | LLM scan — `gtag`, `mixpanel.track`, `segment.identify`, `hotjar`, `posthog` with PHI-named payload fields | Critical | §164.502 + BAA |
 | HIPAA-017 | PHI in error response body | LLM scan exception handlers returning entity objects (which serialize PHI) instead of safe error DTOs | High | §164.502(a) |
 
+**Required (R) / Addressable (A)** — Security Rule clauses cited above, labelled as in `_sdet/knowledge/hipaa-agent.md`:
+
+| Clause | Specification | R/A |
+|---|---|---|
+| §164.312(a)(1) | Access Control (standard; Unique User ID, Emergency Access) | R |
+| §164.312(a)(2)(iii) | Automatic Logoff | A |
+| §164.312(a)(2)(iv) | Encryption and Decryption (at rest) | A |
+| §164.312(b) | Audit Controls | R |
+| §164.312(e)(1) | Transmission Security (standard) | R |
+| §164.312(e)(2)(ii) | Transmission Encryption | A |
+| §164.308(a)(1)(ii)(D) | Information System Activity Review | R |
+| §164.308(a)(4) | Information Access Management (standard) | R |
+| §164.308(a)(5) | Security Awareness and Training (standard; its specifications are A) | R |
+
+Addressable is not optional: it requires implementation OR a documented risk-based alternative decision. Severity stays conservative — missing encryption at rest (HIPAA-005) with no documented decision is **Critical**; only when project documentation cites a documented alternative (e.g. full-disk/TDE encryption) may HIPAA-005 be reported as High, citing that document and flagging it for manual review. Cleartext PHI exposure (HIPAA-003/004) stays Critical regardless. Privacy Rule clauses (§164.502, §164.530) carry no R/A label.
+
 ## Rule Section: HIPAA BAA (Business Associate Agreement)
 
 A BAA is required whenever a 3rd-party vendor handles PHI on behalf of the covered entity.
@@ -147,9 +163,8 @@ to populate the BAA Risk Matrix in `outputs/compliance-agent/baa-matrix.md`.
 
 `BAA On File?` is always `⚠️ Unknown — verify manually` for first-pass scans; this is a procurement/legal record that lives outside the codebase.
 `Risk`:
-- **Critical** — BAA required + storing PHI (S3, RDS, Azure Blob)
-- **High** — BAA required + transmitting PHI (SendGrid, Twilio, Datadog)
-- **Medium** — BAA required + conditional PHI exposure (Stripe metadata, analytics on PHI page)
+- **Critical** — BAA required + PHI access YES (storing PHI: S3, RDS, Azure Blob; or transmitting PHI: SendGrid, Twilio, Datadog, analytics on PHI page) + no confirmed BAA (`BAA On File?` = Unknown or No). Any PHI vendor without a confirmed BAA is Critical, whatever the vendor type (consistent with hipaa-agent §164.504(e)).
+- **Medium** — conditional PHI exposure the scan could neither confirm nor rule out (e.g. Stripe/Square `metadata`/`description` fed by non-obvious values). Re-grade to Critical as soon as PHI access is confirmed.
 - **Low** — BAA not required (Keycloak identity-only, Stripe tokenization-only)
 - **Unknown** — vendor detected but not in the reference table
 
@@ -176,19 +191,19 @@ to populate the BAA Risk Matrix in `outputs/compliance-agent/baa-matrix.md`.
 |---|---|---|---|---|
 | CCPA-001 | Data-deletion API exists | LLM scan for `DELETE /users/{id}` or `DELETE /patients/{id}` (with cascade) or `/api/privacy/delete-account` | High | CCPA §1798.105 |
 | CCPA-002 | Data-export API exists | LLM scan for `GET /users/{id}/export`, `/api/privacy/data-export`, or equivalent | High | CCPA §1798.110 |
-| CCPA-003 | Consent tracking model exists | LLM scan for entity/table named `Consent`, `UserConsent`, `PrivacyConsent`, `consent_log` | Medium | CPRA §1798.121 |
+| CCPA-003 | Consent tracking model exists | LLM scan for entity/table named `Consent`, `UserConsent`, `PrivacyConsent`, `consent_log` | Medium | CCPA §1798.120(c) (minors' opt-in), §1798.125 (financial-incentive opt-in) — not §1798.121, which is the Right to Limit Use of Sensitive PI |
 | CCPA-004 | Cookie consent banner present | LLM scan FE for `CookieConsent`, `react-cookie-consent`, `@osano/cookieconsent`, or custom consent component on first page load | Medium | CCPA §1798.135 |
 | CCPA-005 | Privacy notice page exists | LLM scan FE routes for `/privacy`, `/privacy-policy`, `/legal/privacy` | Medium | CCPA §1798.130 |
 | CCPA-006 | Opt-out of sale mechanism | LLM scan for opt-out endpoint or "Do Not Sell My Info" link in footer | Medium | CCPA §1798.120 |
 | CCPA-007 | CMIA — explicit patient authorization for disclosure | LLM scan for an authorization/release-of-information workflow (entity named `Authorization`, `RoiForm`, `ConsentToDisclose`) | High | California Civil Code §56 (CMIA) |
 | CCPA-008 | CMIA — patient access to own records | LLM scan for "request my records" patient-facing endpoint | High | California Civil Code §56.10 |
-| CCPA-009 | CDCR data-handling controls (HOPE-specific) | LLM scan `project-context.md` for CDCR references — if present, check for offender-ID handling, restricted user roles | High | CDCR Operations Manual §54080 |
+| CCPA-009 | CDCR data-handling controls (only when `project-context.md` lists CDCR as an applicable regulation) | LLM scan `project-context.md` for CDCR references — if present, check for offender-ID handling, restricted user roles | High | CDCR Operations Manual §54080 |
 | CCPA-010 | Minor consent (under 16) handling | LLM scan registration flows for age check + parental consent path | Medium | CPRA §1798.120(c) |
 
 ## Rule Section: FHIR Security
 
-> Note: rules present, no-op for projects without FHIR endpoints. HOPE uses REST (not FHIR)
-> today — these rules will activate when FHIR support is added.
+> Note: rules present, no-op for projects without FHIR endpoints. Detect FHIR per run (below); if
+> `project-context.md` records the project's FHIR status, cite it — never hardcode a project's status here.
 
 | Rule ID | Description | Detection Method | Severity | Reference |
 |---|---|---|---|---|
@@ -249,7 +264,7 @@ If no `*.tf`, `Dockerfile`, `docker-compose.yml`, K8s manifest, or container ima
 - Skip IaC checks
 - Record in Scan Coverage section: "Infrastructure: N/A — no IaC files found in either repo"
 - Per-Framework Status for Infrastructure: "N/A"
-- This is the expected state for HOPE today (no IaC in repos as of 2026-05-22)
+- If `project-context.md` records the project's expected IaC state, cite it in Scan Coverage — never hardcode a project's state here
 
 ---
 
@@ -258,7 +273,7 @@ If no `*.tf`, `Dockerfile`, `docker-compose.yml`, K8s manifest, or container ima
 ### Severity definitions
 | Severity | Definition | Score Weight |
 |---|---|---|
-| **Critical** | PHI exposed in cleartext, unauthenticated PHI endpoint, no encryption at rest, hardcoded secret committed to git, public S3 bucket containing PHI, BAA-required vendor storing PHI without BAA, public RDS, K8s pod running privileged, security group open to 0.0.0.0/0 on PHI ports | −10 each |
+| **Critical** | PHI exposed in cleartext, unauthenticated PHI endpoint, no encryption at rest (with no documented Addressable decision), hardcoded secret committed to git, public S3 bucket containing PHI, any vendor with PHI access (storing or transmitting) and no confirmed BAA, public RDS, K8s pod running privileged, security group open to 0.0.0.0/0 on PHI ports | −10 each |
 | **High** | Missing RBAC on authenticated PHI endpoint, missing audit log on PHI access/write, insecure cookie flags, missing HSTS on PHI page, BOLA, mass assignment, BFLA, SSRF, missing rate limit on auth, missing input validation, missing data-export/deletion API, container with High CVE | −5 each |
 | **Medium** | Weak CSP, missing rate limit on non-auth endpoint, verbose error messages, missing input validation on non-PHI endpoint, weak password policy, missing privacy notice, no consent tracking, missing cookie consent banner, container with Medium CVE | −2 each |
 | **Low** | Missing Permissions-Policy header, analytics on non-PHI page, undocumented endpoint, Dockerfile uses `latest` tag, low-CVE dependency, missing health check endpoint | −0.5 each |
@@ -376,6 +391,38 @@ IDs are referenced in the Critical/High/Medium/Low report sections AND in the Co
   ```
 - **Parse:** XML/JSON via `Invoke-RestMethod -Uri "http://localhost:8090/JSON/core/view/alerts/"` → alerts array with `risk`, `name`, `url`, `description`, `cweid`
 - **Severity mapping:** ZAP `High` → High, `Medium` → Medium, `Low` → Low, `Informational` → Low
+
+### OWASP ZAP — CP6 run sequence (spider → active scan → export; used by YAML CP6 steps 1, 3–5)
+- Probe: `Invoke-RestMethod -Uri http://localhost:8090/JSON/core/view/version/` with 2s timeout
+- If responds → reuse; else launch the daemon (see **Daemon launch** above); poll version endpoint every 5s, give up after 120s
+
+**Spider:**
+```powershell
+$spiderId = (Invoke-RestMethod -Uri "http://localhost:8090/JSON/spider/action/scan/?url=<RUNTIME_URL>&recurse=true").scan
+# Poll progress
+while ((Invoke-RestMethod -Uri "http://localhost:8090/JSON/spider/view/status/?scanId=$spiderId").status -ne "100") {
+  Start-Sleep -Seconds 5
+}
+```
+
+**Active scan with API security policy:**
+```powershell
+$ascanId = (Invoke-RestMethod -Uri "http://localhost:8090/JSON/ascan/action/scan/?url=<RUNTIME_URL>&recurse=true&scanPolicyName=API").scan
+# Poll progress
+while ((Invoke-RestMethod -Uri "http://localhost:8090/JSON/ascan/view/status/?scanId=$ascanId").status -ne "100") {
+  Start-Sleep -Seconds 10
+}
+```
+
+**Export reports:**
+```powershell
+Invoke-RestMethod -Uri "http://localhost:8090/OTHER/core/other/htmlreport/" `
+  -OutFile outputs/compliance-agent/scan-evidence/zap-report.html
+
+$alerts = Invoke-RestMethod -Uri "http://localhost:8090/JSON/core/view/alerts/"
+$alerts.alerts | ConvertTo-Json -Depth 10 | Out-File `
+  outputs/compliance-agent/scan-evidence/zap-alerts.json -Encoding utf8
+```
 
 ### Tool authority order (for dedup)
 When the same finding is detected by multiple tools at the same `file:line + rule`, keep the more authoritative tool's record:
@@ -537,7 +584,7 @@ See [phi-data-flow.md](./phi-data-flow.md).
       "phi_access": "yes",
       "baa_required": "yes",
       "baa_on_file": "unknown",
-      "risk": "high"
+      "risk": "critical"
     }
   ],
   "phi_flows": [
@@ -610,7 +657,7 @@ graph LR
 ---
 
 ## Custom Rules
-- None yet — populated as patterns emerge across HOPE audits.
+- None yet — populated as patterns emerge across audits (project-specific rules belong in `project-context.md`).
 
 ## Learnings
 - None yet — populated from project experience.
