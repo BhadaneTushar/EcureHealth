@@ -73,6 +73,12 @@ agent:
            ask which tab(s) to run (one question, multiSelect).
         2. `node sheet.js read <sheet> <tab> outputs/scenario-runner-agent/<run-slug>/scenarios.json`
            where <run-slug> = <tab-kebab>-<YYYY-MM-DD>. If sheet.js prints BLOCKED, stop and report it.
+           **Regression run** (orchestrator `regression-run`, or the user asks for the impacted scenarios only):
+           add `--scope <file>` with the latest `outputs/traceability-agent/milestone-N/regression-scope-*.json`
+           (from `rtm.js impact --scope`; confirm the IA id with the user), or `--scope TS-A-001,TS-A-002` for
+           IDs the user names. Use <run-slug> = <tab-kebab>-regression-<YYYY-MM-DD>. Scoped IDs that are not in
+           this tab are printed and listed in the report — run their tab too, or report them as not run; never
+           widen the scope to the whole tab without asking. "Needs review" items from the IA are not in scope.
         3. If `outputs/scenario-runner-agent/<run-slug>/results.json` already exists, RESUME:
            `node results.js pending <run-folder>` lists done / incomplete / not started. Skip only `done`;
            re-run `incomplete` (interrupted mid-scenario) and `notStarted`.
@@ -215,6 +221,7 @@ agent:
       - automation/scripts/scenario-runner/
       - automation/.env
       - outputs/scenario-runner-agent/
+      - outputs/traceability-agent/  # milestone-N/regression-scope-*.json — regression runs only (--scope)
     writes_to:
       - "outputs/scenario-runner-agent/"
       # also writes the external scenario Google Sheet (Status and Comments columns; Steps cells only for approved updates) via sheet.js — not a repo path

@@ -7,7 +7,7 @@
 
 ### Matrix Integrity Rules (CRITICAL)
 - **Every link must be backed by an explicit ID citation** in the source artifact
-  (e.g., a scenario's "User Story" column literally contains `US-001`) — never infer a
+  (e.g., a scenario's "User Story" column literally contains `EPIC-AUTH-US-001`) — never infer a
   link from module name, file proximity, numbering or topic similarity. Look-alikes go
   in the inventory's `candidates` list, which is reported but never counted.
 - **Forward and backward traceability are BOTH required** — a matrix that only proves
@@ -64,13 +64,13 @@ delete records to get past validation.
       "module": "AUTH", "risk": "High", "refs": [] },
     { "id": "TS-AUTH-001", "type": "scenario", "title": "Valid login", "category": "Positive",
       "source": "outputs/test-scenario-agent/milestone-1/scenarios-milestone-1.json",
-      "refs": [{ "id": "US-001", "rel": "parent", "field": "User Story" }] },
+      "refs": [{ "id": "EPIC-AUTH-US-001", "rel": "parent", "field": "User Story" }] },
     { "id": "TC@TestCases-Milestone-1.xlsx#Login:3.0", "idKind": "source-key", "type": "testcase",
       "title": "Wrong password shows error", "source": "outputs/test-case-agent/milestone-1/TestCases-Milestone-1.xlsx",
       "refs": [{ "id": "TS-AUTH-002", "rel": "parent", "field": "DESCRIPTION [TS-] prefix" }] },
     { "id": "BUG-AUTH-001", "type": "defect", "title": "Locked account can still log in",
       "source": "outputs/bug-report-agent/BUG-AUTH-001.md", "status": "Reopened", "statusDate": "2026-09-20",
-      "refs": [{ "id": "US-002", "rel": "parent", "field": "Linked US" }] }
+      "refs": [{ "id": "EPIC-AUTH-US-002", "rel": "parent", "field": "Linked US" }] }
   ],
   "executions": [
     { "target": "TC-AUTH-001", "status": "Passed", "date": "2026-10-10", "source": "outputs/scenario-runner-agent/login-2026-10-10/results.json" }
@@ -213,8 +213,8 @@ over a project's existing IDs:
 | Requirement (general) | `REQ-MODULE-NNN` | `REQ-AUTH-001` | `outputs/requirements-agent/` (if that agent is used on this project) |
 | Requirement — functional | `FR-MODULE-NNN` | `FR-AUTH-001` | `outputs/srs-agent/` (IEEE 830 convention, see `_sdet/knowledge/shared.md`) |
 | Requirement — non-functional | `NFR-CATEGORY-NNN` | `NFR-PERF-001` | `outputs/srs-agent/` |
-| User Story | `EPIC-ID-US-NNN` or `US-NNN` | `EPIC-AUTH-US-001` | `outputs/user-stories-agent/` |
-| Acceptance Criterion | `AC-USID.N` | `AC-001.2` | `outputs/acceptance-criteria-agent/` |
+| User Story | `EPIC-ID-US-NNN` (legacy `US-NNN` read as-is) | `EPIC-AUTH-US-001` | `outputs/user-stories-agent/` |
+| Acceptance Criterion | `AC-<Story ID>.N` (legacy `AC-NNN.N`) | `AC-EPIC-AUTH-US-001.2` | `outputs/acceptance-criteria-agent/` |
 | Scenario | `TS-MODULE-NNN` (legacy `SC-MODULE-NNN`) | `TS-AUTH-001` | `outputs/test-scenario-agent/` |
 | Test Case | `TC-MODULE-NNN` (or source key for legacy sheets with only `Sr. No`) | `TC-AUTH-001` | `outputs/test-case-agent/` |
 | Defect/Bug | `BUG-MODULE-NNN` or the project's Jira key | `BUG-AUTH-003` | `outputs/bug-report-agent/`, `outputs/jira-bug-tracker-agent/` |
@@ -236,7 +236,7 @@ When a requirement, user story, or scenario changes mid-milestone, run this proc
 2. **Run** `rtm.js impact --milestone N --id <ID>`. If the ID is not in the RTM (exit 4),
    report it and ask for the correct ID or source — never pick a near match.
 3. **Confirmed dependencies** — every scenario and test case reachable from the changed
-   ID through valid links, each with its path (`US-009 → TS-BOOK-002 → TC-BOOK-002`)
+   ID through valid links, each with its path (`EPIC-BOOK-US-009 → TS-BOOK-002 → TC-BOOK-002`)
    and last result; historical defects on that chain are **regression risk** — resolved
    or closed fixes must be re-verified, open ones reassessed.
 4. **Needs review** — records connected only through unverified/external references or

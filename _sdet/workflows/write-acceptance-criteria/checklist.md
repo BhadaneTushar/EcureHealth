@@ -24,7 +24,7 @@
 
 ### Acceptance Criteria Quality
 - [ ] Summary follows the configured convention ("As a [Role], I should be able to [action]")
-- [ ] Numbered `AC N — Title` sections with bullets; no tables in AC; no Given/When/Then unless requested
+- [ ] Numbered `AC-{Story ID}.N — Title` sections (shared.md "Traceability IDs"; existing IDs kept, never renumbered) with bullets; no tables in AC; no Given/When/Then unless requested
 - [ ] Each criterion specific, observable and testable, with confirmed terminology
 - [ ] Positive, negative, validation and exception scenarios covered where relevant
 - [ ] Existing valid AC retained; nothing duplicated; no removal without approval

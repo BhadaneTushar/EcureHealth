@@ -76,7 +76,7 @@ agent:
         **PRIMARY input — finalized scenarios (Strategist output), always checked FIRST:**
         `outputs/test-scenario-agent/milestone-N/` (or the feature folder):
         - `scenarios-milestone-N.json` — machine-readable scenario rows per portal tab: scenarioId,
-          subModule, userStory ("US-001 · AC-001.2"; several parents comma-separated), category,
+          subModule, userStory ("EPIC-AUTH-US-001 · AC-EPIC-AUTH-US-001.2"; several parents comma-separated), category,
           scenario, preconditions, testSteps, testData, expectedResult, testLayer, apiEndpoint,
           priority (P1-P4), automation, plus JSON-only `technique`
         - `test-scenarios-milestone-N.md` — Risk, Test Surface Maps, Shared Data and Dependency Map,
@@ -101,7 +101,7 @@ agent:
 
         | Mode | When | Source of Truth | Traceability Prefix |
         |------|------|-----------------|---------------------|
-        | **Scenario-driven** (preferred) | Finalized scenarios exist for every in-scope feature | Each applicable scenario expanded into 1-N cases; Category + Technique inherited | `[US-ID][TS-ID][TECHNIQUE]` e.g. `[US-001][TS-AUTH-001][BVA]` |
+        | **Scenario-driven** (preferred) | Finalized scenarios exist for every in-scope feature | Each applicable scenario expanded into 1-N cases; Category + Technique inherited | `[US-ID][TS-ID][TECHNIQUE]` e.g. `[EPIC-AUTH-US-001][TS-AUTH-001][BVA]` |
         | **Story-driven** (fallback) | No usable scenarios exist; only stories / AC / SRS | Cases derived directly from approved AC | `[US-ID][TECHNIQUE]` (no TS-ID) |
         | **Hybrid** | Scenarios cover some features, others only have stories | Scenario-driven where available, story-driven elsewhere | `[US-ID][TS-ID][TECHNIQUE]` or `[US-ID][TECHNIQUE]` |
 
@@ -126,14 +126,19 @@ agent:
         | Field | Source |
         |-------|--------|
         | Scenario ID, Sub-Module, Category, Test Scenario, Pre-Conditions, general Test Steps, Test Data, Expected Result, Test Layer, API Endpoint, Priority, Automation Feasibility | JSON (mirrors the sheet) |
-        | User Story + AC IDs | JSON / sheet `userStory` — split "US-001 · AC-001.2" into story IDs and AC IDs |
+        | User Story + AC IDs | JSON / sheet `userStory` — split "EPIC-AUTH-US-001 · AC-EPIC-AUTH-US-001.2" into story IDs and AC IDs |
         | Technique | JSON-only `technique` (Markdown scenario tables if absent) |
         | Risk | Markdown scenario tables (Priority P1-P4 when Risk is absent) |
         | Dependencies (source → destination, shared field, sync rule, status) | Markdown Shared Data and Dependency Map (D-NNN rows) |
         | Open items | Markdown Final Coverage Audit (Open) + Open Questions (OQ-NN) |
         | Execution notes | Live scenario sheet Status / Comments (read-only) |
 
-        **Finalized check** — report each item:
+        **Finalized check** — first the machine check, then report each item:
+        - `node automation/scripts/test-scenario/gsheet.js verify outputs/test-scenario-agent/milestone-N/scenarios-milestone-N.json`
+          must print FINALIZED (exit 0). Exit 3 = not finalized, or edited after the user approved it → STOP and
+          recommend `/test-scenario-agent` to re-approve and run `finalize`; never treat an unfinalized set as approved.
+          The final `validate` adds `--scenarios <that json>`, which also refuses any cited TS ID that is not
+          in the finalized set.
         - The Markdown has a Final Coverage Audit (Strategist Step 11) and an Executive Summary
         - JSON and Markdown agree on the scenario IDs for the selected portal(s)
         - Each scenario has a User Story, Category, Technique, and Priority or Risk
@@ -158,7 +163,7 @@ agent:
 
         | Scenario | Technique | Distinct conditions | Planned cases | Open items |
         |----------|-----------|---------------------|---------------|------------|
-        | TS-AUTH-002 Password length 8-20 | BVA (+EP) | 7, 8, 20, 21 chars (documented in AC-001.2) | 4 | — |
+        | TS-AUTH-002 Password length 8-20 | BVA (+EP) | 7, 8, 20, 21 chars (documented in AC-EPIC-AUTH-US-001.2) | 4 | — |
         | TS-INT-004 Client name sync | UC | source save; each destination view; persistence; other record untouched; read-only role | 4 | OQ-07 invoice snapshot |
         | TS-USR-010 Create user (all valid) | EP | one valid class | 1 | — |
 
@@ -252,7 +257,8 @@ agent:
         documented state model (valid, invalid, role-restricted transitions); CRUD lifecycle assessed
         per entity; IDs unique; severity consistent with the parent. Then run:
 
-        `node automation/scripts/test-case/gsheet.js validate <testcases.json>`
+        `node automation/scripts/test-case/gsheet.js validate <testcases.json> --scenarios outputs/test-scenario-agent/milestone-N/scenarios-milestone-N.json`
+        (omit `--scenarios` only for a story-driven run with no scenario set)
 
         Fix every ERROR. Explain or fix every WARN (e.g. a BVA scenario covered by one case).
     step_7_generate_output:
@@ -425,7 +431,7 @@ agent:
     primary_details:
       - "Module tab columns, in order: Sr. No, Test Case ID, MODULE, DESCRIPTION, TYPE, SEVERITY, PRE-REQUISITE, TEST DATA, TEST STEPS, EXPECTATIONS/VERIFICATION POINTS, STATUS, Jira Link, Regression Status, Jira Link, Comments — the original 11 columns keep their relative order; Test Case ID, TEST DATA, TEST STEPS and Comments are additive"
       - "Test Case ID: TC-MODULE-NNN (shared.md), unique and stable; Sr. No is the row number within the tab (1.0, 2.0 …), not an identity"
-      - "DESCRIPTION starts with the traceability prefix [US-ID][TS-ID][TECHNIQUE] (scenario-driven) or [US-ID][TECHNIQUE] (story-driven), e.g. [US-001][TS-AUTH-001][BVA] Verify that password field accepts exactly 8 characters. Several stories / scenarios / techniques → one bracket each. Valid codes: EP, BVA, DT, ST, UC, PW, EG, EX, CE, SY"
+      - "DESCRIPTION starts with the traceability prefix [US-ID][TS-ID][TECHNIQUE] (scenario-driven) or [US-ID][TECHNIQUE] (story-driven), e.g. [EPIC-AUTH-US-001][TS-AUTH-001][BVA] Verify that password field accepts exactly 8 characters. Several stories / scenarios / techniques → one bracket each. Valid codes: EP, BVA, DT, ST, UC, PW, EG, EX, CE, SY"
       - "User Story ID is mandatory in every test case — inherited from the parent scenario in scenario-driven mode, read directly from the user story in story-driven mode"
       - "TEST STEPS: numbered actions with their data. EXPECTATIONS/VERIFICATION POINTS: 'Step n: <expected>' for each checkable step plus 'Overall: <outcome>'"
       - "SEVERITY is inherited from the parent scenario's Risk or Priority: Critical/P1->S0, High/P2->S1, Medium/P3->S2, Low/P4->S3; blank only with 'Severity for review' in Comments"

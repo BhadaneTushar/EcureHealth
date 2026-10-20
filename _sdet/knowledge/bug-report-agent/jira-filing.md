@@ -190,7 +190,7 @@ ALL section headers MUST use **Bold + Italic** (`strong` + `em`) — no exceptio
    ```
    This is MANDATORY — every bug must have screenshot evidence attached.
 5. **ALWAYS link the related user story** to the bug issue. This is MANDATORY — never skip.
-   - First, search Jira for the user story issue key (e.g., search for "US-186" in the project)
+   - First, search Jira for the user story issue key (e.g., search for "EPIC-APPT-US-186" in the project)
    - Then create an issue link using:
    ```bash
    curl -s -u "$JIRA_EMAIL:$JIRA_API_TOKEN" \
@@ -202,7 +202,7 @@ ALL section headers MUST use **Bold + Italic** (`strong` + `em`) — no exceptio
        "outwardIssue": { "key": "{BUG-JIRA-KEY}" }
      }'
    ```
-   - If the user story is not yet in Jira, mention the user story ID (e.g., US-186) in the bug description body instead
+   - If the user story is not yet in Jira, mention the user story ID (e.g., EPIC-APPT-US-186) in the bug description body instead
    - Every bug MUST trace back to a user story — no orphan bugs. If the report's story is `UNRESOLVED`, ask the
      user for the key before creating; never pick a story by guesswork. User declines → link step = `BLOCKED`.
 6. **Verify** with a fields-limited read:

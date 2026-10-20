@@ -491,6 +491,276 @@ check(
   autoChat.join(', ')
 );
 
+// ---------- F. ID conventions, scenario approval, regression scope, workflow wiring ----------
+const traceIds = require(path.join(REPO, 'automation/scripts/lib/trace-ids.js'));
+check(
+  'F1 AC ID maps to exactly one story (convention and legacy)',
+  traceIds.acStory('AC-EPIC-AUTH-US-001.2') === 'EPIC-AUTH-US-001' &&
+    traceIds.acStory('AC-001.2') === 'US-001' &&
+    traceIds.acStory('AC 1') === null &&
+    traceIds.acStory('AC-EPIC-AUTH-US-001') === null
+);
+const ref = traceIds.parseRef(
+  'EPIC-AUTH-US-001 · AC-EPIC-AUTH-US-001.2, EPIC-AUTH-US-002 · AC-EPIC-AUTH-US-002.1'
+);
+check(
+  'F2 trace reference splits into stories and ACs; every AC is cited with its story',
+  ref.stories.length === 2 &&
+    ref.acs.length === 2 &&
+    traceIds.refProblems(ref.stories, ref.acs).length === 0
+);
+check(
+  'F3 an AC without its parent story, or a non-ID AC, is a problem',
+  traceIds.refProblems(['EPIC-AUTH-US-001'], ['AC-EPIC-AUTH-US-002.1']).length === 1 &&
+    traceIds.refProblems(['EPIC-AUTH-US-001'], ['AC 1']).length === 1 &&
+    traceIds.refProblems(['US-004'], ['AC-004.2']).length === 0
+);
+const scThrows = (fn, data) => {
+  try {
+    fn(data);
+    return false;
+  } catch (_) {
+    return true;
+  }
+};
+const scRow = (userStory, scenarioId = 'TS-AUTH-001') => ({
+  tabs: [{ name: 'Admin', rows: [{ scenarioId, userStory }] }],
+});
+check(
+  'F4 Strategist refuses a scenario whose AC is not cited with its story',
+  scThrows(tsSheet.checkTraceRefs, scRow('EPIC-AUTH-US-001 · AC-EPIC-AUTH-US-009.1')) &&
+    scThrows(tsSheet.checkTraceRefs, scRow('EPIC-AUTH-US-001 · AC 1')) &&
+    !scThrows(tsSheet.checkTraceRefs, scRow('EPIC-AUTH-US-001 · AC-EPIC-AUTH-US-001.2')) &&
+    !scThrows(tsSheet.checkTraceRefs, scRow('US-001 · AC-001.2'))
+);
+const tcSheet = require(path.join(REPO, 'automation/scripts/test-case/gsheet.js'));
+const tcErrs = (userStories, acIds) =>
+  tcSheet
+    .validate({
+      tabs: [
+        {
+          name: 'Login',
+          rows: [
+            {
+              id: 'TC-AUTH-001',
+              description: 'Verify login',
+              userStories,
+              acIds,
+              scenarioIds: ['TS-AUTH-001'],
+              techniques: ['EP'],
+            },
+          ],
+        },
+      ],
+    })
+    .errors.filter((e) => /belongs to|not an AC ID/.test(e));
+check(
+  'F5 Scriptor refuses an AC whose story is not in userStories',
+  tcErrs(['EPIC-AUTH-US-001'], ['AC-EPIC-AUTH-US-002.1']).length === 1 &&
+    tcErrs(['EPIC-AUTH-US-001'], ['AC-EPIC-AUTH-US-001.1']).length === 0
+);
+
+// H-11: finalized marker
+const approval = require(path.join(REPO, 'automation/scripts/lib/scenario-approval.js'));
+const scData = {
+  tabs: [
+    {
+      name: 'Admin',
+      rows: [
+        { section: 'Login' },
+        {
+          scenarioId: 'TS-AUTH-001',
+          userStory: 'EPIC-AUTH-US-001 · AC-EPIC-AUTH-US-001.1',
+          scenario: 'Valid login',
+        },
+        {
+          scenarioId: 'TS-AUTH-002',
+          userStory: 'EPIC-AUTH-US-001 · AC-EPIC-AUTH-US-001.2',
+          scenario: 'Password rules',
+        },
+      ],
+    },
+  ],
+};
+const fin = approval.finalize(scData, 'Priya Raman', '2026-10-20T10:00:00Z');
+const edited = JSON.parse(JSON.stringify(fin));
+edited.tabs[0].rows[1].scenario = 'Valid login (changed)';
+const runnerFilled = JSON.parse(JSON.stringify(fin));
+Object.assign(runnerFilled.tabs[0].rows[1], { status: 'Pass', comments: 'ok', jiraLink: 'APP-1' });
+check(
+  'F6 finalize stamps approver, time, count and hash; any scenario edit makes it stale; Runner columns do not',
+  !approval.checkFinalized(scData).ok &&
+    approval.checkFinalized(fin).ok &&
+    fin.finalized.scenarios === 2 &&
+    !approval.checkFinalized(edited).ok &&
+    approval.checkFinalized(runnerFilled).ok &&
+    scThrows(() => approval.finalize(scData, ''), null)
+);
+check(
+  'F7 Scriptor refuses unfinalized scenarios and TS IDs outside the finalized set',
+  tcSheet.scenarioSourceErrors(
+    { tabs: [{ name: 'Login', rows: [{ id: 'TC-AUTH-001', scenarioIds: ['TS-AUTH-001'] }] }] },
+    scData
+  ).length === 1 &&
+    tcSheet.scenarioSourceErrors(
+      { tabs: [{ name: 'Login', rows: [{ id: 'TC-AUTH-001', scenarioIds: ['TS-AUTH-009'] }] }] },
+      fin
+    ).length === 1 &&
+    tcSheet.scenarioSourceErrors(
+      { tabs: [{ name: 'Login', rows: [{ id: 'TC-AUTH-001', scenarioIds: ['TS-AUTH-002'] }] }] },
+      fin
+    ).length === 0
+);
+{
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'eco-fin-'));
+  fixtures.push(d);
+  const f = path.join(d, 'scenarios-milestone-1.json');
+  fs.writeFileSync(f, JSON.stringify(scData));
+  const g = (...a) =>
+    spawnSync(
+      process.execPath,
+      [path.join(REPO, 'automation/scripts/test-scenario/gsheet.js'), ...a],
+      { encoding: 'utf8' }
+    );
+  const v0 = g('verify', f);
+  const noBy = g('finalize', f);
+  const fz = g('finalize', f, '--by', 'Priya Raman');
+  const v1 = g('verify', f);
+  const tcFile = path.join(d, 'tc.json');
+  fs.writeFileSync(
+    tcFile,
+    JSON.stringify({
+      tabs: [{ name: 'Login', rows: [{ id: 'TC-AUTH-001', scenarioIds: ['TS-AUTH-009'] }] }],
+    })
+  );
+  const tcv = spawnSync(
+    process.execPath,
+    [
+      path.join(REPO, 'automation/scripts/test-case/gsheet.js'),
+      'validate',
+      tcFile,
+      '--scenarios',
+      f,
+    ],
+    { encoding: 'utf8' }
+  );
+  check(
+    'F8 CLI: verify exits 3 before finalize, finalize needs --by, then verify exits 0; validate --scenarios flags unknown TS',
+    v0.status === 3 &&
+      noBy.status !== 0 &&
+      fz.status === 0 &&
+      v1.status === 0 &&
+      tcv.status === 1 &&
+      /TS-AUTH-009 is not in the finalized scenario set/.test(tcv.stdout),
+    [v0.status, noBy.status, fz.status, v1.status, tcv.status].join(',')
+  );
+}
+
+// H-12: traceability regression scope → Scenario Runner
+const { regressionScope } = require(
+  path.join(REPO, 'automation/scripts/traceability/lib/analysis.js')
+);
+const scopeJson = regressionScope(
+  {
+    id: 'IA-EPIC-BOOK-US-009-202610201000',
+    at: '2026-10-20T10:00:00Z',
+    changedId: 'EPIC-BOOK-US-009',
+    changedType: 'story',
+    limitations: [],
+    items: [
+      { id: 'TS-BOOK-002', type: 'scenario', dependency: 'Confirmed' },
+      { id: 'TS-BOOK-007', type: 'scenario', dependency: 'Confirmed' },
+      { id: 'TC-BOOK-002', type: 'testcase', dependency: 'Confirmed' },
+      { id: 'TS-BOOK-020', type: 'scenario', dependency: 'Needs review' },
+    ],
+  },
+  'outputs/traceability-agent/milestone-1/rtm-milestone-1.model.json'
+);
+const scopeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'eco-scope-'));
+fixtures.push(scopeDir);
+const scopePath = path.join(scopeDir, `regression-scope-${scopeJson.impactId}.json`);
+fs.writeFileSync(scopePath, JSON.stringify(scopeJson));
+const tab = [
+  { id: 'TS-BOOK-001', description: 'a' },
+  { id: 'TS-BOOK-002', description: 'b' },
+  { id: 'TS-BOOK-020', description: 'c' },
+];
+const fromFile = runnerSheet.applyScope(tab, runnerSheet.loadScope(scopePath));
+const fromIds = runnerSheet.applyScope(tab, runnerSheet.loadScope('TS-BOOK-001, TS-BOOK-002'));
+check(
+  'F9 Runner runs only the confirmed regression scope; IDs not in the tab are reported, Needs-review stays out',
+  fromFile.scenarios.map((s) => s.id).join() === 'TS-BOOK-002' &&
+    fromFile.scope.missing.join() === 'TS-BOOK-007' &&
+    fromFile.scope.impactId === scopeJson.impactId &&
+    !fromFile.scenarios.some((s) => s.id === 'TS-BOOK-020') &&
+    fromIds.scenarios.length === 2 &&
+    runnerSheet.applyScope(tab, null).scenarios.length === 3
+);
+const badScope = path.join(scopeDir, 'not-scope.json');
+fs.writeFileSync(badScope, '{"scenarios":[]}');
+check(
+  'F10 Runner rejects a file that is not a regression scope',
+  scThrows(runnerSheet.loadScope, badScope)
+);
+const regSteps = Object.values(config.intents)
+  .flatMap((i) => i.pipeline)
+  .filter((p) => p.id === 'regression-run' || p.id === 'regression-scope');
+check(
+  'F11 orchestrator regression steps hand off through the regression-scope file',
+  regSteps.length === 4 && regSteps.every((p) => /regression-scope|--scope/.test(p.scope || ''))
+);
+
+// D-1: every workflow package is referenced by the agent it names, and every agent workflow link resolves
+const wfProblems = [];
+for (const w of fs.readdirSync(path.join(REPO, '_sdet/workflows'))) {
+  const wy = path.join('_sdet/workflows', w, 'workflow.yaml');
+  if (!exists(wy)) continue;
+  const owner = (read(wy).match(/\n\s*agent:\s*"?([\w-]+)"?/) || [])[1];
+  if (!owner || !registry.resolve(owner))
+    wfProblems.push(`${w}: agent ${owner} not registered`);
+  else if (!new RegExp(`workflow:\\s*"?workflows/${w}"?`).test(read(registry.resolve(owner).yaml)))
+    wfProblems.push(`${w}: not linked from ${owner} menu`);
+}
+for (const a of agents)
+  for (const m of read(a.yaml).matchAll(/workflow:\s*"?workflows\/([\w-]+)"?/g))
+    if (!exists(path.join('_sdet/workflows', m[1], 'workflow.yaml')))
+      wfProblems.push(`${a.id}: links missing workflows/${m[1]}`);
+check(
+  'F12 every workflow package is linked from its agent menu, and every link resolves',
+  wfProblems.length === 0,
+  wfProblems.join(' | ')
+);
+
+// H-2 / H-3: producers and examples use the convention
+const acAgent = read('_sdet/agents/acceptance-criteria-agent.yaml');
+check(
+  'F13 acceptance-criteria-agent emits AC-{Story ID}.N headings, not bare "AC N"',
+  /### AC-\{Story ID\}\.1 — /.test(acAgent) &&
+    !/#{3,4} AC \d+ — /.test(acAgent) &&
+    !/\(### AC N — /.test(acAgent)
+);
+check(
+  'F14 the ID rule is defined once in shared.md and in project-context',
+  /### Traceability IDs/.test(read('_sdet/knowledge/shared.md')) &&
+    /Acceptance Criterion IDs\*\*: AC-\{User Story ID\}\.N/.test(read('project-context.md')) &&
+    /Acceptance Criterion IDs\*\*: AC-\{User Story ID\}\.N/.test(
+      read('_sdet/data/project-context.template.md')
+    )
+);
+const legacyExamples = [];
+for (const f of chatFiles)
+  read(f)
+    .split('\n')
+    .forEach((l, i) => {
+      if (/(^|[^A-Za-z0-9\]-])US-\d{3}\b|\bAC-\d{3}\.\d/.test(l) && !/legacy/i.test(l))
+        legacyExamples.push(`${f}:${i + 1}`);
+    });
+check(
+  'F15 no agent or workflow example uses bare US-NNN / AC-NNN.N IDs',
+  legacyExamples.length === 0,
+  legacyExamples.join(', ')
+);
+
 // ---------- E. end-to-end routing through the real CLI ----------
 function copyDir(src, dst) {
   fs.mkdirSync(dst, { recursive: true });

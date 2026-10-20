@@ -76,7 +76,9 @@
 - **Required API Headers**: [e.g., X-Tenant-ID — value from `.env` TENANT_ID; leave blank if none] (agents send these on direct API calls)
 - **Test Case IDs**: TC-MODULE-NNN (e.g., TC-AUTH-001)
 - **Bug IDs**: BUG-MODULE-NNN (e.g., BUG-APPT-003)
-- **User Story IDs**: EPIC-MODULE / EPIC-ID-US-NNN
+- **User Story IDs**: EPIC-MODULE / EPIC-ID-US-NNN (e.g. EPIC-AUTH-US-001) — existing IDs in the sheet/Jira are used verbatim
+- **Acceptance Criterion IDs**: AC-{User Story ID}.N (e.g. AC-EPIC-AUTH-US-001.2) — parent story = the ID without `AC-` and `.N`; never renumbered (`_sdet/knowledge/shared.md` → Traceability IDs)
+- **Test Scenario IDs**: TS-MODULE-NNN (e.g. TS-AUTH-002) — each cites `<Story ID> · <AC ID>`
 - **User Story Sheet**: [Google Sheet URL of the existing user-story inventory — primary record for the User Stories Agent]
 - **Roles per Portal**: [e.g., Provider Portal — Staff, Clinician, Clinician Admin, Biller] (user stories name these roles, never an umbrella term)
 - **Requirement IDs**: FR-MODULE-NNN / NFR-CATEGORY-NNN (SRS Agent) · REQ-MODULE-NNN (Requirements Agent)

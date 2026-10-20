@@ -68,7 +68,7 @@ Build a field inventory before deriving any values:
 ```
 | Field | Type | Stated Bound | Source |
 |-------|------|---------------|--------|
-| age | integer | 18-65 | US-042 acceptance criteria |
+| age | integer | 18-65 | EPIC-REG-US-042 acceptance criteria |
 | patientName | string length | 1-100 chars | DB schema: VARCHAR(100) NOT NULL |
 | appointmentDate | date | today .. today+90 days | requirements-agent FR-SCHED-003 |
 | copayAmount | decimal(2) | 0.00-9999.99 | database-analysis-agent schema |

@@ -40,7 +40,7 @@ Follow these steps in order to produce a complete, technique-derived, coverage-a
    - User roles that interact with it
    - Dependencies on other modules (integration candidates)
    - Known risk areas (from repo analysis or user input)
-3. **Load the user story list** — stories are the outer loop. Every scenario must cite its source User Story ID (e.g., US-001) and acceptance criterion ID where available (e.g., AC-001.2).
+3. **Load the user story list** — stories are the outer loop. Every scenario must cite its source User Story ID (e.g., EPIC-AUTH-US-001) and acceptance criterion ID where available (e.g., AC-EPIC-AUTH-US-001.2).
 4. **Present the inventory** and confirm module coverage with the user.
 
 ---
@@ -134,6 +134,7 @@ Validate: every row has a non-empty User Story column, cross-story integration s
    11. Recommendations
 2. **Create the Google Sheet** (never Excel or CSV):
    - Write `outputs/test-scenario-agent/milestone-{N}/scenarios-milestone-{N}.json` (format documented in `automation/scripts/test-scenario/gsheet.js`)
+   - Check it offline: `node automation/scripts/test-scenario/gsheet.js check <json>` (User Story on every row, every AC cited with its parent story per `_sdet/knowledge/shared.md` "Traceability IDs", valid unique Scenario IDs) — fix every reported row first
    - New: `node automation/scripts/test-scenario/gsheet.js create <json>` · Existing: `node automation/scripts/test-scenario/gsheet.js update <sheet URL> <json>`
    - Columns: Scenario ID, Sub-Module, User Story, Scenario Category, Test Scenario, Pre-Conditions, Test Steps, Test Data, Expected Result, Test Layer, API Endpoint, Priority, Automation Feasibility, Status, JIRA Link, Comments (Status, JIRA Link, Comments blank)
    - Summary tab FIRST (live formulas: Test Layer, Scenario Category, Automation Feasibility, Execution Status, Priority, Progress per portal tab), then one tab per portal with only that portal's features; module section-divider rows
@@ -154,7 +155,10 @@ Validate: every row has a non-empty User Story column, cross-story integration s
    - The Google Sheet URL
 2. **Ask the user for next steps** (in the terminal — no Google Chat message):
    - Review and provide feedback?
-   - Hand off to Scriptor (Test Case Generator) via `generate-test-cases`?
+   - Approve the final scenario set? On explicit approval only:
+     `node automation/scripts/test-scenario/gsheet.js finalize outputs/test-scenario-agent/milestone-{N}/scenarios-milestone-{N}.json --by "<approver>"`
+     (stamps `finalized`; Scriptor refuses an unfinalized or since-edited set). Re-run after any revision.
+   - Hand off to Scriptor (Test Case Generator) via `generate-test-cases` — only after finalize.
 
 ---
 

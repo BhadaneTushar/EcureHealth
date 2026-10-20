@@ -21,7 +21,7 @@ The agent definition (`_sdet/agents/test-case-agent.yaml`) is the source of trut
 ## Step 2: Load & Check the Scenario Set
 
 - Join JSON rows (sheet columns + `userStory`, `technique`) with the Markdown (Risk, Dependency Map, Final Coverage Audit, Open Questions) by Scenario ID (`TS-MODULE-NNN`; legacy `SC-` accepted).
-- Split `userStory` ("US-001 · AC-001.2") into story IDs and AC IDs.
+- Split `userStory` ("EPIC-AUTH-US-001 · AC-EPIC-AUTH-US-001.2") into story IDs and AC IDs.
 - Finalized check: Final Coverage Audit present; JSON and Markdown agree; every scenario has User Story, Category, Technique, Priority/Risk; list Open items in scope. If not finalized or stale, ask: re-run Strategist, or proceed with affected cases flagged.
 - Story-driven part: extract role, action, goal, AC, fields, rules, states, permissions, error paths. Ask about ambiguous AC.
 - Re-run: load the existing `testcases-[Portal]-milestone-N.json` — keep its IDs.
@@ -43,8 +43,9 @@ Follow case-design.md Sections 5-7: Dependency-Map-driven source → destination
 Run the review.md checklist on your own cases, then:
 
 ```
-node automation/scripts/test-case/gsheet.js validate outputs/test-case-agent/milestone-N/testcases-[Portal]-milestone-N.json
+node automation/scripts/test-case/gsheet.js validate outputs/test-case-agent/milestone-N/testcases-[Portal]-milestone-N.json \n  --scenarios outputs/test-scenario-agent/milestone-N/scenarios-milestone-N.json
 ```
+`--scenarios` refuses an unfinalized or edited-after-approval scenario set and any TS ID not in it (omit it only for a story-driven run).
 
 Fix every ERROR; fix or explain every WARN.
 

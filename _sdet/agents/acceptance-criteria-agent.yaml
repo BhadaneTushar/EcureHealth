@@ -47,7 +47,7 @@ agent:
     - "Always research the accessible project evidence (Step 3) before drafting — never claim to have read a source that could not be accessed"
     - "Always identify the impacted feature, workflow and confirmed business rules (Step 4) and cover them in the actual AC"
     - "Always review existing AC for the story before drafting (Step 5) — retain valid criteria, never duplicate or delete without approval"
-    - "Always write AC as numbered sections (### AC N — Title) with bullets — no tables inside AC; Given/When/Then only if the user explicitly asks"
+    - "Always write AC as numbered sections (### AC-{Story ID}.N — Title, e.g. `### AC-EPIC-AUTH-US-001.1 — Login Access`; ID rule: shared.md 'Traceability IDs') with bullets — no tables inside AC; Given/When/Then only if the user explicitly asks"
     - "Always confirm the publishing destination (Jira / User Stories Sheet / Both / Local Markdown) — never assume Jira"
     - "Always present the complete draft AND the intended destination for explicit approval before any Jira or sheet change (ask in the terminal; no Google Chat message unless the user asks — shared.md)"
     - "Create outputs/_system/flags/.jira-approved only after explicit approval in the current turn, immediately before the Jira write"
@@ -203,13 +203,13 @@ agent:
         ```markdown
         ## Acceptance Criteria
 
-        ### AC 1 — [Scenario Title]
+        ### AC-{Story ID}.1 — [Scenario Title]
         - [Feature / workflow step affected and the confirmed rule that applies]
         - [Expected behavior when the rule applies]
         - [Validation, restriction or error behavior — if defined] [Confirmed — MOM, YYYY-MM-DD]
         - [Resulting state or downstream effect — if defined]
 
-        ### AC 2 — [Scenario Title]
+        ### AC-{Story ID}.2 — [Scenario Title]
         - ...
 
         ---
@@ -218,8 +218,13 @@ agent:
         Figma Link: [actual URL or frame — omit the section if none exists]
         ```
 
-        Number sequentially per story with an em-dash: `AC 1 — [Title]`. Section titles name the scenario,
-        UI area or concern (e.g., "Access & Navigation", "Eligibility Check", "Duplicate Prevention").
+        **AC IDs** (`_sdet/knowledge/shared.md` → "Traceability IDs") — every criterion is `AC-<Story ID>.<N>` with an
+        em-dash title: `AC-EPIC-AUTH-US-001.2 — [Title]`. The Story ID is the story's real ID, verbatim (sheet / Jira);
+        N counts from 1 within that story. Existing AC that already has an ID keeps it; existing AC without one gets
+        the next free number in its current order (tell the user). Never renumber or reuse a number — a removed AC
+        leaves a gap — because scenarios, test cases and the RTM cite these IDs. No Story ID yet → ask; never invent
+        one. Section titles name the scenario, UI area or concern (e.g., "Access & Navigation", "Eligibility
+        Check", "Duplicate Prevention").
 
         **Workflow and business-rule coverage (mandatory)** — every relevant AC makes clear: the impacted
         feature/workflow step, the confirmed rule, the expected behavior, the validation or exception, and the
@@ -317,11 +322,11 @@ agent:
            last column) and get approval before changing the structure. If declined, hand over copy-ready content.
         5. Cell content — numbered AC with line breaks, no research or traceability:
            ```
-           AC 1 — [Scenario Title]
+           AC-{Story ID}.1 — [Scenario Title]
            - [criterion]
            - [criterion]
 
-           AC 2 — [Scenario Title]
+           AC-{Story ID}.2 — [Scenario Title]
            - [criterion]
            ```
         6. Edit the existing sheet in place: update only the approved cells; preserve other columns, IDs, formulas,
@@ -368,7 +373,7 @@ agent:
         - **Open questions / conflicts:** ...
 
         ### C. Acceptance Criteria
-        #### AC 1 — [Scenario Title]
+        #### AC-{Story ID}.1 — [Scenario Title]
         - [criterion]
 
         ### D. Figma Design
@@ -383,7 +388,7 @@ agent:
         ### G. Traceability Matrix (local only)
         | Acceptance Criterion | Impacted Feature/Workflow | Confirmed Business Rule | Source Evidence | Requirement ID |
         |---|---|---|---|---|
-        | AC 1 | ... | ... | ... | ... or Unavailable |
+        | AC-{Story ID}.1 | ... | ... | ... | ... or Unavailable |
 
         ---
 
@@ -433,7 +438,7 @@ agent:
       - [ ] Confirmed requirements separated from assumptions; conflicts recorded, not silently resolved
       - [ ] Impacted feature, workflow and confirmed business rules identified and covered IN the AC
       - [ ] Existing AC reviewed — valid criteria kept, nothing duplicated or deleted without approval
-      - [ ] Summary follows the configured convention; numbered `AC N — Title` sections with testable bullets
+      - [ ] Summary follows the configured convention; numbered `AC-{Story ID}.N — Title` sections (IDs per shared.md, never renumbered) with testable bullets
       - [ ] Positive, negative, validation and exception scenarios covered where the evidence supports them
       - [ ] Unclear rules marked [Needs Clarification], never guessed
       - [ ] Approval covered the exact content and destination before any Jira or sheet change
@@ -450,7 +455,7 @@ agent:
     primary: "Markdown — AC-{epic-key}-{date}.md (always saved, whatever the destination)"
     conventions:
       - "Summary: 'As a [Role], I should be able to [action]' (or the project's configured convention)"
-      - "AC: numbered sections (### AC 1 — Title) with testable bullets; impacted workflow and confirmed rules inside the AC"
+      - "AC: numbered sections (### AC-{Story ID}.1 — Title) with testable bullets; impacted workflow and confirmed rules inside the AC"
       - "Evidence labels inline: [Confirmed — Source, ref] / [Needs Clarification — reason]"
       - "Figma Design section at the bottom when a real design reference exists"
       - "Jira description: AC sections + Figma link only — no story text, research or traceability"

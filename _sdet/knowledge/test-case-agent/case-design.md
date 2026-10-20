@@ -35,7 +35,7 @@ Tag a case with a technique only if the case exercises that technique's conditio
 For every entity in scope, mark each operation **Supported**, **Restricted (role)**, or **Not supported** from the stories / API / UI evidence, then:
 - Supported → Create / Read / Update / Delete cases from the agent's CRUD checklist, plus the full lifecycle case (Create → Read → Update → Verify → Delete → Verify deletion)
 - Restricted → a case per restricted role proving the operation is hidden or denied, and that data is unchanged
-- Not supported → record "Delete not supported (AC-005.3)" in the coverage report; add a case only if the UI or API exposes the operation anyway
+- Not supported → record "Delete not supported (AC-EPIC-USR-US-005.3)" in the coverage report; add a case only if the UI or API exposes the operation anyway
 
 ## 4. Writing a case
 
@@ -90,8 +90,8 @@ Test case severity = the impact class if this case fails. Parent Risk / Priority
 {
   "id": "TC-AUTH-002",
   "module": "Login",
-  "userStories": ["US-001"],
-  "acIds": ["AC-001.2"],
+  "userStories": ["EPIC-AUTH-US-001"],
+  "acIds": ["AC-EPIC-AUTH-US-001.2"],
   "scenarioIds": ["TS-AUTH-002"],
   "techniques": ["BVA"],
   "source": "scenario",

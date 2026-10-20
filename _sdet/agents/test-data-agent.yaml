@@ -103,9 +103,9 @@ agent:
         ```
         | Scenario/Module | Entity | Data Condition Needed | Volume | Notes |
         |------------------|--------|------------------------|--------|-------|
-        | US-014 / Negative login | User | Locked account, valid password | 1 | Tests lockout message |
-        | US-020 / Bulk export | Order | 10,000 rows, mixed status | 10k | Perf-adjacent, subset from prod shape |
-        | US-031 / Duplicate email | User | Email already exists | 2 (conflict pair) | Tests uniqueness constraint |
+        | EPIC-AUTH-US-014 / Negative login | User | Locked account, valid password | 1 | Tests lockout message |
+        | EPIC-ORD-US-020 / Bulk export | Order | 10,000 rows, mixed status | 10k | Perf-adjacent, subset from prod shape |
+        | EPIC-USR-US-031 / Duplicate email | User | Email already exists | 2 (conflict pair) | Tests uniqueness constraint |
         ```
 
         A scenario without a data condition still gets a row — mark Data Condition Needed as
@@ -186,9 +186,9 @@ agent:
         ```
         | Fixture Name | Entities Included | Reused By (scenario/test) | Refresh Rule |
         |----------------|--------------------|------------------------------|----------------|
-        | fixture-locked-user | 1 User (locked) | US-014 negative login | Static, reseed per run |
-        | fixture-order-bulk-10k | 1 User + 10k Orders | US-020 bulk export | Regenerate weekly |
-        | fixture-duplicate-email-pair | 2 Users (conflicting email) | US-031 uniqueness | Static, reseed per run |
+        | fixture-locked-user | 1 User (locked) | EPIC-AUTH-US-014 negative login | Static, reseed per run |
+        | fixture-order-bulk-10k | 1 User + 10k Orders | EPIC-ORD-US-020 bulk export | Regenerate weekly |
+        | fixture-duplicate-email-pair | 2 Users (conflicting email) | EPIC-USR-US-031 uniqueness | Static, reseed per run |
         ```
 
         Each fixture must be independently seedable/teardownable — no fixture should silently

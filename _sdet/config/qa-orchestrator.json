@@ -248,16 +248,16 @@
       "pipeline": [
         { "id": "retest", "step": "retest-agent" },
         { "id": "reopen", "step": "retest-agent", "when": { "reopen_pending": "nonempty" }, "scope": "Reopen only (Step 6 transition with comment + evidence) for: {reopen_pending}" },
-        { "id": "regression-scope", "step": "traceability-agent", "mode": "IA", "when": { "retest_passed": "nonempty" }, "scope": "Impact analysis — regression scope for verified fixes: {retest_passed}" },
-        { "id": "regression-run", "step": "scenario-runner-agent", "when": { "retest_passed": "nonempty" }, "scope": "Run the regression scope from the latest traceability impact analysis" },
+        { "id": "regression-scope", "step": "traceability-agent", "mode": "IA", "when": { "retest_passed": "nonempty" }, "scope": "Impact analysis — regression scope for verified fixes: {retest_passed} (rtm.js impact --scope → regression-scope-*.json)" },
+        { "id": "regression-run", "step": "scenario-runner-agent", "when": { "retest_passed": "nonempty" }, "scope": "Run only the scenarios in the latest traceability regression-scope-*.json (sheet.js read ... --scope <file>)" },
         { "id": "regression-defects", "step": "bug-report-agent", "when": { "regression_failures": "nonempty" }, "scope": "New regression failures: {regression_failures} (check existing Jira issues first — no duplicates)" }
       ]
     },
     "regression": {
       "label": "Run regression testing for a verified fix or release",
       "pipeline": [
-        { "id": "regression-scope", "step": "traceability-agent", "mode": "IA" },
-        { "id": "regression-run", "step": "scenario-runner-agent", "scope": "Run the regression scope from the latest traceability impact analysis" },
+        { "id": "regression-scope", "step": "traceability-agent", "mode": "IA", "scope": "Impact analysis with --scope → regression-scope-*.json for the Scenario Runner" },
+        { "id": "regression-run", "step": "scenario-runner-agent", "scope": "Run only the scenarios in the latest traceability regression-scope-*.json (sheet.js read ... --scope <file>)" },
         { "id": "regression-defects", "step": "bug-report-agent", "when": { "regression_failures": "nonempty" }, "scope": "New regression failures: {regression_failures} (check existing Jira issues first — no duplicates)" }
       ]
     },

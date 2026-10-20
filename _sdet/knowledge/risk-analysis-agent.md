@@ -140,7 +140,7 @@ Likelihood: 4 (High) — known trigger path, endpoint is public-facing and unaut
 Impact: 5 (Very High) — direct financial loss, compliance exposure (PCI-DSS)
 Score: 20 -> Risk Level: Critical
 Recommended Test Depth: Exhaustive (P1, retest every build)
-Related Requirement: US-041 (Checkout — Payment Confirmation)
+Related Requirement: EPIC-CHK-US-041 (Checkout — Payment Confirmation)
 Mitigation: Add server-side amount recalculation before confirming payment; security
   scenario coverage (tampered-amount payload) in test-scenario-agent
 Contingency: Auto-flag and hold any payment where client/server totals mismatch;

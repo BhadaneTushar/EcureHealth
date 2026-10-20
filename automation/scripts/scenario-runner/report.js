@@ -78,11 +78,9 @@ function build(dir) {
       `- **Scope:** ${sc.scope.impactId ? `regression for ${sc.scope.impactId}` : 'selected scenario IDs'} — ` +
         `${sc.scope.matched.length} of ${sc.scope.requested.length} requested scenario(s) in this tab` +
         (sc.scope.missing.length
-          ? `; NOT in this tab (not run): ${sc.scope.missing.join(', ')}`
+          ? `; NOT in this tab (run their own tab, or report as not run): ${sc.scope.missing.join(', ')}`
           : '')
     );
-    if (sc.scope.missing.length)
-      problems.push(`scoped scenario(s) missing from the tab: ${sc.scope.missing.join(', ')}`);
   }
   L.push(
     `- **Scenarios:** ${all.length} · executed ${done.length} · not run / incomplete ${notRun}`,

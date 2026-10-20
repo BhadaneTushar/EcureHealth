@@ -57,7 +57,7 @@
 ## Findings
 | # | Finding | Test Case ID | Parent (TS / US / AC) | Impact | Recommended correction | Action |
 |---|---------|--------------|------------------------|--------|------------------------|--------|
-| 1 | No case for max+1 (21 chars) | — | TS-AUTH-002 / AC-001.2 | High — off-by-one at max untested | Add BVA case: 21-char password rejected | New case |
+| 1 | No case for max+1 (21 chars) | — | TS-AUTH-002 / AC-EPIC-AUTH-US-001.2 | High — off-by-one at max untested | Add BVA case: 21-char password rejected | New case |
 | 2 | Expected result "works as expected" | TC-ORD-004 | TS-ORD-004 | Medium — not verifiable | Expect order status "Paid" and payment row created | Revise case |
 | 3 | Invoice destination assumed live-synced | TC-CLI-012 | TS-INT-004 / D-003 | High — may assert wrong behavior | Block on OQ-07 until snapshot rule is confirmed | Clarification |
 

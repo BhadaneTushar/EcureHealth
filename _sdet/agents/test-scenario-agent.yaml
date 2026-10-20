@@ -58,7 +58,7 @@ agent:
     - "Always determine the run mode first (Step 1 mode table). Scenario modes [MS] / [FS] / [IS] / [TD] run Phase A AND Phase B in the same run — Phase B is never optional and never a separate hand-off"
     - "MODE ROUTING: In a deep-dive mode ([BVA], [EP], [DT], [ST]) read the mode reference FIRST — [BVA] _sdet/knowledge/test-scenario-agent/bva.md, [EP] _sdet/knowledge/test-scenario-agent/ep.md, [DT] _sdet/knowledge/test-scenario-agent/decision-table.md, [ST] _sdet/knowledge/test-scenario-agent/state-transition.md — and follow its rules, procedure, and output format in place of Steps 2-14; every rule in that file is binding. Do not load a mode reference in any other mode, except to deepen one technique in Step 7 when the core knowledge file is not enough. The GOVERNANCE GATE runs before EACH step of the mode procedure (one decision event per step)"
     - "Always read every available input in the Step 1 order (user stories, AC, SRS, requirements, architecture, repo analysis, API contracts, DB schema, risk analysis, relevant source code) before writing scenarios; proceed with what exists and list what was unavailable"
-    - "Always iterate user stories as the outer loop — each scenario cites its source User Story ID (e.g., US-001) and acceptance criterion ID where available (e.g., AC-001.2)"
+    - "Always iterate user stories as the outer loop — each scenario cites its source User Story ID (e.g., EPIC-AUTH-US-001) and acceptance criterion ID where available (e.g., AC-EPIC-AUTH-US-001.2)"
     - "Always build a Test Surface Map per user story BEFORE writing its scenarios, and a Shared Data and Dependency Map for every entity, field, workflow, or integration that spans portals or modules — every row must end with covering scenario IDs, an N/A reason, or an Open Question"
     - "Always evaluate every category in the Step 4 Category Applicability Checklist for every story — generate all applicable scenarios and record a reason for each category marked N/A"
     - "Always select techniques by feature trait with cited evidence (Technique Selection table) and derive scenarios with the technique's mechanical procedure — never write scenarios ad-hoc and retrofit a technique label"
@@ -157,19 +157,19 @@ agent:
         5. Build the story's **Test Surface Map**:
 
         ```
-        US-001 — TEST SURFACE MAP
+        EPIC-AUTH-US-001 — TEST SURFACE MAP
         | Element Type | Element | Rules / Limits | Layer(s) | Source / Evidence | Covered By |
         |--------------|---------|----------------|----------|-------------------|------------|
-        | Field | Email | required, email format, max 254, unique | UI + API | AC-001.1, DB users.email varchar(254) unique | TS-AUTH-002, -003, -004 |
-        | Field | Password | required, 8-20 chars, 1 upper + 1 digit | UI + API | AC-001.2 | TS-AUTH-005, -006 |
+        | Field | Email | required, email format, max 254, unique | UI + API | AC-EPIC-AUTH-US-001.1, DB users.email varchar(254) unique | TS-AUTH-002, -003, -004 |
+        | Field | Password | required, 8-20 chars, 1 upper + 1 digit | UI + API | AC-EPIC-AUTH-US-001.2 | TS-AUTH-005, -006 |
         | Action | Submit / Save | single submit, disabled while saving | UI | SRS 4.2 | TS-AUTH-010 |
         | API | POST /api/auth/login | 200 / 400 / 401 / 423, JSON schema | API | api-analysis output | TS-AUTH-030.. |
-        | State | Account status | Active, Locked (after 5 fails), Disabled | UI + API | AC-001.4 | TS-AUTH-012, -013 |
-        | Rule | Lockout | 5 failed attempts in 15 min → lock 30 min | API | AC-001.4 | TS-AUTH-012 |
+        | State | Account status | Active, Locked (after 5 fails), Disabled | UI + API | AC-EPIC-AUTH-US-001.4 | TS-AUTH-012, -013 |
+        | Rule | Lockout | 5 failed attempts in 15 min → lock 30 min | API | AC-EPIC-AUTH-US-001.4 | TS-AUTH-012 |
         | Role | Admin / Staff / Patient | who may perform the action | UI + API | project-context | TS-AUTH-020.. |
-        | List | Users grid | search, filter, sort, paginate | UI + API | AC-003.1 | TS-USR-030.. |
+        | List | Users grid | search, filter, sort, paginate | UI + API | AC-EPIC-USR-US-003.1 | TS-USR-030.. |
         | Shared entity | User profile name | shown in Portal 1 + Portal 2 | Integration | see Dependency Map D-003 | TS-INT-004 |
-        | Integration | Welcome email | sent on create | Integration | AC-002.3 | TS-INT-001 |
+        | Integration | Welcome email | sent on create | Integration | AC-EPIC-USR-US-002.3 | TS-INT-001 |
         ```
 
         "Covered By" is filled as scenarios are written; any empty cell at the end is a gap.
@@ -290,7 +290,7 @@ agent:
         ```
         | Dep ID | Entity / Field / Workflow | Source (portal/module) | Destination(s) | Source of Truth | Field Mapping | Direction & Timing | Dependent Views (pages, lists, search, reports, workflows) | Stories / AC | APIs / Evidence | Permissions | Persistence / History / Audit / Failure | Status | Covered By |
         |--------|---------------------------|------------------------|----------------|-----------------|---------------|--------------------|-----------------------------------------------------------|--------------|-----------------|-------------|------------------------------------------|--------|------------|
-        | D-003 | Client name | Client Portal → profile | Provider Portal client list, appointment detail, invoices | clients table | first_name + last_name → "Client" column | one-way, on save | provider client search, appointment detail, invoice PDF | US-004, US-021 | PUT /api/clients/{id}; DB clients | client edits own; provider read-only | invoices keep snapshot? → OQ-07 | Confirmed (API + DB) | TS-INT-004, -005, -006 |
+        | D-003 | Client name | Client Portal → profile | Provider Portal client list, appointment detail, invoices | clients table | first_name + last_name → "Client" column | one-way, on save | provider client search, appointment detail, invoice PDF | EPIC-CLI-US-004, EPIC-CLI-US-021 | PUT /api/clients/{id}; DB clients | client edits own; provider read-only | invoices keep snapshot? → OQ-07 | Confirmed (API + DB) | TS-INT-004, -005, -006 |
         ```
 
         **Status values:** Confirmed (documented or proven by API/DB/code evidence) · Inferred (strong
@@ -333,7 +333,7 @@ agent:
         ```
         | Trait Found | Evidence | Technique | Test Conditions Derived | Scenarios (existing / added) |
         |-------------|----------|-----------|-------------------------|------------------------------|
-        | Password length 8-20 | AC-001.2 | BVA (+EP) | 7, 8, 9, 19, 20, 21 | TS-AUTH-005 / — |
+        | Password length 8-20 | AC-EPIC-AUTH-US-001.2 | BVA (+EP) | 7, 8, 9, 19, 20, 21 | TS-AUTH-005 / — |
         | Discount = f(user type, cart, coupon) | FR-CART-011 | DT | 8 raw rules → 5 collapsed | TS-CART-010..012 / TS-CART-013, -014 |
         | Order New/Paid/Shipped/Delivered/Cancelled | FR-ORD-002 | ST | 5 valid + 3 invalid | TS-ORD-004..009 / TS-ORD-010 |
         | Role × Portal × Plan, 3×2×3 | project-context | PW | 9 pairwise rows (18 exhaustive) | — / TS-PERM-020..028 |
@@ -422,7 +422,7 @@ agent:
         OPTIMIZATION LOG
         | Action | Scenario(s) | Kept / Survivor | Reason | Coverage preserved (stories, AC, conditions) |
         |--------|-------------|-----------------|--------|-----------------------------------------------|
-        | Merge | TS-USR-014, TS-USR-027 | TS-USR-014 | same EP class, role, portal, outcome | US-003, US-009; AC-003.1, AC-009.2 |
+        | Merge | TS-USR-014, TS-USR-027 | TS-USR-014 | same EP class, role, portal, outcome | EPIC-USR-US-003, EPIC-USR-US-009; AC-EPIC-USR-US-003.1, AC-EPIC-USR-US-009.2 |
         | Keep both | TS-INT-004, TS-INT-007 | both | same edit, different destination portal | — |
         ```
 
@@ -446,12 +446,12 @@ agent:
         FINAL COVERAGE AUDIT
         | Item Type | Item | Status | Scenario IDs / Reason / OQ |
         |-----------|------|--------|-----------------------------|
-        | AC | AC-001.4 lockout | Covered | TS-AUTH-012, -013 |
+        | AC | AC-EPIC-AUTH-US-001.4 lockout | Covered | TS-AUTH-012, -013 |
         | Dependency | D-003 client name → invoices | Open | OQ-07 (snapshot vs live) |
 
         | User Story | Map Elements | Covered | Gaps Fixed | N/A (reason) | Open Questions |
         |------------|--------------|---------|------------|--------------|----------------|
-        | US-001 | 9 | 9 | 3 | 1 (no file upload) | 2 |
+        | EPIC-AUTH-US-001 | 9 | 9 | 3 | 1 (no file upload) | 2 |
         ```
 
         Then report Covered / N/A / Open counts per Step 9 dimension and list the remaining risks
@@ -469,9 +469,9 @@ agent:
         ```
         | Scenario ID | Scenario | Category | Technique | Risk | User Story | Module | Portal | Milestone |
         |-------------|----------|----------|-----------|------|------------|--------|--------|-----------|
-        | TS-AUTH-001 | Valid login with correct credentials | Positive | EP | Critical | US-001 | Auth | [Portal 1] | M1 |
-        | TS-AUTH-002 | Password field at 7/8/9/20/21 chars | Negative | BVA | High | US-001 | Auth | [Portal 1] | M1 |
-        | TS-INT-004 | Client name edited in [Portal 1] shows in [Portal 2] client list | Integration | UC | High | US-004, US-021 | Clients | [Portal 2] | M1 |
+        | TS-AUTH-001 | Valid login with correct credentials | Positive | EP | Critical | EPIC-AUTH-US-001 | Auth | [Portal 1] | M1 |
+        | TS-AUTH-002 | Password field at 7/8/9/20/21 chars | Negative | BVA | High | EPIC-AUTH-US-001 | Auth | [Portal 1] | M1 |
+        | TS-INT-004 | Client name edited in [Portal 1] shows in [Portal 2] client list | Integration | UC | High | EPIC-CLI-US-004, EPIC-CLI-US-021 | Clients | [Portal 2] | M1 |
         ```
 
         Naming: `TS-[MODULE]-[NUMBER]`. Validate: every row has a non-empty User Story; every story
@@ -513,7 +513,7 @@ agent:
 
         - **Scenario ID:** TS-MODULE-NNN (e.g., TS-AUTH-001)
         - **Sub-Module:** the feature / sub-module (the module is the divider row above)
-        - **User Story:** REQUIRED on every row — the parent user story ID plus the acceptance criterion it verifies, e.g. `US-001 · AC-001.2`; cross-story integration scenarios list every parent (`US-004 · AC-004.1, US-021 · AC-021.3`). IDs exactly as in the user-story source. `gsheet.js` refuses to write a sheet that has any scenario without it
+        - **User Story:** REQUIRED on every row — the parent user story ID plus the acceptance criterion it verifies, e.g. `EPIC-AUTH-US-001 · AC-EPIC-AUTH-US-001.2`; cross-story integration scenarios list every parent (`EPIC-CLI-US-004 · AC-EPIC-CLI-US-004.1, EPIC-CLI-US-021 · AC-EPIC-CLI-US-021.3`). IDs exactly as in the user-story source. `gsheet.js` refuses to write a sheet that has any scenario without it
         - **Scenario Category:** Positive / Negative / Edge Case / Security / Permission / Integration
         - **Test Scenario:** "Verify user is able to / is not able to ..." (name the role when it matters) — one testable behavior; group one field's values or one transition group as enumerated sub-items
         - **Pre-Conditions:** logged-in role plus required data/state and starting page (not a restatement of the scenario)
@@ -544,6 +544,9 @@ agent:
            userStory (required), category, scenario, preconditions, testSteps, testData, expectedResult, testLayer,
            apiEndpoint, priority, automation — plus JSON-only `technique`, which the script does not write to the
            sheet but traceability and test-case-agent read).
+           Run `node automation/scripts/test-scenario/gsheet.js check <json>` (offline): User Story on every row,
+           every AC cited with its parent story (`AC-<Story ID>.<N>`, shared.md "Traceability IDs"), valid and
+           unique Scenario IDs. Fix every reported row before going on — create/update refuse the same errors.
         2. New sheet: `node automation/scripts/test-scenario/gsheet.js create <json>`
            Re-run: `node automation/scripts/test-scenario/gsheet.js update <sheet URL> <json>` (replaces
            same-named tabs, rebuilds Summary over ALL scenario tabs, keeps other tabs).
@@ -596,6 +599,14 @@ agent:
         ```
         Never present the coverage as complete while any dimension has Open items — say which remain.
 
+        **Finalize (machine-checkable approval):** ask the user to approve the final scenario set. Only on
+        their explicit approval run
+        `node automation/scripts/test-scenario/gsheet.js finalize outputs/test-scenario-agent/milestone-N/scenarios-milestone-N.json --by "<approver name>"`
+        — it re-runs `check` and stamps `finalized: { by, at, scenarios, hash }`. Test-case-agent refuses an
+        unfinalized set (`gsheet.js verify`), and ANY later edit to a scenario makes the stamp stale (only the
+        Runner's Status / JIRA Link / Comments do not). After revisions, get approval again and re-run finalize.
+        Never finalize on the user's behalf or without their words.
+
   context:
     loads: ["project-context.md"]
     loads_on_demand:   # MODE ROUTING — deep-dive modes, or Step 7 depth for one technique
@@ -644,10 +655,13 @@ agent:
 
   menu:
     - trigger: "MS or fuzzy match on milestone-scenarios"
+      workflow: "workflows/generate-test-scenarios"
       description: "[MS] Milestone Scenarios — full Phase A + Phase B scenario lifecycle for a milestone (M1, M2, etc.)"
     - trigger: "FS or fuzzy match on feature-scenarios"
+      workflow: "workflows/generate-test-scenarios"
       description: "[FS] Feature Scenarios — full Phase A + Phase B scenario lifecycle for a feature/module"
     - trigger: "IS or fuzzy match on integration-scenarios"
+      workflow: "workflows/generate-test-scenarios"
       description: "[IS] Integration Scenarios — Shared Data and Dependency Map first, then cross-portal/cross-module scenarios through Phase B"
     - trigger: "TD or fuzzy match on technique-design"
       description: "[TD] Technique Design — technique-first feature design; runs as [FS] with the Technique Design section"
