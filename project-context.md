@@ -73,12 +73,14 @@
 ## Conventions
 
 - **Locator Strategy**: data-testid > getByRole > getByText > CSS selectors
+- **Required API Headers**: [e.g., X-Tenant-ID — value from `.env` TENANT_ID; leave blank if none] (agents send these on direct API calls)
 - **Test Case IDs**: TC-MODULE-NNN (e.g., TC-AUTH-001)
 - **Bug IDs**: BUG-MODULE-NNN (e.g., BUG-APPT-003)
 - **User Story IDs**: EPIC-MODULE / EPIC-ID-US-NNN
 - **User Story Sheet**: [Google Sheet URL of the existing user-story inventory — primary record for the User Stories Agent]
 - **Roles per Portal**: [e.g., Provider Portal — Staff, Clinician, Clinician Admin, Biller] (user stories name these roles, never an umbrella term)
-- **Requirement IDs**: FR-MODULE-NNN / NFR-CATEGORY-NNN
+- **Requirement IDs**: FR-MODULE-NNN / NFR-CATEGORY-NNN (SRS Agent) · REQ-MODULE-NNN (Requirements Agent)
+- **Requirements Source Authority**: [which source governs when sources conflict, e.g. signed-off client spec > approved requirements-spec > latest discovery MOM; and the change-control rule for overriding an approved requirement — leave blank if undefined; the Requirements Agent then keeps conflicts Unresolved]
 - **Bug Severity / Priority / Pass Rate**: one canonical scale for all agents, defined in `_sdet/knowledge/shared.md`
 - **Branch Strategy**: [git flow / trunk-based / feature branches]
 - **Code Style**: [ESLint config / Prettier / etc]
@@ -98,28 +100,44 @@
 
 - **Project Key**: [PROJ]
 - **Bug Workflow**: Open → In Progress → Ready for Testing → Done
+- **Bug Status Mapping**: [optional — Status=category · …, categories open | in_progress | ready_for_testing | completed; default maps the workflow names above]
+- **Bug Reopened Status**: [optional — e.g. Reopened]
+- **Bug Severity Field**: [optional — Jira field id holding S0–S3 severity, e.g. customfield_10050]
+- **Bug Age SLA (days)**: [optional — e.g. Highest=3 · High=7 · Medium=14 · Low=30]
+- **Release Field**: [optional — default fixVersions]
+- **Timezone**: [optional — IANA zone for bug dates, e.g. Asia/Kolkata; default UTC]
 - **Sprint Duration**: [2 weeks]
+
+## Release Notes
+
+- **Project Manager**: [name]
+- **Development Lead**: [name]
+- **QA Lead**: [name]
+- **Design Lead**: [name]
+- **Release Notes Folder**: [Google Drive folder URL for release-note Google Docs, or "My Drive"]
 
 ## Scenario Runner
 
-- Command: `/scenario-runner-agent <sheet URL | .xlsx path> [tab]`
-- Scenario workbook: [Google Sheet URL or .xlsx path] (one tab per module)
+- Command: `/scenario-runner-agent <Google Sheet URL with #gid=> [tab]`
+- Scenario workbook: [Google Sheet URL] (one tab per module; Google Sheets only, read and written through the local `.gdrive-mcp` OAuth)
 - Environment: [QA URL] only · timezone [e.g. Asia/Kolkata] · UI-only verdicts
-- Helpers: `automation/scripts/scenario-runner/sheet.js` (sheet I/O), `session.js` (role logins from `automation/.env`), `failed-json.js`
-- App notes (role accounts, routes, quirks): `automation/scripts/scenario-runner/APP-NOTES.md`
+- Helpers: `automation/scripts/scenario-runner/sheet.js` (sheet I/O, verified writes, approved step updates), `session.js` (role logins from `automation/.env`), `kit.js` (readiness, diagnosis, bounded retry, evidence), `results.js`, `steps.js`, `report.js`, `failed-json.js`
+- Runner settings (`automation/.env`, optional): `RUNNER_READY_SELECTOR`, `RUNNER_LOADING_SELECTOR`, `RUNNER_APP_ERROR_TEXT`, `RUNNER_READY_TIMEOUT` (15000), `RUNNER_CHECK_TIMEOUT` (8000), `RUNNER_NAV_TIMEOUT` (30000), `RUNNER_MAX_RETRIES` (1 = one retry, 0 = none; hard cap 1), `RUNNER_TRACE` (off | on-failure)
+- App notes (role accounts, readiness indicators, routes, quirks): `automation/scripts/scenario-runner/APP-NOTES.md`
+- Step updates: written to the sheet's Steps cell only after explicit approval (`step-updates.json` in the run folder)
 - Output for bug reporting: `outputs/scenario-runner-agent/<tab>-<date>/failed-scenarios.md` → give it to `/bug-report-agent` (Runner never writes to Jira)
 
 ## Agent System
 
-- **Version**: SDET v4.1, with **67 agents** in 6 categories. The registry is `_sdet/agents/agent-manifest.yaml`.
-- **Merged agents** (the old commands still work as aliases; outputs go to the destination agent's folder):
+- **Version**: SDET v4.1, with **66 agents** in 6 categories. The registry is `_sdet/agents/agent-manifest.yaml`.
+- **Merged agents** (one command per agent; the old commands were removed, so run the destination agent in the mode shown. Outputs go to the destination agent's folder):
 
-| Old command                                                                                      | Use instead                                             |
-| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------- |
-| `/boundary-test-agent`, `/equivalence-agent`, `/decision-table-agent`, `/state-transition-agent` | `/test-design-agent` `[BVA]` / `[EP]` / `[DT]` / `[ST]` |
-| `/stress-test-agent`, `/spike-test-agent`, `/soak-test-agent`                                    | `/load-test-agent` `[ST]` / `[SK]` / `[SO]`             |
-| `/swagger-agent`                                                                                 | `/api-analysis-agent` `[SPEC]`                          |
-| `/simple-bug-report-agent`                                                                       | `/bug-report-agent` `[QB]` (Quick Bug)                  |
+| Removed command                                                                                  | Use instead                                               |
+| ------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
+| `/boundary-test-agent`, `/equivalence-agent`, `/decision-table-agent`, `/state-transition-agent` | `/test-scenario-agent` `[BVA]` / `[EP]` / `[DT]` / `[ST]` |
+| `/stress-test-agent`, `/spike-test-agent`, `/soak-test-agent`                                    | `/load-test-agent` `[ST]` / `[SK]` / `[SO]`               |
+| `/swagger-agent`                                                                                 | `/api-analysis-agent` `[SPEC]`                            |
+| `/simple-bug-report-agent`                                                                       | `/bug-report-agent` `[QB]` (Quick Bug)                    |
 
 ## Current Phase
 

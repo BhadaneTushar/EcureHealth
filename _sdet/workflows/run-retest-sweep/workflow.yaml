@@ -1,6 +1,7 @@
 # Run Retest Sweep Workflow
 # Agent: Gatekeeper (Retest Agent)
-# Purpose: Verify bug fixes by retesting Jira tickets in the QA environment
+# Purpose: Verify bug fixes by retesting Jira tickets in the QA environment — evidence-based,
+#          approval-gated for every Jira write, auditable and resumable.
 
 workflow:
   metadata:
@@ -19,6 +20,26 @@ workflow:
     - name: "config_path"
       description: "Path to the QA retest configuration file (defaults to automation/config/qa-retest-config.json)"
       required: false
+    - name: "resume_run_id"
+      description: "Run id of an interrupted sweep to resume (outputs/retest-agent/runs/{run-id}/). Completed Jira ops are never repeated."
+      required: false
+
+  # Run-state CLI: validates config, enforces deployment/outcome evidence rules, builds the exact
+  # Jira change preview, binds approval to each op's content hash, keeps the op ledger, writes the
+  # reconciled reports, sends the optional Chat summary. It NEVER writes to Jira — the agent does
+  # that via Jira MCP / curl, both gated by .claude/hooks/agent-guard.js.
+  tooling:
+    cli: "node automation/scripts/retest/retest.js"
+    tests: "node tests/retest/test-retest.js"
+
+  phases:
+    - { id: 0, name: "Prerequisites", gate: "STOP on any mandatory failure" }
+    - { id: 1, name: "Load & validate configuration", gate: "WAIT — user confirms config summary" }
+    - { id: 2, name: "Fetch & select tickets", gate: "WAIT — user excludes / confirms final selection" }
+    - { id: 3, name: "Verify deployment", gate: "DEPLOYED needs QA-environment evidence" }
+    - { id: 4, name: "Retest & targeted regression", gate: "STOP sweep on QA login failure" }
+    - { id: 5, name: "Prepare & execute approved Jira updates", gate: "WAIT — user approves exact ops; verify each write" }
+    - { id: 6, name: "Report & notify", gate: "Totals must reconcile" }
 
   instructions: "instructions.md"
   checklist: "checklist.md"
@@ -27,14 +48,19 @@ workflow:
     - path: "outputs/retest-agent/"
       files:
         - "retest-report-{date}.md"
-        - "RetestReport-{date}.xlsx"
-        - "screenshots/"
+        - "RetestReport-{date}.xlsx"          # only when generated and verified on disk
+        - "evidence/{TICKET_ID}/"             # screenshots + logs per ticket (existing convention)
+        - "runs/{run-id}/state.json"          # ticket-level progress, approvals, Jira op ledger
+        - "runs/{run-id}/plan.json"           # proposed Jira ops with content hashes
+        - "runs/{run-id}/jira-preview.md"     # exact change preview shown for approval
+        - "login-failure-report.md"           # only when the sweep halts on login failure
 
   handoff:
+    # Recommendations only — never launched automatically.
     suggest:
       - workflow: "report-bugs"
         agent: "bug-report-agent"
-        message: "Reopened bugs detected during retest. Recommend activating Catcher (Bug Reporter) to document regression details and updated failure analysis."
+        message: "FAIL / REGRESSION results confirmed defects. Recommend activating Catcher (Bug Reporter) to document regression details and updated failure analysis."
       - workflow: "write-automation-tests"
         agent: "automation-agent"
-        message: "Retest sweep complete. Recommend activating Automator (Automation Agent) to add regression tests for verified fixes."
+        message: "Fixes verified (PASS). Recommend activating Automator (Automation Agent) to add regression tests for verified fixes."

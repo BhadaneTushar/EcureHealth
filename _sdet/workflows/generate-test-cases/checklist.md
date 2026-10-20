@@ -2,63 +2,55 @@
 
 **Workflow:** generate-test-cases
 **Agent:** Scriptor (Test Case Generator)
-**Purpose:** Verify that generated test cases are comprehensive, well-structured, and ready for execution or automation.
+**Purpose:** Verify that the test cases are complete, traceable, executable, and published correctly.
 
 ---
 
-## Feature Analysis (from User Stories)
+## Inputs & Mode
 
-- [ ] User stories obtained (from files, pasted in chat, OR fetched from Jira via MCP)
-- [ ] All acceptance criteria extracted from each user story
-- [ ] User roles, actions, and goals identified per story
-- [ ] All user interactions identified from acceptance criteria
-- [ ] Validation rules and business rules extracted from stories and SRS
-- [ ] SRS document reviewed for detailed requirements (if available from SRS Agent)
-- [ ] Existing test strategy reviewed (if available from QA Architect)
-- [ ] Ambiguities flagged and clarified with user
+- [ ] Mode announced (scenario-driven / hybrid / story-driven) with the reason
+- [ ] Scenario set loaded from `outputs/test-scenario-agent/milestone-N/` (JSON + Markdown), as-of date noted
+- [ ] Finalized check reported (Final Coverage Audit present, JSON ↔ Markdown IDs agree, open items listed)
+- [ ] Story-driven cases (if any) were explicitly approved by the user and are marked as having no finalized scenario
+- [ ] Milestone and portal(s) confirmed; portal names from `## Portals`
+- [ ] Spec conflicts (scenario vs requirement) recorded with both references — not resolved by guessing
 
-## Scenario Coverage
+## Scenario Expansion
 
-- [ ] Positive scenarios covered (2-3 per feature) — happy path with valid inputs
-- [ ] Negative scenarios covered (3-4 per feature) — invalid inputs, missing fields, unauthorized actions
-- [ ] Edge/boundary cases covered (2-3 per feature) — min/max values, empty strings, special characters
-- [ ] CRUD lifecycle covered (where applicable) — Create, Read, Update, Delete, Full Lifecycle
-- [ ] Security scenario included (where applicable) — XSS, injection, auth bypass, IDOR
-- [ ] Error handling scenario included — network errors, server errors, timeouts
-- [ ] Integration scenarios covered — cross-feature interactions, end-to-end flows
+- [ ] Every applicable scenario expanded, or recorded as Skipped / Blocked with a reason
+- [ ] Case count per scenario driven by distinct conditions — no padding, no fixed quota
+- [ ] Scenario Category and Technique inherited; extra technique tags only where exercised
+- [ ] EP / BVA evaluated for every input field; no BVA case uses an undocumented limit
+- [ ] DT rules, ST transitions (valid, invalid, role-restricted), and CRUD lifecycle assessed where applicable
+- [ ] Cross-portal cases verify each documented destination by record identifier, with persistence and no-collateral checks; no assumed sync
+- [ ] API cases use only documented endpoints / payloads / status codes; security cases scoped to the authorized environment
+- [ ] Scenario gaps recorded for Strategist (no new scenarios invented inside Scriptor's output)
 
 ## Test Case Quality
 
-- [ ] Test case IDs follow `TC-[MODULE]-[NNN]` format (e.g., TC-LOGIN-001)
-- [ ] Every test case has a clear, descriptive title
-- [ ] Priorities assigned to all test cases (Critical / High / Medium / Low)
-- [ ] Categories assigned to all test cases (Positive / Negative / Edge / Security / CRUD / etc.)
-- [ ] Preconditions clearly stated for each test case
-- [ ] Steps are specific and actionable (exact data to enter, exact elements to interact with)
-- [ ] Expected results are precise and verifiable (specific messages, redirects, data changes)
-
-## Organization
-
-- [ ] Test cases grouped by module/feature
-- [ ] Summary table with counts included (by priority and by category)
-- [ ] Automatable cases marked with `[AUTOMATE]` tag
-- [ ] Assumptions documented with `[ASSUMPTION]` tag
+- [ ] Test Case IDs follow `TC-[MODULE]-[NNN]`, unique, and stable across re-runs
+- [ ] Every case has User Story ID(s), AC IDs where available, and its parent TS-ID (or is marked story-driven / orphan)
+- [ ] Preconditions, synthetic test data, numbered steps with data, and verifiable expected results on every case
+- [ ] No real PHI, credentials, tokens, or environment URLs
+- [ ] Severity follows the parent Risk / Priority (S0-S3); overrides and "severity for review" explained in Comments
+- [ ] `gsheet.js validate` → 0 errors; every warning fixed or explained
 
 ## Output
 
-- [ ] XLSX file generated and saved to `outputs/test-case-agent/TestCases-{feature}-{date}.xlsx`
-- [ ] Markdown file generated and saved to `outputs/test-case-agent/TestCases-{feature}-{date}.md`
-- [ ] Summary sheet included in XLSX with counts by priority and category
-- [ ] Output files are well-formatted and readable
+- [ ] `testcases-[Portal]-milestone-N.json` saved in `outputs/test-case-agent/milestone-N/`
+- [ ] `TestCases-[Portal]-Milestone-N.md` rendered from the JSON and validated against it
+- [ ] Google Sheet created / updated only after explicit approval (dry-run shown for updates); Dashboard, module tabs, Scenario Coverage present
+- [ ] Execution results already in the sheet preserved; no executed case removed without approval
+- [ ] No .xlsx or CSV files generated; Google auth failures reported (not worked around)
+- [ ] `scenario-coverage-milestone-N.md` written; IDs, counts, and statuses agree with the sheet
 
 ## Handoff
 
-- [ ] Total test case count documented with breakdown
-- [ ] Automation-suitable cases listed for Automator (Automation Agent)
-- [ ] Test data requirements noted for Feeder (Test Data Agent)
-- [ ] Assumptions and ambiguities listed for user clarification
-- [ ] Recommended next agent identified
+- [ ] Summary presented with counts by type, severity, source, technique, and coverage status
+- [ ] Partial / Blocked scenarios and open questions named
+- [ ] Automatable cases identifiable for Automator (Automatable field in the Markdown)
+- [ ] Governance run log complete (mode, sources, skipped scenarios, conflicts, output results)
 
 ---
 
-**Gate Rule:** All items above must be checked before test cases are considered complete. If any item cannot be completed, document the reason and flag it as an assumption.
+**Gate Rule:** All items above must be checked before test cases are considered complete. If an item cannot be completed, document the reason in the coverage report and the summary.

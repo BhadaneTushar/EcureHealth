@@ -35,6 +35,7 @@ governance:
       test-scenario-agent: ['outputs/user-stories-agent/']
       retest-agent: ['automation/config/qa-retest-config.json']
       scenario-runner-agent: ['automation/scripts/scenario-runner/sheet.js', 'automation/scripts/scenario-runner/session.js']
+      exploratory-test-agent: ['automation/scripts/exploratory/sbtm.js']  # [RS] additionally needs an approved charter (sbtm.js verify)
       # Agents not listed have no hard prerequisites.
 
   observability:
@@ -48,7 +49,7 @@ governance:
   boundaries:
     always_allowed: ['outputs/_system/']
     forbidden:
-      - 'Jira write API calls (POST/PUT/DELETE) without outputs/_system/flags/.jira-approved — enforced by agent-guard hook'
+      - 'Jira write API calls (curl POST/PUT/PATCH/DELETE and Jira MCP write tools) without outputs/_system/flags/.jira-approved — enforced by agent-guard hook'
       - 'git push to main — enforced by block-main-push hook'
       - 'Writes to protected files — enforced by protect-files hook'
     per_agent: 'See writes_to in each agent YAML; machine mirror in _sdet/config/governance.json.'

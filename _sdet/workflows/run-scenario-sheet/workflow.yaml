@@ -1,6 +1,6 @@
 # Run Scenario Sheet Workflow
 # Agent: Runner (Scenario Runner Agent)
-# Purpose: Execute every scenario in a scenario sheet against the QA application, record results in the sheet, and save a summary of all failed scenarios for bug reporting
+# Purpose: Execute every scenario in a scenario Google Sheet against the QA application, record results in the sheet, propose verified step updates for approval, and save a summary of all failed scenarios for bug reporting
 
 workflow:
   metadata:
@@ -17,7 +17,7 @@ workflow:
 
   inputs:
     - name: "sheet"
-      description: "Google Sheets URL (with #gid= for the tab), sheet ID, or path to a local .xlsx file"
+      description: "Google Sheets URL (with #gid= for the tab) or spreadsheet ID — Google Sheets only"
       required: true
     - name: "tabs"
       description: "Tab name(s) or gid(s) to run; defaults to the tab in the URL, otherwise the user is asked"
@@ -26,16 +26,27 @@ workflow:
   instructions: "instructions.md"
   checklist: "checklist.md"
 
+  tools:
+    - "automation/scripts/scenario-runner/sheet.js — tabs / read / write (verified) / steps (approved Steps cells only) / jira"
+    - "automation/scripts/scenario-runner/session.js — role logins from automation/.env"
+    - "automation/scripts/scenario-runner/kit.js — readiness, verification points, diagnosis, bounded retry, evidence, results.json"
+    - "automation/scripts/scenario-runner/results.js — resume plan, reviewed verdicts, created data"
+    - "automation/scripts/scenario-runner/steps.js — step comparison, proposals, approval decisions"
+    - "automation/scripts/scenario-runner/report.js — report.md and failed-scenarios.md skeleton, reconciled counts"
+    - "automation/scripts/scenario-runner/failed-json.js — failed-scenarios.json"
+
   outputs:
     - path: "outputs/scenario-runner-agent/{tab-kebab}-{date}/"
       files:
         - "scenarios.json"
         - "results.json"
+        - "step-updates.json"
         - "report.md"
         - "evidence/"
         - "failed-scenarios.md"
         - "failed-scenarios.json"
-    - path: "the scenario sheet"
+    - path: "the scenario Google Sheet"
       files:
         - "Status column (dropdown value)"
         - "Comments column (non-Pass rows only)"
+        - "Steps cell (approved, verified step updates only)"

@@ -176,11 +176,7 @@ One row per feature discussed (Unchanged rows may be grouped in one line).
    - Open items and pending confirmations
    - Participants listed
    - Transcript coverage
-2. **Send Google Chat webhook notification** (only if configured):
-   - Read `GOOGLE_CHAT_WEBHOOK_URL` from `automation/config/qa-retest-config.json` or `.env`
-   - If configured, POST: `"🔔 *Recorder — Approval Needed*\n\nMOM draft ready for *{project}* ({date}).\n{topics} topics, {actions} action items, {changes} change requests captured.\n\n👉 Waiting for your response in the terminal."`
-   - If not configured, skip silently
-3. **Ask the user for next steps**:
+2. **Ask the user for next steps** (in the terminal — no Google Chat message):
    1. **Review / provide feedback** → Step 6
    2. **Hand off to `/user-stories-agent`** → suggest running it on this MOM (the user runs it; no direct agent call)
    3. **Publish to Google Docs** (primary destination) → show the Doc title (= Markdown file name), target folder, and the content; on explicit approval run:

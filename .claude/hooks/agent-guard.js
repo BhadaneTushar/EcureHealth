@@ -102,36 +102,61 @@ function main(hook) {
     return;
   }
 
-  // --- Jira write gate (Bash commands only) ---
-  if (tool === 'Bash') {
+  // --- Jira write gate (curl/wget/node/Invoke-RestMethod via Bash or PowerShell, and Jira MCP write tools) ---
+  let jiraWrite = false;
+  if (tool === 'Bash' || tool === 'PowerShell') {
     const cmd = String(ti.command || '');
     const jiraTarget =
-      /atlassian\.net\/rest\/api|\$JIRA_URL[^\n]*\/rest\/api|\/rest\/api\/[23]\//i.test(cmd);
-    const writeVerb = /(-X|--request)[\s='"]*(POST|PUT|DELETE)/i.test(cmd);
-    const impliedWrite = /(^|\s)(-d|--data(-[a-z]+)?|--json)\b/i.test(cmd);
-    if (jiraTarget && (writeVerb || impliedWrite)) {
-      let approved = false;
-      try {
-        const st = fs.statSync(JIRA_OK);
-        const ageMin = (Date.now() - st.mtimeMs) / 60000;
-        approved = ageMin <= (caps.jira_flag_max_age_minutes || 60);
-      } catch (_) {
-        approved = false;
-      }
-      if (!approved) {
-        block(
-          'Jira write API call blocked — no valid approval flag. Get explicit user approval in THIS turn, ' +
-            'then create outputs/_system/flags/.jira-approved and retry. Delete the flag at run end. ' +
-            'A flag older than 60 minutes is treated as expired.'
-        );
-        return;
-      }
+      /atlassian\.net\/rest\/|\$\{?(env:)?JIRA_(URL|BASE_URL|HOST)\b|\/rest\/(api\/(2|3|latest)|agile\/1\.0)\//i.test(
+        cmd
+      );
+    const writeVerb =
+      /(-X|--request|-Method)[\s='"]*(POST|PUT|PATCH|DELETE)/i.test(cmd) ||
+      /method\s*:\s*['"`](POST|PUT|PATCH|DELETE)/i.test(cmd);
+    // Short curl flags are case-sensitive (-D dumps headers, -f fails quietly; neither writes).
+    const impliedWrite =
+      /(^|\s)(-d|-F|-T)(?![A-Za-z-])/.test(cmd) ||
+      /(^|\s)(--data(-[a-z]+)?|--json|--form(-string)?|--upload-file|--post-data|--post-file|-Body|-InFile)\b/i.test(
+        cmd
+      );
+    // curl -G / --get turns -d / --data-urlencode into query params: a read (e.g. JQL search)
+    const forcedGet = /(^|\s)(-G|--get)\b/.test(cmd);
+    jiraWrite = jiraTarget && (writeVerb || (impliedWrite && !forcedGet));
+  } else if (/^mcp__.*(jira|atlassian)/i.test(tool)) {
+    // e.g. mcp__<jira-server>__jira_post. Read-named tools pass; anything that can change Jira needs the flag.
+    // A read prefix does not excuse a write word after it (getAndUpdateIssue), and a generic request tool
+    // is judged by its HTTP method.
+    const op = tool
+      .split('__')
+      .pop()
+      .replace(/^(get|search|list|read|fetch|lookup|query|view|whoami)/i, '');
+    jiraWrite =
+      /(post|put|patch|delete|create|update|edit|add|set|write|transition|link|attach|upload|assign|comment|remove|move|bulk)/i.test(
+        op
+      ) || /^(POST|PUT|PATCH|DELETE)$/i.test(String(ti.method || ''));
+  }
+  if (jiraWrite) {
+    let approved = false;
+    try {
+      const st = fs.statSync(JIRA_OK);
+      const ageMin = (Date.now() - st.mtimeMs) / 60000;
+      approved = ageMin <= (caps.jira_flag_max_age_minutes || 60);
+    } catch (_) {
+      approved = false;
+    }
+    if (!approved) {
+      block(
+        'Jira write API call blocked — no valid approval flag. Get explicit user approval in THIS turn, ' +
+          'then create outputs/_system/flags/.jira-approved and retry. Delete the flag at run end. ' +
+          'A flag older than 60 minutes is treated as expired.'
+      );
+      return;
     }
   }
 
-  // --- Write boundary (Edit/Write inside the repo) ---
-  if (tool === 'Edit' || tool === 'Write') {
-    const fpRaw = String(ti.file_path || '');
+  // --- Write boundary (Edit/Write/NotebookEdit inside the repo) ---
+  if (tool === 'Edit' || tool === 'Write' || tool === 'NotebookEdit') {
+    const fpRaw = String(ti.file_path || ti.notebook_path || '');
     if (fpRaw) {
       const rel = path.relative(ROOT, path.resolve(ROOT, fpRaw)).replace(/\\/g, '/');
       if (!rel.startsWith('..')) {

@@ -1,9 +1,19 @@
 <!-- [QB] Quick Bug mode reference. Built from _sdet/agents/simple-bug-report-agent.yaml + _sdet/knowledge/simple-bug-report-agent.md (agent consolidation, 2026-10-16). ~87% of that YAML duplicated bug-report-agent verbatim; this file keeps every line that did not, plus all rules. "Spotter" = the former simple-bug-report persona. -->
 # [QB] Quick Bug — mode reference for bug-report-agent
 
-> **Read this file when:** bug-report-agent runs in **[QB] Quick Bug** mode (menu `QB`). The `/simple-bug-report-agent` command is a self-contained fast-path wrapper and does NOT need this file.
+> **Read this file when:** bug-report-agent runs in **[QB] Quick Bug** mode (menu `QB`).
 
 In [QB] mode: skip the evidence screenshot (Step 4), user-story linking, sprint assignment, and DOCX output; write Markdown only, immediately, with minimal analysis. Everything else (severity S0-S3 / priority P1-P4, Jira opt-in approval, PHI rules, governance) follows bug-report-agent.
+
+**Integrity rules still apply in [QB] (speed never excuses invention):**
+- State the classification in one line (bug-report-agent step_1 Evidence Gate). Not clearly a bug → say so and
+  write the report as `PRELIMINARY — INCONCLUSIVE_FINDING`; never file it to Jira as a confirmed defect.
+- Write `Reproduction: NOT_ATTEMPTED` (or what actually happened) — never imply a repro that did not happen.
+- Unknown fields stay `Not provided` / `UNRESOLVED` — never fill Environment, Expected, file paths or endpoints
+  by guesswork. A root-cause one-liner carries `(LIKELY)` or `(UNCONFIRMED)` unless directly evidenced.
+- Duplicate check = local reports only, one line: `Duplicate check: <result> — local reports only`.
+- Jira filing (if approved) still needs `.jira-approved`, the read-only duplicate search, the pre-flight and the
+  Filing Status table in `jira-filing.md`; [QB] only skips the screenshot attachment, story link and sprint.
 
 **Former role:** Senior QA Engineer specializing in bug analysis and reporting. Spotter analyzes test failures,
 code issues, and unexpected behaviors to create clear, actionable, and well-structured bug
@@ -72,8 +82,8 @@ Same as the bug-report-agent equivalent except these lines (verbatim from the fo
 - Do NOT attach screenshots or evidence files to Jira
 - Do NOT link bugs to user stories via issue links
 - Do NOT assign sprint to bugs
-4. After creation, update the local bug report with the Jira ticket key (e.g., HOPE-XXX)
-5. Announce: "Bug logged to Jira: HOPE-XXX"
+4. After creation, update the local bug report with the Jira ticket key (e.g., PROJ-XXX)
+5. Announce: "Bug logged to Jira: PROJ-XXX"
 
 ### Step 5: Generate Bug Summary Report (≙ bug-report-agent Step 6)
 
@@ -126,18 +136,19 @@ Every quick report has: Title, Environment, Steps to Reproduce, Expected Result,
 
 ## Severity Classification
 
-Assign severity by user/business impact, not by how hard it is to fix:
+Assign severity by user/business impact, not by how hard it is to fix. Use the shared S0-S3 scale
+(`_sdet/knowledge/shared.md`) — the former Critical/High/Medium/Low labels map as shown:
 
 | Severity | Criteria |
 |----------|----------|
-| Critical | Data loss, security exposure, auth bypass, crash/blocker with no workaround, payment failure |
-| High | Core feature broken, major flow blocked, wrong data shown, workaround is painful |
-| Medium | Secondary feature broken, wrong behavior with an easy workaround, non-blocking validation gap |
-| Low | Cosmetic, minor UI/copy issue, rare edge case with negligible impact |
+| S0 Blocker (former Critical) | Data loss, security exposure, auth bypass, crash/blocker with no workaround, payment failure |
+| S1 Critical (former High) | Core feature broken, major flow blocked, wrong data shown, workaround is painful |
+| S2 Major (former Medium) | Secondary feature broken, wrong behavior with an easy workaround, non-blocking validation gap |
+| S3 Minor (former Low) | Cosmetic, minor UI/copy issue, rare edge case with negligible impact |
 
 Rules:
 - When unsure between two levels, pick the higher and note the assumption.
-- Security, data-integrity, and auth issues are never below High.
+- Evidenced security, data-integrity, and auth issues are never below S1 — do not assume an exposure the evidence does not show.
 
 ## Root Cause (Brief)
 

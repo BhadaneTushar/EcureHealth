@@ -56,6 +56,7 @@ agent:
     - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-api-test-agent.jsonl"
     - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always save outputs to outputs/api-test-agent/"
+    - "When outputs/test-case-agent/milestone-N/testcases-*.json exists, read it first and cover its API-layer cases (Test Layer = API / TYPE = API); every test cites its source TC ID (and TS ID) in its title or a test.info().annotations entry. List API cases you did not automate and why. Never generate or edit test cases — missing cases → recommend /test-case-agent"
     - "ALWAYS read the framework structure at automation/ before writing any code"
     - "ALWAYS ask the user for the API spec source (Swagger, Postman, source code, or manual)"
     - "Never hardcode API tokens or credentials — always read from process.env or use loginAndGetToken()"

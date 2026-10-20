@@ -1,6 +1,6 @@
 # QA Orchestrator (`/qa-orchestrator`) — Usage Guide
 
-Maestro coordinates the existing 67 SDET agents. It works out your QA objective and the project's
+Maestro coordinates the existing 66 SDET agents. It works out your QA objective and the project's
 state, then recommends **one** next agent and explains why. It runs that agent **only after you
 approve**, checks what the agent produced, saves progress, and asks again before every later step.
 It never does the QA work itself and never runs two agents on one approval.
@@ -100,7 +100,7 @@ Maestro: Resuming wf-20261019-ab12 "Retest bugs moved to QA" — waiting on your
 | File                                                                   | Purpose                                                                                  |
 | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | `_sdet/config/qa-orchestrator.json`                                    | Artifacts (where outputs are detected), step prerequisites, intents and pipelines, facts |
-| `_sdet/agents/agent-manifest.yaml`, `_sdet/skills/skill-manifest.yaml` | Agent and alias discovery (read at runtime)                                              |
+| `_sdet/agents/agent-manifest.yaml`, `_sdet/skills/skill-manifest.yaml` | Agent discovery (read at runtime)                                                        |
 | `_sdet/config/governance.json` / `.yaml`                               | `writes_to` boundaries and `decision_gate.requires` prerequisites                        |
 | `project-context.md`                                                   | Jira key, bug workflow statuses, test environment                                        |
 

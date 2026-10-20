@@ -42,7 +42,7 @@
 - [ ] MOM saved as .md (new file per meeting date; no earlier MOM overwritten)
 - [ ] Feature history appended in feature-mom/ for every non-Unchanged feature
 - [ ] Counts presented (topics, decisions, actions, change requests, open items, participants, coverage)
-- [ ] Google Chat webhook notification sent (only if configured)
+- [ ] No Google Chat message sent unless the user asked for it and approved the exact text
 - [ ] Next steps offered: review/feedback · hand off to /user-stories-agent · publish to Google Docs
 - [ ] Google Doc published via automation/scripts/mom/gdoc.js after explicit approval; URL recorded in the .md header
 - [ ] No DOCX generated

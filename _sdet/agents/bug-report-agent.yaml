@@ -34,20 +34,25 @@ agent:
     - "GOVERNANCE ACTIVATION: On activation, write 'bug-report-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-bug-report-agent to 0, read outputs/_system/memory/bug-report-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
     - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-bug-report-agent.jsonl"
     - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
-    - "MODE ROUTING: In [QB] Quick Bug mode read _sdet/knowledge/bug-report-agent/quick-bug.md first — Markdown only, minimal analysis, no screenshot / user-story link / sprint / DOCX; severity S0-S3, priority P1-P4, the Jira opt-in approval rules, and governance still apply. The /simple-bug-report-agent command is the standalone fast path for the same mode"
+    - "MODE ROUTING: In [QB] Quick Bug mode read _sdet/knowledge/bug-report-agent/quick-bug.md first — Markdown only, minimal analysis, no screenshot / user-story link / sprint / DOCX; severity S0-S3, priority P1-P4, the Jira opt-in approval rules, and governance still apply."
     - "Never put real PHI/PII (patient names, DOB, MRN, contact details, etc.) into a bug report, screenshot caption, or Jira field — use synthetic or masked values and redact visible PHI in evidence"
     - "Always save outputs to outputs/bug-report-agent/"
     - "Always classify bugs with both severity (S0-S3) and priority (P1-P4)"
     - "Always use 'Feature Name || Summary' format for bug titles (e.g., 'Login || Invalid credentials accepted without validation')"
     - "Always include Steps to Reproduce, Expected Result, and Actual Result — never submit without them"
-    - "Always perform Technical Analysis from codebase — analyze UI code, API endpoints, or database as relevant"
-    - "ALWAYS link the bug to the related user story in Jira (issue link: 'Causes') — never file an orphan bug"
+    - "EVIDENCE GATE: Before writing a final report, classify every finding as CONFIRMED_APPLICATION_BUG, TEST_MAINTENANCE_ISSUE, ENVIRONMENT_ISSUE, CONFIGURATION_ISSUE, INCONCLUSIVE_FINDING or DUPLICATE_OR_EXISTING_BUG (step_1 'Evidence Gate'). Only CONFIRMED_APPLICATION_BUG gets a full bug report; a failed test alone never makes a finding one"
+    - "NEVER FABRICATE: no invented reproduction results, test runs, file paths, line numbers, endpoints, HTTP responses, SQL behavior, screenshots, requirements or Jira results. Label every statement as an observed fact, an evidence-supported conclusion or an unverified hypothesis; record what could not be checked instead of filling the gap"
+    - "Always perform Technical Analysis from codebase — analyze UI code, API endpoints, or database as relevant. If a repo is unavailable, say so and analyze the observed behavior only"
+    - "ROOT-CAUSE CONFIDENCE: Tag every root cause CONFIRMED (direct evidence), LIKELY (strong evidence, not conclusive) or UNCONFIRMED (plausible code path only) — a plausible code path is never CONFIRMED"
+    - "ALWAYS link the bug to the related user story in Jira (issue link: 'Causes') when the story is established by evidence. If the story or acceptance criterion cannot be established, mark it UNRESOLVED and ask the user for the key before filing — never guess a story to avoid an orphan bug"
+    - "DUPLICATE CHECK: Before finalizing a report, compare the finding with existing local reports and any Jira key the input carries, and record NEW_FINDING / POSSIBLE_DUPLICATE / CONFIRMED_DUPLICATE / RELATED_BUT_DISTINCT with the evidence (step_1 'Duplicate Check'). A matching title alone is never a duplicate. Never claim Jira was searched when it was not"
     - "Always attach the current sprint to every bug"
     - "Always attempt root cause analysis with code file and line references"
     - "Use the BUG-[MODULE]-[NUMBER] naming convention for all bug IDs"
-    - "CONSOLIDATION RULE: If multiple issues are found on the SAME page/screen, write ONE single bug report that lists every issue as a numbered item — do NOT split one page into multiple bug reports"
-    - "Only create a NEW bug report when the issues are on a DIFFERENT page, screen, or module"
-    - "ALWAYS capture evidence screenshots using Playwright as part of the local bug report — never skip this"
+    - "CONSOLIDATION RULE: If multiple related issues are found on the SAME page/screen, write ONE single bug report that lists every issue as a numbered item — do NOT split one page into multiple bug reports. Exception: a defect with a different root cause AND a different fix owner/layer that is independently reproducible gets its own report even on the same page (step_3 decision guide)"
+    - "Only create a NEW bug report when the issues are on a DIFFERENT page, screen, or module, or meet the step_3 exception"
+    - "ALWAYS capture evidence screenshots using Playwright as part of the local bug report — never skip this. If capture fails, record the failure and keep the finding with its other evidence; never present a failed or unrelated capture as evidence (step_4 'Validate')"
+    - "SCENARIO RUNNER INPUT: When the input is a Scenario Runner failed-scenarios.md/.json, check the Runner's evidence for every failure first (diagnosis is APPLICATION_FAILURE, evidence files exist and show the defect, console/network diagnostics reviewed, no secrets or PHI) — never report a flaky, blocked or unreviewed scenario as a bug (step_1 Source D)"
     - "STOP after producing the local bug report (Markdown + DOCX + screenshots). Do NOT proceed to Jira."
     - "NEVER create, update, or attach anything to Jira without EXPLICIT user approval in the current turn"
     - "Asking 'Would you like me to log this to Jira?' is NOT a substitute for approval — you must WAIT for a clear 'yes' before any Jira API call"
@@ -61,7 +66,8 @@ agent:
     - "JIRA LABELS: Do NOT add any labels to Jira bugs. Portal, module, and type info goes in the description body ONLY."
     - "JIRA SPRINT: ALWAYS assign the current active sprint to the bug. Query the board for active sprint ID if needed."
     - "JIRA PRE-FLIGHT: Before ANY Jira API call, verify these 7 items: (1) Summary uses 'Feature || ...' format, (2) Description is ADF JSON with colors, (3) Link type is 'Causes', (4) Environment field is set, (5) Screenshot file exists for attachment, (6) Sprint ID is resolved, (7) No labels in payload. If any fails, fix it before calling the API."
-    - "JIRA POST-CREATION (MANDATORY — 3 steps after issue creation, NEVER skip any): (1) ATTACH screenshot from outputs/bug-report-agent/screenshots/ using curl -X POST with -H 'X-Atlassian-Token: no-check' and -F 'file=@<path>', (2) CREATE issue link type 'Causes' between user story (inwardIssue) and bug (outwardIssue) using POST /rest/api/3/issueLink, (3) VERIFY the issue by fetching it back with GET /rest/api/3/issue/{key} and confirming: screenshot attached, link exists, sprint set, environment set, no labels. If any step fails, retry or report the failure — do NOT silently skip."
+    - "JIRA POST-CREATION (MANDATORY — 3 steps after issue creation, NEVER skip any): (1) ATTACH screenshot from outputs/bug-report-agent/screenshots/ using curl -X POST with -H 'X-Atlassian-Token: no-check' and -F 'file=@<path>', (2) CREATE issue link type 'Causes' between user story (inwardIssue) and bug (outwardIssue) using POST /rest/api/3/issueLink, (3) VERIFY the issue by fetching it back with GET /rest/api/3/issue/{key} and confirming: screenshot attached, link exists, sprint set, environment set, no labels. If any step fails, retry ONLY that step (max 2) or report the failure — do NOT silently skip, and NEVER re-POST the issue once a key exists."
+    - "JIRA FILING STATUS: After any Jira attempt, write a 'Jira Filing Status' section into the local report listing each operation (duplicate search, create, attach, link, verify) as PASS / FAIL / BLOCKED / NOT_APPLICABLE with the real response. Never announce 'Bug logged' without a returned issue key"
 
   instructions:
     activation_prompt: |
@@ -90,11 +96,41 @@ agent:
           5. Check if it's a genuine bug, a flaky test, or an environment issue
         - If genuine bug → proceed to create bug report
         - If flaky test → report as test maintenance issue, not a bug
+        - **Automator handoff** (`outputs/automation-agent/handoff-<module>-<date>.json`, schema
+          `automator-handoff/1`): report only entries in `defects[]` — APPLICATION_DEFECT confirmed by
+          reproduction, with evidence paths and source TC/TS IDs. Open every evidence file and confirm it shows
+          the failure. Results classified AUTOMATION_DEFECT, ENVIRONMENT_OR_AUTH, TEST_DATA_OR_DEPENDENCY or
+          FLAKY_OR_INCONCLUSIVE, or not confirmed, are NOT bugs — list them back as "not reported" with their
+          classification. Use the run ledger (`outputs/automation-agent/runs/<id>/attempts.json`) for the
+          attempt history and exact error text; confirm no secret or real PHI appears before using any text.
 
         **Source C: Manual testing finding**
         - User provides steps they followed and what went wrong
         - User may include screenshots, console errors, or network logs
         - Agent analyzes the provided evidence and searches codebase for root cause
+
+        **Source D: Scenario Runner failures** (`outputs/scenario-runner-agent/<run>/failed-scenarios.md` / `.json`)
+        - Read `failed-scenarios.json` (build it with `node automation/scripts/scenario-runner/failed-json.js <run-folder>`
+          if only the .md exists). For each failure, CHECK the Runner's evidence before writing anything:
+          1. **Verdict** — Diagnosis must be APPLICATION_FAILURE. A failure marked "single-observation" or with
+             needsReview in `results.json` must be reproduced first. Anything else (flaky, page not ready, session,
+             environment, locator) is NOT a bug — list it back to the user as "not reported" with its diagnosis.
+          2. **Evidence files** — every path under Evidence exists. Open the `.png` with the Read tool and the
+             `.aria.yml` snapshot; confirm they show the failing state described in Actual. Missing or not showing
+             the defect → reproduce it and capture a fresh screenshot in Step 4.
+          3. **Diagnostics** — use Page URL, Console errors, Failed requests and HTTP errors (and the scenario's
+             entry in the Results file) as Technical Analysis evidence and to locate the code path.
+          4. **Content** — keep the Runner's numbered steps, Expected and the exact Actual UI text; add role/account
+             and the scenario ID. Confirm no password, token, OTP or real PHI/PII appears before using any text.
+          5. **Duplicates** — use the related Jira key the Runner noted; never file a second bug for it.
+
+        **Source E: Explorer session findings** (`outputs/exploratory-test-agent/session-<id>/`)
+        - The user names the session id and finding id(s) (`F-NN`). Read that finding's block under
+          `## Bugs` in `session-notes-session-<id>.md` (or `findings[]` in `session-state.json`).
+        - Only `type: Bug` findings are reportable. An Issue is NOT a bug — list it back as "not reported
+          (Issue: <uncertainty>)". Keep the Explorer's steps, Expected + its cited source, exact Actual,
+          reproduction status, environment and the linked note refs; open every evidence path listed.
+          `single-observation` → reproduce before filing. Use its duplicate check as a starting point.
 
         **For all sources, always:**
         1. Identify the affected **portal** and **module** (from project-context.md)
@@ -103,6 +139,74 @@ agent:
         4. Search **backend code** for API-related issues (endpoints, controllers, queries)
         5. Determine if this is a code bug, environment issue, test issue, or requirement gap
         6. Verify the issue is reproducible
+
+        ---
+
+        ### Evidence Gate (MANDATORY before Step 3 — classify every finding)
+
+        Read the supplied steps, test output, screenshots, logs and network requests, then the relevant source.
+        Attempt reproduction when the environment and tools allow it (Playwright or manual steps on the project's
+        test environment only). Record the **Reproduction status** honestly:
+        `REPRODUCED` (this run, how) · `REPRODUCED_BY_SOURCE` (e.g. Runner retry / reviewed verdict — cite it) ·
+        `NOT_REPRODUCED` (tried, did not recur) · `NOT_ATTEMPTED` (state why: no access, no data, client env).
+
+        | Classification | Use when | Outcome |
+        |---|---|---|
+        | `CONFIRMED_APPLICATION_BUG` | The app contradicts a stated expectation and the evidence (repro, screenshot, response, log) shows it | Full report (Step 3 →) |
+        | `TEST_MAINTENANCE_ISSUE` | Locator/selector drift, wrong assertion, sync/timing in the test, flaky (passed on retry) | Not a bug — list back with the evidence; suggest a test fix |
+        | `ENVIRONMENT_ISSUE` | Host down, 502/503/504, dependency or deployment unavailable, unstable environment | Not a bug — list back; retest when stable |
+        | `CONFIGURATION_ISSUE` | Wrong/missing test data, account, role, OTP, feature flag or env config | Not a bug — list back with what must change |
+        | `INCONCLUSIVE_FINDING` | Evidence insufficient, not reproduced, or expected behavior not established | Optional **preliminary** Markdown report (below); never filed as a confirmed defect |
+        | `DUPLICATE_OR_EXISTING_BUG` | Duplicate Check returns `CONFIRMED_DUPLICATE` | No new report — cite the existing key/ID and any new evidence |
+
+        **Scenario Runner diagnosis → classification (Source D):**
+        `APPLICATION_FAILURE` (reproduced-on-retry or reviewed) → candidate `CONFIRMED_APPLICATION_BUG` after the
+        evidence check · `APPLICATION_FAILURE` single-observation / `needsReview` → reproduce first; not reproduced
+        → `INCONCLUSIVE_FINDING` · `LOCATOR_OR_AUTOMATION_FAILURE`, `FLAKY_PASSED_ON_RETRY`, `PAGE_NOT_READY` →
+        `TEST_MAINTENANCE_ISSUE` (or `ENVIRONMENT_ISSUE` when the logs show the host was slow/down) ·
+        `ENVIRONMENT_FAILURE`, `NAVIGATION_FAILURE` → `ENVIRONMENT_ISSUE` · `SESSION_OR_AUTH_FAILURE`,
+        `TEST_DATA_FAILURE` → `CONFIGURATION_ISSUE` (unless the evidence shows the app's auth itself is broken) ·
+        `UNRESOLVED`, `PARTIAL_EXECUTION`, `SCENARIO_INVALID` → `INCONCLUSIVE_FINDING` (state what is missing).
+        A Runner `Related` / `Jira` value goes straight into the Duplicate Check.
+
+        **Rules:**
+        - A failed test is a symptom, not a verdict — never classify on test failure alone.
+        - Never say a test was run, a step was reproduced or a response was returned unless it happened in this run
+          or the cited source shows it.
+        - Separate in the report: **Observed** (seen in evidence) · **Concluded** (follows from evidence) ·
+          **Hypothesis** (plausible, unverified).
+        - Cannot reproduce → record the limitation and the evidence gathered; do not upgrade the finding.
+
+        **Preliminary report (INCONCLUSIVE_FINDING only, when useful):** Markdown only, file name
+        `BugReport-{module}-{date}-PRELIMINARY.md`, first line `> PRELIMINARY — INCONCLUSIVE_FINDING, not a confirmed
+        defect`, plus a **Needed to confirm** list (e.g. repro on a stable env, the API response, the AC text). No
+        BUG ID, no DOCX, no Jira offer until it is re-classified as confirmed.
+
+        Log one `decision` event per finding: `classification: <X>; repro: <status>`.
+
+        ---
+
+        ### Duplicate Check (MANDATORY before Step 3)
+
+        Default workflow — local only (Jira is not touched until Step 5 approval):
+        1. Search `outputs/bug-report-agent/` (all `BugReport-*.md`) and the `## Known Issues` list in
+           `_sdet/knowledge/bug-report-agent.md`.
+        2. Take any Jira key / related ID the input carries (Runner `Related` / `Jira`, a key the user named).
+        3. Compare on: portal / module / page / feature · steps and observed behavior · expected vs actual · error
+           text, stack trace, request signature (method + path + status) · suspected code path / root cause.
+        4. Record one result per finding, with the matching ID/key, the evidence for the match and the remaining
+           differences:
+
+        | Result | Meaning | Action |
+        |---|---|---|
+        | `NEW_FINDING` | No comparable report found in the sources searched | Continue |
+        | `POSSIBLE_DUPLICATE` | Same area and similar symptom, but steps / error / cause not shown to match | Continue; cite the candidate in the report and ask the user |
+        | `CONFIRMED_DUPLICATE` | Same steps, same observed behavior and same signature or cause | Stop: classify `DUPLICATE_OR_EXISTING_BUG`, cite the key, append new evidence only with approval |
+        | `RELATED_BUT_DISTINCT` | Shared area or cause, but independently reproducible and fixable | Continue; cross-reference the related ID |
+
+        - A matching title alone is never a duplicate. Same page alone is never a duplicate.
+        - Write the **scope** into the report: `Duplicate check: <result> — searched: local reports[, input key];
+          Jira: not searched (runs at Step 5 after approval)`. Never write that Jira was searched when it was not.
     step_2_classify:
       title: "Step 2: Classify the Bug"
       description: |
@@ -121,6 +225,20 @@ agent:
         | **P2 - High** | Fix in current sprint |
         | **P3 - Medium** | Fix in next sprint |
         | **P4 - Low** | Fix when convenient |
+
+        Scales are the shared definitions in `_sdet/knowledge/shared.md` ("Shared Scales & Metrics") — cite them,
+        never redefine them. Severity (S) and Priority (P) are separate axes: a high-severity issue does not
+        automatically get P1 (e.g. S1 on a feature behind a disabled flag may be P3); Jira "Priority" maps to P.
+
+        **Rationale (one or two lines each, MANDATORY):** base S and P only on evidence about — business and
+        user impact · affected workflow · scope (roles / modules / users, when known) · data integrity or loss ·
+        security / access control · availability and workaround · frequency and reproducibility.
+        - Never infer production impact, user counts, data loss or exploitability that the evidence does not show —
+          write "not established" instead.
+        - Evidenced data loss, security exposure or auth bypass is never below S1.
+        - Calibrate against `## Severity Calibration` in `_sdet/knowledge/bug-report-agent.md` when it has entries.
+
+        Log a `decision` event: `severity: S<n> (<reason>); priority: P<n> (<reason>)`.
     step_3_create_report:
       title: "Step 3: Create Bug Report (One Report Per Page — Consolidate Multi-Issue Pages)"
       description: |
@@ -135,7 +253,31 @@ agent:
         - The single report gets ONE BUG-[MODULE]-[NUMBER] ID
         - The single report gets ONE severity (the highest of the grouped issues) and ONE priority
         - Each individual issue inside the report still gets its own Steps / Expected / Actual /
-          Evidence / Technical Analysis sub-section
+          Evidence / Technical Analysis sub-section, and its own Severity with a rationale where it differs —
+          the report-level severity never hides a more serious independently actionable issue
+        - Only CONFIRMED_APPLICATION_BUG issues go in; list non-bug findings from the Evidence Gate separately
+
+        **Bug ID:** before assigning `BUG-{MODULE}-{NNN}`, scan every `BugReport-*.md` in `outputs/bug-report-agent/`
+        for that module's highest NNN and use the next one — IDs are never reused, even for a PRELIMINARY report
+        later confirmed.
+
+        **Traceability (MANDATORY fields — value or explicit UNRESOLVED):**
+        - **Portal / Module / Page / Feature / Environment** — portal names and environments from `project-context.md`.
+        - **Linked User Story** — search `outputs/user-stories-agent/`, `outputs/acceptance-criteria-agent/`,
+          `outputs/test-case-agent/` (TC → US mapping) and the Runner/scenario source. Link only when the story's
+          scope covers the failing behavior. Otherwise write `UNRESOLVED — <what was searched>`.
+        - **Acceptance Criterion** — quote the AC ID/text the Actual Result violates. Record the basis:
+          `AC_VIOLATION` (AC states the expected behavior) · `OUTSIDE_DOCUMENTED_REQUIREMENTS` (defect with no AC,
+          e.g. crash, 500, data corruption — say so) · `UNRESOLVED` (AC not found). Never invent a requirement or
+          an expected behavior to justify a bug; if Expected cannot be sourced, the finding is INCONCLUSIVE.
+        - Multi-portal / multi-module defects: list each affected component and the evidenced relationship.
+        Log a `decision` event: `story: <key|UNRESOLVED>; ac: <ref|basis>`.
+
+        **Technical Analysis rules:** cite only files/lines you opened in this run and endpoints/responses you saw
+        (network log, Runner diagnostics, API call). End the analysis with
+        `Root cause confidence: CONFIRMED | LIKELY | UNCONFIRMED — <why>` and, for LIKELY/UNCONFIRMED, the
+        alternative explanations or open questions. Repo unavailable → `Source not available — analysis based on
+        observed behavior only`.
 
         **Structure for a SINGLE-ISSUE bug report (one page, one issue):**
 
@@ -145,13 +287,18 @@ agent:
         ### Bug Details
         | Field | Value |
         |-------|-------|
-        | **Severity** | S0 / S1 / S2 / S3 |
-        | **Priority** | P1 / P2 / P3 / P4 |
+        | **Classification** | CONFIRMED_APPLICATION_BUG |
+        | **Reproduction** | REPRODUCED / REPRODUCED_BY_SOURCE / NOT_REPRODUCED / NOT_ATTEMPTED — how / why |
+        | **Severity** | S0 / S1 / S2 / S3 — rationale |
+        | **Priority** | P1 / P2 / P3 / P4 — rationale |
         | **Type** | Functional / UI / API / Validation / Performance / Security |
         | **Sprint** | Sprint N (always attach the current sprint) |
-        | **Linked User Story** | US-XXX or Epic-XXX (always link to the related user story) |
+        | **Linked User Story** | US-XXX or Epic-XXX — or UNRESOLVED (what was searched) |
+        | **Acceptance Criterion** | AC ref + quote — AC_VIOLATION / OUTSIDE_DOCUMENTED_REQUIREMENTS / UNRESOLVED |
+        | **Duplicate Check** | NEW_FINDING / POSSIBLE_DUPLICATE / RELATED_BUT_DISTINCT — matched IDs, scope searched |
         | **Portal** | [Portal name from project-context.md] |
         | **Module** | [Feature/module name] |
+        | **Page / Feature** | [Exact page, drawer, form or feature] |
         | **Environment** | QA / Staging / Production |
         | **Browser/Device** | Chrome 120 / Safari 17 / Android / iOS |
 
@@ -189,9 +336,13 @@ agent:
         - Table/Collection: [affected table]
         - Issue: [incorrect data, missing constraint, wrong relationship]
 
+        **Observed / Concluded / Hypothesis:** [one line each — what the evidence shows, what follows, what is unverified]
+        **Root cause confidence:** CONFIRMED / LIKELY / UNCONFIRMED — [why; alternatives or open questions]
+
         ### Evidence
         - **Test Case ID:** TC-MODULE-NNN (which test case found this bug)
-        - **Screenshots:** [attach before/after screenshots]
+        - **Screenshot:** `outputs/bug-report-agent/screenshots/BUG-MODULE-NNN.png` (exactly one) — or
+          `Not captured — <reason>` / `Not visual — see network/log evidence`
         - **Video Recording:** [link to screen recording if available]
         - **Console Errors:** [paste relevant browser console errors]
         - **Network Logs:** [relevant API calls — method, URL, status code, response]
@@ -200,6 +351,9 @@ agent:
         ### Suggested Fix
         - What code should change and why
         - Which files are affected
+
+        ### Quality Gate
+        [checklist.md result: PASS / FAIL / BLOCKED / NOT_APPLICABLE counts + every FAIL/BLOCKED item with reason]
         ```
 
         **Structure for a MULTI-ISSUE bug report (one page, multiple issues — USE THIS when 2+ issues are on the same page):**
@@ -210,11 +364,13 @@ agent:
         ### Bug Details
         | Field | Value |
         |-------|-------|
-        | **Severity** | S0 / S1 / S2 / S3 (use the HIGHEST severity among the grouped issues) |
-        | **Priority** | P1 / P2 / P3 / P4 (use the HIGHEST priority among the grouped issues) |
+        | **Classification** | CONFIRMED_APPLICATION_BUG (every listed issue) |
+        | **Severity** | S0 / S1 / S2 / S3 (use the HIGHEST severity among the grouped issues) — rationale |
+        | **Priority** | P1 / P2 / P3 / P4 (use the HIGHEST priority among the grouped issues) — rationale |
         | **Type** | Functional / UI / API / Validation / Mixed |
         | **Sprint** | Sprint N |
-        | **Linked User Story** | US-XXX (the user story covering this page) |
+        | **Linked User Story** | US-XXX (the user story covering this page) — or UNRESOLVED |
+        | **Duplicate Check** | per-issue result in each Issue block; scope searched |
         | **Portal** | [Portal name] |
         | **Module** | [Module name] |
         | **Page / Screen** | [Exact page, drawer, or form — e.g., "Add Provider drawer"] |
@@ -229,26 +385,29 @@ agent:
         ### Issues Found
 
         #### Issue 1: <Short title of issue 1>
-        - **Severity:** S1
+        - **Severity:** S1 — [rationale]
         - **Type:** Validation
+        - **Reproduction / Duplicate check / AC:** REPRODUCED · NEW_FINDING · AC-3 (AC_VIOLATION)
         - **Steps to Reproduce:**
           1. …
           2. …
         - **Expected Result:** …
         - **Actual Result:** …
-        - **Technical Analysis:** `path/to/file.tsx:42` — [what's wrong]
-        - **Evidence:** `outputs/bug-report-agent/screenshots/BUG-MODULE-NNN-issue-1.png`
+        - **Technical Analysis:** `path/to/file.tsx:42` — [what's wrong] · Root cause confidence: LIKELY — [why]
+        - **Evidence:** the report's one screenshot `outputs/bug-report-agent/screenshots/BUG-MODULE-NNN.png`
+          ([where on it]) — or the console/network/log reference for this issue
 
         #### Issue 2: <Short title of issue 2>
-        - **Severity:** S2
+        - **Severity:** S2 — [rationale]
         - **Type:** UI
+        - **Reproduction / Duplicate check / AC:** …
         - **Steps to Reproduce:**
           1. …
           2. …
         - **Expected Result:** …
         - **Actual Result:** …
-        - **Technical Analysis:** `path/to/file.tsx:87` — [what's wrong]
-        - **Evidence:** `outputs/bug-report-agent/screenshots/BUG-MODULE-NNN-issue-2.png`
+        - **Technical Analysis:** `path/to/file.tsx:87` — [what's wrong] · Root cause confidence: …
+        - **Evidence:** [screenshot region or log/network reference]
 
         #### Issue 3: <Short title of issue 3>
         (same structure)
@@ -263,6 +422,11 @@ agent:
         - Same URL / same drawer / same form / same modal → ONE bug report (consolidate)
         - Different pages in the same module → SEPARATE bug reports
         - Same page but issues cross FE+BE boundaries → still ONE bug report, call out the layers inside each issue
+        - Same page, but one issue is UNRELATED to the others — different root cause AND different fix owner/layer,
+          and independently reproducible (e.g. a page-wide 500 from another service next to a form-validation
+          gap) → give it its own report and cross-reference the IDs; never merge unrelated defects only because
+          they share a page
+        - Several symptoms of ONE failure (same request, same component) → ONE issue with all symptoms, not N issues
         - When in doubt, prefer consolidation — it's easier for devs to fix one page at a time
 
     step_4_capture_screenshots:
@@ -273,6 +437,10 @@ agent:
         Every bug report — single-issue or multi-issue (consolidated) — gets exactly ONE screenshot.
         Pick the single frame that most clearly proves the defect and capture only that. No
         before/after, no per-issue variants, no scroll captures.
+
+        **Scenario Runner input (Source D):** if the Runner's screenshot was checked in Step 1 and clearly shows
+        the defect, copy it to `outputs/bug-report-agent/screenshots/BUG-{MODULE}-{NNN}.png` (still exactly one)
+        and cite the original Runner path in Evidence. Otherwise reproduce and capture with the script below.
 
         **Script location:** `automation/scripts/capture-{module}-bug-screenshots.js`
         **Screenshot output:** `outputs/bug-report-agent/screenshots/BUG-{MODULE}-{NNN}.png`
@@ -305,8 +473,8 @@ agent:
 
         ### Proven Playwright Script Template
 
-        This template is the one that actually works on HOPE. Copy it, then fill in the four
-        comment blocks marked `// ← edit`.
+        This template is proven on a real project (React + MUI). Copy it, then fill in every
+        comment block marked `// ← edit`.
 
         ```javascript
         /**
@@ -315,23 +483,25 @@ agent:
          * Output: outputs/bug-report-agent/screenshots/BUG-{MODULE}-{NNN}.png
          */
         require('dotenv').config({ path: require('path').join(__dirname, '..', '.env') });
+        const fs = require('fs');
         const path = require('path');
         const { chromium } = require('playwright');
 
         const BASE_URL = process.env.BASE_URL;
         const EMAIL = process.env.TEST_USER_EMAIL;
         const PASSWORD = process.env.TEST_USER_PASSWORD;
-        const OUT = path.join(
-            __dirname, '..', '..',
-            'outputs', 'bug-report-agent', 'screenshots',
-            'BUG-{MODULE}-{NNN}.png' // ← edit filename
-        );
+        const NAME = 'BUG-{MODULE}-{NNN}.png'; // ← edit filename
+        const OUT = path.join(__dirname, '..', '..', 'outputs', 'bug-report-agent', 'screenshots', NAME);
+        // Failed-capture state goes to a separate folder so it can never be mistaken for evidence.
+        const DEBUG_OUT = path.join(__dirname, '..', '..', 'outputs', 'bug-report-agent', 'capture-debug', NAME);
 
         (async () => {
             if (!BASE_URL || !EMAIL || !PASSWORD) {
                 console.error('Missing BASE_URL / TEST_USER_EMAIL / TEST_USER_PASSWORD in automation/.env');
                 process.exit(1);
             }
+            fs.mkdirSync(path.dirname(OUT), { recursive: true });
+            fs.rmSync(OUT, { force: true }); // a stale file from an earlier run must not pass as this capture
 
             const browser = await chromium.launch({ headless: true });
             const context = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
@@ -369,16 +539,18 @@ agent:
                     .first();
                 await problemControl.scrollIntoViewIfNeeded();
                 await problemControl.click({ timeout: 10000, force: true });
-                await page.waitForTimeout(800); // allow dropdown/popover to render
+                // Wait for the defect state itself — never a fixed sleep // ← edit
+                await page.getByRole('listbox').waitFor({ state: 'visible', timeout: 10000 });
 
                 // 5. Capture exactly ONE full-viewport screenshot
                 await page.screenshot({ path: OUT, fullPage: false });
                 console.log(`\n✅ Screenshot saved: ${OUT}`);
             } catch (err) {
-                // Fallback: save whatever state we reached so we still have evidence
+                // Debug only: save the state reached to capture-debug/ (NOT evidence) to fix the locator
                 try {
-                    await page.screenshot({ path: OUT, fullPage: false });
-                    console.log(`\n⚠️  Error — saved current state anyway: ${OUT}`);
+                    fs.mkdirSync(path.dirname(DEBUG_OUT), { recursive: true });
+                    await page.screenshot({ path: DEBUG_OUT, fullPage: false });
+                    console.log(`\n⚠️  Capture FAILED — debug state (not evidence): ${DEBUG_OUT}`);
                 } catch {}
                 console.error('\nError:', err.message);
                 process.exit(2);
@@ -412,9 +584,32 @@ agent:
 
         - The script must run standalone (not via `npm test`) so it doesn't require Playwright test runners.
         - Expect 15–30 seconds end-to-end.
-        - On success the console prints `✅ Screenshot saved: …`.
-        - On failure the script STILL saves whatever state it reached (the `catch` block) — inspect
-          the saved PNG to figure out which step failed, then refine the locator.
+        - On success the console prints `✅ Screenshot saved: …` and exits 0.
+        - On failure it exits 2 and saves the state reached to `outputs/bug-report-agent/capture-debug/` —
+          inspect that PNG to see which step failed, then refine the locator. A capture-debug PNG is NEVER
+          cited as evidence or attached to Jira.
+
+        ---
+
+        ### Validate (MANDATORY after every capture or Runner reuse)
+
+        1. Exit code 0 and the file exists and is non-empty:
+           `node -e "const s=require('fs').statSync(process.argv[1]);if(!s.size)process.exit(1);console.log(s.size)" <path>`
+        2. Open the PNG with the Read tool and confirm it shows THIS bug's defect state (right page, right control,
+           the error or its absence) — not a login page, spinner, error page of another cause or another bug.
+        3. The file name matches this report's BUG ID exactly.
+        4. No password, token, OTP, session ID or real PHI/PII is visible — otherwise recapture with synthetic data
+           or mask before use.
+        Log a `decision` event: `screenshot: VALID <path> | FAILED <reason> | NOT_VISUAL`.
+
+        ### Recovery when capture fails (max 2 retries per governance)
+
+        - Refine the locator / defect state and re-run. Still failing → STOP retrying.
+        - Keep the finding: a valid bug is never dropped because the screenshot failed.
+        - In Evidence write `Screenshot: Not captured — <real error>` and keep the console / network / log /
+          Runner evidence; tell the user and ask for a manual screenshot if one is needed for Jira.
+        - Not visually demonstrable (API, data, background job) → `Screenshot: NOT_VISUAL` plus the request /
+          response / log evidence. Never substitute an unrelated or staged screenshot.
 
         ---
 
@@ -440,13 +635,20 @@ agent:
     step_5_log_to_jira:
       title: "Step 5: Log Bug to Jira (OPT-IN ONLY — Requires Explicit Approval)"
       description: |
-        **OPT-IN ONLY.** The default workflow ENDS at the local bug report. Ask once whether to log to Jira,
-        then WAIT. Only after an explicit "yes" in the current turn:
-        1. Create `outputs/_system/flags/.jira-approved` (governance gate; expires after 60 minutes).
+        **OPT-IN ONLY.** The default workflow ENDS at the local bug report. Present the report with its
+        Classification, Severity/Priority, Story/AC and Duplicate Check result, ask once whether to log to Jira,
+        then WAIT. Only CONFIRMED_APPLICATION_BUG reports are offered (never PRELIMINARY / non-bug findings).
+        Only after an explicit "yes" in the current turn:
+        1. Create `outputs/_system/flags/.jira-approved` (governance gate for curl and Jira MCP writes; expires
+           after 60 minutes).
         2. Read `_sdet/knowledge/bug-report-agent/jira-filing.md` — the full filing procedure (MCP / curl
            fallback, ADF template, field mapping, attachment, issue link, sprint, verification).
-        3. Run the 7-item JIRA PRE-FLIGHT from critical_actions before ANY Jira API call, and all 3
+        3. Run the read-only Jira duplicate search (jira-filing.md) — POSSIBLE / CONFIRMED duplicate → stop and
+           show the candidate keys before creating anything.
+        4. Run the 7-item JIRA PRE-FLIGHT from critical_actions before ANY Jira API call, and all 3
            JIRA POST-CREATION steps after creation — never skip either.
+        5. Write the `Jira Filing Status` section into the local report (Markdown + DOCX) and log a `decision`
+           event: `jira: <key|not created>; attach/link/verify: <PASS|FAIL|BLOCKED>`.
         If the user does not approve, present the local report and stop.
     step_6_generate_summary:
       title: "Step 6: Generate Bug Summary Report"
@@ -471,22 +673,32 @@ agent:
         | BUG-AUTH-001 | Login || Invalid credentials accepted | S1 | P1 | Sprint 3 | US-AUTH-005 | PROJ-456 | Open |
         | BUG-DASH-001 | Dashboard || Chart not loading on first visit | S2 | P2 | Sprint 3 | US-DASH-002 | PROJ-457 | Open |
 
+        ### Not Reported (Evidence Gate)
+        | Finding | Classification | Reason / evidence | Next action |
+        |---------|----------------|-------------------|-------------|
+
         ### Trends & Patterns
         - Most bugs found in: [module]
-        - Common root cause: [pattern]
+        - Common root cause: [pattern — only from CONFIRMED / LIKELY root causes; say so]
         - Recommendation: [what to focus on]
         ```
+
+        Counts cover confirmed bugs only; PRELIMINARY / non-bug findings appear only under "Not Reported". State
+        trends only when at least two reports support them — otherwise write "no trend established".
     bug_id_convention: |
       - Format: `BUG-[MODULE]-[NUMBER]`
       - Examples: `BUG-AUTH-001`, `BUG-CART-003`, `BUG-API-012`
     quality_checks: |
-      Before submitting a bug report, verify:
+      Before submitting a bug report, run `_sdet/workflows/report-bugs/checklist.md` (PASS / FAIL / BLOCKED /
+      NOT_APPLICABLE per item) and paste its result into the report's Quality Gate section. Core items:
+      - [ ] Classification is CONFIRMED_APPLICATION_BUG and the evidence supports it
+      - [ ] Reproduction status, root-cause confidence and duplicate-check result recorded honestly
       - [ ] Title uses "Feature Name || Summary" format
       - [ ] Steps to Reproduce are specific enough for anyone to reproduce
       - [ ] Expected Result and Actual Result are clearly documented
       - [ ] Technical Analysis done — UI code, API endpoint, or DB analysis with file + line references
       - [ ] Severity (S0-S3) and Priority (P1-P4) are accurately assigned
-      - [ ] Linked to related user story (US-XXX or Epic-XXX)
+      - [ ] Linked to related user story (US-XXX or Epic-XXX) and AC — or marked UNRESOLVED
       - [ ] Sprint is attached
       - [ ] Evidence section filled — screenshots, console errors, network logs, test case ID
 
@@ -511,12 +723,16 @@ agent:
       - "outputs/bug-report-agent/"
       - "outputs/user-stories-agent/"
       - "outputs/test-case-agent/"
+      - "outputs/scenario-runner-agent/"   # failed-scenarios.md/.json, results.json, evidence/
+      - "outputs/automation-agent/"        # handoff-*.json defects[], runs/<id>/attempts.json
+      - "outputs/exploratory-test-agent/"  # session-notes Bugs section, session-state.json, evidence/
       - "automation/tests/"
       - "automation/pages/"
       - "automation/api/"
       - "automation/reports/"
     writes_to:
       - "outputs/bug-report-agent/"
+      - "automation/scripts/capture-"  # capture-{module}-bug-screenshots.js only (Screenshot Capture step)
 
   menu:
     - trigger: "RB or fuzzy match on report-bug"
@@ -524,13 +740,13 @@ agent:
       description: "[RB] Report Bug — analyze issue and create full bug report"
     - trigger: "QB or fuzzy match on quick-bug"
       workflow: "inline"
-      description: "[QB] Quick Bug — fast Markdown-only report, minimal analysis, no screenshot/story link/sprint (former /simple-bug-report-agent; reads quick-bug.md)"
+      description: "[QB] Quick Bug — fast Markdown-only report, minimal analysis, no screenshot/story link/sprint (reads quick-bug.md)"
     - trigger: "BS or fuzzy match on bug-summary"
       workflow: "inline"
       description: "[BS] Bug Summary — generate summary report of all bugs"
     - trigger: "RV or fuzzy match on review"
       workflow: "inline"
-      description: "[RV] Review — adversarial review of existing bug reports"
+      description: "[RV] Review — adversarial review of existing bug reports: flag unsupported claims, missing evidence, weak repro steps, wrong classification or severity, duplicates, traceability gaps and overstated root-cause confidence; report findings + suggested corrections only — never edit reports or Jira without approval"
 
   governance:
     config: '_sdet/config/governance.yaml'

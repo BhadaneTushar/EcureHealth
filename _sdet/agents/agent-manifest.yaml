@@ -4,7 +4,7 @@
 manifest:
   version: "4.1.0"
   module: "sdet"
-  total_agents: 68
+  total_agents: 67
 
 agents:
   # === ORCHESTRATION (coordinator — runs the agents below one approved step at a time) ===
@@ -81,7 +81,7 @@ agents:
     file: "_sdet/agents/test-scenario-agent.yaml"
     command: "/test-scenario-agent"
     type: "test-design"
-    description: "Creates high-level test scenarios with risk-based prioritization and traceability"
+    description: "Unified scenario generation + test design — generates every applicable scenario (incl. API, security, cross-portal shared data), applies formal techniques (EP, BVA, DT, ST, PW, ...), evaluates coverage per dimension, removes duplicates, and runs a final coverage audit"
 
   - id: "test-case-agent"
     name: "Scriptor"
@@ -185,7 +185,7 @@ agents:
     file: "_sdet/agents/release-note-agent.yaml"
     command: "/release-note-agent"
     type: "reporting-documentation"
-    description: "Generates milestone-based release notes as Markdown + Word (.docx) from project context and Jira bug data"
+    description: "Generates milestone-based release notes as a verified Google Doc + Markdown backup from project context and Jira Bug Tracker data"
 
   # === TEST DESIGN AGENTS (v4.0) ===
   - id: "test-plan-agent"
@@ -233,15 +233,6 @@ agents:
     type: "test-design"
     description: "Designs and generates test data — synthesis strategies, PII/PHI masking, integrity-preserving generation, and reusable fixtures"
 
-  - id: "test-design-agent"
-    name: "Designer"
-    icon: "🎨"
-    title: "Senior Test Design Techniques Specialist"
-    file: "_sdet/agents/test-design-agent.yaml"
-    command: "/test-design-agent"
-    type: "test-design"
-    description: "Applies formal black-box/white-box test design techniques (EP, BVA, decision table, state transition, pairwise, error guessing) and optimizes coverage"
-
   - id: "exploratory-test-agent"
     name: "Explorer"
     icon: "🔦"
@@ -268,7 +259,7 @@ agents:
     file: "_sdet/agents/requirements-agent.yaml"
     command: "/requirements-agent"
     type: "requirements-engineering"
-    description: "Elicits and refines raw stakeholder inputs into clear, testable, unambiguous requirements with MoSCoW prioritization and an open-questions log"
+    description: "Analyzes discovery MOMs and client-shared documents together into atomic, testable, source-traced requirements with conflict detection, MoSCoW prioritization and an assumptions/open-questions log"
 
   - id: "traceability-agent"
     name: "Weaver"
@@ -665,7 +656,7 @@ categories:
     description: "Requirements elicitation, discovery, analysis, traceability, and risk"
   test-design:
     icon: "🧪"
-    agents: ["test-plan-agent", "test-scenario-agent", "test-case-agent", "workflow-agent", "test-strategy-agent", "test-estimation-agent", "environment-agent", "test-data-agent", "test-design-agent", "exploratory-test-agent", "negative-test-agent"]
+    agents: ["test-plan-agent", "test-scenario-agent", "test-case-agent", "workflow-agent", "test-strategy-agent", "test-estimation-agent", "environment-agent", "test-data-agent", "exploratory-test-agent", "negative-test-agent"]
     description: "Test planning, strategy, estimation, data/environment, and formal test design techniques"
   test-automation:
     icon: "🤖"

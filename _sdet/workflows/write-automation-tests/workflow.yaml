@@ -50,11 +50,18 @@ workflow:
         - "{feature-name}.spec.js"
     - path: "outputs/automation-agent/"
       files:
+        - "framework-baseline.json"
+        - "validation-gate-B-{date}.json"
+        - "check-{date}.json"
+        - "runs/{run-id}/attempts.json"
         - "automation-coverage-report.md"
-        - "test-execution-summary.md"
+        - "regression-suites.md"
+        - "session-summary.md"
+        - "handoff-{module}-{date}.json"
 
   handoff:
     suggest:
       - workflow: "report-bugs"
         agent: "bug-report-agent"
-        message: "Test execution complete. Recommend activating Catcher (Bug Reporter) to create structured bug reports for any failing tests or discovered issues."
+        when: "the handoff lists defects[] (confirmed APPLICATION_DEFECT with evidence)"
+        message: "Confirmed application defect(s) in outputs/automation-agent/handoff-{module}-{date}.json. Recommend activating Catcher (Bug Reporter) with that handoff — filing in Jira needs your explicit approval. Automation, environment, data and flaky failures are not bug candidates."

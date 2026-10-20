@@ -102,7 +102,7 @@
     step_a_record:
       title: "Mode A: Record + Convert + Handoff"
       description: |
-        A2: Prompt for base URL (HOPE staff/Admin-Provider workflow, e.g. http://qa.hopenotes.soteriasolution.com). Ask if the user has an existing CSV. Ask for recording credentials (NOT stored).
+        A2: Prompt for base URL (default: the QA BASE_URL from project-context.md / `.env` — never a production URL). Ask if the user has an existing CSV. Ask for recording credentials (NOT stored).
         A3: `node performance/scripts/record-har.js --url "<BASE_URL>"` — wait for the `HAR_PATH=...` line.
         A4: `node performance/scripts/har-to-jmx.js --har "<HAR_PATH>" --base-url "<BASE_URL>" [--user-csv "<path>"]`
         A5: Read handoff JSON; confirm jmxParseVerified; surface manual-review items (esp. Keycloak login form fields). Announce **CHECKPOINT A5 COMPLETE** — JMX ready at <path>.

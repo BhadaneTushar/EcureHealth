@@ -20,7 +20,7 @@ Human usage guide: `docs/qa-orchestrator.md`.
 | --- | --- |
 | `$Q activate` | Governance activation + resume summary. First call of every session |
 | `$Q intents` / `$Q scan` / `$Q status` | Read-only views |
-| `$Q registry --agent <id\|/alias\|Persona>` | Resolve an agent; shows modes, writes_to, prerequisites |
+| `$Q registry --agent <id\|Persona>` | Resolve an agent; shows modes, writes_to, prerequisites |
 | `$Q init --objective "…" --intent <intent> [--project P] [--new]` | Start a workflow (`--new` archives an unfinished one) |
 | `$Q recommend [--rerun <entry\|agent>]` | Next step (read-only) |
 | `$Q check --agent X [--mechanism subagent]` | Prerequisites for a user-chosen agent |
@@ -107,7 +107,7 @@ so the Skill tool cannot start them. A slash command simply injects the wrapper 
 `$ARGUMENTS` filled in — the orchestrator reproduces that exactly:
 
 1. `start --proposal <id>` → note `execution.id`, `wrapper`, `mode`, `scope`.
-2. Read `wrapper`. Replace `$ARGUMENTS` with `[<mode>] <scope>` (just `<scope>` for alias wrappers — they fix the mode).
+2. Read `wrapper`. Replace `$ARGUMENTS` with `[<mode>] <scope>`.
 3. Announce one line: `▶ Running <agent-id> (execution <id>) — orchestrator paused`.
 4. Follow the wrapper's instructions as that agent, including its governance activation (its id
    replaces the orchestrator's in `.active-agent`, so its own `writes_to` boundary is enforced),

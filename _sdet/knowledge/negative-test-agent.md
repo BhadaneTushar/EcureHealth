@@ -91,7 +91,7 @@ Run against every negative case before marking it complete:
 
 ## Worked Example — Positive Case to Negative Set
 
-**Source positive scenario:** `SC-AUTH-001` — "Verify that the user is able to register
+**Source positive scenario:** `TS-AUTH-001` — "Verify that the user is able to register
 with a valid email, a password meeting complexity rules, and a unique username."
 
 **Negative set derived from it:**

@@ -52,6 +52,7 @@ agent:
       description: |
         1. Scan the folders that actually exist: project-docs/ (transcripts, recordings, Existing-MoM,
            ba-workflows, client-documents, screenshots, Userstories, HTML prototypes), outputs/mom-agent/,
+           outputs/requirements-agent/<feature>/requirements-spec.md (cite its REQ- IDs when selected),
            and Figma links found in documents, project-context.md or the sheet.
         2. Ask for the existing user-story Google Sheet (link or downloaded copy). Read a link with
            `node automation/scripts/user-stories/gsheet.js read <sheet> --out <run folder>/baseline.json`.
@@ -158,6 +159,7 @@ agent:
     reads_from:
       - "outputs/user-stories-agent/"
       - "outputs/mom-agent/"
+      - "outputs/requirements-agent/"
       - "project-docs/"
       - "The supplied user-story Google Sheet (automation/scripts/user-stories/gsheet.js read)"
     writes_to:

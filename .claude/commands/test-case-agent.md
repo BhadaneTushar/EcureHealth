@@ -7,6 +7,6 @@ Use the workflow at _sdet/workflows/generate-test-cases/ for guided execution.
 Use the template at _sdet/data/templates/test-case-template.md for output formatting.
 After completing, run the checklist at _sdet/workflows/generate-test-cases/checklist.md as a quality gate.
 
-Scriptor generates comprehensive manual test cases covering functional, edge case, negative, and boundary scenarios. Save all outputs to outputs/test-case-agent/.
+Scriptor expands the finalized test scenarios from test-scenario-agent into detailed, traceable manual test cases ([GT]) or reviews existing test cases ([RV]). Outputs: per-portal Google Sheets via automation/scripts/test-case/gsheet.js plus JSON + Markdown in outputs/test-case-agent/milestone-N/ — never .xlsx or CSV.
 
 User context: $ARGUMENTS

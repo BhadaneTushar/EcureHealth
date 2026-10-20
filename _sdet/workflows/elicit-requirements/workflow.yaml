@@ -1,0 +1,83 @@
+# Elicit Requirements Workflow
+# Agent: Elicitor (Requirements Agent)
+# Purpose: Analyze discovery-call MOMs and client-shared documents together, derive atomic, testable,
+#          evidence-backed requirements, detect cross-source conflicts, prioritize (MoSCoW), and maintain
+#          assumptions and open-questions logs — the input the User Stories Agent derives stories from
+
+workflow:
+  metadata:
+    id: "elicit-requirements"
+    name: "Elicit Requirements"
+    trigger: "elicit requirements, requirements specification, refine requirements, open questions, requirement conflicts"
+    agent: "requirements-agent"
+
+  config:
+    loads:
+      - "{project-root}/project-context.md"
+    scale_aware: true
+
+  position:
+    upstream: "Discovery call → mom-agent (MOM) + client-shared documents in project-docs/"
+    this_step: "Requirements elicitation and validation"
+    downstream: "Stakeholder confirmation → user-stories-agent → acceptance-criteria-agent → test-scenario-agent"
+
+  modes:
+    - id: "FE"
+      name: "Full Elicitation"
+      steps: "1-9"
+    - id: "RR"
+      name: "Refine Requirements"
+      steps: "1 (existing spec + its cited sources), 3 (only to re-derive changed meaning), 4-9"
+    - id: "OQ"
+      name: "Open Questions Review"
+      steps: "1 (existing spec + clarification evidence), 7, 8 (open-questions-log.md; spec statuses only when an answer is evidenced), 9"
+
+  inputs:
+    - name: "feature_scope"
+      description: "Feature / module / epic being elicited, and its portal(s) from project-context.md"
+      required: true
+    - name: "discovery_evidence"
+      description: "outputs/mom-agent/ MOMs and project-docs/ transcripts, Existing-MoM, recordings (with transcript)"
+      required: false
+    - name: "client_documents"
+      description: "project-docs/client-documents/, ba-workflows/, screenshots/, Userstories/, and any file or link the user supplies (specs, process docs, spreadsheets, designs, emails)"
+      required: false
+    - name: "existing_spec"
+      description: "outputs/requirements-agent/<feature>/requirements-spec.md + open-questions-log.md (required for RR and OQ)"
+      required: false
+    - name: "downstream_artifacts"
+      description: "outputs/user-stories-agent/, outputs/acceptance-criteria-agent/ — reconciliation only (RR/OQ), never a first-pass prerequisite"
+      required: false
+  input_rule: "At least one of discovery_evidence or client_documents must be readable. Neither → stop and ask; never elicit from nothing."
+
+  tools:
+    - "Read — .md, .txt, .vtt, .srt, .csv, .json, PDF (pages), images/screenshots"
+    - "python automation/scripts/mom/docx-text.py <file.docx> — .docx text (standard library only)"
+    - "node automation/scripts/requirements/rsheet.js read <sheet URL> --out <file> — any Google Sheet as a source (read only)"
+    - "node automation/scripts/requirements/rsheet.js tables|create|sync — mirror the .md registers to a Google Sheet (approval-gated, dry run first, verified)"
+    - "Figma MCP — design frames, when connected and the link is accessible"
+
+  instructions: "instructions.md"
+  checklist: "checklist.md"
+
+  outputs:
+    - path: "outputs/requirements-agent/<feature>/"
+      files:
+        - "requirements-spec.md — CANONICAL specification: scope, source register, requirements (REQ-MODULE-NNN IDs with source locators), quality review, MoSCoW, INVEST, conflicts, assumptions summary, limitations, next step"
+        - "open-questions-log.md — CANONICAL log: assumptions log + open-questions log (every Blocked requirement has a row)"
+    - path: "Google Sheet (new or the supplied one) — optional, after explicit approval"
+      files:
+        - "One tab per register (Requirements, Sources, Quality Review, MoSCoW, INVEST, Conflicts, Assumptions, Open Questions, ID Map, Change Log); changed cells edited in place, new IDs appended, nothing deleted; verified by re-read"
+  compatibility:
+    srs_agent: "srs-agent reads outputs/requirements-agent/<feature>/requirements-spec.md + open-questions-log.md directly (its one allowed outputs/ input) and cites REQ- IDs in each FR/NFR Source — no copy step."
+    user_stories_agent: "user-stories-agent lists outputs/requirements-agent/<feature>/requirements-spec.md as a selectable source and cites its REQ- IDs in Source Reference."
+    legacy_ids: "Specs written before this workflow used REQ-NNN IDs; RR mode maps them to REQ-MODULE-NNN IDs in the spec's ID Map instead of silently renumbering."
+
+  handoff:
+    suggest:
+      - workflow: "generate-user-stories"
+        agent: "user-stories-agent"
+        message: "Requirements are confirmed or ready for story derivation. Recommend activating Narrator (User Stories Agent) with outputs/requirements-agent/<feature>/requirements-spec.md selected as a source."
+      - workflow: "generate-srs"
+        agent: "srs-agent"
+        message: "Optional: to fold these requirements into an IEEE 830 SRS, run Specifier (SRS Agent); it reads requirements-spec.md and open-questions-log.md from outputs/requirements-agent/<feature>/ directly."

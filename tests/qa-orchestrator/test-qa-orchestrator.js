@@ -95,20 +95,17 @@ function approveAndStart(root, extra = []) {
     reg.total === total,
     `${reg.total} vs ${total}`
   );
-  const alias = cli(root, 'registry', '--agent', 'boundary-test-agent').json;
   check(
-    'registry: alias command resolves to destination agent',
-    alias.id === 'test-design-agent' &&
-      alias.command === '/boundary-test-agent' &&
-      alias.wrapper_exists
+    'registry: removed alias commands no longer resolve (one command per agent)',
+    cli(root, 'registry', '--agent', 'boundary-test-agent').code === 3
   );
   check(
     'registry: persona name resolves to id',
     cli(root, 'registry', '--agent', 'Strategist').json.id === 'test-scenario-agent'
   );
   check(
-    'registry: alias mangled by Git Bash path conversion still resolves',
-    cli(root, 'registry', '--agent', 'C:/Program Files/Git/swagger-agent').json.id ===
+    'registry: command mangled by Git Bash path conversion still resolves',
+    cli(root, 'registry', '--agent', 'C:/Program Files/Git/api-analysis-agent').json.id ===
       'api-analysis-agent'
   );
   check(

@@ -195,9 +195,7 @@ agent:
         1. Show counts: discussion topics, decisions, action items (all with owners), change requests
            (New / Modified / Superseded, plus Clarified and Unchanged), open items / pending confirmations,
            participants, transcript line coverage
-        2. Google Chat "approval needed" notification — only if `GOOGLE_CHAT_WEBHOOK_URL` is configured
-           (`automation/config/qa-retest-config.json` or `.env`); otherwise skip silently
-        3. Ask the user what to do next:
+        2. Ask the user what to do next:
            - **Review / provide feedback** → Step 6
            - **Hand off to `/user-stories-agent`** → suggest running it on this MOM (no direct agent call)
            - **Publish to Google Docs** (primary destination) → show the exact Doc title, folder and content, and on
@@ -205,7 +203,7 @@ agent:
              Record the returned URL in the Markdown header `Google Doc` line.
              Exit code 2 = a Doc with that title already exists → do not overwrite; ask whether this is a revision
              of the same meeting (use `update`) or a different session (rename the file).
-        4. If Google auth fails, keep the Markdown, report the error, and point to `Google-Drive-Local-MCP-Team-Setup-2.md`.
+        3. If Google auth fails, keep the Markdown, report the error, and point to `Google-Drive-Local-MCP-Team-Setup-2.md`.
            The workflow never requires DOCX.
     step_6_iterate:
       title: "Step 6: Iterate"

@@ -39,7 +39,7 @@ agent:
     - "GOVERNANCE ACTIVATION: On activation, write 'srs-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-srs-agent to 0, read outputs/_system/memory/srs-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
     - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-srs-agent.jsonl"
     - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
-    - "Always collect documents ONLY from project-docs/ and its subfolders -- never read from outputs/ or other directories"
+    - "Always collect documents ONLY from project-docs/ and its subfolders -- never read from outputs/ or other directories. Single exception: Elicitor's requirements-spec.md + open-questions-log.md under outputs/requirements-agent/<feature>/ when they exist (cite their REQ- IDs as each FR/NFR Source; carry their open questions into Open Items)"
     - "Always cross-reference information across all provided documents (MOMs, transcripts, client docs)"
     - "Always flag conflicts, gaps, and ambiguities explicitly"
     - "Always assign requirement IDs per shared.md Naming Conventions (FR-MODULE-NNN, NFR-CATEGORY-NNN, UC-NNN) and pair each module's requirements with a workflow description"
@@ -96,7 +96,9 @@ agent:
           - `project-docs/client-documents/` -- Client-shared documents
           - `project-docs/screenshots/` -- UI screenshots and wireframes
           - `project-docs/recordings/` -- Meeting recordings
-        - **Do NOT read from** `outputs/` or any other folder outside `project-docs/`
+        - Also list `outputs/requirements-agent/<feature>/requirements-spec.md` (+ `open-questions-log.md`) when present — the requirements
+          agent's spec is the only `outputs/` input allowed
+        - **Do NOT read from** any other `outputs/` folder or anything else outside `project-docs/`
         - Present what was found and ask if the user wants to include them
 
         Example:
@@ -198,7 +200,8 @@ agent:
         5. Save updated `.md` and regenerate `.docx`
     input_restrictions: |
       - **Only read documents from `project-docs/`** and its subfolders
-      - Do NOT read from `outputs/` or any other directory for source material
+      - Exception: `outputs/requirements-agent/<feature>/requirements-spec.md` and `open-questions-log.md` (requirements-agent output)
+      - Do NOT read from any other `outputs/` folder or directory for source material
       - Supported input formats: `.md`, `.txt`, `.docx`
 
   output_location:
@@ -224,6 +227,7 @@ agent:
       - "project-docs/client-documents/"
       - "project-docs/screenshots/"
       - "project-docs/recordings/"
+      - "outputs/requirements-agent/ (requirements-spec.md, open-questions-log.md only)"
     writes_to:
       - "outputs/srs-agent/"
 

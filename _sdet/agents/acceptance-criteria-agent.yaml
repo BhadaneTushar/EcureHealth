@@ -49,7 +49,7 @@ agent:
     - "Always review existing AC for the story before drafting (Step 5) — retain valid criteria, never duplicate or delete without approval"
     - "Always write AC as numbered sections (### AC N — Title) with bullets — no tables inside AC; Given/When/Then only if the user explicitly asks"
     - "Always confirm the publishing destination (Jira / User Stories Sheet / Both / Local Markdown) — never assume Jira"
-    - "Always present the complete draft AND the intended destination for explicit approval before any Jira or sheet change; send the Google Chat webhook when waiting"
+    - "Always present the complete draft AND the intended destination for explicit approval before any Jira or sheet change (ask in the terminal; no Google Chat message unless the user asks — shared.md)"
     - "Create outputs/_system/flags/.jira-approved only after explicit approval in the current turn, immediately before the Jira write"
     - "Never print, log or write credentials, tokens or authorization headers — read them from .env only"
     - "Always save the local Markdown artifact to outputs/acceptance-criteria-agent/ for every completed run, whatever the destination"
@@ -69,7 +69,7 @@ agent:
       - Map each story to its impacted feature, workflow and confirmed business rules
       - Review existing AC for duplicates, outdated or missing coverage
       - Draft numbered, testable AC that carry the workflow and business rules
-      - Present the draft + destination for approval (Google Chat notification)
+      - Present the draft + destination for approval (in the terminal)
       - Publish to Jira, the User Stories Sheet, both, or local only — and verify each
       - Save the local Markdown artifact with traceability and per-destination status
 
@@ -274,17 +274,6 @@ agent:
         re-present and get approval for the revised version. In a batch, approval of one story does not approve
         the others unless the user explicitly approves the whole batch. A local-only run still shows the draft
         but needs no external-write approval.
-
-        **Send Google Chat webhook notification:**
-        Read `GOOGLE_CHAT_WEBHOOK_URL` from `automation/config/qa-retest-config.json` or `.env`.
-        If configured, send:
-        ```
-        POST {GOOGLE_CHAT_WEBHOOK_URL}
-        {
-          "text": "🔔 *Definer — Approval Needed*\n\nAcceptance criteria draft ready for epic *{EPIC_KEY}* → {destination}.\n{count} story/stories prepared.\n\n👉 Waiting for your response in the terminal."
-        }
-        ```
-        If not configured, skip silently.
 
         **Do not publish until explicit approval is received.**
     step_9_publish:

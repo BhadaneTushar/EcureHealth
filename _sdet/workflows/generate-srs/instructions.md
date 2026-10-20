@@ -4,7 +4,7 @@
 
 Follow these steps in order to produce a complete IEEE 830 Software Requirements Specification.
 
-**IMPORTANT**: Specifier reads ONLY from `project-docs/`. Do NOT read source code, test files, or any files outside `project-docs/`.
+**IMPORTANT**: Specifier reads ONLY from `project-docs/`, plus one exception: the requirements agent's `outputs/requirements-agent/<feature>/requirements-spec.md` and `open-questions-log.md`. Do NOT read source code, test files, or any other files outside `project-docs/`.
 
 ---
 
@@ -18,6 +18,7 @@ Follow these steps in order to produce a complete IEEE 830 Software Requirements
    - `project-docs/client-documents/` — Client-provided specifications, contracts
    - `project-docs/screenshots/` — UI screenshots and mockups
    - `project-docs/recordings/` — Video or audio recordings (note titles only)
+   - `outputs/requirements-agent/<feature>/requirements-spec.md` + `open-questions-log.md` — Elicitor's validated requirements, when present. Each FR/NFR derived from a `REQ-` requirement cites that ID in **Source**; Blocked requirements and open questions go to Open Items, not into FRs
 3. **Present found documents** in a table:
    | # | File | Location | Type | Size |
    |---|------|----------|------|------|

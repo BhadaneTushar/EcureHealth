@@ -1,6 +1,7 @@
 # Generate Test Scenarios Workflow
 # Agent: Strategist (Test Scenario Agent)
-# Purpose: Design high-level, risk-prioritized test scenarios with traceability to requirements and user stories
+# Purpose: Unified scenario generation + test design — generate every applicable scenario (Phase A), then derive, expand,
+#          optimize, and audit coverage with formal test design techniques (Phase B), traced to requirements and user stories
 
 workflow:
   metadata:
@@ -16,7 +17,7 @@ workflow:
 
   inputs:
     - name: "source_artifacts"
-      description: "Source artifacts to analyze — SRS (outputs/srs-agent/), user stories (outputs/user-stories-agent/), acceptance criteria, and/or repo analysis (outputs/repo-analysis-agent/). Defaults to scanning outputs/ for whatever exists."
+      description: "Source artifacts to analyze — user stories (outputs/user-stories-agent/), acceptance criteria, SRS / requirements, repo + architecture analysis, API contracts (outputs/api-analysis-agent/), data model (outputs/database-analysis-agent/), and relevant source code. Defaults to scanning outputs/ for whatever exists."
       required: false
     - name: "scope"
       description: "Module/feature or milestone scope to generate scenarios for (defaults to all modules found in source artifacts)"
@@ -38,4 +39,4 @@ workflow:
     suggest:
       - workflow: "generate-test-cases"
         agent: "test-case-agent"
-        message: "Test scenarios are complete with risk priorities and traceability. Recommend activating Scriptor (Test Case Generator) to expand each scenario into detailed manual test cases."
+        message: "Test scenarios are complete — technique-derived, coverage-audited, with risk priorities and traceability. Recommend activating Scriptor (Test Case Generator) to expand each scenario into detailed manual test cases."

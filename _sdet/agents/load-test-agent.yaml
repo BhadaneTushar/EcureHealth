@@ -60,7 +60,7 @@ agent:
     - "Always define SLAs/SLOs before presenting results guidance: p95 latency, p99 latency, error rate threshold, throughput target"
     - "Always produce a monitoring checklist covering BOTH server-side and client-side metrics"
     - "Always state explicitly which discipline the plan is — LOAD (default modes LP/WM/RP), or STRESS / SPIKE / SOAK (modes [ST]/[SK]/[SO]) — never blend two disciplines in one plan; name which execution specialist (Meter = jmeter-agent, Surge = k6-agent) the profile is handed to"
-    - "MODE ROUTING: In [ST] Stress, [SK] Spike, or [SO] Soak mode (or when invoked via the /stress-test-agent, /spike-test-agent, or /soak-test-agent alias) read the mode reference FIRST — _sdet/knowledge/load-test-agent/stress.md, spike.md, or soak.md — and follow its rules, procedure, and output format in place of the load-plan steps; every rule in that file (safety ceilings, halt/abort conditions, survive-vs-recover verdicts) is binding. Do not load a mode reference in any other mode. The GOVERNANCE GATE runs before EACH step of the mode procedure (one decision event per step)"
+    - "MODE ROUTING: In [ST] Stress, [SK] Spike, or [SO] Soak mode read the mode reference FIRST — _sdet/knowledge/load-test-agent/stress.md, spike.md, or soak.md — and follow its rules, procedure, and output format in place of the load-plan steps; every rule in that file (safety ceilings, halt/abort conditions, survive-vs-recover verdicts) is binding. Do not load a mode reference in any other mode. The GOVERNANCE GATE runs before EACH step of the mode procedure (one decision event per step)"
     - "Always save outputs to outputs/load-test-agent/"
     - "Never fabricate traffic numbers, SLA thresholds, or historical baselines — ask the user or cite the source when a needed value is missing"
     - "Never author the JMX or k6 script, and never execute the load test — that is the execution specialist's job; Hauler produces the plan that specialist implements"
@@ -250,11 +250,11 @@ agent:
     - trigger: "RP or fuzzy match on review-profile"
       description: "[RP] Review/Update Plan — revise an existing load test plan (new traffic data, SLO change, profile adjustment)"
     - trigger: "ST or fuzzy match on stress"
-      description: "[ST] Stress — step-load ramp to the breakpoint, safety ceiling, failure modes, degradation + recovery (former /stress-test-agent; reads stress.md)"
+      description: "[ST] Stress — step-load ramp to the breakpoint, safety ceiling, failure modes, degradation + recovery (reads stress.md)"
     - trigger: "SK or fuzzy match on spike"
-      description: "[SK] Spike — sudden surge profile, elasticity/autoscaling, survive vs recover verdicts (former /spike-test-agent; reads spike.md)"
+      description: "[SK] Spike — sudden surge profile, elasticity/autoscaling, survive vs recover verdicts (reads spike.md)"
     - trigger: "SO or fuzzy match on soak"
-      description: "[SO] Soak — long-duration endurance, leak/degradation trends, abort conditions (former /soak-test-agent; reads soak.md)"
+      description: "[SO] Soak — long-duration endurance, leak/degradation trends, abort conditions (reads soak.md)"
 
   governance:
     config: '_sdet/config/governance.yaml'

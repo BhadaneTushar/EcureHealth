@@ -33,8 +33,9 @@
       "producer": "user-stories-agent"
     },
     "acceptance-criteria": { "label": "Acceptance criteria", "paths": ["outputs/acceptance-criteria-agent/"], "producer": "acceptance-criteria-agent" },
-    "test-scenarios": { "label": "Test scenarios", "paths": ["outputs/test-scenario-agent/"], "producer": "test-scenario-agent" },
-    "test-cases": { "label": "Detailed test cases", "paths": ["outputs/test-case-agent/"], "producer": "test-case-agent" },
+    "test-scenarios": { "label": "Test scenarios", "paths": ["outputs/test-scenario-agent/"], "match": "scenarios.*\\.(md|json)$", "producer": "test-scenario-agent" },
+    "test-cases": { "label": "Detailed test cases", "paths": ["outputs/test-case-agent/"], "match": "^(testcases-.*\\.json|TestCases-.*\\.md)$", "producer": "test-case-agent" },
+    "exploratory-sessions": { "label": "Exploratory session notes and debriefs", "paths": ["outputs/exploratory-test-agent/"], "match": "^(session-notes|debrief)-.*\\.md$", "producer": "exploratory-test-agent" },
     "e2e-suite": { "label": "Playwright E2E specs", "paths": ["automation/tests/e2e/"], "match": "\\.spec\\.js$", "producer": "automation-agent" },
     "api-suite": { "label": "Playwright API specs", "paths": ["automation/tests/api/"], "match": "\\.spec\\.js$", "producer": "api-test-agent" },
     "execution-results": {
@@ -52,7 +53,8 @@
     "retest-results": { "label": "Retest results", "paths": ["outputs/retest-agent/"], "producer": "retest-agent" },
     "rtm": { "label": "Requirements traceability matrix / impact analysis", "paths": ["outputs/traceability-agent/"], "producer": "traceability-agent" },
     "test-summary": { "label": "Test summary report / release verdict", "paths": ["outputs/test-summary-agent/"], "producer": "test-summary-agent" },
-    "bug-dashboard": { "label": "Jira bug dashboard", "paths": ["outputs/jira-bug-tracker-agent/"], "producer": "jira-bug-tracker-agent" }
+    "bug-dashboard": { "label": "Jira bug dashboard", "paths": ["outputs/jira-bug-tracker-agent/"], "match": "^bug-(snapshot|dashboard)-.*\\.(json|md)$", "producer": "jira-bug-tracker-agent" },
+    "release-notes": { "label": "Release notes", "paths": ["outputs/release-note-agent/"], "producer": "release-note-agent" }
   },
 
   "facts": {
@@ -100,7 +102,8 @@
     "requirements-agent": {
       "stage": "discovery", "kind": "document", "produces": "requirements", "default_mode": "FE",
       "requires_any": [["mom"], ["source-docs"]],
-      "expects": "requirements-spec.md + open-questions-log.md"
+      "external_writes": ["google-sheets"],
+      "expects": "requirements-spec.md + open-questions-log.md (+ optional verified Google Sheet)"
     },
     "srs-agent": {
       "stage": "discovery", "kind": "document", "produces": "srs", "default_mode": "GS",
@@ -124,13 +127,13 @@
       "requires": ["user-stories"],
       "recommended": ["acceptance-criteria"],
       "external_writes": ["google-sheets"],
-      "expects": "Test scenarios by category with priority and AC/story traceability"
+      "expects": "Test scenarios by category with priority and AC/story traceability, technique-derived (Phase B), with per-dimension coverage evaluation and a final coverage audit"
     },
     "test-case-agent": {
       "stage": "test-design", "kind": "document", "produces": "test-cases", "default_mode": "GT",
       "requires": ["test-scenarios"],
       "recommended": ["acceptance-criteria"],
-      "expects": "Detailed test cases with steps and expected results traced to AC"
+      "expects": "Detailed test cases (TC-MODULE-NNN) with steps, synthetic data and expected results, traced to TS scenarios and US/AC, plus a scenario coverage report and per-portal Google Sheets"
     },
     "automation-agent": {
       "stage": "build-testing", "kind": "document", "produces": "e2e-suite", "default_mode": "WA",
@@ -152,7 +155,7 @@
     },
     "bug-report-agent": {
       "stage": "defects-retest", "kind": "activity", "produces": "bug-reports", "default_mode": "RB",
-      "requires": ["execution-results"],
+      "requires_any": [["execution-results"], ["exploratory-sessions"]],
       "external_writes": ["jira-create"],
       "expects": "Bug reports (steps, expected, actual, evidence); Jira filing only after a separate approval and a duplicate check"
     },
@@ -187,6 +190,12 @@
       "stage": "reporting", "kind": "activity", "produces": "bug-dashboard", "default_mode": "BD",
       "facts": { "jira_configured": true },
       "expects": "Bug metrics dashboard from Jira (read-only)"
+    },
+    "release-note-agent": {
+      "stage": "reporting", "kind": "activity", "produces": "release-notes", "default_mode": "RN",
+      "requires": ["bug-dashboard"],
+      "external_writes": ["google-docs"],
+      "expects": "Milestone release notes (verified Google Doc + Markdown backup) built from the latest Tracker snapshot; Jira bug metrics kept separate from test execution metrics"
     }
   },
 
@@ -220,7 +229,7 @@
         { "id": "scenarios", "step": "test-scenario-agent" },
         { "id": "cases", "step": "test-case-agent" }
       ],
-      "optional": ["acceptance-criteria-agent", "traceability-agent", "test-design-agent", "negative-test-agent", "api-test-agent"]
+      "optional": ["acceptance-criteria-agent", "traceability-agent", "negative-test-agent", "api-test-agent"]
     },
     "build-testing": {
       "label": "Execute tests against an available build and route failures to defects",

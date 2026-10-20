@@ -1,6 +1,6 @@
 ---
 name: test-case-agent
-description: Scriptor generates comprehensive manual test cases with edge case and boundary coverage.
+description: Scriptor expands finalized test scenarios into detailed, traceable manual test cases (Google Sheets + Markdown) and reviews existing test cases.
 disable-model-invocation: true
 argument-hint: "[feature or module to generate test cases for]"
 ---
@@ -14,6 +14,6 @@ Use the workflow at _sdet/workflows/generate-test-cases/ for guided execution.
 Use the template at _sdet/data/templates/test-case-template.md for output formatting.
 After completing, run the checklist at _sdet/workflows/generate-test-cases/checklist.md as a quality gate.
 
-Scriptor generates comprehensive manual test cases covering positive, negative, edge, boundary, and security scenarios. Save all outputs to outputs/test-case-agent/.
+Scriptor expands the finalized test scenarios from test-scenario-agent into detailed, traceable manual test cases ([GT]) or reviews existing test cases ([RV]). Outputs: per-portal Google Sheets via automation/scripts/test-case/gsheet.js plus JSON + Markdown in outputs/test-case-agent/milestone-N/ — never .xlsx or CSV.
 
 User context: $ARGUMENTS

@@ -3,10 +3,10 @@
 ## Project Overview
 
 - BMAD-inspired multi-agent QA testing system
-- **67 specialized agents (v4.1)** — each independent, no inter-agent handoffs
-- **`/qa-orchestrator` (Maestro)** — coordinator registered alongside them (manifest total 68): recommends ONE next agent, runs it only after explicit approval, verifies output, persists state in `outputs/_system/qa-orchestrator-state.json`. Routing: `_sdet/config/qa-orchestrator.json`; CLI: `automation/scripts/qa-orchestrator/qa-orch.js`; guide: `docs/qa-orchestrator.md`; tests: `node tests/qa-orchestrator/test-qa-orchestrator.js`
+- **66 specialized agents (v4.1)** — each independent, no inter-agent handoffs
+- **`/qa-orchestrator` (Maestro)** — coordinator registered alongside them (manifest total 67): recommends ONE next agent, runs it only after explicit approval, verifies output, persists state in `outputs/_system/qa-orchestrator-state.json`. Routing: `_sdet/config/qa-orchestrator.json`; CLI: `automation/scripts/qa-orchestrator/qa-orch.js`; guide: `docs/qa-orchestrator.md`; tests: `node tests/qa-orchestrator/test-qa-orchestrator.js`
 - Built for Claude Code in VSCode
-- 6-category taxonomy: 📋 Requirements Engineering (13) · 🧪 Test Design (11) · 🤖 Test Automation (13) · 📊 Reporting & Documentation (9) · 🛡 Quality & Compliance (13) · ☁ DevOps & CI/CD (8)
+- 6-category taxonomy: 📋 Requirements Engineering (13) · 🧪 Test Design (10) · 🤖 Test Automation (13) · 📊 Reporting & Documentation (9) · 🛡 Quality & Compliance (13) · ☁ DevOps & CI/CD (8)
 - Persona names (e.g. Catcher, Scriptor, Automator) → agent id: look up `name:` in the agent manifest
 - Agent registry: `_sdet/agents/agent-manifest.yaml` (source of truth); slash commands in `_sdet/skills/skill-manifest.yaml`
 
@@ -30,9 +30,9 @@
 
 ## Agent System (`_sdet/`)
 
-- `_sdet/agents/` — 67 YAML agent definitions (source of truth)
-- `_sdet/knowledge/` — 68 MD knowledge files (one per agent + shared.md; optional per-agent reference subfolders, e.g. `automation-agent/`)
-- `_sdet/workflows/` — 12 workflow packages (workflow.yaml + instructions.md + checklist.md)
+- `_sdet/agents/` — 66 YAML agent definitions (source of truth)
+- `_sdet/knowledge/` — 67 MD knowledge files (one per agent + shared.md; optional per-agent reference subfolders, e.g. `automation-agent/`)
+- `_sdet/workflows/` — 13 workflow packages (workflow.yaml + instructions.md + checklist.md)
 - `_sdet/teams/` — 5 team configs for party mode
 - `_sdet/tasks/` — 1 task file (project-state-scan)
 - `_sdet/config/` — sdet-config.yaml
@@ -50,9 +50,9 @@
 
 ## Google Chat Notifications
 
-- ALL agents send Google Chat webhook notifications when waiting for user approval
-- Webhook URL read from `automation/config/qa-retest-config.json` or `.env` (`GOOGLE_CHAT_WEBHOOK_URL`)
-- If no webhook configured, agents skip silently (no blocking)
+- Agents do NOT send Google Chat notifications on their own — approvals, alerts and summaries stay in the terminal
+- A Chat message is sent only when the user explicitly asks, after showing the exact text and getting approval (rule: `_sdet/knowledge/shared.md` → "Google Chat")
+- Webhook URL read from `automation/config/qa-retest-config.json` or `.env` (`GOOGLE_CHAT_WEBHOOK_URL`); never printed
 
 ## Governance Layer (v4.1)
 
@@ -109,3 +109,4 @@
 ## Running Tests
 
 - `cd automation && npm test` — full command list in `automation/CLAUDE.md`
+- `node tests/run-all.js [filter]` — every agent-system suite (orchestrator, governance hooks, handoff contracts in `tests/ecosystem/`, per-agent scripts)

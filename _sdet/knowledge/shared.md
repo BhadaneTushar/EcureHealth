@@ -25,10 +25,31 @@
 | Bug IDs | BUG-MODULE-NNN | BUG-CART-003 |
 | Requirement IDs (functional) | FR-MODULE-NNN | FR-AUTH-001 |
 | Requirement IDs (non-functional) | NFR-CATEGORY-NNN | NFR-PERF-001 |
+| Requirement IDs (requirements-agent) | REQ-MODULE-NNN | REQ-AUTH-001 |
 | User Story IDs | EPIC-ID-US-NNN | EPIC-AUTH-US-001 |
+| Acceptance Criterion IDs | AC-{User Story ID}.N | AC-EPIC-AUTH-US-001.2 |
+| Test Scenario IDs | TS-MODULE-NNN (legacy SC-) | TS-AUTH-002 |
 | Use Case IDs | UC-NNN | UC-001 |
 | Test spec files | feature-name.spec.js | login.spec.js |
 | Page object files | PageName.js | LoginPage.js |
+
+### Traceability IDs (one definition — every agent that writes or reads story / AC / scenario / case IDs)
+- **User Story ID** — the project's format in `project-context.md` → Conventions (default `EPIC-<MODULE>-US-NNN`,
+  e.g. `EPIC-AUTH-US-001`). An ID that already exists in the user-story sheet or Jira is used **verbatim** —
+  never renumbered, reformatted or "corrected". New stories (user-stories-agent) take the next free NNN in
+  their epic. Never invent an ID for a story that has none — ask, or record `Unassigned`.
+- **Acceptance Criterion ID** — `AC-<User Story ID>.<N>`, where N is the criterion's number within that story
+  (`### AC-EPIC-AUTH-US-001.2 — Password Rules` is the 2nd criterion of `EPIC-AUTH-US-001`). The parent story
+  is the AC ID without the `AC-` prefix and the `.N` suffix, so every AC maps to exactly one story. Numbers
+  are never reused within a story; a removed AC leaves a gap. Legacy `AC-NNN.N` from older artifacts maps to
+  `US-NNN` and is read as-is, never re-issued.
+- **Trace reference** (scenario `User Story` column, test-case `userStories` / `acIds`, RTM refs) —
+  `<Story ID> · <AC ID>`; several parents comma-separated:
+  `EPIC-AUTH-US-001 · AC-EPIC-AUTH-US-001.2, EPIC-AUTH-US-001 · AC-EPIC-AUTH-US-001.3`.
+  **Every AC ID in a reference must be accompanied by its parent story** — enforced by
+  `test-scenario/gsheet.js` and `test-case/gsheet.js` (shared rules in `automation/scripts/lib/trace-ids.js`).
+- **Downstream IDs** — `TS-<MODULE>-NNN` (scenario), `TC-<MODULE>-NNN` (test case, cites its parent TS),
+  `BUG-<MODULE>-NNN` (bug, cites TS/TC and story). IDs flow downstream unchanged; no agent rewrites an upstream ID.
 
 ### Shared Scales & Metrics (one definition — agents cite, never redefine)
 - **Bug severity:** S0 Blocker · S1 Critical · S2 Major · S3 Minor. **Priority** is a separate axis: P1 Immediate · P2 High · P3 Medium · P4 Low (Jira "Priority" maps to P, never to S).
@@ -60,33 +81,17 @@
 | Demo Video Producer | `outputs/demo-videos/` |
 | Jira Bug Tracker | `outputs/jira-bug-tracker-agent/` |
 
-### Google Chat Approval Notifications (ALL agents)
-When an agent is **waiting for user approval or confirmation** and the user may not be at the terminal,
-send a Google Chat webhook notification to alert them.
+### Google Chat (ALL agents) — no automatic messages
+Agents **never send Google Chat messages on their own** — not for approval waits, alerts, completion or
+summaries. Approval and status requests are asked in the terminal only.
 
-**When to send:**
-- Config or settings confirmation needed
-- Presenting a list of items for user to review and approve
-- Draft output ready for user review (e.g., bug report, SRS, test cases)
-- Asking user to choose between options (e.g., portal names, milestone)
-- Any point where the agent is blocked until the user responds
+A Chat message is sent only when the user explicitly asks for one in the current task, and only after:
+1. Showing the exact message text and the destination (space name — never the webhook URL), and
+2. The user's explicit approval of that exact text.
 
-**How to send:**
-1. Read `GOOGLE_CHAT_WEBHOOK_URL` from `automation/config/qa-retest-config.json` or `.env`
-2. If webhook URL is configured, send a notification:
-   ```
-   POST {GOOGLE_CHAT_WEBHOOK_URL}
-   {
-     "text": "🔔 *{Agent Name} — Approval Needed*\n\n{Brief description of what needs approval}\n\n👉 Waiting for your response in the terminal."
-   }
-   ```
-3. If webhook URL is NOT configured, skip silently — do not block the workflow
-
-**Examples:**
-- Scriptor: "5 feature sheets ready for review. Please confirm to generate XLSX."
-- Catcher: "Bug report BUG-AUTH-001 ready. Please confirm to log to Jira."
-- Recorder: "MOM draft ready for your review."
-- Gatekeeper: "12 tickets found in Ready for Testing. Please confirm to start retesting."
+Then read `GOOGLE_CHAT_WEBHOOK_URL` from `automation/config/qa-retest-config.json` or `.env` (never print
+it), send once, and report delivered only on HTTP 2xx. No webhook configured → say so; do not retry.
+Never include credentials, tokens, the webhook URL or real PHI/PII in a message.
 
 ### Input Sources (consistent across agents)
 When an agent needs input from a previous phase, follow this priority:
@@ -138,7 +143,7 @@ Tool calls: warn at 150, HARD STOP at 250 (enforced by hook). Playwright script 
 ### Boundaries
 
 - Write only inside your YAML's `writes_to` paths plus `outputs/_system/` (enforced by the agent-guard hook).
-- Jira writes (POST/PUT/DELETE) are blocked unless `outputs/_system/flags/.jira-approved` exists. Create that flag ONLY after explicit user approval in the current turn. It expires after 60 minutes.
+- Jira writes (curl POST/PUT/PATCH/DELETE and Jira MCP write tools) are blocked unless `outputs/_system/flags/.jira-approved` exists. Create that flag ONLY after explicit user approval in the current turn. It expires after 60 minutes.
 
 ### On run end (always, even after failure)
 

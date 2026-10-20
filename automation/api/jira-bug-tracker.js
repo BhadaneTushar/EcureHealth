@@ -1,3 +1,5 @@
+// LEGACY — superseded by automation/scripts/jira-bug-tracker/tracker.js (Tracker's approved REST fallback).
+// Kept for reference only: it groups To Do/In Progress only and writes to outputs/jira-bug-tracker/. Do not use.
 const fs = require('fs');
 const path = require('path');
 require('dotenv').config({ path: path.resolve(__dirname, '..', '.env') });

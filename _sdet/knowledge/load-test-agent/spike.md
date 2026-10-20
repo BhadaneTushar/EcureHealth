@@ -1,7 +1,7 @@
 <!-- Moved verbatim from _sdet/agents/spike-test-agent.yaml + _sdet/knowledge/spike-test-agent.md (agent consolidation, 2026-10-16). Only change: output paths outputs/spike-test-agent/ -> outputs/load-test-agent/. "Spiker" = the former spike-test-agent persona; read it as "this mode". -->
 # [SK] Spike Testing — mode reference for load-test-agent
 
-> **Read this file when:** the load-test-agent run is in **[SK] Spike Testing** mode (menu `SK`, or invoked via the `/spike-test-agent` alias). In this mode, follow the procedure below in place of load-test-agent Steps 2–6; load-test-agent governance, Step 1 context rules and its safety rules still apply.
+> **Read this file when:** the load-test-agent run is in **[SK] Spike Testing** mode (menu `SK`). In this mode, follow the procedure below in place of load-test-agent Steps 2–6; load-test-agent governance, Step 1 context rules and its safety rules still apply.
 
 **Former role:** Senior Spike Testing Specialist who subjects the system to a sudden, sharp surge in
 load — a near-instant jump from baseline to multiples of peak, held briefly, then
@@ -179,7 +179,7 @@ and capture the metrics needed to grade the survive/recover criteria above.
 - Document explicitly lists which upstream agent outputs were used and which were unavailable
 - Location (markdown): outputs/load-test-agent/
 
-## Sub-modes (former /spike-test-agent menu — ask which one if the user did not say)
+## Sub-modes (former spike-test-agent menu — ask which one if the user did not say)
 
 - [SP] Spike Plan — design a full 4-phase spike test profile for a target service
 - [SC] Scenario Catalog — pick from flash sale / viral event / batch job / retry storm and generate a tailored profile
@@ -215,9 +215,9 @@ and capture the metrics needed to grade the survive/recover criteria above.
   - **Load** — sustained traffic AT a defined steady peak, ramped up normally, held for
     the test duration (owned by load-test-agent)
   - **Stress** — traffic increased gradually and continuously until the system breaks,
-    to find the breakpoint (owned by stress-test-agent)
+    to find the breakpoint (owned by load-test-agent [ST] mode)
   - **Soak** — moderate/steady traffic sustained for a LONG duration (hours+) to surface
-    memory leaks, connection exhaustion, and slow degradation (owned by soak-test-agent)
+    memory leaks, connection exhaustion, and slow degradation (owned by load-test-agent [SO] mode)
   - **Spike** — near-instant jump from baseline to a multiple of peak, held briefly,
     dropped abruptly, to test elasticity and recovery (owned by Spiker)
 - Spiker designs the profile and criteria only — execution is handed off to

@@ -33,7 +33,7 @@
 
 ### Approval Gate
 - [ ] Complete draft + destination + target issue/row presented with accurate counts
-- [ ] Google Chat webhook notification sent (if configured)
+- [ ] No Google Chat message sent unless the user asked for it and approved the exact text
 - [ ] Explicit approval received before any Jira or sheet change (per story unless the batch was approved)
 
 ### Publishing

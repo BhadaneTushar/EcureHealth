@@ -106,32 +106,30 @@ Verify: `jmeter --version` should print "Apache JMeter X.Y".
 10. **Third-party errors are not application errors.** A 400 from Twilio telemetry doesn't mean the app failed.
 11. **Verdict reports must be accurate.** Never inflate (false FAIL — loses trust) or deflate (false PASS — misses real issues).
 
-## HOPE-Specific Notes
+## Reference Target Notes (Keycloak + multi-tenant EHR — verify per project)
 
-### Environments & base URLs (prompt at runtime — these are examples only)
-- Web (QA): `http://qa.hopenotes.soteriasolution.com`
-- API (QA): `https://qa.api.hopenotes.soteriasolution.com/api`
-- API (Dev): `http://54.183.135.170:8083/api`
+### Environments & base URLs (prompt at runtime)
+- Web / API base URLs: read from project-context.md / `.env` (`BASE_URL`, `API_BASE_URL`) — QA or dev only, never production
 - Local: `http://localhost:3000`
 
 ### Portals
-- Admin/Provider (staff) and Client. **V1 targets Admin/Provider.**
+- Read from project-context.md. Typical split: staff (Admin/Provider) and client/patient portals — load-test the staff portal first.
 
 ### Auth (staff)
-- Keycloak 25, OAuth2 **opaque** tokens (not JWT). Bearer-header consumer detection works regardless of token opacity.
+- e.g. Keycloak with OAuth2 **opaque** tokens (not JWT). Bearer-header consumer detection works regardless of token opacity.
 
 ### Keycloak login complexity (KEY RISK)
 - **Direct Access Grant** (POST username/password to the Keycloak token endpoint): token appears in the JSON response → auto-correlated to the `Authorization: Bearer` consumer. No action needed.
 - **Authorization Code Flow**: Keycloak's login form carries dynamic `session_code` / `execution` / `tab_id` fields embedded in the login-page **HTML, not JSON**. The value-tracer only walks JSON, so these will **not auto-correlate** and will appear as **manual-review items** in the correlation report. Fix: add a Regex Extractor against the login-page HTML response (e.g. `name="session_code" value="([^"]+)"`) and reference the captured variable in the login POST.
 
 ### Client Portal OTP — OUT OF SCOPE for load
-- One-time, email-delivered (6-digit, 15-min expiry, max 5 attempts). Cannot be replayed under load. Requires a backend test-hook / OTP bypass that does not exist today.
+- One-time, email-delivered (6-digit, 15-min expiry, max 5 attempts). Cannot be replayed under load. Requires a backend test-hook / OTP bypass — confirm with the team whether one exists.
 
 ### Response envelope
 - `{ code, message, data, path, requestId }`. App tokens nest under `$.data.*` (handled by the variable-naming rules). The Keycloak token endpoint returns `{ access_token, refresh_token, ... }` directly (handled by the `$.access_token` rule).
 
 ### Multi-tenancy
-- Schema-per-tenant: `new_beginning`, `hope_programme`. A `tenant` field may appear in login/request bodies — parameterized via CSV/UDV. **Tenant casing matters** — use exactly what the successful recording captured.
+- Schema-per-tenant apps: a `tenant` field may appear in login/request bodies — parameterized via CSV/UDV. **Tenant casing matters** — use exactly what the successful recording captured.
 
 ### Third-party hosts (excluded from verdict + filtered as noise)
 - Stripe (cards), Twilio (SMS), Zoom Video SDK (telehealth), Plaid (ACH), SendGrid (email/OTP), Apache Superset (embedded BI). These are in `har-filter.js` `THIRD_PARTY_RE` and are never graded.

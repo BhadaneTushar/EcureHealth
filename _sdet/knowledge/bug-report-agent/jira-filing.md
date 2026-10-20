@@ -1,5 +1,5 @@
 <!-- Moved verbatim from _sdet/agents/bug-report-agent.yaml step_5_log_to_jira (progressive loading, 2026-10-16). -->
-> **Read this file when:** the user has EXPLICITLY approved Jira logging in the current turn (bug-report-agent Step 5, or [QB] / `/simple-bug-report-agent` when the user says yes to filing). Never read it to decide whether to file.
+> **Read this file when:** the user has EXPLICITLY approved Jira logging in the current turn (bug-report-agent Step 5, or [QB] when the user says yes to filing). Never read it to decide whether to file.
 
 # Step 5: Log Bug to Jira (OPT-IN ONLY — Requires Explicit Approval)
 
@@ -23,6 +23,29 @@ approved Jira logging in the current conversation.
 
 **Only after explicit approval is received, proceed with the steps below.**
 
+**━━━ STEP 0: APPROVAL FLAG + DUPLICATE SEARCH (read-only, before ANY create) ━━━**
+
+1. Create the approval flag: `mkdir -p outputs/_system/flags && touch outputs/_system/flags/.jira-approved`.
+   The `agent-guard` hook blocks Jira writes — curl POST/PUT/PATCH/DELETE and Jira MCP write tools (post / put /
+   patch / delete / create / update / link / attach …) — without a flag younger than 60 minutes. Read-only
+   calls (curl GET or `curl -G` searches, MCP get/search tools) pass. Never work around a block — re-ask the
+   user instead.
+2. Only `CONFIRMED_APPLICATION_BUG` reports are filed. A PRELIMINARY / INCONCLUSIVE report is never filed.
+3. Search Jira for open bugs on the same feature (GET — always limit `fields`):
+   ```bash
+   curl -s -G -u "$JIRA_EMAIL:$JIRA_API_TOKEN" "$JIRA_URL/rest/api/3/search/jql" \
+     --data-urlencode 'jql=project = <KEY> AND issuetype = Bug AND statusCategory != Done AND text ~ "<feature or error text>"' \
+     --data-urlencode 'fields=summary,status,created' --data-urlencode 'maxResults=20'
+   ```
+   (or the Jira MCP read/get tool with the same JQL). Also fetch any key the report already cites.
+4. Compare candidates on steps, observed behavior, error text / request signature and suspected cause — a
+   matching title alone is not a duplicate. Record `NEW_FINDING` / `POSSIBLE_DUPLICATE` / `CONFIRMED_DUPLICATE`
+   / `RELATED_BUT_DISTINCT` with the keys and the evidence.
+5. `POSSIBLE_DUPLICATE` or `CONFIRMED_DUPLICATE` → STOP. Show the candidate keys, the matching evidence and the
+   differences, and ask: create anyway / add a comment to <KEY> / stop. The earlier approval does not cover
+   that choice.
+6. Jira unreachable → Duplicate search = `BLOCKED — <error>`; tell the user and ask before creating.
+
 **━━━ PRE-FLIGHT CHECKLIST (verify ALL before ANY Jira API call) ━━━**
 
 Before creating the Jira issue, mentally verify each item. If any fails, fix it first:
@@ -31,7 +54,7 @@ Before creating the Jira issue, mentally verify each item. If any fails, fix it 
 - [ ] **Description** is built as ADF JSON (not plain text, not markdown). Every section heading uses `strong` + `em` marks. Expected Result bullets use green `#006644`. Actual Result bullets use red `#ff5630`. Sections separated by `rule` nodes.
 - [ ] **Issue Link** type is `Causes` (not `Blocks`, not `Relates`). inwardIssue = user story key, outwardIssue = bug key.
 - [ ] **Environment** field is set to `QA`, `Staging`, or `Production` (not null).
-- [ ] **Screenshot** file exists at `outputs/bug-report-agent/screenshots/BUG-{MODULE}-{NNN}.png` and will be attached after issue creation.
+- [ ] **Screenshot** file exists at `outputs/bug-report-agent/screenshots/BUG-{MODULE}-{NNN}.png`, passed Step 4 Validate, and will be attached after issue creation (never a `capture-debug/` file). If the report says `Not captured` / `NOT_VISUAL`, tell the user before creating — attach the log/response evidence instead.
 - [ ] **Sprint** is set to current active sprint.
 - [ ] **Priority** maps correctly: P1→Highest, P2→High, P3→Medium, P4→Low.
 
@@ -67,8 +90,7 @@ Before creating the Jira issue, mentally verify each item. If any fails, fix it 
 
 **Jira Description Formatting (ADF — Atlassian Document Format):**
 
-CRITICAL: When creating the Jira issue description, use this exact formatting style
-(reference: HOPE-787). The description MUST use Atlassian Document Format (ADF) JSON,
+CRITICAL: When creating the Jira issue description, use this exact formatting style. The description MUST use Atlassian Document Format (ADF) JSON,
 NOT plain text or markdown.
 
 **Color & Font Rules:**
@@ -157,13 +179,13 @@ ALL section headers MUST use **Bold + Italic** (`strong` + `em`) — no exceptio
 
 **Steps:**
 1. Read project key from `project-context.md` (## Jira / Project Management)
-2. Create the Jira Bug issue using the `jira-hopenotes` MCP server (site: hopenotes.atlassian.net)
+2. Create the Jira Bug issue using the project's Jira MCP server (configured in `.mcp.json`) — Jira site from `JIRA_URL` in `.env`
 3. Use the ADF JSON template above for the description — fill in actual values, apply colors
 4. **ALWAYS attach screenshots** from `outputs/bug-report-agent/screenshots/` to each Jira issue using:
    ```bash
    curl -s -u "$JIRA_EMAIL:$JIRA_API_TOKEN" \
      -X POST -H "X-Atlassian-Token: no-check" \
-     -F "file=@outputs/bug-report-agent/screenshots/BUG-{MODULE}-{NNN}-{description}.png" \
+     -F "file=@outputs/bug-report-agent/screenshots/BUG-{MODULE}-{NNN}.png" \
      "$JIRA_URL/rest/api/3/issue/{ISSUE-KEY}/attachments"
    ```
    This is MANDATORY — every bug must have screenshot evidence attached.
@@ -181,11 +203,44 @@ ALL section headers MUST use **Bold + Italic** (`strong` + `em`) — no exceptio
      }'
    ```
    - If the user story is not yet in Jira, mention the user story ID (e.g., US-186) in the bug description body instead
-   - Every bug MUST trace back to a user story — no orphan bugs
-6. After creation, update the local bug report with the Jira ticket key (e.g., HOPE-XXX)
-7. Announce: "Bug logged to Jira: HOPE-XXX"
+   - Every bug MUST trace back to a user story — no orphan bugs. If the report's story is `UNRESOLVED`, ask the
+     user for the key before creating; never pick a story by guesswork. User declines → link step = `BLOCKED`.
+6. **Verify** with a fields-limited read:
+   `GET $JIRA_URL/rest/api/3/issue/{KEY}?fields=summary,attachment,issuelinks,environment,labels,priority,<sprint field>`
+   and confirm: attachment present, `Causes` link to the story, sprint set, environment set, labels empty.
+7. After creation, update the local bug report with the Jira ticket key (e.g., PROJ-XXX)
+8. Announce: "Bug logged to Jira: PROJ-XXX" — only with a key returned by the create response, followed by
+   any FAIL/BLOCKED follow-ups.
 
-**If Jira MCP (`jira-hopenotes`) is not available:**
+**━━━ FAILURE HANDLING (never hide a partial result) ━━━**
+
+- **Create failed** (4xx/5xx) → record the status and error message (no credentials), fix the payload once if
+  the error names a field, else stop. Nothing exists in Jira → say so.
+- **Create result unknown** (timeout, no response body) → BEFORE any retry, search JQL
+  `project = <KEY> AND summary ~ "<summary>" AND created >= -1h`. Found → use that key. Never POST a second
+  create on an unknown result.
+- **Issue created but a follow-up failed** (attach / link / sprint / verify) → keep the key, retry ONLY the
+  failed call (max 2 retries per governance), never re-create the issue. Still failing → leave it for manual
+  follow-up and give the user the exact remaining action (e.g. "attach BUG-AUTH-003.png to PROJ-456").
+- Respect the 10 Jira-calls-per-run cap; at the cap, stop and report.
+
+**━━━ JIRA FILING STATUS (write into the local report — Markdown + DOCX) ━━━**
+
+```markdown
+### Jira Filing Status
+| Operation | Status | Detail |
+|-----------|--------|--------|
+| Approval | PASS | explicit "yes" on <date/time> |
+| Duplicate search | PASS / BLOCKED | NEW_FINDING — JQL searched: <query>; candidates: none / <keys> |
+| Create | PASS / FAIL | PROJ-456 / HTTP <code> <message> |
+| Attach screenshot | PASS / FAIL / NOT_APPLICABLE | BUG-AUTH-003.png / <error> / NOT_VISUAL |
+| Link story (Causes) | PASS / FAIL / BLOCKED | US key / <error> / story UNRESOLVED |
+| Verify (GET) | PASS / FAIL | fields confirmed / mismatches |
+| Manual follow-up | — | <exact remaining action, or none> |
+```
+
+
+**If the Jira MCP server is not available:**
 - Fall back to `curl` with Jira REST API v3 (which supports ADF):
   ```bash
   source automation/.env
@@ -195,4 +250,5 @@ ALL section headers MUST use **Bold + Italic** (`strong` + `em`) — no exceptio
     -d '<ADF JSON payload>'
   ```
 - Credentials are in `automation/.env` (JIRA_URL, JIRA_EMAIL, JIRA_API_TOKEN, JIRA_PROJECT_KEY)
-- If neither works, save the bug report locally and inform the user to log manually
+- If neither works, save the bug report locally and inform the user to log manually (Filing Status: Create = `BLOCKED — <error>`)
+- Never echo `JIRA_API_TOKEN` / `JIRA_EMAIL` values or `Authorization` headers into the report, logs or chat

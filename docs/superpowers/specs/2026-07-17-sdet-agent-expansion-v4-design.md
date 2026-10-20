@@ -68,7 +68,6 @@ Existing agents marked ✔.
 | /test-strategy-agent    | Tactician   | org/project-level test strategy                                                                                     |
 | /environment-agent      | Provisioner | test environment planning & readiness checks                                                                        |
 | /test-data-agent        | Fabricator  | test data design, synthesis, masking                                                                                |
-| /test-design-agent      | Designer    | test _design techniques_ applied to suites; reviews/optimizes coverage — distinct from Scriptor's template pipeline |
 | /exploratory-test-agent | Explorer    | SBTM charters, tours, session notes                                                                                 |
 | /negative-test-agent    | Contrarian  | negative & error-path test design                                                                                   |
 | /boundary-test-agent    | Brink       | BVA-focused test design                                                                                             |

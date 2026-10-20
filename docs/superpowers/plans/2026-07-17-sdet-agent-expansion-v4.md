@@ -206,7 +206,7 @@ Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 2. `test-strategy-agent` → Tactician → org/project-level test strategy
 3. `environment-agent` → Provisioner → test environment planning & readiness checks
 4. `test-data-agent` → Fabricator → test data design, synthesis, masking
-5. `test-design-agent` → Designer → test _design techniques_ applied to suites; coverage review/optimization — distinct from Scriptor's template pipeline (renamed from test-case-agent, which the parallel session took for the existing Scriptor)
+5. _(removed — test design techniques are modes of test-scenario-agent)_
 6. `exploratory-test-agent` → Explorer → SBTM charters, tours, session notes
 7. `negative-test-agent` → Contrarian → negative & error-path test design
 8. `boundary-test-agent` → Brink → BVA-focused test design
@@ -217,14 +217,14 @@ Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 
 **Files:** create the four-file set per agent for the 11 to build (all above except workflow-agent).
 
-- [ ] **Step 1: Dispatch 11 parallel subagents** using the same brief as Task 2 Step 1, with type `test-design`, icon 🧪, and each agent's scope. For the 6 technique agents (Contrarian, Brink, Partitioner, Tabulator, Switcher, Designer), the knowledge file must contain the actual technique mechanics (how to derive cases, worked example table, common mistakes) — this is their core value.
+- [ ] **Step 1: Dispatch 11 parallel subagents** using the same brief as Task 2 Step 1, with type `test-design`, icon 🧪, and each agent's scope. For the 6 technique agents (Contrarian, Brink, Partitioner, Tabulator, Switcher), the knowledge file must contain the actual technique mechanics (how to derive cases, worked example table, common mistakes) — this is their core value.
 - [ ] **Step 2: Adversarial scan** over the 44 new files (as Task 2 Step 2). Fix issues.
 - [ ] **Step 3: Central registry edit** — add 11 entries to each manifest (type `test-design`).
 - [ ] **Step 4: Commit**
 
 ```bash
 git add _sdet/agents/ _sdet/knowledge/ .claude/skills/ .claude/commands/ _sdet/skills/skill-manifest.yaml
-git commit -m "feat(agents): add Test Design wave — 11 agents (Estimator, Tactician, Provisioner, Fabricator, Designer, Explorer, Contrarian, Brink, Partitioner, Tabulator, Switcher)
+git commit -m "feat(agents): add Test Design wave — 11 agents (Estimator, Tactician, Provisioner, Fabricator, Explorer, Contrarian, Brink, Partitioner, Tabulator, Switcher)
 
 Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 ```

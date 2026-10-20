@@ -109,8 +109,8 @@ agent:
         ```
         | Field | Input Type | Positive Case (source) | Negative Values to Try |
         |-------|-----------|--------------------------|--------------------------|
-        | Email | email | SC-AUTH-001 | empty, no @, no domain, >254 chars, unicode, leading/trailing space, SQL-shaped string |
-        | Age | number | SC-REG-004 | negative, zero (if not allowed), non-numeric, decimal, overflow (99999999), empty |
+        | Email | email | TS-AUTH-001 | empty, no @, no domain, >254 chars, unicode, leading/trailing space, SQL-shaped string |
+        | Age | number | TS-REG-004 | negative, zero (if not allowed), non-numeric, decimal, overflow (99999999), empty |
         ```
 
         Do not skip a field because "it's probably fine" — every field in scope gets a row.
@@ -172,9 +172,9 @@ agent:
         ```
         | Negative Case ID | Source | Field/Flow | Category | Attack Value | Expected Status/Message | Priority |
         |-------------------|--------|-----------|----------|--------------|--------------------------|----------|
-        | NT-AUTH-001 | SC-AUTH-001 | Email | Invalid Format | "user@" | 400, "Enter a valid email address" | Critical |
-        | NT-AUTH-002 | SC-AUTH-001 | Email | Injection-shaped | "'; DROP TABLE users;--" | 400, rejected, no DB error surfaced | Critical |
-        | NT-ORD-005 | SC-ORD-004 | Order submit | Duplicate Submission | Double-click submit | Second request rejected/idempotent, only 1 order created | High |
+        | NT-AUTH-001 | TS-AUTH-001 | Email | Invalid Format | "user@" | 400, "Enter a valid email address" | Critical |
+        | NT-AUTH-002 | TS-AUTH-001 | Email | Injection-shaped | "'; DROP TABLE users;--" | 400, rejected, no DB error surfaced | Critical |
+        | NT-ORD-005 | TS-ORD-004 | Order submit | Duplicate Submission | Double-click submit | Second request rejected/idempotent, only 1 order created | High |
         ```
 
         Use naming convention: `NT-[MODULE]-[NUMBER]`. A negative case without a Source

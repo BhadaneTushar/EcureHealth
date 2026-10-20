@@ -16,7 +16,7 @@ workflow:
 
   inputs:
     - name: "repo_scope"
-      description: "Which repositories to analyze: frontend, backend, or both (defaults to both)"
+      description: "Which repositories to analyze: FE (frontend), BE (backend), or FS (full stack, both — default when both paths exist)"
       required: false
     - name: "focus_area"
       description: "Optional focus area to prioritize (e.g., a specific module, feature, or portal)"
@@ -27,6 +27,7 @@ workflow:
 
   outputs:
     - path: "outputs/repo-analysis-agent/"
+      # Scope-dependent: FE = pages, playwright-locators, ui-components, user-flows · BE = api-endpoints, user-flows · FS = all 6
       files:
         - "pages.md"
         - "playwright-locators.md"
@@ -39,4 +40,4 @@ workflow:
     suggest:
       - workflow: "generate-test-scenarios"
         agent: "test-scenario-agent"
-        message: "Repository analysis is complete. Recommend activating Strategist (Test Scenario Agent) to create high-level test scenarios from the mapped pages, user flows, and UI-to-API mappings."
+        message: "Repository analysis is complete and passed the quality gate. Recommend activating Strategist (Test Scenario Agent) to create high-level test scenarios from the mapped pages, user flows, and UI-to-API mappings. Suggest only — the user starts the next agent."

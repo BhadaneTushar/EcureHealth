@@ -97,7 +97,7 @@ credentials/PII in reproduction steps. If a step is missing, ask — don't infer
 ```
 Role: Generating synthetic test data for [entity] against the schema below.
 Context: <schema / field constraints>
-Task: N records: valid boundary values, invalid values (per test-design-agent [BVA]/[EP]
+Task: N records: valid boundary values, invalid values (per test-scenario-agent [BVA]/[EP]
 equivalence classes), one null/missing-field case per required field.
 Format: JSON array matching the schema exactly — field names and types must match.
 Guardrails: Do NOT generate real-looking PII — use obviously synthetic values (e.g.,

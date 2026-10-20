@@ -2,7 +2,7 @@
 
 A multi-agent QA testing system built for **Claude Code in VSCode**. Provide your application URL or source code, and these AI agents will plan, write, automate, and report on testing — end to end.
 
-**67 independent agents (v4.1)** in 6 categories: 📋 Requirements Engineering (13) · 🧪 Test Design (11) · 🤖 Test Automation (13) · 📊 Reporting & Documentation (9) · 🛡 Quality & Compliance (13) · ☁ DevOps & CI/CD (8). The registry is [`_sdet/agents/agent-manifest.yaml`](_sdet/agents/agent-manifest.yaml).
+**66 independent agents (v4.1)** in 6 categories: 📋 Requirements Engineering (13) · 🧪 Test Design (10) · 🤖 Test Automation (13) · 📊 Reporting & Documentation (9) · 🛡 Quality & Compliance (13) · ☁ DevOps & CI/CD (8). The registry is [`_sdet/agents/agent-manifest.yaml`](_sdet/agents/agent-manifest.yaml).
 
 > **Maintained by:** [BhadaneTushar](https://github.com/BhadaneTushar) &nbsp;|&nbsp; **Last Updated:** October 2026
 
@@ -13,8 +13,8 @@ A multi-agent QA testing system built for **Claude Code in VSCode**. Provide you
 - [Quick Start](#quick-start)
 - [Setup](#setup)
 - [Project Structure](#project-structure)
-- [Agent Catalog (all 67)](#agent-catalog-all-67)
-- [Merged Agents & Command Aliases](#merged-agents--command-aliases)
+- [Agent Catalog (all 66)](#agent-catalog-all-66)
+- [Merged Agents](#merged-agents)
 - [Agents Overview (core workflow)](#agents-overview-core-workflow)
   - [MOM Agent](#1-mom-agent)
   - [User Stories Agent](#2-user-stories-agent)
@@ -56,7 +56,7 @@ cp .env.example .env    # Edit with your app URL and credentials
 cd ..
 
 # 4. Open in VSCode with Claude Code extension
-# 5. Invoke any of the 67 agents with its slash command, e.g.:
+# 5. Invoke any of the 66 agents with its slash command, e.g.:
 #    /mom-agent  /test-case-agent  /automation-agent  /bug-report-agent
 #    (full list: Agent Catalog section below)
 # 6. Or let the orchestrator pick the next agent and run it after your approval:
@@ -127,7 +127,7 @@ cd ..
 
 ### Slash Commands
 
-Every agent is a Claude Code slash command in `.claude/commands/`. There are 76 command files: one for each of the 67 agents, plus 9 aliases for agents that were merged (see [Merged Agents & Command Aliases](#merged-agents--command-aliases)). The full list is in the [Agent Catalog](#agent-catalog-all-67).
+Every agent is a Claude Code slash command in `.claude/commands/`. There are 67 command files: one for each of the 66 agents, plus `/qa-orchestrator`. There are no alias commands; merged agents are modes of their destination agent (see [Merged Agents](#merged-agents)). The full list is in the [Agent Catalog](#agent-catalog-all-66).
 
 Persona names (Catcher, Scriptor, Automator, …) map to agent ids through the `name:` field in the manifest.
 
@@ -219,9 +219,9 @@ SDET/
 ├── .claude/commands/                # Slash command definitions for Claude Code
 │
 ├── _sdet/                           # Agent system
-│   ├── agents/                      # 67 YAML agent definitions + agent-manifest.yaml (registry)
-│   ├── knowledge/                   # 68 MD knowledge files (one per agent + shared.md)
-│   ├── workflows/                   # 12 workflow packages (workflow.yaml + instructions.md + checklist.md)
+│   ├── agents/                      # 66 YAML agent definitions + agent-manifest.yaml (registry)
+│   ├── knowledge/                   # 67 MD knowledge files (one per agent + shared.md)
+│   ├── workflows/                   # 13 workflow packages (workflow.yaml + instructions.md + checklist.md)
 │   ├── teams/                       # 5 team configs for party mode
 │   ├── tasks/                       # project-state-scan, promote-lessons
 │   ├── config/                      # sdet-config.yaml, governance.yaml (+ governance.json)
@@ -276,7 +276,7 @@ SDET/
 
 ---
 
-## Agent Catalog (all 67)
+## Agent Catalog (all 66)
 
 Each agent is **independent**: it saves outputs to `outputs/<agent-id>/` and never triggers another agent. Every agent follows the governance protocol in `_sdet/knowledge/shared.md`.
 
@@ -290,7 +290,7 @@ Each agent is **independent**: it saves outputs to `outputs/<agent-id>/` and nev
 | `/knowledge-search-agent`    | Finder    | Searches MOMs, transcripts, and project docs to answer questions with date references                                                                            |
 | `/acceptance-criteria-agent` | Definer   | Writes acceptance criteria for user stories and creates them in Jira epics                                                                                       |
 | `/repo-analysis-agent`       | Scanner   | Analyzes frontend and backend source code architecture, components, and testability                                                                              |
-| `/requirements-agent`        | Elicitor  | Elicits and refines raw stakeholder inputs into clear, testable, unambiguous requirements with MoSCoW prioritization and an open-questions log                   |
+| `/requirements-agent`        | Elicitor  | Analyzes discovery MOMs + client documents into source-traced, testable requirements with conflict detection, MoSCoW and an open-questions log                   |
 | `/traceability-agent`        | Weaver    | Builds and maintains the Requirements Traceability Matrix linking requirements, stories, scenarios, test cases, and defects; detects coverage gaps and orphans   |
 | `/dependency-analysis-agent` | Mapper    | Analyzes package/module/service dependencies for testing risk — dependency graph, outdated/vulnerable packages, coupling, and change blast-radius                |
 | `/api-analysis-agent`        | Inspector | Inventories an application's API surface from Swagger/Postman/source code and analyzes it for testability gaps (distinct from api-test-agent which writes tests) |
@@ -298,19 +298,18 @@ Each agent is **independent**: it saves outputs to `outputs/<agent-id>/` and nev
 | `/architecture-agent`        | Blueprint | Documents and reviews system architecture from a QA lens — C4-style components, layers, trust boundaries, and a layer-to-test-type mapping                       |
 | `/risk-analysis-agent`       | Assessor  | Builds a scored product/quality risk register (likelihood × impact) to drive risk-based test prioritization and mitigation tracking                              |
 
-### 🧪 Test Design (11)
+### 🧪 Test Design (10)
 
 | Command                   | Persona     | What it does                                                                                                                                                                                                                                                            |
 | ------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/test-plan-agent`        | Charter     | Authors IEEE 829-style test plans with scope, entry/exit criteria, resource & schedule planning, and risk & contingency                                                                                                                                                 |
-| `/test-scenario-agent`    | Strategist  | Creates high-level test scenarios with risk-based prioritization and traceability                                                                                                                                                                                       |
-| `/test-case-agent`        | Scriptor    | Generates comprehensive manual test cases with edge case coverage                                                                                                                                                                                                       |
+| `/test-scenario-agent`    | Strategist  | Unified scenario generation + test design: generates every applicable scenario (incl. API, security, cross-portal shared data), applies formal techniques (EP, BVA, DT, ST, PW, ...), optimizes duplicates, and runs a per-dimension final coverage audit               |
+| `/test-case-agent`        | Scriptor    | Expands finalized test scenarios into detailed, traceable manual test cases (Google Sheet + Markdown) and reviews existing test cases                                                                                                                                   |
 | `/workflow-agent`         | Pathfinder  | Two-phase role-based E2E workflows: Phase 1 generates role-wise workflow docs (multi-sheet XLSX + markdown with Priority/Automatable/Route-API + Coverage Matrix); Phase 2 (after approval) builds API precondition fixtures, page objects, and serial Playwright specs |
 | `/test-strategy-agent`    | Tactician   | Defines the org/project-level test strategy — test levels, automation pyramid, criteria, tooling, and metrics (the standing policy that test plans instantiate)                                                                                                         |
 | `/test-estimation-agent`  | Estimator   | Estimates testing effort/schedule using WBS, PERT 3-point, Test Point Analysis, and %-of-dev, with assumptions, ranges, and buffer                                                                                                                                      |
 | `/environment-agent`      | Provisioner | Plans and verifies test environments — tiers, config, dependencies, test doubles, and a go/no-go readiness checklist                                                                                                                                                    |
 | `/test-data-agent`        | Fabricator  | Designs and generates test data — synthesis strategies, PII/PHI masking, integrity-preserving generation, and reusable fixtures                                                                                                                                         |
-| `/test-design-agent`      | Designer    | Applies formal black-box/white-box test design techniques (EP, BVA, decision table, state transition, pairwise, error guessing) and optimizes coverage                                                                                                                  |
 | `/exploratory-test-agent` | Explorer    | Designs and runs session-based exploratory testing (SBTM) — charters, tours, timeboxed sessions, and structured session notes                                                                                                                                           |
 | `/negative-test-agent`    | Contrarian  | Designs negative and error-path tests — invalid/malformed/missing inputs and adverse conditions, verifying graceful rejection with no corruption                                                                                                                        |
 
@@ -338,7 +337,7 @@ Each agent is **independent**: it saves outputs to `outputs/<agent-id>/` and nev
 | ------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/bug-report-agent`       | Catcher  | Creates structured, actionable bug reports with root cause analysis                                                                            |
 | `/jira-bug-tracker-agent` | Tracker  | Fetches bug data from Jira and generates dashboard reports with status/priority metrics                                                        |
-| `/release-note-agent`     | Releaser | Generates milestone-based release notes as Markdown + Word (.docx) from project context and Jira bug data                                      |
+| `/release-note-agent`     | Releaser | Generates milestone-based release notes as a verified Google Doc + Markdown backup from project context and Jira Bug Tracker data              |
 | `/root-cause-agent`       | Digger   | Performs root cause analysis on defects/incidents — 5 Whys, Fishbone (6M), timeline reconstruction, and corrective/preventive actions          |
 | `/test-summary-agent`     | Digest   | Produces the IEEE 829 Test Summary Report at cycle/milestone/release close with a defect matrix and go/no-go recommendation                    |
 | `/execution-report-agent` | Reporter | Generates run-level execution/cycle reports from run data (JUnit/Playwright JSON) — pass/fail/flaky counts, failure grouping, and trend deltas |
@@ -379,29 +378,30 @@ Each agent is **independent**: it saves outputs to `outputs/<agent-id>/` and nev
 
 ---
 
-## Merged Agents & Command Aliases
+## Merged Agents
 
-In v4.1, 9 specialist agents were merged into 4 destination agents as **modes** (76 → 67 agents). The old slash commands still work as aliases and open the destination agent in the matching mode.
+In v4.1, 10 specialist agents were merged into destination agents as **modes**. `/test-scenario-agent` (Strategist) runs scenario generation and test design as one lifecycle, with technique design `[TD]`, coverage review `[CR]`, and white-box `[WB]` modes. Each agent has exactly **one** slash command, and the old commands were removed. To use a merged capability, run the destination agent and pick the mode.
 
-| Old command (alias)        | Now runs                          | Mode     |
-| -------------------------- | --------------------------------- | -------- |
-| `/boundary-test-agent`     | `/test-design-agent` (Designer)   | `[BVA]`  |
-| `/equivalence-agent`       | `/test-design-agent` (Designer)   | `[EP]`   |
-| `/decision-table-agent`    | `/test-design-agent` (Designer)   | `[DT]`   |
-| `/state-transition-agent`  | `/test-design-agent` (Designer)   | `[ST]`   |
-| `/stress-test-agent`       | `/load-test-agent` (Hauler)       | `[ST]`   |
-| `/spike-test-agent`        | `/load-test-agent` (Hauler)       | `[SK]`   |
-| `/soak-test-agent`         | `/load-test-agent` (Hauler)       | `[SO]`   |
-| `/swagger-agent`           | `/api-analysis-agent` (Inspector) | `[SPEC]` |
-| `/simple-bug-report-agent` | `/bug-report-agent` (Catcher)     | `[QB]`   |
+| Removed command            | Use instead                         | Mode     |
+| -------------------------- | ----------------------------------- | -------- |
+| `/test-design-agent`       | `/test-scenario-agent` (Strategist) | `[TD]`   |
+| `/boundary-test-agent`     | `/test-scenario-agent` (Strategist) | `[BVA]`  |
+| `/equivalence-agent`       | `/test-scenario-agent` (Strategist) | `[EP]`   |
+| `/decision-table-agent`    | `/test-scenario-agent` (Strategist) | `[DT]`   |
+| `/state-transition-agent`  | `/test-scenario-agent` (Strategist) | `[ST]`   |
+| `/stress-test-agent`       | `/load-test-agent` (Hauler)         | `[ST]`   |
+| `/spike-test-agent`        | `/load-test-agent` (Hauler)         | `[SK]`   |
+| `/soak-test-agent`         | `/load-test-agent` (Hauler)         | `[SO]`   |
+| `/swagger-agent`           | `/api-analysis-agent` (Inspector)   | `[SPEC]` |
+| `/simple-bug-report-agent` | `/bug-report-agent` (Catcher)       | `[QB]`   |
 
-Outputs of a merged mode go to the destination agent's folder (for example, `[BVA]` writes to `outputs/test-design-agent/`). Bug severity, priority and pass-rate scales are defined once in `_sdet/knowledge/shared.md`.
+Outputs of a merged mode go to the destination agent's folder (for example, `[BVA]` writes to `outputs/test-scenario-agent/test-design/`). Bug severity, priority and pass-rate scales are defined once in `_sdet/knowledge/shared.md`.
 
 ---
 
 ## Agents Overview (core workflow)
 
-The 10 agents below make up the main delivery workflow. The other agents are listed in the [Agent Catalog](#agent-catalog-all-67).
+The 10 agents below make up the main delivery workflow. The other agents are listed in the [Agent Catalog](#agent-catalog-all-66).
 
 ### 1. MOM Agent
 
@@ -441,12 +441,12 @@ The 10 agents below make up the main delivery workflow. The other agents are lis
 
 **Produces:**
 
-| Output                                            | Location                                                     |
-| ------------------------------------------------- | ------------------------------------------------------------ |
-| Baseline snapshot of the supplied sheet           | `outputs/user-stories-agent/<date>-<scope>/baseline.json`    |
-| Coverage, gap & change analysis (`.md`)           | `outputs/user-stories-agent/<date>-<scope>/user-stories-analysis.md` |
-| Approved change set                               | `outputs/user-stories-agent/<date>-<scope>/changes.json`     |
-| Updated user-story Google Sheet (same supplied copy) | Google Drive — edited in place after approval, verified    |
+| Output                                               | Location                                                             |
+| ---------------------------------------------------- | -------------------------------------------------------------------- |
+| Baseline snapshot of the supplied sheet              | `outputs/user-stories-agent/<date>-<scope>/baseline.json`            |
+| Coverage, gap & change analysis (`.md`)              | `outputs/user-stories-agent/<date>-<scope>/user-stories-analysis.md` |
+| Approved change set                                  | `outputs/user-stories-agent/<date>-<scope>/changes.json`             |
+| Updated user-story Google Sheet (same supplied copy) | Google Drive — edited in place after approval, verified              |
 
 **Flow:** read the existing sheet → analyze selected sources → classify coverage (Covered / Partially covered / Missing / Conflicting / Unclear) → propose Retained / Modified / New / Removed / TBD → approval → `automation/scripts/user-stories/gsheet.js apply` (dry run, apply, verify)
 
@@ -541,35 +541,35 @@ The 10 agents below make up the main delivery workflow. The other agents are lis
 
 ### 6. Test Case Generator
 
-> **Role:** Senior QA Engineer — generates comprehensive manual test cases from user stories
+> **Role:** Senior QA Engineer — expands the finalized scenario set into detailed, traceable manual test cases
 
 **Accepts:**
 
-- User stories from `outputs/user-stories-agent/`
-- Test scenarios from `outputs/test-scenario-agent/`
-- Reference test cases from `project-docs/Milestone N/` (Excel format)
-- SRS documents from `outputs/srs-agent/`
+- Finalized test scenarios from `outputs/test-scenario-agent/milestone-N/` (`scenarios-milestone-N.json` + `test-scenarios-milestone-N.md`) — primary source
+- Approved user stories / AC from `outputs/user-stories-agent/` and `outputs/acceptance-criteria-agent/` (story-driven fallback only when the user chooses it)
+- SRS, API, and repo analysis outputs for rules, endpoints, and data
+- Reference test cases from `project-docs/Milestone N/` (format reference)
+
+**Modes:** `[GT]` generate test cases (scenario-driven / hybrid / story-driven) · `[RV]` adversarial review of existing test cases
 
 **Produces:**
 
-| Output                          | Location                                                                |
-| ------------------------------- | ----------------------------------------------------------------------- |
-| Test cases per portal (`.xlsx`) | `outputs/test-case-agent/milestone-N/[Portal-Name]_TestCases.xlsx`      |
-| Test cases per portal (`.md`)   | `outputs/test-case-agent/milestone-N/TestCases-[Portal]-Milestone-N.md` |
+| Output                                 | Location                                                                                  |
+| -------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Test cases per portal (Google Sheet)   | `[Portal]_TestCases - Milestone N` (created via `automation/scripts/test-case/gsheet.js`) |
+| Sheet source data per portal (`.json`) | `outputs/test-case-agent/milestone-N/testcases-[Portal]-milestone-N.json`                 |
+| Test cases per portal (`.md`)          | `outputs/test-case-agent/milestone-N/TestCases-[Portal]-Milestone-N.md`                   |
+| Scenario coverage report (`.md`)       | `outputs/test-case-agent/milestone-N/scenario-coverage-milestone-N.md`                    |
 
-**XLSX format (per portal):**
+No `.xlsx` or CSV files are generated.
 
-- **Dashboard sheet** — COUNTIF summary by Type (Functional/Validation/UI/API), Issue Status (Pass/Fail), Severity (S0-S3)
-- **Feature sheets** — one sheet per feature/module with columns: Sr. No, MODULE, DESCRIPTION, TYPE, SEVERITY, PRE-REQUISITE, EXPECTATIONS/VERIFICATION POINTS, STATUS, Jira Link, Regression Status, Jira Link
+**Google Sheet format (per portal):**
 
-**Coverage per feature:**
+- **Dashboard tab** — live COUNTIF summary per module tab: Total, Type (Functional/Validation/UI/API), Severity (S0-S3), Execution Status, Regression Status, Technique, plus Scenario Coverage counts
+- **Module tabs** — columns: Sr. No, Test Case ID, MODULE, DESCRIPTION (`[US][TS][TECHNIQUE]` prefix), TYPE, SEVERITY, PRE-REQUISITE, TEST DATA, TEST STEPS, EXPECTATIONS/VERIFICATION POINTS, STATUS, Jira Link, Regression Status, Jira Link, Comments
+- **Scenario Coverage tab** — each scenario's test case IDs and status (Covered / Partial / Skipped / Blocked), orphan cases, requirements without a finalized scenario
 
-- 2-3 positive scenarios
-- 3-4 negative scenarios
-- 2-3 edge/boundary cases
-- 1 CRUD lifecycle scenario (where applicable)
-- 1 security scenario
-- 1 error handling scenario
+**Coverage:** every applicable scenario is expanded into as many cases as its distinct conditions need (EP, BVA, DT, ST, UC, PW, EG, CE, SY at case level; CRUD lifecycle; cross-portal, API, security, and permission cases) — no fixed quota.
 
 **Invoke:** `/test-case-agent`
 
@@ -687,7 +687,7 @@ The 10 agents below make up the main delivery workflow. The other agents are lis
 
 ### 10. Retest Agent
 
-> **Role:** Senior Automation Engineer & Release Gatekeeper — validates bug fixes, verifies deployments, retests via browser, manages Jira lifecycle, reports to Google Chat
+> **Role:** Senior Automation Engineer & Release Gatekeeper — validates bug fixes, verifies deployments, retests via browser, manages Jira lifecycle, reports in the terminal (Google Chat only on request)
 
 **Two input modes:**
 
@@ -703,7 +703,7 @@ The 10 agents below make up the main delivery workflow. The other agents are lis
 | 3. Deploy Check  | Verifies fix commits exist in deployed branches (FE + BE repos)                                                    |
 | 4. Retest        | Code analysis (diff review) → Browser retest (login → reproduce → verify) → Regression check → Evidence collection |
 | 5. Ticket Update | Attaches evidence to Jira, transitions to DONE/REOPEN, creates regression tickets                                  |
-| 6. Report        | Generates XLSX + MD report, sends Google Chat summary                                                              |
+| 6. Report        | Generates XLSX + MD report; Chat summary only on request                                                            |
 
 **Accepts:**
 
@@ -716,7 +716,7 @@ The 10 agents below make up the main delivery workflow. The other agents are lis
 | ----------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | Retest sweep report (`.xlsx` + `.md`)     | `outputs/retest-agent/retest-report-YYYY-MM-DD.*`                                                   |
 | Evidence per ticket                       | `outputs/retest-agent/evidence/{TICKET_ID}/` (screenshots, console errors, network logs, code diff) |
-| Google Chat notifications                 | Sent to configured webhook (summary + approval requests)                                            |
+| Google Chat notifications                 | Only when you ask, after you approve the exact text                                                |
 | Jira comments + transitions + attachments | Updated directly on tickets with evidence files attached                                            |
 
 **Config file** (`automation/config/qa-retest-config.json`):
@@ -762,9 +762,9 @@ Before using any agent, fill in `project-context.md` at the project root. This f
 
 ## Google Chat Notifications
 
-All agents send **Google Chat webhook notifications** when they need your approval — so you get alerted even if you're not watching the terminal.
+Agents **do not send Google Chat messages on their own**. Approval requests, alerts and summaries stay in the terminal. A Chat message is sent only when you explicitly ask for one, after the agent shows you the exact text and you approve it.
 
-**Setup:** Add your webhook URL to `automation/config/qa-retest-config.json` or `.env`:
+**Setup (only needed if you want to ask for Chat messages):** add your webhook URL to `automation/config/qa-retest-config.json` or `.env`:
 
 ```json
 {
@@ -772,14 +772,7 @@ All agents send **Google Chat webhook notifications** when they need your approv
 }
 ```
 
-**When notifications are sent:**
-
-- Config or settings need confirmation
-- Draft output ready for review (bug reports, test cases, SRS, etc.)
-- Agent needs you to choose between options
-- Any point where the agent is blocked waiting for your response
-
-If no webhook is configured, agents skip notifications silently.
+If no webhook is configured and you ask for a message, the agent tells you it cannot send it.
 
 ---
 
@@ -966,7 +959,7 @@ npm run codegen
 ### Workflows (`_sdet/workflows/`)
 
 Each package has `workflow.yaml`, `instructions.md` and `checklist.md`:
-`analyze-repo`, `generate-mom`, `generate-srs`, `generate-test-cases`, `generate-test-scenarios`, `generate-user-stories`, `report-bugs`, `run-retest-sweep`, `run-scenario-sheet`, `write-acceptance-criteria`, `write-api-tests`, `write-automation-tests`.
+`analyze-repo`, `elicit-requirements`, `generate-mom`, `generate-srs`, `generate-test-cases`, `generate-test-scenarios`, `generate-user-stories`, `report-bugs`, `run-retest-sweep`, `run-scenario-sheet`, `write-acceptance-criteria`, `write-api-tests`, `write-automation-tests`.
 
 ### Tasks (`_sdet/tasks/`)
 

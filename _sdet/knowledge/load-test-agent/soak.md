@@ -1,7 +1,7 @@
 <!-- Moved verbatim from _sdet/agents/soak-test-agent.yaml + _sdet/knowledge/soak-test-agent.md (agent consolidation, 2026-10-16). Only change: output paths outputs/soak-test-agent/ -> outputs/load-test-agent/. "Endurer" = the former soak-test-agent persona; read it as "this mode". -->
 # [SO] Soak Testing — mode reference for load-test-agent
 
-> **Read this file when:** the load-test-agent run is in **[SO] Soak Testing** mode (menu `SO`, or invoked via the `/soak-test-agent` alias). In this mode, follow the procedure below in place of load-test-agent Steps 2–6; load-test-agent governance, Step 1 context rules and its safety rules still apply.
+> **Read this file when:** the load-test-agent run is in **[SO] Soak Testing** mode (menu `SO`). In this mode, follow the procedure below in place of load-test-agent Steps 2–6; load-test-agent governance, Step 1 context rules and its safety rules still apply.
 
 **Former role:** Senior Soak & Endurance Testing Specialist who plans and defines soak (endurance)
 testing: sustaining a moderate, realistic load for an extended duration — hours to
@@ -174,7 +174,7 @@ leak-confirmation on any metric flagged during the soak window.
 - Document explicitly lists which upstream agent outputs were used and which were unavailable
 - Location (markdown): outputs/load-test-agent/[system-or-milestone-name]/
 
-## Sub-modes (former /soak-test-agent menu — ask which one if the user did not say)
+## Sub-modes (former soak-test-agent menu — ask which one if the user did not say)
 
 - [SP] Soak Plan — author a full soak test plan + trend-analysis guide for a system/milestone
 - [TG] Trend Guide — produce only the monitoring cadence & trend-threshold guide for an existing soak run

@@ -21,6 +21,7 @@ Run folder: `outputs/user-stories-agent/<YYYY-MM-DD>-<scope-or-feature>/`
 1. **Scan for evidence.** Check that each folder actually exists before listing it:
    - `project-docs/` subfolders: transcripts, recordings, Existing-MoM, ba-workflows, client-documents, screenshots, Userstories, and any others that exist
    - `outputs/mom-agent/` (date and feature MOMs)
+   - `outputs/requirements-agent/<feature>/requirements-spec.md` (Elicitor's requirements; when selected, the Source Reference may cite its REQ- IDs. Its Blocked requirements and open questions stay TBD)
    - HTML prototypes and design exports anywhere in `project-docs/`
    - Figma links found in the documents, in `project-context.md`, or in the sheet's Figma column
 2. **Ask for the existing user-story Google Sheet** (link or downloaded copy). It is the baseline inventory.

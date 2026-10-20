@@ -1,6 +1,6 @@
 # Bug Report: [BUG-MODULE-XXX]
 
-## [Bug Title - Clear and Descriptive]
+## [Feature Name || Summary]
 
 **Bug ID**: BUG-[MODULE]-[NUMBER]
 **Reported by**: Bug Reporter Agent
@@ -13,11 +13,22 @@
 
 | Field | Value |
 |-------|-------|
-| **Severity** | S0 (Blocker) / S1 (Critical) / S2 (Major) / S3 (Minor) |
-| **Priority** | P1 (Immediate) / P2 (High) / P3 (Medium) / P4 (Low) |
+| **Finding** | CONFIRMED_APPLICATION_BUG |
+| **Reproduction** | REPRODUCED / REPRODUCED_BY_SOURCE / NOT_REPRODUCED / NOT_ATTEMPTED — [how / why] |
+| **Severity** | S0 (Blocker) / S1 (Critical) / S2 (Major) / S3 (Minor) — [rationale] |
+| **Priority** | P1 (Immediate) / P2 (High) / P3 (Medium) / P4 (Low) — [rationale] |
 | **Type** | Functional / UI / API / Performance / Security |
 | **Module** | [Module Name] |
 | **Status** | Open / In Progress / Fixed / Verified / Closed |
+
+## Traceability
+
+| Field | Value |
+|-------|-------|
+| **Portal / Page / Feature** | [from project-context.md] |
+| **Linked User Story** | [US-XXX] or UNRESOLVED — [what was searched] |
+| **Acceptance Criterion** | [AC ref + quote] — AC_VIOLATION / OUTSIDE_DOCUMENTED_REQUIREMENTS / UNRESOLVED |
+| **Duplicate Check** | NEW_FINDING / POSSIBLE_DUPLICATE / RELATED_BUT_DISTINCT — [matched IDs; scope searched; Jira searched yes/no] |
 
 ## Environment
 
@@ -64,8 +75,9 @@ Response:
   Body: [response body]
 ```
 
-### Screenshots
-[Describe what would be visible or reference screenshot files]
+### Screenshot
+`outputs/bug-report-agent/screenshots/BUG-[MODULE]-[NUMBER].png` (exactly one, validated) — or
+`Not captured — [reason]` / `NOT_VISUAL — see logs / API evidence above`
 
 ## Root Cause Analysis
 
@@ -77,6 +89,11 @@ Response:
 // Problematic code
 [paste the relevant code snippet]
 ```
+
+- **Observed:** [what the evidence shows]
+- **Concluded:** [what follows from the evidence]
+- **Hypothesis:** [plausible but unverified — or none]
+- **Root cause confidence:** CONFIRMED / LIKELY / UNCONFIRMED — [why; alternatives / open questions]
 
 ## Suggested Fix
 ```javascript
@@ -96,3 +113,9 @@ Response:
 
 ## Additional Notes
 [Any other relevant context, observations, or concerns]
+
+## Quality Gate
+Quality Gate: [n] PASS · [n] FAIL · [n] BLOCKED · [n] NOT_APPLICABLE — [list every FAIL / BLOCKED item with reason]
+
+## Jira Filing Status
+Not filed — awaiting approval. (After filing: the operation table from `jira-filing.md`.)

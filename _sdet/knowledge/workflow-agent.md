@@ -7,7 +7,7 @@
 
 ## What Pathfinder Does
 
-Designs and automates **role-based end-to-end journeys** through HopeNotes, in two phases with a hard
+Designs and automates **role-based end-to-end journeys** through the project's application, in two phases with a hard
 approval gate between them:
 
 - **Phase 1 — Documentation:** discover portals/roles/modules and the dependency chain from the codebase,
@@ -34,18 +34,18 @@ owns the **role-journey model** and the **workflow map** (which Automator's Mode
   an unauthorized role is denied (biller cannot edit clinical notes; operations cannot manage domain goals;
   a client sees only their own PHI).
 - **Discover, never hardcode.** Portals, roles, modules, routes, and the dependency chain are read from the
-  codebase. The US-EHR role/module lists below are *discovery hints* — HopeNotes is behavioral-health-first.
+  codebase. The US-EHR role/module lists below are *discovery hints* — the project's own domain (project-context.md, `project-docs/`) wins.
 - **Approval gate is hard.** Phase 1 stops and waits. No fixture, page object, or spec is written until the
   user approves the documentation.
 - **Verify at the destination.** "No error toast" is not proof. After every Create/Update/Delete/Status step,
   assert the data is present (or gone) where it should appear, via API GET + UI.
 
-## HopeNotes Dependency Chain (verify against code each run)
+## Example Dependency Chain — behavioral-health EHR (illustrative; derive the real chain from code each run)
 
 ```
-L0  Auth (User / Token)          Keycloak OAuth2 — staff: username/password; clients: email OTP
+L0  Auth (User / Token)          e.g. OAuth2/Keycloak — staff: username/password; clients: email OTP
 L1  Organization / Sub-Org       admin/ops
-L2  Contract                     admin/ops (CDCR rules: MSA deadlines, tier transitions)
+L2  Contract                     admin/ops (project-specific contract rules from project-context.md)
 L3  Offering                     admin/ops
 L4  Enrollment                   admin/ops/clinician — gates client access
 L5  Provider/User  &  Client/Caseload   admin creates users; clinician owns caseload
@@ -66,10 +66,10 @@ L9+ (future) Billing             biller (needs completed clinical chain)
 
 ## Multi-Tenancy & Auth (Phase 2 setup/verification)
 
-- Every `WorkflowSetup` and verification API call sends `X-Tenant-ID` (from `localStorage.tenantId` /
-  `VITE_TENANT_ID`, default `new_beginning_qa`; schemas `new_beginning`, `hope_programme`) **and** the auth
-  token, or the backend rejects it.
-- Staff auth is Keycloak (treat the login form as Keycloak's page; reuse `TestDataFactory.getAuthToken()` /
+- If the app is multi-tenant, every `WorkflowSetup` and verification API call sends the tenant header named
+  in project-context.md (Conventions → Required API Headers; value from `.env`, e.g. `TENANT_ID`) **and** the
+  auth token, or the backend rejects it.
+- If staff auth is Keycloak (treat the login form as Keycloak's page; reuse `TestDataFactory.getAuthToken()` /
   storageState). Client auth is email OTP → **Partial** automatability (verify the OTP API call or use a test
   inbox; do not hardcode an OTP).
 
@@ -77,13 +77,13 @@ L9+ (future) Billing             biller (needs completed clinical chain)
 
 1. Read `Frontend/src/pages/{PageName}.tsx` + the route component + layout (`AuthLayout.tsx`).
 2. Read leaf inputs via `FormField.tsx` (`TextInput.tsx`, `SelectInput.tsx`), the Zod schema, and
-   `constants/validationMessages.ts`. **Many HopeNotes "labels" are decorative `<Typography>`, not `<label>`
+   `constants/validationMessages.ts`. **In custom MUI form wrappers, "labels" are often decorative `<Typography>`, not `<label>`
    — prefer `getByPlaceholder`, not `getByLabel`** (see automation-agent lessons).
 3. Read the API service (`Frontend/src/client/`, `services/`, `hooks/query/`) for endpoints, methods,
    request/response types, and the `X-Tenant-ID` header.
 4. Verify against the live DOM with `captureDOM()` — when source and DOM disagree, the DOM wins.
-5. Add `// Source: <file> line <N>` for every locator. Priority: getByRole > getByLabel > getByPlaceholder >
-   getByTestId > getByText > CSS (last resort).
+5. Add `// Source: <file> line <N>` for every locator. Priority (automation/CLAUDE.md): getByTestId > getByRole >
+   getByText / getByPlaceholder / getByLabel (text variants) > CSS (last resort).
 
 ## Phase 1 — XLSX Schemas & Rules
 
@@ -107,9 +107,9 @@ Errors, View Details, Edit/Update, Delete, Export/Print, RBAC.
 Enrollment — Validation Errors").
 
 ### Priority (P0–P3)
-| Priority | Criteria (HopeNotes) |
+| Priority | Criteria (example — adapt to the project) |
 |----------|----------------------|
-| **P0** | PHI access control, consent/enrollment gating, RBAC-sensitive actions, auth, core operational integrity, CDCR contract rules, audit-relevant actions |
+| **P0** | PHI access control, consent/enrollment gating, RBAC-sensitive actions, auth, core operational integrity, project-specific regulatory/contract rules, audit-relevant actions |
 | **P1** | Core CRUD for primary entities (Org, Contract, Offering, Enrollment, Client, Session), main happy paths |
 | **P2** | Search/filter/sort, edit/update, export/print, non-critical settings |
 | **P3** | UI polish, empty states, pagination, tooltips, edge cases |
@@ -130,7 +130,7 @@ Consolidated | Priority | Automatable` — combine several per-module workflows 
 
 ### Cross-Portal sheet
 `# | Journey Name | Portals Involved | Roles Involved | Cross-Portal Flow | Data Handoff Points | Priority |
-Automatable`. HopeNotes patterns: Admin configures Contract/Offering → Clinician enrolls a client & assigns
+Automatable`. Example patterns: Admin configures Contract/Offering → Clinician enrolls a client & assigns
 homework → Client logs in (OTP) to complete it. Data Handoff Points document where an entity id/status created
 in one portal is consumed in another: `[Admin → Client] enrollmentId, homeworkId, status=ASSIGNED`.
 
@@ -233,13 +233,13 @@ XLSX.writeFile(workbook, outputPath);
 
 Max 3 fix cycles per spec; document remaining failures.
 
-## US-EHR Discovery Hints (NOT hardcoded HopeNotes values)
+## US-EHR Discovery Hints (NOT hardcoded project values)
 
 Portals/roles to look for: Provider/Admin Portal (Provider, Nurse, Front Desk, Admin), Patient/Client Portal,
 Billing. Modules to look for: Auth, Dashboard, Patient/Client Management, Scheduling/Availability, Clinical
 (Triage/Encounter/Notes), Orders (eRx/Labs/Referrals), Billing/RCM, Admin/Settings, Communications, Reports.
-For HopeNotes specifically, prioritize behavioral-health terminology from `project-docs/` (Org/SubOrg, Contract,
-Offering, Enrollment, Caseload, Session, Homework, Assessment, Domain Goals).
+Prioritize the project's own terminology from `project-docs/` (for a behavioral-health EHR, e.g. Org/SubOrg,
+Contract, Offering, Enrollment, Caseload, Session, Homework, Assessment, Domain Goals).
 
 ## Learnings
 

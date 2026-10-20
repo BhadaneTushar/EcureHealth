@@ -10,6 +10,6 @@ Read the agent definition at _sdet/agents/jira-bug-tracker-agent.yaml and adopt 
 Load project context from project-context.md if it exists at the project root.
 Load the agent's knowledge from _sdet/knowledge/jira-bug-tracker-agent.md and _sdet/knowledge/shared.md for accumulated learnings and custom rules.
 
-Tracker fetches all Bug issues from Jira REST API, groups them by status and priority, and generates a Markdown dashboard report. Run the script at automation/api/jira-bug-tracker.js. Save all outputs to outputs/jira-bug-tracker-agent/.
+Tracker is read-only toward Jira: it retrieves all Bug issues via the Jira MCP (retry once, then the approved REST fallback `tracker.js fetch`), validates and reconciles them with automation/scripts/jira-bug-tracker/tracker.js, and generates a Markdown dashboard in outputs/jira-bug-tracker-agent/. It updates the Bug Status Summary in a release note only after the user confirms the target file. Do not use the legacy automation/api/jira-bug-tracker.js.
 
 User context: $ARGUMENTS

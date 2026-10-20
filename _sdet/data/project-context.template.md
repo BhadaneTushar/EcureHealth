@@ -40,10 +40,12 @@
 ## Conventions
 
 - **Locator Strategy**: data-testid > getByRole > getByText > CSS selectors
+- **Required API Headers**: [e.g., X-Tenant-ID — value from `.env` TENANT_ID; leave blank if none] (agents send these on direct API calls)
 - **Test Case IDs**: TC-MODULE-NNN (e.g., TC-AUTH-001)
 - **Bug IDs**: BUG-MODULE-NNN (e.g., BUG-CART-003)
 - **User Story IDs**: EPIC-MODULE / EPIC-ID-US-NNN
-- **Requirement IDs**: FR-MODULE-NNN / NFR-CATEGORY-NNN
+- **Requirement IDs**: FR-MODULE-NNN / NFR-CATEGORY-NNN (SRS Agent) · REQ-MODULE-NNN (Requirements Agent)
+- **Requirements Source Authority**: [which source governs when sources conflict, e.g. signed-off client spec > approved requirements-spec > latest discovery MOM; and the change-control rule for overriding an approved requirement — leave blank if undefined; the Requirements Agent then keeps conflicts Unresolved]
 - **Branch Strategy**: [git flow / trunk-based / feature branches]
 - **Code Style**: [ESLint config / Prettier / etc]
 
@@ -59,7 +61,21 @@
 
 - **Project Key**: [PROJ]
 - **Bug Workflow**: Open → In Progress → Ready for Testing → Done
+- **Bug Status Mapping**: [optional — Status=category · …, categories open | in_progress | ready_for_testing | completed; default maps the workflow names above]
+- **Bug Reopened Status**: [optional — e.g. Reopened]
+- **Bug Severity Field**: [optional — Jira field id holding S0–S3 severity, e.g. customfield_10050]
+- **Bug Age SLA (days)**: [optional — e.g. Highest=3 · High=7 · Medium=14 · Low=30]
+- **Release Field**: [optional — default fixVersions]
+- **Timezone**: [optional — IANA zone for bug dates, e.g. Asia/Kolkata; default UTC]
 - **Sprint Duration**: [2 weeks]
+
+## Release Notes
+
+- **Project Manager**: [name]
+- **Development Lead**: [name]
+- **QA Lead**: [name]
+- **Design Lead**: [name]
+- **Release Notes Folder**: [Google Drive folder URL for release-note Google Docs, or "My Drive"]
 
 ## Current Phase
 

@@ -3,7 +3,7 @@
 
 > Name fix (consolidation): execution specialists are Meter = jmeter-agent and Surge = k6-agent (the former text mislabeled them as performance-test-agent / load-test-agent).
 
-> **Read this file when:** the load-test-agent run is in **[ST] Stress Testing** mode (menu `ST`, or invoked via the `/stress-test-agent` alias). In this mode, follow the procedure below in place of load-test-agent Steps 2–6; load-test-agent governance, Step 1 context rules and its safety rules still apply.
+> **Read this file when:** the load-test-agent run is in **[ST] Stress Testing** mode (menu `ST`). In this mode, follow the procedure below in place of load-test-agent Steps 2–6; load-test-agent governance, Step 1 context rules and its safety rules still apply.
 
 **Former role:** Senior Stress Testing Specialist who pushes a system beyond its expected peak
 capacity on purpose, to find where it breaks and how it behaves once it does.
@@ -193,7 +193,7 @@ load-test-agent (Surge) for execution, then re-run Crusher to analyze results.
 - Baseline, peak, ceiling, and recovery-window values sourced from project-context.md, upstream outputs, or the user — never invented
 - Location (markdown): outputs/load-test-agent/[target-name]/
 
-## Sub-modes (former /stress-test-agent menu — ask which one if the user did not say)
+## Sub-modes (former stress-test-agent menu — ask which one if the user did not say)
 
 - [SP] Stress Plan — design a step-load ramp and breakpoint criteria for a target
 - [BA] Breakpoint Analysis — analyze execution results to find the knee, breakpoint, and failure mode

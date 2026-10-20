@@ -5,7 +5,9 @@
 
 ## Core Purpose
 Scanner analyzes frontend and backend repositories to extract **structured testing intelligence**.
-It does NOT generate test scripts — it produces 6 structured Markdown files consumed by downstream agents.
+It does NOT generate test scripts — it produces up to 6 structured Markdown files (only those for the confirmed
+FE / BE / FS scope) consumed by downstream agents. Procedure, evidence rules and quality gate: the YAML
+(`critical_actions`, `output_standard`, `task_7_testability`, `change_impact`, `quality_gate`).
 
 ## 6 Output Documents
 | # | File | Content | Consumed By |
@@ -14,16 +16,12 @@ It does NOT generate test scripts — it produces 6 structured Markdown files co
 | 2 | `playwright-locators.md` | Playwright-friendly locators per page | Automation Agent, Test Case Generator |
 | 3 | `ui-components.md` | Reusable components: forms, tables, modals, etc. | Automation Agent, Test Case Generator |
 | 4 | `api-endpoints.md` | API endpoints with method, payload, response, auth | API Test Agent, Security Test Agent |
-| 5 | `ui-api-mapping.md` | UI action → API call mapping + gaps | Test Scenario Agent, Change Impact Agent |
+| 5 | `ui-api-mapping.md` | UI action → API call mapping + gaps (FS only) | Test Scenario Agent, Workflow Agent, Risk Analysis Agent |
 | 6 | `user-flows.md` | End-to-end user flows (login, CRUD, search) | Test Scenario Agent, Automation Agent |
 
-## Playwright Locator Priority (STRICT ORDER — authoritative rule: YAML critical_actions "LOCATOR PRIORITY"; same order as automation/CLAUDE.md)
-1. `page.getByTestId()` — elements with data-testid
-2. `page.getByRole()` — buttons, links, headings, textboxes, checkboxes
-3. `page.getByLabel()` / `page.getByPlaceholder()` / `page.getByText()` — labelled inputs, placeholder text, text content
-4. `page.locator()` — CSS/XPath as last resort only
-
-**NEVER use fragile CSS selectors** like `div > div > span.classname`.
+## Playwright Locator Priority
+`data-testid` > role > text > CSS (last resort) — the full rule, including when `getByLabel` / `getByPlaceholder`
+may be used (tier-3 text variants only), lives in YAML critical_actions "LOCATOR PRIORITY". Do not restate it here.
 
 ## Framework Detection Patterns
 ### Frontend
@@ -51,3 +49,7 @@ It does NOT generate test scripts — it produces 6 structured Markdown files co
 - Generating test scripts (not Scanner's responsibility)
 - Missing UI-to-API mappings for form submissions
 - Skipping auth requirements on endpoint documentation
+- Ranking `getByLabel` / `getByPlaceholder` above `getByRole`, or inventing a `data-testid` the source does not render
+- Calling an endpoint "unused" because the inspected frontend does not call it (other clients may)
+- Presenting Inferred findings as Confirmed, or citing line numbers that were not read
+- Creating empty documents for out-of-scope tasks just to have 6 files
