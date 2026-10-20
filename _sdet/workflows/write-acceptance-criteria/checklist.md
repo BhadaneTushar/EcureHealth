@@ -2,47 +2,51 @@
 
 ## Agent: Definer (Acceptance Criteria Agent)
 
-### Input Collection
-- [ ] Epic key collected and validated against project-context.md
-- [ ] User story details collected (title, role, goal, benefit)
-- [ ] Screenshots/screens noted for inline referencing (if provided)
+### Inputs & Context
+- [ ] Only missing inputs were requested (epic, story, destination)
+- [ ] Publishing destination confirmed: Jira / User Stories Sheet / Both / Local Markdown — Jira not assumed
+- [ ] Epic key validated against project-context.md; epic and story verified where Jira is needed
+- [ ] Run mode decided: create / revise / append
 
-### Research & Context Gathering
-- [ ] project-context.md loaded for portal names, roles, and conventions
-- [ ] project-docs/ searched for relevant client documents and transcripts
-- [ ] outputs/mom-agent/ searched for meeting discussions and decisions
-- [ ] outputs/srs-agent/ searched for formal requirements and business rules
-- [ ] outputs/user-stories-agent/ checked for existing related stories
-- [ ] Research summary presented to user
+### Requirements & Evidence
+- [ ] Accessible sources reviewed (project-docs/, MOM, SRS, user stories, prior AC, designs, Jira)
+- [ ] Inaccessible sources disclosed — no claim of reading what could not be opened
+- [ ] Sources cited with real dates, timestamps, sections, FR-IDs or frame names
+- [ ] Confirmed requirements separated from assumptions and open questions
+- [ ] Conflicts recorded and raised — not silently resolved
 
-### User Story Draft
-- [ ] User story follows "As a [role], I want [goal], so that [benefit]" format
-- [ ] Role is a real persona from the project
-- [ ] Goal is specific and actionable
-- [ ] Benefit articulates real business value
+### Business Logic & Workflow
+- [ ] Impacted feature / module identified
+- [ ] Impacted workflow identified (role, trigger, preceding and subsequent steps, resulting state)
+- [ ] Confirmed business rules extracted and covered IN the acceptance criteria
+- [ ] Dependencies and downstream effects covered where supported
+- [ ] No unsupported business logic, validation, permission or message invented
 
-### Acceptance Criteria Draft
-- [ ] AC written in bullet point format (not Given/When/Then, not tables)
-- [ ] Every AC bullet is independently testable by QA
-- [ ] Happy path covered
-- [ ] Key edge cases and validations included
-- [ ] Error handling and error messages specified
-- [ ] Context & Discussion section includes dates and source file references
-- [ ] Screen references included inline where relevant
-- [ ] Related requirements (FR-IDs, existing stories) linked
+### Acceptance Criteria Quality
+- [ ] Summary follows the configured convention ("As a [Role], I should be able to [action]")
+- [ ] Numbered `AC N — Title` sections with bullets; no tables in AC; no Given/When/Then unless requested
+- [ ] Each criterion specific, observable and testable, with confirmed terminology
+- [ ] Positive, negative, validation and exception scenarios covered where relevant
+- [ ] Existing valid AC retained; nothing duplicated; no removal without approval
+- [ ] Unclear rules marked [Needs Clarification]
+- [ ] Figma Design section only with a real design reference
 
-### User Approval
-- [ ] Complete draft presented to user for review
+### Approval Gate
+- [ ] Complete draft + destination + target issue/row presented with accurate counts
 - [ ] Google Chat webhook notification sent (if configured)
-- [ ] User explicitly approved before writing to Jira
+- [ ] Explicit approval received before any Jira or sheet change (per story unless the batch was approved)
 
-### Jira Integration
-- [ ] Jira stories created under the correct epic
-- [ ] Issue type set to Story
-- [ ] Description contains full AC content
-- [ ] Epic link set correctly
-- [ ] Jira ticket keys reported to user
+### Publishing
+- [ ] Jira: MCP first, REST API fallback, local fallback; existing story updated rather than duplicated
+- [ ] Jira description holds only AC sections + Figma link; unrelated content preserved
+- [ ] `.jira-approved` flag created only after approval
+- [ ] Sheet: correct row matched by User Story ID; AC column added only with approval; edited in place
+- [ ] Sheet: no non-empty AC cell overwritten without approval; cell read back to verify
+- [ ] Both: each destination verified and reported separately
+- [ ] No credentials, tokens or auth headers printed or saved
 
-### Output
-- [ ] AC document saved to outputs/acceptance-criteria-agent/
-- [ ] Summary table included with metrics
+### Output & Handoff
+- [ ] Local artifact saved to `outputs/acceptance-criteria-agent/AC-{epic-key}-{date}.md`
+- [ ] Business Logic, Context & Discussion, Related Requirements and Traceability Matrix included (local only)
+- [ ] Publishing status recorded per destination; metrics match the document
+- [ ] Next agent suggested (not invoked); open questions carried forward as open

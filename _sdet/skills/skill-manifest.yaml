@@ -2,6 +2,12 @@
 # Maps slash commands to agents and workflows
 
 skills:
+  # Orchestration
+  - command: "/qa-orchestrator"
+    agent: "qa-orchestrator"
+    description: "Maestro recommends the next agent, runs it only after approval, verifies output, and resumes from saved state"
+    type: "agent"
+
   # Discovery
   - command: "/mom-agent"
     agent: "mom-agent"
@@ -10,7 +16,7 @@ skills:
 
   - command: "/user-stories-agent"
     agent: "user-stories-agent"
-    description: "Narrator extracts user stories and epics from project documents"
+    description: "Narrator reviews the existing user-story Google Sheet against project evidence, finds coverage gaps, and applies approved New/Modified/Removed changes with source traceability"
     type: "agent"
 
   - command: "/srs-agent"
@@ -25,7 +31,7 @@ skills:
 
   - command: "/acceptance-criteria-agent"
     agent: "acceptance-criteria-agent"
-    description: "Definer writes acceptance criteria for user stories and creates them in Jira"
+    description: "Definer writes evidence-backed acceptance criteria and publishes them to Jira, the User Stories Sheet, both, or local"
     type: "agent"
 
   # Analysis

@@ -1,6 +1,7 @@
 # Generate MOM Workflow
 # Agent: Recorder (MOM Agent)
-# Purpose: Analyze meeting transcripts, recordings, and notes to generate structured Minutes of Meeting
+# Purpose: Read meeting transcripts line by line, track feature changes across meetings, and produce date-wise
+#          Minutes of Meeting as Markdown + Google Docs
 
 workflow:
   metadata:
@@ -12,15 +13,29 @@ workflow:
   config:
     loads:
       - "{project-root}/project-context.md"
+    template: "_sdet/data/templates/mom-template.md"
     scale_aware: true
 
   inputs:
     - name: "meeting_source"
-      description: "Transcript, recording, or notes file (from project-docs/transcripts/, project-docs/recordings/, or pasted text)"
+      description: "Transcript or notes (project-docs/transcripts/ or pasted text); if missing, the meeting recording video (project-docs/recordings/ or a user-provided file)"
       required: true
-    - name: "meeting_date"
-      description: "Date of the meeting (defaults to today if not provided)"
+    - name: "supporting_documents"
+      description: "Optional context from project-docs/ba-workflows/ and project-docs/client-documents/"
       required: false
+    - name: "history_sources"
+      description: "Earlier MOMs for change tracking: project-docs/Existing-MoM/, outputs/mom-agent/date-mom/, outputs/mom-agent/feature-mom/, MOM Google Docs in the Drive folder"
+      required: false
+    - name: "meeting_date"
+      description: "Date of the meeting (from the user or the source; ask if unknown)"
+      required: true
+    - name: "drive_folder"
+      description: "Google Drive folder URL/ID for MOM Google Docs (or My Drive)"
+      required: false
+
+  tools:
+    - "automation/scripts/mom/gdoc.js"
+    - "automation/scripts/mom/docx-text.py"
 
   instructions: "instructions.md"
   checklist: "checklist.md"
@@ -29,14 +44,15 @@ workflow:
     - path: "outputs/mom-agent/date-mom/"
       files:
         - "MOM-YYYY-MM-DD-session-topic.md"
-        - "MOM-YYYY-MM-DD-session-topic.docx"
     - path: "outputs/mom-agent/feature-mom/"
       files:
         - "MOM-FEATURE-feature-name.md"
-        - "MOM-FEATURE-feature-name.docx"
+    - path: "Google Drive (confirmed folder)"
+      files:
+        - "Google Doc 'MOM-YYYY-MM-DD-session-topic' — one per meeting date, published after user approval"
 
   handoff:
     suggest:
       - workflow: "generate-user-stories"
         agent: "user-stories-agent"
-        message: "MOM document is complete. Recommend activating Narrator (User Stories Agent) to extract user stories from the captured discussion topics, decisions, and action items."
+        message: "MOM document is complete. Recommend activating Narrator (User Stories Agent) to extract user stories from the captured discussion topics, decisions, action items, and change requests."

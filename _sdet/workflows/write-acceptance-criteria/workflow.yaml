@@ -1,6 +1,7 @@
 # Write Acceptance Criteria Workflow
 # Agent: Definer (Acceptance Criteria Agent)
-# Purpose: Research project documents and write acceptance criteria for user stories in a Jira epic
+# Purpose: Analyze user stories (impacted feature, workflow, confirmed business rules) and write evidence-backed,
+#          testable acceptance criteria — published after approval to Jira, the User Stories Sheet, both, or local only
 
 workflow:
   metadata:
@@ -15,13 +16,22 @@ workflow:
 
   inputs:
     - name: "epic_key"
-      description: "Jira epic key to create stories under (e.g., PROJ-123)"
+      description: "Jira epic key or other epic reference (e.g., PROJ-123)"
       required: true
-    - name: "story_details"
-      description: "User story details: title, user role, goal, benefit"
+    - name: "story"
+      description: "User story — pasted details, an existing Jira issue key, or a User Story ID in the User Stories Sheet"
       required: true
+    - name: "destination"
+      description: "Where approved AC go: jira | sheet | both | local (asked if not given; never defaults to Jira)"
+      required: true
+    - name: "user_stories_sheet"
+      description: "User Stories Sheet link or file (defaults to project-context.md Conventions → User Story Sheet)"
+      required: false
     - name: "screenshots"
-      description: "Screenshots or screen references to embed in AC (file paths or names)"
+      description: "Screenshots, Figma links/frames or prototypes to validate UI behavior against"
+      required: false
+    - name: "existing_ac"
+      description: "Existing acceptance criteria to revise (otherwise read from Jira / sheet / prior local artifact)"
       required: false
 
   instructions: "instructions.md"
@@ -31,12 +41,16 @@ workflow:
     - path: "outputs/acceptance-criteria-agent/"
       files:
         - "AC-{epic-key}-{date}.md"
+    - external: "Jira story and/or User Stories Sheet row — selected destination(s) only, after approval"
 
   handoff:
     suggest:
+      - workflow: "generate-test-scenarios"
+        agent: "test-scenario-agent"
+        message: "Acceptance criteria are approved. Recommend activating Strategist (Test Scenario Agent) to turn them into test scenarios."
       - workflow: "generate-test-cases"
         agent: "test-case-agent"
-        message: "Acceptance criteria are complete. Recommend activating Scriptor (Test Case Generator) to generate test cases from the acceptance criteria."
+        message: "Acceptance criteria are approved. Recommend activating Scriptor (Test Case Generator) to generate test cases from the acceptance criteria."
       - workflow: "write-automation-tests"
         agent: "automation-agent"
-        message: "Acceptance criteria are complete. Recommend activating Automator (Automation Agent) to write E2E tests based on the acceptance criteria."
+        message: "Acceptance criteria are approved. Recommend activating Automator (Automation Agent) for stable, testable behavior."

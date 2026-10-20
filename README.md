@@ -2,7 +2,9 @@
 
 A multi-agent QA testing system built for **Claude Code in VSCode**. Provide your application URL or source code, and these AI agents will plan, write, automate, and report on testing — end to end.
 
-> **Maintained by:** [BhadaneTushar](https://github.com/BhadaneTushar) &nbsp;|&nbsp; **Last Updated:** March 2026
+**67 independent agents (v4.1)** in 6 categories: 📋 Requirements Engineering (13) · 🧪 Test Design (11) · 🤖 Test Automation (13) · 📊 Reporting & Documentation (9) · 🛡 Quality & Compliance (13) · ☁ DevOps & CI/CD (8). The registry is [`_sdet/agents/agent-manifest.yaml`](_sdet/agents/agent-manifest.yaml).
+
+> **Maintained by:** [BhadaneTushar](https://github.com/BhadaneTushar) &nbsp;|&nbsp; **Last Updated:** October 2026
 
 ---
 
@@ -11,7 +13,9 @@ A multi-agent QA testing system built for **Claude Code in VSCode**. Provide you
 - [Quick Start](#quick-start)
 - [Setup](#setup)
 - [Project Structure](#project-structure)
-- [Agents Overview](#agents-overview)
+- [Agent Catalog (all 67)](#agent-catalog-all-67)
+- [Merged Agents & Command Aliases](#merged-agents--command-aliases)
+- [Agents Overview (core workflow)](#agents-overview-core-workflow)
   - [MOM Agent](#1-mom-agent)
   - [User Stories Agent](#2-user-stories-agent)
   - [SRS Agent](#3-srs-agent)
@@ -52,17 +56,11 @@ cp .env.example .env    # Edit with your app URL and credentials
 cd ..
 
 # 4. Open in VSCode with Claude Code extension
-# 5. Invoke any agent using slash commands:
-#    /mom-agent
-#    /user-stories-agent
-#    /srs-agent
-#    /repo-analysis-agent
-#    /test-scenario-agent
-#    /test-case-agent
-#    /automation-agent
-#    /api-test-agent
-#    /bug-report-agent
-#    /retest-agent
+# 5. Invoke any of the 67 agents with its slash command, e.g.:
+#    /mom-agent  /test-case-agent  /automation-agent  /bug-report-agent
+#    (full list: Agent Catalog section below)
+# 6. Or let the orchestrator pick the next agent and run it after your approval:
+#    /qa-orchestrator <your QA objective>   (guide: docs/qa-orchestrator.md)
 ```
 
 ---
@@ -71,29 +69,32 @@ cd ..
 
 ### Prerequisites
 
-| Requirement | Version | Needed For |
-|-------------|---------|------------|
-| Node.js | 18+ | Automation framework (Playwright) |
-| npm | 9+ | Automation framework |
-| Python | 3.9+ | DOCX/XLSX generation (SRS, MOM, User Stories agents) |
-| pip | Latest | Python dependency management |
-| VSCode | Latest | IDE |
-| Claude Code Extension | Latest | Agent execution |
+| Requirement           | Version | Needed For                                           |
+| --------------------- | ------- | ---------------------------------------------------- |
+| Node.js               | 18+     | Automation framework (Playwright)                    |
+| npm                   | 9+      | Automation framework                                 |
+| Python                | 3.9+    | DOCX/XLSX generation (SRS, MOM, User Stories agents) |
+| pip                   | Latest  | Python dependency management                         |
+| VSCode                | Latest  | IDE                                                  |
+| Claude Code Extension | Latest  | Agent execution                                      |
 
 ### Installation
 
 1. **Clone the repository**
+
    ```bash
    git clone git@github.com:BhadaneTushar/SDET.git
    cd SDET
    ```
 
 2. **Install Python dependencies** (for DOCX/XLSX generation)
+
    ```bash
    pip install -r scripts/requirements.txt
    ```
 
 3. **Install Playwright and automation dependencies**
+
    ```bash
    cd automation
    npm install
@@ -102,10 +103,13 @@ cd ..
    ```
 
 4. **Configure environment**
+
    ```bash
    cp .env.example .env
    ```
+
    Edit `.env` with your values:
+
    ```env
    BASE_URL=http://localhost:3000          # Your app URL
    API_BASE_URL=http://localhost:3000/api  # Your API base URL
@@ -123,22 +127,9 @@ cd ..
 
 ### Slash Commands
 
-All agents are registered as Claude Code slash commands via `.claude/commands/`:
+Every agent is a Claude Code slash command in `.claude/commands/`. There are 76 command files: one for each of the 67 agents, plus 9 aliases for agents that were merged (see [Merged Agents & Command Aliases](#merged-agents--command-aliases)). The full list is in the [Agent Catalog](#agent-catalog-all-67).
 
-| Command | Agent |
-|---------|-------|
-| `/mom-agent` | MOM Agent |
-| `/user-stories-agent` | User Stories Agent |
-| `/srs-agent` | SRS Agent |
-| `/repo-analysis-agent` | Repo Analysis Agent |
-| `/test-scenario-agent` | Test Scenario Agent |
-| `/test-case-agent` | Test Case Generator |
-| `/automation-agent` | Automation Agent |
-| `/api-test-agent` | API Test Agent |
-| `/bug-report-agent` | Bug Reporter |
-| `/retest-agent` | Retest Agent |
-| `/scenario-runner-agent` | Scenario Runner |
-| `/demo-video-agent` | Demo Video Producer |
+Persona names (Catcher, Scriptor, Automator, …) map to agent ids through the `name:` field in the manifest.
 
 ### MCP Server Setup (Jira, Figma, GitHub)
 
@@ -211,11 +202,11 @@ github: npx -y @anthropic-ai/mcp-remote@latest https://api.githubcopilot.com/mcp
 
 #### MCP Summary
 
-| MCP Server | Auth Method | What It Enables |
-|------------|-------------|-----------------|
-| **Atlassian** | OAuth (browser) | Query Jira issues, update tickets, add comments, transition statuses |
-| **Figma** | Personal Access Token | Read Figma designs, extract components, get design specs |
-| **GitHub** | OAuth (browser) | Access repos, PRs, issues, read code, check branches & commits |
+| MCP Server    | Auth Method           | What It Enables                                                      |
+| ------------- | --------------------- | -------------------------------------------------------------------- |
+| **Atlassian** | OAuth (browser)       | Query Jira issues, update tickets, add comments, transition statuses |
+| **Figma**     | Personal Access Token | Read Figma designs, extract components, get design specs             |
+| **GitHub**    | OAuth (browser)       | Access repos, PRs, issues, read code, check branches & commits       |
 
 ---
 
@@ -228,21 +219,14 @@ SDET/
 ├── .claude/commands/                # Slash command definitions for Claude Code
 │
 ├── _sdet/                           # Agent system
-│   ├── agents/                      # 10 YAML agent definitions (source of truth)
-│   │   ├── mom-agent.yaml
-│   │   ├── user-stories-agent.yaml
-│   │   ├── srs-agent.yaml
-│   │   ├── repo-analysis-agent.yaml
-│   │   ├── test-scenario-agent.yaml
-│   │   ├── test-case-agent.yaml
-│   │   ├── automation-agent.yaml
-│   │   ├── api-test-agent.yaml
-│   │   ├── bug-report-agent.yaml
-│   │   └── retest-agent.yaml
-│   ├── knowledge/                   # 11 MD knowledge files (one per agent + shared.md)
-│   ├── workflows/                   # Workflow packages
-│   ├── config/                      # System config
-│   └── data/                        # Templates, checklists, project-context template
+│   ├── agents/                      # 67 YAML agent definitions + agent-manifest.yaml (registry)
+│   ├── knowledge/                   # 68 MD knowledge files (one per agent + shared.md)
+│   ├── workflows/                   # 12 workflow packages (workflow.yaml + instructions.md + checklist.md)
+│   ├── teams/                       # 5 team configs for party mode
+│   ├── tasks/                       # project-state-scan, promote-lessons
+│   ├── config/                      # sdet-config.yaml, governance.yaml (+ governance.json)
+│   ├── data/                        # templates/, checklists/, project-context.template.md
+│   └── skills/                      # skill-manifest.yaml (slash command → agent mapping)
 │
 ├── automation/                      # Playwright test framework
 │   ├── playwright.config.js         # Playwright configuration
@@ -275,17 +259,9 @@ SDET/
 │       ├── config.js                # Explorer configuration
 │       └── screenshots/             # Captured screenshots (git-ignored)
 │
-├── outputs/                         # Agent output files
-│   ├── mom-agent/                   # Minutes of Meeting (.md, .docx)
-│   ├── user-stories-agent/          # User stories (.md, .xlsx)
-│   ├── srs-agent/                   # SRS documents
-│   ├── repo-analysis-agent/         # Architecture maps, component inventories
-│   ├── test-scenario-agent/         # High-level test scenarios
-│   ├── test-case-agent/         # Manual test cases
-│   ├── automation-agent/            # Exploration reports, test coverage
-│   ├── api-test-agent/              # API test summaries and coverage
-│   ├── bug-report-agent/                # Bug reports
-│   └── retest-agent/                # Retest sweep reports
+├── outputs/                         # Agent outputs (git-ignored)
+│   ├── _system/                     # Governance runtime: memory, logs, flags (README tracked)
+│   └── <agent-id>/                  # Created on first write by each agent
 │
 ├── project-docs/                    # Input documents for MOM & User Stories agents
 │   ├── transcripts/                 # Meeting transcripts
@@ -294,55 +270,160 @@ SDET/
 │   ├── client-documents/            # Client-shared specs and docs
 │   └── screenshots/                 # Wireframes, mockups
 │
-├── scripts/                         # Utility scripts
-│   ├── md-to-docx.py               # Markdown to DOCX converter (python-docx)
-│   └── requirements.txt            # Python dependencies
-│
-├── templates/                       # Output format templates
-│   ├── test-strategy-template.md
-│   ├── test-case-template.md
-│   ├── bug-report-template.md
-│   ├── mom-template.md
-│   └── user-story-template.md
-│
-├── tasks/                           # Step-by-step task workflows
-│   ├── create-test-strategy.md
-│   ├── generate-test-cases.md
-│   ├── write-automation-tests.md
-│   ├── report-bugs.md
-│   ├── run-retest-sweep.md
-│   └── generate-srs.md
-│
-└── checklists/                      # Testing checklists
-    ├── smoke-test.md
-    ├── regression.md
-    └── release-checklist.md
+├── docs/                            # Team docs
+└── tests/                           # Repo-level tests (hooks, governance)
 ```
 
 ---
 
-## Agents Overview
+## Agent Catalog (all 67)
 
-All 10 agents are **independent** — each agent saves outputs to its own folder and does not trigger other agents.
+Each agent is **independent**: it saves outputs to `outputs/<agent-id>/` and never triggers another agent. Every agent follows the governance protocol in `_sdet/knowledge/shared.md`.
+
+### 📋 Requirements Engineering (13)
+
+| Command                      | Persona   | What it does                                                                                                                                                     |
+| ---------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/mom-agent`                 | Recorder  | Generates Minutes of Meeting from transcripts and project documents                                                                                              |
+| `/user-stories-agent`        | Narrator  | Reviews the existing user-story Google Sheet against project evidence and applies approved story changes                                                         |
+| `/srs-agent`                 | Specifier | Generates IEEE 830 SRS documents from project materials                                                                                                          |
+| `/knowledge-search-agent`    | Finder    | Searches MOMs, transcripts, and project docs to answer questions with date references                                                                            |
+| `/acceptance-criteria-agent` | Definer   | Writes acceptance criteria for user stories and creates them in Jira epics                                                                                       |
+| `/repo-analysis-agent`       | Scanner   | Analyzes frontend and backend source code architecture, components, and testability                                                                              |
+| `/requirements-agent`        | Elicitor  | Elicits and refines raw stakeholder inputs into clear, testable, unambiguous requirements with MoSCoW prioritization and an open-questions log                   |
+| `/traceability-agent`        | Weaver    | Builds and maintains the Requirements Traceability Matrix linking requirements, stories, scenarios, test cases, and defects; detects coverage gaps and orphans   |
+| `/dependency-analysis-agent` | Mapper    | Analyzes package/module/service dependencies for testing risk — dependency graph, outdated/vulnerable packages, coupling, and change blast-radius                |
+| `/api-analysis-agent`        | Inspector | Inventories an application's API surface from Swagger/Postman/source code and analyzes it for testability gaps (distinct from api-test-agent which writes tests) |
+| `/database-analysis-agent`   | Schemist  | Analyzes database schema/ERD for data-layer testability — table inventory, integrity risks, normalization, and needed validation/migration tests                 |
+| `/architecture-agent`        | Blueprint | Documents and reviews system architecture from a QA lens — C4-style components, layers, trust boundaries, and a layer-to-test-type mapping                       |
+| `/risk-analysis-agent`       | Assessor  | Builds a scored product/quality risk register (likelihood × impact) to drive risk-based test prioritization and mitigation tracking                              |
+
+### 🧪 Test Design (11)
+
+| Command                   | Persona     | What it does                                                                                                                                                                                                                                                            |
+| ------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/test-plan-agent`        | Charter     | Authors IEEE 829-style test plans with scope, entry/exit criteria, resource & schedule planning, and risk & contingency                                                                                                                                                 |
+| `/test-scenario-agent`    | Strategist  | Creates high-level test scenarios with risk-based prioritization and traceability                                                                                                                                                                                       |
+| `/test-case-agent`        | Scriptor    | Generates comprehensive manual test cases with edge case coverage                                                                                                                                                                                                       |
+| `/workflow-agent`         | Pathfinder  | Two-phase role-based E2E workflows: Phase 1 generates role-wise workflow docs (multi-sheet XLSX + markdown with Priority/Automatable/Route-API + Coverage Matrix); Phase 2 (after approval) builds API precondition fixtures, page objects, and serial Playwright specs |
+| `/test-strategy-agent`    | Tactician   | Defines the org/project-level test strategy — test levels, automation pyramid, criteria, tooling, and metrics (the standing policy that test plans instantiate)                                                                                                         |
+| `/test-estimation-agent`  | Estimator   | Estimates testing effort/schedule using WBS, PERT 3-point, Test Point Analysis, and %-of-dev, with assumptions, ranges, and buffer                                                                                                                                      |
+| `/environment-agent`      | Provisioner | Plans and verifies test environments — tiers, config, dependencies, test doubles, and a go/no-go readiness checklist                                                                                                                                                    |
+| `/test-data-agent`        | Fabricator  | Designs and generates test data — synthesis strategies, PII/PHI masking, integrity-preserving generation, and reusable fixtures                                                                                                                                         |
+| `/test-design-agent`      | Designer    | Applies formal black-box/white-box test design techniques (EP, BVA, decision table, state transition, pairwise, error guessing) and optimizes coverage                                                                                                                  |
+| `/exploratory-test-agent` | Explorer    | Designs and runs session-based exploratory testing (SBTM) — charters, tours, timeboxed sessions, and structured session notes                                                                                                                                           |
+| `/negative-test-agent`    | Contrarian  | Designs negative and error-path tests — invalid/malformed/missing inputs and adverse conditions, verifying graceful rejection with no corruption                                                                                                                        |
+
+### 🤖 Test Automation (13)
+
+| Command                      | Persona    | What it does                                                                                                                                                                                                        |
+| ---------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/automation-agent`          | Automator  | Writes Playwright E2E tests using POM across 6 modes (Exploratory, Direct-from-source, Workflow chains, Record+Smart-Fill, Chrome Live/Observe, Record-First codegen) with MUI/Keycloak mastery + data verification |
+| `/api-test-agent`            | Requester  | Writes Playwright API tests from Swagger, Postman, source code, or manual specs                                                                                                                                     |
+| `/performance-test-agent`    | Benchmark  | Records a workflow via Playwright, converts HAR to a correlated JMeter test plan, runs load/stress tests, and produces an HTML dashboard + verdict report                                                           |
+| `/contract-test-agent`       | Pactkeeper | Designs consumer-driven contract tests (Pact-style) with matchers, provider states, broker workflow, and can-i-deploy checks                                                                                        |
+| `/postman-agent`             | Courier    | Authors and manages Postman collections — requests, environments, pm.* test scripts, data-driven runs, and Newman CLI execution                                                                                     |
+| `/playwright-agent`          | Stagehand  | Playwright framework engineering — config, fixtures, auth-state reuse, network mocking, trace/retry tuning, flaky-test de-flaking, POM architecture (never edits protected configs directly)                        |
+| `/visual-testing-agent`      | Pixel      | Designs visual regression testing — target selection, baseline management, snapshot comparison tolerance, dynamic-content handling, and cross-viewport strategy                                                     |
+| `/jmeter-agent`              | Meter      | JMeter tool specialist — authors and tunes .jmx test plans (thread groups, samplers, assertions, correlation) and non-GUI CLI + dashboard reporting                                                                 |
+| `/k6-agent`                  | Surge      | k6 tool specialist — writes JavaScript k6 scripts with scenarios/executors, thresholds, checks, custom metrics, and CI integration                                                                                  |
+| `/load-test-agent`           | Hauler     | Load testing discipline — workload modeling, ramp/steady/cooldown profiles, SLA/SLO definition, monitoring, and results interpretation (tool-agnostic)                                                              |
+| `/sql-agent`                 | Querier    | Authors SQL for test verification — asserts data-layer state, reconciles UI/API against DB truth, and builds reusable verification query sets (SELECT-first discipline)                                             |
+| `/database-validation-agent` | Verifier   | Designs data validation/integrity test suites — referential integrity, constraint enforcement, cross-table consistency, and ETL/data-load correctness                                                               |
+| `/migration-agent`           | Migrator   | Plans and tests DB/data migrations — pre/post reconciliation, rollback testing, and expand-contract zero-downtime strategy                                                                                          |
+
+### 📊 Reporting & Documentation (9)
+
+| Command                   | Persona  | What it does                                                                                                                                   |
+| ------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/bug-report-agent`       | Catcher  | Creates structured, actionable bug reports with root cause analysis                                                                            |
+| `/jira-bug-tracker-agent` | Tracker  | Fetches bug data from Jira and generates dashboard reports with status/priority metrics                                                        |
+| `/release-note-agent`     | Releaser | Generates milestone-based release notes as Markdown + Word (.docx) from project context and Jira bug data                                      |
+| `/root-cause-agent`       | Digger   | Performs root cause analysis on defects/incidents — 5 Whys, Fishbone (6M), timeline reconstruction, and corrective/preventive actions          |
+| `/test-summary-agent`     | Digest   | Produces the IEEE 829 Test Summary Report at cycle/milestone/release close with a defect matrix and go/no-go recommendation                    |
+| `/execution-report-agent` | Reporter | Generates run-level execution/cycle reports from run data (JUnit/Playwright JSON) — pass/fail/flaky counts, failure grouping, and trend deltas |
+| `/qa-dashboard-agent`     | Gauge    | Designs and generates ongoing QA metrics dashboards — KPI catalog, cross-cycle aggregation, RAG status, and trend indicators                   |
+| `/documentation-agent`    | Scribe   | Authors and maintains QA process & framework documentation — process guides, runbooks, onboarding, standards, and drift detection              |
+| `/demo-video-agent`       | Director | Produces narrated client-facing feature walkthrough videos from the live QA app                                                                |
+
+### 🛡 Quality & Compliance (13)
+
+| Command                  | Persona    | What it does                                                                                                                                          |
+| ------------------------ | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/retest-agent`          | Gatekeeper | Validates bug fixes via Jira, deployment checks, and browser retesting                                                                                |
+| `/scenario-runner-agent` | Runner     | Executes a scenario sheet against the app via UI, records Pass/Fail in the sheet, then saves a summary of all failed scenarios for bug reporting      |
+| `/compliance-agent`      | Sentinel   | Audits applications for HIPAA / BAA / SOC 2 / CCPA / California / FHIR / OWASP API / IaC compliance; produces consolidated compliance report          |
+| `/security-test-agent`   | Shield     | Plans authorized security tests mapped to OWASP Top 10 / ASVS with STRIDE threat modeling and SAST/DAST/SCA integration guidance                      |
+| `/penetration-agent`     | Breaker    | Plans and reports AUTHORIZED penetration tests (PTES methodology, CVSS findings) — requires written rules of engagement; refuses unauthorized testing |
+| `/authentication-agent`  | Keymaster  | Designs authN/authZ tests — session/token security, OAuth2/OIDC, RBAC/ABAC matrices, privilege escalation, and IDOR                                   |
+| `/accessibility-agent`   | Advocate   | Designs and runs accessibility testing — axe/Lighthouse scans, keyboard nav, screen readers, contrast, and ARIA correctness                           |
+| `/wcag-agent`            | Auditor    | Audits WCAG 2.2 conformance by success criterion and level (A/AA/AAA) and produces a VPAT-style Accessibility Conformance Report                      |
+| `/hipaa-agent`           | Guardian   | Deep HIPAA audit — Privacy/Security/Breach rules, PHI safeguards, 18 identifiers, and de-identification (distinct from Sentinel's broad sweep)        |
+| `/soc2-agent`            | Attestor   | Deep SOC 2 readiness audit — five Trust Services Criteria, CC1–CC9 controls, Type I vs II, and an evidence/control matrix                             |
+| `/ccpa-agent`            | Steward    | Deep CCPA/CPRA audit — consumer rights, verifiable-request workflow & timelines, sale/sharing classification, and required disclosures                |
+| `/fhir-agent`            | Interop    | Tests HL7 FHIR (R4) conformance — profile/StructureDefinition validation, RESTful API, terminology bindings, US Core, and SMART-on-FHIR auth          |
+| `/code-review-agent`     | Critic     | Reviews test code and app changes from a QA/testability lens with severity-rated findings (complements language-specific reviewers)                   |
+
+### ☁ DevOps & CI/CD (8)
+
+| Command             | Persona     | What it does                                                                                                                                     |
+| ------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/pipeline-agent`   | Conductor   | Designs tool-agnostic CI/CD test pipelines — stage design, parallelization/sharding, quality gates, flaky quarantine, and test impact analysis   |
+| `/github-agent`     | Octo        | Implements testing CI on GitHub Actions — workflow YAML, matrix builds, caching, artifacts/reports, OIDC, and required status checks             |
+| `/jenkins-agent`    | Butler      | Implements testing CI on Jenkins — declarative/scripted Jenkinsfiles, parallel stages, credentials binding, and JUnit/HTML report publishing     |
+| `/docker-agent`     | Stevedore   | Containerizes test environments with Docker — Dockerfiles, compose stacks, health checks, ephemeral test DBs, and Playwright-in-container        |
+| `/kubernetes-agent` | Helmsman    | Runs and tests workloads on Kubernetes — Job/CronJob test runners, ephemeral namespaces per PR, Helm test hooks, and probe/resource verification |
+| `/prompt-agent`     | Promptsmith | Engineers and refines prompts for QA/AI workflows — prompt patterns, guardrails, QA templates, and an evaluation rubric                          |
+| `/refactor-agent`   | Sculptor    | Behavior-preserving refactoring of test code — POM extraction, DRY, flaky-pattern fixes, dead-test removal (never touches protected configs)     |
+| `/learning-agent`   | Mentor      | Builds QA upskilling paths, hands-on katas, knowledge-check quizzes, and skills-gap assessments against a competency matrix                      |
+
+---
+
+## Merged Agents & Command Aliases
+
+In v4.1, 9 specialist agents were merged into 4 destination agents as **modes** (76 → 67 agents). The old slash commands still work as aliases and open the destination agent in the matching mode.
+
+| Old command (alias)        | Now runs                          | Mode     |
+| -------------------------- | --------------------------------- | -------- |
+| `/boundary-test-agent`     | `/test-design-agent` (Designer)   | `[BVA]`  |
+| `/equivalence-agent`       | `/test-design-agent` (Designer)   | `[EP]`   |
+| `/decision-table-agent`    | `/test-design-agent` (Designer)   | `[DT]`   |
+| `/state-transition-agent`  | `/test-design-agent` (Designer)   | `[ST]`   |
+| `/stress-test-agent`       | `/load-test-agent` (Hauler)       | `[ST]`   |
+| `/spike-test-agent`        | `/load-test-agent` (Hauler)       | `[SK]`   |
+| `/soak-test-agent`         | `/load-test-agent` (Hauler)       | `[SO]`   |
+| `/swagger-agent`           | `/api-analysis-agent` (Inspector) | `[SPEC]` |
+| `/simple-bug-report-agent` | `/bug-report-agent` (Catcher)     | `[QB]`   |
+
+Outputs of a merged mode go to the destination agent's folder (for example, `[BVA]` writes to `outputs/test-design-agent/`). Bug severity, priority and pass-rate scales are defined once in `_sdet/knowledge/shared.md`.
+
+---
+
+## Agents Overview (core workflow)
+
+The 10 agents below make up the main delivery workflow. The other agents are listed in the [Agent Catalog](#agent-catalog-all-67).
 
 ### 1. MOM Agent
 
 > **Role:** Senior Business Analyst — generates structured Minutes of Meeting
 
 **Accepts:**
-- Meeting transcripts (`.md`, `.txt`, `.docx`)
-- Call recordings / references
-- BA workflow documents
-- Client-shared documents
-- All from `project-docs/` folder
+
+- Meeting transcripts (`.md`, `.txt`, `.vtt`, `.srt`, `.docx`) — read line by line, end to end
+- Meeting recordings — used only when no transcript exists and a transcription tool is available; otherwise the agent asks for a transcript
+- Earlier MOMs (`Existing-MoM/`, previous outputs, MOM Google Docs) — history for change tracking
+- BA workflow documents and client-shared documents (context)
+- All from `project-docs/` (`transcripts/`, `recordings/`, `Existing-MoM/`, `ba-workflows/`, `client-documents/`)
 
 **Produces:**
-| Output | Location |
-|--------|----------|
-| MOM document (`.md`) | `outputs/mom-agent/MOM-YYYY-MM-DD-topic.md` |
-| MOM document (`.docx`, optional) | `outputs/mom-agent/MOM-YYYY-MM-DD-topic.docx` |
 
-**MOM includes:** Header, executive summary, discussion summary, key decisions, action items (with owners & deadlines), open items
+| Output                                | Location                                                                 |
+| ------------------------------------- | ------------------------------------------------------------------------ |
+| Date MOM (`.md`)                      | `outputs/mom-agent/date-mom/MOM-YYYY-MM-DD-session-topic.md`             |
+| Date MOM (Google Doc) — primary       | Confirmed Drive folder, same title, via `automation/scripts/mom/gdoc.js` |
+| Feature history / Feature MOM (`.md`) | `outputs/mom-agent/feature-mom/MOM-FEATURE-feature-name.md`              |
+
+**MOM includes:** Header, executive summary, discussion summary, feature change tracking (Unchanged / Clarified / New / Modified / Superseded, earlier agreement vs latest request), key decisions, action items (with owners & deadlines), open items. Change requests stay "Proposed" until the client confirms; earlier MOMs are never overwritten. No DOCX output.
 
 **Invoke:** `/mom-agent`
 
@@ -353,19 +434,23 @@ All 10 agents are **independent** — each agent saves outputs to its own folder
 > **Role:** Senior Business Analyst & Product Owner — extracts user stories from project documents
 
 **Accepts:**
+
 - Meeting transcripts, MOMs
 - BA workflows, client documents
 - Any project materials from `project-docs/`
 
 **Produces:**
-| Output | Location |
-|--------|----------|
-| User stories per portal (`.csv`) | `outputs/user-stories-agent/user-stories-[portal-name].csv` |
-| User stories grouped by epic (`.md`) | `outputs/user-stories-agent/` |
 
-**Story format:** `As a [role], I want [feature], So that [benefit]` with Given/When/Then acceptance criteria
+| Output                                            | Location                                                     |
+| ------------------------------------------------- | ------------------------------------------------------------ |
+| Baseline snapshot of the supplied sheet           | `outputs/user-stories-agent/<date>-<scope>/baseline.json`    |
+| Coverage, gap & change analysis (`.md`)           | `outputs/user-stories-agent/<date>-<scope>/user-stories-analysis.md` |
+| Approved change set                               | `outputs/user-stories-agent/<date>-<scope>/changes.json`     |
+| Updated user-story Google Sheet (same supplied copy) | Google Drive — edited in place after approval, verified    |
 
-**Naming:** Epics as `EPIC-[MODULE]`, Stories as `[EPIC-ID]-US-[NUMBER]`
+**Flow:** read the existing sheet → analyze selected sources → classify coverage (Covered / Partially covered / Missing / Conflicting / Unclear) → propose Retained / Modified / New / Removed / TBD → approval → `automation/scripts/user-stories/gsheet.js apply` (dry run, apply, verify)
+
+**Story format:** `As a [role], I should be able to [capability], so that [benefit].` — no acceptance criteria (Acceptance Criteria Agent owns them)
 
 **Portal names:** Read from `## Portals` section in `project-context.md`. If not defined, agent asks the user and updates project-context.md.
 
@@ -378,11 +463,13 @@ All 10 agents are **independent** — each agent saves outputs to its own folder
 > **Role:** Senior Business Analyst & Requirements Engineer — generates comprehensive SRS documents from project docs
 
 **Accepts:**
+
 - Documents from `project-docs/` only (MOMs, transcripts, BA workflows, client specs)
 - Supported formats: `.md`, `.txt`, `.docx`
 - Auto-scans `project-docs/` subfolders: `Existing-MoM/`, `transcripts/`, `ba-workflows/`, `client-documents/`, `screenshots/`
 
 **Process:**
+
 1. Scan `project-docs/` and ask user which documents to include
 2. Analyze all selected documents — extract requirements, actors, features, constraints
 3. Cross-reference across docs — flag conflicts and gaps
@@ -391,10 +478,11 @@ All 10 agents are **independent** — each agent saves outputs to its own folder
 6. Present for review and iteration
 
 **Produces:**
-| Output | Location |
-|--------|----------|
+
+| Output                           | Location                                      |
+| -------------------------------- | --------------------------------------------- |
 | SRS document (`.docx`) — primary | `outputs/srs-agent/SRS-{project}-{date}.docx` |
-| SRS document (`.md`) — reference | `outputs/srs-agent/SRS-{project}-{date}.md` |
+| SRS document (`.md`) — reference | `outputs/srs-agent/SRS-{project}-{date}.md`   |
 
 **SRS includes:** Introduction & scope, functional requirements (FR-MODULE-NNN), non-functional requirements (NFR-CATEGORY-NNN), data model, API interfaces, use cases (UC-NNN), traceability matrix, open items & gaps
 
@@ -409,15 +497,17 @@ All 10 agents are **independent** — each agent saves outputs to its own folder
 > **Role:** Senior Software Architect & Code Analyst — analyzes frontend and backend source code architecture
 
 **Accepts:**
+
 - Frontend source code (React, Vue, Angular, Next.js)
 - Backend source code (Express, Django, Spring Boot, NestJS, FastAPI)
 
 **Produces:**
-| Output | Location |
-|--------|----------|
-| Architecture map | `outputs/repo-analysis-agent/` |
-| Component inventory | `outputs/repo-analysis-agent/` |
-| Dependency graph | `outputs/repo-analysis-agent/` |
+
+| Output                 | Location                       |
+| ---------------------- | ------------------------------ |
+| Architecture map       | `outputs/repo-analysis-agent/` |
+| Component inventory    | `outputs/repo-analysis-agent/` |
+| Dependency graph       | `outputs/repo-analysis-agent/` |
 | Testability assessment | `outputs/repo-analysis-agent/` |
 
 **Invoke:** `/repo-analysis-agent`
@@ -429,15 +519,17 @@ All 10 agents are **independent** — each agent saves outputs to its own folder
 > **Role:** Senior Test Design Strategist — creates high-level test scenarios before detailed test cases
 
 **Accepts:**
+
 - Architecture analysis outputs
 - User stories and SRS documents
 
 **Produces:**
-| Output | Location |
-|--------|----------|
+
+| Output                             | Location                                                                   |
+| ---------------------------------- | -------------------------------------------------------------------------- |
 | Test scenarios per portal (`.csv`) | `outputs/test-scenario-agent/milestone-N/test-scenarios-[portal-name].csv` |
-| Traceability matrix | `outputs/test-scenario-agent/milestone-N/` |
-| Coverage summary | `outputs/test-scenario-agent/milestone-N/` |
+| Traceability matrix                | `outputs/test-scenario-agent/milestone-N/`                                 |
+| Coverage summary                   | `outputs/test-scenario-agent/milestone-N/`                                 |
 
 **Scenario categories:** Positive, Negative, Edge Case, Security, Permission, Integration, CRUD, Error Handling
 
@@ -452,22 +544,26 @@ All 10 agents are **independent** — each agent saves outputs to its own folder
 > **Role:** Senior QA Engineer — generates comprehensive manual test cases from user stories
 
 **Accepts:**
+
 - User stories from `outputs/user-stories-agent/`
 - Test scenarios from `outputs/test-scenario-agent/`
 - Reference test cases from `project-docs/Milestone N/` (Excel format)
 - SRS documents from `outputs/srs-agent/`
 
 **Produces:**
-| Output | Location |
-|--------|----------|
-| Test cases per portal (`.xlsx`) | `outputs/test-case-agent/milestone-N/[Portal-Name]_TestCases.xlsx` |
-| Test cases per portal (`.md`) | `outputs/test-case-agent/milestone-N/TestCases-[Portal]-Milestone-N.md` |
+
+| Output                          | Location                                                                |
+| ------------------------------- | ----------------------------------------------------------------------- |
+| Test cases per portal (`.xlsx`) | `outputs/test-case-agent/milestone-N/[Portal-Name]_TestCases.xlsx`      |
+| Test cases per portal (`.md`)   | `outputs/test-case-agent/milestone-N/TestCases-[Portal]-Milestone-N.md` |
 
 **XLSX format (per portal):**
+
 - **Dashboard sheet** — COUNTIF summary by Type (Functional/Validation/UI/API), Issue Status (Pass/Fail), Severity (S0-S3)
 - **Feature sheets** — one sheet per feature/module with columns: Sr. No, MODULE, DESCRIPTION, TYPE, SEVERITY, PRE-REQUISITE, EXPECTATIONS/VERIFICATION POINTS, STATUS, Jira Link, Regression Status, Jira Link
 
 **Coverage per feature:**
+
 - 2-3 positive scenarios
 - 3-4 negative scenarios
 - 2-3 edge/boundary cases
@@ -485,26 +581,28 @@ All 10 agents are **independent** — each agent saves outputs to its own folder
 
 **Supports two modes:**
 
-| | Mode A: Exploratory | Mode B: Direct Automation |
-|--|---------------------|--------------------------|
-| **How** | Launches a real browser, logs in, crawls the app | Reads your source code directly |
-| **Best for** | No source code available, want comprehensive discovery | Have source code, know what to test |
-| **Input** | URL + credentials | Source code path + feature name |
-| **Process** | Crawl -> Screenshot -> Analyze -> Test cases -> Review -> Automation | Read code -> Page objects -> Test specs |
+|              | Mode A: Exploratory                                                  | Mode B: Direct Automation               |
+| ------------ | -------------------------------------------------------------------- | --------------------------------------- |
+| **How**      | Launches a real browser, logs in, crawls the app                     | Reads your source code directly         |
+| **Best for** | No source code available, want comprehensive discovery               | Have source code, know what to test     |
+| **Input**    | URL + credentials                                                    | Source code path + feature name         |
+| **Process**  | Crawl -> Screenshot -> Analyze -> Test cases -> Review -> Automation | Read code -> Page objects -> Test specs |
 
 **Accepts:**
+
 - Application URL and login credentials (Mode A)
 - Frontend/backend source code (Mode B)
 - Existing test cases from Test Case Generator
 
 **Produces:**
-| Output | Location |
-|--------|----------|
-| Exploration report (JSON + MD) | `outputs/automation-agent/` |
-| Screenshots | `automation/explorer/screenshots/` |
-| Test cases from exploration | `outputs/automation-agent/test-cases-from-exploration.md` |
-| Page Object classes | `automation/pages/` |
-| E2E test specs | `automation/tests/e2e/` |
+
+| Output                         | Location                                                  |
+| ------------------------------ | --------------------------------------------------------- |
+| Exploration report (JSON + MD) | `outputs/automation-agent/`                               |
+| Screenshots                    | `automation/explorer/screenshots/`                        |
+| Test cases from exploration    | `outputs/automation-agent/test-cases-from-exploration.md` |
+| Page Object classes            | `automation/pages/`                                       |
+| E2E test specs                 | `automation/tests/e2e/`                                   |
 
 **Critical Rule:** If login fails, the agent takes a screenshot, saves a failure report, and **stops immediately**. No crawling or test generation occurs until credentials are fixed.
 
@@ -518,26 +616,29 @@ All 10 agents are **independent** — each agent saves outputs to its own folder
 
 **Supports four input modes:**
 
-| | Swagger/OpenAPI | Postman Collection | Source Code | Manual |
-|--|-----------------|-------------------|-------------|--------|
-| **How** | Parses JSON/YAML spec to discover endpoints | Converts collection to Playwright tests | Analyzes routes, controllers, models | User describes endpoints in chat |
-| **Best for** | API-first projects with OpenAPI docs | Teams already using Postman | Have backend source code | Quick ad-hoc API testing |
-| **Input** | Swagger JSON/YAML file or URL | Postman collection JSON | Backend source code path | Endpoint descriptions |
+|              | Swagger/OpenAPI                             | Postman Collection                      | Source Code                          | Manual                           |
+| ------------ | ------------------------------------------- | --------------------------------------- | ------------------------------------ | -------------------------------- |
+| **How**      | Parses JSON/YAML spec to discover endpoints | Converts collection to Playwright tests | Analyzes routes, controllers, models | User describes endpoints in chat |
+| **Best for** | API-first projects with OpenAPI docs        | Teams already using Postman             | Have backend source code             | Quick ad-hoc API testing         |
+| **Input**    | Swagger JSON/YAML file or URL               | Postman collection JSON                 | Backend source code path             | Endpoint descriptions            |
 
 **Accepts:**
+
 - Swagger/OpenAPI specs (JSON/YAML)
 - Postman collections (JSON export)
 - Backend source code (Express, Django, Spring Boot, NestJS, FastAPI)
 - Manual endpoint descriptions
 
 **Produces:**
-| Output | Location |
-|--------|----------|
-| API helper classes | `automation/api/` |
-| API test specs | `automation/tests/api/` |
+
+| Output                  | Location                  |
+| ----------------------- | ------------------------- |
+| API helper classes      | `automation/api/`         |
+| API test specs          | `automation/tests/api/`   |
 | API test summary report | `outputs/api-test-agent/` |
 
 **Test categories per endpoint:**
+
 - CRUD Lifecycle (Create → Read → Update → Delete)
 - Validation (missing fields, invalid types, boundaries)
 - Auth (no token, invalid token, wrong role)
@@ -554,20 +655,22 @@ All 10 agents are **independent** — each agent saves outputs to its own folder
 
 **Three input modes:**
 
-| Mode | Source | What Happens |
-|------|--------|-------------|
-| **User Description** | User describes the bug in chat | Agent searches frontend/backend repos for root cause |
-| **Test Failure** | Automated Playwright test fails | Agent reads failed test, determines genuine bug vs flaky test |
-| **Manual Testing** | User provides steps + evidence | Agent analyzes evidence and searches codebase |
+| Mode                 | Source                          | What Happens                                                  |
+| -------------------- | ------------------------------- | ------------------------------------------------------------- |
+| **User Description** | User describes the bug in chat  | Agent searches frontend/backend repos for root cause          |
+| **Test Failure**     | Automated Playwright test fails | Agent reads failed test, determines genuine bug vs flaky test |
+| **Manual Testing**   | User provides steps + evidence  | Agent analyzes evidence and searches codebase                 |
 
 **Produces:**
-| Output | Location |
-|--------|----------|
-| Bug reports (`.docx` + `.md`) | `outputs/bug-report-agent/BugReport-[Module]-[Date].docx` |
-| Bug summary with trends | `outputs/bug-report-agent/` |
-| Jira ticket (after user confirmation) | Created via Jira MCP or curl fallback |
+
+| Output                                | Location                                                  |
+| ------------------------------------- | --------------------------------------------------------- |
+| Bug reports (`.docx` + `.md`)         | `outputs/bug-report-agent/BugReport-[Module]-[Date].docx` |
+| Bug summary with trends               | `outputs/bug-report-agent/`                               |
+| Jira ticket (after user confirmation) | Created via Jira MCP or curl fallback                     |
 
 **Bug report template:**
+
 - **Title:** `[BUG-MODULE-NNN] Feature Name || Summary`
 - **Bug Details:** Severity (S0-S3), Priority (P1-P4), Type, Sprint, Linked User Story, Portal, Module, Environment
 - **Steps to Reproduce** — specific, numbered steps
@@ -587,33 +690,37 @@ All 10 agents are **independent** — each agent saves outputs to its own folder
 > **Role:** Senior Automation Engineer & Release Gatekeeper — validates bug fixes, verifies deployments, retests via browser, manages Jira lifecycle, reports to Google Chat
 
 **Two input modes:**
+
 1. **User provides specific ticket(s)** — paste Jira numbers (e.g., PROJ-123) or URLs
 2. **Auto-fetch** — agent fetches all bugs in "Ready for Testing" assigned to the current user
 
 **6-Phase Workflow:**
 
-| Phase | What it Does |
-|-------|-------------|
-| 1. Load Config | Reads and validates `qa-retest-config.json` |
-| 2. Jira Query | Fetches tickets (user-provided or auto-fetch assigned to current user) |
-| 3. Deploy Check | Verifies fix commits exist in deployed branches (FE + BE repos) |
-| 4. Retest | Code analysis (diff review) → Browser retest (login → reproduce → verify) → Regression check → Evidence collection |
-| 5. Ticket Update | Attaches evidence to Jira, transitions to DONE/REOPEN, creates regression tickets |
-| 6. Report | Generates XLSX + MD report, sends Google Chat summary |
+| Phase            | What it Does                                                                                                       |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 1. Load Config   | Reads and validates `qa-retest-config.json`                                                                        |
+| 2. Jira Query    | Fetches tickets (user-provided or auto-fetch assigned to current user)                                             |
+| 3. Deploy Check  | Verifies fix commits exist in deployed branches (FE + BE repos)                                                    |
+| 4. Retest        | Code analysis (diff review) → Browser retest (login → reproduce → verify) → Regression check → Evidence collection |
+| 5. Ticket Update | Attaches evidence to Jira, transitions to DONE/REOPEN, creates regression tickets                                  |
+| 6. Report        | Generates XLSX + MD report, sends Google Chat summary                                                              |
 
 **Accepts:**
+
 - Specific Jira ticket numbers/URLs OR auto-fetches assigned "Ready for Testing" bugs
 - Config file at `automation/config/qa-retest-config.json`
 
 **Produces:**
-| Output | Location |
-|--------|----------|
-| Retest sweep report (`.xlsx` + `.md`) | `outputs/retest-agent/retest-report-YYYY-MM-DD.*` |
-| Evidence per ticket | `outputs/retest-agent/evidence/{TICKET_ID}/` (screenshots, console errors, network logs, code diff) |
-| Google Chat notifications | Sent to configured webhook (summary + approval requests) |
-| Jira comments + transitions + attachments | Updated directly on tickets with evidence files attached |
+
+| Output                                    | Location                                                                                            |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Retest sweep report (`.xlsx` + `.md`)     | `outputs/retest-agent/retest-report-YYYY-MM-DD.*`                                                   |
+| Evidence per ticket                       | `outputs/retest-agent/evidence/{TICKET_ID}/` (screenshots, console errors, network logs, code diff) |
+| Google Chat notifications                 | Sent to configured webhook (summary + approval requests)                                            |
+| Jira comments + transitions + attachments | Updated directly on tickets with evidence files attached                                            |
 
 **Config file** (`automation/config/qa-retest-config.json`):
+
 ```json
 {
   "JIRA_PROJECT_KEY": "PROJ",
@@ -638,16 +745,16 @@ All 10 agents are **independent** — each agent saves outputs to its own folder
 
 Before using any agent, fill in `project-context.md` at the project root. This file is loaded by **ALL agents** and defines:
 
-| Section | What it Configures |
-|---------|--------------------|
-| **Project Info** | Name, repo URL, team |
-| **Tech Stack** | Frontend/backend frameworks, database, API style, auth, hosting |
-| **URLs & Environments** | Local, QA, Staging, Production, API base URLs |
-| **Test Credentials** | Role-based test accounts (user, admin, read-only) |
-| **Portals** | Application portals (e.g., Super Admin Portal, Provider Portal, Patient App). Once set, ALL agents use these names consistently. |
-| **Conventions** | ID formats, locator strategy, branch strategy |
-| **Jira / Project Management** | Project key, bug workflow, sprint duration |
-| **Current Phase** | Which phase the project is in (Discovery, Planning, Test Design, Automation, Execution) |
+| Section                       | What it Configures                                                                                                               |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| **Project Info**              | Name, repo URL, team                                                                                                             |
+| **Tech Stack**                | Frontend/backend frameworks, database, API style, auth, hosting                                                                  |
+| **URLs & Environments**       | Local, QA, Staging, Production, API base URLs                                                                                    |
+| **Test Credentials**          | Role-based test accounts (user, admin, read-only)                                                                                |
+| **Portals**                   | Application portals (e.g., Super Admin Portal, Provider Portal, Patient App). Once set, ALL agents use these names consistently. |
+| **Conventions**               | ID formats, locator strategy, branch strategy                                                                                    |
+| **Jira / Project Management** | Project key, bug workflow, sprint duration                                                                                       |
+| **Current Phase**             | Which phase the project is in (Discovery, Planning, Test Design, Automation, Execution)                                          |
 
 **Portal names are project-specific** — agents read them from project-context.md. If not defined, agents will ask you and update the file.
 
@@ -658,6 +765,7 @@ Before using any agent, fill in `project-context.md` at the project root. This f
 All agents send **Google Chat webhook notifications** when they need your approval — so you get alerted even if you're not watching the terminal.
 
 **Setup:** Add your webhook URL to `automation/config/qa-retest-config.json` or `.env`:
+
 ```json
 {
   "GOOGLE_CHAT_WEBHOOK_URL": "https://chat.googleapis.com/v1/spaces/..."
@@ -665,6 +773,7 @@ All agents send **Google Chat webhook notifications** when they need your approv
 ```
 
 **When notifications are sent:**
+
 - Config or settings need confirmation
 - Draft output ready for review (bug reports, test cases, SRS, etc.)
 - Agent needs you to choose between options
@@ -712,15 +821,17 @@ Your Application (URL or source code)
 ### Recommended Order for New Projects
 
 1. `/mom-agent` — Document meetings and decisions
-2. `/user-stories-agent` — Extract user stories and acceptance criteria
+2. `/user-stories-agent` — Extract user stories
 3. `/srs-agent` — Generate SRS from project documents
-4. `/repo-analysis-agent` — Analyze codebase architecture
-5. `/test-scenario-agent` — Create high-level test scenarios
-6. `/test-case-agent` — Generate detailed test cases
-7. `/automation-agent` — Automate E2E test cases with Playwright
-8. `/api-test-agent` — Write API tests from Swagger/Postman/source code
-9. `/bug-report-agent` — Report any bugs found
-10. `/retest-agent` — Verify bug fixes and close the loop
+4. `/acceptance-criteria-agent` — Write acceptance criteria and create Jira stories
+5. `/repo-analysis-agent` — Analyze codebase architecture
+6. `/test-scenario-agent` — Create high-level test scenarios
+7. `/test-case-agent` — Generate detailed test cases
+8. `/automation-agent` — Automate E2E test cases with Playwright
+9. `/api-test-agent` — Write API tests from Swagger/Postman/source code
+10. `/bug-report-agent` — Report any bugs found (`[QB]` for a quick bug)
+11. `/retest-agent` — Verify bug fixes and close the loop
+12. `/scenario-runner-agent` — Execute a scenario sheet via the UI, record Pass/Fail, and save `failed-scenarios.md` for the bug report agent
 
 ---
 
@@ -751,18 +862,19 @@ npm run explore -- --url https://myapp.com --max-depth 2 --max-pages 20
 
 **CLI Options:**
 
-| Flag | Description | Default |
-|------|-------------|---------|
-| `--url` | Application URL (required) | — |
-| `--email` | Login email/username | — |
-| `--password` | Login password | — |
-| `--login-path` | Explicit login page path | Auto-detected |
-| `--max-depth` | Max crawl depth | 3 |
-| `--max-pages` | Max pages to visit | 50 |
-| `--headless` | Run headless (no visible browser) | false |
-| `--output-dir` | Custom output directory | `outputs/automation-agent/` |
+| Flag           | Description                       | Default                     |
+| -------------- | --------------------------------- | --------------------------- |
+| `--url`        | Application URL (required)        | —                           |
+| `--email`      | Login email/username              | —                           |
+| `--password`   | Login password                    | —                           |
+| `--login-path` | Explicit login page path          | Auto-detected               |
+| `--max-depth`  | Max crawl depth                   | 3                           |
+| `--max-pages`  | Max pages to visit                | 50                          |
+| `--headless`   | Run headless (no visible browser) | false                       |
+| `--output-dir` | Custom output directory           | `outputs/automation-agent/` |
 
 **What it extracts per page:**
+
 - Links (navigation and content)
 - Buttons (text, type, test IDs)
 - Forms (fields, types, required, labels, validation attributes)
@@ -780,6 +892,7 @@ If login fails, the explorer takes a screenshot, saves a failure report (JSON + 
 ### Direct Automation (Mode B)
 
 When you have source code, the agent reads it directly to:
+
 1. Identify UI components, selectors, and user flows
 2. Create Page Object classes in `automation/pages/`
 3. Write test specs in `automation/tests/e2e/`
@@ -821,6 +934,7 @@ npm run codegen
 ```
 
 **Browser matrix** (configured in `playwright.config.js`):
+
 - Chromium (Desktop Chrome)
 - Firefox (Desktop Firefox)
 - WebKit (Desktop Safari)
@@ -829,38 +943,37 @@ npm run codegen
 
 ---
 
-## Templates & Checklists
+## Templates, Checklists & Workflows
 
-### Templates (`templates/`)
+### Templates (`_sdet/data/templates/`)
 
-| Template | Used By |
-|----------|---------|
+| Template                    | Used By             |
+| --------------------------- | ------------------- |
 | `test-strategy-template.md` | Test Scenario Agent |
-| `test-case-template.md` | Test Case Generator |
-| `bug-report-template.md` | Bug Reporter |
-| `mom-template.md` | MOM Agent |
-| `user-story-template.md` | User Stories Agent |
+| `test-case-template.md`     | Test Case Generator |
+| `bug-report-template.md`    | Bug Reporter        |
+| `mom-template.md`           | MOM Agent           |
+| `user-story-template.md`    | User Stories Agent  |
 
-### Checklists (`checklists/`)
+### Checklists (`_sdet/data/checklists/`)
 
-| Checklist | Purpose |
-|-----------|---------|
-| `smoke-test.md` | Quick verification after deployment |
-| `regression.md` | Full regression before release |
-| `release-checklist.md` | Pre-release sign-off checklist |
+| Checklist              | Purpose                             |
+| ---------------------- | ----------------------------------- |
+| `smoke-test.md`        | Quick verification after deployment |
+| `regression.md`        | Full regression before release      |
+| `release-checklist.md` | Pre-release sign-off checklist      |
 
-### Tasks (`tasks/`)
+### Workflows (`_sdet/workflows/`)
 
-Step-by-step guided workflows:
+Each package has `workflow.yaml`, `instructions.md` and `checklist.md`:
+`analyze-repo`, `generate-mom`, `generate-srs`, `generate-test-cases`, `generate-test-scenarios`, `generate-user-stories`, `report-bugs`, `run-retest-sweep`, `run-scenario-sheet`, `write-acceptance-criteria`, `write-api-tests`, `write-automation-tests`.
 
-| Task | Guides Through |
-|------|----------------|
-| `create-test-strategy.md` | Building test scenarios with Test Scenario Agent |
-| `generate-test-cases.md` | Generating test cases with Test Case Generator |
-| `write-automation-tests.md` | Writing Playwright tests with Automation Agent |
-| `report-bugs.md` | Reporting bugs with Bug Reporter |
-| `run-retest-sweep.md` | Running QA retest sweep with Retest Agent |
-| `generate-srs.md` | Generating SRS document with SRS Agent |
+### Tasks (`_sdet/tasks/`)
+
+| Task                    | Purpose                                                                                                   |
+| ----------------------- | --------------------------------------------------------------------------------------------------------- |
+| `project-state-scan.md` | Report project progress and suggest the next step                                                         |
+| `promote-lessons.md`    | Promote proven lessons from `outputs/_system/memory/` into knowledge files (one at a time, user-approved) |
 
 ---
 
@@ -886,6 +999,7 @@ CI=false
 ### Playwright Config
 
 The `automation/playwright.config.js` is pre-configured with:
+
 - Parallel test execution
 - Retry on CI (2 retries)
 - Screenshots on failure
@@ -897,13 +1011,14 @@ The `automation/playwright.config.js` is pre-configured with:
 
 ## Contributing
 
-1. Keep agent definitions in `_sdet/agents/` as YAML files
-2. Keep slash commands in `.claude/commands/` mirroring agent names
-3. All agent outputs go to `outputs/<agent-name>/`
-4. Automation code follows CommonJS (`require/module.exports`), JavaScript ES6+
-5. Page Objects extend `BasePage.js` and use POM pattern
-6. Test files named `feature-name.spec.js`
-7. Page Objects named `PageName.js` (PascalCase)
+1. Keep agent definitions in `_sdet/agents/` as YAML files (the source of truth)
+2. When adding, merging or removing an agent, update `agent-manifest.yaml` (`total_agents`, categories), `_sdet/skills/skill-manifest.yaml` and `.claude/commands/` together
+3. Keep slash commands in `.claude/commands/` mirroring agent ids
+4. All agent outputs go to `outputs/<agent-id>/`
+5. Automation code follows CommonJS (`require/module.exports`), JavaScript ES6+
+6. Page Objects extend `BasePage.js` and use POM pattern
+7. Test files named `feature-name.spec.js`
+8. Page Objects named `PageName.js` (PascalCase)
 
 ---
 

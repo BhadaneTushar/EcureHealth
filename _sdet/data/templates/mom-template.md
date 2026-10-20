@@ -10,6 +10,9 @@
 - [Name] ([Role])
 
 **Meeting Type:** [Workflow Clarification / Functional Deep Dive / Discovery / Sprint Planning / etc.]
+**Sources:** [Transcript file(s) used] — transcript coverage [lines read]/[total lines]
+**Google Doc:** [URL — filled after publishing] (Drive folder: [folder URL/ID or My Drive])
+**Version:** [1.0]
 
 ---
 
@@ -31,7 +34,7 @@
   - Sub-detail
 
 **Decision:**
-- [ ] [Decision statement]
+- ✅ [Decision statement] [HH:MM:SS]
 
 ---
 
@@ -44,7 +47,7 @@
 - Point 2
 
 **Decision:**
-- [ ] [Decision statement]
+- ✅ [Decision statement] [HH:MM:SS]
 
 ---
 
@@ -52,23 +55,38 @@
 
 ---
 
+## Feature Change Tracking
+
+<!-- One row per feature discussed. Classification: Unchanged / Clarified / New / Modified / Superseded.
+     Modified / Superseded need transcript evidence (timestamp + short quote).
+     Status: "Proposed — pending client confirmation / impact assessment" unless the transcript records confirmation. -->
+
+| # | Feature | Classification | Earlier Agreement (Date) | Latest Client Requirement (Date @ Timestamp) | What Changed | Status | Linked Action / CR |
+|---|---------|----------------|--------------------------|----------------------------------------------|--------------|--------|--------------------|
+| 1 | [Feature] | Modified | [Earlier agreed behavior] ([YYYY-MM-DD]) | [New request — "quote"] ([YYYY-MM-DD] @ [HH:MM:SS]) | [Previous vs requested behavior] | Proposed — pending client confirmation / impact assessment | [Action # / CR] |
+| 2 | [Feature] | Clarified | [Earlier agreed behavior] ([YYYY-MM-DD]) | [Added detail] ([YYYY-MM-DD] @ [HH:MM:SS]) | No change — clarification | — | — |
+
+**History searched:** [feature-mom / date-mom / Existing-MoM / Google Docs — note any source that could not be searched]
+
+---
+
 ## Key Decisions Recap
 
-| # | Decision | Status |
-|---|----------|--------|
-| 1 | [Decision description] | Confirmed |
-| 2 | [Decision description] | Confirmed |
-| 3 | [Decision description] | Pending Review |
+| # | Timestamp | Decision | Status |
+|---|-----------|----------|--------|
+| 1 | [HH:MM:SS] | ✅ [Decision description] | Confirmed |
+| 2 | [HH:MM:SS] | ✅ [Decision description] | Confirmed |
+| 3 | [HH:MM:SS] | [Decision description] | Pending Review |
 
 ---
 
 ## Action Items
 
-| # | Action Item | Owner | Deadline | Status |
-|---|-------------|-------|----------|--------|
-| 1 | [Action description] | [Owner] | [Date] | Open |
-| 2 | [Action description] | [Owner] | [Date] | Open |
-| 3 | [Action description] | [Owner] | [Date] | Open |
+| # | Timestamp | Action Item | Owner | Deadline | Status |
+|---|-----------|-------------|-------|----------|--------|
+| 1 | [HH:MM:SS] | [Action description] | [Owner] | [Date] | Open |
+| 2 | [HH:MM:SS] | [Action description] | [Owner] | [Date] | Open |
+| 3 | [HH:MM:SS] | [Action description] | [Owner] | [Date] | Open |
 
 ---
 
@@ -173,11 +191,13 @@
 
 ---
 
-## Changes & Contradictions Log
+## Change Request History
 
-| # | Topic | Original (Date) | Changed To (Date) | Reason |
-|---|-------|-----------------|-------------------|--------|
-| 1 | [What changed] | [Original decision + date] | [New decision + date] | [Why] |
+<!-- Append one row per meeting where this feature was Clarified / New / Modified / Superseded. Never delete earlier rows. -->
+
+| # | Meeting Date @ Timestamp | Classification | Previous Behavior (Agreed On) | Requested Behavior | Evidence | Status | Linked Action / CR | MOM Link |
+|---|--------------------------|----------------|-------------------------------|--------------------|----------|--------|--------------------|----------|
+| 1 | [YYYY-MM-DD @ HH:MM:SS] | Modified | [Earlier behavior] ([YYYY-MM-DD]) | [New behavior] | "[Transcript quote]" | Proposed — pending client confirmation / impact assessment | [Action / CR] | [Date MOM Google Doc URL] |
 
 ---
 

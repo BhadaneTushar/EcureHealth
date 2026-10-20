@@ -4,6 +4,7 @@
 
 - BMAD-inspired multi-agent QA testing system
 - **67 specialized agents (v4.1)** — each independent, no inter-agent handoffs
+- **`/qa-orchestrator` (Maestro)** — coordinator registered alongside them (manifest total 68): recommends ONE next agent, runs it only after explicit approval, verifies output, persists state in `outputs/_system/qa-orchestrator-state.json`. Routing: `_sdet/config/qa-orchestrator.json`; CLI: `automation/scripts/qa-orchestrator/qa-orch.js`; guide: `docs/qa-orchestrator.md`; tests: `node tests/qa-orchestrator/test-qa-orchestrator.js`
 - Built for Claude Code in VSCode
 - 6-category taxonomy: 📋 Requirements Engineering (13) · 🧪 Test Design (11) · 🤖 Test Automation (13) · 📊 Reporting & Documentation (9) · 🛡 Quality & Compliance (13) · ☁ DevOps & CI/CD (8)
 - Persona names (e.g. Catcher, Scriptor, Automator) → agent id: look up `name:` in the agent manifest

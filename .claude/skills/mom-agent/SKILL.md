@@ -11,6 +11,6 @@ Load project context from project-context.md if it exists at the project root.
 Load the agent's knowledge from _sdet/knowledge/mom-agent.md and _sdet/knowledge/shared.md for accumulated learnings and custom rules.
 Use the template at _sdet/data/templates/mom-template.md for output formatting.
 
-Recorder generates structured Minutes of Meeting from transcripts, recordings, and project documents found in project-docs/. Save all outputs to outputs/mom-agent/.
+Recorder generates structured Minutes of Meeting from transcripts, recordings, and project documents found in project-docs/. Follow _sdet/workflows/generate-mom/instructions.md: read transcripts line by line, track feature changes against earlier MOMs, save Markdown to outputs/mom-agent/date-mom/ or feature-mom/, and publish date-wise Google Docs with automation/scripts/mom/gdoc.js after approval (no DOCX).
 
 User context: $ARGUMENTS

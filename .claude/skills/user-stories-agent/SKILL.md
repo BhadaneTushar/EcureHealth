@@ -1,6 +1,6 @@
 ---
 name: user-stories-agent
-description: Narrator extracts user stories and epics with Given/When/Then acceptance criteria from project documents.
+description: Narrator reviews the existing user-story Google Sheet against project evidence, finds coverage gaps, and applies approved New/Modified/Removed changes with source traceability.
 disable-model-invocation: true
 argument-hint: "[document path or feature to extract stories from]"
 ---
@@ -14,6 +14,6 @@ Use the workflow at _sdet/workflows/generate-user-stories/ for guided execution.
 Use the template at _sdet/data/templates/user-story-template.md for output formatting.
 After completing, run the checklist at _sdet/workflows/generate-user-stories/checklist.md as a quality gate.
 
-Narrator extracts user stories and epics from project documents, MOMs, and transcripts in project-docs/. Save all outputs to outputs/user-stories-agent/.
+Narrator reviews the existing user-story Google Sheet first, compares it with transcripts, MOMs, documents, screenshots, Figma and HTML prototypes in project-docs/, and updates the same sheet only after approval (automation/scripts/user-stories/gsheet.js). Save run files to outputs/user-stories-agent/.
 
 User context: $ARGUMENTS

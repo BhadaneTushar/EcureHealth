@@ -21,6 +21,7 @@ Follow these steps in order to produce a complete, risk-prioritized test scenari
    | # | File | Location | Type | Contents |
    |---|------|----------|------|----------|
 5. **Ask the user for scope**: which milestone, portal(s), or module/feature to cover.
+   Also ask for an optional Google Drive folder (URL/ID) for the scenario sheet, or an existing scenario sheet URL to update.
 6. **Wait for the user to confirm** sources and scope before proceeding.
 
 ---
@@ -59,6 +60,9 @@ Not all scenarios deserve equal depth — high-risk areas get more scenarios; ne
 
 For EACH user story in scope:
 
+### 4.0 Test Surface Map (build first)
+List every element the story touches — fields + limits, actions, states, business rules, roles, lists/grids, integrations, notifications — with a "Covered By" column. Then apply the **Deep Coverage Checklist** in `_sdet/agents/test-scenario-agent.yaml` (Step 3) to every element: EP + BVA + format/characters/duplicates per field, valid AND invalid transitions per state, one scenario per decision-table rule, flow interruptions (double submit, cancel, refresh/back, session expiry, save failure) per create/update action, list/search/sort/pagination, data integrity, UI messages, role × action, and each downstream effect. Unknown limits or messages go to **Open Questions / Spec Gaps** — never guessed.
+
 ### 4.1 Scenario Categories (cover ALL that apply)
 - **Positive** — happy path, valid inputs, standard workflows (at least 1 per story)
 - **Negative** — invalid inputs rejected, missing fields, duplicates (if story accepts input)
@@ -74,7 +78,10 @@ For EACH user story in scope:
 - **Titles are specific**: "User logs in with valid credentials and lands on dashboard" — never "Test login"
 - If a category is skipped for a story, document why
 
-### 4.3 Traceability Matrix
+### 4.3 Deep Coverage Audit
+Re-check every story: no empty "Covered By" cell, N/A items have a reason, techniques match the element (EP/BVA/SY for fields, ST for states, DT for rules), Critical/High stories have negative, boundary, interruption, security, and permission scenarios. Fix every gap, then record the audit table.
+
+### 4.4 Traceability Matrix
 | Scenario ID | Scenario | Category | Technique | Risk | User Story | Module | Portal |
 |-------------|----------|----------|-----------|------|------------|--------|--------|
 
@@ -86,10 +93,13 @@ Validate: every row has a non-empty User Story column; every story in scope has 
 
 1. **Save the Markdown document**: `outputs/test-scenario-agent/milestone-{N}/test-scenarios-milestone-{N}.md`
    (or `test-scenarios-[feature-name].md` for feature-scoped runs)
-2. **Save per-portal CSVs**: `outputs/test-scenario-agent/milestone-{N}/test-scenarios-[portal].csv`
-   - Columns: Scenario ID, User Story, Module, Scenario, Category, Technique, Risk
-   - Module grouping via section header rows; quote fields that contain commas
-3. **Verify** all files were created.
+2. **Create the Google Sheet** (never Excel or CSV):
+   - Write `outputs/test-scenario-agent/milestone-{N}/scenarios-milestone-{N}.json` (format documented in `automation/scripts/test-scenario/gsheet.js`)
+   - New: `node automation/scripts/test-scenario/gsheet.js create <json>` · Existing: `node automation/scripts/test-scenario/gsheet.js update <sheet URL> <json>`
+   - Columns: Scenario ID, Sub-Module, Scenario Category, Test Design Technique, Test Scenario, Preconditions, Test Data, Expected Result, Test Layer, API Endpoint, Priority, Automation, Review Status (Pending Review), Reviewer Comments, Status, JIRA Link, Comments (all blank)
+   - Summary tab FIRST (live formulas: Test Layer, Execution Status, Priority, Review Status, Progress per portal tab), then one tab per portal with only that portal's features; module section-divider rows
+   - If Google auth fails, keep JSON + Markdown and ask the user to fix auth (`Google-Drive-Local-MCP-Team-Setup-2.md`) — do not fall back to Excel
+3. **Verify** the Markdown and JSON were saved and the sheet URL was printed; record the URL in the Markdown.
 
 ---
 
@@ -99,6 +109,8 @@ Validate: every row has a non-empty User Story column; every story in scope has 
    - Total scenarios, and counts by risk level, category, and technique
    - User stories covered vs. total (flag any story with zero scenarios as a BLOCKER)
    - Modules and portals covered
+   - Deep Coverage Audit totals and number of Open Questions
+   - The Google Sheet URL
 2. **Send a Google Chat notification** if waiting for user approval and a webhook is configured (`automation/config/qa-retest-config.json` or `.env` `GOOGLE_CHAT_WEBHOOK_URL`). Skip silently if not configured.
 3. **Ask the user for next steps**:
    - Review and provide feedback?
@@ -111,5 +123,5 @@ Validate: every row has a non-empty User Story column; every story in scope has 
 If the user provides feedback:
 1. Incorporate all feedback into the scenario document.
 2. Re-run the traceability validation (no orphan scenarios, no uncovered stories).
-3. Regenerate both .md and .csv files.
+3. Regenerate the .md and JSON, then refresh the sheet with `gsheet.js update <sheet URL> <json>`.
 4. Present a change summary showing what was updated.

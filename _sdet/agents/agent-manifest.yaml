@@ -4,9 +4,19 @@
 manifest:
   version: "4.1.0"
   module: "sdet"
-  total_agents: 67
+  total_agents: 68
 
 agents:
+  # === ORCHESTRATION (coordinator — runs the agents below one approved step at a time) ===
+  - id: "qa-orchestrator"
+    name: "Maestro"
+    icon: "🎼"
+    title: "QA Workflow Orchestrator"
+    file: "_sdet/agents/qa-orchestrator.yaml"
+    command: "/qa-orchestrator"
+    type: "orchestration"
+    description: "Recommends the next existing agent for the QA objective, runs only the user-approved agent, verifies its output, and resumes from persisted workflow state"
+
   # === DISCOVERY AGENTS ===
   - id: "mom-agent"
     name: "Recorder"
@@ -51,7 +61,7 @@ agents:
     file: "_sdet/agents/acceptance-criteria-agent.yaml"
     command: "/acceptance-criteria-agent"
     type: "requirements-engineering"
-    description: "Writes acceptance criteria for user stories and creates them in Jira epics"
+    description: "Writes evidence-backed AC covering impacted workflows and confirmed business rules; publishes after approval to Jira, the User Stories Sheet, both, or local"
 
   # === ANALYSIS AGENT ===
   - id: "repo-analysis-agent"
@@ -629,7 +639,7 @@ workflow_order:
   - mom-agent              # 1. Document meetings
   - user-stories-agent     # 2. Extract user stories
   - srs-agent                    # 3. Generate SRS
-  - acceptance-criteria-agent    # 4. Write acceptance criteria & create Jira stories
+  - acceptance-criteria-agent    # 4. Write acceptance criteria & publish (Jira / sheet / local)
   - repo-analysis-agent          # 5. Analyze codebase architecture
   - test-scenario-agent          # 6. Create high-level test scenarios
   - test-case-agent          # 7. Generate detailed test cases
@@ -645,6 +655,10 @@ workflow_order:
 
 # Agent categories (v4.0 — 6-category taxonomy)
 categories:
+  orchestration:
+    icon: "🎼"
+    agents: ["qa-orchestrator"]
+    description: "Approval-first coordination of the specialist agents (not a 7th specialist category)"
   requirements-engineering:
     icon: "📋"
     agents: ["mom-agent", "user-stories-agent", "srs-agent", "knowledge-search-agent", "acceptance-criteria-agent", "repo-analysis-agent", "requirements-agent", "traceability-agent", "dependency-analysis-agent", "api-analysis-agent", "database-analysis-agent", "architecture-agent", "risk-analysis-agent"]
