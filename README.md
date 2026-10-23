@@ -219,8 +219,8 @@ SDET/
 ├── .claude/commands/                # Slash command definitions for Claude Code
 │
 ├── _sdet/                           # Agent system
-│   ├── agents/                      # 66 YAML agent definitions + agent-manifest.yaml (registry)
-│   ├── knowledge/                   # 67 MD knowledge files (one per agent + shared.md)
+│   ├── agents/                      # 67 YAML definitions (66 agents + qa-orchestrator) + agent-manifest.yaml (registry)
+│   ├── knowledge/                   # 68 MD knowledge files (one per agent + qa-orchestrator + shared.md)
 │   ├── workflows/                   # 13 workflow packages (workflow.yaml + instructions.md + checklist.md)
 │   ├── teams/                       # 5 team configs for party mode
 │   ├── tasks/                       # project-state-scan, promote-lessons
@@ -238,7 +238,7 @@ SDET/
 │   │   └── [ResourceName]Api.js     # One per API resource (PascalCase)
 │   ├── pages/                       # Page Object Model classes
 │   │   ├── BasePage.js              # Base page with shared methods
-│   │   └── LoginPage.js             # Login page object (sample)
+│   │   └── [PageName]Page.js        # One per page (PascalCase)
 │   ├── tests/
 │   │   ├── api/                     # API test specs
 │   │   ├── e2e/                     # End-to-end test specs
@@ -247,7 +247,7 @@ SDET/
 │   │   ├── test-data.js             # TestDataFactory with Faker.js
 │   │   └── auth.setup.js            # Authentication setup fixture
 │   ├── utils/                       # Helper utilities
-│   │   ├── helpers.js               # General helpers
+│   │   └── helpers.js               # General helpers
 │   ├── config/                      # Agent config files
 │   │   └── qa-retest-config.json   # Retest agent configuration
 │   └── explorer/                    # Site Explorer module (Mode A)
@@ -703,7 +703,7 @@ No `.xlsx` or CSV files are generated.
 | 3. Deploy Check  | Verifies fix commits exist in deployed branches (FE + BE repos)                                                    |
 | 4. Retest        | Code analysis (diff review) → Browser retest (login → reproduce → verify) → Regression check → Evidence collection |
 | 5. Ticket Update | Attaches evidence to Jira, transitions to DONE/REOPEN, creates regression tickets                                  |
-| 6. Report        | Generates XLSX + MD report; Chat summary only on request                                                            |
+| 6. Report        | Generates XLSX + MD report; Chat summary only on request                                                           |
 
 **Accepts:**
 
@@ -716,7 +716,7 @@ No `.xlsx` or CSV files are generated.
 | ----------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | Retest sweep report (`.xlsx` + `.md`)     | `outputs/retest-agent/retest-report-YYYY-MM-DD.*`                                                   |
 | Evidence per ticket                       | `outputs/retest-agent/evidence/{TICKET_ID}/` (screenshots, console errors, network logs, code diff) |
-| Google Chat notifications                 | Only when you ask, after you approve the exact text                                                |
+| Google Chat notifications                 | Only when you ask, after you approve the exact text                                                 |
 | Jira comments + transitions + attachments | Updated directly on tickets with evidence files attached                                            |
 
 **Config file** (`automation/config/qa-retest-config.json`):
@@ -903,10 +903,13 @@ cd automation
 npm test
 
 # Run E2E tests only
-npm run test:e2e
+npx playwright test tests/e2e/
 
 # Run API tests only
 npm run test:api
+
+# Run visual regression tests only
+npm run test:visual
 
 # Run with visible browser
 npm run test:headed
@@ -924,6 +927,14 @@ npm run report
 
 # Record tests with codegen
 npm run codegen
+```
+
+Agent-system tests (orchestrator, governance hooks, handoff contracts, per-agent scripts) run from the repo root:
+
+```bash
+node tests/run-all.js            # all suites
+node tests/run-all.js <filter>   # only suites matching the filter
+node tests/qa-orchestrator/test-qa-orchestrator.js
 ```
 
 **Browser matrix** (configured in `playwright.config.js`):
