@@ -1,128 +1,175 @@
 # Project Context
 
 > This file is loaded by ALL SDET agents to maintain consistency across the QA lifecycle.
-> This is the GENERAL HEALTHCARE TEMPLATE — when a new project starts, copy this folder,
-> then fill in every [bracketed] value below before running any agent.
+> Configured for **Ecura Health**. Values marked `[TBD]` are not yet decided or not yet shared with QA. Fill them in as Discovery closes; never guess them.
 
 ## Project Info
 
-- **Name**: [Project Name]
-- **Description**: [Brief description — e.g., "Healthcare EMR / practice management web application for a multi-specialty clinic"]
-- **Repository**: [Frontend Git URL] / [Backend Git URL]
-- **Team**: [Team name or organization]
-- **Client**: [Client name]
+- **Name**: Ecura Health ("Where Care Meets Clarity")
+- **Description**: Asynchronous, store-and-forward, cash-pay telemedicine platform. A patient picks a condition, completes a condition-specific intake, chooses a medication from a physician-curated list and a pharmacy, and one physician (Dr. Erica Perez, DO) reviews and signs every case. Prescriptions go electronically to the pharmacy; the patient is charged only on approval. No video, no insurance, no controlled substances.
+- **Repository**: Frontend [TBD] / Backend [TBD]
+- **Team**: Thinkitive Technologies. BE: Chagan Raut · FE: Pranali, Nilesh · QA/SDET: Tushar Bhadane · PRD owner: Rushabh
+- **Client**: Ecura Health (Dr. Erica Perez, DO, Connecticut). Legal entity LLC or PLLC [TBD]
+- **Build scope**: Phase 1 only (acute/situational visits + refill visits). Phase 3 (chronic care subscription) is architected for, not built
+- **Target go-live**: January 2027
+- **Project Drive folder**: https://drive.google.com/drive/folders/18NIMvveiZQf6Ia5prQc2MROsoTE--u_R (read through the local `.gdrive-mcp`)
+
+### Requirement sources (Drive)
+
+| Source                                                         | Where                               | Notes                                                                                                                |
+| -------------------------------------------------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Ecura Health – Product Requirements Document (PRD)             | Drive root (PDF)                    | Thinkitive PRD, 23 pages, 32 modules. Section 12 = open items, do not build/test as final                            |
+| Requirements Summary (`ecura-thinkitive-requirements-summary`) | Shared by client/                   | Governing client document: phases, screening outcomes, website, dashboards                                           |
+| `00-START-HERE`                                                | Shared by client/                   | Reading order, source precedence, prototype index                                                                    |
+| Client handoff files (`Ecura Files.zip`)                       | Shared by client/                   | EMR Dev Spec, CIF Library, Messaging System Reference, Rejection Response Library, Pharmacy Toolkit, HTML prototypes |
+| Telemedicine Feature list - Erica                              | Drive root (Sheet)                  | Patient portal, provider portal, integration modules with client comments                                            |
+| ERICA - Asynchronous Telemedicine                              | Drive root (Doc)                    | Original client vision and workflow                                                                                  |
+| Ecura Visit Flow                                               | Drive root (Doc + HTML)             | Condition page to pharmacy flow                                                                                      |
+| MOM                                                            | QA Artifact/                        | Meeting notes (QA)                                                                                                   |
+| Call recordings                                                | Call recording/pre- discovery call/ | Pre-discovery calls                                                                                                  |
 
 ## Tech Stack
 
-- **Frontend**: [React/Vue/Angular/Next.js/etc] [version] — local path: [path to cloned FE repo]
-- **Backend**: [Node.js/Django/Spring Boot/etc] [version] — local path: [path to cloned BE repo]
-- **Database**: [PostgreSQL/MongoDB/MySQL/etc]
-- **API Style**: [REST/GraphQL/gRPC]
-- **Auth**: [JWT/Session/OAuth2/SAML]
-- **Hosting**: [AWS/Azure/GCP/Vercel/etc]
+- **Frontend**: [TBD] — local path: [TBD]
+- **Backend**: [TBD] — local path: [TBD]
+- **Database**: [TBD]
+- **API Style**: REST, JSON-only, versioned (PRD §11.2, so a native app can follow)
+- **Auth**: Email/password with optional 2FA for patients; MFA required for physicians; re-authentication before prescribing. Social sign-in per prototype [TBD]
+- **Hosting**: HIPAA-eligible cloud (AWS, Azure Healthcare or Google Cloud Healthcare API) [TBD]; separate dev, staging and production
+- **Integrations**: e-Prescribing via Surescripts-certified partner (DoseSpot or DrFirst Rcopia [TBD]) · Payments: Stripe or HIPAA-eligible equivalent · SMS: Twilio · Email: SendGrid or equivalent · PDF: Puppeteer (AVS, Letter, `printBackground: true`, zero margin) · Identity verification: upload + physician review (Stripe Identity / Persona optional)
 
 ## URLs & Environments
 
-| Environment | URL                   | Notes                        |
-| ----------- | --------------------- | ---------------------------- |
-| Local       | http://localhost:3000 | Development                  |
-| QA          | [QA URL]              | Testing                      |
-| Staging     | [Staging URL]         | Pre-production               |
-| Production  | [Prod URL]            | Live (read-only for testing) |
-| API Base    | [API URL]             | Backend API                  |
+| Environment | URL                   | Notes                                                          |
+| ----------- | --------------------- | -------------------------------------------------------------- |
+| Local       | http://localhost:3000 | Development                                                    |
+| Dev         | [TBD]                 | Development                                                    |
+| QA          | [TBD]                 | Testing (QA test environment)                                  |
+| Staging     | [TBD]                 | Pre-production — client-facing, no writes without confirmation |
+| Production  | [TBD]                 | Live (read-only for testing)                                   |
+| API Base    | [TBD]                 | Backend API                                                    |
 
-- **Deployed branch** (what QA runs; agents read source from here, e.g. `git show <branch>:<file>`): [e.g. origin/qa]
+- Public marketing domain: www.ecurahealth.com. `guides.ecurahealth.com` is a separate WordPress site, out of scope.
+- **Deployed branch** (what QA runs): [TBD]
 
 ## Test Credentials
 
 > NEVER put real passwords in this file — reference `.env` keys and keep values in `automation/.env` (never committed).
 
-| Role           | Email                        | Password                        | Notes                               |
-| -------------- | ---------------------------- | ------------------------------- | ----------------------------------- |
-| Provider       | `process.env.PROVIDER_EMAIL` | `process.env.PROVIDER_PASSWORD` | Rendering provider                  |
-| Clinical Staff | `process.env.STAFF_EMAIL`    | `process.env.STAFF_PASSWORD`    | Nurse / attending staff             |
-| Admin          | `process.env.ADMIN_EMAIL`    | `process.env.ADMIN_PASSWORD`    | Full access                         |
-| Patient        | `process.env.PATIENT_EMAIL`  | `process.env.PATIENT_PASSWORD`  | Patient-facing role (if applicable) |
+| Role          | Email                         | Password                         | Notes                                                        |
+| ------------- | ----------------------------- | -------------------------------- | ------------------------------------------------------------ |
+| Physician     | `process.env.PHYSICIAN_EMAIL` | `process.env.PHYSICIAN_PASSWORD` | Reviews and signs every case; MFA required                   |
+| Administrator | `process.env.ADMIN_EMAIL`     | `process.env.ADMIN_PASSWORD`     | Catalogue, users, reports, refunds; cannot sign or prescribe |
+| Patient       | `process.env.PATIENT_EMAIL`   | `process.env.PATIENT_PASSWORD`   | Adult (18+) in an allowed state                              |
 
 ## Portals
 
-> Define your application's portals/platforms here. Once set, ALL agents use these names consistently.
-> Common healthcare portals shown as examples — add or remove per project.
+| Portal Name           | Type               | Description                                                                                                                                                                                                               |
+| --------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Public Website        | Web                | Home & pricing, condition discovery, condition detail with medications visible before signup, coming-soon/notify                                                                                                          |
+| Patient App           | Web (mobile-first) | Intake (account, ID, eligibility gate, dynamic intake, medication selection, fulfilment & consent, referral page) and portal (visit status, history & AVS, prescriptions & payments, structured messaging, return visits) |
+| Physician Dashboard   | Web (mobile-first) | Queue, case review & Physician Brief, clinical decision support, decision & documentation, e-prescribing, rejection & referral, clarification, message center, payments & refunds                                         |
+| Admin & Configuration | Web                | Condition & category catalogue, intake rules (CIF), medication & contraindication config, eligibility config, content libraries, users & practice, reporting/QA/audit                                                     |
 
-| Portal Name                | Type   | Description                                          |
-| -------------------------- | ------ | ---------------------------------------------------- |
-| [e.g., Super Admin Portal] | Web    | [Admin management portal]                            |
-| [e.g., Provider Portal]    | Web    | [Provider-facing portal — encounters, notes, orders] |
-| [e.g., Patient App]        | Mobile | [Patient-facing mobile app]                          |
-| [e.g., Nurse App]          | Mobile | [Nurse-facing mobile app]                            |
+- **Roles**: Patient · Physician · Administrator · Coverage Physician (backup for solo-provider absence; multi-physician routing at launch [TBD]). Pharmacists are external recipients, not platform users.
 
 ## Key Modules
 
-> List the application's functional modules here — agents use these for ID prefixes (TC-MODULE-NNN)
-> and coverage planning. Typical healthcare examples:
+> Agents use these for ID prefixes (TC-MODULE-NNN) and coverage planning. Numbering follows PRD §2.
 
-- **AUTH** — Login, roles, session handling
-- **[PAT]** — [Patient management / demographics]
-- **[APPT]** — [Scheduling / appointments]
-- **[ENC]** — [Encounters / visits]
-- **[NOTES]** — [Clinical documentation]
-- **[PA]** — [Prior authorization]
-- **[CLAIMS]** — [Billing / claims]
-- **[INS]** — [Insurance management]
+- **WEB** — Public website: Home & Pricing, Condition Discovery ("What brings you in today?", 7 category tiles, browse-all), Condition Detail, Coming-Soon & Notify
+- **AUTH** — Account & sign-in, optional 2FA (patient), MFA (physician), session timeout, re-auth before prescribing
+- **IDV** — Identity verification: ID captured on first visit, retained for pharmacy verification
+- **ELIG** — Eligibility gate: state at step 1, age 18+ at step 2, global and per-condition state blocks
+- **INTAKE** — CIF-driven dynamic intake: branching, silent triage (hard stop / red / yellow / green), refill intakes (HTN, HLD, hypothyroidism)
+- **MED** — Medication selection: curated list, allergy and pregnancy/lactation graying with reason, add-ons
+- **FUL** — Fulfilment & consent: photos, pharmacy selection, card saved without charge, consents, submit
+- **REF** — Referral page: hard-stop (on-screen only) and portal (red-flag rejection / in-person referral); print stylesheet
+- **PORTAL** — Visit status & home, visit history & AVS, prescriptions & payments ($0 rows for declined visits)
+- **MSG** — Structured messaging (patient and physician message center): reason selectors, 300-char detail cap, thread locking, 911 emergency routing
+- **RET** — Return visits & recurrence limits
+- **QUEUE** — Physician queue: submission-time order, flag highlighting, visit type, licensure alert
+- **CASE** — Case review & Physician Brief ("Patient-reported condition", "Treatment selected by patient", "Rules cannot assess", jump-to-source)
+- **CDS** — Clinical decision support: allergy, interaction, contraindication alerts
+- **DEC** — Decision & documentation: acknowledgment gate, Treat / Request clarification / Refer, auto-drafted note, sign and lock
+- **ERX** — Prescription & e-prescribing: pre-filled order, edit/substitute, transmission status, 210-char pharmacy note, geofenced statute, universal footer
+- **CLAR** — Clarification request with expiry
+- **PAY** — Payments & refunds: charge on approval only, receipts, refunds
+- **CFG** — Admin configuration: catalogue, intake rules, medication config, eligibility config, content libraries
+- **USR** — Users & practice settings
+- **RPT** — Reporting, QA case review, audit log viewer
+- **NOTIF** — SMS (Twilio, no PHI, max 3/patient/24h) and email notifications
 
 ## Conventions
 
 - **Locator Strategy**: data-testid > getByRole > getByText > CSS selectors
-- **Required API Headers**: [e.g., X-Tenant-ID — value from `.env` TENANT_ID; leave blank if none] (agents send these on direct API calls)
-- **Test Case IDs**: TC-MODULE-NNN (e.g., TC-AUTH-001)
-- **Bug IDs**: BUG-MODULE-NNN (e.g., BUG-APPT-003)
-- **User Story IDs**: EPIC-MODULE / EPIC-ID-US-NNN (e.g. EPIC-AUTH-US-001) — existing IDs in the sheet/Jira are used verbatim
-- **Acceptance Criterion IDs**: AC-{User Story ID}.N (e.g. AC-EPIC-AUTH-US-001.2) — parent story = the ID without `AC-` and `.N`; never renumbered (`_sdet/knowledge/shared.md` → Traceability IDs)
-- **Test Scenario IDs**: TS-MODULE-NNN (e.g. TS-AUTH-002) — each cites `<Story ID> · <AC ID>`
-- **User Story Sheet**: [Google Sheet URL of the existing user-story inventory — primary record for the User Stories Agent]
-- **Roles per Portal**: [e.g., Provider Portal — Staff, Clinician, Clinician Admin, Biller] (user stories name these roles, never an umbrella term)
+- **Required API Headers**: [TBD]
+- **Test Case IDs**: TC-MODULE-NNN (e.g., TC-ELIG-001)
+- **Bug IDs**: BUG-MODULE-NNN (e.g., BUG-MED-003)
+- **User Story IDs**: EPIC-MODULE / EPIC-ID-US-NNN (e.g. EPIC-INTAKE-US-001) — existing IDs in the sheet/Jira are used verbatim
+- **Acceptance Criterion IDs**: AC-{User Story ID}.N (e.g. AC-EPIC-INTAKE-US-001.2) — parent story = the ID without `AC-` and `.N`; never renumbered (`_sdet/knowledge/shared.md` → Traceability IDs)
+- **Test Scenario IDs**: TS-MODULE-NNN (e.g. TS-REF-002) — each cites `<Story ID> · <AC ID>`
+- **User Story Sheet**: [TBD]
+- **Roles per Portal**: Public Website — Visitor (no account) · Patient App — Patient · Physician Dashboard — Physician, Coverage Physician · Admin & Configuration — Administrator, Physician (clinical configuration)
 - **Requirement IDs**: FR-MODULE-NNN / NFR-CATEGORY-NNN (SRS Agent) · REQ-MODULE-NNN (Requirements Agent)
-- **Requirements Source Authority**: [which source governs when sources conflict, e.g. signed-off client spec > approved requirements-spec > latest discovery MOM; and the change-control rule for overriding an approved requirement — leave blank if undefined; the Requirements Agent then keeps conflicts Unresolved]
+- **Requirements Source Authority**: Written instruction from Dr. Perez > Requirements Summary > EMR Dev Spec > CIF Library > Messaging System Reference > HTML prototypes. Exception: on clinical matters (what stops a patient, what flags a case, which medication is offered) the CIF Library outranks everything except Dr. Perez. Raise conflicts; never resolve them silently. PRD §12 items stay Unresolved until closed.
 - **Bug Severity / Priority / Pass Rate**: one canonical scale for all agents, defined in `_sdet/knowledge/shared.md`
-- **Branch Strategy**: [git flow / trunk-based / feature branches]
-- **Code Style**: [ESLint config / Prettier / etc]
+- **Branch Strategy**: [TBD] (QA repo: work on `Development`)
+- **Code Style**: [TBD]
 
 ## Critical Rules
 
-> Healthcare defaults — keep these in every project; add project-specific rules below.
+> Healthcare defaults:
 
 - Never test against the production database.
 - Treat ALL patient data as PHI — never commit, log, or screenshot real patient data (HIPAA). Use synthetic test data only.
 - All test data must be cleaned up after test runs.
 - Never hardcode credentials — always `process.env` via `.env`.
 - Never use `page.waitForTimeout()` — use Playwright auto-waiting.
-- [Add project-specific rules here]
+
+> Ecura Health product rules (fixed constraints — test them, never "simplify" them):
+
+- **One physician reviews every case.** No NP/PA routing, no unattended approval. "Pre-cleared" means pre-checked, never auto-released.
+- **Medications are visible before signup, intake or payment.** Any gate in front of the medication list is a bug.
+- **Charge on approval only.** $0 on hard stop, red-flag rejection, referral or expiry; no pre-authorisation hold that reads as a charge. Refill price $49.99 vs $39.99 [TBD — PRD uses $49.99]; acute $39.99.
+- **Hard stop ≠ red flag.** Hard stop: questionnaire ends at that question, on-screen referral page, no account/visit/case, nothing stored or emailed, no charge. Red flag: patient finishes, case reaches the queue pre-marked with an editable rejection message. A hard-stopped encounter in the queue is a bug.
+- **Yellow flag**: patient continues to payment; case shows yellow highlight and a clinician note. Multiple flags are all shown; highest severity drives the highlight.
+- **Graying, not hiding.** Allergy- and pregnancy/lactation-ruled-out medications stay visible, disabled, with a short reason.
+- **Eligibility order**: state at step 1, age 18+ at step 2, both before clinical questions and payment. Block lists are configurable globally and per condition. Launch states (proposed): CT, FL, GA, NC, OH, PA, IL, MI, CO, WA — held separately from the async-restricted list.
+- **No free-text patient-to-physician messaging.** Structured reasons only; optional detail ≤300 chars; threads lock after a response; urgent selections go to a 911 screen.
+- **Physician Brief labels**: "Patient-reported condition" (never "Diagnosis"), "Treatment selected by patient" (never "Recommendation"); must include "Rules cannot assess".
+- **Pharmacy note**: ≤210 characters, enforced at the field; never contains drug name, dosage or quantity.
+- **No controlled substances** in any phase. No paediatric care. No insurance, video, prior authorisation, or "Ask AI" (on hold).
+- **Clinical logic is configuration.** Conditions, categories, state blocks, flag criteria, medication lists and pharmacy notes are editable in admin without a deployment.
+- **Exact wording.** Hard-stop text, rejection messages and clinical explanations are reproduced verbatim from the CIF / Rejection Response Library; "cure" never appears in copy.
+- **Never infer a clinical rule.** If the CIF Library does not state it, ask Dr. Perez; do not carry rules across similar conditions.
+- **Print**: referral page and AVS print cleanly as one legible document (no nav, buttons or background chrome).
 
 ## Jira / Project Management
 
-- **Project Key**: [PROJ]
+- **Project Key**: [TBD]
 - **Bug Workflow**: Open → In Progress → Ready for Testing → Done
-- **Bug Status Mapping**: [optional — Status=category · …, categories open | in_progress | ready_for_testing | completed; default maps the workflow names above]
-- **Bug Reopened Status**: [optional — e.g. Reopened]
-- **Bug Severity Field**: [optional — Jira field id holding S0–S3 severity, e.g. customfield_10050]
-- **Bug Age SLA (days)**: [optional — e.g. Highest=3 · High=7 · Medium=14 · Low=30]
+- **Bug Status Mapping**: [optional]
+- **Bug Reopened Status**: [optional]
+- **Bug Severity Field**: [optional]
+- **Bug Age SLA (days)**: [optional]
 - **Release Field**: [optional — default fixVersions]
-- **Timezone**: [optional — IANA zone for bug dates, e.g. Asia/Kolkata; default UTC]
-- **Sprint Duration**: [2 weeks]
+- **Timezone**: Asia/Kolkata
+- **Sprint Duration**: [TBD]
 
 ## Release Notes
 
-- **Project Manager**: [name]
-- **Development Lead**: [name]
-- **QA Lead**: [name]
-- **Design Lead**: [name]
-- **Release Notes Folder**: [Google Drive folder URL for release-note Google Docs, or "My Drive"]
+- **Project Manager**: [TBD]
+- **Development Lead**: [TBD]
+- **QA Lead**: Tushar Bhadane
+- **Design Lead**: [TBD]
+- **Release Notes Folder**: [TBD]
 
 ## Scenario Runner
 
 - Command: `/scenario-runner-agent <Google Sheet URL with #gid=> [tab]`
-- Scenario workbook: [Google Sheet URL] (one tab per module; Google Sheets only, read and written through the local `.gdrive-mcp` OAuth)
-- Environment: [QA URL] only · timezone [e.g. Asia/Kolkata] · UI-only verdicts
+- Scenario workbook: [TBD] (one tab per module; Google Sheets only, read and written through the local `.gdrive-mcp` OAuth)
+- Environment: [QA URL — TBD] only · timezone Asia/Kolkata · UI-only verdicts
 - Helpers: `automation/scripts/scenario-runner/sheet.js` (sheet I/O, verified writes, approved step updates), `session.js` (role logins from `automation/.env`), `kit.js` (readiness, diagnosis, bounded retry, evidence), `results.js`, `steps.js`, `report.js`, `failed-json.js`
 - Runner settings (`automation/.env`, optional): `RUNNER_READY_SELECTOR`, `RUNNER_LOADING_SELECTOR`, `RUNNER_APP_ERROR_TEXT`, `RUNNER_READY_TIMEOUT` (15000), `RUNNER_CHECK_TIMEOUT` (8000), `RUNNER_NAV_TIMEOUT` (30000), `RUNNER_MAX_RETRIES` (1 = one retry, 0 = none; hard cap 1), `RUNNER_TRACE` (off | on-failure)
 - App notes (role accounts, readiness indicators, routes, quirks): `automation/scripts/scenario-runner/APP-NOTES.md`
@@ -145,7 +192,7 @@
 
 > Check the box for your current project phase. Agents use this to provide contextual guidance.
 
-- [ ] Discovery (MOM, User Stories, SRS)
+- [x] Discovery (MOM, User Stories, SRS) — PRD is the Discovery baseline (26 Oct 2026); PRD §12 open items pending client answers
 - [ ] Planning (Test Strategy, Risk Assessment)
 - [ ] Test Design (Test Cases, Test Data)
 - [ ] Automation (E2E Tests)

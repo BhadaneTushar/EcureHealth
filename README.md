@@ -1,15 +1,49 @@
-# SDET Multi-Agent QA System
+# Ecura Health — SDET Multi-Agent QA System
 
-A multi-agent QA testing system built for **Claude Code in VSCode**. Provide your application URL or source code, and these AI agents will plan, write, automate, and report on testing — end to end.
+QA workspace for **Ecura Health**, an asynchronous, cash-pay telemedicine platform built by Thinkitive Technologies. This repository holds the **SDET multi-agent QA system** (built for **Claude Code in VSCode**), the Playwright automation framework, and all QA artifacts for the project.
 
 **66 independent agents (v4.1)** in 6 categories: 📋 Requirements Engineering (13) · 🧪 Test Design (10) · 🤖 Test Automation (13) · 📊 Reporting & Documentation (9) · 🛡 Quality & Compliance (13) · ☁ DevOps & CI/CD (8). The registry is [`_sdet/agents/agent-manifest.yaml`](_sdet/agents/agent-manifest.yaml).
 
-> **Maintained by:** [BhadaneTushar](https://github.com/BhadaneTushar) &nbsp;|&nbsp; **Last Updated:** October 2026
+> **Client:** Ecura Health (Dr. Erica Perez, DO) &nbsp;|&nbsp; **Dev Team:** Thinkitive Technologies &nbsp;|&nbsp; **QA / SDET:** [Tushar Bhadane](https://github.com/BhadaneTushar) &nbsp;|&nbsp; **Last Updated:** October 2026
+
+---
+
+## This Workspace: Ecura Health
+
+Full project details live in [`project-context.md`](project-context.md), which every agent loads.
+
+**The product.** Ecura Health treats low-complexity urgent conditions and bridges maintenance refills with no video, phone or appointments. A patient picks a condition, completes a condition-specific intake, chooses a medication from a physician-curated list and a pharmacy, and one physician reviews and signs every case. The prescription goes to the pharmacy electronically, and the patient is charged only if the visit is approved.
+
+| Item                        | Value                                                                                                                                                                            |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Build scope                 | Phase 1: acute/situational visits ($39.99) and refill visits ($49.99, to confirm). Phase 3 chronic-care subscription is architected for, not built                               |
+| Target go-live              | January 2027                                                                                                                                                                     |
+| Current phase               | Discovery. PRD (26 Oct 2026) is the baseline; PRD §12 open items pending                                                                                                         |
+| Surfaces                    | Public Website · Patient App (intake + portal) · Physician Dashboard · Admin & Configuration (32 modules)                                                                        |
+| Roles                       | Patient · Physician · Administrator · Coverage Physician (to confirm)                                                                                                            |
+| Conditions                  | ~51 across 7 categories, driven by the Clinical Intake Form (CIF) Library; refills at launch: hypertension, hyperlipidemia, hypothyroidism                                       |
+| Integrations                | Surescripts e-prescribing (DoseSpot or DrFirst) · Stripe · Twilio · SendGrid · Puppeteer (after-visit summary PDF)                                                               |
+| Environments / repos / Jira | To be confirmed. See [`project-context.md`](project-context.md)                                                                                                                  |
+| Requirements                | [Project Drive folder](https://drive.google.com/drive/folders/18NIMvveiZQf6Ia5prQc2MROsoTE--u_R): PRD, Requirements Summary, `00-START-HERE`, feature list, client handoff files |
+
+**Rules that drive the test design** (full list in [`project-context.md`](project-context.md) → Critical Rules):
+
+- **Four screening outcomes.** A _hard stop_ ends the intake at that question with an on-screen referral page: no case, nothing stored, no charge. A _red flag_ lets the patient finish and puts a pre-marked rejection in front of the physician. A _yellow flag_ adds a clinician note but the patient continues. _Green_ is normal.
+- **Medication transparency.** Medications are visible before signup, intake or payment. Options ruled out by an allergy or by pregnancy/lactation are grayed out with a reason, never hidden.
+- **Charge on approval only.** Declined, referred and hard-stopped visits show $0.
+- **Eligibility first.** State at step 1, then age 18+ at step 2, before any clinical question or payment.
+- **Structured messaging only.** No free-text messages to the physician; threads lock after a response; urgent reasons route to a 911 screen.
+- **Clinical logic is configuration.** Conditions, flags, state blocks, medication lists and pharmacy notes change in admin without a release. Clinical wording comes verbatim from the CIF and Rejection Response Library.
+
+**Source precedence when documents conflict:** written instruction from Dr. Perez > Requirements Summary > EMR Dev Spec > CIF Library > Messaging System Reference > HTML prototypes. On clinical matters the CIF Library outranks everything except Dr. Perez. Conflicts are raised, never resolved silently.
+
+**Local folders:** client and meeting material goes in [`project-docs/`](project-docs/) (existing MOMs are in `project-docs/Existing-MoM/`); agent outputs go to `outputs/<agent-name>/`.
 
 ---
 
 ## Table of Contents
 
+- [This Workspace: Ecura Health](#this-workspace-ecura-health)
 - [Quick Start](#quick-start)
 - [Setup](#setup)
 - [Project Structure](#project-structure)
@@ -42,8 +76,8 @@ A multi-agent QA testing system built for **Claude Code in VSCode**. Provide you
 
 ```bash
 # 1. Clone the repo
-git clone git@github.com:BhadaneTushar/SDET.git
-cd SDET
+git clone https://github.com/BhadaneTushar/EcureHealth.git
+cd EcureHealth
 
 # 2. Install Python dependencies (for DOCX/XLSX generation)
 pip install -r scripts/requirements.txt
@@ -83,8 +117,8 @@ cd ..
 1. **Clone the repository**
 
    ```bash
-   git clone git@github.com:BhadaneTushar/SDET.git
-   cd SDET
+   git clone https://github.com/BhadaneTushar/EcureHealth.git
+   cd EcureHealth
    ```
 
 2. **Install Python dependencies** (for DOCX/XLSX generation)
