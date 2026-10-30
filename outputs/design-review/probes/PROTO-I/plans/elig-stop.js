@@ -1,0 +1,1 @@
+module.exports = { state: process.env.ST || 'Alaska', sex: process.env.SX || 'Male', elig: process.env.EL ? JSON.parse(process.env.EL).map(x => x.startsWith('/') ? new RegExp(x.slice(1, -1)) : x) : undefined, stopAfterEligibility: true };

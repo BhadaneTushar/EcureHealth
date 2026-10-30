@@ -1,0 +1,315 @@
+
+=== PAGE 1 ===
+Ecura Health — New Auto-Response
+Templates
+Oct 27, 2026  ·  @Erica Perez
+How to use
+These 20 templates add to the existing Automated Response Template Library; they don't
+replace or change it. They cover review hours, visit status, Phase 1 refills, and common
+messages the library doesn't handle. Review hours are 7am to 1am ET, so visits and
+messages sent between 1am and 7am ET get the after-hours templates. Bracketed items
+are details still to fill in.
+Each template uses one of two types:
+AUTO-SEND: the system sends it. No physician action needed.
+PHYSICIAN REVIEW: the system sends the message shown and adds the visit or
+message to the physician queue.
+New variables
+Variable What it fills in Source
+{review_eta} Expected review time, e.g. "by
+about 9:00am ET"
+Calculated from submission time
+and review hours
+{reopen_time} Next opening, e.g. "7:00am ET" Review hours settings
+{review_hours} e.g. "7am to 1am ET, [days]" Review hours settings
+{expiry_time} When an unreviewed visit
+expires
+Expiration rule
+{physician_question} The physician's follow-up
+question
+Typed by physician
+{visit_link} Link to the visit in the portal Visit record
+{refill_link} Link to start a refill visit Site
+{conditions_link} Link to the conditions page Site
+Ecura Health — New Auto-Response Templates
+Page 1 of 12
+=== PAGE 2 ===
+Open items before this goes live
+Part A: Review hours
+A1. Message received after hours
+Trigger: Any message that goes to the physician queue, sent outside review hours. Sent
+instead of the time promise in the existing escalation template.
+Type: PHYSICIAN REVIEW
+Variables: {patient_name} · {reopen_time} · {review_hours}
+Hi {patient_name},
+Thank you for your message. Our physician reviews messages from {review_hours}.
+Your message is saved and will be among the first reviewed when we open at
+{reopen_time}.
+If your symptoms get worse or you develop new symptoms before then, please don't
+wait for our reply. Go to an urgent care clinic or emergency room. If you think you are
+having a medical emergency, call 911.
+Ecura Health
+A2. Visit submitted after hours
+Trigger: Patient completes an intake outside review hours.
+Type: AUTO-SEND
+Variables: {patient_name} · {condition_name} · {review_eta} · {visit_link}
+Which days the 7am to 1am ET review hours apply
+How long an unreviewed visit waits before it expires
+Whether patients can cancel a waiting visit
+Whether Thinkitive already built visit status emails (Part B); if so, compare wording and
+use theirs or these
+Ecura Health — New Auto-Response Templates
+Page 2 of 12
+=== PAGE 3 ===
+Hi {patient_name},
+We've received your visit for {condition_name}. Our physician isn't reviewing visits
+right now, so yours is in line for when we open. You can expect a decision
+{review_eta}.
+You won't be charged unless your physician approves your visit. We'll email you as
+soon as a decision is made, and you can check the status anytime here: {visit_link}
+If your symptoms get worse while you wait, please seek in-person care. If you think
+you are having a medical emergency, call 911.
+Thank you for choosing Ecura Health.
+A3. Closed day or physician away
+Trigger: Visit or message submitted on a day marked closed in the physician dashboard.
+Type: AUTO-SEND
+Variables: {patient_name} · {reopen_time}
+Hi {patient_name},
+Thank you for reaching out. Ecura Health is closed today, and we'll reopen at
+{reopen_time}. Your visit or message is saved and will be reviewed in the order it was
+received.
+You won't be charged unless your physician approves your visit. If your symptoms
+can't wait, please visit an urgent care clinic. If you think you are having a medical
+emergency, call 911.
+Ecura Health
+Part B: Visit status
+B1. Visit submitted during hours
+Trigger: Patient completes an intake during review hours.
+Type: AUTO-SEND
+Variables: {patient_name} · {condition_name} · {visit_link}
+Ecura Health — New Auto-Response Templates
+Page 3 of 12
+=== PAGE 4 ===
+Hi {patient_name},
+We've received your visit for {condition_name}. A board-certified physician will
+review it, typically within 2 hours.
+You won't be charged unless your physician approves your visit. We'll email you as
+soon as a decision is made, and you can check the status anytime here: {visit_link}
+If your symptoms get worse while you wait, please seek in-person care. If you think
+you are having a medical emergency, call 911.
+Thank you for choosing Ecura Health.
+B2. Visit approved
+Trigger: Physician approves visit and prescription is transmitted.
+Type: AUTO-SEND
+Variables: {patient_name} · {condition_name} · {medication_name} · {pharmacy_name} ·
+{visit_link}
+Hi {patient_name},
+Your physician has approved your visit for {condition_name}. Your prescription for
+{medication_name} has been sent to {pharmacy_name}. Pharmacies usually have
+prescriptions ready within a few hours, but timing varies, so you may want to call
+ahead.
+Your treatment plan, dosing instructions and signs to watch for are in your visit
+summary: {visit_link}
+Your card has been charged $39.99 for this visit. If you have questions during
+treatment, you can message us through your portal.
+Thank you for choosing Ecura Health.
+B3. More information needed
+Trigger: Physician sends a follow-up question before deciding.
+Type: AUTO-SEND (physician-written question inserted)
+Variables: {patient_name} · {physician_question} · {visit_link}
+Ecura Health — New Auto-Response Templates
+Page 4 of 12
+=== PAGE 5 ===
+Hi {patient_name},
+Your physician is reviewing your visit and needs a little more information before
+making a decision:
+{physician_question}
+Please reply through your portal: {visit_link}. Your visit stays open while we wait for
+your answer, and you won't be charged unless your visit is approved.
+Ecura Health
+B4. Visit not approved
+Trigger: Physician declines to prescribe; no referral to urgent or emergency care.
+Type: AUTO-SEND (physician may add a note)
+Variables: {patient_name} · {condition_name} · {visit_link}
+Hi {patient_name},
+Your physician has reviewed your visit for {condition_name} and isn't able to
+prescribe treatment online this time. This usually means your situation is best
+handled by a clinician who can examine you in person. Your physician's note is in your
+visit summary: {visit_link}
+You have not been charged for this visit.
+We recommend seeing your primary care provider or an urgent care clinic. If your
+symptoms get worse, please seek care promptly.
+Ecura Health
+B5. Referred for in-person care
+Trigger: Physician refers patient to urgent care or emergency care.
+Type: AUTO-SEND (physician selects urgency)
+Variables: {patient_name} · {condition_name} · {visit_link}
+Ecura Health — New Auto-Response Templates
+Page 5 of 12
+=== PAGE 6 ===
+Hi {patient_name},
+Your physician has reviewed your visit for {condition_name}. Based on your answers,
+you need to be seen in person [today at an urgent care clinic / right away at an
+emergency room]. Your physician's note is in your visit summary: {visit_link}
+You have not been charged for this visit.
+If you think you are having a medical emergency, call 911.
+Ecura Health
+B6. Visit expiring soon
+Trigger: Patient hasn't answered a follow-up question and the visit is close to expiring.
+Type: AUTO-SEND
+Variables: {patient_name} · {expiry_time} · {visit_link}
+Hi {patient_name},
+Your physician is still waiting for your answer to a follow-up question. Your visit will
+close at {expiry_time} if we don't hear from you.
+You can reply here: {visit_link}
+Ecura Health
+B7. Visit expired
+Trigger: Visit closes without a decision (no reply to follow-up question, or patient didn't
+complete required steps).
+Type: AUTO-SEND
+Variables: {patient_name} · {condition_name} · {conditions_link}
+Ecura Health — New Auto-Response Templates
+Page 6 of 12
+=== PAGE 7 ===
+Hi {patient_name},
+Your visit for {condition_name} has closed because we didn't receive the information
+your physician needed. You have not been charged.
+If you still need care, you can start a new visit anytime: {conditions_link}
+Ecura Health
+Part C: Refills
+The existing library covers refills of medications Ecura prescribed. These cover the other
+refill situations now that refills are in Phase 1.
+C1. Refill of a medication from another prescriber
+Trigger: Refill request → medication was prescribed by another clinician.
+Type: AUTO-SEND
+Variables: {patient_name} · {refill_link}
+Hi {patient_name},
+We can help with refills of many medications you already take, including ones
+prescribed by another clinician. To get started, please complete a refill visit here:
+{refill_link}
+Please have your current prescription label or pharmacy information ready. Your
+physician will need to confirm the medication, dose and when it was last prescribed.
+You won't be charged unless your physician approves your refill.
+Thank you for choosing Ecura Health.
+C2. Medication not available for refill
+Trigger: Refill request → medication not on the Ecura refill list [including controlled
+substances].
+Type: AUTO-SEND
+Variables: {patient_name} · {medication_name}
+Ecura Health — New Auto-Response Templates
+Page 7 of 12
+=== PAGE 8 ===
+Hi {patient_name},
+Thank you for reaching out. Unfortunately, {medication_name} isn't a medication we
+can refill online. Some medications need regular in-person monitoring or have
+prescribing rules that require an in-person visit.
+Please contact the clinician who originally prescribed it or your primary care provider.
+If you are close to running out, your pharmacist may be able to tell you about options
+to avoid a gap in treatment.
+You have not been charged.
+Ecura Health
+C3. Refill limit reached
+Trigger: Physician determines patient has reached the online refill limit or needs an in-
+person check-up or labs.
+Type: AUTO-SEND (physician may add a note)
+Variables: {patient_name} · {medication_name} · {visit_link}
+Hi {patient_name},
+Your physician has reviewed your refill request for {medication_name}. To keep your
+treatment safe, you're due for an in-person check-up [and lab work] before this
+medication can be refilled again. Your physician's note is in your visit summary:
+{visit_link}
+[If a short bridge supply was approved: Your physician has sent a short supply to your
+pharmacy so you don't run out while you schedule your visit.]
+Please schedule a visit with your primary care provider soon.
+Ecura Health
+Part D: Other common messages
+D1. Billing question
+Trigger: Billing question → "Was I charged?" or charge amount.
+Ecura Health — New Auto-Response Templates
+Page 8 of 12
+=== PAGE 9 ===
+Type: AUTO-SEND
+Variables: {patient_name} · {visit_link}
+Hi {patient_name},
+Ecura Health charges a flat fee of $39.99 per visit, and only when your physician
+approves your visit. There is no charge if your visit is not approved, is referred for in-
+person care, or expires.
+You can see the status of your visit and any charge in your portal: {visit_link}
+If you see a charge you don't recognize, please reply and select "Billing problem," and
+we'll look into it.
+Ecura Health
+D2. Cancel a visit
+Trigger: Patient selects "Cancel my visit" before a physician decision.
+Type: AUTO-SEND [only if cancellation is allowed]
+Variables: {patient_name} · {condition_name} · {conditions_link}
+Hi {patient_name},
+Your visit for {condition_name} has been canceled, and you have not been charged.
+If you need care in the future, you can start a new visit anytime: {conditions_link}
+Ecura Health
+D3. Pregnant or breastfeeding after prescription
+Trigger: Patient reports pregnancy, possible pregnancy, or breastfeeding after a
+prescription was sent.
+Type: PHYSICIAN REVIEW
+Variables: {patient_name} · {medication_name} · {pharmacy_name}
+Ecura Health — New Auto-Response Templates
+Page 9 of 12
+=== PAGE 10 ===
+Hi {patient_name},
+Thank you for letting us know. Your physician has been notified and will review
+whether {medication_name} is still the right choice for you.
+Before your next dose, please call your pharmacist at {pharmacy_name}. They can tell
+you right away whether this medication is considered safe during pregnancy or
+breastfeeding.
+If you have bleeding, pain in your abdomen or pelvis, or feel unwell, please seek in-
+person care today.
+Ecura Health
+D4. Medication too expensive
+Trigger: Pharmacy problem → medication costs more than expected.
+Type: PHYSICIAN REVIEW
+Variables: {patient_name} · {medication_name}
+Hi {patient_name},
+Thank you for letting us know. Your physician has been notified and will check
+whether a lower-cost alternative to {medication_name} is appropriate for you.
+In the meantime, a few things may help. Ask your pharmacist for their cash price,
+which is sometimes lower than the insurance price. Prescription discount cards and
+apps can also lower the cost, and prices often differ between pharmacies.
+Ecura Health
+D5. Pharmacy out of stock
+Trigger: Pharmacy problem → medication not available.
+Type: AUTO-SEND
+Variables: {patient_name} · {medication_name} · {pharmacy_name}
+Ecura Health — New Auto-Response Templates
+Page 10 of 12
+=== PAGE 11 ===
+Hi {patient_name},
+If {pharmacy_name} doesn't have {medication_name} in stock, the quickest fix is
+usually to ask them to transfer your prescription to a nearby pharmacy that does.
+Many pharmacies can check other locations for you.
+If the medication isn't available anywhere nearby, please reply and select "Need a
+different medication," and your physician will review alternatives.
+Ecura Health
+D6. New or different condition
+Trigger: Patient asks about a new symptom or condition unrelated to their current visit.
+Type: AUTO-SEND
+Variables: {patient_name} · {conditions_link}
+Hi {patient_name},
+Thank you for reaching out. Messages are for questions about your current
+treatment, so your physician can't evaluate a new condition here. To be treated for
+something new, please start a new visit: {conditions_link}
+If your new symptoms are severe or getting worse quickly, please seek in-person
+care. If you think you are having a medical emergency, call 911.
+Ecura Health
+D7. Request for visit summary or records
+Trigger: Patient asks for a copy of their visit, prescription details, or records.
+Type: AUTO-SEND
+Variables: {patient_name} · {visit_link}
+Ecura Health — New Auto-Response Templates
+Page 11 of 12
+=== PAGE 12 ===
+Hi {patient_name},
+Your visit summary, including your treatment plan and prescription details, is
+available in your portal: {visit_link}. You can download or print it from there.
+If you need your records sent to another clinician, please reply and select "Send my
+records," and we'll help you with that request.
+Ecura Health
+Ecura Health — New Auto-Response Templates
+Page 12 of 12

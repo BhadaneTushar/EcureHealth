@@ -1,0 +1,51 @@
+{
+ "changes": [
+  {
+   "op": "add", "tab": "Patient Portal", "after": { "storyId": "EPIC-PORTAL-US-007" },
+   "values": {
+    "storyId": "EPIC-PORTAL-US-009",
+    "category": "Consent Records",
+    "capability": "View my consent records",
+    "userStory": "As a Patient, I should be able to view the consents I gave, each with its date, so that I have a record of what I agreed to.",
+    "status": "New",
+    "sourceRef": "EMR Dev Spec §3.5 (Account: consent records); ecura-patient-portal.html (Privacy & consents)",
+    "notes": "Patient side of EPIC-FUL-US-005 and EPIC-NOTIF-US-006"
+   }
+  },
+  {
+   "op": "modify", "tab": "Patient Portal", "match": { "storyId": "EPIC-NOTIF-US-006" },
+   "expect": { "capability": "Choose how I am contacted", "status": "New" },
+   "set": {
+    "userStory": "As a Patient, I should be able to give or withdraw my SMS consent and choose my email notification preferences, so that I control how I am contacted.",
+    "sourceRef": "ecura-patient-portal.html (Notifications); EMR Dev Spec §2 (sms_consent), §6.3; PRD §11.1",
+    "notes": "Adds SMS opt-in: no SMS is sent until consent is given (EMR Dev Spec §2); STOP honoured immediately (§6.3)"
+   }
+  },
+  {
+   "op": "modify", "tab": "Patient Portal", "match": { "storyId": "EPIC-PORTAL-US-001" },
+   "expect": { "status": "Modified" },
+   "set": {
+    "userStory": "As a Patient, I should be able to see my visit status (submitted, under review, clarification requested, approved, referred, not approved, expired) in real time, so that I know where my visit stands.",
+    "notes": "Adds clarification requested and referred (DP 16); Adds expired: no reply to a clarification within 72 h (EMR Dev Spec §2, §3.3)"
+   }
+  },
+  {
+   "op": "modify", "tab": "Provider Portal", "match": { "storyId": "EPIC-ERX-US-007" },
+   "expect": { "capability": "Resend or cancel prescription", "status": "Retained" },
+   "set": {
+    "userStory": "As a Physician, I should be able to see a failed transmission retried once automatically and then resend or cancel it, with the visit left unapproved and the patient uncharged until it succeeds, so that the patient still gets the medication.",
+    "status": "Modified",
+    "sourceRef": "EMR Dev Spec §6.1 (transmission failure)",
+    "notes": "Adds the automatic retry and the no-approval / no-charge rule on failure"
+   }
+  },
+  {
+   "op": "add", "tab": "Discussion Points", "section": "To clarify",
+   "values": {
+    "srNo": "51",
+    "module": "Visit Actions",
+    "description": "Escalate/Flag (EMR Dev Spec §3.3): escalate to whom with one physician at launch, and what are the eight reasons?"
+   }
+  }
+ ]
+}

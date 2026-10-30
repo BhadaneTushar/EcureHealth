@@ -1,0 +1,158 @@
+{
+ "changes": [
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 7
+   },
+   "expect": {
+    "capability": "Be screened before I start",
+    "userStory": "As a Visitor, I should be able to have my current state, age, and sex (for sex-specific conditions) checked on the website before I create an account, so that I am not led through a visit I cannot complete and none of my data is stored if I am stopped."
+   },
+   "set": {
+    "notes": "Adds the sex hard stop (UTI, yeast, BV, ED), website placement and no data on a hard stop (DP 2, 24, 25); Design asks name, email and mobile on the same form and sex on the HTN refill (K4)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 8
+   },
+   "expect": {
+    "capability": "Start my visit",
+    "userStory": "As a patient, I should be able to start a visit from a condition page and create my account so that I move into intake without friction"
+   },
+   "set": {
+    "status": "Modified",
+    "capability": "Create my account",
+    "userStory": "As a Visitor, I should be able to create my patient account after I pass the eligibility check, so that I can continue my visit in the Patient Portal.",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §12 (KD 15); live design erica-khaki.vercel.app /sign-in \"Activate your account\"",
+    "notes": "Account now follows the eligibility check. Design: emailed 6-digit activation code, then password. Where the health questions run is open (O1); the design puts them in the portal (K10)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 10
+   },
+   "expect": {
+    "capability": "Read privacy and terms",
+    "userStory": "As a Visitor, I should be able to read the privacy policy, terms and conditions, and HIPAA notice on the website, so that I understand how my information is used before I start."
+   },
+   "set": {
+    "notes": "Content to come from the client; Design footer links are placeholders"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 11
+   },
+   "expect": {
+    "capability": "Choose acute or refill",
+    "userStory": "As a Visitor, I should be able to choose between a new (acute) visit and a refill visit when I start, so that I enter the right flow for my need."
+   },
+   "set": {
+    "notes": "Patient-facing name for \"refill\" pending (A3); Design uses a separate refill catalogue (/conditions?type=refill)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 12
+   },
+   "expect": {
+    "capability": "See why I cannot be treated",
+    "userStory": "As a Visitor, I should be able to see an on-screen referral page when a hard stop ends my visit, explaining why Ecura cannot help and what care to seek, so that I know where to go next."
+   },
+   "set": {
+    "notes": "Printable; nothing stored or emailed; no charge; Design dialog has no \"what care to seek\" and offers \"Change my answer\" (K11)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 14
+   },
+   "expect": {
+    "capability": "View upcoming appointments",
+    "userStory": "As a patient, I should be able to securely login using my credentials and logout when finished to protect my health information"
+   },
+   "set": {
+    "capability": "Sign in and sign out",
+    "userStory": "As a Patient, I should be able to sign in to the Patient Portal and sign out when I finish, so that my health information stays protected.",
+    "notes": "Hygiene: Capability says \"View upcoming appointments\" for a login story; Rewritten to the story format (actual role + benefit); scope unchanged. Capability was \"View upcoming appointments\" (hygiene)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 15
+   },
+   "expect": {
+    "capability": "Via email if forgotten",
+    "userStory": "As a patient, I should be able to reset my password via email if forgotten so that I can regain access to my account"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to reset my password by email when I forget it, so that I can regain access to my account.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 16
+   },
+   "expect": {
+    "capability": "(Address, phone, email)",
+    "userStory": "As a patient, I should be able to update my personal information (address, phone, email) to keep my records current"
+   },
+   "set": {
+    "capability": "Update my contact details",
+    "userStory": "As a Patient, I should be able to update my address, phone and email, so that my records stay current.",
+    "sourceRef": "live design erica-khaki.vercel.app /portal/account",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 19
+   },
+   "expect": {
+    "capability": "Upload a photo of my government-issued ID",
+    "userStory": "As a patient, I should be able to upload a photo of my government-issued ID to verify my identity for prescription services"
+   },
+   "set": {
+    "capability": "Verify my identity",
+    "userStory": "As a Patient, I should be able to upload photos of my government-issued ID and a headshot, so that the Physician can verify who I am before prescribing.",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §5 (KD 8); EMR Dev Spec §6.5; Overview row 4 client comment; live design erica-khaki.vercel.app /portal/visit?step=identity",
+    "notes": "26-Oct: ID and selfie both mandatory (client may revise, O5). Dev Spec and prototypes: ID only. Client comment: any method (DP 1); Design takes ID front + back + headshot (K9); still open (O5)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 21
+   },
+   "expect": {
+    "capability": "select my current state",
+    "userStory": "As a patient, I should be able to select my current state to ensure I receive care compliant with local regulations"
+   },
+   "set": {
+    "userStory": "As a Visitor, I should be able to select the state I am in right now, so that I am only offered care that is legal where I am.",
+    "notes": "Overlaps row 7 now that the state check is a website hard stop; Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  }
+ ]
+}

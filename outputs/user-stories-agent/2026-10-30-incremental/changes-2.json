@@ -1,0 +1,170 @@
+{
+  "changes": [
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "row": 60
+      },
+      "expect": {
+        "storyId": "EPIC-MSG-US-007",
+        "status": "Modified",
+        "capability": "Raise an issue in a defined way"
+      },
+      "set": {
+        "status": "Modified",
+        "userStory": "As a Patient, I should be able to raise an issue about a specific visit, including while it is under review, only by choosing a topic and sub-option, with an optional short detail, so that routine questions resolve automatically, urgent ones route to emergency care, and only genuine clinical issues reach the Physician.",
+        "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §15 (KD 18); Messaging System Reference §1; MOM 2026-10-29 (Integrations and design flow review) §7 [00:15:00, 00:30:00]",
+        "notes": "Adds visit-specific scope. 7-day window from approval (O10) — for AC once confirmed; Design does not enforce the window (K7). 24-hour reply notice after a free-text message open (Q8); Adds messaging during review. Opens once payment and questionnaire are submitted. Lock is EPIC-MSG-US-014"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "row": 21
+      },
+      "expect": {
+        "storyId": "EPIC-AUTH-US-008",
+        "status": "New",
+        "capability": "Optional two-factor login"
+      },
+      "set": {
+        "capability": "Required two-factor login",
+        "status": "Modified",
+        "userStory": "As a Patient, I should be able to sign in only with two-factor authentication, which is always on for my account, so that my account is protected.",
+        "sourceRef": "Requirements Summary §4 (Account & access); MOM 2026-10-29 (Integrations and design flow review) §10 [00:30:00]; Tushar Bhadane confirmation 2026-10-30",
+        "notes": "Was optional. 2FA is required and always on (confirmed 30-Oct). Requirements Summary §4 and the design still say optional and need updating. Method for AC"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "row": 14
+      },
+      "expect": {
+        "storyId": "EPIC-WEB-US-011",
+        "status": "TBD",
+        "capability": "See physician credentials"
+      },
+      "set": {
+        "status": "New",
+        "sourceRef": "live design erica-khaki.vercel.app /physician-credentials; 2026-10-29 Discovery Call transcript [00:05:00]",
+        "notes": "Shown on the 29-Oct call; Dr. Perez: \"I saw that. Thank you.\" Closes Q11"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "row": 6
+      },
+      "expect": {
+        "storyId": "EPIC-WEB-US-003",
+        "status": "Modified",
+        "capability": "Know the cost upfront"
+      },
+      "set": {
+        "sourceRef": "Requirements Summary §1 (Pricing); MOM 2026-08-26 (Phase 1 scoping) §15 (KD 11) [00:26:36 – 00:27:00]; live design erica-khaki.vercel.app / and /conditions/uti; live design 2026-10-30",
+        "notes": "Adds: fee excludes medication; cash only, no insurance (KD 11, Pending Review — Q2). Acute $39.99 / refill $49.99; Design now shows refill and work note at $39.99 (was refill $49.99 on 28-Oct). Price conflict open"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "row": 38
+      },
+      "expect": {
+        "storyId": "EPIC-INTAKE-US-006",
+        "status": "New",
+        "capability": "Request a bridging refill"
+      },
+      "set": {
+        "sourceRef": "Requirements Summary §1; MOM 2026-10-26 (Discovery / workflow confirmation) §6 (KD 9); ecura-htn-questionnaire.html, ecura-hld-questionnaire.html, ecura-thyroid-questionnaire.html; EMR Dev Spec §4; MOM 2026-10-29 (Integrations and design flow review) §9",
+        "notes": "Clonidine and PCSK9 inhibitors excluded before start. Price $49.99 (RS) vs $39.99 (Dev Spec). DP 28; Field list (medication, dose, frequency) moved out of the story — for AC; Same price conflict as EPIC-WEB-US-003, design now $39.99. New patients with a previous doctor; up to two a year"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "row": 39
+      },
+      "expect": {
+        "storyId": "EPIC-INTAKE-US-007",
+        "status": "New",
+        "capability": "Upload proof of current use"
+      },
+      "set": {
+        "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §6 (KD 9); 2026-10-29 Discovery Call transcript [00:45:00]",
+        "notes": "About 3 photos: name, medication, dose, frequency, last-prescribed date; Bottle label design \"image one\" accepted on 29-Oct; image not seen by QA. Confirm that it relates to this story"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "row": 7
+      },
+      "expect": {
+        "storyId": "EPIC-ELIG-US-001",
+        "status": "Modified",
+        "capability": "Be screened before I start"
+      },
+      "set": {
+        "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §2–3 (KD 2–4); MOM 2026-10-29 (Integrations and design flow review) §4",
+        "notes": "Adds the sex hard stop (UTI, yeast, BV, ED), website placement and no data on a hard stop (DP 2, 24, 25); Design asks name, email and mobile on the same form and sex on the HTN refill (K4); Home address no longer asked before portal access"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "row": 31
+      },
+      "expect": {
+        "storyId": "EPIC-FUL-US-004",
+        "status": "Retained",
+        "capability": "Change my selected pharmacy"
+      },
+      "set": {
+        "sourceRef": "2026-10-29 Discovery Call transcript [00:15:00]; live design 2026-10-30",
+        "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Conflict: Dr. Perez said patients message to change pharmacy; design allows self-service until approval"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "row": 62
+      },
+      "expect": {
+        "storyId": "EPIC-MSG-US-009",
+        "status": "TBD",
+        "capability": "Reopen or follow up on a closed thread"
+      },
+      "set": {
+        "sourceRef": "Requirements Summary §4 (No open chat box); Messaging System Reference §1; Corrections to the Auto-Response Template Library (Dr. Perez, 27-Oct-2026) p1 #4; MOM 2026-10-29 (Integrations and design flow review) §7",
+        "notes": "Dr. Perez (27-Oct): \"The patient must be able to reopen an unresolved concern\", replacing the permanent lock in the Messaging Ref; Design offers \"Reopen\" and \"Start a new visit\" (K6). 7-day window still open (O10); Stays TBD. Dr. Perez on 29-Oct: \"then lock it\", against her 27-Oct reopen note"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "row": 66
+      },
+      "expect": {
+        "storyId": "EPIC-PAY-US-005",
+        "status": "Modified",
+        "capability": "Pay via credit/debit card"
+      },
+      "set": {
+        "sourceRef": "Requirements Summary constraints, §6 (Payment); MOM 2026-10-29 (Integrations and design flow review) §14 [01:05:00]",
+        "notes": "Was \"pay to complete my visit\". Charge confirmed at approval; prescription sent only if payment succeeds. Screen order is DP 3"
+      }
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+ "changes": [
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-MED-US-002"
+   },
+   "expect": {
+    "capability": "Choose one medication",
+    "status": "Modified"
+   },
+   "set": {
+    "capability": "Choose my medication",
+    "userStory": "As a Patient, I should be able to choose my medication from my condition's curated list, following that condition's selection rule (one option, a combination, or at most one from each of two categories) and including a liquid form where offered, so that I get the treatment I prefer.",
+    "sourceRef": "MOM 2026-08-26 (Phase 1 scoping) §7 [00:11:08 – 00:11:24]; CIF Library Angular cheilitis pp. 7–8 (\"one treatment or a combination\"), Facial Acne p94 (\"maximum of 2 treatments from different categories\"); live design erica-khaki.vercel.app health question \"Treatment preference\"",
+    "notes": "Adds the per-condition selection rule from the CIF. Conflict: 26-Aug call says one treatment choice (liquid vs pill); CIF allows combinations for some conditions. Confirm with Dr. Perez"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-MED-US-005"
+   },
+   "expect": {
+    "capability": "See why an option is unavailable",
+    "status": "New"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to see medications ruled out by my allergies, pregnancy/breastfeeding or other intake answers grayed out with a short reason, so that I understand why I cannot choose them.",
+    "sourceRef": "Requirements Summary §2 (Medication availability); CIF Library Flight Anxiety pp. 116–117 (\"Propranolol should not appear in treatment option\"), Vaginal Dryness p338 (\"Hard Stop for hormonal options\")",
+    "notes": "Patient side of Provider Portal row 84. Adds answer-driven exclusions from the CIF. CIF says the option \"should not appear\" vs Requirements Summary graying — confirm"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-CFG-US-011"
+   },
+   "expect": {
+    "capability": "Allergy mapping",
+    "status": "Modified"
+   },
+   "set": {
+    "capability": "Medication exclusion mapping",
+    "userStory": "As a Physician or Administrator, I should be able to maintain which allergies, pregnancy/lactation status and intake answers rule out each medication, so that unsafe options gray out for the patient with a reason.",
+    "sourceRef": "Requirements Summary §2 (Medication availability); CIF Library Flight Anxiety pp. 116–117, Vaginal Dryness p338",
+    "notes": "Adds pregnancy/lactation mapping and answer-driven exclusions (CIF). Pregnancy relaxed for some conditions — awaiting client sheet (A7); Breastfeeding: grayed out vs red flag vs Physician edit (Q5). No mapping screen in the design"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Patient Portal",
+   "after": {
+    "storyId": "EPIC-PORTAL-US-002"
+   },
+   "values": {
+    "storyId": "EPIC-PORTAL-US-008",
+    "category": "Submission Confirmation",
+    "capability": "See what happens next",
+    "userStory": "As a Patient, I should be able to see a confirmation when I submit my visit, with my selected medication's information, how my prescription will reach my pharmacy and when the Physician will review it, so that I know what happens next.",
+    "status": "New",
+    "sourceRef": "CIF Library Common elements (End of Visit Summary closing, all conditions); prototypes ecura-uti (End of Visit Summary)",
+    "notes": "Submit-time confirmation; EPIC-PORTAL-US-004 covers the after-approval summary. Review time: \"within 2 hours\" (CIF) vs 24 h (Messaging U-11) — Q3"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-DEC-US-014"
+   },
+   "expect": {
+    "capability": "Auto-drafted chart note",
+    "status": "Retained"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to have the chart note drafted from the intake answers and my decision, with the CIF's pre-written internal note added for each red-flag answer, so that I do not write notes from scratch and every rejection reason is documented.",
+    "status": "Modified",
+    "sourceRef": "live design erica-khaki.vercel.app case tab \"Chart note\"; CIF Library Legend p3 (RED FLAG: pre-written note auto-populated in \"Internal Physician Notes\")",
+    "notes": "Adds the red-flag internal note from the CIF. Red-flag handling itself open (digest conflict #2, DP 6)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-CFG-US-008"
+   },
+   "expect": {
+    "capability": "Hard stop criteria"
+   },
+   "set": {
+    "userStory": "As a Physician or Administrator, I should be able to define which answers are a hard stop for each condition and the message the patient sees for each, so that categorical ineligibility ends the visit immediately.",
+    "sourceRef": "Requirements Summary §6 (Configuration without deployment); MOM 2026-10-26 (Discovery / workflow confirmation) §14 (KD 17); CIF Library Legend p3 (HARD STOP) and per-condition warning text",
+    "notes": "Requirements Summary: no deployment. 26-Oct: hard-stop logic needs a code change. DP 23, DP 46 (priority); Role rewritten; Adds the per-stop patient message (CIF wording reproduced verbatim)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-CFG-US-009"
+   },
+   "expect": {
+    "capability": "Red flag criteria"
+   },
+   "set": {
+    "userStory": "As a Physician or Administrator, I should be able to define red-flag criteria for each condition, with the pre-written internal note for each red-flag answer, so that clinical logic evolves with real cases.",
+    "notes": "Same conflict as row 81 for red-flag logic; Role rewritten; \"without a deployment\" is the open conflict; Adds the internal note used by EPIC-DEC-US-014 (CIF Legend p3)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-CFG-US-010"
+   },
+   "expect": {
+    "capability": "Yellow flag criteria"
+   },
+   "set": {
+    "userStory": "As a Physician or Administrator, I should be able to define the yellow-flag answers for each condition and the clinician note shown with each, so that judgement calls reach me without stopping the visit.",
+    "status": "Modified",
+    "notes": "Adds the clinician note shown in EPIC-CASE-US-006 (CIF Legend p3)",
+    "sourceRef": "CIF Library Legend p3 (YELLOW FLAG)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-MED-US-004"
+   },
+   "expect": {
+    "capability": "Medication allergies"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to declare my drug allergies before treatment is chosen or, as a returning patient, review and update the allergies I gave before, so that unsafe options are ruled out.",
+    "status": "Modified",
+    "notes": "Adds the returning-patient review (CIF Common elements: \"For returning patients: Please review and update your previously provided allergy information as needed.\")",
+    "sourceRef": "live design erica-khaki.vercel.app health question \"Drug allergies\"; CIF Library Common elements (Allergies, returning-patient wording)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-FUL-US-005"
+   },
+   "expect": {
+    "capability": "Review and consent to telemedicine treatment"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to review and accept the visit confirmations (answers accurate, not for emergencies, for myself and 18+, medication information and side effects reviewed, clinician may adjust treatment) and the telemedicine consents before I submit, so that I understand the terms of asynchronous care.",
+    "status": "Modified",
+    "notes": "Adds the 5 required confirmations from every CIF (\"Please confirm before submitting\", all required). CIF letters two of them \"d)\"",
+    "sourceRef": "live design erica-khaki.vercel.app \"Review & confirm\"; CIF Library Common elements (Confirmation)"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Discussion Points",
+   "section": "To clarify",
+   "values": {
+    "srNo": "49",
+    "module": "Rules Config, Patient Chart Review",
+    "description": "CIF flag classes: \"flag for physician review\", \"Soft flag\" and \"Soft redirect\" are used in most conditions but not defined in the legend. Map each to red, yellow or a separate class?"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Discussion Points",
+   "section": "To clarify",
+   "values": {
+    "srNo": "50",
+    "module": "Condition Selection & Assessment",
+    "description": "No CIF content for Birth Control, Emergency Contraception, ED, Premature Ejaculation, Performance Anxiety, Tickbite Prophylaxis, Work Note; Shingles is a heading only. In Phase 1? When will the CIFs arrive?"
+   }
+  }
+ ]
+}

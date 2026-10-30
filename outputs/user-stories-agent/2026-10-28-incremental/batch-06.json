@@ -1,0 +1,159 @@
+{
+ "changes": [
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 69
+   },
+   "expect": {
+    "capability": "Emergency & Unresolved Handling",
+    "userStory": "As a provider, I should be able to configure emergency 911 bypasses and receive unresolved messages when patients indicate their issue was not resolved."
+   },
+   "set": {
+    "status": "Modified",
+    "capability": "Unresolved messages",
+    "userStory": "As a Physician, I should be able to receive a patient message when an automatic reply did not resolve the issue, so that unresolved problems still reach me.",
+    "sourceRef": "Messaging System Reference §1; MOM 2026-08-26 (Phase 1 scoping) §9 [00:14:52 – 00:15:16]",
+    "notes": "Split: the 911 route is the patient story EPIC-MSG-US-007; reply configuration moves to EPIC-MSG-US-011. Whether emergency messages are also copied to Erica is open (Q8)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 71
+   },
+   "expect": {
+    "capability": "Profile",
+    "userStory": "As a Physician, I should be able to view and edit my profile details, including NPI and licensed states, so that licensure checks and prescriptions use my current credentials."
+   },
+   "set": {
+    "notes": "Adds licensed states, needed for the licensure alert (row 24); Design keeps licences under Configuration › Eligibility; no profile page or NPI edit"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 72
+   },
+   "expect": {
+    "capability": "Practice",
+    "userStory": "As a provider Admin, I should be able to view and edit practice profile details"
+   },
+   "set": {
+    "userStory": "As an Administrator, I should be able to view and edit the practice profile, so that practice details on prescriptions and documents stay current.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. Was \"provider Admin\""
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 73
+   },
+   "expect": {
+    "capability": "Manage users",
+    "userStory": "As an Administrator, I should be able to add, edit, and disable Physician and Administrator users, so that access matches the practice team."
+   },
+   "set": {
+    "sourceRef": "Requirements Summary §6 (Administrative backend); MOM 2025-09-04 (Feature list & costing) §3 [00:03:03 – 00:03:15]; MOM 2026-08-26 (Phase 1 scoping) §17 (KD 7) [00:28:12 – 00:28:20]",
+    "notes": "2025-09-04: Thinkitive proposed Should Have (second phase); 2026-08-26: no role-based access now. Overview row 23 in scope. Design Team & access shows Owner / Provider / Staff. DP 12"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 75
+   },
+   "expect": {
+    "capability": "Create Customise Intake form",
+    "userStory": "As a Provider, I should be able to drag-and-drop pre-built form sections and questions, allowing me to quickly design forms without needing technical expertise."
+   },
+   "set": {
+    "capability": "Build a questionnaire",
+    "userStory": "As a Physician or Administrator, I should be able to build a condition's questionnaire by adding, reordering and removing questions and setting each answer's outcome, so that intake changes need no developer.",
+    "sourceRef": "PRD §12.1-1, §12.2-14; MOM 2026-10-26 (Discovery / workflow confirmation) §14 (KD 17); EMR Dev Spec §8.2; live design erica-khaki.vercel.app /admin#questionnaires",
+    "notes": "Drag-and-drop builder vs CIF-driven engine; re-estimate. Client comment asks for own questions and hard stops (DP 23); Drag-and-drop wording removed (UI detail). Design: Move up/down, outcomes Green / Yellow / Red / Hard stop"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 76
+   },
+   "expect": {
+    "capability": "Preview form",
+    "userStory": "As a Provider, I should be able to see a preview of a form as patients will see it."
+   },
+   "set": {
+    "userStory": "As a Physician or Administrator, I should be able to preview a questionnaire as patients will see it, so that I can check it before publishing.",
+    "sourceRef": "live design erica-khaki.vercel.app \"Patient preview\"",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 77
+   },
+   "expect": {
+    "capability": "Update and delete intake form",
+    "userStory": "As a Physician or Administrator, I should be able to update or archive any intake form, so that changes never alter questionnaires that patients have already answered."
+   },
+   "set": {
+    "notes": "Delete → archive; answers keep their form version; Design versions all configuration (Save draft / Publish)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 79
+   },
+   "expect": {
+    "capability": "Manage conditions",
+    "userStory": "As a provider, I should be able to add, edit, and deactivate the conditions offered on the website so that I control my service lines"
+   },
+   "set": {
+    "userStory": "As a Physician or Administrator, I should be able to add, edit and deactivate the conditions offered on the website, so that I control my service lines.",
+    "sourceRef": "live design erica-khaki.vercel.app /admin Conditions",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. Design statuses Live / Coming soon / Archived"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 80
+   },
+   "expect": {
+    "capability": "Set condition pricing",
+    "userStory": "As a provider, I should be able to set and update the price for each condition so that patients see accurate pricing before starting a visit"
+   },
+   "set": {
+    "userStory": "As a Physician or Administrator, I should be able to set the price for each condition, so that patients see the right price before they start.",
+    "notes": "Price per condition vs flat price per visit type (row 79). DP 22; Role rewritten"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 81
+   },
+   "expect": {
+    "capability": "Map condition to form",
+    "userStory": "As a provider, I should be able to map each condition to its intake form and eligible medication list so that the correct workflow runs"
+   },
+   "set": {
+    "userStory": "As a Physician or Administrator, I should be able to map each condition to its questionnaire and medication list, so that the correct workflow runs for each condition.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  }
+ ]
+}

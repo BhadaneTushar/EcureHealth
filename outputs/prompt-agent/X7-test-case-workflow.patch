@@ -1,0 +1,548 @@
+diff --git a/_sdet/data/templates/test-case-template.md b/_sdet/data/templates/test-case-template.md
+index 6232edf..2346708 100644
+--- a/_sdet/data/templates/test-case-template.md
++++ b/_sdet/data/templates/test-case-template.md
+@@ -1,97 +1,49 @@
+-# Test Cases: [Feature/Module Name]
++# Test Cases: [Portal Name] — Milestone [N]
+ 
+-**Module**: [Module Name]
+-**Created by**: Test Case Generator Agent
++<!-- Markdown companion to [Portal]_TestCases.xlsx. File: outputs/test-case-agent/milestone-N/TestCases-[Portal]-Milestone-N.md -->
++<!-- Conventions are owned by _sdet/agents/test-case-agent.yaml (step_3 / step_4 / output_format). -->
++
++**Portal**: [Portal Name — from project-context.md ## Portals]
++**Milestone**: [N]
++**Mode**: Scenario-driven / Story-driven / Hybrid
++**Created by**: Scriptor (Test Case Agent)
+ **Date**: [Date]
+ **Total Test Cases**: [Count]
+ 
+ ---
+ 
+-## Summary
+-
+-| Priority | Count |
+-|----------|-------|
+-| Critical | [X] |
+-| High | [X] |
+-| Medium | [X] |
+-| Low | [X] |
+-| **Total** | **[X]** |
+-
+-| Category | Count |
+-|----------|-------|
+-| Positive | [X] |
+-| Negative | [X] |
+-| Edge Case | [X] |
+-| Security | [X] |
+-| **Total** | **[X]** |
+-
+----
+-
+-## Test Cases
+-
+-### TC-[MODULE]-001: [Test Case Title]
+-
+-| Field | Value |
+-|-------|-------|
+-| **ID** | TC-[MODULE]-001 |
+-| **Title** | [Clear descriptive title] |
+-| **Priority** | Critical / High / Medium / Low |
+-| **Category** | Positive / Negative / Edge Case / Security |
+-| **Automatable** | Yes / No |
+-| **Preconditions** | [What must be true before this test] |
+-
+-**Steps**:
++## Dashboard
+ 
+-| Step | Action | Expected Result |
+-|------|--------|----------------|
+-| 1 | [Action to perform] | [What should happen] |
+-| 2 | [Action to perform] | [What should happen] |
+-| 3 | [Action to perform] | [What should happen] |
+-
+-**Test Data**: [Specific data to use]
+-
+-**Notes**: [Any additional context]
++| Sheet Name | Fun | Validation | UI | API | Tally | Pass | Fail | Total | S0 | S1 | S2 | S3 |
++|------------|-----|------------|----|-----|-------|------|------|-------|----|----|----|----|
++| [Feature sheet 1] | [X] | [X] | [X] | [X] | [X] | [X] | [X] | [X] | [X] | [X] | [X] | [X] |
++| [Feature sheet 2] | [X] | [X] | [X] | [X] | [X] | [X] | [X] | [X] | [X] | [X] | [X] | [X] |
++| **TOTAL** | **[X]** | **[X]** | **[X]** | **[X]** | **[X]** | **[X]** | **[X]** | **[X]** | **[X]** | **[X]** | **[X]** | **[X]** |
+ 
+ ---
+ 
+-### TC-[MODULE]-002: [Test Case Title]
+-
+-| Field | Value |
+-|-------|-------|
+-| **ID** | TC-[MODULE]-002 |
+-| **Title** | [Clear descriptive title] |
+-| **Priority** | Critical / High / Medium / Low |
+-| **Category** | Positive / Negative / Edge Case / Security |
+-| **Automatable** | Yes / No |
+-| **Preconditions** | [What must be true before this test] |
+-
+-**Steps**:
+-
+-| Step | Action | Expected Result |
+-|------|--------|----------------|
+-| 1 | [Action to perform] | [What should happen] |
+-| 2 | [Action to perform] | [What should happen] |
+-| 3 | [Action to perform] | [What should happen] |
++## [Feature/Module Sheet Name]
+ 
+-**Test Data**: [Specific data to use]
++| Sr. No | MODULE | DESCRIPTION | TYPE | SEVERITY | PRE-REQUISITE | EXPECTATIONS/VERIFICATION POINTS | STATUS | Jira Link | Regression Status | Jira Link |
++|--------|--------|-------------|------|----------|---------------|----------------------------------|--------|-----------|-------------------|-----------|
++| 1.0 | [Sub-module] | [US-ID][SC-ID][TECHNIQUE] Verify that [behavior] | Functional / Validation / UI / API | S0 / S1 / S2 / S3 | [What must be true before execution] | [Detailed expected result] | Not Executed | | | |
++| 2.0 | | [US-ID][SC-ID][TECHNIQUE] Verify that [behavior] | [TYPE] | [SEVERITY] | [Pre-requisite] | [Expected result] | Not Executed | | | |
+ 
+-**Notes**: [Any additional context]
++<!-- Story-driven mode (no scenarios): DESCRIPTION prefix is [US-ID][TECHNIQUE]. MODULE is filled on the first row of each group only. Put specific test data in PRE-REQUISITE. STATUS is filled during execution as Pass / Fail. -->
++<!-- Valid technique codes: EP, BVA, DT, ST, UC, PW, EG, EX, CE, SY. Severity S0 (Critical) / S1 (High) / S2 (Medium) / S3 (Low). -->
+ 
+ ---
+ 
+-## Execution Tracker
++## Automation Candidates
+ 
+-| TC ID | Title | Priority | Status | Tester | Date | Result |
+-|-------|-------|----------|--------|--------|------|--------|
+-| TC-[MODULE]-001 | [Title] | High | Not Executed | - | - | - |
+-| TC-[MODULE]-002 | [Title] | Medium | Not Executed | - | - | - |
+-
+-**Status Values**: Not Executed | Pass | Fail | Blocked | Skipped
+-
+----
++| Sheet | Sr. No | Reason |
++|-------|--------|--------|
++| [Feature sheet] | [1.0] | [Repetitive / deterministic / regression-prone] |
+ 
+ ## Assumptions
+-1. [List any assumptions made during test case creation]
++1. [Sr. No] — [Assumption made during test case creation]
+ 
+ ## Open Questions
+-1. [List any unclear requirements that need clarification]
++1. [Unclear requirement that needs clarification]
++
++<!-- Scenario coverage (scenario-driven / hybrid): see scenario-coverage-milestone-N.md -->
+diff --git a/_sdet/workflows/generate-test-cases/checklist.md b/_sdet/workflows/generate-test-cases/checklist.md
+index 3399dbd..ec4f6b0 100644
+--- a/_sdet/workflows/generate-test-cases/checklist.md
++++ b/_sdet/workflows/generate-test-cases/checklist.md
+@@ -4,60 +4,57 @@
+ **Agent:** Scriptor (Test Case Generator)
+ **Purpose:** Verify that generated test cases are comprehensive, well-structured, and ready for execution or automation.
+ 
++> Each section maps to a step in `_sdet/agents/test-case-agent.yaml` (or to `instructions.md` where marked).
++
+ ---
+ 
+-## Feature Analysis (from User Stories)
+-
+-- [ ] User stories obtained (from files, pasted in chat, OR fetched from Jira via MCP)
+-- [ ] All acceptance criteria extracted from each user story
+-- [ ] User roles, actions, and goals identified per story
+-- [ ] All user interactions identified from acceptance criteria
+-- [ ] Validation rules and business rules extracted from stories and SRS
+-- [ ] SRS document reviewed for detailed requirements (if available from SRS Agent)
+-- [ ] Existing test strategy reviewed (if available from QA Architect)
+-- [ ] Ambiguities flagged and clarified with user
+-
+-## Scenario Coverage
+-
+-- [ ] Positive scenarios covered (2-3 per feature) — happy path with valid inputs
+-- [ ] Negative scenarios covered (3-4 per feature) — invalid inputs, missing fields, unauthorized actions
+-- [ ] Edge/boundary cases covered (2-3 per feature) — min/max values, empty strings, special characters
+-- [ ] CRUD lifecycle covered (where applicable) — Create, Read, Update, Delete, Full Lifecycle
+-- [ ] Security scenario included (where applicable) — XSS, injection, auth bypass, IDOR
+-- [ ] Error handling scenario included — network errors, server errors, timeouts
+-- [ ] Integration scenarios covered — cross-feature interactions, end-to-end flows
+-
+-## Test Case Quality
+-
+-- [ ] Test case IDs follow `TC-[MODULE]-[NNN]` format (e.g., TC-LOGIN-001)
+-- [ ] Every test case has a clear, descriptive title
+-- [ ] Priorities assigned to all test cases (Critical / High / Medium / Low)
+-- [ ] Categories assigned to all test cases (Positive / Negative / Edge / Security / CRUD / etc.)
+-- [ ] Preconditions clearly stated for each test case
+-- [ ] Steps are specific and actionable (exact data to enter, exact elements to interact with)
+-- [ ] Expected results are precise and verifiable (specific messages, redirects, data changes)
+-
+-## Organization
+-
+-- [ ] Test cases grouped by module/feature
+-- [ ] Summary table with counts included (by priority and by category)
+-- [ ] Automatable cases marked with `[AUTOMATE]` tag
+-- [ ] Assumptions documented with `[ASSUMPTION]` tag
+-
+-## Output
+-
+-- [ ] XLSX file generated and saved to `outputs/test-case-agent/TestCases-{feature}-{date}.xlsx`
+-- [ ] Markdown file generated and saved to `outputs/test-case-agent/TestCases-{feature}-{date}.md`
+-- [ ] Summary sheet included in XLSX with counts by priority and category
++## Context & Mode — YAML `step_1_gather_context`; `instructions.md` 1a-1b
++
++- [ ] `outputs/test-scenario-agent/milestone-N/` checked FIRST for Strategist scenarios
++- [ ] Mode announced (Scenario-driven / Story-driven / Hybrid) before writing
++- [ ] Milestone and portal(s) confirmed; portal names read from `project-context.md` `## Portals`
++- [ ] User stories obtained (files, pasted in chat, OR fetched from Jira) and acceptance criteria extracted
++- [ ] SRS reviewed for detailed requirements (if available); test strategy reviewed (if supplied)
++- [ ] Ambiguities clarified with the user, or tagged `[ASSUMPTION]`
++
++## Scenario Expansion & Coverage — YAML `step_2_identify_scenarios`, `coverage_guidelines`
++
++- [ ] Scenario-driven: every scenario expanded into 1-N test cases, inheriting User Story, Category, Technique and Risk→SEVERITY (Critical→S0, High→S1, Medium→S2, Low→S3)
++- [ ] Story-driven: categories covered (positive, negative, edge/boundary, integration, UI/UX, CRUD, security, error handling) per coverage guidelines
++- [ ] Technique coverage targets met (EP + BVA for inputs, DT for multi-condition rules, ST for stateful entities, UC for journeys, SY where applicable)
++- [ ] CRUD lifecycle covered for every entity that supports CRUD (never skipped)
++- [ ] Depth matches the selected scale (`instructions.md` scale-aware depth)
++
++## Test Case Quality — YAML `step_3_write_test_cases`
++
++- [ ] Columns exactly: Sr. No, MODULE, DESCRIPTION, TYPE, SEVERITY, PRE-REQUISITE, EXPECTATIONS/VERIFICATION POINTS, STATUS, Jira Link, Regression Status, Jira Link
++- [ ] Sr. No sequential within each feature sheet (1.0, 2.0, 3.0…)
++- [ ] DESCRIPTION starts with `[US-ID][SC-ID][TECHNIQUE]` (scenario-driven) or `[US-ID][TECHNIQUE]` (story-driven); valid technique codes only
++- [ ] TYPE is Functional / Validation / UI / API
++- [ ] SEVERITY is S0 / S1 / S2 / S3
++- [ ] PRE-REQUISITE and EXPECTATIONS/VERIFICATION POINTS are specific and verifiable
++- [ ] STATUS = Not Executed; Jira Link / Regression Status empty
++- [ ] Test data is synthetic and domain-realistic — no real PHI/PII, no "Test User 1" placeholders
++
++## Output — YAML `step_4_organize_output`, `output_format`
++
++- [ ] One `[Portal]_TestCases.xlsx` per portal in `outputs/test-case-agent/milestone-N/`
++- [ ] Dashboard sheet with COUNTIF counts by Type, Issue Status (Pass/Fail/Total) and Severity (S0-S3)
++- [ ] One sheet per feature/module; MODULE filled on the first row of each group only
++- [ ] `TestCases-[Portal]-Milestone-N.md` generated per the template, with automation candidates, assumptions and open questions
+ - [ ] Output files are well-formatted and readable
+ 
+-## Handoff
++## Scenario Coverage Report — YAML `step_5_scenario_coverage_report` (scenario-driven / hybrid)
++
++- [ ] `scenario-coverage-milestone-N.md` saved with summary, coverage matrix, skipped scenarios (with reasons) and orphan test cases
++
++## Summary & Handoff — YAML `step_6_present_summary`; `instructions.md` 6a
+ 
+-- [ ] Total test case count documented with breakdown
+-- [ ] Automation-suitable cases listed for Automator (Automation Agent)
++- [ ] Summary presented (mode, portals, scenario coverage, totals by Type / Severity / Technique, output paths)
++- [ ] Automation candidates listed for Automator (Automation Agent)
+ - [ ] Test data requirements noted for Feeder (Test Data Agent)
+ - [ ] Assumptions and ambiguities listed for user clarification
+-- [ ] Recommended next agent identified
++- [ ] Recommended next step identified (`workflow.yaml` handoff: automation-agent)
+ 
+ ---
+ 
+diff --git a/_sdet/workflows/generate-test-cases/instructions.md b/_sdet/workflows/generate-test-cases/instructions.md
+index e41cae9..2ccc9ed 100644
+--- a/_sdet/workflows/generate-test-cases/instructions.md
++++ b/_sdet/workflows/generate-test-cases/instructions.md
+@@ -1,199 +1,75 @@
+-# Generate Test Cases — Execution Instructions
++# Generate Test Cases — Orchestration Instructions
+ 
+ **Workflow:** generate-test-cases
+ **Agent:** Scriptor (Test Case Generator)
+-**Purpose:** Analyze user stories and requirements to generate comprehensive, structured test cases.
++**Purpose:** Expand Strategist's test scenarios (primary) — or user stories when no scenarios exist — into structured manual test cases, one XLSX per portal per milestone.
+ 
+----
+-
+-## Step 1: Feature Analysis (from User Stories)
+-
+-Thoroughly understand the feature from user stories before writing any test cases.
+-
+-### 1.1 Obtain User Stories
+-
+-**Use this priority order to get user stories:**
+-
+-1. **If a file path was provided:** Read user stories from the specified path.
+-2. **If no path provided, check default location:** Look for user stories in `outputs/user-stories-agent/` for the target feature.
+-3. **If no files found:** Ask the user — "Would you like to provide the file path, paste the user stories directly in chat, or provide a Jira ticket number?"
+-4. **If user pastes stories in chat:** Use them directly as input.
+-5. **If user provides a Jira ticket/epic number** (e.g., PROJ-123): Use the Jira MCP tool to fetch the ticket details. Extract user stories, acceptance criteria, and description from the Jira issue. If the ticket is an Epic, also fetch all child stories linked to it.
+-
+-**Once user stories are obtained, extract from each story:**
+-1. **User role** (As a...)
+-2. **Action** (I want to...)
+-3. **Goal** (So that...)
+-4. **All acceptance criteria** — these are the primary source for test scenarios
+-5. Identify all user interactions and expected behaviors described in the stories.
+-6. Identify input fields, validation rules, and business rules from acceptance criteria.
+-7. Identify error scenarios and edge cases implied by the criteria.
+-
+-### 1.2 Read SRS Document (if available)
+-1. If `srs_document` path is provided, read the SRS from `outputs/srs-agent/`.
+-2. Cross-reference functional requirements (FR-xxx) with user stories.
+-3. Extract detailed validation rules, data constraints, and business logic.
+-4. Note non-functional requirements that may need test coverage (performance, security).
++> **Single source for the procedure and conventions:** `_sdet/agents/test-case-agent.yaml` → `instructions.step_1` … `step_6`, `coverage_guidelines`, `output_format`.
++> That YAML owns the column set (Sr. No … Jira Link), the `[US-ID][SC-ID][TECHNIQUE]` DESCRIPTION prefix, S0-S3 severity, TYPE values, file names and the Dashboard sheet.
++> This file adds only orchestration the YAML does not hold. Do not restate YAML steps here — edit the YAML instead.
+ 
+-### 1.3 Read Test Strategy (if available)
+-1. If `test_strategy` path is provided, read the test strategy from QA Architect.
+-2. Note the risk level assigned to this feature.
+-3. Note any specific testing recommendations from the strategy.
+-
+-### 1.4 Clarify Ambiguities
+-If any user story has unclear or missing acceptance criteria:
+-- Flag it with `[ASSUMPTION]` tag
+-- Ask the user for clarification before proceeding
+-- Document assumptions made
+-
+-**Output of this step:** A complete understanding of the feature's expected behavior, validation rules, and user workflows — all derived from user stories and acceptance criteria.
++<!-- TODO (pending): the scenario input format (file names, columns, CSV vs sheet/JSON) depends on the uncommitted test-scenario-agent rewrite (consolidation plan §4.3 #1). Until that lands, read scenarios exactly as YAML step_1/step_2 say; update this note and the YAML together once test-scenario is committed. -->
+ 
+ ---
+ 
+-## Step 2: Scenario Identification
+-
+-Systematically identify test scenarios across all categories.
+-
+-### 2.1 Positive Scenarios (Happy Path)
+-- Valid inputs that should succeed.
+-- Complete workflows from start to finish.
+-- All valid combinations of optional fields.
+-- Successful CRUD operations with correct data.
+-
+-### 2.2 Negative Scenarios (Invalid Inputs)
+-- Missing required fields (one at a time, then all at once).
+-- Invalid data formats (wrong email format, letters in number fields, etc.).
+-- Values exceeding maximum length or below minimum.
+-- Unauthorized actions (wrong role, no permission).
+-- Duplicate entries where uniqueness is required.
+-
+-### 2.3 Edge Cases (Boundary Values)
+-- Minimum and maximum allowed values (exact boundary).
+-- One above and one below boundaries.
+-- Empty strings vs. null vs. whitespace-only.
+-- Special characters in text fields.
+-- Very long strings at the character limit.
+-- Zero values, negative numbers (where applicable).
+-
+-### 2.4 Integration Scenarios
+-- Cross-feature interactions (e.g., creating a record and verifying it appears in a list).
+-- End-to-end flows spanning multiple pages or API calls.
+-- Data consistency across frontend and backend.
+-
+-### 2.5 Error Handling Scenarios
+-- Network failure during submission.
+-- Server returning 500 errors.
+-- Timeout scenarios.
+-- Concurrent modification conflicts.
+-
+-### 2.6 Security Scenarios
+-- XSS payloads in input fields.
+-- SQL injection attempts (where applicable).
+-- Accessing resources without authentication.
+-- Accessing another user's resources (IDOR).
+-- CSRF token validation.
+-
+-### 2.7 CRUD Lifecycle (where applicable)
+-For each entity that supports CRUD operations:
+-- **Create:** Valid creation, duplicate prevention, required field validation.
+-- **Read:** List view with data, empty state, detail view, search/filter.
+-- **Update:** Valid updates, partial updates, reverting changes, updating non-existent records.
+-- **Delete:** Successful deletion, confirm/cancel dialog, cascade effects, deleting already-deleted records.
+-- **Full Lifecycle:** Create -> Read -> Update -> Verify -> Delete -> Verify deletion.
+-
+----
++## Step map
+ 
+-## Step 3: Test Case Writing
+-
+-Write each test case using the standard format.
+-
+-### 3.1 Naming Convention
+-- Format: `TC-[MODULE]-[NUMBER]`
+-- Examples: `TC-LOGIN-001`, `TC-CART-015`, `TC-USER-003`
+-- Numbers are sequential within each module, starting at 001.
+-
+-### 3.2 Test Case Format
+-```
+-TC-[MODULE]-[NUMBER]
+-Title: [Clear, descriptive title that explains what is being tested]
+-Priority: [Critical / High / Medium / Low]
+-Category: [Positive / Negative / Edge Case / Security / CRUD / Integration / Error Handling]
+-Preconditions:
+-  - [What must be true before this test can run]
+-  - [Required data, user state, environment conditions]
+-Steps:
+-  1. [Specific action with exact data to enter]
+-  2. [Next action — be explicit about what to click, type, or verify]
+-  3. [Continue until the test is complete]
+-Expected Result:
+-  - [Exactly what should happen after executing the steps]
+-  - [Include specific messages, redirects, data changes, or visual states]
+-```
+-
+-### 3.3 Priority Assignment
+-- **Critical:** Auth flows, payment processing, data loss prevention, security-sensitive operations.
+-- **High:** Core CRUD operations, primary user workflows, data validation.
+-- **Medium:** Secondary features, UI/UX validations, filtering/sorting.
+-- **Low:** Cosmetic checks, tooltips, static content, rarely used features.
++| Step | Execute (YAML key) | Orchestration added here |
++|---|---|---|
++| 1 — Context & mode | `step_1_gather_context` (scenarios FIRST, then supporting inputs; announce Scenario-driven / Story-driven / Hybrid) | User-story sources incl. Jira (1a), ambiguity tags (1b) |
++| 2 — Expand / identify scenarios | `step_2_identify_scenarios` (+ `coverage_guidelines` incl. CRUD coverage) | Scale-aware depth (below) |
++| 3 — Write test cases | `step_3_write_test_cases` (columns, TYPE, SEVERITY S0-S3) | — |
++| 4 — XLSX per portal | `step_4_organize_output` (`[Portal]_TestCases.xlsx` + Dashboard + `TestCases-[Portal]-Milestone-N.md`) | Markdown extras (4a) |
++| 5 — Scenario coverage | `step_5_scenario_coverage_report` (scenario-driven / hybrid) | — |
++| 6 — Summary | `step_6_present_summary` | Handoff notes (6a) |
+ 
+ ---
+ 
+-## Step 4: Review and Organize
++## 1a. User-story sources (story-driven / hybrid, and supporting context in any mode)
+ 
+-### 4.1 Group by Module
+-Organize all test cases by module/feature area. Each module should have its own section.
++Use this priority order:
++1. **File path provided:** read user stories from it.
++2. **No path:** look in `outputs/user-stories-agent/` (and `project-docs/Userstories/` per YAML step 1).
++3. **Nothing found:** ask — "Would you like to provide the file path, paste the user stories directly in chat, or provide a Jira ticket number?"
++4. **Pasted in chat:** use them directly.
++5. **Jira ticket/epic number** (e.g., PROJ-123): fetch it via the project's Jira MCP (REST fallback per root CLAUDE.md), limiting fields. Extract stories, acceptance criteria and description; for an Epic, also fetch its child stories.
+ 
+-### 4.2 Create Summary Table
+-Generate a summary table at the top of the document:
++If an SRS exists (`outputs/srs-agent/`), cross-reference its `FR-MODULE-NNN` requirements with the stories and note NFRs (performance, security) that need coverage. If the user supplies a test strategy, note the feature's risk level and recommendations.
+ 
+-| Module | Total | Critical | High | Medium | Low | Positive | Negative | Edge | Security | CRUD |
+-|--------|-------|----------|------|--------|-----|----------|----------|------|----------|------|
+-| Login  | 11    | 3        | 4    | 2      | 2   | 3        | 4        | 2    | 2        | 0    |
+-| **Total** | **XX** | **X** | **X** | **X** | **X** | **X** | **X** | **X** | **X** | **X** |
++## 1b. Ambiguities
+ 
+-### 4.3 Mark Automation-Suitable Cases
+-Flag test cases that are good candidates for automation with `[AUTOMATE]` tag:
+-- Repetitive tests (login, CRUD operations).
+-- Tests with deterministic expected results.
+-- Regression-prone areas.
++If a story or scenario has unclear or missing acceptance criteria: ask the user before proceeding; if you must proceed, tag the affected test case's EXPECTATIONS cell with `[ASSUMPTION]` and list every assumption in the Markdown output (4a).
+ 
+-### 4.4 Flag Unclear Requirements
+-Document any assumptions or ambiguities with `[ASSUMPTION]` tag. List all assumptions in a dedicated section at the end.
++## Story-driven identification hints (supplement to YAML step 2 categories)
+ 
+----
+-
+-## Step 5: Output
++- Negative: missing required fields one at a time, then all at once; duplicates where uniqueness is required
++- Edge/boundary: one above and one below each boundary; empty string vs null vs whitespace-only; special characters; zero and negative numbers where applicable
++- Integration: data consistency across frontend and backend
++- Error handling: timeouts and concurrent-modification conflicts
++- Security: CSRF token validation, accessing another user's resources (IDOR)
+ 
+-Save all outputs to `outputs/test-case-agent/`.
++## Scale-aware depth
+ 
+-### 5.1 XLSX Output (Primary)
+-Generate an Excel file using the `xlsx` npm package (SheetJS):
+-- **File name:** `TestCases-{feature}-{date}.xlsx`
+-- **One sheet per module/feature.**
+-- **Columns:** TC ID, Title, Priority, Category, Preconditions, Steps, Expected Result, Actual Result, Status.
+-- **Include a "Summary" sheet** with counts by priority and category.
++Scale changes how many test cases are written per feature and how deep coverage goes. It never changes the YAML conventions (columns, prefix, severity, one XLSX per portal per milestone — XLSX is always generated).
+ 
+-### 5.2 Markdown Output (Secondary)
+-Generate a Markdown file for quick terminal readability:
+-- **File name:** `TestCases-{feature}-{date}.md`
+-- Use markdown tables for the summary.
+-- Use structured format for each test case.
+-- Include all tags ([AUTOMATE], [ASSUMPTION]).
++- **Quick:** 3-5 test cases per feature. Happy path + top negative cases only; skip deep edge and CRUD-lifecycle expansion. In scenario-driven mode, expand Critical/High-risk scenarios first and record the rest as skipped ("quick scale") in the coverage report.
++- **Standard:** 8-12 test cases per feature. Full coverage per YAML `coverage_guidelines`, including CRUD lifecycle.
++- **Enterprise:** 15-25 test cases per feature. Add security, performance, accessibility and compliance cases; full CRUD lifecycle with negative and security CRUD; complete scenario coverage report.
+ 
+-### Handoff Notes
++## 4a. Markdown extras (`TestCases-[Portal]-Milestone-N.md`)
+ 
+-Include at the end of the output:
+-- Total test cases generated with breakdown by priority and category.
+-- List of cases marked `[AUTOMATE]` for Automator (Automation Agent).
+-- Any test data requirements for Feeder (Test Data Agent).
+-- Assumptions and ambiguities that need clarification.
++Generate the XLSX with the `xlsx` npm package (SheetJS). Follow `_sdet/data/templates/test-case-template.md` for the Markdown file. In addition to the test-case tables, the Markdown file carries:
++- **Automation candidates** — Sr. No + sheet of cases suited to automation (repetitive, deterministic, regression-prone)
++- **Assumptions** — every `[ASSUMPTION]` with its Sr. No
++- **Open questions** — unclear requirements needing clarification
+ 
+----
++## 6a. Handoff notes (end of the summary)
+ 
+-## Scale-Aware Behavior
++- Totals by TYPE, SEVERITY and technique (as in YAML step 6)
++- Automation candidates for Automator (Automation Agent)
++- Test data requirements for Feeder (Test Data Agent)
++- Assumptions and ambiguities needing clarification
+ 
+-Adjust depth based on the active scale profile:
++---
+ 
+-- **Quick:** 3-5 test cases per feature. Happy path + top negative scenarios only. Skip edge cases and CRUD lifecycle. Markdown output only.
+-- **Standard:** 8-12 test cases per feature. Full scenario coverage including CRUD lifecycle. Both XLSX and Markdown outputs. Complete summary table.
+-- **Enterprise:** 15-25 test cases per feature. Include security, performance, accessibility, and compliance scenarios. Full CRUD lifecycle with negative CRUD and security CRUD. Detailed traceability to requirements. Both XLSX and Markdown outputs with comprehensive summary and coverage matrix.
++**Gate Rule:** Run `checklist.md` before test cases are considered complete. If an item cannot be completed, document the reason and flag it as an assumption.
+diff --git a/_sdet/workflows/generate-test-cases/workflow.yaml b/_sdet/workflows/generate-test-cases/workflow.yaml
+index 770faff..633a753 100644
+--- a/_sdet/workflows/generate-test-cases/workflow.yaml
++++ b/_sdet/workflows/generate-test-cases/workflow.yaml
+@@ -1,6 +1,7 @@
+ # Generate Test Cases Workflow
+ # Agent: Scriptor (Test Case Generator)
+-# Purpose: Analyze code and requirements to generate comprehensive test cases
++# Purpose: Expand test scenarios (primary) or user stories (fallback) into manual test cases — one XLSX per portal per milestone
++# Conventions (columns, [US-ID][SC-ID][TECHNIQUE] prefix, S0-S3, file names) are owned by _sdet/agents/test-case-agent.yaml
+ 
+ workflow:
+   metadata:
+@@ -15,11 +16,20 @@ workflow:
+     scale_aware: true
+ 
+   inputs:
++    - name: "milestone"
++      description: "Milestone to generate test cases for (Milestone 1, Milestone 2, All). If not provided, Scriptor asks the user."
++      required: false
++    - name: "portals"
++      description: "Portal(s) to cover. Read from the ## Portals section of project-context.md; if not provided, Scriptor asks the user."
++      required: false
++    - name: "test_scenarios"
++      description: "PRIMARY input — Strategist scenarios in outputs/test-scenario-agent/milestone-N/, read exactly as test-case-agent.yaml step_1 describes (input format pending the test-scenario rewrite)."
++      required: false
+     - name: "feature_name"
+-      description: "Name of the feature or module to generate test cases for"
+-      required: true
++      description: "Specific feature or module, when the run is not milestone-based"
++      required: false
+     - name: "user_stories"
+-      description: "Path to user stories file, user stories pasted in chat, OR a Jira ticket/epic number (fetched via Jira MCP). If not provided, Scriptor checks outputs/user-stories-agent/ first, then asks the user."
++      description: "Fallback/supporting input — path to user stories file, user stories pasted in chat, OR a Jira ticket/epic number. If not provided, Scriptor checks outputs/user-stories-agent/ and project-docs/Userstories/ first, then asks the user."
+       required: false
+     - name: "srs_document"
+       description: "Path to SRS document for detailed requirements (outputs/srs-agent/)"
+@@ -28,13 +38,14 @@ workflow:
+   checklist: "checklist.md"
+ 
+   outputs:
+-    - path: "outputs/test-case-agent/"
++    - path: "outputs/test-case-agent/milestone-N/"
+       files:
+-        - "TestCases-{feature}-{date}.xlsx"
+-        - "TestCases-{feature}-{date}.md"
++        - "[Portal]_TestCases.xlsx"
++        - "TestCases-[Portal]-Milestone-N.md"
++        - "scenario-coverage-milestone-N.md"
+ 
+   handoff:
+     suggest:
+       - workflow: "write-automation-tests"
+         agent: "automation-agent"
+-        message: "Test cases are ready. Recommend activating Automator (Automation Agent) to automate the test cases marked as automation-suitable."
++        message: "Test cases are ready. Recommend activating Automator (Automation Agent) to automate the test cases listed as automation candidates."

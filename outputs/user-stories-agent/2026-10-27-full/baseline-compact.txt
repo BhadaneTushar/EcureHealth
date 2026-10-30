@@ -1,0 +1,248 @@
+
+=== Overview (variants:{})
+## r2 [group] Patient Portal (Web portal)
+r3 | srNo=1 | module=Account Management (Log-in) | description=Account Management allows patients to securely log in and out, reset passwords via email, and manage personal information like address, phone, and email—ensuring secure access and up-to-date health records. | required=Yes | priority=Must Have
+r4 | srNo=2 | module=Identity Verification | description=Identity Verification ensures secure patient access by allowing ID and selfie uploads for authentication. Patients can track their verification status (pending, approved, or rejected) to confirm eligibility for treatment and prescriptions. | required=Yes | priority=Must Have | comments=ID/selfie verification is a nice option to have. However, any form of verification process can be used it does not have to use an ID card, as this may limit some patients who do not have driver licenses.
+r5 | srNo=3 | module=Location & Pharmacy Management | description=Location & Pharmacy Management lets patients select their state for compliant care, search and view nearby pharmacies, save preferred pharmacies, and change selections before approval—ensuring convenience and accurate prescription delivery. | required=Yes | priority=Must Have
+r6 | srNo=4 | module=Condition Selection & Assessment | description=Condition Selection & Assessment enables patients to browse and learn about conditions, complete dynamic questionnaires, select symptoms, and provide medical history. Immediate alerts highlight emergencies, helping ensure accurate, safe, and timely care decisions. | required=Yes | priority=Must Have
+r7 | srNo=5 | module=Medication Management | description=Medication Management allows patients to view and update medication history, select pre-approved medications, declare allergies, and add symptom relief options. It provides detailed medication information to support informed and safe treatment choices. | required=Yes | priority=Must Have
+r8 | srNo=6 | module=Messaging | description=Enable structured patient-provider communication through predefined issue categories, automated responses, emergency routing, templated provider replies, and locked conversations to efficiently manage patient contact. | required=Yes | priority=Must Have
+r9 | srNo=7 | module=Consent & Acknowledgments | description=Consent & Acknowledgments ensures patients review and consent to telemedicine treatment terms and confirm the accuracy of their information, promoting informed and safe healthcare delivery. | required=Yes | priority=Must Have
+r10 | srNo=8 | module=Payment Processing | description=Payment Processing enables patients to pay securely via credit or debit card, with card scanning for convenience. Patients receive payment confirmations and automatic refund notifications if requests are declined, ensuring transparency and ease. | required=Yes | priority=Must Have | comments=Credit card scanning is optional (this may be an costly add-on). Patient can type in credit card information
+r11 | srNo=9 | module=Visit Management | description=Visit Management lets patients track real-time visit status and estimated wait times, view past visits and prescriptions, and receive detailed visit summaries and after-visit care instructions for better understanding and follow-up. | required=Yes | priority=Must Have
+r12 | srNo=10 | module=Communication & Notifications | description=Communication & Notifications keep patients informed through SMS and email updates about visit and prescription status. In-app messaging enables direct communication with providers, ensuring timely and clear information throughout care. | required=Yes | priority=Must Have | comments=My "should have" option for in-app messaging: I would like in-app mesaaging to have common issues for patient to choose from a dropdown such as change pharmacy, change medicatin, prescription not received, prescription lost, symptom not improving, worsening symptoms, allergic reaction. Provider have option of selecting prepopulated response. "Pharmacy has been changed. Expect medication in 1-2 hours," "Medication has been changed," "Please go to your local urgent care or emegency department for further evaluation."
+## r13 [group] Provider Portal (Web portal)
+r14 | srNo=1 | module=Dashbord | description=The dashboard enables providers to securely log in using two-factor authentication, ensuring patient data protection. It offers a clear overview of key workflow metrics like pending and completed cases. Real-time notifications alert providers when new patients enter the queue, and secure messaging allows direct communication with patients about their care. | required=Yes | priority=Must Have
+r15 | srNo=2 | module=Patient Queue Management | description=Patient Queue Management allows providers to view and filter pending cases by condition and urgency, with wait times and visual indicators helping prioritize care and streamline workflow for timely patient management. | required=Yes | priority=Must Have | comments=Does not need to be filtered by conditions
+r16 | srNo=3 | module=Patient Chart | description=Patient Chart Review offers a comprehensive view of patient information, including demographics, medical history, and clinical data. It highlights questionnaire responses, visit history, and red flag alerts to support safe, informed care. | required=Yes | priority=Must Have
+r17 | srNo=4 | module=Rejection | description=Manage standardized rejection responses based on condition and rejection reason. Providers can review, edit, and release the message to notify patients when a visit is not approved. | required=Yes | priority=Must Have
+r18 | srNo=5 | module=Referral Workflow | description=Manage referrals triggered by red-flag responses through provider review and approval. The system generates referral documents, allows edits and clinical notes, delivers them through portal/email/SMS, and maintains referral history. | required=Yes | priority=Must Have
+r19 | srNo=6 | module=Visit Actions | description=Visit Actions streamline provider workflows with options to approve, edit, or decline visits, refer to in-person care, and confirm case review. Auto-generated notes, digital signatures, and visit summaries support efficiency and compliance. | required=Yes | priority=Must Have
+r20 | srNo=7 | module=Clinical Decision Support | description=Clinical Decision Support enhances prescribing safety by providing real-time alerts for drug interactions, allergy conflicts, and contraindications. It also offers age- and weight-based dosing guidelines to support accurate, informed decisions. | required=Yes | priority=Must Have
+r21 | srNo=8 | module=Prescription Management | description=Prescription Management streamlines the prescribing process with pre-populated medications, editable fields, and support for alternative options. It ensures accurate pharmacy routing and enables one-click electronic prescription submission for efficiency and safety. | required=Yes | priority=Must Have
+r22 | srNo=9 | module=Messaging | description=Manage patient communications through a structured inbox with predefined response templates and clarification requests. Support automated responses for routine queries, emergency 911 guidance, unresolved-message routing, and conversation locking. | required=Yes | priority=Must Have
+r23 | srNo=10 | module=Settings | description=The Settings module allows providers to manage personal and practice profiles, update locations, and configure roles and permissions. Admins can add, edit, or disable users, ensuring tailored access and streamlined practice operations. | required=Yes | priority=Must Have
+r24 | srNo=11 | module=Condition Catalog | description=Manage the conditions available on the website, including condition status, pricing, intake forms, eligible medications, and patient-facing descriptions. | required=Yes | priority=Must Have
+r25 | srNo=12 | module=Payments | description=Manage visit pricing, payment status, refunds, and transaction history for patient visits, including declined visits and referrals. | required=Yes | priority=Must Have
+r26 | srNo=13 | module=Rules Config | description=Configure condition-specific hard stops, red flags, yellow flags, and allergy-to-medication mappings to control questionnaire and medication logic. | required=Yes | priority=Must Have
+r27 | srNo=14 | module=Eligibility Config | description=Configure additional state-level restrictions for individual conditions to ensure condition-specific eligibility rules are enforced. | required=Yes | priority=Must Have
+r28 | srNo=15 | module=Form/Questionnaire Builder | description=The Intake Form/Questionnaire Builder empowers providers to create and customize patient intake forms using a drag-and-drop interface. Features include form duplication, previewing as patients see it, and options to update or delete forms as needed. | required=Yes | priority=Must Have
+## r29 [group] Integrations
+r30 | srNo=1 | module=Credit card processor | description=Stripe | required=Yes | priority=Must Have | comments=Any credit card processor
+r31 | srNo=2 | module=E-prescriptions | description=Surescript | required=Yes | priority=Must Have | comments=Any e-prescription
+r32 | srNo=3 | module=email | description=sendgrid | required=Yes | priority=Must Have | comments=Any Email
+r33 | srNo=4 | module=Messaging | description=Twilio | required=Yes | priority=Must Have | comments=Any messaging
+
+=== Provider Portal (variants:{})
+## r3 [section] Dashbaord
+r4 | category=Authentication & Dashboard | capability=Secure Login | userStory=As a provider, I should be able to securely login with two-factor authentication to protect patient data | required=Yes | priority=Must Have | frontend=2 | backend=2
+r5 | category=Dashboard Overview | capability=Key metrics | userStory=As a provider, I should see a dashboard with key metrics (pending cases, completed today) to manage my workflow | required=Yes | priority=Must Have | frontend=2 | backend=2
+r6 | category=Queue Notifications | capability=Notifications | userStory=As a provider, I should receive email/SMS alerts when new patients enter the queue to ensure timely response | required=Yes | priority=Must Have | frontend=2 | backend=2
+r7 | category=Patient Messaging | capability=Send secure messages | userStory=As a provider, I should be able to send secure messages to patients about their care | required=Yes | priority=Must Have | frontend=4 | backend=4
+## r8 [section] Patient Queue Management
+r9 | category=Queue View | capability=All pending cases | userStory=As a provider, I should see all pending cases sorted by wait time to prioritize appropriately | required=Yes | priority=Must Have | frontend=4 | backend=4
+r10 | category=Patient Search | capability=Search patients | userStory=As a provider, I should be able to search for any patient by name, DOB, email, or phone so that I can access records outside the active queue | required=Yes | priority=Must Have | frontend=4 | backend=4
+r11 | category=Wait Time Display | capability=Wait Time Display | userStory=As a provider, I should see how long each patient has been waiting to manage expectations | required=Yes | priority=Must Have | frontend=4 | backend=4
+r12 | category=Patient Queue | capability=Urgency indicators | userStory=As a provider, I should be able to see visual priority indicators on red-flagged cases in the queue so that I can address clinically concerning visits first | required=Yes | priority=Must Have | frontend=4 | backend=4
+r13 | category=Patient Queue | capability=Disposition segregation | userStory=As a provider, I should be able to view the queue separated by disposition (pending review, referral issued, declined, completed) so that I can work each type efficiently | required=Yes | priority=Must Have | frontend=4 | backend=4
+r14 | category=Patient Queue | capability=Visit status tracking | userStory=As a provider, I should be able to see the current status of each visit (new, in review, awaiting my action, closed) so that I know where every case stands | required=Yes | priority=Must Have | frontend=4 | backend=4
+## r15 [section] Patient Chart Review
+r16 | category=Complete Patient View | capability=(Demographics, ID verification, location) | userStory=As a provider, I should see all patient information (demographics, ID verification, location) in one view | required=Yes | priority=Must Have | frontend=2 | backend=2
+r17 | category=Facesheet | capability=Facesheet | userStory=As a Provider, I should be able to get an overview of patient clinical data like -Diagnoses -Allergies -Upcoming & past appointment -Medication - Result (Quetionaries) - Messages | required=Yes | priority=Must Have | frontend=4 | backend=4
+r18 | category=Questionnaire Responses | capability=All patient responses | userStory=As a provider, I should see all patient responses clearly formatted for quick review | required=Yes | priority=Must Have | frontend=2 | backend=2
+r19 | category=Medical History | capability=View patient's medication history | userStory=As a provider, I should view patient's medication history and allergies to ensure safe prescribing | required=Yes | priority=Must Have | frontend=4 | backend=4
+r20 | category=Previous Visits | capability=Visit history | userStory=As a provider, I should see the patient's visit history within the platform for continuity of care | required=Yes | priority=Must Have | frontend=4 | backend=4
+r21 | category=Red Flag Alerts | capability=Prominent alerts | userStory=As a provider, I should see prominent alerts for concerning symptoms requiring immediate attention | required=Yes | priority=Must Have | frontend=4 | backend=4
+r22 | category=Chart Review | capability=View uploaded photos | userStory=As a provider, I should be able to view photos uploaded by the patient during intake so that I can visually assess conditions such as rashes | required=Yes | priority=Must Have | frontend=4 | backend=4
+r23 | category=Chart Review | capability=Attachments on facesheet | userStory=As a provider, I should be able to see all patient-uploaded images and documents in the facesheet so that clinical media is available alongside the chart | required=Yes | priority=Must Have | frontend=4 | backend=4
+r24 | category=Chart Review | capability=Licensure eligibility | userStory=As a provider, I should be able to see the patient's state of residence against my licensed states so that I can confirm I am permitted to treat them | required=Yes | priority=Must Have | frontend=4 | backend=4
+## r25 [section] Rejection and Referral Workflow
+r26 | category=Rejection | capability=Response library selection | userStory=As a provider, I should be able to have the applicable message from the Rejection Response Library pre-populated by condition and rejection reason so that my default action is to confirm rather than compose | required=Yes | priority=Must Have | frontend=4 | backend=4
+r27 | category=Rejection | capability=Edit before release | userStory=As a provider, I should be able to edit the pre-written rejection message before releasing it so that the wording fits the specific case | required=Yes | priority=Must Have | frontend=4 | backend=4
+r28 | category=Rejection | capability=Release to patient | userStory=As a provider, I should be able to release the rejection so that the patient is notified their visit was reviewed and not approved | required=Yes | priority=Must Have | frontend=4 | backend=4
+r29 | category=Referral Workflow | capability=Referral disposition review | userStory=As a provider, I should be able to review visits that the system has flagged for referral before the referral is released to the patient so that I retain clinical oversight | required=Yes | priority=Must Have | frontend=4 | backend=4
+r30 | category=Referral Workflow | capability=Auto-generated referral document | userStory=As a provider, I should be able to have a referral document automatically generated from the patient's red-flag responses so that I do not have to write one manually | required=Yes | priority=Must Have | frontend=4 | backend=4
+r31 | category=Referral Workflow | capability=Edit referral before release | userStory=As a provider, I should be able to edit the referral content and add clinical notes before it is sent so that the guidance is accurate | required=Yes | priority=Must Have | frontend=4 | backend=4
+r32 | category=Referral Workflow | capability=Referral delivery | userStory=As a provider, I should be able to send the referral to the patient through their portal and by email/SMS so that they receive the in-person care instruction | required=Yes | priority=Must Have | frontend=4 | backend=4
+r33 | category=Referral Workflow | capability=Referral history | userStory=As a provider, I should be able to view all referrals issued to a patient so that I have a record of care routed out of the platform | required=Yes | priority=Must Have | frontend=4 | backend=4
+## r34 [section] Visit Actions
+r35 | category=One-Click Approve | capability=One-Click Approve | userStory=As a provider, I should be able to approve a visit with one click when everything is appropriate | required=Yes | priority=Must Have | frontend=2 | backend=4
+r36 | category=Edit and Approve | capability=Make changes and then approve | userStory=As a provider, I should be able to make changes and then approve in a streamlined workflow | required=Yes | priority=Must Have | frontend=4 | backend=4
+r37 | category=Decline with Reason | capability=Decline a visit and select/enter a reason for the patient | userStory=As a provider, I should be able to decline a visit and select/enter a reason for the patient | required=Yes | priority=Must Have | frontend=2 | backend=2
+r38 | category=Refer to In-Person Care | capability=Refer | userStory=As a provider, I should be able to refer patients to in-person care when conditions are beyond scope | required=Yes | priority=Must Have | frontend=4 | backend=8 | comments=Patients should receive this information during the hard-stops of the questionnaires. Ideally, patient should not complete visits if they are stopped
+r39 | category=Attestation Checkbox | capability=Personally reviewed the case before final approval | userStory=As a provider, I should confirm I've personally reviewed the case before final approval | required=Yes | priority=Must Have | frontend=4 | backend=4
+r40 | category=Auto-generated Notes | capability=Visit notes auto-generated | userStory=As a provider, I should have visit notes auto-generated from the questionnaire and actions taken | required=Yes | priority=Must Have | frontend=4 | backend=4
+r41 | category=Digital Signature | capability=Digitally sign visit documentation | userStory=As a provider, I should be able to digitally sign visit documentation for legal compliance | required=Yes | priority=Must Have | frontend=4 | backend=4
+r42 | category=Visit Summary Generation | capability=Summary | userStory=As a provider, I should have a patient-friendly visit summary generated automatically | required=Yes | priority=Must Have | frontend=4 | backend=4
+r43 | category=Visit Actions | capability=Note amendment | userStory=As a provider, I should be able to add an addendum to a visit note after it has been signed so that I can correct or supplement the record compliantly | required=Yes | priority=Must Have | frontend=4 | backend=4
+## r44 [section] Clinical Decision Support
+r45 | category=Drug Interaction Checks | capability=Potential drug interactions | userStory=As a provider, I should receive alerts about potential drug interactions based on patient's medications | required=Yes | priority=Must Have | frontend=4 | backend=4
+r46 | category=Allergy Alerts | capability=Warnings | userStory=As a provider, I should see warnings if selected medications conflict with patient allergies | required=Yes | priority=Must Have | frontend=4 | backend=4
+r47 | category=Contraindication Warnings | capability=Contraindications (pregnancy, conditions) | userStory=As a provider, I should receive alerts for contraindications (pregnancy, conditions) | required=Yes | priority=Must Have | frontend=4 | backend=4
+r48 | category=Dosing Guidelines | capability=Recommended dosing | userStory=As a provider, I should see recommended dosing for patient's age/weight when relevant | required=Yes | priority=Nice to Have | frontend=4 | backend=4
+## r49 [section] Prescription Management
+r50 | category=Pre-populated Prescriptions | capability=Patient's selected medication | userStory=As a provider, I should see the patient's selected medication auto-populated in the prescription field to save time | required=Yes | priority=Must Have | frontend=8 | backend=8
+r51 | category=Prescription Editing | capability=Prescription Editing | userStory=As a provider, I should be able to modify medication, dosage, or duration before approval if clinically necessary | required=Yes | priority=Must Have | frontend=4 | backend=4
+r52 | category=Alternative Medication | capability=Substitute medications | userStory=As a provider, I should be able to substitute medications if the patient's choice is contraindicated | required=Yes | priority=Must Have | frontend=4 | backend=8
+r53 | category=Pharmacy Verification | capability=Patient's selected pharmacy | userStory=As a provider, I should see the patient's selected pharmacy clearly displayed for prescription routing | required=Yes | priority=Must Have | frontend=4 | backend=4
+r54 | category=e-Prescribing Integration | capability=e-Prescribing | userStory=As a provider, I should be able to send prescriptions electronically with one click after approval | required=Yes | priority=Must Have | frontend=4 | backend=4
+r55 | category=Prescription Management | capability=Transmission status | userStory=As a provider, I should be able to see the status and timestamp of each electronic prescription (sent, pending, failed, acknowledged) so that I can confirm delivery to the pharmacy | required=Yes | priority=Must Have | frontend=4 | backend=4
+r56 | category=Prescription Management | capability=Resend or cancel prescription | userStory=As a provider, I should be able to resend or cancel a prescription when transmission fails so that the patient still receives their medication | required=Yes | priority=Must Have | frontend=2 | backend=4
+## r57 [section] Messaging
+r58 | category=Messaging | capability=Structured Inbox | userStory=As a provider, I should be able to view patient messages in a structured inbox with unread indicators. | required=Yes | priority=Must Have | frontend=2 | backend=4
+r59 | category=Messaging | capability=Response Templates | userStory=As a provider, I should be able to use, create, edit, and delete response templates. | required=Yes | priority=Must Have | frontend=2 | backend=4
+r60 | category=Messaging | capability=Thread Locking | userStory=As a provider, I should be able to permanently lock a thread after responding to prevent further replies. | required=Yes | priority=Must Have | frontend=2 | backend=4
+r61 | category=Messaging | capability=Clarification & Auto-Response | userStory=As a provider, I should be able to send structured clarification requests and configure automated responses for predefined reasons. | required=Yes | priority=Must Have | frontend=2 | backend=4
+r62 | category=Messaging | capability=Emergency & Unresolved Handling | userStory=As a provider, I should be able to configure emergency 911 bypasses and receive unresolved messages when patients indicate their issue was not resolved. | required=Yes | priority=Must Have | frontend=2 | backend=4
+## r63 [section] Settings
+r64 | category=Account | capability=Profile | userStory=As a provider, I should be able to view and edit profile details | required=Yes | priority=Must Have | frontend=2 | backend=2
+r65 | category=Practice | capability=Practice | userStory=As a provider Admin, I should be able to view and edit practice profile details | required=Yes | priority=Must Have | frontend=2 | backend=2
+## r66 [section] Intake Form / Questionnare Builder
+r67 | category=Intake form | capability=Create Customise Intake form | userStory=As a Provider, I should be able to drag-and-drop pre-built form sections and questions, allowing me to quickly design forms without needing technical expertise. | required=Yes | priority=Must Have | frontend=24 | backend=32 | comments=Can I create my own questions and add Hard-stops?
+r68 | category=Intake form | capability=Preview form | userStory=As a Provider, I should be able to see a preview of a form as patients will see it. | required=Yes | priority=Must Have | frontend=8 | backend=8
+r69 | category=Intake form | capability=Update and delete intake form | userStory=As a Provider, I should be able to update or delete any form created. | required=Yes | priority=Must Have | frontend=8 | backend=4
+r71 | category=Condition Catalog | capability=Manage conditions | userStory=As a provider, I should be able to add, edit, and deactivate the conditions offered on the website so that I control my service lines | required=Yes | priority=Must Have | frontend=8 | backend=8
+r72 | category=Condition Catalog | capability=Set condition pricing | userStory=As a provider, I should be able to set and update the price for each condition so that patients see accurate pricing before starting a visit | required=Yes | priority=Must Have | frontend=8 | backend=8
+r73 | category=Condition Catalog | capability=Map condition to form | userStory=As a provider, I should be able to map each condition to its intake form and eligible medication list so that the correct workflow runs | required=Yes | priority=Must Have | frontend=8 | backend=8
+r74 | category=Condition Catalog | capability=Manage patient-facing content | userStory=As a provider, I should be able to edit the condition description, included medications, and preview content shown to patients so that expectations are set correctly | required=Yes | priority=Must Have | frontend=8 | backend=8
+## r75 [section] Payments
+r76 | category=Payments | capability=Visit payment status | userStory=As a provider, I should be able to see the payment status of each visit so that I know which encounters have been paid | required=Yes | priority=Must Have | frontend=4 | backend=4
+r77 | category=Payments | capability=Refund on decline or referral | userStory=As a provider, I should be able to issue a full or partial refund when I decline a visit or issue a referral so that patients are charged fairly | required=Yes | priority=Must Have | frontend=4 | backend=4
+r78 | category=Payments | capability=Transaction history | userStory=As a provider, I should be able to view a history of all transactions and refunds so that I can reconcile revenue | required=Yes | priority=Must Have | frontend=4 | backend=4
+r79 | category=Payments | capability=Price configuration | userStory=As a provider, I should be able to configure the flat price per visit type so that acute and refill pricing can be updated without a release | required=Yes | priority=Must Have | frontend=4 | backend=4
+## r80 [section] Rules Configurations
+r81 | category=Rules Config | capability=Hard stop criteria | userStory=As a provider, I should be able to define which responses constitute a hard stop for each condition so that categorical ineligibility ends the encounter immediately | required=Yes | priority=Should Have | frontend=4 | backend=4
+r82 | category=Rules Config | capability=Red flag criteria | userStory=As a provider, I should be able to define red flag criteria and thresholds per condition without a deployment so that clinical logic evolves with real cases | required=Yes | priority=Should Have | frontend=4 | backend=4
+r83 | category=Rules Config | capability=Yellow flag criteria | userStory=As a provider, I should be able to define yellow flag criteria per condition so that judgement calls surface without blocking the visit | required=Yes | priority=Should Have | frontend=4 | backend=4
+r84 | category=Rules Config | capability=Allergy mapping | userStory=As a provider, I should be able to maintain the allergy-to-medication mapping so that contraindicated options gray out for the patient | required=Yes | priority=Should Have | frontend=4 | backend=4
+r85 | category=Eligibility Config | capability=Per-condition state blocks | userStory=As a provider, I should be able to set additional state restrictions for individual conditions so that condition-specific rules are enforced | required=Yes | priority=Should Have | frontend=4 | backend=4
+## r86 [section] Provider Onboarding
+r87 | category=Provider Onboarding | capability=Login | userStory=- As a Provider, I should be able to login the the Provider portal | required=Yes | priority=Must Have | frontend=2 | backend=2
+r88 | category=Provider Onboarding | capability=Forgot Password | userStory=- As a Provider, I should be able to set the password if I forgot it | required=Yes | priority=Must Have | frontend=2 | backend=2
+r89 | category=Provider Onboarding | capability=Set Password | userStory=- As a Provider, I should be able to Set the password | required=Yes | priority=Must Have | frontend=2 | backend=2
+## r91 [other] 
+## r92 [other] 
+## r93 [other] 
+## r94 [other] 
+
+=== Patient Portal (variants:{})
+## r3 [section] Website Flow
+r4 | category=Condition Discovery | capability=Find my condition | userStory=As a patient, I should be able to find my condition through a search bar, category tiles, or a browse-all list so that I can reach the right care path quickly | required=Yes | priority=Must Have | frontend=4 | backend=4
+r5 | category=Medication Transparency | capability=See medications before committing | userStory=As a patient, I should be able to see the specific medications available for my condition without an account, intake, or payment so that I know what Ecura will prescribe | required=Yes | priority=Must Have | frontend=4 | backend=4
+r6 | category=Pricing Clarity | capability=Know the cost upfront | userStory=As a patient, I should be able to see the flat price and the pay-only-if-approved policy on the first screen so that there are no surprises | required=Yes | priority=Must Have | frontend=2 | backend=2
+r7 | category=Eligibility Gating | capability=Be screened before I start | userStory=As a patient, I should be able to have my state and age checked before any clinical questions so that I am not led through a visit I cannot complete | required=Yes | priority=Must Have | frontend=2 | backend=2
+r8 | category=Visit Initiation | capability=Start my visit | userStory=As a patient, I should be able to start a visit from a condition page and create my account so that I move into intake without friction | required=Yes | priority=Must Have | frontend=2 | backend=2
+## r9 [section] Account Management
+r10 | category=Login/Logout | capability=View upcoming appointments | userStory=As a patient, I should be able to securely login using my credentials and logout when finished to protect my health information | required=Yes | priority=Must Have | frontend=2 | backend=2
+r11 | category=Password Reset | capability=Via email if forgotten | userStory=As a patient, I should be able to reset my password via email if forgotten so that I can regain access to my account | required=Yes | priority=Must Have | frontend=2 | backend=2
+r12 | category=Profile Management | capability=(Address, phone, email) | userStory=As a patient, I should be able to update my personal information (address, phone, email) to keep my records current | required=Yes | priority=Must Have | frontend=2 | backend=2
+## r13 [section] Identity Verification
+r14 | category=ID Upload | capability=Upload a photo of my government-issued ID | userStory=As a patient, I should be able to upload a photo of my government-issued ID to verify my identity for prescription services | required=Yes | priority=Must Have | frontend=2 | backend=4
+## r15 [section] Location & Pharmacy Management
+r16 | category=Location Selection | capability=select my current state | userStory=As a patient, I should be able to select my current state to ensure I receive care compliant with local regulations | required=Yes | priority=Must Have | frontend=4 | backend=4
+r17 | category=Pharmacy Search | capability=Search | userStory=As a patient, I should be able to search for pharmacies by name or zip code to find my preferred pharmacy | required=Yes | priority=Must Have | frontend=2 | backend=2
+r18 | category=Nearby Pharmacy Suggestions | capability=List of nearby pharmacies | userStory=As a patient, I should see a list of nearby pharmacies based on my location to easily select a convenient option | required=Yes | priority=Must Have | frontend=4 | backend=4
+r19 | category=Preferred Pharmacy Save | capability=Save | userStory=As a patient, I should be able to save my preferred pharmacy for future visits to streamline the process | required=Yes | priority=Should Have | frontend=2 | backend=2
+r20 | category=Pharmacy Change | capability=Change my selected pharmacy | userStory=As a patient, I should be able to change my selected pharmacy before provider approval to ensure prescriptions go to the right location | required=Yes | priority=Must Have | frontend=2 | backend=2
+## r21 [section] Condition Selection & Assessment
+r22 | category=Condition Browse | capability=View all available conditions | userStory=As a patient, I should be able to view all available conditions with descriptions to select the appropriate care | required=Yes | priority=Must Have | frontend=8 | backend=8
+r23 | category=Condition Information | capability=Details | userStory=As a patient, I should be able to read about each condition's symptoms and available treatments before proceeding | required=Yes | priority=Must Have | frontend=8 | backend=8
+r24 | category=Dynamic Questionnaire | capability=Condition-specific questionnaire | userStory=As a patient, I should complete a condition-specific questionnaire that adapts based on my responses to gather relevant information | required=Yes | priority=Must Have | frontend=8 | backend=8
+r25 | category=Symptom Checklist | capability=Select symptoms | userStory=As a patient, I should be able to select symptoms from checkboxes to quickly indicate what I'm experiencing | required=Yes | priority=Must Have | frontend=8 | backend=8
+r26 | category=Red Flag Detection | capability=Indicate emergency care | userStory=As a patient, I should receive immediate alerts if my symptoms indicate emergency care is needed to ensure my safety | required=Yes | priority=Must Have | frontend=4 | backend=4
+r27 | category=Symptom Duration | capability=Symptoms | userStory=As a patient, I should be able to indicate how long I've had symptoms to help the provider assess urgency | required=Yes | priority=Must Have | frontend=8 | backend=8
+r28 | category=Medical History Questions | capability=Medical History | userStory=As a patient, I should answer questions about relevant medical history (allergies, pregnancy status, chronic conditions) for safe treatment | required=Yes | priority=Must Have | frontend=8 | backend=8
+## r29 [section] Medication Management
+r30 | category=Current Medications | capability=Confirm or update my current medications | userStory=As a patient, I should be able to confirm or update my current medications to prevent drug interactions | required=Yes | priority=Must Have | frontend=4 | backend=4
+r31 | category=Medication Selection | capability=Select from pre-approved medications | userStory=As a patient, I should be able to select from pre-approved medications for my condition to expedite treatment | required=Yes | priority=Must Have | frontend=4 | backend=4
+r32 | category=Medication Information | capability=View information | userStory=As a patient, I should be able to view information about each medication option (dosing, side effects) to make an informed choice | required=Yes | priority=Must Have | frontend=4 | backend=4
+r33 | category=Allergy Declaration | capability=Medication allergies | userStory=As a patient, I should be able to declare medication allergies to ensure safe prescribing | required=Yes | priority=Must Have | frontend=4 | backend=4
+## r34 [section] Consent & Acknowledgments
+r35 | category=Treatment Consent | capability=Review and consent to telemedicine treatment | userStory=As a patient, I should review and consent to telemedicine treatment terms before proceeding | required=Yes | priority=Must Have | frontend=2 | backend=2
+r36 | category=Information Accuracy Confirmation | capability=Information Accuracy Confirmation | userStory=As a patient, I should confirm that all provided information is accurate to ensure safe treatment | required=Yes | priority=Must Have | frontend=2 | backend=2
+## r37 [section] Structured Messaging
+r38 | category=Scope-Controlled Contact | capability=Raise an issue in a defined way | userStory=As a patient, I should be able to raise an issue only by selecting from defined reasons so that routine questions resolve automatically, urgent ones route to emergency care, and only genuine clinical issues reach the physician | required=Yes | priority=Must Have | frontend=4 | backend=4
+r39 | category=Message Handling | capability=Manage patient contact efficiently | userStory=As a provider, I should be able to work a structured message inbox with templated responses and locked threads so that a solo practice can absorb patient communication | required=Yes | priority=Must Have | frontend=4 | backend=4
+## r40 [section] Payment Processing
+r41 | category=Payment Methods | capability=Pay via credit/debit card | userStory=As a patient, I should be able to pay via credit/debit card to complete my visit | required=Yes | priority=Must Have | frontend=8 | backend=8
+r42 | category=Payment Confirmation | capability=Confirmation | userStory=As a patient, I should receive confirmation of successful payment with a receipt | required=Yes | priority=Must Have | frontend=4 | backend=4
+## r43 [section] Visit Management
+r44 | category=Visit Status Tracking | capability=My visit status (pending review, approved, declined) | userStory=As a patient, I should be able to see my visit status (pending review, approved, declined) in real-time | required=Yes | priority=Must Have | frontend=8 | backend=8
+r45 | category=Wait Time Display | capability=Estimated wait time | userStory=As a patient, I should see estimated wait time for provider review to set expectations | required=Yes | priority=Must Have | frontend=2 | backend=2
+r46 | category=Visit History | capability=My past visits | userStory=As a patient, I should be able to view my past visits and prescriptions for reference | required=Yes | priority=Must Have | frontend=4 | backend=4
+r47 | category=Visit Summary | capability=Receive a summary | userStory=As a patient, I should receive a summary of my visit including diagnosis and treatment plan | required=Yes | priority=Must Have | frontend=4 | backend=4
+r48 | category=After-Visit Instructions | capability=Care instructions | userStory=As a patient, I should receive care instructions and warning signs to watch for | required=Yes | priority=Must Have | frontend=2 | backend=2
+## r49 [section] Communication & Notifications
+r50 | category=SMS Notifications | capability=SMS Notifications | userStory=As a patient, I should receive text updates about my visit status to stay informed | required=Yes | priority=Must Have | frontend=4 | backend=4
+r51 | category=Email Notifications | capability=Email Notifications | userStory=As a patient, I should receive email confirmations of important actions for my records | required=Yes | priority=Must Have | frontend=4 | backend=4
+r52 | category=In-App Messages | capability=In-App Messages | userStory=As a patient, I should be able to view messages from my provider within the platform | required=Yes | priority=Must Have | frontend=4 | backend=4
+r53 | category=Prescription Status | capability=Prescription Status | userStory=As a patient, I should be notified when my prescription has been sent to the pharmacy | required=Yes | priority=Must Have | frontend=4 | backend=4 | comments=Also notified if medication was changed
+## r55 [other] 
+## r56 [other] 
+## r57 [other] 
+## r58 [other] 
+
+=== Third party Integrations (variants:{})
+r3 | capability=Credit card processor | userStory=Processes credit card payments | vendors=Stripe / Square/ Authorised.net/card connect | required=Yes | priority=Must Have | backend=32 | comments=No preference on vendors
+r4 | capability=E-prescriptions | userStory=Medication order managment | vendors=Surescript | required=Yes | priority=Must Have | backend=40 | comments=No preference on vendors
+r5 | capability=email | userStory=Send receive email | vendors=sendgrid | required=Yes | priority=Must Have | backend=24 | comments=No preference on vendors
+r6 | capability=Messaging | userStory=Notification and two way messages | vendors=Twilio | required=Yes | priority=Must Have | backend=24 | comments=No preference on vendors
+## r8 [other] 
+## r9 [other] 
+## r10 [other] 
+## r11 [other] 
+
+=== Discussion Points (variants:{})
+## r2 [group] Conflicts with the 26 Oct call
+r3 | srNo=1 | module=Identity Verification
+r4 | srNo=2 | module=Location & Pharmacy Management
+r5 | srNo=3 | module=Location & Pharmacy Management
+r6 | srNo=4 | module=Condition Selection & Assessment
+r7 | srNo=5 | module=Visit Actions: Refer
+r8 | srNo=6 | module=Referral Workflow
+r9 | srNo=7 | module=Payment Processing / Payments
+r10 | srNo=8 | module=Medication Management
+r11 | srNo=9 | module=Patient Chart: Facesheet
+r12 | srNo=10 | module=Visit Management: Visit Summary
+r13 | srNo=11 | module=Patient Chart: Licensure
+r14 | srNo=12 | module=Settings
+## r15 [group] To clarify
+r16 | srNo=13 | module=Patient Queue
+r17 | srNo=14 | module=Patient Queue
+r18 | srNo=15 | module=Visit Management
+r19 | srNo=16 | module=Visit Management
+r20 | srNo=17 | module=Clinical Decision Support
+r21 | srNo=18 | module=Prescription Management
+r22 | srNo=19 | module=Messaging
+r23 | srNo=20 | module=Messaging
+r24 | srNo=21 | module=Payment Processing
+r25 | srNo=22 | module=Condition Catalog
+r26 | srNo=23 | module=Form/Questionnaire Builder
+## r27 [group] Missing from the feature list
+r28 | srNo=24 | module=Website Flow
+r29 | srNo=25 | module=Website Flow
+r30 | srNo=26 | module=Website Flow
+r31 | srNo=27 | module=Eligibility Config
+r32 | srNo=28 | module=Refill (bridge) visit
+r33 | srNo=29 | module=Condition Selection & Assessment
+r34 | srNo=30 | module=Referral page
+r35 | srNo=31 | module=Messaging
+r36 | srNo=32 | module=Patient Portal
+r37 | srNo=33 | module=Data model
+r38 | srNo=34 | module=Provider Portal
+r39 | srNo=35 | module=Payments
+r40 | srNo=36 | module=Visit Actions
+r41 | srNo=37 | module=Prescription Management
+r42 | srNo=38 | module=Admin
+r43 | srNo=39 | module=Compliance
+r44 | srNo=40 | module=Provider Portal
+## r45 [group] Integrations
+r46 | srNo=41 | module=E-prescriptions
+r47 | srNo=42 | module=Location service
+r48 | srNo=43 | module=PDF generation
+r49 | srNo=44 | module=All vendors
+r50 | srNo=45 | module=Labs
+## r51 [group] Priority and estimate
+r52 | srNo=46 | module=Rules Config, Eligibility Config
+r53 | srNo=47 | module=Estimate
+r54 | srNo=48 | module=Two-condition visit

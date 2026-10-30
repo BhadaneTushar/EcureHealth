@@ -1,0 +1,20 @@
+diff --git a/tests/governance/test-agent-guard.sh b/tests/governance/test-agent-guard.sh
+index 7c83de5..50e423a 100644
+--- a/tests/governance/test-agent-guard.sh
++++ b/tests/governance/test-agent-guard.sh
+@@ -54,6 +54,15 @@ check "governance runtime write allowed" 0 '{"tool_name":"Write","tool_input":{"
+ printf '249' > "$FLAGS/.tool-count-bug-report-agent"
+ check "hard cap blocks at 250 calls" 2 '{"tool_name":"Bash","tool_input":{"command":"echo hi"}}'
+ 
++# 12-15. Jira writes via MCP tools are gated like curl writes; MCP reads pass
++rm -f "$FLAGS/.tool-count-bug-report-agent" "$FLAGS/.jira-approved"
++check "mcp jira_post blocked without approval" 2 '{"tool_name":"mcp__jira-hopenotes__jira_post","tool_input":{"path":"/rest/api/3/issue"}}'
++check "mcp atlassian createJiraIssue blocked" 2 '{"tool_name":"mcp__claude_ai_Atlassian_MCP__createJiraIssue","tool_input":{}}'
++check "mcp jira_get allowed" 0 '{"tool_name":"mcp__jira-hopenotes__jira_get","tool_input":{"path":"/rest/api/3/issue/PROJ-1"}}'
++touch "$FLAGS/.jira-approved"
++check "mcp jira_post allowed with approval" 0 '{"tool_name":"mcp__jira-hopenotes__jira_post","tool_input":{"path":"/rest/api/3/issue"}}'
++rm -f "$FLAGS/.jira-approved"
++
+ # 11. Malformed JSON -> fail open
+ rm -f "$FLAGS/.tool-count-bug-report-agent"
+ check "malformed json fails open" 0 'this is not json'

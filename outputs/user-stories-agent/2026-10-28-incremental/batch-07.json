@@ -1,0 +1,156 @@
+{
+ "changes": [
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 82
+   },
+   "expect": {
+    "capability": "Manage patient-facing content",
+    "userStory": "As a provider, I should be able to edit the condition description, included medications, and preview content shown to patients so that expectations are set correctly"
+   },
+   "set": {
+    "userStory": "As a Physician or Administrator, I should be able to edit a condition's patient-facing description and medication list, so that patients know what to expect before they start.",
+    "sourceRef": "live design erica-khaki.vercel.app Edit condition dialog",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. Design routes clinical wording changes to Dr. Perez"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 84
+   },
+   "expect": {
+    "capability": "Visit payment status",
+    "userStory": "As a provider, I should be able to see the payment status of each visit so that I know which encounters have been paid"
+   },
+   "set": {
+    "userStory": "As a Physician or Administrator, I should be able to see the payment status of each visit, so that I know which visits have been charged.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 85
+   },
+   "expect": {
+    "capability": "Refund on decline or referral",
+    "userStory": "As a provider, I should be able to issue a full or partial refund when I decline a visit or issue a referral so that patients are charged fairly"
+   },
+   "set": {
+    "userStory": "As a Physician or Administrator, I should be able to issue a full or partial refund for a charged visit, so that a dissatisfied patient can get their money back.",
+    "sourceRef": "Requirements Summary §5 (\"Refund capability … for denied or referred cases\") vs §6 Payment; MOM 2026-08-26 (Phase 1 scoping) §20 (KD 9) [00:43:04 – 00:43:36], §13 [00:21:08 – 00:21:48]",
+    "notes": "Erica (2026-08-26): refunds for dissatisfied patients after a charge; declined/referred visits are never charged. Requirements Summary still says refunds for denied/referred. DP 7"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 86
+   },
+   "expect": {
+    "capability": "Transaction history",
+    "userStory": "As a provider, I should be able to view a history of all transactions and refunds so that I can reconcile revenue"
+   },
+   "set": {
+    "userStory": "As an Administrator, I should be able to view all transactions and refunds, so that I can reconcile revenue.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 87
+   },
+   "expect": {
+    "capability": "Price configuration",
+    "userStory": "As a provider, I should be able to configure the flat price per visit type so that acute and refill pricing can be updated without a release"
+   },
+   "set": {
+    "userStory": "As an Administrator, I should be able to set the price for each visit type, so that acute and refill prices change without a release.",
+    "notes": "Acute $39.99 / refill $49.99 (Requirements Summary §1); Dev Spec says $39.99 flat; Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 90
+   },
+   "expect": {
+    "capability": "Hard stop criteria",
+    "userStory": "As a provider, I should be able to define which responses constitute a hard stop for each condition so that categorical ineligibility ends the encounter immediately"
+   },
+   "set": {
+    "userStory": "As a Physician or Administrator, I should be able to define which answers are a hard stop for each condition, so that categorical ineligibility ends the visit immediately.",
+    "notes": "Requirements Summary: no deployment. 26-Oct: hard-stop logic needs a code change. DP 23, DP 46 (priority); Role rewritten"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 91
+   },
+   "expect": {
+    "capability": "Red flag criteria",
+    "userStory": "As a provider, I should be able to define red flag criteria and thresholds per condition without a deployment so that clinical logic evolves with real cases"
+   },
+   "set": {
+    "userStory": "As a Physician or Administrator, I should be able to define red-flag criteria for each condition, so that clinical logic evolves with real cases.",
+    "notes": "Same conflict as row 81 for red-flag logic; Role rewritten; \"without a deployment\" is the open conflict"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 92
+   },
+   "expect": {
+    "capability": "Yellow flag criteria",
+    "userStory": "As a provider, I should be able to define yellow flag criteria per condition so that judgement calls surface without blocking the visit"
+   },
+   "set": {
+    "userStory": "As a Physician or Administrator, I should be able to define the yellow-flag answers for each condition, so that judgement calls reach me without stopping the visit.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 93
+   },
+   "expect": {
+    "capability": "Allergy mapping",
+    "userStory": "As a Physician or Administrator, I should be able to maintain the allergy and pregnancy/lactation mappings to medications, so that unsafe options gray out for the patient with a reason."
+   },
+   "set": {
+    "notes": "Adds pregnancy/lactation mapping. Pregnancy relaxed for some conditions — awaiting client sheet (A7); Breastfeeding: grayed out vs red flag vs Physician edit (Q5). No mapping screen in the design"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 94
+   },
+   "expect": {
+    "capability": "Per-condition state blocks",
+    "userStory": "As a provider, I should be able to set additional state restrictions for individual conditions so that condition-specific rules are enforced"
+   },
+   "set": {
+    "userStory": "As an Administrator, I should be able to block additional states for an individual condition, so that condition-specific state rules are enforced.",
+    "sourceRef": "live design erica-khaki.vercel.app /admin Eligibility",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  }
+ ]
+}
