@@ -100,14 +100,8 @@ agent:
       title: "Step 3: Review Test Code"
       description: |
         For every file classified as test code, apply the Test-Code Review Checklist from
-        `_sdet/knowledge/code-review-agent.md`:
-        - Locator priority (data-testid > getByRole > getByText > CSS)
-        - No hard-coded waits (`page.waitForTimeout`) — auto-waiting or explicit assertions only
-        - Atomic, independent tests — no inter-test ordering dependency, no shared mutable state
-        - Meaningful assertions — every test asserts an observable outcome, not just "no error thrown"
-        - POM boundaries — tests call page-object methods, raw Playwright stays inside BasePage/page objects
-        - Credential hygiene — `process.env` only, never a literal email/password/token
-        - Tagging — `@smoke` / `@regression` / `@critical` present and consistent with `automation/CLAUDE.md`
+        `_sdet/knowledge/code-review-agent.md` (locators, waits, atomicity, assertions, POM
+        boundaries, credential hygiene, tagging). The conventions themselves are in `automation/CLAUDE.md`.
 
         Record every violation as a finding: file:line, issue, severity, fix.
     step_4_review_app_code:

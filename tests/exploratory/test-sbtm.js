@@ -61,7 +61,7 @@ const charter = (over = {}) => ({
   ],
   completionCriteria: ['Both objectives explored or explicitly not reached'],
   safety: ['QA environment only', 'synthetic client Marisol Ventura only'],
-  inputs: { used: ['project-context.md'], unavailable: [{ input: 'outputs/risk-analysis-agent/', impact: 'risks taken from charter discussion only' }] },
+  inputs: { used: ['project-context.md'], unavailable: [{ input: 'outputs/test-scenario-agent/', impact: 'risks taken from charter discussion only' }] },
   ...over,
 });
 const ready = { environment: 'QA', portal: 'Provider Portal', access: 'provider role login ok via session.js', interactive: true };

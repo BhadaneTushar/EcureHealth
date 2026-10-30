@@ -63,7 +63,7 @@ const ALIASES = {
   figma: ['figma link', 'figma', 'design link'],
   comments: ['design comments', 'client comments', 'comments'],
   module: ['module'],
-  description: ['description'],
+  description: ['description', 'point to discuss'],
   vendors: ['preferred vendors'],
   storyId: ['user story id', 'story id'],
   sourceRef: ['source reference', 'source'],

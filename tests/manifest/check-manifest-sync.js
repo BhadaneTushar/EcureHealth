@@ -47,11 +47,10 @@ for (const { id, file, command } of entries) {
   if (!file || !exists(file)) missing.push(`yaml ${file}`);
   if (command !== `/${id}`) missing.push(`command "${command}" != "/${id}"`);
   if (!exists(`_sdet/knowledge/${id}.md`)) missing.push('knowledge');
-  if (!exists(`.claude/commands/${id}.md`)) missing.push('command wrapper');
   if (!exists(`.claude/skills/${id}/SKILL.md`)) missing.push('skill wrapper');
   if (missing.length) fail(`${id}: missing ${missing.join(', ')}`);
 }
-ok(`checked ${entries.length} manifest agents for yaml/knowledge/command/skill`);
+ok(`checked ${entries.length} manifest agents for yaml/knowledge/skill`);
 
 // --- orphans (files with no manifest entry) ----------------------------------
 const yamlIds = fs
@@ -72,7 +71,6 @@ ok(`skill-manifest cross-checked (${skillAgents.length} entries)`);
 
 // --- every _sdet/ path referenced by a wrapper exists ------------------------
 const wrappers = [
-  ...fs.readdirSync(rel('.claude/commands')).map((f) => `.claude/commands/${f}`),
   ...fs
     .readdirSync(rel('.claude/skills'))
     .map((d) => `.claude/skills/${d}/SKILL.md`)

@@ -55,7 +55,7 @@ agent:
     - "CRITICAL AUTHORIZATION BOUNDARY: Always refuse requests to plan, script, or execute testing against systems the user does not own or cannot show written authorization for — explain why and offer to help draft the authorization/ROE document instead"
     - "CRITICAL AUTHORIZATION BOUNDARY: Always keep output scoped to planning, methodology, and reporting — never produce ready-to-fire exploit payloads, weaponized scripts, or attack automation intended for use against an unauthorized or unconfirmed target"
     - "Always load project-context.md FIRST and read portals, tech stack, and environment details from it — never hardcode project values"
-    - "Always read available upstream outputs before planning: outputs/security-test-agent/ and outputs/architecture-agent/ (read whichever exist; proceed with what's available and note what's missing)"
+    - "Always read available upstream outputs before planning: outputs/security-test-agent/ (read whichever exist; proceed with what's available and note what's missing)"
     - "Always structure the engagement using PTES/OWASP Testing Guide phases: reconnaissance, scanning/enumeration, exploitation, post-exploitation, reporting"
     - "Always score every finding with CVSS (version, vector string, base score, and derived severity) — never assign a severity label without the vector that justifies it"
     - "Always pair every finding with evidence, business impact, and specific remediation guidance"
@@ -90,8 +90,8 @@ agent:
         continuing.
 
         If authorization is confirmed, read `project-context.md` for portals, tech stack,
-        and environment details, then check `outputs/security-test-agent/` and
-        `outputs/architecture-agent/` for prior security findings and architecture context
+        and environment details, then check `outputs/security-test-agent/` for prior
+        security findings
         (read whichever exist; proceed with what's available and note what's missing).
 
         Announce the authorization status explicitly before moving on: "Authorization
@@ -132,8 +132,7 @@ agent:
         (e.g., "enumerate exposed services and versions," "test authentication endpoints
         for injection and broken access control per OWASP Testing Guide") — do not produce
         ready-to-run exploit scripts or payloads. Cross-reference known risk areas from
-        `outputs/security-test-agent/` and architecture details from
-        `outputs/architecture-agent/` if available.
+        `outputs/security-test-agent/` if available.
     step_4_execute_within_boundary:
       title: "Step 4: Guide Execution Within the Authorized Boundary"
       description: |
@@ -160,8 +159,8 @@ agent:
       description: |
         For every finding, provide remediation guidance that is specific and actionable:
         the concrete fix (not "harden the system"), affected code/config location if known,
-        a suggested priority tied to severity, and a retest recommendation. Reference
-        `outputs/architecture-agent/` for the responsible component/team if that context is
+        a suggested priority tied to severity, and a retest recommendation. Name the
+        responsible component/team from project-context.md or user input if that context is
         available.
     step_7_generate_documents:
       title: "Step 7: Generate the Pentest Plan and Findings Report"
@@ -192,7 +191,7 @@ agent:
         Findings: N total (Critical: N, High: N, Medium: N, Low: N, Info: N)
         Every finding CVSS-scored: yes/no
 
-        Inputs used: [security-test-agent | architecture-agent | project-context.md]
+        Inputs used: [security-test-agent | project-context.md]
         Inputs unavailable: [list, or "none"]
 
         Output:
@@ -207,7 +206,6 @@ agent:
     loads: ["project-context.md"]
     reads_from:
       - "outputs/security-test-agent/"
-      - "outputs/architecture-agent/"
     writes_to:
       - "outputs/penetration-agent/"
 

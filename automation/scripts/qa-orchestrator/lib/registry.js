@@ -29,7 +29,9 @@ function parseAgentManifest(text) {
       file: field(block, 'file'),
       command: field(block, 'command'),
       type: field(block, 'type'),
+      status: field(block, 'status') || 'core',
       description: field(block, 'description'),
+      model_tier: field(block, 'model_tier') || 'sonnet',
     });
   }
   return agents;
@@ -80,13 +82,15 @@ function load(root) {
 
   function describe(agent, command) {
     const cmd = command || agent.command || '/' + agent.id;
-    const wrapper = '.claude/commands/' + cmd.replace(/^\//, '') + '.md';
+    const wrapper = '.claude/skills/' + cmd.replace(/^\//, '') + '/SKILL.md';
     return {
       id: agent.id,
       name: agent.name,
       title: agent.title,
       description: agent.description,
       type: agent.type,
+      status: agent.status,
+      model_tier: agent.model_tier,
       yaml: agent.file,
       yaml_exists: !!agent.file && fs.existsSync(path.join(root, agent.file)),
       command: cmd,

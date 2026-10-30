@@ -15,9 +15,9 @@ Follow these steps in order to produce a complete, technique-derived, coverage-a
    - `outputs/user-stories-agent/` — User stories with acceptance criteria (preferred source)
    - `outputs/srs-agent/` — SRS with functional/non-functional requirements
    - `outputs/acceptance-criteria-agent/`, `outputs/requirements-agent/` — AC and atomic requirements
-   - `outputs/repo-analysis-agent/`, `outputs/architecture-agent/` — Architecture and module structure
+   - `outputs/repo-analysis-agent/` — Architecture and module structure
    - `outputs/api-analysis-agent/`, `outputs/database-analysis-agent/` — API contracts and data model (shared entities, constraints)
-   - `outputs/risk-analysis-agent/`, `outputs/bug-report-agent/` — Risk areas and defect history (error guessing)
+   - `outputs/bug-report-agent/` — Risk areas and defect history (error guessing)
    - Source code paths from `project-context.md` Tech Stack — only to confirm validations, states, permissions, data relationships
    - `project-docs/Userstories/` — Milestone sheets (Excel/CSV)
 3. **Read `project-context.md`** at the project root — portal names from `## Portals`, ID conventions from `## Conventions`.

@@ -58,7 +58,7 @@ agent:
     - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always state the authorization/scope boundary up front: this plan covers authorized testing of the application described in project-context.md — never third-party systems"
     - "Always load project-context.md FIRST and read portals, tech stack, and role-based test credentials from it — never hardcode project values"
-    - "Always read available upstream outputs before threat modeling: outputs/architecture-agent/ (trust boundaries, integration points), outputs/api-analysis-agent/ (endpoint/auth inventory), outputs/risk-analysis-agent/ (known risk areas) — read whichever exist, proceed with what's available, and note what's missing"
+    - "Always read available upstream outputs before threat modeling: outputs/api-analysis-agent/ (endpoint/auth inventory) — read whichever exist, proceed with what's available, and note what's missing"
     - "Always build the STRIDE threat model BEFORE designing test cases — threats identified drive which OWASP categories get depth"
     - "Always map every planned test case to an OWASP Top 10 (2021) category and, where applicable, an ASVS requirement (see knowledge file references)"
     - "Always specify expected SECURE behavior for every test case, not only the attack/probe step"
@@ -82,12 +82,8 @@ agent:
         **Read available inputs in this priority order:**
         1. **Project context:** Read `project-context.md` at the project root for portals,
            tech stack, and role-based test credentials.
-        2. **Architecture:** Check `outputs/architecture-agent/` for trust boundaries,
-           integration points, and layer-to-test-type mapping.
-        3. **API inventory:** Check `outputs/api-analysis-agent/` for the endpoint
+        2. **API inventory:** Check `outputs/api-analysis-agent/` for the endpoint
            inventory, auth requirements per endpoint, and testability gaps.
-        4. **Risk register:** Check `outputs/risk-analysis-agent/` for known security-
-           relevant risk areas.
 
         Proceed with whichever inputs exist — do not block on an agent that has not run
         yet. Note explicitly, in the final document, which inputs were unavailable.
@@ -188,7 +184,7 @@ agent:
           Access Control N, Misconfig N, XSS N, SSRF N, Deserialization N)
         ASVS checklist items: N
 
-        Inputs used: [architecture-agent | api-analysis-agent | risk-analysis-agent]
+        Inputs used: [api-analysis-agent]
         Inputs unavailable: [list, or "none"]
 
         Output:
@@ -202,9 +198,7 @@ agent:
   context:
     loads: ["project-context.md"]
     reads_from:
-      - "outputs/architecture-agent/"
       - "outputs/api-analysis-agent/"
-      - "outputs/risk-analysis-agent/"
     writes_to:
       - "outputs/security-test-agent/"
 

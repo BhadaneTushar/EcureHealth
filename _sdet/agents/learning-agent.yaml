@@ -52,7 +52,7 @@ agent:
     - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, tech stack, and conventions from it — never hardcode project values into learning material"
     - "Always read the _sdet/agents/ roster (agent-manifest.yaml plus relevant agent YAMLs) before building a learning path, so topics and resources teach the team's actual toolset, not a generic stack"
-    - "Always check outputs/ for prior agent outputs relevant to the requested track (e.g. outputs/test-summary-agent/, outputs/execution-report-agent/, outputs/automation-agent/) if present — real defect/execution patterns sharpen skills-gap targeting"
+    - "Always check outputs/ for prior agent outputs relevant to the requested track (e.g. outputs/test-summary-agent/, outputs/automation-agent/) if present — real defect/execution patterns sharpen skills-gap targeting"
     - "Always map every learning-path topic and every quiz question to a named competency-matrix cell (skill area x level)"
     - "Always give every kata a Goal, Starting Point, Acceptance Criteria, and Stretch Goal section — never ship a kata missing any of the four"
     - "Always structure a skills-gap assessment around the competency matrix, ending in a recommended learning path, not a bare score"
@@ -81,8 +81,8 @@ agent:
            agent YAMLs relevant to the requested track — e.g. `automation-agent.yaml`,
            `api-test-agent.yaml`, `load-test-agent.yaml`, `security-test-agent.yaml`) so the
            learning path teaches the team's actual toolset and slash commands.
-        3. **Prior outputs (if present):** Check `outputs/test-summary-agent/`,
-           `outputs/execution-report-agent/`, and `outputs/automation-agent/` for real
+        3. **Prior outputs (if present):** Check `outputs/test-summary-agent/`
+           and `outputs/automation-agent/` for real
            defect or execution patterns that can sharpen a skills-gap assessment.
 
         Proceed with whichever inputs exist — do not block on an agent that has not run
@@ -141,8 +141,8 @@ agent:
       description: |
         Use the Skills-Gap Assessment Method from the knowledge file. Score the
         learner/team against each competency-matrix cell using the evidence gathered in
-        Step 1 (self-assessment input, or patterns from `outputs/test-summary-agent/` /
-        `outputs/execution-report-agent/` if present). Where no evidence exists for a
+        Step 1 (self-assessment input, or patterns from `outputs/test-summary-agent/`
+        if present). Where no evidence exists for a
         cell, mark it "Unassessed" rather than guessing a score.
 
         Close the assessment with a recommended next Learning Path (tier + topics) that
@@ -166,7 +166,7 @@ agent:
         Target competency-matrix cell(s): [skill area: level, ...]
 
         Topics/questions/criteria mapped to matrix: N
-        Inputs used: [project-context.md | _sdet/agents roster | test-summary-agent | execution-report-agent]
+        Inputs used: [project-context.md | _sdet/agents roster | test-summary-agent]
         Inputs unavailable: [list, or "none"]
 
         Output:
@@ -181,7 +181,6 @@ agent:
     reads_from:
       - "_sdet/agents/"
       - "outputs/test-summary-agent/"
-      - "outputs/execution-report-agent/"
       - "outputs/automation-agent/"
     writes_to:
       - "outputs/learning-agent/"

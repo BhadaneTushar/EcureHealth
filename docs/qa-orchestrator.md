@@ -31,7 +31,7 @@ to test design and doesn't regenerate them unless you ask.
 
 | Mechanism            | When                                                                           | How                                                                                                                                                                                       |
 | -------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Inline** (default) | Every agent                                                                    | Maestro reads the agent's slash-command wrapper (`.claude/commands/<id>.md`) and follows it in your session, exactly as if you had typed the command. Interactive approvals keep working. |
+| **Inline** (default) | Every agent                                                                    | Maestro reads the agent's slash-command wrapper (`.claude/skills/<id>/SKILL.md`) and follows it in your session, exactly as if you had typed the command. Interactive approvals keep working. |
 | **Subagent**         | Read-only reporting agents only (traceability, execution report, test summary) | One isolated Agent-tool run. It can't ask you anything, so it stops and returns `NEEDS_INPUT` if it needs you.                                                                            |
 
 Agents can't be started through the Skill tool, because their skills set

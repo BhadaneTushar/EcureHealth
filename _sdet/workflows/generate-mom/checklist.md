@@ -6,6 +6,7 @@
 - [ ] project-docs/ scanned: transcripts/, recordings/, Existing-MoM/, ba-workflows/, client-documents/
 - [ ] User confirmed source material, MOM type, project name, and Google Drive folder
 - [ ] Meeting date confirmed (provided or extracted; asked if unknown)
+- [ ] Date MOM: agenda taken from invite / agenda document / pasted / host's opening statement (asked once if none found)
 - [ ] Input restricted to project-docs/, pasted text, outputs/mom-agent/, and MOM Google Docs
 - [ ] No transcript → user asked for the recording; transcribed with an available tool, or limitation reported (nothing invented)
 
@@ -15,6 +16,13 @@
 - [ ] Every discussion topic from the source is captured and mapped to a feature
 - [ ] Timestamps extracted and normalized to [HH:MM:SS] format
 - [ ] Analysis summary presented to user
+
+### Agenda & Previous Minutes (Date MOM)
+- [ ] Agenda section lists planned items only (never built from discussed topics), each Covered / Partially covered / Not covered; off-agenda topics listed; "No agenda recorded" when none
+- [ ] Previous MOM located (date-mom, Existing-MoM, Google Docs) or "None found in <sources>" stated
+- [ ] Approval / corrections of previous minutes recorded only with transcript evidence; earlier MOM not edited
+- [ ] Every earlier open action item has a status with timestamp + quote, or "Not discussed — status unknown" (never assumed Done)
+- [ ] Items not Done / Dropped carried forward into Action Items as "Carried forward (<date> #<n>)"; uncovered agenda items in Open Items
 
 ### Feature Change Tracking
 - [ ] Earlier discussions retrieved for every feature (feature-mom, date-mom, Existing-MoM, Google Docs)

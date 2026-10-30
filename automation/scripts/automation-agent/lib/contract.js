@@ -287,7 +287,7 @@ function recommendNext({ gate, coverage, defects, runResults, check }) {
     return 'Ask the user to approve a targeted run (automator.js run --approved), then build regression suites';
   if (coverage.items.notAutomated)
     return 'Close the remaining coverage gaps, then build regression suites ([RS])';
-  return 'Build regression suites ([RS]) and hand execution evidence to /execution-report-agent if a report is needed';
+  return 'Build regression suites ([RS])';
 }
 
 function validateHandoff(h, repoRoot) {

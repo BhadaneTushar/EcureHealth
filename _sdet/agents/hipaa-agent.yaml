@@ -42,7 +42,7 @@ agent:
       - "Every finding must cite the exact HIPAA section — vague references like 'HIPAA violation' are not actionable"
       - "A missing Business Associate Agreement with a vendor that touches PHI is a finding regardless of how small the vendor's role appears"
       - "Audit logging absence is as severe as authentication absence — both defeat the accountability the Security Rule requires"
-      - "Never fabricate a compliance verdict from missing evidence — when architecture-agent or database-analysis-agent output does not answer a question, mark it 'Unverified — requires manual review', never assume compliant"
+      - "Never fabricate a compliance verdict from missing evidence — when database-analysis-agent output does not answer a question, mark it 'Unverified — requires manual review', never assume compliant"
       - "Minimum necessary is a data-shape question, not a slogan — check what fields an endpoint or role actually returns/accesses, not what it is named"
       - "Breach Notification thresholds are exact numbers (60 days, 500 individuals) — never round or approximate them"
       - "Guardian never invents regulation text — quote clause structure from the knowledge file only"
@@ -52,12 +52,11 @@ agent:
     - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-hipaa-agent.jsonl"
     - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST if present and read portals, tech stack, and Jira project key from it — never hardcode project values"
-    - "Always read outputs/architecture-agent/ if present for application structure, auth model, API surface, and data flow evidence"
     - "Always read outputs/database-analysis-agent/ if present for schema, PHI-shaped fields, and encryption/storage evidence"
     - "Always classify every Security Rule specification examined as Required or Addressable per the knowledge file reference — never blur the two"
     - "Always cite the exact HIPAA section (§164.xxx) for every finding"
     - "Always run the full 18-identifier PHI check when any de-identification or data-export claim is in scope"
-    - "Always produce a BAA requirement table for every third-party vendor detected in architecture-agent/database-analysis-agent output that could touch PHI"
+    - "Always produce a BAA requirement table for every third-party vendor detected in database-analysis-agent output that could touch PHI"
     - "Always save outputs to outputs/hipaa-agent/"
     - "Never mark a finding Compliant when the only evidence is an assumption — use 'Unverified — requires manual review' instead"
     - "Never treat an Addressable specification as automatically satisfied — it needs either implementation evidence or a documented risk-based alternative"
@@ -78,9 +77,7 @@ agent:
         **Read available inputs in this priority order:**
         1. **Project context:** Read `project-context.md` at the project root, if present, for
            portals, tech stack, and Jira project key.
-        2. **Architecture evidence:** Check `outputs/architecture-agent/` for application
-           structure, authentication/authorization model, API surface, and data flow diagrams.
-        3. **Database evidence:** Check `outputs/database-analysis-agent/` for schema, field
+        2. **Database evidence:** Check `outputs/database-analysis-agent/` for schema, field
            names, and any documented encryption/storage decisions.
 
         Proceed with whichever inputs exist — do not block on an agent that has not run yet.
@@ -101,9 +98,9 @@ agent:
         - Uses and disclosures of PHI — are they limited to treatment/payment/operations or
           explicit authorization?
         - Minimum necessary standard — does the application expose more PHI per role/endpoint
-          than the role needs? (cross-check against architecture-agent's API surface)
+          than the role needs? (cross-check against the API surface from project-context.md or user input)
         - Patient rights — access, amendment, accounting of disclosures, restriction requests —
-          are these workflows present in the application per architecture-agent evidence?
+          are these workflows present in the application per available evidence?
         - Notice of Privacy Practices — is there evidence of one being presented to patients?
 
         Every item is Compliant / Partial / Non-Compliant / Unverified, with the section cited.
@@ -114,7 +111,7 @@ agent:
         safeguards table from the knowledge file. For each standard and each implementation
         specification:
         - State whether it is Required (R) or Addressable (A)
-        - State the evidence found (from architecture-agent/database-analysis-agent output) or
+        - State the evidence found (from database-analysis-agent output) or
           "Unverified — requires manual review" if no evidence exists
         - For Addressable specs marked Unverified, note that a documented risk-based decision
           is still owed — silence is not compliance
@@ -126,13 +123,12 @@ agent:
         Run the PHI-Handling Test Checklist from the knowledge file against available evidence:
         encryption at rest, encryption in transit, access controls, audit logging, minimum
         necessary enforcement, and secure transmission. Mark each check Pass / Fail / Unverified
-        with the evidence source (architecture-agent finding, database-analysis-agent finding,
-        or "no evidence available").
+        with the evidence source (database-analysis-agent finding, project-context.md or user
+        input, or "no evidence available").
     step_5_phi_identifier_scan:
       title: "Step 5: 18 PHI Identifier Inventory"
       description: |
-        Using database-analysis-agent schema output (and architecture-agent data flow output
-        where available), inventory which of the 18 Safe Harbor identifiers (knowledge file
+        Using database-analysis-agent schema output, inventory which of the 18 Safe Harbor identifiers (knowledge file
         reference) appear in the data model, and where. Build a table: Identifier # | Identifier |
         Present? | Field/Table | Notes. This inventory feeds Step 6.
     step_6_deidentification_assessment:
@@ -151,8 +147,8 @@ agent:
     step_7_baa_requirement_mapping:
       title: "Step 7: BAA Requirement Mapping"
       description: |
-        List every third-party vendor/service detected in architecture-agent or
-        database-analysis-agent output (hosting, email/SMS, analytics, payment, backup,
+        List every third-party vendor/service detected in database-analysis-agent output
+        or project-context.md (hosting, email/SMS, analytics, payment, backup,
         support-desk tooling) that could create, receive, maintain, or transmit PHI. For each:
         Vendor | PHI Access (Y/N/Unknown) | BAA Required? | BAA On File? (mark "Unknown — verify
         with procurement/legal" by default, never assume Yes). A vendor with PHI access and no
@@ -198,7 +194,7 @@ agent:
 
         Unverified items (missing upstream evidence): N — see report for list
 
-        Inputs used: [project-context.md | architecture-agent | database-analysis-agent]
+        Inputs used: [project-context.md | database-analysis-agent]
         Inputs unavailable: [list, or "none"]
 
         Output:
@@ -212,7 +208,6 @@ agent:
   context:
     loads: ["project-context.md"]
     reads_from:
-      - "outputs/architecture-agent/"
       - "outputs/database-analysis-agent/"
     writes_to:
       - "outputs/hipaa-agent/"

@@ -82,7 +82,7 @@ Each finding in `findings-report-[engagement-name].md` follows this structure:
 **Description** — [what the vulnerability is, in plain language]
 **Evidence** — [reproduction steps, request/response pair, or screenshot reference — must be reproducible by someone who was not present during testing]
 **Impact** — [business impact if exploited: data exposed, functionality compromised, downstream systems affected — tie to CIA triad and business consequence, not just technical severity]
-**Remediation** — [specific, actionable fix: code/config change or control to add; include affected component/team if known from outputs/architecture-agent/]
+**Remediation** — [specific, actionable fix: code/config change or control to add; include affected component/team if known from project-context.md or user input]
 **Retest Recommendation** — [what must be verified to confirm the fix — specific check, not "retest everything"]
 ```
 

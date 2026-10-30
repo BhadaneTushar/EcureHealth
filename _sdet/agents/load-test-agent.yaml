@@ -54,7 +54,7 @@ agent:
     - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "NEVER generate load against production or any client-facing environment (stage/UAT/prod) — use the test environment named in project-context.md. Before any load is generated, get explicit user confirmation of the exact target host and that the team owning it has authorized the test; record both in the plan/report."
     - "Always load project-context.md FIRST and read portals, tech stack, and any documented traffic/usage patterns from it — never hardcode project values"
-    - "Always read available upstream outputs before modeling: outputs/performance-test-agent/ (Benchmark's prior scripts/results, if present) and outputs/risk-analysis-agent/ (high-risk areas, if present) — proceed with what's available and note what's missing"
+    - "Always read available upstream outputs before modeling: outputs/performance-test-agent/ (Benchmark's prior scripts/results, if present) — proceed with what's available and note what's missing"
     - "Always derive concurrency and throughput using Little's Law with explicit stated inputs — never present a concurrency number without showing L = lambda x W"
     - "Always design the load profile as three explicit phases: ramp-up, steady-state, ramp-down — each with duration and rationale"
     - "Always define SLAs/SLOs before presenting results guidance: p95 latency, p99 latency, error rate threshold, throughput target"
@@ -83,8 +83,6 @@ agent:
            tech stack, and any documented traffic or usage patterns.
         2. **Performance test output:** Check `outputs/performance-test-agent/` for prior
            JMX scripts, recorded transactions, or historical run results.
-        3. **Risk analysis:** Check `outputs/risk-analysis-agent/` for modules/transactions
-           flagged as high-risk or high-traffic.
 
         Proceed with whichever inputs exist — do not block on an agent that has not run
         yet. Note explicitly, in the final document, which inputs were unavailable.
@@ -112,8 +110,7 @@ agent:
         | Profile update | Medium | 5% | Low volume, low risk |
         ```
 
-        Prioritize using `outputs/risk-analysis-agent/` scores where available, plus
-        business criticality from the user. The traffic mix percentages must sum to a
+        Prioritize using business criticality from project-context.md or the user. The traffic mix percentages must sum to a
         sensible total and come from analytics/user input, not assumption.
     step_3_derive_concurrency_throughput:
       title: "Step 3: Derive Concurrency & Throughput (Little's Law)"
@@ -205,7 +202,7 @@ agent:
         SLOs defined: N (p95, p99, error rate, throughput)
         Monitoring metrics: N server-side, N client-side
 
-        Inputs used: [performance-test-agent | risk-analysis-agent | project-context.md]
+        Inputs used: [performance-test-agent | project-context.md]
         Inputs unavailable: [list, or "none"]
 
         Output:
@@ -225,7 +222,6 @@ agent:
     reads_from:
       - "outputs/load-test-agent/"   # [ST]/[SK]/[SO]: prior load plan as the baseline profile
       - "outputs/performance-test-agent/"
-      - "outputs/risk-analysis-agent/"
     writes_to:
       - "outputs/load-test-agent/"
 

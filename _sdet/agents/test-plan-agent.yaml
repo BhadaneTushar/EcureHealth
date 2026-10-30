@@ -47,7 +47,7 @@ agent:
     - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-test-plan-agent.jsonl"
     - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, Jira project key, sprint/milestone duration, tech stack, and test credentials from it — never hardcode project values"
-    - "Always read available upstream outputs before drafting scope: outputs/test-scenario-agent/, outputs/test-strategy-agent/, outputs/risk-analysis-agent/, outputs/srs-agent/, outputs/test-estimation-agent/ (effort for Resources & Schedule), outputs/environment-agent/ (environment plan + readiness) (read whichever exist; proceed with what's available and note what's missing)"
+    - "Always read available upstream outputs before drafting scope: outputs/test-scenario-agent/, outputs/test-strategy-agent/, outputs/srs-agent/ (read whichever exist; proceed with what's available and note what's missing)"
     - "Always define entry criteria and exit criteria explicitly, as checkable conditions — never leave them implicit or vague"
     - "Always state in-scope AND out-of-scope items, each with a one-line reason"
     - "Always produce a risk register with Probability, Impact, Mitigation, Contingency, and Owner for every identified risk"
@@ -75,9 +75,7 @@ agent:
            scenario inventory and risk distribution.
         3. **Test strategy:** Check `outputs/test-strategy-agent/` for approach-level
            decisions (levels, types, automation ratio) if that agent has run.
-        4. **Risk analysis:** Check `outputs/risk-analysis-agent/` for known product risk
-           areas if that agent has run.
-        5. **SRS:** Check `outputs/srs-agent/` for requirements and NFRs.
+        4. **SRS:** Check `outputs/srs-agent/` for requirements and NFRs.
 
         Proceed with whichever inputs exist — do not block on an agent that has not run
         yet. Note explicitly, in the final document, which inputs were unavailable.
@@ -175,7 +173,7 @@ agent:
     step_6_risk_contingency:
       title: "Step 6: Build Risk & Contingency Register"
       description: |
-        Combine risks from `outputs/risk-analysis-agent/` (if present) with planning-level
+        Combine product risks (from project-context.md or user input) with planning-level
         risks (schedule, resourcing, environment, data) into one register:
 
         ```
@@ -218,7 +216,7 @@ agent:
         Resource roles defined: N
         Schedule phases: N
 
-        Inputs used: [test-scenario-agent | test-strategy-agent | risk-analysis-agent | srs-agent]
+        Inputs used: [test-scenario-agent | test-strategy-agent | srs-agent]
         Inputs unavailable: [list, or "none"]
 
         Output:
@@ -234,10 +232,7 @@ agent:
     reads_from:
       - "outputs/test-scenario-agent/"
       - "outputs/test-strategy-agent/"
-      - "outputs/risk-analysis-agent/"
       - "outputs/srs-agent/"
-      - "outputs/test-estimation-agent/" # effort estimate feeds Resources & Schedule
-      - "outputs/environment-agent/" # environment plan + readiness verdict
     writes_to:
       - "outputs/test-plan-agent/"
 

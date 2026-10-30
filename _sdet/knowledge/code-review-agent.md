@@ -22,11 +22,10 @@
 
 Apply to Playwright specs, page objects, fixtures, and API test files.
 
-1. **Locator priority** — `data-testid` > `getByRole` > `getByText` > CSS selector (last
-   resort). Flag any CSS class/ID selector that could be replaced by a higher-priority option.
-2. **No hard waits** — `page.waitForTimeout()` is banned. Every wait must be an assertion
-   (`expect(locator).toBeVisible()`), `waitForLoadState`, or `waitForResponse`. A hard wait
-   is always at least a High finding — it hides a race condition instead of fixing it.
+1. **Locator priority** — the order defined in `automation/CLAUDE.md`. Flag any CSS class/ID
+   selector that could be replaced by a higher-priority option.
+2. **No hard waits** — as banned in `automation/CLAUDE.md`. A hard wait is always at least a
+   High finding, because it hides a race condition instead of fixing it.
 3. **Atomic, independent tests** — a test must pass regardless of execution order. Flag:
    tests that depend on state left behind by a previous test, shared mutable fixtures reused
    across tests without reset, `test.describe.serial` used to paper over an ordering bug

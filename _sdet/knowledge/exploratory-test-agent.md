@@ -77,7 +77,7 @@ The fields Explorer populates for every charter (Session-Based Test Management, 
 | Tester | Who ran the session |
 | Date / Start time | When the session ran, for sequencing against builds/deploys |
 | Environment / portal / module / feature | Target, from project-context.md |
-| Risks | Each with qualitative priority (High/Medium/Low) and its basis — numeric only if risk-analysis-agent defined a scoring model |
+| Risks | Each with qualitative priority (High/Medium/Low) and its basis — never invented numeric scores |
 | Scenario gaps / known defects | Existing coverage gaps and bug references the session investigates |
 | Objectives (exploration map) | See below |
 | Test data & resources | Synthetic data, role names (never passwords), tools |

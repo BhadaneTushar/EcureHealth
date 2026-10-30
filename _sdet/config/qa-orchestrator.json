@@ -40,7 +40,7 @@
     "api-suite": { "label": "Playwright API specs", "paths": ["automation/tests/api/"], "match": "\\.spec\\.js$", "producer": "api-test-agent" },
     "execution-results": {
       "label": "Test execution results / evidence",
-      "paths": ["outputs/scenario-runner-agent/", "outputs/execution-report-agent/", "automation/test-results/"],
+      "paths": ["outputs/scenario-runner-agent/", "automation/test-results/"],
       "producer": "scenario-runner-agent"
     },
     "bug-reports": { "label": "Bug reports", "paths": ["outputs/bug-report-agent/"], "producer": "bug-report-agent" },
@@ -173,12 +173,6 @@
       "subagent_ok": true,
       "expects": "RTM or impact analysis with coverage gaps"
     },
-    "execution-report-agent": {
-      "stage": "reporting", "kind": "activity", "produces": "execution-results", "default_mode": "ER",
-      "requires": ["execution-results"],
-      "subagent_ok": true,
-      "expects": "Run-level execution report (pass/fail/flaky, failure groups)"
-    },
     "test-summary-agent": {
       "stage": "reporting", "kind": "activity", "produces": "test-summary", "default_mode": "FR",
       "requires": ["execution-results"],
@@ -237,7 +231,7 @@
         { "id": "run", "step": "scenario-runner-agent" },
         { "id": "defects", "step": "bug-report-agent", "when": { "failures_found": true } }
       ],
-      "optional": ["automation-agent", "api-test-agent", "execution-report-agent"]
+      "optional": ["automation-agent", "api-test-agent"]
     },
     "log-defects": {
       "label": "Log defects for confirmed failures",
@@ -267,7 +261,7 @@
         { "id": "rtm", "step": "traceability-agent" },
         { "id": "summary", "step": "test-summary-agent" }
       ],
-      "optional": ["execution-report-agent", "jira-bug-tracker-agent", "qa-dashboard-agent"]
+      "optional": ["jira-bug-tracker-agent"]
     },
     "release-readiness": {
       "label": "Evidence-based release-readiness recommendation",

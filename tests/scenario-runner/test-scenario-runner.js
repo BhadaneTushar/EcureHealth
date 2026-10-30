@@ -498,7 +498,6 @@ resetSheet();
     '_sdet/workflows/run-scenario-sheet/instructions.md',
     '_sdet/workflows/run-scenario-sheet/checklist.md',
     '.claude/skills/scenario-runner-agent/SKILL.md',
-    '.claude/commands/scenario-runner-agent.md',
     'automation/scripts/scenario-runner/APP-NOTES.md',
   ];
   // A line may mention .xlsx only to forbid it (never / refused / not accepted).

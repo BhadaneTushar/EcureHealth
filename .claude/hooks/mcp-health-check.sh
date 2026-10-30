@@ -1,14 +1,14 @@
 #!/bin/bash
 # MCP Health Check — runs at session start to verify tool connectivity
-# Checks: mcp.json exists, git branch, file write permissions
+# Checks: .mcp.json exists, git branch, file write permissions
 
 ERRORS=""
 
-# Check mcp.json exists
-if [ -f "mcp.json" ]; then
-  echo "[MCP] mcp.json found"
+# Check .mcp.json exists (the project MCP config Claude Code loads)
+if [ -f ".mcp.json" ]; then
+  echo "[MCP] .mcp.json found"
 else
-  echo "[MCP] WARNING: No mcp.json found in project root"
+  echo "[MCP] WARNING: No .mcp.json found in project root"
 fi
 
 # Check current git branch

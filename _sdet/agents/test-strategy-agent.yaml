@@ -54,7 +54,6 @@ agent:
     - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-test-strategy-agent.jsonl"
     - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, Jira project key, tech stack, and test credentials from it — never hardcode project values"
-    - "Always read available upstream outputs before drafting strategy: outputs/risk-analysis-agent/ and outputs/architecture-agent/ (read whichever exist; proceed with what's available and note explicitly what's missing)"
     - "Always define all four test levels (Unit, Integration, System, Acceptance) explicitly, with an owner and purpose for each — never leave a level undefined"
     - "Always select test types with a stated reason tied to risk or architecture, not a generic checklist applied uniformly"
     - "Always state the automation pyramid as a target ratio (e.g. 70/20/10) and name the anti-pattern (ice-cream cone, hourglass) the project must avoid"
@@ -82,12 +81,6 @@ agent:
         **Read available inputs in this priority order:**
         1. **Project context:** Read `project-context.md` at the project root for portals,
            Jira project key, tech stack (frontend/backend repo paths), and test credentials.
-        2. **Risk analysis:** Check `outputs/risk-analysis-agent/` for the scored risk
-           register — it drives which test types and how much automation depth this
-           strategy should call for.
-        3. **Architecture:** Check `outputs/architecture-agent/` for the C4-style component
-           map and testing-implications matrix — it drives test-level ownership and which
-           layers need which test types.
 
         Proceed with whichever inputs exist — do not block on an agent that has not run
         yet. Note explicitly, in the final document, which inputs were unavailable.
@@ -122,7 +115,7 @@ agent:
       title: "Step 3: Select Test Types"
       description: |
         Using the Test-Type Selection Guidance in the knowledge file, select which test
-        types apply and state why, citing the risk register or architecture doc when
+        types apply and state why, citing project-context.md or user input when
         available:
 
         ```
@@ -130,8 +123,8 @@ agent:
         |-----------|--------------|--------|
         | Functional | Yes | Core coverage for every module |
         | Regression | Yes | Required before every release per project-context release cadence |
-        | API | Yes | architecture-agent shows N integration points needing contract coverage |
-        | Security | Yes | risk-analysis-agent scores auth/PII modules Critical/High |
+        | API | Yes | N integration points need contract coverage |
+        | Security | Yes | auth/PII modules are rated Critical/High risk |
         | Accessibility | [Yes/No] | [reason] |
         | Performance | [Yes/No] | [reason, reference performance-test-agent if separately scoped] |
         | Cross-browser/device | [Yes/No] | [reason, pull supported matrix from project-context] |
@@ -212,18 +205,17 @@ agent:
     step_7_risk_approach:
       title: "Step 7: Define the Risk-Based Testing Approach"
       description: |
-        State the standing policy for how risk drives test depth — reference the RBT depth
-        mapping risk-analysis-agent (Assessor) produces per register, and confirm this
+        State the standing policy for how risk drives test depth, and confirm this
         strategy adopts it as the default depth-allocation rule:
 
         ```
-        Risk-based depth allocation (standing policy, per risk-analysis-agent's register):
+        Risk-based depth allocation (standing policy):
         - Critical risk -> Exhaustive coverage, all applicable design techniques
         - High risk     -> Full coverage (positive + negative + edge/boundary)
         - Medium risk   -> Standard coverage (positive + key negative)
         - Low risk      -> Smoke coverage (happy path only)
 
-        This strategy requires a current risk register (outputs/risk-analysis-agent/) before
+        This strategy requires a current risk register (project-context.md or user input) before
         a milestone plan allocates test depth. If no register exists yet, flag it as a
         prerequisite rather than allocating depth by guess.
         ```
@@ -292,7 +284,7 @@ agent:
         Roles defined: N
         Metrics/KPIs tracked: N (each with target + owner)
 
-        Inputs used: [risk-analysis-agent | architecture-agent | project-context.md]
+        Inputs used: [project-context.md]
         Inputs unavailable: [list, or "none"]
 
         Output:
@@ -304,9 +296,7 @@ agent:
 
   context:
     loads: ["project-context.md"]
-    reads_from:
-      - "outputs/risk-analysis-agent/"
-      - "outputs/architecture-agent/"
+    reads_from: []
     writes_to:
       - "outputs/test-strategy-agent/"
 

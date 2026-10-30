@@ -119,7 +119,7 @@ Select the subset relevant to the project; every chosen metric needs a Target an
 - **Test execution pass rate** — % of planned tests passing on first execution per cycle
 - **Regression suite runtime** — wall-clock time for the full regression pass; informs CI
   feasibility and pyramid health (a slow suite usually means too much E2E, not enough unit)
-- **Requirement/risk coverage** — % of Critical/High risk items (from risk-analysis-agent)
+- **Requirement/risk coverage** — % of Critical/High risk items
   with at least one mapped test; target 100% for Critical
 - **Flaky test rate** — % of automated tests that fail intermittently without a code
   change; high rate erodes trust in the automation pyramid's System/E2E layer

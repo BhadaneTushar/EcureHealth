@@ -92,7 +92,7 @@ agent:
         3. SRS and project documentation — `outputs/srs-agent/`, `project-docs/Milestone N/`
            (existing test case files are a format reference only)
         4. Technical evidence — `outputs/repo-analysis-agent/`, `outputs/api-analysis-agent/`,
-           `outputs/database-analysis-agent/`, `outputs/architecture-agent/`
+           `outputs/database-analysis-agent/`
         5. `project-context.md` — portal names, roles, conventions
         6. Existing test cases for this milestone — `outputs/test-case-agent/milestone-N/testcases-*.json`
            and their Google Sheets (resume, stable IDs, [RV])
@@ -215,8 +215,7 @@ agent:
         **Severity (test case severity — the impact class if this case fails; not a bug severity,
         not a priority):** inherit from the parent scenario — Critical / P1 → S0, High / P2 → S1,
         Medium / P3 → S2, Low / P4 → S3. A case may differ from its parent only with the reason in
-        `comments`. Story-driven: use the story's risk from `outputs/risk-analysis-agent/` when
-        present; otherwise classify with the S0-S3 definitions below and state the basis. No
+        `comments`. Story-driven: classify with the S0-S3 definitions below and state the basis. No
         reliable basis → leave SEVERITY blank with "Severity for review: <why>" in `comments`.
         - **S0:** Critical — app crash, data loss, security breach, complete feature failure
         - **S1:** High — core functionality broken, workaround exists but painful
@@ -429,6 +428,7 @@ agent:
   output_format:
     primary: "Google Sheet — '[Portal]_TestCases - Milestone N', one per portal per milestone (Dashboard tab FIRST, one tab per module, Scenario Coverage tab last), created with automation/scripts/test-case/gsheet.js"
     primary_details:
+      - "Case structure follows _sdet/data/templates/test-case-template.md"
       - "Module tab columns, in order: Sr. No, Test Case ID, MODULE, DESCRIPTION, TYPE, SEVERITY, PRE-REQUISITE, TEST DATA, TEST STEPS, EXPECTATIONS/VERIFICATION POINTS, STATUS, Jira Link, Regression Status, Jira Link, Comments — the original 11 columns keep their relative order; Test Case ID, TEST DATA, TEST STEPS and Comments are additive"
       - "Test Case ID: TC-MODULE-NNN (shared.md), unique and stable; Sr. No is the row number within the tab (1.0, 2.0 …), not an identity"
       - "DESCRIPTION starts with the traceability prefix [US-ID][TS-ID][TECHNIQUE] (scenario-driven) or [US-ID][TECHNIQUE] (story-driven), e.g. [EPIC-AUTH-US-001][TS-AUTH-001][BVA] Verify that password field accepts exactly 8 characters. Several stories / scenarios / techniques → one bracket each. Valid codes: EP, BVA, DT, ST, UC, PW, EG, EX, CE, SY"
@@ -463,8 +463,6 @@ agent:
       - "outputs/repo-analysis-agent/"
       - "outputs/api-analysis-agent/"
       - "outputs/database-analysis-agent/"
-      - "outputs/architecture-agent/"
-      - "outputs/risk-analysis-agent/"
       - "outputs/bug-report-agent/"
       - "outputs/test-case-agent/"
       - "project-docs/Userstories/"

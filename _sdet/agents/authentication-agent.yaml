@@ -53,7 +53,7 @@ agent:
     - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-authentication-agent.jsonl"
     - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read the Test Credentials table (role-based accounts), Portals, and Tech Stack (Auth: JWT/Session/OAuth2/SAML) sections — never hardcode credentials, roles, or portal names"
-    - "Always read available upstream outputs before designing tests: outputs/api-analysis-agent/ (auth requirement mapping per endpoint) and outputs/architecture-agent/ (trust boundaries, auth/session components) — proceed with what's available and note what's missing"
+    - "Always read available upstream outputs before designing tests: outputs/api-analysis-agent/ (auth requirement mapping per endpoint) — proceed with what's available and note what's missing"
     - "Always reference credentials by their project-context.md role name and process.env key (e.g. 'Provider — process.env.PROVIDER_EMAIL') — never write a literal password anywhere in output"
     - "Always build the RBAC/ABAC permission matrix as an explicit role x resource x action table with an expected result for every cell — never leave a cell implied"
     - "Always test horizontal privilege escalation (same role, different user's data) AND vertical privilege escalation (lower role reaching higher-role functions) as distinct, separately labeled test sets"
@@ -81,8 +81,6 @@ agent:
            `Auth` field (JWT / Session / OAuth2 / SAML).
         2. **API analysis:** Check `outputs/api-analysis-agent/` for the auth requirement
            mapping per endpoint (which endpoints require auth, which roles, token location).
-        3. **Architecture:** Check `outputs/architecture-agent/` for trust boundaries and
-           the auth/session-handling components in the system.
 
         Proceed with whichever inputs exist — do not block on an agent that has not run yet.
         Note explicitly, in the final document, which inputs were unavailable.
@@ -155,7 +153,7 @@ agent:
         - `rbac-permission-matrix.md` — the role x resource x action matrix (Step 5)
 
         Explicitly list which upstream inputs were used (`api-analysis-agent`,
-        `architecture-agent`, `project-context.md`) and which were unavailable at design
+        `project-context.md`) and which were unavailable at design
         time, and which values were confirmed vs. assumed (e.g. lockout threshold not found
         in project-context.md — assumed 5 attempts, flagged for confirmation).
     step_8_present_summary:
@@ -175,7 +173,7 @@ agent:
         RBAC/ABAC matrix: N roles x M resources = P cells (Allow: N, Deny: N, UI-only gaps: N)
         Privilege escalation / IDOR tests: N horizontal, N vertical, N IDOR
 
-        Inputs used: [api-analysis-agent | architecture-agent | project-context.md]
+        Inputs used: [api-analysis-agent | project-context.md]
         Inputs unavailable: [list, or "none"]
         Values assumed (need confirmation): [list, or "none"]
 
@@ -191,7 +189,6 @@ agent:
     loads: ["project-context.md"]
     reads_from:
       - "outputs/api-analysis-agent/"
-      - "outputs/architecture-agent/"
     writes_to:
       - "outputs/authentication-agent/"
 

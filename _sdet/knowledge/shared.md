@@ -11,12 +11,13 @@
 ## Universal Rules (ALL agents MUST follow)
 
 ### Code & Framework Standards
-- **Language:** JavaScript (ES6+), CommonJS (`require`/`module.exports`) — NEVER use `import`/`export`
-- **Framework:** Playwright with Page Object Model (POM)
-- **Locator priority:** `data-testid` > `getByRole` > `getByText` > CSS selector (last resort)
-- **NEVER** hardcode credentials — always use `process.env` via `.env`
-- **NEVER** use `page.waitForTimeout()` — use Playwright auto-waiting, `waitForLoadState`, or `waitForResponse`
-- **NEVER** commit `.env` files — credentials must stay out of version control
+- Playwright conventions (language, POM, locator priority, waits, file naming, tags) live in **`automation/CLAUDE.md`** only. Agents that write or review automation code follow that file.
+- **NEVER** hardcode or commit credentials or `.env` files. Read them from `process.env`.
+
+### Token Budget
+- Load reference files, templates and workflow folders only at the step that needs them, not at activation.
+- Terminal replies stay short: result first, about 10 lines or fewer. Full detail goes to the output files; point to the file instead of repeating its content. Errors, failed tests and approval requests keep full detail.
+- Read large files by section (Grep first, then the needed line range). Guide: `docs/token-optimization.md`.
 
 ### Naming Conventions
 | Entity | Format | Example |
@@ -30,8 +31,6 @@
 | Acceptance Criterion IDs | AC-{User Story ID}.N | AC-EPIC-AUTH-US-001.2 |
 | Test Scenario IDs | TS-MODULE-NNN (legacy SC-) | TS-AUTH-002 |
 | Use Case IDs | UC-NNN | UC-001 |
-| Test spec files | feature-name.spec.js | login.spec.js |
-| Page object files | PageName.js | LoginPage.js |
 
 ### Traceability IDs (one definition — every agent that writes or reads story / AC / scenario / case IDs)
 - **User Story ID** — the project's format in `project-context.md` → Conventions (default `EPIC-<MODULE>-US-NNN`,
@@ -55,31 +54,9 @@
 - **Bug severity:** S0 Blocker · S1 Critical · S2 Major · S3 Minor. **Priority** is a separate axis: P1 Immediate · P2 High · P3 Medium · P4 Low (Jira "Priority" maps to P, never to S).
 - **Pass rate** = `passed / executed × 100`, where executed = passed + failed (+ flaky counted as passed-on-retry). Skipped tests are excluded from the denominator and reported separately as a skip rate.
 
-### Protected Files (DO NOT MODIFY)
-- `automation/playwright.config.js` — browser projects pre-configured
-- `automation/package.json` — dependencies pre-configured
-- `automation/explorer/` — site crawler is pre-built (entire directory)
-- `automation/config/qa-retest-config.json` — Gatekeeper config
-- `.env` files — never commit
-
-### Output Locations
-| Agent | Output Directory |
-|-------|-----------------|
-| MOM Agent | `outputs/mom-agent/` |
-| User Stories Agent | `outputs/user-stories-agent/` |
-| SRS Agent | `outputs/srs-agent/` |
-| Knowledge Search Agent | `outputs/knowledge-search-agent/` |
-| Acceptance Criteria Agent | `outputs/acceptance-criteria-agent/` |
-| Repo Analysis Agent | `outputs/repo-analysis-agent/` |
-| Test Scenario Agent | `outputs/test-scenario-agent/` |
-| Test Case Generator | `outputs/test-case-agent/` |
-| Automation Agent | `outputs/automation-agent/` |
-| API Test Agent | `outputs/api-test-agent/` |
-| Bug Reporter | `outputs/bug-report-agent/` |
-| Retest Agent | `outputs/retest-agent/` |
-| Scenario Runner | `outputs/scenario-runner-agent/` |
-| Demo Video Producer | `outputs/demo-videos/` |
-| Jira Bug Tracker | `outputs/jira-bug-tracker-agent/` |
+### Protected Files & Output Locations
+- Protected files: listed once in root `CLAUDE.md` → "Protected files".
+- Each agent writes to `outputs/<agent-id>/`. The exceptions are `demo-video-agent` → `outputs/demo-videos/` and Jira Bug Tracker → `outputs/jira-bug-tracker-agent/`. The authoritative path is each agent's `output_location` / governance `writes_to`.
 
 ### Google Chat (ALL agents) — no automatic messages
 Agents **never send Google Chat messages on their own** — not for approval waits, alerts, completion or
@@ -100,10 +77,7 @@ When an agent needs input from a previous phase, follow this priority:
 3. **Jira MCP** — if user provides a Jira ticket/epic number, fetch via Jira MCP tool
 
 ### Git Rules
-- **NEVER push to `main`** — main is frozen
-- **ALL work goes to the `Development` branch**
-- **NEVER auto-push after commits** — only push when the user explicitly asks to push
-- Use: `git push origin Development` (only when user requests)
+- See root `CLAUDE.md` → "Git" (Development only, push only when asked, never `main`).
 
 ## Governance Protocol (v4.1 — ALL agents MUST follow)
 
@@ -128,6 +102,15 @@ Evaluate and append ONE `decision` event covering:
 - **route** — which workflow route/menu item applies, in one line.
 
 Event shape: `{"ts":"<ISO8601>","agent":"<id>","event":"decision","detail":"memory: none apply; inputs: outputs/test-scenario-agent/ present; route: GT generate-tests"}`
+
+### Clarify & plan (before Step 1 of any multi-step workflow)
+
+1. If scope, target portal/module, audience, or output format is unclear, ask up to 3 focused questions.
+   Skip if the user's request or the inputs already answer them.
+2. Show a short plan (steps, inputs, files to create) and wait for the user's approval before executing.
+
+Exception: bug reports and Jira tickets start writing after minimal analysis (root `CLAUDE.md`), so no
+questions or plan step; the draft itself is reviewed before any Jira write.
 
 ### Memory (failures → lessons)
 

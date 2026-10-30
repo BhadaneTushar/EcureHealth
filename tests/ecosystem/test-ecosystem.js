@@ -45,8 +45,8 @@ const agents = registry.list();
 const ids = new Set(agents.map((a) => a.id));
 
 check(
-  'A1 registry discovers 67 agents (66 + orchestrator)',
-  agents.length === 67,
+  'A1 registry discovers 55 agents (54 + orchestrator)',
+  agents.length === 55,
   `got ${agents.length}`
 );
 const unreachable = agents.filter((a) => !a.yaml_exists || !a.wrapper_exists).map((a) => a.id);
@@ -92,7 +92,7 @@ const parsedReads = agents.filter(
 ).length;
 check(
   'A0 YAML list parser sees writes_to/reads_from (guards A5 and C11 against passing vacuously)',
-  parsedWrites >= 60 && parsedReads >= 30,
+  parsedWrites >= 50 && parsedReads >= 30,
   `writes_to in ${parsedWrites} agents, reads_from in ${parsedReads}`
 );
 const mirrorDrift = [];
@@ -469,7 +469,6 @@ const walk = (dir) => {
   '_sdet/agents',
   '_sdet/workflows',
   '_sdet/knowledge',
-  '.claude/commands',
   '.claude/skills',
 ].forEach(walk);
 const autoChat = [];
@@ -774,7 +773,7 @@ function copyDir(src, dst) {
 function fixture() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'eco-orch-'));
   fixtures.push(root);
-  for (const d of ['_sdet/agents', '_sdet/config', '_sdet/skills', '.claude/commands'])
+  for (const d of ['_sdet/agents', '_sdet/config', '_sdet/skills', '.claude/skills'])
     copyDir(path.join(REPO, d), path.join(root, d));
   return root;
 }

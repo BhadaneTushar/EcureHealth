@@ -70,6 +70,16 @@
 | User Story ID / Row | Current Status | Proposed Status | Reason | Evidence | Recommended Action |
 |---|---|---|---|---|---|
 
+### 3.8 INVEST Check
+<!-- One row per New and Modified story. ✅ = passes, ⚠️ = flag (give the reason in Flags & Proposed Fix).
+     A story that fails S lists its proposed split; the split stories also appear in §3.1 New. Not a sheet column. -->
+| User Story ID | I | N | V | E | S | T | Flags & Proposed Fix |
+|---|---|---|---|---|---|---|---|
+| [ID] | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+| [ID] | ⚠️ | ✅ | ✅ | ⚠️ | ⚠️ | ✅ | I: depends on [ID]. E: [unknown rule] → question §3.5 #[n]. S: bundles [workflow A] and [workflow B] → split into [ID-a] (by workflow step), [ID-b] |
+
+**Summary:** [N] stories checked — [N] pass all six · [N] flagged ([N] split proposed, [N] questions raised)
+
 ## 4. Gap Analysis
 
 | # | Type | Feature or Workflow | Finding | Evidence | Existing Story ID | Recommended Action |

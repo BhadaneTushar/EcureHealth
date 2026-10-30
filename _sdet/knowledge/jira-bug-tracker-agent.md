@@ -25,7 +25,6 @@ Exit codes: 0 ok · 1 usage/invalid input (incl. invalid project key) · 2 incom
 4. All fail → report the error and project key, STOP. No dashboard, no release-notes change.
 - Credentials are never printed, logged, or written to any output; error messages carry no tokens.
 - Governance Jira budget: `--max-pages` defaults to 10 (100 bugs/page). Ask the user before raising it.
-- `automation/api/jira-bug-tracker.js` is **legacy — do not use** (groups only To Do/In Progress, drops Open/Ready for Testing, writes to `outputs/jira-bug-tracker/`, uses the retired v2 Cloud search).
 
 ### JQL Query
 ```

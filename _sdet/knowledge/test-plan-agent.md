@@ -103,4 +103,4 @@ IEEE 829-style sections Charter populates, in order:
 
 ## Estimation Inputs
 
-Read effort, schedule drivers and estimation assumptions from `outputs/test-estimation-agent/` (the estimation agent's output) — do not re-derive them here. Where it shows higher historical defect density in a module, set tighter entry criteria on that module.
+Read effort, schedule drivers and estimation assumptions from project-context.md or user input — do not invent them. Where they show higher historical defect density in a module, set tighter entry criteria on that module.

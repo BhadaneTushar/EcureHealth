@@ -134,7 +134,7 @@ Question mix guideline per quiz (aim for 6-10 questions):
 1. **Identify scope** — a named learner or a team, and the track/skill areas in question.
 2. **Gather evidence** per competency-matrix cell, in priority order:
    - Self-assessment input from the learner (ask directly if not provided)
-   - Evidence from `outputs/test-summary-agent/` or `outputs/execution-report-agent/`
+   - Evidence from `outputs/test-summary-agent/`
      (e.g. recurring defect categories, low automation-coverage areas) if present
    - Evidence from `outputs/automation-agent/` (spec authorship patterns) if present
 3. **Score each relevant cell**: `Not Started | Foundation | Practitioner | Advanced |

@@ -107,6 +107,28 @@ Classify each requirement. These are coverage labels, **not** Status dropdown va
    - **Existing sheet:** `gsheet.js read` lists the missing fields per tab ("no column: ..."). Propose User Story ID as a new column A (`addColumn` with `before` set to the current first column) and the other two after the last column. Keep the sheet's existing columns, including Sr. No, Figma, or Design Comments, unless the user approves removing them.
    - Reuse an equivalent column that already exists (for example "Story ID"). Never duplicate one.
    - Fill the fields for every New and Modified story with the most specific reference available. Leave a field blank rather than fabricate it.
+7. **INVEST check.** Check every New and Modified story against INVEST before the approval gate. Retained stories are not re-checked unless the user asks; an obvious failure there may be noted as a hygiene finding.
+
+   | Letter | Pass when | Typical flag → fix |
+   |---|---|---|
+   | **I** Independent | It can be delivered without waiting on another story in scope | Name the dependency (story ID) in the INVEST table. Merge or re-slice only if the pair is unusable alone |
+   | **N** Negotiable | It states the capability and intent, with no UI layout, field list, or implementation detail | Move field and UI detail to the AC agent's input; reword at capability level |
+   | **V** Valuable | The "so that" names a real user or business benefit | Benefit missing or restates the capability → rewrite it from the evidence; if the evidence has none, mark `TBD` and ask |
+   | **E** Estimable | The scope is clear enough for the team to size it (estimates still stay blank, Step 5.4) | Unknown business rule, integration, or vendor → add a clarification question to §3.5 |
+   | **S** Small | One capability that fits in a sprint; no "and / or / manage" bundling several workflows | Propose a split (patterns below) |
+   | **T** Testable | The outcome is observable, so acceptance criteria can be written | Vague words ("easily", "quickly", "user-friendly", "seamless") → name the observable outcome |
+
+   **Splitting a story that fails Small** — each part must be a vertical slice that still delivers value on its own:
+   - by workflow step (search → book → reschedule)
+   - by role (Patient vs Staff doing the same capability differently)
+   - by business rule or variation (one rule per story when rules differ)
+   - happy path vs exception (e.g. the rejection or referral path as its own story)
+   - by operation (create / view / edit / cancel)
+   - by data or channel type (SMS vs email, card vs insurance)
+
+   Never split by technical layer (frontend / backend / API / database), and never below a capability a user would value. In the proposal the original story becomes Modified (narrowed) or Removed (fully replaced — separate approval), and each part is a New story with its own ID and the same Source Reference.
+
+   Record the result in the analysis INVEST table (§3.8) only — never as a sheet column. An INVEST flag never blocks the proposal; unresolved flags are listed for the user's decision.
 
 ## Step 6: Change Proposal and Approval Gate
 
@@ -114,6 +136,7 @@ Classify each requirement. These are coverage labels, **not** Status dropdown va
    - **Source summary:** sources analyzed, their types, and limitations or inaccessible sources
    - **Coverage summary:** counts per classification, with the basis for counting (no double-counting) and coverage by feature, workflow, screen, and role
    - **Proposed changes:** grouped as (1) New, (2) Modified, (3) Potential duplicates, (4) Removed, (5) Coverage gaps, (6) Conflicts and clarification questions, (7) Retained and covered
+   - **INVEST check:** one row per New and Modified story — ✅ or ⚠️ per letter, the flag reason, and the proposed fix or split (Step 5.7)
    - **Status change table:**
 
      | User Story ID / Row | Current Status | Proposed Status | Reason | Evidence | Recommended Action |

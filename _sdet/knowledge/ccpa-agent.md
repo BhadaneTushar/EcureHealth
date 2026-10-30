@@ -83,8 +83,8 @@ Absence of any of these is a finding, not an assumption of compliance.
 
 ## Data Inventory & Mapping Method
 
-Seed from `outputs/database-analysis-agent/` (schema/PII fields) and
-`outputs/architecture-agent/` (vendor integrations) when available, then confirm against source:
+Seed from `outputs/database-analysis-agent/` (schema/PII fields) when available, then
+confirm against source:
 
 | Column | What it captures |
 |--------|-------------------|

@@ -1,0 +1,312 @@
+[a0] Physician: Dr. Perez receives an invite, sets her password and signs in to the provider portal with two-factor authentication.
+   - Profile: name, NPI, DEA, licensed states
+   - Session times out after 4 hours
+   - Re-authentication is required later before approving a prescription
+   feat: Provider Portal › Provider Onboarding (Login, Forgot Password, Set Password); Dashboard › Secure Login
+   note: Conditions not yet live open a coming-soon page with a notify-me email (not in the feature list).
+[a1] Physician or administrator: Everything patients will see is set up as data, so it can change later without a release.
+   - Conditions and categories with descriptions and the medications shown on the website
+   - Flat price per visit type
+   - Questionnaire per condition (from the CIF Library), with preview
+   - Rules: hard stop, red flag, yellow flag, allergy and pregnancy mappings
+   - Async-restricted states and per-condition state blocks
+   - Message templates, rejection messages, pharmacy notes
+   feat: Provider Portal › Settings, Condition Catalog, Intake Form Builder, Rules Configuration, Eligibility Config, Payments › Price configuration
+   note: Conditions not yet live open a coming-soon page with a notify-me email (not in the feature list).
+[a2] Thinkitive: Third-party services are connected before launch, each under a BAA.
+   - Stripe (or equivalent) for card storage and charges
+   - e-Prescribing partner on Surescripts (DoseSpot or DrFirst, Ecura to approve)
+   - Twilio for SMS (10DLC registration)
+   - SendGrid for email
+   feat: Third-party Integrations: Credit card processor, E-prescriptions, Email, Messaging
+   note: Conditions not yet live open a coming-soon page with a notify-me email (not in the feature list).
+[w1] Patient: A patient with a minor urgent problem, or needing a short refill, arrives at ecurahealth.com. No login is needed for anything on the website.
+   - Tagline: Where Care Meets Clarity
+   - The word "cure" never appears
+   - No claims about services not yet offered
+   feat: Patient Portal › Website Flow
+   note: Conditions not yet live open a coming-soon page with a notify-me email (not in the feature list).
+[w2] Patient: The first screen states the flat price and that the patient pays only if approved, and explains the process: choose condition, short questionnaire, physician reviews, pay only if approved.
+   - Tagline: Where Care Meets Clarity
+   - The word "cure" never appears
+   - No claims about services not yet offered
+   feat: Website Flow › Pricing Clarity
+   note: Conditions not yet live open a coming-soon page with a notify-me email (not in the feature list).
+[w3] Patient: The patient finds their condition through a search box ("What brings you in today?"), category tiles that open subcategories, or a browse-all list.
+   - 7 categories: Women's Health; Men's Health; Skin, Hair & Nails; Mouth, Digestive & GI; Infections & Allergies; Travel & Prevention; Musculoskeletal & Joints
+   - About 51 conditions in total
+   - Categories come from the admin catalogue, not code
+   feat: Website Flow › Condition Discovery; Condition Selection › Condition Browse
+   note: Conditions not yet live open a coming-soon page with a notify-me email (not in the feature list).
+[w4] Patient: The condition page explains what the condition is and its typical symptoms, and lists the exact medications available and the price, before any account or payment.
+   - Example: a UTI page shows nitrofurantoin, TMP-SMX and fosfomycin
+   - This is the practice's main differentiator and must never move behind sign-up
+   feat: Website Flow › Medication Transparency; Condition Selection › Condition Information
+   note: A hard stop is a system decision. A red flag is different: the patient finishes and the physician decides.
+[w5] Patient: The patient clicks Start visit; the chosen condition is carried into the patient portal.
+   - Demographics: name, date of birth, address, email, phone
+   - Password reset by email
+   - The chosen condition carries into intake
+   feat: Website Flow › Visit Initiation
+   note: A hard stop is a system decision. A red flag is different: the patient finishes and the physician decides.
+[p1] Patient: A returning patient signs in; a new patient creates an account.
+   - Demographics: name, date of birth, address, email, phone
+   - Password reset by email
+   - The chosen condition carries into intake
+   feat: Patient Portal › Account Management (Login/Logout, Password Reset, Profile); Website Flow › Visit Initiation
+   note: A hard stop is a system decision. A red flag is different: the patient finishes and the physician decides.
+[p2] Patient: Intake step 1: the patient selects the state they are physically in right now.
+   - Stored on the visit as state at time of visit
+   - Drives the licensure check and the state statute in the pharmacy note
+   feat: Location & Pharmacy › Location Selection; Website Flow › Eligibility Gating
+   note: A hard stop is a system decision. A red flag is different: the patient finishes and the physician decides.
+[p3] System (automatic): The state is checked against the async-restricted list and any extra blocks for this condition.
+   - 15 restricted states: AK, AZ, AR, DE, IN, KS, KY, MN, MS, NM, NY, RI, TN, VT, WV
+   - No → hard stop; Yes → continue
+   feat: Eligibility Config › Per-condition state blocks
+   note: A hard stop is a system decision. A red flag is different: the patient finishes and the physician decides.
+[p4] Patient: Intake step 2: the patient confirms their age.
+   - Triggers: restricted state, under 18, categorical answers such as a male patient on the UTI form, or an absolute contraindication
+   - Recommends urgent care, emergency department, primary care or a specialist
+   - Printable one-page layout: Ecura identity, date, reason, recommended care, "no charge was made"
+   - Nothing generated, stored or emailed; no physician involvement
+   feat: Website Flow › Eligibility Gating
+   note: A hard stop is a system decision. A red flag is different: the patient finishes and the physician decides.
+[p5] System (automatic): Under 18 is a hard stop in every phase. No paediatric care.
+   - Triggers: restricted state, under 18, categorical answers such as a male patient on the UTI form, or an absolute contraindication
+   - Recommends urgent care, emergency department, primary care or a specialist
+   - Printable one-page layout: Ecura identity, date, reason, recommended care, "no charge was made"
+   - Nothing generated, stored or emailed; no physician involvement
+   feat: Website Flow › Eligibility Gating
+   note: A hard stop is a system decision. A red flag is different: the patient finishes and the physician decides.
+[hs] System (automatic): The questionnaire ends at the question that triggered it. The patient sees a referral page explaining in clinical terms why Ecura cannot help and what care to seek instead.
+   - Triggers: restricted state, under 18, categorical answers such as a male patient on the UTI form, or an absolute contraindication
+   - Recommends urgent care, emergency department, primary care or a specialist
+   - Printable one-page layout: Ecura identity, date, reason, recommended care, "no charge was made"
+   - Nothing generated, stored or emailed; no physician involvement
+   feat: Condition Selection › Red Flag Detection ("immediate alerts")
+   note: A hard stop is a system decision. A red flag is different: the patient finishes and the physician decides.
+[p6] Patient: The patient answers the condition-specific questionnaire, built from the CIF Library. Questions use checkboxes, single choice and sliders; free text is minimal and irrelevant questions are skipped.
+   - Sex at birth; pregnant, breastfeeding or trying to conceive
+   - Symptoms and how long
+   - Alarm symptoms (fever, back pain, vomiting…)
+   - Relevant history (diabetes, kidney disease, immune problems)
+   - Allergies and current medications (returning patients review what is on file)
+   feat: Condition Selection › Dynamic Questionnaire, Symptom Checklist, Symptom Duration, Medical History; Medication Management › Allergy Declaration, Current Medications
+   note: Aug 2026 call: Dr. Perez moved red-flag symptoms from mid-form stops to a referral at the end.
+[p7] System (automatic): Each answer is checked. A categorical or absolute answer ends the visit with a hard stop; everything else continues.
+   - Yes → hard stop (e.g. no matching symptoms, wrong sex for the condition)
+   - No → continue to medication choice
+   - Red-flag symptoms (e.g. fever and chills on UTI) no longer stop the form; they are flagged for the physician
+   feat: Rules Config › Hard stop criteria
+   note: Aug 2026 call: Dr. Perez moved red-flag symptoms from mid-form stops to a referral at the end.
+[tr] System (automatic): A silent rules engine evaluates every answer as the patient goes, using the rules configured for this condition.
+   - Red flag: case auto-marked ineligible, highlighted red, rejection message pre-filled; no charge
+   - Yellow flag: highlighted yellow with a clinician note; charge only if approved
+   - Medication narrowing: allergy, pregnancy or breastfeeding answers gray out unsafe options
+   - Several flags can apply; the highest severity sets the colour
+   feat: Rules Config › Red flag, Yellow flag, Allergy mapping
+   note: Dr. Perez asked for photo upload on the Aug 2026 call because she will treat rashes.
+[p8] Patient: The patient picks a medication from the curated list for the condition, or lets the physician choose.
+   - Each option shows dose, how to take it, side effects, when to seek care
+   - Unsafe options stay visible but grayed, with a short reason
+   - Add-ons where offered (e.g. Pyridium with a UTI antibiotic)
+   - Dose is the standard guideline, the same for every patient
+   feat: Medication Management › Medication Selection, Medication Information
+   note: Dr. Perez asked for photo upload on the Aug 2026 call because she will treat rashes.
+[p9] Patient: For conditions that need it (rashes, acne, melasma, eczema), the patient uploads clinical photos.
+   - Minimum 1080 px, blurry photos rejected
+   - JPEG or PNG up to 10 MB
+   feat: Not in the Patient Portal tab yet; Provider Portal has "View uploaded photos"
+   note: Dr. Perez asked for photo upload on the Aug 2026 call because she will treat rashes.
+[p10] Patient: On the first visit the patient uploads a government ID photo, kept on file for pharmacy verification. The physician checks it during review.
+   - Client accepts any reliable verification method; an ID card is not mandatory
+   feat: Identity Verification › ID Upload
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[p11] Patient: The patient chooses where the prescription goes.
+   - Search by pharmacy name or zip code from the eRx directory
+   - Nearby pharmacies or mail order
+   - Save as preferred for next time
+   - Can change it until the physician approves
+   feat: Location & Pharmacy › Pharmacy Search, Nearby Suggestions, Preferred Pharmacy Save, Pharmacy Change
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[p12] Patient: The patient accepts the telemedicine terms, confirms the information is accurate, and acknowledges the condition's limits.
+   - Example: "I understand that if my symptoms worsen… I will seek in-person care"
+   - Example: "Ecura does not manage complicated UTIs or kidney infections"
+   feat: Consent & Acknowledgments › Treatment Consent, Information Accuracy Confirmation
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[p13] Patient: The patient types card details. The card is saved with the payment processor and charged only if the physician approves.
+   - Card scanning is optional (client comment)
+   - Card numbers are never stored by Ecura (tokenised)
+   feat: Payment Processing › Payment Methods
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[p14] Patient: The patient reviews the answers and submits the visit.
+   - Answers stored exactly as given, never altered
+   - Questionnaire version recorded
+   - State at time of visit, visit type (acute or refill), status submitted
+   - Structured chronic-condition fields captured for future phases
+   feat: Condition Selection › Dynamic Questionnaire
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[s1] System (automatic): The submission becomes a visit record.
+   - Answers stored exactly as given, never altered
+   - Questionnaire version recorded
+   - State at time of visit, visit type (acute or refill), status submitted
+   - Structured chronic-condition fields captured for future phases
+   feat: Visit Management › Visit Status Tracking
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[p15] Patient: The patient sees that the visit is under review and the expected review time, plus education on the condition and the chosen medication.
+   - Confirmation by email and SMS (no PHI in SMS)
+   feat: Visit Management › Wait Time Display; Communication & Notifications
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[s2] System (automatic): The system prepares the case so the physician can approve in one click.
+   - Red or yellow flags attached; red cases get the matching rejection message pre-filled
+   - Pre-filled prescription: drug, dose, directions, quantity, refills, pharmacy
+   - Draft visit note generated from the answers
+   feat: Prescription Management › Pre-populated Prescriptions; Visit Actions › Auto-generated Notes; Rejection › Response library selection
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[s3] System (automatic): The patient's state is compared with the physician's licensed states, then the case is added to the queue.
+   - Mismatch shows a licensure alert before review
+   - Hard-stopped encounters never reach the queue
+   feat: Chart Review › Licensure eligibility; Patient Queue › Queue View
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[s4] System (automatic): Dr. Perez gets an email or text that a new patient is in the queue, since she will not sit at a computer.
+   - Message contains no patient details
+   feat: Dashboard › Queue Notifications; SendGrid, Twilio
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[v1] Physician: The queue lists pending cases, oldest first, with what she needs to prioritise.
+   - Wait time per case; visit type (acute or refill)
+   - Red and yellow highlighting
+   - Status: new, in review, awaiting action, closed
+   - Split by disposition; search any patient by name, DOB, email or phone
+   - Dashboard shows pending and completed counts
+   feat: Patient Queue › Queue View, Wait Time, Urgency indicators, Disposition segregation, Visit status, Patient Search; Dashboard › Key metrics
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[v2] Physician: A summary panel at the top of the case gives the key facts before the full intake.
+   - "Patient-reported condition", never "Diagnosis"
+   - "Treatment selected by patient", never "Recommendation"
+   - Resolved constraints shown as resolved; only open items flagged
+   - "Rules cannot assess" row: recurrence patterns, clinical gestalt
+   - Each line jumps to its source in the intake
+   feat: Not in the feature list yet
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[v3] Physician: She reviews everything the patient gave and the system flagged.
+   - Demographics, ID photo, current location
+   - Facesheet: allergies, medications, prior visits, messages
+   - Questionnaire answers formatted for quick reading
+   - Uploaded photos
+   - Drug interaction, allergy and contraindication alerts
+   feat: Patient Chart Review (all rows); Clinical Decision Support › Drug Interaction, Allergy Alerts, Contraindication Warnings
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[v4] Physician: She ticks the acknowledgment; only then do the decision buttons unlock. Ticking and resetting are both logged.
+   - "I have reviewed this patient's responses, allergies, medications, medical history, pregnancy status, state eligibility, and identity verification — and I confirm this visit is appropriate for asynchronous treatment."
+   - On pre-cleared cases items may be pre-checked, but she still reviews and signs
+   feat: Visit Actions › Attestation Checkbox
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[v5] Physician: Three outcomes, plus confirming a red-flag rejection.
+   - Treat: approve, editing first if needed
+   - Request clarification: structured question to the patient
+   - Refer for in-person care or release a red-flag rejection: $0
+   feat: Visit Actions › One-Click Approve, Edit and Approve, Decline with Reason, Refer to In-Person Care
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[cl] Patient: The patient is notified, logs in and answers the physician's structured question. The case returns to the queue.
+   - Same structured constraints as messaging; no free text
+   - Expires after 72 hours with no charge
+   feat: Messaging › Clarification & Auto-Response (expiry not in the feature list)
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[rf] Patient: The patient is told the visit was reviewed and not approved, and sees the referral page on the visit in their portal.
+   - Text from the Rejection Response Library, edited by the physician if needed
+   - Reason and recommended level of care
+   - States that no charge was made; printable
+   - Kept in referral history
+   feat: Rejection › Release to patient; Referral Workflow › Referral delivery, Referral history; Payments › Refund on decline or referral
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[v6] Physician: She approves the pre-filled order in one click, or first edits the dose or duration, or substitutes another drug because of an interaction or allergy.
+   - Re-authentication before prescribing
+   - Patient is told if the medication was changed
+   feat: Visit Actions › One-Click Approve, Edit and Approve; Prescription Management › Prescription Editing, Alternative Medication
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[s5] System (automatic): The prescription is transmitted to the patient's pharmacy over Surescripts.
+   - Pharmacy note: hard-coded per condition, 210 characters max
+   - Never drug, dose or quantity in the note (triggers a pharmacist callback)
+   - State telemedicine statute added by the patient's state
+   - Footer: asynchronous encounter, no phone clarifications, fax and platform contact
+   - States that Ecura does not do prior authorisations
+   feat: Prescription Management › e-Prescribing Integration; Third-party › E-prescriptions
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[x1] Pharmacist: The pharmacy receives the electronic prescription the same way as any other e-prescription.
+   - May substitute in class if out of stock, as the note allows
+   - Questions go by fax or the platform, not by phone
+   feat: Delivered through the eRx integration
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[s6] System (automatic): Transmission status is tracked: sent, pending, failed or acknowledged, with timestamps.
+   - One automatic retry on failure
+   - Yes → charge the card; No → physician resends or cancels
+   feat: Prescription Management › Transmission status
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[v7] Physician: A failed prescription is resent, or cancelled. The visit is not approved and the card not charged until transmission succeeds.
+   - Flat price for the visit type, from the condition catalogue
+   - Receipt created and shown in the portal
+   feat: Prescription Management › Resend or cancel prescription
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[s7] System (automatic): The saved card is charged only now, after approval and successful transmission.
+   - Flat price for the visit type, from the condition catalogue
+   - Receipt created and shown in the portal
+   feat: Payment Processing › Payment Confirmation; Payments › Visit payment status; Third-party › Credit card processor
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[x2] Pharmacist: The pharmacy fills the prescription; the patient is told to allow one to two hours.
+   - Later changes only as addenda
+   - AVS: condition-specific template, Letter size, generated on approval
+   - Includes care instructions and warning signs
+   feat: Outside the platform
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[s8] Physician and system: The note is digitally signed and locked, and the after-visit summary PDF is generated.
+   - Later changes only as addenda
+   - AVS: condition-specific template, Letter size, generated on approval
+   - Includes care instructions and warning signs
+   feat: Visit Actions › Digital Signature, Note amendment, Visit Summary Generation
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[s9] System (automatic): The patient is told by SMS and email: "Your request has been approved. Please allow the pharmacy 1–2 hours to fill."
+   - Fixed templates, no PHI in SMS
+   - At most 3 SMS per patient per 24 hours
+   feat: Communication & Notifications › SMS, Email, Prescription Status
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[p16] Patient: The portal is the patient's record of care.
+   - Visit history with condition, date, visit type and plain-language outcome
+   - AVS PDF to view or download; referral pages for referred visits
+   - Prescriptions: drug, dose, date, pharmacy; no refill button
+   - Payments with receipts; declined visits shown at $0
+   feat: Visit Management › Visit History, Visit Summary, After-Visit Instructions
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[p17] Patient: The patient cannot type a free message. They choose the visit, a topic and a sub-reason, with an optional detail of up to 300 characters.
+   - Topics such as prescription not received, side effect, not improving, change pharmacy, change medication, allergic reaction
+   feat: Structured Messaging › Scope-Controlled Contact
+   note: Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.
+[p18] System (automatic): Each topic and sub-reason maps to one of three routes.
+   - Serious → emergency screen
+   - Routine → automatic answer
+   - In between → physician inbox
+   feat: Messaging › Clarification & Auto-Response, Emergency & Unresolved Handling
+[em] System (automatic): Trouble breathing, chest pain, swelling or similar: the patient sees an emergency screen with a 911 action (988 for self-harm). Nothing goes to the physician.
+   - Example: prescription not yet received soon after sending
+   - Example: orange urine while taking Pyridium
+   - Dr. Perez audits at least 10% or 20 of these threads each month
+   feat: Messaging › Emergency & Unresolved Handling
+[ar] System (automatic): A pre-written answer is shown at once; the physician is notified and accountable; the thread locks.
+   - Example: prescription not yet received soon after sending
+   - Example: orange urine while taking Pyridium
+   - Dr. Perez audits at least 10% or 20 of these threads each month
+   feat: Messaging › Clarification & Auto-Response
+[ib] Physician: The message lands in her structured inbox with a tag; she replies from a template or edits one; the thread locks.
+   - Examples: rash, symptoms not improving, prescription still not received
+   - Template example: "Pharmacy has been changed. Expect medication in 1–2 hours."
+   - A pharmacy change means resending the prescription
+   feat: Messaging › Structured Inbox, Response Templates, Thread Locking
+[p19] Patient: The patient reads the answer in the portal after an SMS or email nudge. Locked threads offer only two options.
+   - Start a new visit
+   - "This did not answer my question" → reason list → escalates with an ESC- reference
+   feat: Communication & Notifications › In-App Messages
+[p20] Patient: Any new need, including a refill, is a new visit through the same journey.
+   - Same condition again: a shorter return questionnaire where configured
+   - Over the condition's visit limit: referral to in-person care, no charge
+   - Refills: blood pressure, cholesterol, thyroid; bridge supply only
+   feat: Website Flow › Visit Initiation (return engine and recurrence limits not in the feature list yet)

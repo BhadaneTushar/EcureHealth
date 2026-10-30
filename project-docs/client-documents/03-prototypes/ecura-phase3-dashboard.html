@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ecura Health — Phase 3 Chronic Care Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f0f2f8;
+  --card:#ffffff;
+  --ink:#0f172a;
+  --ink2:#1e293b;
+  --ink3:#334155;
+  --bdr:#e1e7f0;
+  --bdr2:#cbd5e8;
+  --mu:#64748b;
+  --mu2:#94a3b8;
+  --sl:#3b5998;
+  --sll:#eef1fa;
+  --slm:#7a94cc;
+  --sld:#2a4080;
+  --gn:#059669;
+  --gnl:#ecfdf5;
+  --gnb:#6ee7b7;
+  --am:#d97706;
+  --aml:#fffbeb;
+  --amb:#fcd34d;
+  --rd:#dc2626;
+  --rdl:#fef2f2;
+  --rdb:#fca5a5;
+  --pu:#7c3aed;
+  --pul:#f5f3ff;
+  --pub:#c4b5fd;
+  --tl:#0891b2;
+  --tll:#ecfeff;
+  --tlb:#67e8f9;
+}
+html{font-size:14px}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+
+/* ── TOPBAR ── */
+.topbar{height:54px;background:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 20px;flex-shrink:0;position:sticky;top:0;z-index:200;border-bottom:1px solid var(--ink2)}
+.tb-logo{font-family:'Fraunces',serif;font-size:17px;color:#fff;font-weight:400}
+.tb-logo em{color:var(--slm);font-style:italic}
+.tb-badge{background:var(--pu);color:#fff;font-size:9px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:8px;letter-spacing:.04em}
+.tb-right{display:flex;align-items:center;gap:14px}
+.tb-name{font-size:11px;color:#ffffff45}
+.tb-av{width:30px;height:30px;border-radius:50%;background:var(--sl);display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;font-family:'DM Mono',monospace;cursor:pointer}
+.tb-notif{position:relative;cursor:pointer}
+.tb-notif svg{stroke:#ffffff50;width:18px;height:18px}
+.tb-notif:hover svg{stroke:#fff}
+.tb-ndot{position:absolute;top:-2px;right:-2px;width:8px;height:8px;background:#ef4444;border-radius:50%;border:1.5px solid var(--ink)}
+
+/* ── LAYOUT ── */
+.app{display:flex;flex:1;overflow:hidden;height:calc(100vh - 54px)}
+.sidebar{width:200px;background:var(--ink2);flex-shrink:0;display:flex;flex-direction:column;border-right:1px solid #1e293b;overflow-y:auto}
+.sb-sec{padding:16px 10px 4px;font-size:9px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#ffffff22}
+.sb-i{display:flex;align-items:center;gap:8px;padding:9px 14px;margin:1px 6px;border-radius:7px;cursor:pointer;font-size:11px;color:#ffffff60;transition:all .14s}
+.sb-i:hover{background:#ffffff08;color:#fff}
+.sb-i.on{background:var(--sl);color:#fff;font-weight:600}
+.sb-i svg{width:13px;height:13px;flex-shrink:0;opacity:.7}
+.sb-i.on svg{opacity:1}
+.sb-badge{margin-left:auto;font-size:9px;font-weight:700;padding:1px 5px;border-radius:20px;min-width:16px;text-align:center;font-family:'DM Mono',monospace}
+.sb-badge.r{background:#ef4444;color:#fff}
+.sb-badge.a{background:var(--am);color:#fff}
+.sb-badge.pu{background:var(--pu);color:#fff}
+.sb-div{height:1px;background:#ffffff0a;margin:6px 12px}
+.sb-bot{margin-top:auto;padding:10px 6px}
+
+/* ── MAIN ── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.scr{display:none;flex:1;flex-direction:column;overflow:hidden}
+.scr.on{display:flex}
+
+/* ── SCREEN HEADER ── */
+.sh{background:var(--card);border-bottom:1px solid var(--bdr);padding:13px 22px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.sh h2{font-family:'Fraunces',serif;font-size:20px;font-weight:400;color:var(--ink);letter-spacing:-.3px}
+.sh p{font-size:11px;color:var(--mu);margin-top:2px}
+.sh-r{display:flex;gap:8px}
+
+/* ── BUTTONS ── */
+.btn{padding:7px 14px;font-size:11px;font-weight:500;border-radius:8px;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .14s;border:1px solid transparent;display:inline-flex;align-items:center;gap:5px}
+.bp{background:var(--sl);color:#fff;border-color:var(--sl)}.bp:hover{background:var(--sld)}
+.bg{background:transparent;color:var(--mu);border-color:var(--bdr)}.bg:hover{border-color:var(--bdr2);color:var(--ink)}
+.bsm{padding:4px 9px;font-size:10px;border-radius:6px}
+
+/* ── STATS STRIP ── */
+.stats{display:flex;gap:1px;background:var(--bdr);border-bottom:1px solid var(--bdr);flex-shrink:0}
+.st{flex:1;background:var(--card);padding:12px 16px}
+.stv{font-family:'Fraunces',serif;font-size:24px;font-weight:400;line-height:1;margin-bottom:2px}
+.stl{font-size:9px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em}
+.stv.g{color:var(--gn)}.stv.r{color:var(--rd)}.stv.a{color:var(--am)}.stv.pu{color:var(--pu)}.stv.s{color:var(--sl)}
+
+/* ── PANEL BODY ── */
+.body{flex:1;overflow-y:auto;padding:20px 24px}
+
+/* ── CONDITION TABS ── */
+.cond-tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.ct{padding:6px 14px;font-size:11px;font-weight:500;border-radius:20px;border:1.5px solid var(--bdr);background:var(--card);color:var(--mu);cursor:pointer;transition:all .14s;font-family:'Outfit',sans-serif}
+.ct:hover{border-color:var(--bdr2);color:var(--ink)}
+.ct.on{border-color:var(--sl);background:var(--sll);color:var(--sl);font-weight:600}
+
+/* ── PATIENT PANEL TABLE ── */
+.panel-table{width:100%;border-collapse:collapse;font-size:12px}
+.panel-table th{text-align:left;padding:9px 14px;background:var(--ink);color:#ffffff70;font-size:9px;text-transform:uppercase;letter-spacing:.1em;font-weight:500;position:sticky;top:0;z-index:10}
+.panel-table td{padding:0;border-bottom:1px solid var(--bdr)}
+.panel-table tr:hover td{background:#f8faff}
+.pt-row{display:flex;align-items:center;padding:11px 14px;gap:12px;cursor:pointer;width:100%}
+
+/* ── STATUS TRAFFIC LIGHT ── */
+.tl{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.tl.g{background:var(--gn);box-shadow:0 0 0 3px rgba(5,150,105,.15)}
+.tl.a{background:var(--am);box-shadow:0 0 0 3px rgba(217,119,6,.15);animation:pulse 2s infinite}
+.tl.r{background:var(--rd);box-shadow:0 0 0 3px rgba(220,38,38,.15);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+
+/* ── PATIENT AVATAR ── */
+.pav{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;font-family:'DM Mono',monospace}
+
+/* ── CONDITION PILL ── */
+.cpill{font-size:9px;font-weight:700;padding:2px 8px;border-radius:20px;display:inline-block;white-space:nowrap}
+.c-htn{background:#ffe4e6;color:#be123c}
+.c-lip{background:#fef3c7;color:#92400e}
+.c-thy{background:var(--tll);color:var(--tl)}
+.c-dm2{background:var(--gnl);color:var(--gn)}
+.c-anx{background:var(--pul);color:var(--pu)}
+
+/* ── MINI SPARKLINE BARS ── */
+.spark{display:flex;align-items:flex-end;gap:2px;height:22px}
+.sp-bar{width:5px;border-radius:2px 2px 0 0;background:var(--slm);transition:all .2s}
+.sp-bar.hi{background:var(--rd)}
+.sp-bar.ok{background:var(--gn)}
+
+/* ── ALERT CHIPS ── */
+.alert-chip{font-size:9px;font-weight:700;padding:2px 8px;border-radius:4px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.ac-r{background:var(--rdl);color:var(--rd)}
+.ac-a{background:var(--aml);color:var(--am)}
+.ac-g{background:var(--gnl);color:var(--gn)}
+.ac-pu{background:var(--pul);color:var(--pu)}
+
+/* ── PATIENT DETAIL SHEET ── */
+.detail-overlay{position:fixed;top:54px;right:0;bottom:0;width:520px;background:var(--card);border-left:1px solid var(--bdr);z-index:100;display:none;flex-direction:column;box-shadow:-8px 0 32px rgba(0,0,0,.1);animation:slideIn .22s ease}
+.detail-overlay.show{display:flex}
+@keyframes slideIn{from{transform:translateX(40px);opacity:0}to{transform:translateX(0);opacity:1}}
+.do-header{padding:16px 20px;border-bottom:1px solid var(--bdr);display:flex;align-items:flex-start;justify-content:space-between;flex-shrink:0}
+.do-close{width:28px;height:28px;border-radius:7px;background:var(--bg);border:1px solid var(--bdr);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--mu);font-family:inherit}
+.do-body{flex:1;overflow-y:auto;padding:18px 20px}
+.do-section{margin-bottom:18px}
+.do-sec-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--mu);margin-bottom:8px}
+
+/* ── METRICS CARD ── */
+.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+.metric-card{background:var(--bg);border-radius:10px;padding:12px 14px;border:1px solid var(--bdr)}
+.mc-val{font-family:'Fraunces',serif;font-size:22px;font-weight:400;color:var(--ink);line-height:1;margin-bottom:2px}
+.mc-label{font-size:9px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em}
+.mc-trend{font-size:10px;margin-top:4px}
+
+/* ── TIMELINE ── */
+.timeline{display:flex;flex-direction:column;gap:0}
+.tl-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--bdr)}
+.tl-item:last-child{border-bottom:none}
+.tl-dot-wrap{display:flex;flex-direction:column;align-items:center;flex-shrink:0;width:20px}
+.tl-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.tl-line{flex:1;width:1px;background:var(--bdr);margin-top:4px}
+.tl-content{}
+.tl-date{font-size:10px;color:var(--mu);font-family:'DM Mono',monospace;margin-bottom:2px}
+.tl-text{font-size:12px;color:var(--ink3)}
+.tl-sub{font-size:10px;color:var(--mu);margin-top:1px}
+
+/* ── READING CHART ── */
+.reading-chart{background:var(--bg);border-radius:10px;padding:14px;border:1px solid var(--bdr);margin-bottom:12px}
+.rc-title{font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.rc-bars{display:flex;align-items:flex-end;gap:6px;height:60px;margin-bottom:6px}
+.rc-bar{flex:1;border-radius:3px 3px 0 0;position:relative;cursor:pointer;transition:opacity .15s}
+.rc-bar:hover{opacity:.8}
+.rc-bar .rc-tip{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:9px;padding:2px 6px;border-radius:4px;white-space:nowrap;margin-bottom:4px;display:none}
+.rc-bar:hover .rc-tip{display:block}
+.rc-labels{display:flex;gap:6px;font-size:9px;color:var(--mu2);font-family:'DM Mono',monospace}
+.rc-labels span{flex:1;text-align:center}
+
+/* ── ACTION BUTTONS IN DETAIL ── */
+.action-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.act-btn{padding:9px 16px;font-size:11px;font-weight:600;border-radius:9px;cursor:pointer;font-family:'Outfit',sans-serif;border:2px solid transparent;transition:all .16s;display:flex;align-items:center;gap:5px}
+.act-approve{background:var(--gn);color:#fff;border-color:var(--gn)}.act-approve:hover{background:#047857}
+.act-flag{background:var(--aml);color:var(--am);border-color:var(--amb)}.act-flag:hover{background:var(--am);color:#fff}
+.act-refer{background:var(--rdl);color:var(--rd);border-color:var(--rdb)}.act-refer:hover{background:var(--rd);color:#fff}
+.act-msg{background:var(--sll);color:var(--sl);border-color:var(--slm)}.act-msg:hover{background:var(--sl);color:#fff}
+
+/* ── ANALYTICS SCREEN ── */
+.an-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.an-card{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:16px}
+.an-title{font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
+.bar-row{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.bar-l{font-size:11px;color:var(--ink3);width:130px;flex-shrink:0}
+.bar-t{flex:1;height:7px;background:var(--bdr);border-radius:3px;overflow:hidden}
+.bar-f{height:100%;border-radius:3px;background:var(--sl);transition:width .8s cubic-bezier(.4,0,.2,1)}
+.bar-f.g{background:var(--gn)}.bar-f.a{background:var(--am)}.bar-f.r{background:var(--rd)}.bar-f.pu{background:var(--pu)}
+.bar-v{font-size:10px;font-family:'DM Mono',monospace;color:var(--mu2);width:32px;text-align:right;flex-shrink:0}
+.ms-row{display:flex;gap:10px;padding-top:10px;border-top:1px solid var(--bdr);margin-top:10px}
+.ms{flex:1;text-align:center}
+.ms-v{font-family:'Fraunces',serif;font-size:20px;color:var(--ink);font-weight:400}
+.ms-l{font-size:9px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+
+/* ── OUTREACH SCREEN ── */
+.outreach-item{background:var(--card);border:1px solid var(--bdr);border-radius:11px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:flex-start;gap:14px}
+.oi-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.oi-body{flex:1}
+.oi-title{font-size:12px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.oi-sub{font-size:11px;color:var(--mu);line-height:1.5}
+.oi-actions{display:flex;gap:7px;margin-top:8px}
+
+/* ── LABS SCREEN ── */
+.lab-table{width:100%;border-collapse:collapse;font-size:12px}
+.lab-table th{text-align:left;padding:8px 14px;background:var(--ink);color:#ffffff70;font-size:9px;text-transform:uppercase;letter-spacing:.1em;font-weight:500}
+.lab-table td{padding:10px 14px;border-bottom:1px solid var(--bdr);color:var(--ink3);vertical-align:middle}
+.lab-table tr:hover td{background:#f8faff}
+.lab-val{font-family:'DM Mono',monospace;font-size:11px}
+.lab-status{font-size:9px;font-weight:700;padding:2px 8px;border-radius:4px}
+.ls-g{background:var(--gnl);color:var(--gn)}.ls-a{background:var(--aml);color:var(--am)}.ls-r{background:var(--rdl);color:var(--rd)}.ls-p{background:var(--pul);color:var(--pu)}
+
+/* ── DIVIDER ── */
+.div{height:1px;background:var(--bdr);margin:12px 0}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-thumb{background:var(--bdr2);border-radius:2px}
+::-webkit-scrollbar-track{background:transparent}
+
+@media(max-width:900px){.sidebar{display:none}.an-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div style="display:flex;align-items:center">
+    <button onclick="window.location.href='ecura-physician-dashboard.html'" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;padding:5px 12px;border-radius:6px;font-size:11px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:5px;font-family:inherit;transition:background .15s;" onmouseover="this.style.background='rgba(255,255,255,0.18)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6L8 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>&larr; Dashboard</button>
+      <div class="tb-logo">Ecura<em>Health</em></div>
+    <span class="tb-badge">Phase 3 — Chronic Care</span>
+  </div>
+  <div class="tb-right">
+    <div class="tb-notif"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2a6 6 0 016 6c0 3.5 1.5 5 1.5 5h-15S4 11.5 4 8a6 6 0 016-6zM8.5 16a1.5 1.5 0 003 0" stroke-width="1.4" stroke-linecap="round"/></svg><div class="tb-ndot"></div></div>
+    <div class="tb-name">Dr. [Your Name]</div>
+    <div class="tb-av">MD</div>
+  </div>
+</div>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sb-sec">Clinical</div>
+  <div class="sb-i on" onclick="showScr('panel',this)"><svg viewBox="0 0 16 16" fill="none"><rect x="1.5" y="1.5" width="13" height="13" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M4.5 5h7M4.5 8h5M4.5 11h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Patient Panel<span class="sb-badge a">3</span></div>
+  <div class="sb-i" onclick="showScr('labs',this)"><svg viewBox="0 0 16 16" fill="none"><path d="M6 1.5v5L3.5 11a2 2 0 001.8 3h5.4a2 2 0 001.8-3L10 6.5V1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 1.5h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Lab Tracking<span class="sb-badge r">2</span></div>
+  <div class="sb-i" onclick="showScr('outreach',this)"><svg viewBox="0 0 16 16" fill="none"><path d="M1.5 2.5h13v9a1 1 0 01-1 1h-11a1 1 0 01-1-1V2.5z" stroke="currentColor" stroke-width="1.3"/><path d="M1.5 2.5l6.5 5 6.5-5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Outreach Queue<span class="sb-badge pu">5</span></div>
+  <div class="sb-div"></div>
+  <div class="sb-sec">Insights</div>
+  <div class="sb-i" onclick="showScr('analytics',this)"><svg viewBox="0 0 16 16" fill="none"><path d="M2 12l4-4 3 3 5-6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Analytics</div>
+  <div class="sb-i" onclick="showScr('renewals',this)"><svg viewBox="0 0 16 16" fill="none"><path d="M13 8A5 5 0 113 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M13 5v3h-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Renewals<span class="sb-badge r">4</span></div>
+  <div class="sb-div"></div>
+  <div class="sb-bot">
+    <div class="sb-i" style="color:#ef444460;font-size:10px" onclick="alert('Signed out')"><svg viewBox="0 0 16 16" fill="none"><path d="M6 2H2.5A1 1 0 001.5 3v10a1 1 0 001 1H6M11 11l3-3-3-3M14 8H6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Sign out</div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ══ PATIENT PANEL ══ -->
+<div class="scr on" id="scr-panel">
+  <div class="sh">
+    <div><h2>Chronic Care Panel</h2><p>Sunday Apr 12, 2026 · 34 enrolled patients · 3 require attention today</p></div>
+    <div class="sh-r">
+      <button class="btn bg bsm">Export CSV</button>
+      <button class="btn bp bsm">+ Enroll patient</button>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="st"><div class="stv g">28</div><div class="stl">Stable</div></div>
+    <div class="st"><div class="stv a">3</div><div class="stl">Needs review</div></div>
+    <div class="st"><div class="stv r">3</div><div class="stl">Flagged</div></div>
+    <div class="st"><div class="stv pu">8</div><div class="stl">Labs overdue</div></div>
+    <div class="st"><div class="stv s">$8,420</div><div class="stl">Monthly MRR</div></div>
+    <div class="st"><div class="stv">$101k</div><div class="stl">Annual run rate</div></div>
+  </div>
+  <div class="body" style="padding:16px 22px">
+    <!-- Condition filter -->
+    <div class="cond-tabs">
+      <button class="ct on" onclick="filterCond(this,'all')">All conditions (34)</button>
+      <button class="ct" onclick="filterCond(this,'htn')">Hypertension (14)</button>
+      <button class="ct" onclick="filterCond(this,'lip')">Hyperlipidemia (11)</button>
+      <button class="ct" onclick="filterCond(this,'thy')">Hypothyroidism (9)</button>
+      <button class="ct" onclick="filterCond(this,'dm2')">Diabetes T2 (7)</button>
+      <button class="ct" onclick="filterCond(this,'anx')">Anxiety/Depression (5)</button>
+    </div>
+
+    <table class="panel-table">
+      <thead>
+        <tr>
+          <th style="width:24px"></th>
+          <th style="width:180px">Patient</th>
+          <th>Conditions</th>
+          <th>Last check-in</th>
+          <th>Key metric</th>
+          <th>Trend</th>
+          <th>Alert</th>
+          <th>Next refill</th>
+          <th>Plan</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="panelBody">
+
+        <!-- FLAGGED ROWS -->
+        <tr onclick="openDetail('james')"><td><div class="pt-row" style="padding:0;width:auto"><div class="tl r"></div></div></td><td><div class="pt-row" style="gap:10px"><div class="pav" style="background:#dc2626">JT</div><div><div style="font-size:12px;font-weight:600;color:var(--ink)">James Torres</div><div style="font-size:10px;color:var(--mu)">58M · Plan: Quarterly</div></div></div></td><td><div style="display:flex;gap:4px;padding:11px 0"><span class="cpill c-htn">HTN</span><span class="cpill c-dm2">DM2</span></div></td><td style="font-size:11px;color:var(--mu);font-family:'DM Mono',monospace">Apr 8, 2026</td><td><div style="font-size:12px;font-weight:600;color:var(--rd)">BP 162/98</div><div style="font-size:10px;color:var(--mu)">Self-reported</div></td><td><div class="spark"><div class="sp-bar ok" style="height:30%"></div><div class="sp-bar ok" style="height:45%"></div><div class="sp-bar ok" style="height:35%"></div><div class="sp-bar a" style="height:60%"></div><div class="sp-bar hi" style="height:85%"></div></div></td><td><span class="alert-chip ac-r">⚠ BP elevated</span></td><td style="font-size:11px;color:var(--mu);font-family:'DM Mono',monospace">Apr 20</td><td style="font-size:10px;color:var(--mu)">Quarterly / $149</td><td><button class="btn bp bsm" onclick="event.stopPropagation();openDetail('james')">Review</button></td></tr>
+
+        <tr onclick="openDetail('maria')"><td><div class="pt-row" style="padding:0;width:auto"><div class="tl r"></div></div></td><td><div class="pt-row" style="gap:10px"><div class="pav" style="background:#be123c">MR</div><div><div style="font-size:12px;font-weight:600;color:var(--ink)">Maria Rodriguez</div><div style="font-size:10px;color:var(--mu)">44F · Plan: Annual</div></div></div></td><td><div style="display:flex;gap:4px;padding:11px 0"><span class="cpill c-thy">THY</span><span class="cpill c-anx">ANX</span></div></td><td style="font-size:11px;color:var(--mu);font-family:'DM Mono',monospace">Mar 22, 2026</td><td><div style="font-size:12px;font-weight:600;color:var(--rd)">TSH 8.4</div><div style="font-size:10px;color:var(--mu)">Above goal (&gt;4.5)</div></td><td><div class="spark"><div class="sp-bar ok" style="height:40%"></div><div class="sp-bar ok" style="height:38%"></div><div class="sp-bar a" style="height:55%"></div><div class="sp-bar hi" style="height:80%"></div><div class="sp-bar hi" style="height:88%"></div></div></td><td><span class="alert-chip ac-r">⚠ TSH elevated</span><span class="alert-chip ac-a" style="margin-top:3px;display:inline-flex">Labs &gt;21 days</span></td><td style="font-size:11px;color:var(--mu);font-family:'DM Mono',monospace">Apr 18</td><td style="font-size:10px;color:var(--mu)">Annual / $349</td><td><button class="btn bp bsm" onclick="event.stopPropagation();openDetail('maria')">Review</button></td></tr>
+
+        <tr onclick="openDetail('david')"><td><div class="pt-row" style="padding:0;width:auto"><div class="tl r"></div></div></td><td><div class="pt-row" style="gap:10px"><div class="pav" style="background:#7c3aed">DL</div><div><div style="font-size:12px;font-weight:600;color:var(--ink)">David Lee</div><div style="font-size:10px;color:var(--mu)">51M · Plan: Quarterly</div></div></div></td><td><div style="display:flex;gap:4px;padding:11px 0"><span class="cpill c-anx">ANX</span></div></td><td style="font-size:11px;color:var(--rd);font-family:'DM Mono',monospace">Mar 1, 2026</td><td><div style="font-size:12px;font-weight:600;color:var(--rd)">GAD-7: 16</div><div style="font-size:10px;color:var(--mu)">Severe range</div></td><td><div class="spark"><div class="sp-bar ok" style="height:30%"></div><div class="sp-bar ok" style="height:28%"></div><div class="sp-bar a" style="height:50%"></div><div class="sp-bar hi" style="height:70%"></div><div class="sp-bar hi" style="height:90%"></div></div></td><td><span class="alert-chip ac-r">⚠ Score worsened</span><span class="alert-chip ac-pu" style="margin-top:3px;display:inline-flex">Silent 42 days</span></td><td style="font-size:11px;color:var(--rd);font-family:'DM Mono',monospace">Overdue</td><td style="font-size:10px;color:var(--mu)">Quarterly / $149</td><td><button class="btn bp bsm" onclick="event.stopPropagation();openDetail('david')">Review</button></td></tr>
+
+        <!-- NEEDS REVIEW -->
+        <tr onclick="openDetail('sarah')"><td><div class="pt-row" style="padding:0;width:auto"><div class="tl a"></div></div></td><td><div class="pt-row" style="gap:10px"><div class="pav" style="background:var(--am)">SM</div><div><div style="font-size:12px;font-weight:600;color:var(--ink)">Sarah Monroe</div><div style="font-size:10px;color:var(--mu)">33F · Plan: Annual</div></div></div></td><td><div style="display:flex;gap:4px;padding:11px 0"><span class="cpill c-htn">HTN</span></div></td><td style="font-size:11px;color:var(--mu);font-family:'DM Mono',monospace">Apr 10, 2026</td><td><div style="font-size:12px;font-weight:600;color:var(--am)">BP 138/87</div><div style="font-size:10px;color:var(--mu)">Borderline</div></td><td><div class="spark"><div class="sp-bar ok" style="height:35%"></div><div class="sp-bar ok" style="height:40%"></div><div class="sp-bar ok" style="height:38%"></div><div class="sp-bar a" style="height:55%"></div><div class="sp-bar a" style="height:58%"></div></div></td><td><span class="alert-chip ac-a">Labs 11 mo old</span></td><td style="font-size:11px;color:var(--mu);font-family:'DM Mono',monospace">May 1</td><td style="font-size:10px;color:var(--mu)">Annual / $299</td><td><button class="btn bg bsm" onclick="event.stopPropagation();openDetail('sarah')">View</button></td></tr>
+
+        <tr onclick="openDetail('linda')"><td><div class="pt-row" style="padding:0;width:auto"><div class="tl a"></div></div></td><td><div class="pt-row" style="gap:10px"><div class="pav" style="background:#0891b2">LK</div><div><div style="font-size:12px;font-weight:600;color:var(--ink)">Linda Kim</div><div style="font-size:10px;color:var(--mu)">52F · Plan: Quarterly</div></div></div></td><td><div style="display:flex;gap:4px;padding:11px 0"><span class="cpill c-lip">LIPID</span><span class="cpill c-thy">THY</span></div></td><td style="font-size:11px;color:var(--mu);font-family:'DM Mono',monospace">Apr 7, 2026</td><td><div style="font-size:12px;font-weight:600;color:var(--am)">LDL 118</div><div style="font-size:10px;color:var(--mu)">Above goal (&lt;100)</div></td><td><div class="spark"><div class="sp-bar ok" style="height:40%"></div><div class="sp-bar ok" style="height:42%"></div><div class="sp-bar ok" style="height:38%"></div><div class="sp-bar a" style="height:55%"></div><div class="sp-bar a" style="height:60%"></div></div></td><td><span class="alert-chip ac-a">LDL trending up</span></td><td style="font-size:11px;color:var(--mu);font-family:'DM Mono',monospace">Apr 25</td><td style="font-size:10px;color:var(--mu)">Quarterly / $199</td><td><button class="btn bg bsm" onclick="event.stopPropagation();openDetail('linda')">View</button></td></tr>
+
+        <tr onclick="openDetail('robert')"><td><div class="pt-row" style="padding:0;width:auto"><div class="tl a"></div></div></td><td><div class="pt-row" style="gap:10px"><div class="pav" style="background:#059669">RK</div><div><div style="font-size:12px;font-weight:600;color:var(--ink)">Robert Kim</div><div style="font-size:10px;color:var(--mu)">63M · Plan: Annual</div></div></div></td><td><div style="display:flex;gap:4px;padding:11px 0"><span class="cpill c-dm2">DM2</span><span class="cpill c-htn">HTN</span></div></td><td style="font-size:11px;color:var(--mu);font-family:'DM Mono',monospace">Apr 5, 2026</td><td><div style="font-size:12px;font-weight:600;color:var(--am)">HbA1c 7.8%</div><div style="font-size:10px;color:var(--mu)">Above goal (&lt;7.0)</div></td><td><div class="spark"><div class="sp-bar ok" style="height:38%"></div><div class="sp-bar ok" style="height:40%"></div><div class="sp-bar ok" style="height:42%"></div><div class="sp-bar a" style="height:58%"></div><div class="sp-bar a" style="height:62%"></div></div></td><td><span class="alert-chip ac-a">HbA1c rising</span></td><td style="font-size:11px;color:var(--mu);font-family:'DM Mono',monospace">May 10</td><td style="font-size:10px;color:var(--mu)">Annual / $349</td><td><button class="btn bg bsm" onclick="event.stopPropagation();openDetail('robert')">View</button></td></tr>
+
+        <!-- STABLE ROWS -->
+        <tr onclick="openDetail('diane')"><td><div class="pt-row" style="padding:0;width:auto"><div class="tl g"></div></div></td><td><div class="pt-row" style="gap:10px"><div class="pav" style="background:var(--sl)">DF</div><div><div style="font-size:12px;font-weight:600;color:var(--ink)">Diane Forsythe</div><div style="font-size:10px;color:var(--mu)">34F · Plan: Annual</div></div></div></td><td><div style="display:flex;gap:4px;padding:11px 0"><span class="cpill c-thy">THY</span></div></td><td style="font-size:11px;color:var(--mu);font-family:'DM Mono',monospace">Apr 11, 2026</td><td><div style="font-size:12px;font-weight:600;color:var(--gn)">TSH 1.8</div><div style="font-size:10px;color:var(--mu)">At goal (0.5–4.5)</div></td><td><div class="spark"><div class="sp-bar ok" style="height:42%"></div><div class="sp-bar ok" style="height:40%"></div><div class="sp-bar ok" style="height:38%"></div><div class="sp-bar ok" style="height:42%"></div><div class="sp-bar ok" style="height:40%"></div></div></td><td><span class="alert-chip ac-g">✓ Stable</span></td><td style="font-size:11px;color:var(--mu);font-family:'DM Mono',monospace">May 15</td><td style="font-size:10px;color:var(--mu)">Annual / $299</td><td><button class="btn bg bsm" onclick="event.stopPropagation();openDetail('diane')">View</button></td></tr>
+
+        <tr onclick="openDetail('michael')"><td><div class="pt-row" style="padding:0;width:auto"><div class="tl g"></div></div></td><td><div class="pt-row" style="gap:10px"><div class="pav" style="background:#475569">MR2</div><div><div style="font-size:12px;font-weight:600;color:var(--ink)">Michael Reed</div><div style="font-size:10px;color:var(--mu)">61M · Plan: Quarterly</div></div></div></td><td><div style="display:flex;gap:4px;padding:11px 0"><span class="cpill c-htn">HTN</span><span class="cpill c-lip">LIPID</span></div></td><td style="font-size:11px;color:var(--mu);font-family:'DM Mono',monospace">Apr 9, 2026</td><td><div style="font-size:12px;font-weight:600;color:var(--gn)">BP 124/78</div><div style="font-size:10px;color:var(--mu)">At goal</div></td><td><div class="spark"><div class="sp-bar ok" style="height:45%"></div><div class="sp-bar ok" style="height:42%"></div><div class="sp-bar ok" style="height:40%"></div><div class="sp-bar ok" style="height:43%"></div><div class="sp-bar ok" style="height:41%"></div></div></td><td><span class="alert-chip ac-g">✓ Stable</span></td><td style="font-size:11px;color:var(--mu);font-family:'DM Mono',monospace">Apr 28</td><td style="font-size:10px;color:var(--mu)">Quarterly / $199</td><td><button class="btn bg bsm" onclick="event.stopPropagation()">View</button></td></tr>
+
+        <tr><td><div class="tl g" style="margin:11px 14px"></div></td><td><div class="pt-row" style="gap:10px"><div class="pav" style="background:#0891b2">AP</div><div><div style="font-size:12px;font-weight:600;color:var(--ink)">Amy Patel</div><div style="font-size:10px;color:var(--mu)">29F · Plan: Annual</div></div></div></td><td><div style="display:flex;gap:4px;padding:11px 0"><span class="cpill c-anx">ANX</span></div></td><td style="font-size:11px;color:var(--mu);font-family:'DM Mono',monospace">Apr 10, 2026</td><td><div style="font-size:12px;font-weight:600;color:var(--gn)">PHQ-9: 4</div><div style="font-size:10px;color:var(--mu)">Minimal</div></td><td><div class="spark"><div class="sp-bar" style="height:50%;background:var(--am)"></div><div class="sp-bar ok" style="height:40%"></div><div class="sp-bar ok" style="height:35%"></div><div class="sp-bar ok" style="height:30%"></div><div class="sp-bar ok" style="height:25%"></div></div></td><td><span class="alert-chip ac-g">✓ Improving</span></td><td style="font-size:11px;color:var(--mu);font-family:'DM Mono',monospace">Jun 1</td><td style="font-size:10px;color:var(--mu)">Annual / $299</td><td><button class="btn bg bsm">View</button></td></tr>
+
+        <tr><td colspan="10" style="padding:10px 14px;text-align:center;font-size:11px;color:var(--mu)">Showing 9 of 34 patients · <span style="color:var(--sl);cursor:pointer">View all →</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ LAB TRACKING ══ -->
+<div class="scr" id="scr-labs">
+  <div class="sh"><div><h2>Lab Tracking</h2><p>Monitoring required labs across all chronic care patients</p></div><div class="sh-r"><button class="btn bg bsm">Send lab reminders</button><button class="btn bp bsm">Export overdue list</button></div></div>
+  <div class="stats"><div class="st"><div class="stv r">2</div><div class="stl">Critical overdue</div></div><div class="st"><div class="stv a">8</div><div class="stl">Labs overdue</div></div><div class="st"><div class="stv">14</div><div class="stl">Due this month</div></div><div class="st"><div class="stv g">22</div><div class="stl">Current</div></div></div>
+  <div class="body">
+    <table class="lab-table">
+      <thead><tr><th>Patient</th><th>Condition</th><th>Lab required</th><th>Last result</th><th>Last date</th><th>Status</th><th>Next due</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><div style="font-size:12px;font-weight:600;color:var(--ink)">Maria Rodriguez</div><div style="font-size:10px;color:var(--mu)">44F · Annual plan</div></td><td><span class="cpill c-thy">THY</span></td><td>TSH</td><td class="lab-val" style="color:var(--rd)">8.4 mIU/L ↑</td><td class="lab-val" style="color:var(--rd)">Mar 22, 2026</td><td><span class="lab-status ls-r">⚠ Elevated</span></td><td class="lab-val" style="color:var(--rd)">Overdue</td><td><button class="btn bp bsm">Send reminder</button></td></tr>
+        <tr><td><div style="font-size:12px;font-weight:600;color:var(--ink)">David Lee</div><div style="font-size:10px;color:var(--mu)">51M · Quarterly plan</div></td><td><span class="cpill c-anx">ANX</span></td><td>PHQ-9 / GAD-7</td><td class="lab-val" style="color:var(--rd)">GAD-7: 16</td><td class="lab-val" style="color:var(--rd)">Mar 1, 2026</td><td><span class="lab-status ls-r">⚠ Not submitted</span></td><td class="lab-val" style="color:var(--rd)">42 days ago</td><td><button class="btn bp bsm">Send reminder</button></td></tr>
+        <tr><td><div style="font-size:12px;font-weight:600;color:var(--ink)">James Torres</div><div style="font-size:10px;color:var(--mu)">58M · Quarterly plan</div></td><td><span class="cpill c-dm2">DM2</span></td><td>HbA1c</td><td class="lab-val" style="color:var(--am)">7.4%</td><td class="lab-val">Feb 14, 2026</td><td><span class="lab-status ls-a">Overdue</span></td><td class="lab-val" style="color:var(--am)">Apr 14 (past)</td><td><button class="btn bg bsm">Send reminder</button></td></tr>
+        <tr><td><div style="font-size:12px;font-weight:600;color:var(--ink)">Robert Kim</div><div style="font-size:10px;color:var(--mu)">63M · Annual plan</div></td><td><span class="cpill c-dm2">DM2</span></td><td>HbA1c + BMP</td><td class="lab-val" style="color:var(--am)">HbA1c 7.8%</td><td class="lab-val">Mar 5, 2026</td><td><span class="lab-status ls-a">Due soon</span></td><td class="lab-val" style="color:var(--am)">May 5</td><td><button class="btn bg bsm">Send reminder</button></td></tr>
+        <tr><td><div style="font-size:12px;font-weight:600;color:var(--ink)">Linda Kim</div><div style="font-size:10px;color:var(--mu)">52F · Quarterly plan</div></td><td><span class="cpill c-lip">LIPID</span></td><td>Lipid panel + CK</td><td class="lab-val">LDL 118</td><td class="lab-val">Jan 20, 2026</td><td><span class="lab-status ls-a">Due soon</span></td><td class="lab-val" style="color:var(--am)">Apr 20</td><td><button class="btn bg bsm">Send reminder</button></td></tr>
+        <tr><td><div style="font-size:12px;font-weight:600;color:var(--ink)">Sarah Monroe</div><div style="font-size:10px;color:var(--mu)">33F · Annual plan</div></td><td><span class="cpill c-htn">HTN</span></td><td>BMP (kidney function)</td><td class="lab-val" style="color:var(--gn)">Normal</td><td class="lab-val">Apr 2025</td><td><span class="lab-status ls-a">11 months old</span></td><td class="lab-val" style="color:var(--am)">May 1</td><td><button class="btn bg bsm">Send reminder</button></td></tr>
+        <tr><td><div style="font-size:12px;font-weight:600;color:var(--ink)">Diane Forsythe</div><div style="font-size:10px;color:var(--mu)">34F · Annual plan</div></td><td><span class="cpill c-thy">THY</span></td><td>TSH</td><td class="lab-val" style="color:var(--gn)">1.8 mIU/L</td><td class="lab-val" style="color:var(--gn)">Mar 28, 2026</td><td><span class="lab-status ls-g">✓ Current</span></td><td class="lab-val">Mar 2027</td><td></td></tr>
+        <tr><td><div style="font-size:12px;font-weight:600;color:var(--ink)">Michael Reed</div><div style="font-size:10px;color:var(--mu)">61M · Quarterly plan</div></td><td><span class="cpill c-htn">HTN</span> <span class="cpill c-lip">LIPID</span></td><td>BMP + Lipid panel</td><td class="lab-val" style="color:var(--gn)">All normal</td><td class="lab-val" style="color:var(--gn)">Feb 10, 2026</td><td><span class="lab-status ls-g">✓ Current</span></td><td class="lab-val">May 10</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ OUTREACH QUEUE ══ -->
+<div class="scr" id="scr-outreach">
+  <div class="sh"><div><h2>Outreach Queue</h2><p>Patients who need a proactive message from Ecura Health</p></div><div class="sh-r"><button class="btn bp bsm">Send all pending</button></div></div>
+  <div class="stats"><div class="st"><div class="stv r">2</div><div class="stl">Silent 30+ days</div></div><div class="st"><div class="stv a">3</div><div class="stl">Labs reminder</div></div><div class="st"><div class="stv pu">2</div><div class="stl">Refill due</div></div><div class="st"><div class="stv g">12</div><div class="stl">Sent this week</div></div></div>
+  <div class="body">
+    <div class="outreach-item">
+      <div class="oi-icon" style="background:var(--rdl)">🔇</div>
+      <div class="oi-body">
+        <div class="oi-title">David Lee — No check-in in 42 days</div>
+        <div class="oi-sub">Enrolled for anxiety/depression management. Last submitted GAD-7 score of 16 (severe). Has not responded to system check-in prompt sent 14 days ago. Refill is overdue.</div>
+        <div class="oi-actions">
+          <button class="btn bp bsm">Send urgent outreach</button>
+          <button class="btn bg bsm">Flag for referral</button>
+        </div>
+      </div>
+      <span class="alert-chip ac-r" style="flex-shrink:0">42 days silent</span>
+    </div>
+    <div class="outreach-item">
+      <div class="oi-icon" style="background:var(--rdl)">📊</div>
+      <div class="oi-body">
+        <div class="oi-title">Maria Rodriguez — TSH elevated, no follow-up submitted</div>
+        <div class="oi-sub">TSH 8.4 mIU/L on March 22 — above goal. Awaiting confirmation that patient has contacted her endocrinologist. No check-in submitted since lab result. Refill due in 6 days.</div>
+        <div class="oi-actions">
+          <button class="btn bp bsm">Send lab follow-up message</button>
+          <button class="btn bg bsm">Hold refill pending review</button>
+        </div>
+      </div>
+      <span class="alert-chip ac-r" style="flex-shrink:0">TSH 8.4</span>
+    </div>
+    <div class="outreach-item">
+      <div class="oi-icon" style="background:var(--aml)">🩺</div>
+      <div class="oi-body">
+        <div class="oi-title">James Torres — HbA1c lab overdue</div>
+        <div class="oi-sub">HbA1c last drawn February 2026. Per protocol, quarterly HbA1c is required for diabetic patients. Refill approved last cycle but next refill should be withheld until lab is received.</div>
+        <div class="oi-actions">
+          <button class="btn bp bsm">Send lab reminder SMS</button>
+          <button class="btn bg bsm">Send portal message</button>
+        </div>
+      </div>
+      <span class="alert-chip ac-a" style="flex-shrink:0">Labs overdue</span>
+    </div>
+    <div class="outreach-item">
+      <div class="oi-icon" style="background:var(--pul)">🔄</div>
+      <div class="oi-body">
+        <div class="oi-title">Linda Kim — Quarterly refill due in 13 days</div>
+        <div class="oi-sub">Atorvastatin 40mg and Levothyroxine 75mcg due April 25. LDL trending upward over last 3 check-ins. Consider requesting updated lipid panel before approving this refill cycle.</div>
+        <div class="oi-actions">
+          <button class="btn bp bsm">Send refill reminder</button>
+          <button class="btn bg bsm">Request lipid panel first</button>
+        </div>
+      </div>
+      <span class="alert-chip ac-pu" style="flex-shrink:0">Refill due Apr 25</span>
+    </div>
+    <div class="outreach-item">
+      <div class="oi-icon" style="background:var(--aml)">📋</div>
+      <div class="oi-body">
+        <div class="oi-title">Sarah Monroe — Annual BMP due next month</div>
+        <div class="oi-sub">On lisinopril for HTN. Basic metabolic panel last drawn April 2025. Annual kidney function check required before renewing lisinopril for another year. Send proactive lab reminder now.</div>
+        <div class="oi-actions">
+          <button class="btn bp bsm">Send proactive lab reminder</button>
+        </div>
+      </div>
+      <span class="alert-chip ac-a" style="flex-shrink:0">Labs due May 1</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ANALYTICS ══ -->
+<div class="scr" id="scr-analytics">
+  <div class="sh"><div><h2>Panel Analytics</h2><p>Phase 3 chronic care performance · April 2026</p></div><div class="sh-r"><button class="btn bp bsm">Export report</button></div></div>
+  <div class="stats"><div class="st"><div class="stv g">34</div><div class="stl">Enrolled</div></div><div class="st"><div class="stv g">82%</div><div class="stl">Controlled</div></div><div class="st"><div class="stv s">$8,420</div><div class="stl">Monthly MRR</div></div><div class="st"><div class="stv">94%</div><div class="stl">Renewal rate</div></div></div>
+  <div class="body">
+    <div class="an-grid">
+      <div class="an-card"><div class="an-title">Enrollment by condition</div>
+        <div class="bar-row"><div class="bar-l">Hypertension</div><div class="bar-t"><div class="bar-f" style="width:82%;background:#be123c"></div></div><div class="bar-v">14</div></div>
+        <div class="bar-row"><div class="bar-l">Hyperlipidemia</div><div class="bar-t"><div class="bar-f a" style="width:65%"></div></div><div class="bar-v">11</div></div>
+        <div class="bar-row"><div class="bar-l">Hypothyroidism</div><div class="bar-t"><div class="bar-f" style="width:53%;background:var(--tl)"></div></div><div class="bar-v">9</div></div>
+        <div class="bar-row"><div class="bar-l">Diabetes T2</div><div class="bar-t"><div class="bar-f g" style="width:41%"></div></div><div class="bar-v">7</div></div>
+        <div class="bar-row"><div class="bar-l">Anxiety / Depression</div><div class="bar-t"><div class="bar-f pu" style="width:29%"></div></div><div class="bar-v">5</div></div>
+      </div>
+      <div class="an-card"><div class="an-title">Plan mix — monthly revenue</div>
+        <div class="bar-row"><div class="bar-l">Annual ($299–349)</div><div class="bar-t"><div class="bar-f g" style="width:78%"></div></div><div class="bar-v">$5,820</div></div>
+        <div class="bar-row"><div class="bar-l">Quarterly ($99–199)</div><div class="bar-t"><div class="bar-f" style="width:34%"></div></div><div class="bar-v">$2,600</div></div>
+        <div class="ms-row">
+          <div class="ms"><div class="ms-v">$8,420</div><div class="ms-l">Total MRR</div></div>
+          <div class="ms"><div class="ms-v" style="color:var(--gn)">$101k</div><div class="ms-l">Annual run rate</div></div>
+          <div class="ms"><div class="ms-v">$248</div><div class="ms-l">Avg per patient/yr</div></div>
+        </div>
+      </div>
+      <div class="an-card"><div class="an-title">Clinical control rates</div>
+        <div class="bar-row"><div class="bar-l">HTN — BP &lt;130/80</div><div class="bar-t"><div class="bar-f g" style="width:79%"></div></div><div class="bar-v">79%</div></div>
+        <div class="bar-row"><div class="bar-l">Lipid — LDL at goal</div><div class="bar-t"><div class="bar-f g" style="width:73%"></div></div><div class="bar-v">73%</div></div>
+        <div class="bar-row"><div class="bar-l">Thyroid — TSH in range</div><div class="bar-t"><div class="bar-f g" style="width:89%"></div></div><div class="bar-v">89%</div></div>
+        <div class="bar-row"><div class="bar-l">DM2 — HbA1c &lt;7%</div><div class="bar-t"><div class="bar-f a" style="width:57%"></div></div><div class="bar-v">57%</div></div>
+        <div class="bar-row"><div class="bar-l">Anxiety — PHQ/GAD stable</div><div class="bar-t"><div class="bar-f g" style="width:80%"></div></div><div class="bar-v">80%</div></div>
+      </div>
+      <div class="an-card"><div class="an-title">Engagement & retention</div>
+        <div class="bar-row"><div class="bar-l">Check-in compliance</div><div class="bar-t"><div class="bar-f g" style="width:87%"></div></div><div class="bar-v">87%</div></div>
+        <div class="bar-row"><div class="bar-l">Lab submission rate</div><div class="bar-t"><div class="bar-f a" style="width:76%"></div></div><div class="bar-v">76%</div></div>
+        <div class="bar-row"><div class="bar-l">Subscription renewal rate</div><div class="bar-t"><div class="bar-f g" style="width:94%"></div></div><div class="bar-v">94%</div></div>
+        <div class="bar-row"><div class="bar-l">Avg physician min/patient/mo</div><div class="bar-t"><div class="bar-f" style="width:40%"></div></div><div class="bar-v">8 min</div></div>
+        <div class="ms-row">
+          <div class="ms"><div class="ms-v">8 min</div><div class="ms-l">Per patient/mo</div></div>
+          <div class="ms"><div class="ms-v" style="color:var(--gn)">$31/hr</div><div class="ms-l">Effective rate</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ RENEWALS ══ -->
+<div class="scr" id="scr-renewals">
+  <div class="sh"><div><h2>Subscription Renewals</h2><p>Upcoming and overdue subscription renewals</p></div></div>
+  <div class="stats"><div class="st"><div class="stv r">1</div><div class="stl">Overdue</div></div><div class="st"><div class="stv a">3</div><div class="stl">Due this week</div></div><div class="st"><div class="stv">8</div><div class="stl">Due this month</div></div><div class="st"><div class="stv g">$3,240</div><div class="stl">Renewal value this month</div></div></div>
+  <div class="body">
+    <table class="lab-table">
+      <thead><tr><th>Patient</th><th>Plan</th><th>Conditions</th><th>Renewal date</th><th>Annual value</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><div style="font-size:12px;font-weight:600">David Lee</div><div style="font-size:10px;color:var(--mu)">51M</div></td><td>Quarterly · $149</td><td><span class="cpill c-anx">ANX</span></td><td class="lab-val" style="color:var(--rd)">Apr 1, 2026</td><td class="lab-val">$596/yr</td><td><span class="lab-status ls-r">Overdue</span></td><td><button class="btn bp bsm">Contact patient</button></td></tr>
+        <tr><td><div style="font-size:12px;font-weight:600">James Torres</div><div style="font-size:10px;color:var(--mu)">58M</div></td><td>Quarterly · $199</td><td><span class="cpill c-htn">HTN</span> <span class="cpill c-dm2">DM2</span></td><td class="lab-val" style="color:var(--am)">Apr 20, 2026</td><td class="lab-val">$796/yr</td><td><span class="lab-status ls-a">Due in 8 days</span></td><td><button class="btn bg bsm">Review before renewing</button></td></tr>
+        <tr><td><div style="font-size:12px;font-weight:600">Maria Rodriguez</div><div style="font-size:10px;color:var(--mu)">44F</div></td><td>Annual · $349</td><td><span class="cpill c-thy">THY</span> <span class="cpill c-anx">ANX</span></td><td class="lab-val" style="color:var(--am)">Apr 18, 2026</td><td class="lab-val">$349/yr</td><td><span class="lab-status ls-a">Due in 6 days</span></td><td><button class="btn bg bsm">Hold — TSH elevated</button></td></tr>
+        <tr><td><div style="font-size:12px;font-weight:600">Linda Kim</div><div style="font-size:10px;color:var(--mu)">52F</div></td><td>Quarterly · $199</td><td><span class="cpill c-lip">LIPID</span> <span class="cpill c-thy">THY</span></td><td class="lab-val" style="color:var(--am)">Apr 25, 2026</td><td class="lab-val">$796/yr</td><td><span class="lab-status ls-a">Due in 13 days</span></td><td><button class="btn bg bsm">Auto-renew</button></td></tr>
+        <tr><td><div style="font-size:12px;font-weight:600">Diane Forsythe</div><div style="font-size:10px;color:var(--mu)">34F</div></td><td>Annual · $299</td><td><span class="cpill c-thy">THY</span></td><td class="lab-val">May 15, 2026</td><td class="lab-val">$299/yr</td><td><span class="lab-status ls-g">Upcoming</span></td><td><button class="btn bg bsm">Auto-renew</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /app -->
+
+<!-- ══ PATIENT DETAIL OVERLAY ══ -->
+<div class="detail-overlay" id="detailOverlay">
+  <div class="do-header">
+    <div>
+      <div style="font-family:'Fraunces',serif;font-size:18px;font-weight:400;color:var(--ink)" id="do-name">Patient Name</div>
+      <div style="font-size:11px;color:var(--mu);margin-top:2px" id="do-meta"></div>
+      <div style="margin-top:6px" id="do-tags"></div>
+    </div>
+    <button class="do-close" onclick="closeDetail()">&times;</button>
+  </div>
+  <div class="do-body" id="do-body"></div>
+</div>
+
+<script>
+// ── SCREEN NAV ────────────────────────────────────────────────────────────────
+function showScr(id, el) {
+  document.querySelectorAll('.scr').forEach(s => s.classList.remove('on'));
+  document.querySelectorAll('.sb-i').forEach(i => i.classList.remove('on'));
+  document.getElementById('scr-' + id).classList.add('on');
+  if (el) el.classList.add('on');
+}
+
+// ── CONDITION FILTER ──────────────────────────────────────────────────────────
+function filterCond(el) {
+  document.querySelectorAll('.ct').forEach(c => c.classList.remove('on'));
+  el.classList.add('on');
+}
+
+// ── PATIENT DETAIL DATA ───────────────────────────────────────────────────────
+const PATIENTS = {
+  james: {
+    name: 'James Torres', meta: '58M · New Haven, CT · Enrolled Jan 2026 · Quarterly plan ($199)',
+    tags: '<span class="cpill c-htn">HTN</span> <span class="cpill c-dm2">DM2</span> <span class="alert-chip ac-r" style="margin-left:6px">⚠ Flagged — review required</span>',
+    content: `
+      <div class="do-section">
+        <div class="do-sec-title">Current metrics</div>
+        <div class="metric-grid">
+          <div class="metric-card"><div class="mc-val" style="color:var(--rd)">162/98</div><div class="mc-label">Blood pressure</div><div class="mc-trend" style="color:var(--rd)">↑ Up from 148/90 last month</div></div>
+          <div class="metric-card"><div class="mc-val" style="color:var(--am)">7.4%</div><div class="mc-label">HbA1c (Feb 2026)</div><div class="mc-trend" style="color:var(--am)">↑ Up from 7.1% — labs overdue</div></div>
+          <div class="metric-card"><div class="mc-val">Lisinopril 20mg</div><div class="mc-label">HTN medication</div><div class="mc-trend" style="color:var(--mu)">Once daily · Adherent</div></div>
+          <div class="metric-card"><div class="mc-val">Metformin 1000mg</div><div class="mc-label">DM2 medication</div><div class="mc-trend" style="color:var(--mu)">Twice daily · Adherent</div></div>
+        </div>
+      </div>
+      <div class="do-section">
+        <div class="do-sec-title">BP trend — last 5 readings</div>
+        <div class="reading-chart">
+          <div class="rc-title">Systolic blood pressure (patient self-reported)</div>
+          <div class="rc-bars">
+            <div class="rc-bar" style="height:50%;background:var(--gn)"><div class="rc-tip">Mar 1: 138</div></div>
+            <div class="rc-bar" style="height:58%;background:var(--gn)"><div class="rc-tip">Mar 15: 142</div></div>
+            <div class="rc-bar" style="height:52%;background:var(--am)"><div class="rc-tip">Mar 28: 148</div></div>
+            <div class="rc-bar" style="height:72%;background:var(--am)"><div class="rc-tip">Apr 2: 155</div></div>
+            <div class="rc-bar" style="height:88%;background:var(--rd)"><div class="rc-tip">Apr 8: 162</div></div>
+          </div>
+          <div class="rc-labels"><span>Mar 1</span><span>Mar 15</span><span>Mar 28</span><span>Apr 2</span><span>Apr 8</span></div>
+        </div>
+      </div>
+      <div class="do-section">
+        <div class="do-sec-title">Check-in history</div>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-dot-wrap"><div class="tl-dot" style="background:var(--rd)"></div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-date">Apr 8, 2026</div><div class="tl-text">BP 162/98 — patient reports headache in mornings. No chest pain. Taking medication consistently.</div><div class="tl-sub">Self-reported check-in · <span style="color:var(--rd)">Flagged for review</span></div></div></div>
+          <div class="tl-item"><div class="tl-dot-wrap"><div class="tl-dot" style="background:var(--am)"></div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-date">Mar 28, 2026</div><div class="tl-text">BP 148/90. Increased sodium intake this week — admits to dietary indiscretion. No new symptoms.</div><div class="tl-sub">Self-reported check-in</div></div></div>
+          <div class="tl-item"><div class="tl-dot-wrap"><div class="tl-dot" style="background:var(--gn)"></div></div><div class="tl-content"><div class="tl-date">Mar 1, 2026</div><div class="tl-text">BP 138/84. HbA1c 7.4% — slightly above goal. Refill approved: Lisinopril 20mg + Metformin 1000mg.</div><div class="tl-sub">Quarterly check-in · Refill approved · $199 charged</div></div></div>
+        </div>
+      </div>
+      <div class="do-section">
+        <div class="do-sec-title">Physician actions</div>
+        <div class="action-row">
+          <button class="act-btn act-flag">⚠ Flag &amp; message patient</button>
+          <button class="act-btn act-refer">Refer — in-person today</button>
+          <button class="act-btn act-approve">Approve refill</button>
+          <button class="act-btn act-msg">Send portal message</button>
+        </div>
+        <div style="font-size:10px;color:var(--mu);margin-top:8px;line-height:1.6">⚠ Clinical note: BP 162/98 with morning headache requires in-person evaluation before refill approval. Consider referring to PCP or urgent care for BP workup. Do not auto-approve this refill cycle.</div>
+      </div>`
+  },
+  maria: {
+    name: 'Maria Rodriguez', meta: '44F · New Haven, CT · Enrolled Sep 2025 · Annual plan ($349)',
+    tags: '<span class="cpill c-thy">THY</span> <span class="cpill c-anx">ANX</span> <span class="alert-chip ac-r" style="margin-left:6px">⚠ TSH elevated</span>',
+    content: `
+      <div class="do-section">
+        <div class="do-sec-title">Current metrics</div>
+        <div class="metric-grid">
+          <div class="metric-card"><div class="mc-val" style="color:var(--rd)">8.4</div><div class="mc-label">TSH mIU/L (Mar 22)</div><div class="mc-trend" style="color:var(--rd)">↑ Goal: 0.5–4.5 mIU/L</div></div>
+          <div class="metric-card"><div class="mc-val" style="color:var(--am)">PHQ-9: 9</div><div class="mc-label">Depression screen</div><div class="mc-trend" style="color:var(--am)">Moderate — stable</div></div>
+          <div class="metric-card"><div class="mc-val">Levothyroxine 75mcg</div><div class="mc-label">Thyroid medication</div><div class="mc-trend" style="color:var(--mu)">Once daily, AM</div></div>
+          <div class="metric-card"><div class="mc-val">Sertraline 50mg</div><div class="mc-label">Anxiety/depression</div><div class="mc-trend" style="color:var(--mu)">Once daily · Stable</div></div>
+        </div>
+      </div>
+      <div class="do-section">
+        <div class="do-sec-title">TSH history</div>
+        <div class="reading-chart">
+          <div class="rc-title">TSH level over time (goal: 0.5–4.5 mIU/L)</div>
+          <div class="rc-bars">
+            <div class="rc-bar" style="height:28%;background:var(--gn)"><div class="rc-tip">Sep 2025: 2.1</div></div>
+            <div class="rc-bar" style="height:30%;background:var(--gn)"><div class="rc-tip">Nov 2025: 2.4</div></div>
+            <div class="rc-bar" style="height:38%;background:var(--gn)"><div class="rc-tip">Jan 2026: 3.1</div></div>
+            <div class="rc-bar" style="height:62%;background:var(--am)"><div class="rc-tip">Feb 2026: 5.2</div></div>
+            <div class="rc-bar" style="height:98%;background:var(--rd)"><div class="rc-tip">Mar 2026: 8.4 ⚠</div></div>
+          </div>
+          <div class="rc-labels"><span>Sep</span><span>Nov</span><span>Jan</span><span>Feb</span><span>Mar</span></div>
+        </div>
+      </div>
+      <div class="do-section">
+        <div class="do-sec-title">Physician actions</div>
+        <div class="action-row">
+          <button class="act-btn act-flag">Hold refill — TSH elevated</button>
+          <button class="act-btn act-refer">Refer to endocrinologist</button>
+          <button class="act-btn act-msg">Send portal message</button>
+        </div>
+        <div style="font-size:10px;color:var(--mu);margin-top:8px;line-height:1.6">Clinical note: TSH rising trend over 6 months, now significantly above goal. Dose adjustment likely needed — requires in-person or synchronous evaluation. Sertraline refill can be approved independently. Levothyroxine refill should be held pending endocrinology input.</div>
+      </div>`
+  },
+  david: {
+    name: 'David Lee', meta: '51M · New Haven, CT · Enrolled Jan 2026 · Quarterly plan ($149)',
+    tags: '<span class="cpill c-anx">ANX</span> <span class="alert-chip ac-r" style="margin-left:6px">⚠ 42 days silent</span>',
+    content: `
+      <div class="do-section">
+        <div class="do-sec-title">Current metrics</div>
+        <div class="metric-grid">
+          <div class="metric-card"><div class="mc-val" style="color:var(--rd)">GAD-7: 16</div><div class="mc-label">Anxiety score (Mar 1)</div><div class="mc-trend" style="color:var(--rd)">Severe range (≥15)</div></div>
+          <div class="metric-card"><div class="mc-val" style="color:var(--rd)">42 days</div><div class="mc-label">Since last check-in</div><div class="mc-trend" style="color:var(--rd)">No response to 2 outreach attempts</div></div>
+          <div class="metric-card"><div class="mc-val">Escitalopram 10mg</div><div class="mc-label">Medication</div><div class="mc-trend" style="color:var(--am)">Refill overdue · Last filled Mar 1</div></div>
+          <div class="metric-card"><div class="mc-val" style="color:var(--rd)">Overdue</div><div class="mc-label">Subscription renewal</div><div class="mc-trend" style="color:var(--rd)">Due Apr 1 — not renewed</div></div>
+        </div>
+      </div>
+      <div class="do-section">
+        <div class="do-sec-title">Score history</div>
+        <div class="reading-chart">
+          <div class="rc-title">GAD-7 anxiety score (goal: below 10)</div>
+          <div class="rc-bars">
+            <div class="rc-bar" style="height:28%;background:var(--gn)"><div class="rc-tip">Jan: GAD-7 = 7</div></div>
+            <div class="rc-bar" style="height:25%;background:var(--gn)"><div class="rc-tip">Feb 1: GAD-7 = 6</div></div>
+            <div class="rc-bar" style="height:42%;background:var(--am)"><div class="rc-tip">Feb 15: GAD-7 = 10</div></div>
+            <div class="rc-bar" style="height:65%;background:var(--am)"><div class="rc-tip">Feb 28: GAD-7 = 13</div></div>
+            <div class="rc-bar" style="height:90%;background:var(--rd)"><div class="rc-tip">Mar 1: GAD-7 = 16 ⚠</div></div>
+          </div>
+          <div class="rc-labels"><span>Jan</span><span>Feb 1</span><span>Feb 15</span><span>Feb 28</span><span>Mar 1</span></div>
+        </div>
+      </div>
+      <div class="do-section">
+        <div class="do-sec-title">Physician actions</div>
+        <div class="action-row">
+          <button class="act-btn act-flag">Send urgent outreach</button>
+          <button class="act-btn act-refer">Refer — mental health eval</button>
+          <button class="act-btn act-msg">Portal message</button>
+        </div>
+        <div style="font-size:10px;color:var(--mu);margin-top:8px;line-height:1.6">⚠ Clinical note: GAD-7 of 16 is in the severe range. Patient has been silent for 42 days with a worsening score trend. This requires outreach before any refill can be issued. If patient does not respond within 48 hours, consider referring to mental health provider and flagging for safety follow-up.</div>
+      </div>`
+  },
+  sarah: {
+    name: 'Sarah Monroe', meta: '33F · New Haven, CT · Enrolled Mar 2026 · Annual plan ($299)',
+    tags: '<span class="cpill c-htn">HTN</span> <span class="alert-chip ac-a" style="margin-left:6px">Labs 11 months old</span>',
+    content: `
+      <div class="do-section">
+        <div class="do-sec-title">Current metrics</div>
+        <div class="metric-grid">
+          <div class="metric-card"><div class="mc-val" style="color:var(--am)">138/87</div><div class="mc-label">Blood pressure</div><div class="mc-trend" style="color:var(--am)">Borderline — goal &lt;130/80</div></div>
+          <div class="metric-card"><div class="mc-val">Lisinopril 10mg</div><div class="mc-label">Medication</div><div class="mc-trend" style="color:var(--gn)">Once daily · Good adherence</div></div>
+          <div class="metric-card"><div class="mc-val" style="color:var(--am)">Apr 2025</div><div class="mc-label">Last BMP</div><div class="mc-trend" style="color:var(--am)">11 months ago — due soon</div></div>
+          <div class="metric-card"><div class="mc-val">May 1, 2026</div><div class="mc-label">Next refill due</div><div class="mc-trend" style="color:var(--gn)">19 days · On track</div></div>
+        </div>
+      </div>
+      <div class="do-section">
+        <div class="do-sec-title">Physician actions</div>
+        <div class="action-row">
+          <button class="act-btn act-approve">Approve next refill</button>
+          <button class="act-btn act-msg">Request BMP labs</button>
+        </div>
+        <div style="font-size:10px;color:var(--mu);margin-top:8px;line-height:1.6">BMP approaching 12-month window. Recommend sending proactive lab reminder now. Approve current refill cycle but flag that next refill in August should require BMP result before approval.</div>
+      </div>`
+  },
+  diane: {
+    name: 'Diane Forsythe', meta: '34F · New Haven, CT · Enrolled Sep 2025 · Annual plan ($299)',
+    tags: '<span class="cpill c-thy">THY</span> <span class="alert-chip ac-g" style="margin-left:6px">✓ Stable</span>',
+    content: `
+      <div class="do-section">
+        <div class="do-sec-title">Current metrics</div>
+        <div class="metric-grid">
+          <div class="metric-card"><div class="mc-val" style="color:var(--gn)">1.8</div><div class="mc-label">TSH mIU/L (Mar 28)</div><div class="mc-trend" style="color:var(--gn)">✓ Within goal (0.5–4.5)</div></div>
+          <div class="metric-card"><div class="mc-val">Levothyroxine 88mcg</div><div class="mc-label">Medication</div><div class="mc-trend" style="color:var(--gn)">Stable dose · Good adherence</div></div>
+          <div class="metric-card"><div class="mc-val">Apr 11, 2026</div><div class="mc-label">Last check-in</div><div class="mc-trend" style="color:var(--gn)">Today · All symptoms stable</div></div>
+          <div class="metric-card"><div class="mc-val">May 15, 2026</div><div class="mc-label">Next refill due</div><div class="mc-trend" style="color:var(--gn)">33 days · Auto-approve eligible</div></div>
+        </div>
+      </div>
+      <div class="do-section">
+        <div class="do-sec-title">Physician actions</div>
+        <div class="action-row">
+          <button class="act-btn act-approve">Auto-approve next refill</button>
+          <button class="act-btn act-msg">Send check-in message</button>
+        </div>
+        <div style="font-size:10px;color:var(--mu);margin-top:8px;line-height:1.6">Patient is stable and well-controlled. TSH at goal, no symptoms, excellent adherence. Next refill eligible for auto-approval on May 15. Annual renewal due May 15 — patient has not yet renewed.</div>
+      </div>`
+  },
+  linda: {name:'Linda Kim',meta:'52F · New Haven, CT · Enrolled Oct 2025 · Quarterly plan ($199)',tags:'<span class="cpill c-lip">LIPID</span> <span class="cpill c-thy">THY</span> <span class="alert-chip ac-a" style="margin-left:6px">LDL trending up</span>',content:'<div class="do-section"><div class="do-sec-title">Current metrics</div><div class="metric-grid"><div class="metric-card"><div class="mc-val" style="color:var(--am)">118</div><div class="mc-label">LDL mg/dL</div><div class="mc-trend" style="color:var(--am)">↑ Goal &lt;100 — trending up</div></div><div class="metric-card"><div class="mc-val" style="color:var(--gn)">2.1</div><div class="mc-label">TSH mIU/L</div><div class="mc-trend" style="color:var(--gn)">✓ Within goal</div></div><div class="metric-card"><div class="mc-val">Atorvastatin 40mg</div><div class="mc-label">Lipid medication</div><div class="mc-trend" style="color:var(--mu)">Once daily evening</div></div><div class="metric-card"><div class="mc-val">Levothyroxine 75mcg</div><div class="mc-label">Thyroid medication</div><div class="mc-trend" style="color:var(--gn)">Stable</div></div></div></div><div class="do-section"><div class="do-sec-title">Physician actions</div><div class="action-row"><button class="act-btn act-flag">Request lipid panel before refill</button><button class="act-btn act-approve">Approve thyroid refill now</button></div></div>'},
+  robert: {name:'Robert Kim',meta:'63M · New Haven, CT · Enrolled Dec 2025 · Annual plan ($349)',tags:'<span class="cpill c-dm2">DM2</span> <span class="cpill c-htn">HTN</span> <span class="alert-chip ac-a" style="margin-left:6px">HbA1c rising</span>',content:'<div class="do-section"><div class="do-sec-title">Current metrics</div><div class="metric-grid"><div class="metric-card"><div class="mc-val" style="color:var(--am)">7.8%</div><div class="mc-label">HbA1c (Mar 5)</div><div class="mc-trend" style="color:var(--am)">↑ Goal &lt;7.0%</div></div><div class="metric-card"><div class="mc-val" style="color:var(--gn)">126/78</div><div class="mc-label">Blood pressure</div><div class="mc-trend" style="color:var(--gn)">✓ At goal</div></div><div class="metric-card"><div class="mc-val">Metformin 1000mg</div><div class="mc-label">DM2 medication</div><div class="mc-trend" style="color:var(--mu)">BID · Good adherence</div></div><div class="metric-card"><div class="mc-val">Amlodipine 5mg</div><div class="mc-label">HTN medication</div><div class="mc-trend" style="color:var(--gn)">Stable · At goal</div></div></div></div><div class="do-section"><div class="do-sec-title">Physician actions</div><div class="action-row"><button class="act-btn act-flag">Flag — HbA1c review</button><button class="act-btn act-approve">Approve HTN refill</button><button class="act-btn act-msg">Message re: diet/lifestyle</button></div></div>'},
+  michael: {name:'Michael Reed',meta:'61M · New Haven, CT · Enrolled Nov 2025 · Quarterly plan ($199)',tags:'<span class="cpill c-htn">HTN</span> <span class="cpill c-lip">LIPID</span> <span class="alert-chip ac-g" style="margin-left:6px">✓ Stable</span>',content:'<div class="do-section"><div class="do-sec-title">Current metrics</div><div class="metric-grid"><div class="metric-card"><div class="mc-val" style="color:var(--gn)">124/78</div><div class="mc-label">Blood pressure</div><div class="mc-trend" style="color:var(--gn)">✓ At goal</div></div><div class="metric-card"><div class="mc-val" style="color:var(--gn)">88</div><div class="mc-label">LDL mg/dL</div><div class="mc-trend" style="color:var(--gn)">✓ At goal (&lt;100)</div></div></div></div><div class="do-section"><div class="do-sec-title">Physician actions</div><div class="action-row"><button class="act-btn act-approve">Auto-approve refill</button></div></div>'}
+};
+
+function openDetail(id) {
+  const p = PATIENTS[id];
+  if (!p) return;
+  document.getElementById('do-name').textContent = p.name;
+  document.getElementById('do-meta').textContent = p.meta;
+  document.getElementById('do-tags').innerHTML = p.tags;
+  document.getElementById('do-body').innerHTML = p.content;
+  document.getElementById('detailOverlay').classList.add('show');
+}
+
+function closeDetail() {
+  document.getElementById('detailOverlay').classList.remove('show');
+}
+
+// Close on Escape
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeDetail(); });
+</script>
+</body>
+</html>

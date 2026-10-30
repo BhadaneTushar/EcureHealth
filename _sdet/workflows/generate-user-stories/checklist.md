@@ -22,6 +22,9 @@
 - [ ] No acceptance criteria, Given/When/Then, or test cases generated
 - [ ] New stories are not duplicates of capabilities already covered
 - [ ] Estimates and priority not invented for New stories
+- [ ] INVEST check run on every New and Modified story; each ⚠️ has a reason and a proposed fix
+- [ ] Every story failing Small has a proposed split into vertical slices (not by frontend / backend / API / DB layer); split parts listed as New with their own IDs
+- [ ] INVEST results recorded in the analysis (§3.8) only — no INVEST column added to the sheet
 - [ ] Existing IDs, Sr. No., and history preserved; ID format or new columns proposed and approved before use
 - [ ] User Story ID is the first column; Source Reference and Notes or Change Rationale exist (or the missing ones were proposed)
 - [ ] ID, Source Reference, and Notes filled for every New and Modified story where evidence exists; nothing fabricated
@@ -39,7 +42,7 @@
 - [ ] No unauthorized deletion, renumbering, or overwrite
 
 ### Output
-- [ ] user-stories-analysis.md saved with source summary, coverage summary, proposed changes, gap analysis, traceability matrix, and update summary
+- [ ] user-stories-analysis.md saved with source summary, coverage summary, proposed changes, INVEST check, gap analysis, traceability matrix, and update summary
 - [ ] changes.json contains only approved changes
 - [ ] user-stories.md generated with `gsheet.js md` in the same format as the sheet; analysis story tables use the sheet columns
 - [ ] Acceptance Criteria Agent suggested as the next step (not triggered automatically)

@@ -96,9 +96,8 @@ of the two is incomplete and should be flagged, not silently assumed.
    non-blocking CI lane. It still runs and still reports, but it does not gate merge or
    deploy. Never achieve "quarantine" by silently adding retries until green on the
    blocking gate — that hides the signal instead of isolating it.
-3. **Visibility** — quarantined tests appear in a distinct report section
-   (execution-report-agent / qa-dashboard-agent consume this) so quarantine size is
-   visible, not buried.
+3. **Visibility** — quarantined tests appear in a distinct report section so
+   quarantine size is visible, not buried.
 4. **Expiry/review cadence** — quarantine entries are reviewed on a stated cadence (e.g.
    every sprint). A test quarantined longer than the stated threshold (e.g. 14 days)
    without a fix escalates to the named owner.

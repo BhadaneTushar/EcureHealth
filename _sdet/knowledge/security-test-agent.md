@@ -56,7 +56,7 @@
 | **D**enial of Service | Availability | Missing rate limits, unbounded resource-intensive endpoints (search, export, file upload) | Rate limiting, pagination limits, resource quotas |
 | **E**levation of Privilege | Authorization | Horizontal (IDOR) and vertical (role escalation) access-control bypass, insecure deserialization enabling code execution | Server-side role checks on every request, safe deserialization, least privilege by default |
 
-**Use:** walk every trust boundary and integration point (from `outputs/architecture-agent/`)
+**Use:** walk every trust boundary and integration point (from project-context.md or user input)
 against all six categories — a boundary with no STRIDE entry is an unreviewed boundary, not
 a safe one.
 

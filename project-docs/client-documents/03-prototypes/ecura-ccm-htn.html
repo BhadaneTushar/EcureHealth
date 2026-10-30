@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hypertension Chronic Care — Ecura Health</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,300&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f4f6fa;--white:#fff;
+  --sl:#3b5998;--sl-l:#eef1fa;--sl-m:#8fa3d0;--sl-d:#2a4080;
+  --pu:#7c3aed;--pu-l:#f5f3ff;--pu-m:#c4b5fd;--pu-d:#6d28d9;
+  --tx:#111827;--tm:#374151;--tlx:#6b7280;
+  --bd:#d1d9e6;--bdl:#e8ecf4;
+  --gn:#15803d;--gnl:#f0fdf4;--gnb:#86efac;
+  --am:#b45309;--aml:#fffbeb;--amb:#fcd34d;
+  --rd:#dc2626;--rdl:#fef2f2;--rdb:#fca5a5;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh}
+
+/* NAV */
+nav{background:var(--white);border-bottom:1px solid var(--bd);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:50}
+.logo{font-family:'Fraunces',serif;font-size:19px;color:var(--tx);text-decoration:none}
+.logo em{color:var(--sl);font-style:italic}
+.nav-tag{font-size:11px;background:var(--pu-l);border:1px solid var(--pu-m);border-radius:20px;padding:3px 11px;color:var(--pu-d);font-weight:600}
+
+/* PROGRESS */
+#progWrap{background:var(--white);border-bottom:1px solid var(--bd);padding:10px 5%}
+.prog-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--tlx);margin-bottom:5px}
+.prog-track{height:5px;background:var(--bdl);border-radius:3px;overflow:hidden}
+#progFill{height:100%;background:linear-gradient(90deg,var(--pu-d),var(--pu));border-radius:3px;width:0%;transition:width .4s ease}
+
+/* STEPS */
+.step{display:none}
+.step.on{display:block;animation:fadeUp .22s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* PAGE */
+.page{max-width:600px;margin:0 auto;padding:28px 20px 80px}
+
+/* CARDS */
+.card{background:var(--white);border:1px solid var(--bd);border-radius:14px;padding:22px;margin-bottom:14px}
+.step-n{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pu);margin-bottom:8px}
+.step-q{font-family:'Fraunces',serif;font-size:22px;font-weight:400;line-height:1.3;margin-bottom:6px}
+.step-h{font-size:13px;color:var(--tlx);line-height:1.7}
+
+/* OPTIONS */
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.opt{display:flex;align-items:flex-start;gap:11px;padding:12px 14px;border:1.5px solid var(--bd);border-radius:10px;cursor:pointer;background:var(--white);text-align:left;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--tm);transition:all .15s;width:100%}
+.opt:hover{border-color:var(--pu-m);background:var(--pu-l)}
+.opt.sel{border-color:var(--pu);background:var(--pu-l);color:var(--tx)}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--bd);flex-shrink:0;margin-top:1px;transition:.15s}
+.opt.sel .dot{border-color:var(--pu);background:var(--pu);display:flex;align-items:center;justify-content:center}
+.opt.sel .dot::after{content:'';width:6px;height:6px;background:var(--white);border-radius:50%;display:block}
+
+/* PLAN CARDS — the big subscription selectors */
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.plan-card{border:2px solid var(--bd);border-radius:14px;padding:20px 16px;cursor:pointer;background:var(--white);text-align:left;transition:all .18s;position:relative;font-family:'DM Sans',sans-serif}
+.plan-card:hover{border-color:var(--pu-m);background:var(--pu-l);transform:translateY(-2px)}
+.plan-card.sel{border-color:var(--pu);background:var(--pu-l);transform:translateY(-2px);box-shadow:0 4px 16px rgba(124,58,237,.15)}
+.plan-badge{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:20px;display:inline-block;margin-bottom:10px}
+.plan-card.sel .plan-badge{background:var(--pu);color:#fff}
+.plan-card:not(.sel) .plan-badge{background:var(--bdl);color:var(--tlx)}
+.plan-price{font-family:'Fraunces',serif;font-size:32px;font-weight:400;color:var(--tx);line-height:1;margin-bottom:2px}
+.plan-price span{font-size:14px;font-weight:400;font-family:'DM Sans',sans-serif;color:var(--tlx)}
+.plan-save{font-size:11px;font-weight:700;color:var(--gn);margin-bottom:12px}
+.plan-features{list-style:none;padding:0;margin-top:10px}
+.plan-features li{font-size:12px;color:var(--tm);padding:4px 0;display:flex;align-items:flex-start;gap:6px;border-bottom:1px solid var(--bdl)}
+.plan-features li:last-child{border-bottom:none}
+.plan-features li::before{content:"✓";color:var(--pu);font-weight:700;flex-shrink:0;font-size:11px}
+.plan-selected-check{position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;background:var(--pu);display:none;align-items:center;justify-content:center}
+.plan-card.sel .plan-selected-check{display:flex}
+.plan-selected-check::after{content:"✓";color:#fff;font-size:11px;font-weight:700}
+
+/* INPUTS */
+.lbl{display:block;font-size:12px;font-weight:600;color:var(--tlx);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;margin-top:14px}
+.inp{width:100%;padding:12px 14px;border:1.5px solid var(--bd);border-radius:10px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--tx);background:var(--white);outline:none;transition:border-color .2s}
+.inp:focus{border-color:var(--pu)}
+.sel-inp{width:100%;padding:12px 14px;border:1.5px solid var(--bd);border-radius:10px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--tx);background:var(--white);outline:none;appearance:none}
+.sel-inp:focus{border-color:var(--pu)}
+
+/* BP INPUTS */
+.bp-row{display:flex;align-items:center;gap:10px;margin:10px 0}
+.bp-grp{display:flex;flex-direction:column;align-items:center;gap:3px}
+.bp-n{width:84px;padding:11px;border:1.5px solid var(--bd);border-radius:10px;font-size:20px;font-family:'DM Mono',monospace;text-align:center;outline:none;transition:border-color .2s;color:var(--tx)}
+.bp-n:focus{border-color:var(--pu)}
+.bp-lbl{font-size:10px;color:var(--tlx);text-transform:uppercase;letter-spacing:.06em}
+.bp-sl{font-size:24px;font-weight:300;color:var(--tlx);padding-bottom:12px}
+
+/* NOTICES */
+.notice{display:flex;gap:9px;align-items:flex-start;padding:11px 14px;border-radius:9px;font-size:13px;line-height:1.65;margin-top:12px}
+.n-pu{background:var(--pu-l);border:1px solid var(--pu-m);color:var(--pu-d)}
+.n-info{background:var(--sl-l);border:1px solid var(--sl-m);color:var(--sl-d)}
+.n-warn{background:var(--aml);border:1px solid var(--amb);color:var(--am)}
+.n-ok{background:var(--gnl);border:1px solid var(--gnb);color:var(--gn)}
+
+/* HARD STOPS */
+.hstop{border-radius:13px;padding:22px;text-align:center;margin-top:14px}
+.hstop.red{background:var(--rdl);border:2px solid var(--rdb)}
+.hstop.warn{background:var(--aml);border:2px solid var(--amb)}
+.hstop-icon{font-size:34px;margin-bottom:10px}
+.hstop h3{font-family:'Fraunces',serif;font-size:20px;font-weight:400;margin-bottom:8px}
+.hstop.red h3{color:var(--rd)}
+.hstop.warn h3{color:var(--am)}
+.hstop p{font-size:13px;color:var(--tm);line-height:1.7;margin-bottom:14px}
+.hstop-btn{border:none;padding:10px 22px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;color:#fff}
+.hstop.red .hstop-btn{background:var(--rd)}
+.hstop.warn .hstop-btn{background:var(--am)}
+
+/* UPLOAD */
+.upload-box{border:2px dashed var(--bd);border-radius:11px;padding:22px;text-align:center;cursor:pointer;transition:.2s;background:var(--bg)}
+.upload-box:hover{border-color:var(--pu-m);background:var(--pu-l)}
+
+/* CHECKIN AGREEMENT */
+.agree-card{border:2px solid var(--bd);border-radius:12px;padding:16px 18px;margin-bottom:10px;cursor:pointer;transition:all .15s;display:flex;align-items:flex-start;gap:12px}
+.agree-card:hover{border-color:var(--pu-m);background:var(--pu-l)}
+.agree-card.sel{border-color:var(--pu);background:var(--pu-l)}
+.agree-card input[type=checkbox]{width:18px;height:18px;flex-shrink:0;margin-top:2px;accent-color:var(--pu);cursor:pointer}
+.agree-card .agree-title{font-size:13px;font-weight:600;color:var(--tx);margin-bottom:3px}
+.agree-card .agree-body{font-size:12px;color:var(--tlx);line-height:1.6}
+
+/* WARNING BOX */
+.warn-box{background:var(--rdl);border:1.5px solid var(--rdb);border-radius:11px;padding:14px 16px;margin-top:14px}
+.warn-box h4{font-size:13px;font-weight:700;color:var(--rd);margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.warn-box p{font-size:12px;color:var(--tm);line-height:1.7}
+
+/* LAB ORDER CARD */
+.lab-card{background:var(--white);border:1.5px solid var(--pu-m);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+.lab-card h4{font-size:14px;font-weight:600;color:var(--pu-d);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.lab-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--bdl);font-size:13px}
+.lab-row:last-child{border-bottom:none}
+.lab-name{color:var(--tm)}
+.lab-freq{font-size:11px;font-weight:600;background:var(--pu-l);color:var(--pu);border-radius:20px;padding:2px 9px}
+
+/* CONSENTS */
+.con-row{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border:1.5px solid var(--bd);border-radius:10px;margin-bottom:8px;cursor:pointer;transition:.15s}
+.con-row:hover{border-color:var(--pu-m)}
+.con-row input{margin-top:2px;flex-shrink:0;accent-color:var(--pu)}
+.con-row span{font-size:13px;color:var(--tm);line-height:1.6}
+
+/* UPLOAD */
+.upload-done{margin-top:8px;display:none}
+
+/* BUTTONS */
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.row.right{justify-content:flex-end}
+.btn-back{background:transparent;border:1.5px solid var(--bd);color:var(--tlx);padding:10px 20px;border-radius:50px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.15s}
+.btn-back:hover{border-color:var(--pu-m);color:var(--pu)}
+.btn-next{background:var(--pu);color:#fff;border:none;padding:11px 24px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.15s}
+.btn-next:hover:not(:disabled){background:var(--pu-d)}
+.btn-next:disabled{opacity:.35;cursor:not-allowed}
+
+/* LOGIN */
+.login-wrap{min-height:calc(100vh - 56px);display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{background:var(--white);border:1px solid var(--bd);border-radius:18px;padding:34px 30px;width:100%;max-width:400px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.login-logo{font-family:'Fraunces',serif;font-size:24px;font-weight:400;text-align:center;margin-bottom:4px}
+.login-logo em{color:var(--sl);font-style:italic}
+.login-sub{font-size:13px;color:var(--tlx);text-align:center;margin-bottom:20px}
+.login-badge{display:inline-flex;align-items:center;gap:5px;background:var(--pu-l);border:1px solid var(--pu-m);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:700;color:var(--pu-d);margin-bottom:16px}
+.btn-signin{width:100%;background:var(--pu);color:#fff;border:none;padding:13px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:6px;transition:.15s}
+.btn-signin:hover{background:var(--pu-d)}
+.btn-guest{width:100%;background:var(--bg);color:var(--tx);border:1.5px solid var(--bd);padding:11px;border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:8px;transition:.15s}
+.btn-guest:hover{border-color:var(--pu-m);background:var(--pu-l)}
+.login-or{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--tlx);margin:12px 0}
+.login-or::before,.login-or::after{content:'';flex:1;height:1px;background:var(--bd)}
+.login-foot{text-align:center;font-size:13px;color:var(--tlx);margin-top:14px}
+.login-foot a{color:var(--pu);text-decoration:none;font-weight:600}
+
+/* PHARMACY */
+.chain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.chain{border:1.5px solid var(--bd);border-radius:10px;padding:12px 6px;text-align:center;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;color:var(--tm);background:var(--white);transition:.15s}
+.chain:hover{border-color:var(--pu-m);background:var(--pu-l)}
+.chain.sel{border-color:var(--pu);background:var(--pu-l);color:var(--pu-d)}
+.chain-icon{font-size:18px;margin-bottom:4px}
+.ph-res{border:1.5px solid var(--bd);border-radius:10px;padding:11px 14px;margin-top:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:.15s}
+.ph-res:hover{border-color:var(--pu-m);background:var(--pu-l)}
+.ph-res.sel{border-color:var(--pu);background:var(--pu-l)}
+.ph-nm{font-size:13px;font-weight:600}
+.ph-ad{font-size:11px;color:var(--tlx)}
+
+/* SUMMARY */
+.sum-hero{background:linear-gradient(135deg,var(--pu-d) 0%,var(--pu) 100%);border-radius:16px;padding:30px 26px;text-align:center;margin-bottom:14px;color:#fff}
+.sum-check{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.sum-check svg{stroke:#fff;width:28px;height:28px;stroke-width:2.5;fill:none}
+.sum-hero h2{font-family:'Fraunces',serif;font-size:26px;font-weight:400;margin-bottom:8px}
+.sum-hero p{font-size:13px;opacity:.85;max-width:380px;margin:0 auto;line-height:1.7}
+.sum-plan{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:700;margin-top:12px}
+.sum-sec{background:var(--white);border:1px solid var(--bd);border-radius:13px;padding:18px;margin-bottom:13px}
+.sum-sec h3{font-family:'Fraunces',serif;font-size:17px;font-weight:400;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--bdl)}
+.sum-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bdl);font-size:13px}
+.sum-row:last-child{border-bottom:none}
+.sum-lbl{color:var(--tlx)}
+.sum-val{font-weight:600;color:var(--tx);text-align:right}
+.timeline-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--bdl)}
+.timeline-item:last-child{border-bottom:none}
+.tl-dot{width:32px;height:32px;border-radius:50%;background:var(--pu-l);border:2px solid var(--pu-m);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--pu-d);flex-shrink:0;margin-top:2px}
+.tl-title{font-size:13px;font-weight:600;color:var(--tx);margin-bottom:2px}
+.tl-body{font-size:12px;color:var(--tlx);line-height:1.6}
+.warn-checkin{background:var(--rdl);border:1.5px solid var(--rdb);border-radius:11px;padding:14px 16px;margin-bottom:14px}
+.warn-checkin h4{font-size:13px;font-weight:700;color:var(--rd);margin-bottom:5px}
+.warn-checkin p{font-size:12px;color:var(--tm);line-height:1.7}
+.portal-link{display:block;text-align:center;padding:14px;background:var(--pu-d);color:#fff;border-radius:50px;font-size:14px;font-weight:700;text-decoration:none;margin:20px 0 8px;transition:.15s}
+.portal-link:hover{background:var(--pu)}
+.print-link{display:block;text-align:center;padding:11px;background:transparent;color:var(--tlx);border:1.5px solid var(--bd);border-radius:50px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.15s}
+.print-link:hover{border-color:var(--pu-m);color:var(--pu)}
+
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:var(--bd);border-radius:2px}
+@media(max-width:480px){.plan-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="ecura-conditions-v2.html" class="logo">Ecura<em>Health</em></a>
+  <span class="nav-tag">&#x1f4cb; Phase 3 &mdash; Chronic Care</span>
+</nav>
+
+<div id="progWrap">
+  <div class="prog-meta">
+    <span id="progLabel">Sign in</span>
+    <span id="progStep"></span>
+  </div>
+  <div class="prog-track"><div id="progFill"></div></div>
+</div>
+
+
+<!-- ══ LOGIN ══ -->
+<div class="step on" id="step-login">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div style="text-align:center;margin-bottom:14px">
+        <div class="login-badge">&#x1f4cb; Phase 3 Chronic Care Enrollment</div>
+      </div>
+      <div class="login-logo">Ecura<em>Health</em></div>
+      <div class="login-sub">Sign in to enroll in Hypertension Chronic Care Management</div>
+      <div class="notice n-pu" style="margin-bottom:18px;margin-top:0">
+        <span>This is a <strong>subscription enrollment</strong> &mdash; not a one-time refill visit. You will receive quarterly monitoring, automatic refill scheduling, and proactive physician outreach.</span>
+      </div>
+      <label class="lbl" style="margin-top:0">Email address</label>
+      <input class="inp" type="email" id="eml" placeholder="you@email.com">
+      <label class="lbl">Password</label>
+      <input class="inp" type="password" id="pw" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;">
+      <button class="btn-signin" onclick="startVisit()">Sign in and start enrollment</button>
+      <div class="login-or">or</div>
+      <button class="btn-guest" onclick="startVisit()">Continue as guest / new patient</button>
+      <div class="login-foot">No account? <a href="#" onclick="startVisit();return false">Create one free</a></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ STEP 1 — STATE ══ -->
+<div class="step" id="step-1">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 1 of 10</div>
+      <div class="step-q">What state are you currently in?</div>
+      <div class="step-h">Ecura Health chronic care subscriptions are available in select states only.</div>
+      <label class="lbl">Select your state</label>
+      <select class="sel-inp" id="stateSel" onchange="chkState()">
+        <option value="">Choose a state...</option>
+        <option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option>
+        <option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option>
+        <option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option>
+        <option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option>
+        <option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option>
+        <option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option>
+        <option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option>
+        <option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option>
+        <option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option>
+        <option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option>
+        <option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option>
+        <option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option>
+        <option>Wisconsin</option><option>Wyoming</option>
+      </select>
+      <div id="stateStop" style="display:none">
+        <div class="hstop warn" style="margin-top:14px">
+          <div class="hstop-icon">&#x26a0;&#xfe0f;</div>
+          <h3>Not available in your state</h3>
+          <p>Ecura Health does not currently offer chronic care subscriptions in <strong id="stateStopName"></strong>. Please contact your primary care physician for ongoing management.</p>
+          <button class="hstop-btn" onclick="document.getElementById('stateSel').value='';document.getElementById('stateStop').style.display='none';document.getElementById('btn1').disabled=true">Choose another state</button>
+        </div>
+      </div>
+    </div>
+    <div class="row right"><button class="btn-next" id="btn1" disabled onclick="goTo(2)">Continue &rarr;</button></div>
+  </div>
+</div>
+
+
+<!-- ══ STEP 2 — ELIGIBILITY ══ -->
+<div class="step" id="step-2">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 2 of 10</div>
+      <div class="step-q">Eligibility confirmation</div>
+      <div class="step-h">Phase 3 chronic care is designed for stable, established patients. Please confirm all of the following apply to you.</div>
+      <div class="notice n-pu" style="margin-top:0;margin-bottom:14px">
+        All four must be true to enroll. This is not a first-diagnosis service &mdash; it is ongoing management for patients already stable on medication.
+      </div>
+      <div class="opts" id="opts2a">
+        <button class="opt" onclick="pickOpt('opts2a',this);chk2()"><span class="dot"></span><span>I have a <strong>diagnosed hypertension</strong> from a licensed physician</span></button>
+        <button class="opt" onclick="pickOpt('opts2a',this);show('eligStop');chk2()"><span class="dot"></span><span>I have <strong>not</strong> been diagnosed with hypertension</span></button>
+      </div>
+      <div id="eligStop" style="display:none">
+        <div class="hstop red" style="margin-top:12px">
+          <div class="hstop-icon">&#x1f9ea;</div>
+          <h3>Diagnosis required</h3>
+          <p>Phase 3 enrollment requires a prior physician diagnosis. Please see your primary care provider for an evaluation first.</p>
+        </div>
+      </div>
+
+      <label class="lbl" style="margin-top:18px">How long have you been taking your current blood pressure medication?</label>
+      <div class="opts" id="opts2b">
+        <button class="opt" onclick="pickOpt('opts2b',this);hide('stabilityStop');chk2()"><span class="dot"></span><span>6 months or longer &mdash; I am stable on my current medication</span></button>
+        <button class="opt" onclick="pickOpt('opts2b',this);show('stabilityStop');chk2()"><span class="dot"></span><span>Less than 6 months &mdash; I recently started or changed my medication</span></button>
+      </div>
+      <div id="stabilityStop" style="display:none">
+        <div class="hstop warn" style="margin-top:10px">
+          <div class="hstop-icon" style="font-size:26px">&#x23f3;</div>
+          <h3>Not yet eligible</h3>
+          <p>Phase 3 enrollment requires at least 6 months of stability on your current medication. Please use our <strong>Phase 2 Refill Visit</strong> ($39.99) for now, and return for Phase 3 enrollment once you have been stable for 6 months.</p>
+          <button class="hstop-btn" onclick="window.location='ecura-htn-questionnaire.html'">Go to Refill Visit instead</button>
+        </div>
+      </div>
+
+      <label class="lbl" style="margin-top:18px">Have you been hospitalized or had an ER visit related to blood pressure in the past 12 months?</label>
+      <div class="opts" id="opts2c">
+        <button class="opt" onclick="pickOpt('opts2c',this);hide('hospStop');chk2()"><span class="dot"></span><span>No &mdash; no hospitalizations in the past 12 months</span></button>
+        <button class="opt" onclick="pickOpt('opts2c',this);show('hospStop');chk2()"><span class="dot"></span><span>Yes &mdash; I was hospitalized or visited the ER for blood pressure</span></button>
+      </div>
+      <div id="hospStop" style="display:none">
+        <div class="hstop warn" style="margin-top:10px">
+          <div class="hstop-icon" style="font-size:26px">&#x1f3e5;</div>
+          <h3>In-person management recommended</h3>
+          <p>A recent hospitalization suggests your hypertension may not yet be stable enough for async management. We recommend working with your cardiologist or PCP for at least 12 months before enrolling in Phase 3.</p>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(1)">&larr; Back</button>
+      <button class="btn-next" id="btn2" disabled onclick="goTo(3)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ STEP 3 — CHOOSE YOUR PLAN ══ -->
+<div class="step" id="step-3">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 3 of 10</div>
+      <div class="step-q">Choose your subscription plan</div>
+      <div class="step-h">Both plans include the same physician care and quarterly check-ins. The annual plan saves you money and locks in your physician relationship for the full year.</div>
+    </div>
+
+    <div class="plan-grid">
+      <!-- QUARTERLY -->
+      <div class="plan-card" id="planQ" onclick="selectPlan('quarterly')">
+        <div class="plan-selected-check"></div>
+        <div class="plan-badge">Quarterly</div>
+        <div class="plan-price">$99 <span>/ quarter</span></div>
+        <div style="font-size:11px;color:var(--tlx);margin-bottom:8px">Billed every 3 months</div>
+        <ul class="plan-features">
+          <li>Quarterly check-in form</li>
+          <li>Physician reviews &amp; refills each quarter</li>
+          <li>Required lab tracking (BMP)</li>
+          <li>Proactive outreach if readings change</li>
+          <li>Unlimited portal messaging</li>
+          <li>Same physician every quarter</li>
+          <li>Cancel anytime</li>
+        </ul>
+      </div>
+      <!-- ANNUAL -->
+      <div class="plan-card" id="planA" onclick="selectPlan('annual')">
+        <div class="plan-selected-check"></div>
+        <div class="plan-badge">Annual</div>
+        <div class="plan-price">$299 <span>/ year</span></div>
+        <div class="plan-save">&#x2713; Save $97 vs quarterly</div>
+        <ul class="plan-features">
+          <li>Everything in Quarterly</li>
+          <li>Billed once per year</li>
+          <li>Priority physician review</li>
+          <li>Annual lab order included</li>
+          <li>Year-round trend monitoring</li>
+          <li>Locked-in pricing for 12 months</li>
+          <li>Cancel within 30 days for full refund</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="planChosen" style="display:none">
+      <div class="notice n-ok" style="margin-top:0">
+        &#x2713;&nbsp;&nbsp;<span id="planChosenTxt">Plan selected</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <button class="btn-back" onclick="goTo(2)">&larr; Back</button>
+      <button class="btn-next" id="btn3" disabled onclick="goTo(4)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ STEP 4 — CURRENT MEDICATION ══ -->
+<div class="step" id="step-4">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 4 of 10</div>
+      <div class="step-q">Current blood pressure medication</div>
+      <div class="step-h">Tell us what you are currently taking. This becomes your baseline for the subscription.</div>
+
+      <div class="notice n-warn" style="margin-top:0;margin-bottom:14px">
+        <strong>Clonidine (Catapres) is not available through Ecura Health</strong> &mdash; it requires supervised management due to rebound hypertension risk on discontinuation.
+      </div>
+
+<label class="lbl" style="margin-top:0">Select your blood pressure medication</label>
+      <select class="sel-inp" id="medName" onchange="onMedChange()">
+        <option value="">-- Choose medication --</option>
+        <optgroup label="ACE Inhibitors">
+          <option value="Lisinopril">Lisinopril</option>
+          <option value="Enalapril">Enalapril</option>
+          <option value="Ramipril">Ramipril</option>
+          <option value="Benazepril">Benazepril</option>
+          <option value="Fosinopril">Fosinopril</option>
+          <option value="Quinapril">Quinapril</option>
+        </optgroup>
+        <optgroup label="ARBs (Angiotensin Receptor Blockers)">
+          <option value="Losartan">Losartan (Cozaar)</option>
+          <option value="Valsartan">Valsartan (Diovan)</option>
+          <option value="Olmesartan">Olmesartan (Benicar)</option>
+          <option value="Irbesartan">Irbesartan (Avapro)</option>
+          <option value="Candesartan">Candesartan (Atacand)</option>
+          <option value="Telmisartan">Telmisartan (Micardis)</option>
+        </optgroup>
+        <optgroup label="Calcium Channel Blockers">
+          <option value="Amlodipine">Amlodipine (Norvasc)</option>
+          <option value="Nifedipine">Nifedipine (Procardia)</option>
+          <option value="Diltiazem">Diltiazem (Cardizem)</option>
+          <option value="Verapamil">Verapamil (Calan)</option>
+          <option value="Felodipine">Felodipine</option>
+        </optgroup>
+        <optgroup label="Diuretics">
+          <option value="Hydrochlorothiazide (HCTZ)">Hydrochlorothiazide (HCTZ)</option>
+          <option value="Chlorthalidone">Chlorthalidone</option>
+          <option value="Furosemide (Lasix)">Furosemide (Lasix)</option>
+          <option value="Spironolactone">Spironolactone (Aldactone)</option>
+          <option value="Triamterene/HCTZ">Triamterene / HCTZ (Dyazide)</option>
+        </optgroup>
+        <optgroup label="Beta Blockers">
+          <option value="Metoprolol Succinate">Metoprolol Succinate (Toprol-XL)</option>
+          <option value="Metoprolol Tartrate">Metoprolol Tartrate (Lopressor)</option>
+          <option value="Atenolol">Atenolol (Tenormin)</option>
+          <option value="Carvedilol">Carvedilol (Coreg)</option>
+          <option value="Bisoprolol">Bisoprolol (Zebeta)</option>
+          <option value="Nebivolol">Nebivolol (Bystolic)</option>
+        </optgroup>
+        <optgroup label="Combination Pills">
+          <option value="Amlodipine/Benazepril">Amlodipine / Benazepril (Lotrel)</option>
+          <option value="Amlodipine/Valsartan">Amlodipine / Valsartan (Exforge)</option>
+          <option value="Losartan/HCTZ">Losartan / HCTZ (Hyzaar)</option>
+          <option value="Valsartan/HCTZ">Valsartan / HCTZ (Diovan HCT)</option>
+          <option value="Lisinopril/HCTZ">Lisinopril / HCTZ (Zestoretic)</option>
+        </optgroup>
+        <optgroup label="Other">
+          <option value="Hydralazine">Hydralazine</option>
+          <option value="Minoxidil">Minoxidil (oral)</option>
+          <option value="Doxazosin">Doxazosin (Cardura)</option>
+          <option value="Terazosin">Terazosin (Hytrin)</option>
+          <option value="Other">Other (not listed)</option>
+        </optgroup>
+      </select>
+
+      <div id="clonStop" style="display:none">
+        <div class="hstop red" style="margin-top:12px">
+          <div class="hstop-icon">&#x26d4;</div>
+          <h3>Clonidine &mdash; not available</h3>
+          <p>Please contact your prescribing physician directly for clonidine management.</p>
+          <button class="hstop-btn" onclick="document.getElementById('medName').value='';onMedChange()">Clear</button>
+        </div>
+      </div>
+
+      <div id="doseWrap" style="display:none;margin-top:14px">
+        <label class="lbl" style="margin-top:0">Select your dose</label>
+        <select class="sel-inp" id="medDose" onchange="chkMed()">
+          <option value="">-- Choose dose --</option>
+        </select>
+      </div>
+
+      <div id="tabletWrap" style="display:none;margin-top:14px">
+        <label class="lbl" style="margin-top:0">How many tablets do you take per dose?</label>
+        <div class="opts" id="optsTablets">
+          <button class="opt" onclick="pickOpt('optsTablets',this);chkMed()"><span class="dot"></span><span>&frac12; tablet (0.5 tablet)</span></button>
+          <button class="opt" onclick="pickOpt('optsTablets',this);chkMed()"><span class="dot"></span><span>1 tablet</span></button>
+          <button class="opt" onclick="pickOpt('optsTablets',this);chkMed()"><span class="dot"></span><span>1&frac12; tablets (1.5 tablets)</span></button>
+          <button class="opt" onclick="pickOpt('optsTablets',this);chkMed()"><span class="dot"></span><span>2 tablets</span></button>
+        </div>
+      </div>
+
+      <div id="freqWrap" style="display:none;margin-top:14px">
+        <label class="lbl" style="margin-top:0">How often do you take it?</label>
+        <div class="opts" id="optsFreq">
+          <button class="opt" onclick="pickOpt('optsFreq',this);chkMed()"><span class="dot"></span><span>Once daily (every morning)</span></button>
+          <button class="opt" onclick="pickOpt('optsFreq',this);chkMed()"><span class="dot"></span><span>Once daily (every evening)</span></button>
+          <button class="opt" onclick="pickOpt('optsFreq',this);chkMed()"><span class="dot"></span><span>Twice daily (morning and evening)</span></button>
+          <button class="opt" onclick="pickOpt('optsFreq',this);chkMed()"><span class="dot"></span><span>Three times daily</span></button>
+        </div>
+      </div>
+
+      <div id="rxSummary" style="display:none;margin-top:12px">
+        <div class="notice n-ok">
+          &#x2713;&nbsp;&nbsp;<span id="rxSummaryTxt">Medication selected</span>
+        </div>
+      </div>
+
+      <label class="lbl" style="margin-top:18px">Upload photo of your current prescription bottle label</label>
+      <p style="font-size:12px;color:var(--tlx);margin-bottom:8px;line-height:1.6">Show the medication name, dose, prescribing physician, and the date last filled. This establishes your baseline prescription for the subscription.</p>
+      <div class="upload-box" onclick="document.getElementById('rxPhoto').click()">
+        <div style="font-size:26px;margin-bottom:6px">&#x1f4a4;</div>
+        <div style="font-size:14px;font-weight:600;color:var(--tm);margin-bottom:3px">Upload prescription bottle photo</div>
+        <div style="font-size:12px;color:var(--tlx)">Click to browse &middot; JPG or PNG &middot; Max 10MB</div>
+        <input type="file" id="rxPhoto" accept="image/*" style="display:none" onchange="handleRxUpload(this)">
+      </div>
+      <div id="rxDone" class="upload-done">
+        <div class="notice n-ok">&#x2713;&nbsp;&nbsp;<span id="rxFilename">Photo uploaded</span></div>
+      </div>
+      <div class="notice n-warn" style="margin-top:8px">
+        Uploading is strongly recommended. Your physician may request this before approving enrollment if not provided.
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(3)">&larr; Back</button>
+      <button class="btn-next" id="btn4" disabled onclick="goTo(5)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ STEP 5 — BASELINE BLOOD PRESSURE ══ -->
+<div class="step" id="step-5">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 5 of 10</div>
+      <div class="step-q">Your current blood pressure readings</div>
+      <div class="step-h">These establish your baseline for the subscription. Your physician will monitor your trend against these readings over time. Take readings while seated, arm at heart level.</div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:13px;font-weight:600;color:var(--pu-d);margin-bottom:12px">&#x1f4cd; Reading 1 &mdash; Most recent</div>
+      <div class="bp-row">
+        <div class="bp-grp"><input type="number" class="bp-n" id="b1s" placeholder="124" oninput="chkBP()"><div class="bp-lbl">Systolic</div></div>
+        <div class="bp-sl">/</div>
+        <div class="bp-grp"><input type="number" class="bp-n" id="b1d" placeholder="80" oninput="chkBP()"><div class="bp-lbl">Diastolic</div></div>
+        <div style="font-size:12px;color:var(--tlx);padding-bottom:12px;padding-left:4px">mmHg</div>
+      </div>
+      <label class="lbl">Date taken</label>
+      <input class="inp" type="date" id="b1dt" onchange="chkBP()">
+    </div>
+
+    <div class="card">
+      <div style="font-size:13px;font-weight:600;color:var(--pu-d);margin-bottom:12px">&#x1f4cd; Reading 2 &mdash; At least 1 minute later</div>
+      <div class="bp-row">
+        <div class="bp-grp"><input type="number" class="bp-n" id="b2s" placeholder="126" oninput="chkBP()"><div class="bp-lbl">Systolic</div></div>
+        <div class="bp-sl">/</div>
+        <div class="bp-grp"><input type="number" class="bp-n" id="b2d" placeholder="82" oninput="chkBP()"><div class="bp-lbl">Diastolic</div></div>
+        <div style="font-size:12px;color:var(--tlx);padding-bottom:12px;padding-left:4px">mmHg</div>
+      </div>
+      <label class="lbl">Date taken</label>
+      <input class="inp" type="date" id="b2dt" onchange="chkBP()">
+    </div>
+
+    <div id="bpWarn" style="display:none">
+      <div class="notice n-warn">Elevated readings noted. Your physician will review these at enrollment and determine whether Phase 3 is appropriate or whether you need an in-person evaluation first.</div>
+    </div>
+    <div id="bpStop" style="display:none">
+      <div class="hstop red">
+        <div class="hstop-icon">&#x1f6a8;</div>
+        <h3>Blood pressure critically elevated</h3>
+        <p>A reading above 180/110 requires immediate in-person evaluation before enrolling in a chronic care subscription. Please go to urgent care or the ER today.</p>
+        <button class="hstop-btn" onclick="window.location='tel:911'">Call 911</button>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(4)">&larr; Back</button>
+      <button class="btn-next" id="btn5" disabled onclick="goTo(6)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ STEP 6 — LAB REQUIREMENTS ══ -->
+<div class="step" id="step-6">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 6 of 10</div>
+      <div class="step-q">Lab monitoring requirements</div>
+      <div class="step-h">Your subscription includes automatic lab scheduling. Here is what is required and how it works.</div>
+    </div>
+
+    <div class="lab-card">
+      <h4>&#x1f9ea; Required labs for your subscription</h4>
+      <div class="lab-row"><span class="lab-name">Basic Metabolic Panel (BMP)</span><span class="lab-freq">Annually</span></div>
+      <div class="lab-row"><span class="lab-name">Kidney function (creatinine, eGFR)</span><span class="lab-freq">Included in BMP</span></div>
+      <div class="lab-row"><span class="lab-name">Electrolytes (sodium, potassium)</span><span class="lab-freq">Included in BMP</span></div>
+      <div class="lab-row"><span class="lab-name">Blood pressure readings (self-reported)</span><span class="lab-freq">Each quarter</span></div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:14px;font-weight:600;color:var(--tx);margin-bottom:12px">How lab ordering works</div>
+      <div class="timeline-item">
+        <div class="tl-dot">1</div>
+        <div><div class="tl-title">Ecura Health sends you a lab order</div><div class="tl-body">When your annual BMP is due, we send you a lab requisition order electronically. You take it to any Quest Diagnostics or LabCorp location &mdash; no appointment needed.</div></div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-dot">2</div>
+        <div><div class="tl-title">You complete the lab at a location near you</div><div class="tl-body">Most locations offer walk-in service. Results are typically available within 24&ndash;72 hours.</div></div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-dot">3</div>
+        <div><div class="tl-title">Upload your results or authorize release</div><div class="tl-body">Upload a PDF of your results through the patient portal, or authorize your lab to share directly with Ecura Health.</div></div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-dot">4</div>
+        <div><div class="tl-title">Physician reviews before next refill</div><div class="tl-body">Your physician reviews your lab results as part of your quarterly check-in. If anything is out of range, you will be contacted before your refill is processed.</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <label class="lbl" style="margin-top:0">Do you have a current BMP within the past 12 months?</label>
+      <div class="opts" id="opts6labs">
+        <button class="opt" onclick="pickOpt('opts6labs',this);show('labUpload');document.getElementById('btn6').disabled=false">
+          <span class="dot"></span><span>Yes &mdash; I have recent labs I can upload</span>
+        </button>
+        <button class="opt" onclick="pickOpt('opts6labs',this);hide('labUpload');document.getElementById('btn6').disabled=false">
+          <span class="dot"></span><span>No &mdash; I will get labs when Ecura Health sends me the order</span>
+        </button>
+        <button class="opt" onclick="pickOpt('opts6labs',this);hide('labUpload');document.getElementById('btn6').disabled=false">
+          <span class="dot"></span><span>Not sure &mdash; I will check my records</span>
+        </button>
+      </div>
+      <div id="labUpload" style="display:none;margin-top:12px">
+        <label class="lbl" style="margin-top:0">Upload your most recent BMP result (optional at enrollment)</label>
+        <div class="upload-box" onclick="document.getElementById('labFile').click()">
+          <div style="font-size:22px;margin-bottom:5px">&#x1f4c4;</div>
+          <div style="font-size:13px;font-weight:600;color:var(--tm);margin-bottom:2px">Upload lab report (PDF or photo)</div>
+          <div style="font-size:12px;color:var(--tlx)">Click to browse &middot; PDF, JPG, or PNG</div>
+          <input type="file" id="labFile" accept=".pdf,image/*" style="display:none" onchange="handleLabUpload(this)">
+        </div>
+        <div id="labDone" class="upload-done">
+          <div class="notice n-ok">&#x2713;&nbsp;&nbsp;<span id="labFilename">Lab report uploaded</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(5)">&larr; Back</button>
+      <button class="btn-next" id="btn6" disabled onclick="goTo(7)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ STEP 7 — QUARTERLY CHECK-IN AGREEMENT ══ -->
+<div class="step" id="step-7">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 7 of 10</div>
+      <div class="step-q">Quarterly check-in agreement</div>
+      <div class="step-h">Your subscription works only if you complete your check-in on time. Please read and agree to each of the following requirements.</div>
+    </div>
+
+    <div class="warn-box" style="margin-bottom:14px">
+      <h4>&#x26a0;&#xfe0f; Important &mdash; what happens if you miss a check-in</h4>
+      <p>Your refill <strong>cannot be processed</strong> until your quarterly check-in is submitted and reviewed by your physician. If your check-in is more than 30 days overdue, your subscription will be paused and your refill will not be sent to the pharmacy until you re-engage. You will receive reminders at 30 days, 7 days, and on the due date. Missing check-ins does not pause your billing &mdash; it pauses your refills.</p>
+    </div>
+
+    <label class="agree-card" onclick="toggleAgree(this,'a1')">
+      <input type="checkbox" id="a1" onchange="chk7()">
+      <div>
+        <div class="agree-title">&#x1f4c5; I agree to complete my quarterly check-in on time</div>
+        <div class="agree-body">I understand my check-in is due every 90 days. I will receive reminders by SMS and through the patient portal. My refill will not be issued until my check-in is reviewed and approved by my physician.</div>
+      </div>
+    </label>
+
+    <label class="agree-card" onclick="toggleAgree(this,'a2')">
+      <input type="checkbox" id="a2" onchange="chk7()">
+      <div>
+        <div class="agree-title">&#x1f9ea; I agree to complete required annual labs</div>
+        <div class="agree-body">I understand that a BMP (basic metabolic panel) is required once per year. If my labs are more than 14 months old at the time of my quarterly check-in, my refill may be withheld until current labs are submitted.</div>
+      </div>
+    </label>
+
+    <label class="agree-card" onclick="toggleAgree(this,'a3')">
+      <input type="checkbox" id="a3" onchange="chk7()">
+      <div>
+        <div class="agree-title">&#x1f4ca; I agree to submit blood pressure readings each quarter</div>
+        <div class="agree-body">I will provide two self-measured blood pressure readings with dates at each quarterly check-in. I understand that significantly elevated readings may require an in-person evaluation before my refill is approved.</div>
+      </div>
+    </label>
+
+    <label class="agree-card" onclick="toggleAgree(this,'a4')">
+      <input type="checkbox" id="a4" onchange="chk7()">
+      <div>
+        <div class="agree-title">&#x1f6a8; I understand when to seek in-person care</div>
+        <div class="agree-body">I understand that blood pressure above 180/110, chest pain, shortness of breath, neurological symptoms, or other emergencies require in-person or emergency care &mdash; not an Ecura Health message. Ecura Health does not manage hypertensive emergencies.</div>
+      </div>
+    </label>
+
+    <label class="agree-card" onclick="toggleAgree(this,'a5')">
+      <input type="checkbox" id="a5" onchange="chk7()">
+      <div>
+        <div class="agree-title">&#x1f3e5; I will maintain a relationship with a primary care physician</div>
+        <div class="agree-body">I understand that Ecura Health supplements but does not replace in-person primary care. I agree to see my PCP or cardiologist at least once per year for an in-person evaluation while enrolled in this subscription.</div>
+      </div>
+    </label>
+
+    <div class="row">
+      <button class="btn-back" onclick="goTo(6)">&larr; Back</button>
+      <button class="btn-next" id="btn7" disabled onclick="goTo(8)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ STEP 8 — MEDICATIONS & ALLERGIES ══ -->
+<div class="step" id="step-8">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 8 of 10</div>
+      <div class="step-q">Current medications and allergies</div>
+      <div class="step-h">Your physician needs a complete picture of what you are taking before enrolling you in the subscription.</div>
+
+      <label class="lbl" style="margin-top:0">Any other prescription medications besides your BP medication?</label>
+      <div class="opts" id="opts8other">
+        <button class="opt" onclick="pickOpt('opts8other',this);show('otherMedsInput');chk8()"><span class="dot"></span><span>Yes &mdash; list below</span></button>
+        <button class="opt" onclick="pickOpt('opts8other',this);hide('otherMedsInput');chk8()"><span class="dot"></span><span>No &mdash; BP medication only</span></button>
+      </div>
+      <div id="otherMedsInput" style="display:none;margin-top:8px">
+        <textarea class="inp" id="otherMedsTxt" rows="2" style="resize:none" placeholder="List all other prescription medications (name and dose)..."></textarea>
+      </div>
+
+      <label class="lbl" style="margin-top:18px">Any supplements or OTC medications taken regularly? (including NSAIDs like ibuprofen)</label>
+      <div class="opts" id="opts8supps">
+        <button class="opt" onclick="pickOpt('opts8supps',this);show('suppsInput')"><span class="dot"></span><span>Yes &mdash; list below</span></button>
+        <button class="opt" onclick="pickOpt('opts8supps',this);hide('suppsInput')"><span class="dot"></span><span>No</span></button>
+      </div>
+      <div id="suppsInput" style="display:none;margin-top:8px">
+        <textarea class="inp" id="suppsTxt" rows="2" style="resize:none" placeholder="e.g. Fish oil, ibuprofen, vitamin D..."></textarea>
+      </div>
+
+      <label class="lbl" style="margin-top:18px">Drug allergies (type None if none)</label>
+      <input class="inp" type="text" id="allergyTxt" placeholder="e.g. Sulfa, Penicillin, ACE inhibitors &mdash; or None" oninput="chk8()">
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(7)">&larr; Back</button>
+      <button class="btn-next" id="btn8" disabled onclick="goTo(9)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ STEP 9 — IDENTITY & CONSENTS ══ -->
+<div class="step" id="step-9">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 9 of 10</div>
+      <div class="step-q">Identity verification and consents</div>
+      <div class="step-h">Federal telemedicine law requires identity verification before any prescription is issued.</div>
+
+      <label class="lbl" style="margin-top:14px">Full legal name</label>
+      <input class="inp" type="text" id="fullName" placeholder="As it appears on your government ID" oninput="chk9()">
+
+      <label class="lbl">Date of birth</label>
+      <input class="inp" type="date" id="dob" onchange="chkAge()">
+      <div id="ageStop" style="display:none">
+        <div class="hstop red" style="padding:14px;margin-top:10px">
+          <div class="hstop-icon" style="font-size:26px">&#x1f51e;</div>
+          <h3 style="font-size:17px">Must be 18 or older</h3>
+          <p>Ecura Health services are available to patients 18 years and older only.</p>
+        </div>
+      </div>
+
+      <label class="lbl" style="margin-top:18px">Government-issued photo ID</label>
+      <div class="upload-box" onclick="document.getElementById('idFile').click()">
+        <div style="font-size:26px;margin-bottom:6px">&#x1faa6;</div>
+        <div style="font-size:14px;font-weight:600;color:var(--tm);margin-bottom:3px">Upload driver's license or passport</div>
+        <div style="font-size:12px;color:var(--tlx)">Click to browse &middot; JPG, PNG, or PDF &middot; Max 10MB</div>
+        <input type="file" id="idFile" accept="image/*,.pdf" style="display:none" onchange="handleIdUpload(this)">
+      </div>
+      <div id="upDone" class="upload-done">
+        <div class="notice n-ok">&#x2713;&nbsp;&nbsp;<span id="upName">ID uploaded</span></div>
+      </div>
+
+      <div style="margin-top:16px">
+        <label class="con-row"><input type="checkbox" id="c1" onchange="chk9()"><span>I consent to receive telemedicine services from Ecura Health and understand this is an asynchronous subscription-based service.</span></label>
+        <label class="con-row"><input type="checkbox" id="c2" onchange="chk9()"><span>I have read and agree to the Ecura Health HIPAA Privacy Notice and Terms of Service.</span></label>
+        <label class="con-row"><input type="checkbox" id="c3" onchange="chk9()"><span>I authorize Ecura Health to charge my payment method on the schedule I selected (quarterly or annually) until I cancel.</span></label>
+        <label class="con-row"><input type="checkbox" id="c4" onchange="chk9()"><span>I consent to receive SMS notifications about my visit status and check-in reminders.</span></label>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(8)">&larr; Back</button>
+      <button class="btn-next" id="btn9" disabled onclick="goTo(10)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ STEP 10 — PHARMACY ══ -->
+<div class="step" id="step-10">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 10 of 10</div>
+      <div class="step-q">Where should we send your prescriptions?</div>
+      <div class="step-h">This becomes your default pharmacy for all quarterly refills. You can update it anytime through the patient portal.</div>
+      <div class="chain-grid">
+        <button class="chain" onclick="pickChain(this,'CVS')"><div class="chain-icon">&#x1f48a;</div>CVS</button>
+        <button class="chain" onclick="pickChain(this,'Walgreens')"><div class="chain-icon">&#x1f3e5;</div>Walgreens</button>
+        <button class="chain" onclick="pickChain(this,'Walmart')"><div class="chain-icon">&#x1f3ea;</div>Walmart</button>
+        <button class="chain" onclick="pickChain(this,'Rite Aid')"><div class="chain-icon">&#x1f489;</div>Rite Aid</button>
+        <button class="chain" onclick="pickChain(this,'Costco')"><div class="chain-icon">&#x1f3ac;</div>Costco</button>
+        <button class="chain" onclick="pickChain(this,'Other')"><div class="chain-icon">&#x1f4cd;</div>Other</button>
+      </div>
+      <input class="inp" type="text" id="pharmSearch" placeholder="Search by name or zip code..." style="display:none;margin-top:10px" oninput="chkPharm()">
+      <div id="pharmResults" style="display:none">
+        <div class="ph-res" onclick="selPharm(this,'CVS Pharmacy #1042','123 Main St, New Haven CT')"><div><div class="ph-nm">CVS Pharmacy #1042</div><div class="ph-ad">123 Main St, New Haven, CT 06510</div></div><span style="font-size:12px;color:var(--pu)">Select</span></div>
+        <div class="ph-res" onclick="selPharm(this,'Walgreens','456 Elm St, New Haven CT')"><div><div class="ph-nm">Walgreens</div><div class="ph-ad">456 Elm St, New Haven, CT 06511</div></div><span style="font-size:12px;color:var(--pu)">Select</span></div>
+        <div class="ph-res" onclick="selPharm(this,'CVS Pharmacy #2218','789 Chapel St, New Haven CT')"><div><div class="ph-nm">CVS Pharmacy #2218</div><div class="ph-ad">789 Chapel St, New Haven, CT 06511</div></div><span style="font-size:12px;color:var(--pu)">Select</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <p style="font-size:13px;font-weight:600;color:var(--tm);margin-bottom:10px">Or use mail-order pharmacy</p>
+      <div class="opts" id="optsMailOrder">
+        <button class="opt" onclick="pickOpt('optsMailOrder',this);selMailOrder('Express Scripts')"><span class="dot"></span><span>Express Scripts</span></button>
+        <button class="opt" onclick="pickOpt('optsMailOrder',this);selMailOrder('Optum Rx')"><span class="dot"></span><span>Optum Rx</span></button>
+        <button class="opt" onclick="pickOpt('optsMailOrder',this);selMailOrder('CVS Caremark')"><span class="dot"></span><span>CVS Caremark (mail order)</span></button>
+        <button class="opt" onclick="pickOpt('optsMailOrder',this);selMailOrder('Amazon Pharmacy')"><span class="dot"></span><span>Amazon Pharmacy</span></button>
+      </div>
+    </div>
+    <div id="pharmConfirm" style="display:none;margin-bottom:14px">
+      <div class="notice n-ok">&#x2713;&nbsp;&nbsp;<span id="pharmConfirmTxt">Pharmacy selected</span></div>
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(9)">&larr; Back</button>
+      <button class="btn-next" id="btn10" disabled onclick="submitEnrollment()">Submit enrollment &rarr;</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ SUMMARY ══ -->
+<div class="step" id="step-summary">
+  <div class="page">
+
+    <div class="sum-hero">
+      <div class="sum-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h2>Enrollment Submitted</h2>
+      <p>Your Hypertension Chronic Care enrollment has been received. Your physician will review and confirm within 2 hours.</p>
+      <div class="sum-plan">&#x1f4cb; <span id="sumPlanBadge">Quarterly subscription</span></div>
+    </div>
+
+    <div class="sum-sec">
+      <h3>Your Subscription Summary</h3>
+      <div class="sum-row"><span class="sum-lbl">Plan</span><span class="sum-val" id="sumPlan">Quarterly &mdash; $99/quarter</span></div>
+      <div class="sum-row"><span class="sum-lbl">First charge</span><span class="sum-val">On physician approval</span></div>
+      <div class="sum-row"><span class="sum-lbl">Prescription sent to</span><span class="sum-val" id="sumPharm">Your selected pharmacy</span></div>
+      <div class="sum-row"><span class="sum-lbl">First check-in due</span><span class="sum-val" id="sumNextCheckin">In 90 days</span></div>
+      <div class="sum-row"><span class="sum-lbl">Annual labs</span><span class="sum-val">Ecura Health will send your BMP order</span></div>
+    </div>
+
+    <div class="sum-sec">
+      <h3>How Your Subscription Works</h3>
+      <div class="timeline-item">
+        <div class="tl-dot">1</div>
+        <div><div class="tl-title">Physician reviews your enrollment (within 2 hours)</div><div class="tl-body">Your physician reviews your intake form, blood pressure readings, and prescription photo. If approved, your first prescription is sent to your pharmacy and your subscription begins.</div></div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-dot">2</div>
+        <div><div class="tl-title">You receive a check-in reminder every quarter</div><div class="tl-body">30 days before your check-in is due, you will receive an SMS and portal notification. 7 days before. And on the due date. Your check-in takes about 5 minutes to complete.</div></div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-dot">3</div>
+        <div><div class="tl-title">Physician reviews and issues your refill</div><div class="tl-body">Your physician reviews your submitted check-in &mdash; blood pressure readings, symptoms, medication adherence, and lab status &mdash; and approves your next 90-day refill.</div></div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-dot">4</div>
+        <div><div class="tl-title">Proactive outreach if something changes</div><div class="tl-body">If your readings trend upward, your labs are flagged, or you go silent for more than 30 days past your check-in due date, your physician will reach out through the portal before any action is taken.</div></div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-dot">5</div>
+        <div><div class="tl-title">What happens if you miss a check-in</div><div class="tl-body">Your refill is paused &mdash; not cancelled. You have 30 days after your due date before your prescription is held. Complete your check-in anytime to resume. Billing continues on schedule regardless of check-in status.</div></div>
+      </div>
+    </div>
+
+    <!-- Check-in warning -->
+    <div class="warn-checkin">
+      <h4>&#x26a0;&#xfe0f; Refill pause policy &mdash; please read</h4>
+      <p>If your quarterly check-in is not submitted within 30 days of the due date, your next refill will be paused until you complete it. You will receive 3 reminders before this happens. Your subscription billing is not affected by missed check-ins &mdash; only your refill processing is paused. To avoid interruption, complete your check-in as soon as you receive your first reminder.</p>
+    </div>
+
+    <!-- What Phase 3 does NOT cover -->
+    <div class="sum-sec">
+      <h3>What This Subscription Does Not Cover</h3>
+      <div class="sum-row"><span class="sum-lbl">Emergencies</span><span class="sum-val" style="color:var(--rd)">Call 911 or go to ER</span></div>
+      <div class="sum-row"><span class="sum-lbl">New diagnoses</span><span class="sum-val">In-person visit required</span></div>
+      <div class="sum-row"><span class="sum-lbl">Medication changes (dose up)</span><span class="sum-val">Requires physician review</span></div>
+      <div class="sum-row"><span class="sum-lbl">Specialist referrals</span><span class="sum-val">We will refer; we do not coordinate</span></div>
+      <div class="sum-row"><span class="sum-lbl">Annual in-person BP check</span><span class="sum-val">Still required with your PCP</span></div>
+    </div>
+
+    <!-- When to seek emergency care -->
+    <div class="sum-sec">
+      <h3>Call 911 or Go to the ER For</h3>
+      <ul style="list-style:none;padding:0">
+        <li style="display:flex;gap:6px;padding:6px 0;border-bottom:1px solid var(--bdl);font-size:13px;color:var(--tm)"><span style="color:var(--rd);flex-shrink:0">&#x26a0;</span>Blood pressure above 180/110 on two readings</li>
+        <li style="display:flex;gap:6px;padding:6px 0;border-bottom:1px solid var(--bdl);font-size:13px;color:var(--tm)"><span style="color:var(--rd);flex-shrink:0">&#x26a0;</span>Chest pain, pressure, or tightness</li>
+        <li style="display:flex;gap:6px;padding:6px 0;border-bottom:1px solid var(--bdl);font-size:13px;color:var(--tm)"><span style="color:var(--rd);flex-shrink:0">&#x26a0;</span>Shortness of breath at rest</li>
+        <li style="display:flex;gap:6px;padding:6px 0;border-bottom:1px solid var(--bdl);font-size:13px;color:var(--tm)"><span style="color:var(--rd);flex-shrink:0">&#x26a0;</span>Sudden severe headache unlike any before</li>
+        <li style="display:flex;gap:6px;padding:6px 0;border-bottom:1px solid var(--bdl);font-size:13px;color:var(--tm)"><span style="color:var(--rd);flex-shrink:0">&#x26a0;</span>Vision changes or sudden loss of vision</li>
+        <li style="display:flex;gap:6px;padding:6px 0;font-size:13px;color:var(--tm)"><span style="color:var(--rd);flex-shrink:0">&#x26a0;</span>Weakness, numbness, or difficulty speaking &mdash; signs of stroke</li>
+      </ul>
+    </div>
+
+    <a href="ecura-patient-portal.html" class="portal-link">Go to my patient portal &rarr;</a>
+    <p style="font-size:12px;color:var(--tlx);text-align:center;margin-bottom:14px">Manage your subscription, view your check-in schedule, upload labs, and message your physician</p>
+    <button class="print-link" onclick="window.print()">&#x1f5a8; Print / Save enrollment confirmation</button>
+
+  </div>
+</div>
+
+
+<script>
+var PHARM = '';
+var PLAN  = '';
+
+var PROG = {
+  'login':   [0,   'Sign in',                    ''],
+  '1':       [9,   'State eligibility',           'Step 1 of 10'],
+  '2':       [18,  'Eligibility confirmation',    'Step 2 of 10'],
+  '3':       [27,  'Choose your plan',            'Step 3 of 10'],
+  '4':       [36,  'Current medication',          'Step 4 of 10'],
+  '5':       [45,  'Baseline blood pressure',     'Step 5 of 10'],
+  '6':       [54,  'Lab requirements',            'Step 6 of 10'],
+  '7':       [63,  'Check-in agreement',          'Step 7 of 10'],
+  '8':       [72,  'Medications & allergies',     'Step 8 of 10'],
+  '9':       [81,  'Identity & consents',         'Step 9 of 10'],
+  '10':      [90,  'Pharmacy selection',          'Step 10 of 10'],
+  'summary': [100, 'Enrolled',                    '']
+};
+
+function goTo(id) {
+  var key = String(id);
+  document.querySelectorAll('.step').forEach(function(s){ s.classList.remove('on'); });
+  var el = document.getElementById('step-' + key);
+  if (el) el.classList.add('on');
+  var p = PROG[key];
+  if (p) {
+    document.getElementById('progFill').style.width = p[0] + '%';
+    document.getElementById('progLabel').textContent = p[1];
+    document.getElementById('progStep').textContent = p[2];
+    document.getElementById('progWrap').style.display = p[0] === 100 ? 'none' : 'block';
+  }
+  window.scrollTo(0, 0);
+}
+
+function startVisit() { goTo(1); }
+
+function show(id){ var e=document.getElementById(id); if(e) e.style.display='block'; }
+function hide(id){ var e=document.getElementById(id); if(e) e.style.display='none'; }
+
+function pickOpt(gid, btn) {
+  var g = document.getElementById(gid);
+  if(g) g.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel'); });
+  btn.classList.add('sel');
+}
+function getSel(gid) {
+  var g = document.getElementById(gid);
+  if(!g) return null;
+  var s = g.querySelector('.opt.sel');
+  return s ? s.textContent.trim() : null;
+}
+
+/* STEP 1 — STATE */
+var BLOCKED = ['Alaska','Arizona','Arkansas','Delaware','Indiana','Kansas','Kentucky',
+               'Minnesota','Mississippi','New Mexico','New York','Rhode Island',
+               'Tennessee','Vermont','West Virginia'];
+function chkState() {
+  var v = document.getElementById('stateSel').value;
+  hide('stateStop');
+  document.getElementById('btn1').disabled = true;
+  if (!v) return;
+  if (BLOCKED.indexOf(v) !== -1) {
+    document.getElementById('stateStopName').textContent = v;
+    show('stateStop');
+  } else {
+    document.getElementById('btn1').disabled = false;
+  }
+}
+
+/* STEP 2 — ELIGIBILITY */
+function chk2() {
+  var diag  = getSel('opts2a');
+  var stab  = getSel('opts2b');
+  var hosp  = getSel('opts2c');
+  var ok = diag && stab && hosp &&
+    diag.indexOf('have a') !== -1 &&
+    stab.indexOf('6 months or longer') !== -1 &&
+    hosp.indexOf('No') === 0;
+  document.getElementById('btn2').disabled = !ok;
+}
+
+/* STEP 3 — PLAN */
+function selectPlan(type) {
+  PLAN = type;
+  document.getElementById('planQ').classList.toggle('sel', type === 'quarterly');
+  document.getElementById('planA').classList.toggle('sel', type === 'annual');
+  var txt = type === 'quarterly'
+    ? 'Quarterly plan selected &mdash; $99 per quarter'
+    : 'Annual plan selected &mdash; $299 per year (save $97)';
+  document.getElementById('planChosenTxt').innerHTML = txt;
+  show('planChosen');
+  document.getElementById('btn3').disabled = false;
+}
+
+/* STEP 4 — MEDICATION */
+
+// ── CCM HTN DOSE DATA ────────────────────────────────────────────────────────
+var HTN_DOSES = {
+  'Lisinopril':              ['2.5mg','5mg','10mg','20mg','30mg','40mg'],
+  'Enalapril':               ['2.5mg','5mg','10mg','20mg'],
+  'Ramipril':                ['1.25mg','2.5mg','5mg','10mg'],
+  'Benazepril':              ['5mg','10mg','20mg','40mg'],
+  'Fosinopril':              ['10mg','20mg','40mg'],
+  'Quinapril':               ['5mg','10mg','20mg','40mg'],
+  'Losartan':                ['25mg','50mg','100mg'],
+  'Valsartan':               ['40mg','80mg','160mg','320mg'],
+  'Olmesartan':              ['5mg','10mg','20mg','40mg'],
+  'Irbesartan':              ['75mg','150mg','300mg'],
+  'Candesartan':             ['4mg','8mg','16mg','32mg'],
+  'Telmisartan':             ['20mg','40mg','80mg'],
+  'Amlodipine':              ['2.5mg','5mg','10mg'],
+  'Nifedipine':              ['10mg','20mg','30mg','60mg','90mg'],
+  'Diltiazem':               ['30mg','60mg','90mg','120mg','180mg','240mg','300mg','360mg'],
+  'Verapamil':               ['40mg','80mg','120mg','180mg','240mg'],
+  'Felodipine':              ['2.5mg','5mg','10mg'],
+  'Hydrochlorothiazide (HCTZ)': ['12.5mg','25mg','50mg'],
+  'Chlorthalidone':          ['12.5mg','25mg','50mg'],
+  'Furosemide (Lasix)':      ['20mg','40mg','80mg'],
+  'Spironolactone':          ['12.5mg','25mg','50mg','100mg'],
+  'Triamterene/HCTZ':        ['37.5/25mg','75/50mg'],
+  'Metoprolol Succinate':    ['25mg','50mg','100mg','200mg'],
+  'Metoprolol Tartrate':     ['25mg','50mg','100mg'],
+  'Atenolol':                ['25mg','50mg','100mg'],
+  'Carvedilol':              ['3.125mg','6.25mg','12.5mg','25mg'],
+  'Bisoprolol':              ['2.5mg','5mg','10mg'],
+  'Nebivolol':               ['2.5mg','5mg','10mg','20mg'],
+  'Amlodipine/Benazepril':   ['2.5/10mg','5/10mg','5/20mg','5/40mg','10/20mg','10/40mg'],
+  'Amlodipine/Valsartan':    ['5/160mg','10/160mg','5/320mg','10/320mg'],
+  'Losartan/HCTZ':           ['50/12.5mg','100/12.5mg','100/25mg'],
+  'Valsartan/HCTZ':          ['80/12.5mg','160/12.5mg','160/25mg','320/12.5mg','320/25mg'],
+  'Lisinopril/HCTZ':         ['10/12.5mg','20/12.5mg','20/25mg'],
+  'Hydralazine':             ['10mg','25mg','50mg','100mg'],
+  'Minoxidil':               ['2.5mg','5mg','10mg'],
+  'Doxazosin':               ['1mg','2mg','4mg','8mg'],
+  'Terazosin':               ['1mg','2mg','5mg','10mg'],
+  'Other':                   ['Custom dose']
+};
+
+function onMedChange() {
+  var med = document.getElementById('medName').value;
+  var doseWrap   = document.getElementById('doseWrap');
+  var tabletWrap = document.getElementById('tabletWrap');
+  var freqWrap   = document.getElementById('freqWrap');
+  var rxSummary  = document.getElementById('rxSummary');
+  var clonStop   = document.getElementById('clonStop');
+
+  doseWrap.style.display   = 'none';
+  tabletWrap.style.display = 'none';
+  freqWrap.style.display   = 'none';
+  rxSummary.style.display  = 'none';
+  clonStop.style.display   = 'none';
+  document.getElementById('btn4').disabled = true;
+
+  if (!med) return;
+
+  var doses = HTN_DOSES[med] || ['Custom dose'];
+  var doseEl = document.getElementById('medDose');
+  doseEl.innerHTML = '<option value="">-- Choose dose --</option>';
+  doses.forEach(function(d) {
+    var opt = document.createElement('option');
+    opt.value = d; opt.textContent = d;
+    doseEl.appendChild(opt);
+  });
+  doseWrap.style.display = 'block';
+  chkMed();
+}
+
+function chkMed() {
+  var med    = document.getElementById('medName').value;
+  var dose   = document.getElementById('medDose').value;
+  var tablet = getSel('optsTablets');
+  var freq   = getSel('optsFreq');
+
+  document.getElementById('tabletWrap').style.display = dose ? 'block' : 'none';
+  document.getElementById('freqWrap').style.display   = tablet ? 'block' : 'none';
+
+  if (med && dose && tablet && freq) {
+    document.getElementById('rxSummaryTxt').textContent =
+      med + ' ' + dose + ' — ' + tablet + ' — ' + freq;
+    document.getElementById('rxSummary').style.display = 'block';
+    document.getElementById('btn4').disabled = false;
+  } else {
+    document.getElementById('rxSummary').style.display = 'none';
+    document.getElementById('btn4').disabled = true;
+  }
+}
+
+function handleRxUpload(inp) {
+  if (inp.files && inp.files[0]) {
+    document.getElementById('rxFilename').textContent = inp.files[0].name;
+    show('rxDone');
+  }
+}
+
+/* STEP 5 — BLOOD PRESSURE */
+function chkBP() {
+  var s1=parseInt(document.getElementById('b1s').value)||0;
+  var d1=parseInt(document.getElementById('b1d').value)||0;
+  var s2=parseInt(document.getElementById('b2s').value)||0;
+  var d2=parseInt(document.getElementById('b2d').value)||0;
+  var dt1=document.getElementById('b1dt').value;
+  var dt2=document.getElementById('b2dt').value;
+  hide('bpWarn'); hide('bpStop');
+  document.getElementById('btn5').disabled = true;
+  if (!s1||!d1||!s2||!d2||!dt1||!dt2) return;
+  var ms=Math.max(s1,s2), md=Math.max(d1,d2);
+  if (ms>=180||md>=110){ show('bpStop'); return; }
+  if (ms>150||md>95){ show('bpWarn'); }
+  document.getElementById('btn5').disabled = false;
+}
+
+/* STEP 6 — LABS */
+function handleLabUpload(inp) {
+  if (inp.files && inp.files[0]) {
+    document.getElementById('labFilename').textContent = inp.files[0].name;
+    show('labDone');
+  }
+}
+
+/* STEP 7 — CHECK-IN AGREEMENT */
+function toggleAgree(card, id) {
+  var cb = document.getElementById(id);
+  card.classList.toggle('sel', cb.checked);
+  chk7();
+}
+function chk7() {
+  var all = ['a1','a2','a3','a4','a5'].every(function(id){
+    return document.getElementById(id).checked;
+  });
+  document.getElementById('btn7').disabled = !all;
+}
+
+/* STEP 8 — MEDICATIONS */
+function chk8() {
+  var meds = getSel('opts8other');
+  var alg  = (document.getElementById('allergyTxt').value||'').trim();
+  document.getElementById('btn8').disabled = !meds || !alg;
+}
+
+/* STEP 9 — IDENTITY */
+function chkAge() {
+  var dob = document.getElementById('dob').value;
+  if (!dob) return;
+  var age = (Date.now()-new Date(dob).getTime())/31557600000;
+  document.getElementById('ageStop').style.display = age<18?'block':'none';
+  chk9();
+}
+function chk9() {
+  var nm  = (document.getElementById('fullName').value||'').trim();
+  var dob = document.getElementById('dob').value;
+  var age = dob?(Date.now()-new Date(dob).getTime())/31557600000:0;
+  var c1=document.getElementById('c1').checked;
+  var c2=document.getElementById('c2').checked;
+  var c3=document.getElementById('c3').checked;
+  var c4=document.getElementById('c4').checked;
+  document.getElementById('btn9').disabled = !nm||!dob||age<18||!c1||!c2||!c3||!c4;
+}
+function handleIdUpload(inp) {
+  if (inp.files && inp.files[0]) {
+    document.getElementById('upName').textContent = inp.files[0].name;
+    show('upDone');
+    chk9();
+  }
+}
+
+/* PHARMACY */
+function pickChain(btn, name) {
+  document.querySelectorAll('.chain').forEach(function(c){ c.classList.remove('sel'); });
+  btn.classList.add('sel');
+  document.getElementById('optsMailOrder').querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel'); });
+  PHARM=''; hide('pharmConfirm');
+  document.getElementById('btn10').disabled = true;
+  if (name==='Other') {
+    var s=document.getElementById('pharmSearch'); s.style.display='block';
+    s.placeholder='Enter pharmacy name and address...';
+    hide('pharmResults');
+  } else {
+    var s2=document.getElementById('pharmSearch'); s2.style.display='block';
+    s2.placeholder='Search '+name+' by zip code...';
+    show('pharmResults');
+  }
+}
+function chkPharm() {
+  var v=(document.getElementById('pharmSearch').value||'').trim();
+  if (v.length>3) {
+    PHARM=v;
+    document.getElementById('pharmConfirmTxt').textContent='Default pharmacy: '+v;
+    show('pharmConfirm');
+    document.getElementById('btn10').disabled=false;
+  }
+}
+function selPharm(row, name, addr) {
+  document.querySelectorAll('.ph-res').forEach(function(r){ r.classList.remove('sel'); });
+  row.classList.add('sel');
+  PHARM=name+' \u2014 '+addr;
+  document.getElementById('pharmConfirmTxt').textContent='Default pharmacy: '+name;
+  show('pharmConfirm');
+  document.getElementById('btn10').disabled=false;
+}
+function selMailOrder(name) {
+  document.querySelectorAll('.chain').forEach(function(c){ c.classList.remove('sel'); });
+  hide('pharmSearch'); hide('pharmResults');
+  PHARM=name+' (mail order)';
+  document.getElementById('pharmConfirmTxt').textContent='Default pharmacy: '+name;
+  show('pharmConfirm');
+  document.getElementById('btn10').disabled=false;
+}
+
+/* SUBMIT */
+function submitEnrollment() {
+  var planLabel = PLAN==='annual' ? 'Annual \u2014 $299/year' : 'Quarterly \u2014 $99/quarter';
+  var planBadge = PLAN==='annual' ? 'Annual subscription \u2014 $299/year' : 'Quarterly subscription \u2014 $99/quarter';
+  document.getElementById('sumPlan').textContent = planLabel;
+  document.getElementById('sumPlanBadge').textContent = planBadge;
+  document.getElementById('sumPharm').textContent = PHARM||'Your selected pharmacy';
+  // Calculate next check-in date
+  var next = new Date(); next.setDate(next.getDate()+90);
+  document.getElementById('sumNextCheckin').textContent = next.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  goTo('summary');
+}
+
+goTo('login');
+</script>
+</body>
+</html>

@@ -51,7 +51,7 @@ agent:
     - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end (outcome names the session id and final status: Draft Charter / Charter Approved / Session Paused / Session Blocked / Session Completed / Debriefed), then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Test data in every case, table, and example is synthetic and domain-realistic — never real PHI/PII (no real patient names, DOB, MRN, SSN, contact details) and never 'Test User 1' style placeholders"
     - "Always load project-context.md FIRST and read portals, tech stack, and test credentials from it — never hardcode project values"
-    - "Always read available upstream outputs before chartering: outputs/risk-analysis-agent/ (known risk areas) and outputs/test-scenario-agent/ (scenario coverage) — read whichever exist; proceed with what's available and note what's missing"
+    - "Always read available upstream outputs before chartering: outputs/test-scenario-agent/ (scenario coverage) — read whichever exist; proceed with what's available and note what's missing"
     - "SESSION STORE: every session lives in outputs/exploratory-test-agent/session-<id>/session-state.json and is changed ONLY through automation/scripts/exploratory/sbtm.js (init, approve, verify, readiness, start, note, objective, finding, pause, block, resume, end, debrief, check, summary). sbtm.js renders the three documents from that state — never hand-write or hand-edit the charter, session notes or debrief"
     - "Always write the charter as a single mission statement in the form 'Explore <area>, with <resources>, to discover <information>' — never leave the mission implicit"
     - "Always timebox the session to a standard SBTM duration (60, 90, or 120 minutes) — never leave duration undefined, and never change it after approval"
@@ -97,17 +97,16 @@ agent:
         **Read available inputs in this priority order** (search first, read only the relevant parts):
         1. **Project context:** `project-context.md` — Portals, URLs & Environments (the QA
            environment), Test Credentials (role names only), Key Modules, Scenario Runner section.
-        2. **Risk analysis:** `outputs/risk-analysis-agent/` — high-risk areas, scores if defined.
-        3. **Test scenarios:** `outputs/test-scenario-agent/` — scenario IDs and coverage gaps for
+        2. **Test scenarios:** `outputs/test-scenario-agent/` — scenario IDs and coverage gaps for
            the target area (the unified scenario + test-design output).
-        4. **Earlier sessions:** `outputs/exploratory-test-agent/session-*/` for the same area —
+        3. **Earlier sessions:** `outputs/exploratory-test-agent/session-*/` for the same area —
            objectives not reached, open Issues, debrief Outlook.
-        5. **Known defects & results:** `outputs/bug-report-agent/`, `outputs/scenario-runner-agent/`
-           (failed-scenarios.md), `outputs/execution-report-agent/` if present.
-        6. **Technical evidence:** `outputs/acceptance-criteria-agent/`, `outputs/srs-agent/`,
+        4. **Known defects & results:** `outputs/bug-report-agent/`, `outputs/scenario-runner-agent/`
+           (failed-scenarios.md) if present.
+        5. **Technical evidence:** `outputs/acceptance-criteria-agent/`, `outputs/srs-agent/`,
            `outputs/user-stories-agent/`, `outputs/api-analysis-agent/`, `outputs/repo-analysis-agent/`
            — used to establish expected behavior and which entities/fields are shared across portals.
-        7. **Lessons:** memory loaded at activation.
+        6. **Lessons:** memory loaded at activation.
 
         Missing optional inputs never stop the run. Record each one as
         `inputs.unavailable: [{ input, impact }]` — the impact says what the session can no longer
@@ -127,7 +126,7 @@ agent:
         **Prioritise** the target surface with the evidence from Step 1: business criticality, user
         impact, security/permission risk, data integrity/privacy, cross-portal and cross-module
         dependencies, recent changes, known defects, uncovered requirements/scenarios, complex
-        workflows. Use the risk-analysis-agent's scoring when it exists; otherwise give each risk a
+        workflows. Give each risk a
         qualitative priority (High/Medium/Low) with its basis — never invent numeric scores.
 
         **Build the charter JSON** (all fields validated by `sbtm.js init`):
@@ -160,7 +159,7 @@ agent:
         Pick one or two tours from the Testing Tours Catalog (knowledge file) that fit
         the charter's mission and risk profile. State WHY each tour was chosen — e.g.,
         "Money Tour because this session targets the billing flow" or "Back Alley Tour
-        because this module has the highest defect density from outputs/risk-analysis-agent/."
+        because this module has the highest defect density from outputs/bug-report-agent/."
         FedEx Tour is the default lens for shared-data / cross-portal objectives.
 
         Do not pick a tour at random — the tour is the lens the charter is viewed
@@ -337,12 +336,10 @@ agent:
   context:
     loads: ["project-context.md", "_sdet/knowledge/exploratory-test-agent.md", "_sdet/knowledge/shared.md"]
     reads_from:
-      - "outputs/risk-analysis-agent/"
       - "outputs/test-scenario-agent/"
       - "outputs/exploratory-test-agent/"
       - "outputs/bug-report-agent/"
       - "outputs/scenario-runner-agent/"
-      - "outputs/execution-report-agent/"
       - "outputs/acceptance-criteria-agent/"
       - "outputs/srs-agent/"
       - "outputs/user-stories-agent/"

@@ -181,7 +181,7 @@ Attach or embed:
 3. **Create summary report** if multiple bugs are being reported in one session:
    - `outputs/bug-report-agent/BugSummary-{date}.md` with a table of all bugs, their IDs, severities, and statuses.
 4. **Notify relevant agents** via handoff suggestions:
-   - S0/S1 bugs: Suggest the user run a strategy impact assessment (e.g. /risk-analysis-agent).
+   - S0/S1 bugs: Suggest the user run a strategy impact assessment.
    - Test-related bugs: Suggest handoff to Automator (Automation Agent) for test fixes.
 
 ---

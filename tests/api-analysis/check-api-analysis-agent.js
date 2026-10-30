@@ -30,13 +30,12 @@ const check = (cond, msg) => {
 const YAML = '_sdet/agents/api-analysis-agent.yaml';
 const KNOW = '_sdet/knowledge/api-analysis-agent.md';
 const SPEC = '_sdet/knowledge/api-analysis-agent/spec-lint.md';
-const ALIAS = '.claude/commands/swagger-agent.md';
+const ALIAS = '.claude/skills/swagger-agent/SKILL.md';
 
 for (const f of [
   YAML,
   KNOW,
   SPEC,
-  '.claude/commands/api-analysis-agent.md',
   '.claude/skills/api-analysis-agent/SKILL.md',
 ]) {
   check(exists(f), `file exists: ${f}`);

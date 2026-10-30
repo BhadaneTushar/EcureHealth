@@ -21,9 +21,8 @@
 
 ### Scope Boundary Rules (vs. other reporting agents)
 - Digest writes the **point-in-time management summary at cycle/milestone/release close**
-  — a verdict document read once, at sign-off. Distinct from **execution-report-agent**
-  (run-level detail for one execution pass) and **qa-dashboard-agent** (live metrics)
-- Digest reads what those and other agents already produced — it does not re-run tests,
+  — a verdict document read once, at sign-off
+- Digest reads what other agents already produced — it does not re-run tests,
   re-verify defects, or duplicate their per-run detail; it synthesizes into a decision doc
 
 ### Defect Data Rules
@@ -100,7 +99,7 @@ Defect summary is ALWAYS a Severity x Status matrix, never a single total:
    descoped mid-cycle, deprioritized, data unavailability. No reason = unexplained scope
    slippage, flagged as a risk, not silently reported
 5. Negative variance on a module tagged High/Critical risk (per
-   `outputs/risk-analysis-agent/` or scenario risk distribution, if available) is called
+   scenario risk distribution, if available) is called
    out explicitly — it directly affects escaped-defect risk and the release recommendation
 
 ## Release Recommendation Rubric

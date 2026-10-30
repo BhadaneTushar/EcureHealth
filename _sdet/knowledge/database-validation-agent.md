@@ -13,7 +13,7 @@
 - **Reconciliation checks are always source-vs-target pairs** — a target-only row count can pass
   while rows were dropped and different ones duplicated in their place
 - **Never invent table names, column names, row counts, or expected values** — pull them from
-  `outputs/database-analysis-agent/`, `outputs/migration-agent/`, or ask the user
+  `outputs/database-analysis-agent/` or ask the user
 - **A Critical/High finding from database-analysis-agent's testability matrix without a
   corresponding check here is a coverage gap** — report it explicitly, never drop it silently
 
@@ -74,8 +74,8 @@ Verifies denormalized or duplicated data stays in sync with its source of truth.
 ## ETL / Data-Load Validation Checklist
 
 Applied to recurring ETL / sync data loads (scheduled or continuous). A one-off migration event
-(baseline, execution, cutover reconciliation, rollback) is migration-agent's scope, with its own
-event-scoped procedure; this checklist covers the loads that keep running after cutover:
+(baseline, execution, cutover reconciliation, rollback) is out of scope for this agent;
+this checklist covers the loads that keep running after cutover:
 
 | # | Check | Method | Pass Criteria |
 |---|-------|--------|----------------|

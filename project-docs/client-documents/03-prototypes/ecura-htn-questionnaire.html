@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hypertension Refill — Ecura Health</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,300&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f4f6fa; --white:#fff; --sl:#3b5998; --sl-l:#eef1fa; --sl-m:#8fa3d0; --sl-d:#2a4080;
+  --tx:#111827; --tm:#374151; --tl:#6b7280; --bd:#d1d9e6; --bdl:#e8ecf4;
+  --gn:#15803d; --gnl:#f0fdf4; --gnb:#86efac;
+  --am:#b45309; --aml:#fffbeb; --amb:#fcd34d;
+  --rd:#dc2626; --rdl:#fef2f2; --rdb:#fca5a5;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh}
+
+/* NAV */
+nav{background:var(--white);border-bottom:1px solid var(--bd);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:50}
+.logo{font-family:'Fraunces',serif;font-size:19px;color:var(--tx);text-decoration:none}
+.logo em{color:var(--sl);font-style:italic}
+.nav-tag{font-size:11px;color:var(--tl);background:var(--bg);border:1px solid var(--bd);border-radius:20px;padding:3px 10px}
+
+/* PROGRESS */
+#progWrap{background:var(--white);border-bottom:1px solid var(--bd);padding:10px 5%}
+.prog-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--tl);margin-bottom:5px}
+.prog-track{height:5px;background:var(--bdl);border-radius:3px;overflow:hidden}
+#progFill{height:100%;background:linear-gradient(90deg,var(--sl-d),var(--sl));border-radius:3px;width:0%;transition:width .4s ease}
+
+/* STEPS — hidden by default, shown with .on */
+.step{display:none}
+.step.on{display:block}
+
+/* PAGE WRAP */
+.page{max-width:600px;margin:0 auto;padding:28px 20px 80px}
+
+/* CARD */
+.card{background:var(--white);border:1px solid var(--bd);border-radius:14px;padding:22px;margin-bottom:14px}
+.step-n{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sl);margin-bottom:8px}
+.step-q{font-family:'Fraunces',serif;font-size:22px;font-weight:400;line-height:1.3;margin-bottom:6px}
+.step-h{font-size:13px;color:var(--tl);line-height:1.7}
+
+/* OPTIONS */
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.opt{display:flex;align-items:flex-start;gap:11px;padding:12px 14px;border:1.5px solid var(--bd);border-radius:10px;cursor:pointer;background:var(--white);text-align:left;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--tm);transition:border-color .15s,background .15s;width:100%}
+.opt:hover{border-color:var(--sl-m);background:var(--sl-l)}
+.opt.sel{border-color:var(--sl);background:var(--sl-l);color:var(--tx)}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--bd);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:.15s}
+.opt.sel .dot{border-color:var(--sl);background:var(--sl)}
+.opt.sel .dot::after{content:'';width:6px;height:6px;background:var(--white);border-radius:50%;display:block}
+
+/* INPUTS */
+.lbl{display:block;font-size:12px;font-weight:600;color:var(--tl);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;margin-top:14px}
+.inp{width:100%;padding:12px 14px;border:1.5px solid var(--bd);border-radius:10px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--tx);background:var(--white);outline:none;transition:border-color .2s}
+.inp:focus{border-color:var(--sl)}
+.sel-inp{width:100%;padding:12px 14px;border:1.5px solid var(--bd);border-radius:10px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--tx);background:var(--white);outline:none;appearance:none;cursor:pointer}
+.sel-inp:focus{border-color:var(--sl)}
+
+/* BP INPUTS */
+.bp-row{display:flex;align-items:center;gap:10px;margin:10px 0}
+.bp-grp{display:flex;flex-direction:column;align-items:center;gap:3px}
+.bp-n{width:84px;padding:11px;border:1.5px solid var(--bd);border-radius:10px;font-size:20px;font-family:'DM Mono',monospace;text-align:center;outline:none;transition:border-color .2s;color:var(--tx)}
+.bp-n:focus{border-color:var(--sl)}
+.bp-lbl{font-size:10px;color:var(--tl);text-transform:uppercase;letter-spacing:.06em}
+.bp-sl{font-size:24px;font-weight:300;color:var(--tl);padding-bottom:12px}
+
+/* NOTICE */
+.notice{display:flex;gap:9px;align-items:flex-start;padding:11px 14px;border-radius:9px;font-size:13px;line-height:1.65;margin-top:12px}
+.n-info{background:var(--sl-l);border:1px solid var(--sl-m);color:var(--sl-d)}
+.n-warn{background:var(--aml);border:1px solid var(--amb);color:var(--am)}
+.n-ok{background:var(--gnl);border:1px solid var(--gnb);color:var(--gn)}
+
+/* HARD STOP */
+.hstop{background:var(--rdl);border:2px solid var(--rdb);border-radius:13px;padding:22px;text-align:center;margin-top:14px}
+.hstop-icon{font-size:34px;margin-bottom:10px}
+.hstop h3{font-family:'Fraunces',serif;font-size:20px;font-weight:400;color:var(--rd);margin-bottom:8px}
+.hstop p{font-size:13px;color:var(--tm);line-height:1.7;margin-bottom:14px}
+.hstop-btn{background:var(--rd);color:#fff;border:none;padding:10px 22px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
+.hstop.warn{background:var(--aml);border-color:var(--amb)}
+.hstop.warn h3{color:var(--am)}
+.hstop.warn .hstop-btn{background:var(--am)}
+
+/* BUTTONS */
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.row.right{justify-content:flex-end}
+.btn-back{background:transparent;border:1.5px solid var(--bd);color:var(--tl);padding:10px 20px;border-radius:50px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.15s}
+.btn-back:hover{border-color:var(--sl-m);color:var(--sl)}
+.btn-next{background:var(--sl);color:#fff;border:none;padding:11px 24px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.15s}
+.btn-next:hover:not(:disabled){background:var(--sl-d)}
+.btn-next:disabled{opacity:.35;cursor:not-allowed}
+
+/* LOGIN */
+.login-wrap{min-height:calc(100vh - 56px);display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{background:var(--white);border:1px solid var(--bd);border-radius:18px;padding:34px 30px;width:100%;max-width:400px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.login-logo{font-family:'Fraunces',serif;font-size:24px;font-weight:400;text-align:center;margin-bottom:4px}
+.login-logo em{color:var(--sl);font-style:italic}
+.login-sub{font-size:13px;color:var(--tl);text-align:center;margin-bottom:22px}
+.btn-signin{width:100%;background:var(--sl);color:#fff;border:none;padding:13px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:6px;transition:.15s}
+.btn-signin:hover{background:var(--sl-d)}
+.btn-guest{width:100%;background:var(--bg);color:var(--tx);border:1.5px solid var(--bd);padding:11px;border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:8px;transition:.15s}
+.btn-guest:hover{border-color:var(--sl-m);background:var(--sl-l)}
+.login-or{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--tl);margin:12px 0}
+.login-or::before,.login-or::after{content:'';flex:1;height:1px;background:var(--bd)}
+.login-foot{text-align:center;font-size:13px;color:var(--tl);margin-top:14px}
+.login-foot a{color:var(--sl);text-decoration:none;font-weight:600}
+
+/* PHARMACY */
+.chain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.chain{border:1.5px solid var(--bd);border-radius:10px;padding:12px 6px;text-align:center;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;color:var(--tm);background:var(--white);transition:.15s}
+.chain:hover{border-color:var(--sl-m);background:var(--sl-l)}
+.chain.sel{border-color:var(--sl);background:var(--sl-l);color:var(--sl)}
+.chain-icon{font-size:18px;margin-bottom:4px}
+.ph-res{border:1.5px solid var(--bd);border-radius:10px;padding:11px 14px;margin-top:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:.15s}
+.ph-res:hover{border-color:var(--sl-m);background:var(--sl-l)}
+.ph-res.sel{border-color:var(--sl);background:var(--sl-l)}
+.ph-nm{font-size:13px;font-weight:600}
+.ph-ad{font-size:11px;color:var(--tl)}
+
+/* CONSENTS */
+.con-row{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border:1.5px solid var(--bd);border-radius:10px;margin-bottom:8px;cursor:pointer;transition:.15s}
+.con-row:hover{border-color:var(--sl-m)}
+.con-row input{margin-top:2px;flex-shrink:0;accent-color:var(--sl)}
+.con-row span{font-size:13px;color:var(--tm);line-height:1.6}
+
+/* UPLOAD */
+.upload-box{border:2px dashed var(--bd);border-radius:11px;padding:22px;text-align:center;cursor:pointer;transition:.2s;background:var(--bg)}
+.upload-box:hover{border-color:var(--sl-m);background:var(--sl-l)}
+
+/* POLICY BOX */
+.policy{background:var(--sl-l);border:1.5px solid var(--sl-m);border-radius:11px;padding:14px 16px;margin-top:14px}
+.policy h4{font-size:13px;font-weight:700;color:var(--sl-d);margin-bottom:5px}
+.policy p{font-size:13px;color:var(--tm);line-height:1.7}
+
+/* PCP BOX */
+.pcp{background:var(--sl-l);border:1.5px solid var(--sl-m);border-radius:12px;padding:16px 18px;margin-bottom:14px;display:flex;gap:11px}
+.pcp-icon{font-size:22px;flex-shrink:0}
+.pcp h4{font-size:14px;font-weight:700;color:var(--sl-d);margin-bottom:4px}
+.pcp p{font-size:13px;color:var(--tm);line-height:1.7}
+
+/* SUMMARY */
+.sum-hero{background:var(--white);border:1px solid var(--bd);border-radius:14px;padding:26px;text-align:center;margin-bottom:14px}
+.sum-check{width:60px;height:60px;border-radius:50%;background:var(--gnl);border:2px solid var(--gnb);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.sum-check svg{stroke:var(--gn);width:26px;height:26px;stroke-width:2.5;fill:none}
+.sum-hero h2{font-family:'Fraunces',serif;font-size:24px;font-weight:400;margin-bottom:8px}
+.sum-hero p{font-size:13px;color:var(--tl);max-width:360px;margin:0 auto;line-height:1.7}
+.sum-sec{background:var(--white);border:1px solid var(--bd);border-radius:13px;padding:18px;margin-bottom:13px}
+.sum-sec h3{font-family:'Fraunces',serif;font-size:17px;font-weight:400;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--bdl)}
+.sum-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bdl);font-size:13px}
+.sum-row:last-child{border-bottom:none}
+.sum-lbl{color:var(--tl)}
+.sum-val{font-weight:600;color:var(--tx);text-align:right}
+.care{background:var(--white);border:1px solid var(--bd);border-radius:11px;padding:15px 17px;margin-bottom:10px}
+.care h4{font-size:14px;font-weight:600;margin-bottom:9px;display:flex;align-items:center;gap:6px}
+.care ul{list-style:none;padding:0}
+.care ul li{font-size:13px;color:var(--tm);padding:5px 0;border-bottom:1px solid var(--bdl);line-height:1.6;display:flex;gap:7px}
+.care ul li:last-child{border-bottom:none}
+.care ul li::before{content:"→";color:var(--sl);font-weight:700;flex-shrink:0}
+.warn-ul{list-style:none;padding:0}
+.warn-ul li{font-size:13px;color:var(--tm);padding:6px 0;border-bottom:1px solid var(--bdl);line-height:1.6;display:flex;gap:6px}
+.warn-ul li:last-child{border-bottom:none}
+.warn-ul li::before{content:"⚠";font-size:11px;flex-shrink:0;margin-top:2px}
+.portal-link{display:block;text-align:center;padding:14px;background:var(--sl-d);color:#fff;border-radius:50px;font-size:14px;font-weight:700;text-decoration:none;margin:20px 0 8px;transition:.15s}
+.portal-link:hover{background:var(--sl)}
+.print-link{display:block;text-align:center;padding:11px;background:transparent;color:var(--tl);border:1.5px solid var(--bd);border-radius:50px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.15s}
+.print-link:hover{border-color:var(--sl-m);color:var(--sl)}
+.refill-badge{display:inline-flex;align-items:center;gap:4px;background:var(--gnl);border:1px solid var(--gnb);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;color:var(--gn);margin-bottom:10px}
+
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:var(--bd);border-radius:2px}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">Ecura<em>Health</em></a>
+  <span class="nav-tag">HTN Refill Visit</span>
+</nav>
+
+<div id="progWrap">
+  <div class="prog-meta">
+    <span id="progLabel">Sign in</span>
+    <span id="progStep"></span>
+  </div>
+  <div class="prog-track"><div id="progFill"></div></div>
+</div>
+
+<!-- LOGIN -->
+<div class="step on" id="step-login">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo">Ecura<em>Health</em></div>
+      <div class="login-sub">Sign in to start your Hypertension refill visit</div>
+      <div class="notice n-info" style="margin-bottom:18px">
+        For patients 18+ with an existing hypertension diagnosis currently on BP medication.
+      </div>
+      <label class="lbl" style="margin-top:0">Email address</label>
+      <input class="inp" type="email" id="eml" placeholder="you@email.com">
+      <label class="lbl">Password</label>
+      <input class="inp" type="password" id="pw" placeholder="••••••••">
+      <button class="btn-signin" onclick="startVisit()">Sign in and start visit</button>
+      <div class="login-or">or</div>
+      <button class="btn-guest" onclick="startVisit()">Continue as guest / new patient</button>
+      <div class="login-foot">No account? <a href="#" onclick="startVisit();return false">Create one free</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 1 — STATE -->
+<div class="step" id="step-1">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 1 of 9</div>
+      <div class="step-q">What state are you currently in?</div>
+      <div class="step-h">We need to confirm your location. Ecura Health is not available in all states.</div>
+      <label class="lbl">Select your state</label>
+      <select class="sel-inp" id="stateSel" onchange="chkState()">
+        <option value="">Choose a state...</option>
+        <option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option>
+        <option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option>
+        <option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option>
+        <option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option>
+        <option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option>
+        <option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option>
+        <option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option>
+        <option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option>
+        <option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option>
+        <option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option>
+        <option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option>
+        <option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option>
+        <option>Wisconsin</option><option>Wyoming</option>
+      </select>
+      <div id="stateStop" style="display:none">
+        <div class="hstop warn" style="margin-top:14px">
+          <div class="hstop-icon">⚠️</div>
+          <h3>Not available in your state</h3>
+          <p>Ecura Health does not offer async telemedicine in <strong id="stateStopName"></strong>. Please contact your primary care physician for your refill.</p>
+          <button class="hstop-btn" onclick="document.getElementById('stateSel').value='';document.getElementById('stateStop').style.display='none';document.getElementById('btn1').disabled=true">Choose another state</button>
+        </div>
+      </div>
+    </div>
+    <div class="row right"><button class="btn-next" id="btn1" disabled onclick="goTo(2)">Continue &rarr;</button></div>
+  </div>
+</div>
+
+<!-- STEP 2 — DIAGNOSIS -->
+<div class="step" id="step-2">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 2 of 9</div>
+      <div style="margin-bottom:8px"><span class="refill-badge">&#x1f504; Refill Visit</span></div>
+      <div class="step-q">Has hypertension been diagnosed by a licensed physician?</div>
+      <div class="step-h">This service is for patients with an existing diagnosis. We do not provide new diagnoses.</div>
+      <div class="opts" id="opts2">
+        <button class="opt" onclick="pick2('Yes')"><span class="dot"></span><span><strong>Yes</strong> &mdash; I have a documented hypertension diagnosis</span></button>
+        <button class="opt" onclick="pick2('No')"><span class="dot"></span><span><strong>No</strong> &mdash; I have not been formally diagnosed</span></button>
+      </div>
+      <div id="diagStop" style="display:none">
+        <div class="hstop" style="margin-top:14px">
+          <div class="hstop-icon">&#x1f9ea;</div>
+          <h3>In-person visit required</h3>
+          <p>A new hypertension diagnosis requires a physical examination. Please see your primary care provider for an initial evaluation.</p>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(1)">&larr; Back</button>
+      <button class="btn-next" id="btn2" disabled onclick="goTo(3)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 3 — MEDICATION -->
+<div class="step" id="step-3">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 3 of 9</div>
+      <div class="step-q">What blood pressure medication are you taking?</div>
+      <div class="step-h">Enter the name as it appears on your prescription label, including dose if known.</div>
+      <div class="notice n-warn" style="margin-top:14px">
+        <strong>Clonidine (Catapres) is not available through Ecura Health.</strong> It requires supervised management due to rebound hypertension risk.
+      </div>
+<label class="lbl" style="margin-top:14px">Select your blood pressure medication</label>
+      <select class="sel-inp" id="medName" onchange="onMedChange()">
+        <option value="">-- Choose medication --</option>
+        <optgroup label="ACE Inhibitors">
+          <option value="Lisinopril">Lisinopril</option>
+          <option value="Enalapril">Enalapril</option>
+          <option value="Ramipril">Ramipril</option>
+          <option value="Benazepril">Benazepril</option>
+          <option value="Fosinopril">Fosinopril</option>
+          <option value="Quinapril">Quinapril</option>
+        </optgroup>
+        <optgroup label="ARBs (Angiotensin Receptor Blockers)">
+          <option value="Losartan">Losartan (Cozaar)</option>
+          <option value="Valsartan">Valsartan (Diovan)</option>
+          <option value="Olmesartan">Olmesartan (Benicar)</option>
+          <option value="Irbesartan">Irbesartan (Avapro)</option>
+          <option value="Candesartan">Candesartan (Atacand)</option>
+          <option value="Telmisartan">Telmisartan (Micardis)</option>
+        </optgroup>
+        <optgroup label="Calcium Channel Blockers">
+          <option value="Amlodipine">Amlodipine (Norvasc)</option>
+          <option value="Nifedipine">Nifedipine (Procardia)</option>
+          <option value="Diltiazem">Diltiazem (Cardizem)</option>
+          <option value="Verapamil">Verapamil (Calan)</option>
+          <option value="Felodipine">Felodipine</option>
+        </optgroup>
+        <optgroup label="Diuretics">
+          <option value="Hydrochlorothiazide (HCTZ)">Hydrochlorothiazide (HCTZ)</option>
+          <option value="Chlorthalidone">Chlorthalidone</option>
+          <option value="Furosemide (Lasix)">Furosemide (Lasix)</option>
+          <option value="Spironolactone">Spironolactone (Aldactone)</option>
+          <option value="Triamterene/HCTZ">Triamterene / HCTZ (Dyazide)</option>
+        </optgroup>
+        <optgroup label="Beta Blockers">
+          <option value="Metoprolol Succinate">Metoprolol Succinate (Toprol-XL)</option>
+          <option value="Metoprolol Tartrate">Metoprolol Tartrate (Lopressor)</option>
+          <option value="Atenolol">Atenolol (Tenormin)</option>
+          <option value="Carvedilol">Carvedilol (Coreg)</option>
+          <option value="Bisoprolol">Bisoprolol (Zebeta)</option>
+          <option value="Nebivolol">Nebivolol (Bystolic)</option>
+        </optgroup>
+        <optgroup label="Combination Pills">
+          <option value="Amlodipine/Benazepril">Amlodipine / Benazepril (Lotrel)</option>
+          <option value="Amlodipine/Valsartan">Amlodipine / Valsartan (Exforge)</option>
+          <option value="Losartan/HCTZ">Losartan / HCTZ (Hyzaar)</option>
+          <option value="Valsartan/HCTZ">Valsartan / HCTZ (Diovan HCT)</option>
+          <option value="Lisinopril/HCTZ">Lisinopril / HCTZ (Zestoretic)</option>
+        </optgroup>
+        <optgroup label="Other">
+          <option value="Hydralazine">Hydralazine</option>
+          <option value="Minoxidil">Minoxidil (oral)</option>
+          <option value="Doxazosin">Doxazosin (Cardura)</option>
+          <option value="Terazosin">Terazosin (Hytrin)</option>
+          <option value="Other">Other (not listed)</option>
+        </optgroup>
+      </select>
+
+      <div id="doseWrap" style="display:none;margin-top:14px">
+        <label class="lbl" style="margin-top:0">Select your dose</label>
+        <select class="sel-inp" id="medDose" onchange="chkMed()">
+          <option value="">-- Choose dose --</option>
+        </select>
+      </div>
+
+      <div id="tabletWrap" style="display:none;margin-top:14px">
+        <label class="lbl" style="margin-top:0">How many tablets do you take per dose?</label>
+        <div class="opts" id="optsTablets">
+          <button class="opt" onclick="pickOpt('optsTablets',this);chkMed()"><span class="dot"></span><span>&frac12; tablet (0.5 tablet)</span></button>
+          <button class="opt" onclick="pickOpt('optsTablets',this);chkMed()"><span class="dot"></span><span>1 tablet</span></button>
+          <button class="opt" onclick="pickOpt('optsTablets',this);chkMed()"><span class="dot"></span><span>1&frac12; tablets (1.5 tablets)</span></button>
+          <button class="opt" onclick="pickOpt('optsTablets',this);chkMed()"><span class="dot"></span><span>2 tablets</span></button>
+        </div>
+      </div>
+
+      <div id="freqWrap" style="display:none;margin-top:14px">
+        <label class="lbl" style="margin-top:0">How often do you take it?</label>
+        <div class="opts" id="optsFreq">
+          <button class="opt" onclick="pickOpt('optsFreq',this);chkMed()"><span class="dot"></span><span>Once daily (every morning)</span></button>
+          <button class="opt" onclick="pickOpt('optsFreq',this);chkMed()"><span class="dot"></span><span>Once daily (every evening)</span></button>
+          <button class="opt" onclick="pickOpt('optsFreq',this);chkMed()"><span class="dot"></span><span>Twice daily (morning and evening)</span></button>
+          <button class="opt" onclick="pickOpt('optsFreq',this);chkMed()"><span class="dot"></span><span>Three times daily</span></button>
+        </div>
+      </div>
+
+      <div id="rxSummary" style="display:none;margin-top:12px">
+        <div class="notice n-ok">
+          &#x2713;&nbsp;&nbsp;<span id="rxSummaryTxt">Medication selected</span>
+        </div>
+      </div>
+
+      <div id="clonStop" style="display:none">
+        <div class="hstop" style="margin-top:12px">
+          <div class="hstop-icon">&#x26d4;</div>
+          <h3>Clonidine &mdash; not available</h3>
+          <p>Please contact your prescribing physician directly for a clonidine refill.</p>
+        </div>
+      </div>
+      <label class="lbl" style="margin-top:18px">Photo of your prescription bottle label</label>
+      <p style="font-size:12px;color:var(--tl);margin-bottom:8px;line-height:1.6">Upload a clear photo of your current prescription bottle showing the medication name, dose, prescribing physician, and the date it was last filled. This helps your physician verify your prescription before issuing a refill.</p>
+      <div class="upload-box" onclick="document.getElementById('rxBottle').click()">
+        <div style="font-size:26px;margin-bottom:6px">&#x1f4a4;</div>
+        <div style="font-size:14px;font-weight:600;color:var(--tm);margin-bottom:3px">Upload prescription bottle photo</div>
+        <div style="font-size:12px;color:var(--tl)">Click to browse &middot; JPG or PNG &middot; Max 10MB</div>
+        <input type="file" id="rxBottle" accept="image/*" style="display:none" onchange="handleRxUpload(this)">
+      </div>
+      <div id="rxDone" style="display:none;margin-top:8px">
+        <div class="notice n-ok">&#x2713;&nbsp;&nbsp;<span id="rxFilename">Photo uploaded</span></div>
+      </div>
+      <div class="notice n-warn" style="margin-top:8px">
+        Uploading a photo is strongly recommended. If you cannot upload one, your physician may follow up before approving your refill.
+      </div>
+      <p style="font-size:12px;color:var(--tl);margin-top:10px">Eligible: Lisinopril, Amlodipine, Losartan, Valsartan, Metoprolol, Atenolol, HCTZ, and other first-line antihypertensives.</p>
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(2)">&larr; Back</button>
+      <button class="btn-next" id="btn3" disabled onclick="goTo(4)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 4 — BLOOD PRESSURE -->
+<div class="step" id="step-4">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 4 of 9</div>
+      <div class="step-q">Provide two recent blood pressure readings</div>
+      <div class="step-h">Take readings while seated and rested, arm at heart level. Free machines available at most CVS and Walgreens locations.</div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;font-weight:600;color:var(--sl-d);margin-bottom:12px">&#x1f4cd; Reading 1 &mdash; Most recent</div>
+      <div class="bp-row">
+        <div class="bp-grp"><input type="number" class="bp-n" id="b1s" placeholder="120" oninput="chkBP()"><div class="bp-lbl">Systolic</div></div>
+        <div class="bp-sl">/</div>
+        <div class="bp-grp"><input type="number" class="bp-n" id="b1d" placeholder="80" oninput="chkBP()"><div class="bp-lbl">Diastolic</div></div>
+        <div style="font-size:12px;color:var(--tl);padding-bottom:12px;padding-left:4px">mmHg</div>
+      </div>
+      <label class="lbl">Date taken</label>
+      <input class="inp" type="date" id="b1dt" onchange="chkBP()">
+    </div>
+    <div class="card">
+      <div style="font-size:13px;font-weight:600;color:var(--sl-d);margin-bottom:12px">&#x1f4cd; Reading 2 &mdash; At least 1 minute later</div>
+      <div class="bp-row">
+        <div class="bp-grp"><input type="number" class="bp-n" id="b2s" placeholder="122" oninput="chkBP()"><div class="bp-lbl">Systolic</div></div>
+        <div class="bp-sl">/</div>
+        <div class="bp-grp"><input type="number" class="bp-n" id="b2d" placeholder="82" oninput="chkBP()"><div class="bp-lbl">Diastolic</div></div>
+        <div style="font-size:12px;color:var(--tl);padding-bottom:12px;padding-left:4px">mmHg</div>
+      </div>
+      <label class="lbl">Date taken</label>
+      <input class="inp" type="date" id="b2dt" onchange="chkBP()">
+    </div>
+    <div id="bpWarn" style="display:none">
+      <div class="notice n-warn">Your reading appears elevated. Your physician will review carefully. You may still continue.</div>
+    </div>
+    <div id="bpStop" style="display:none">
+      <div class="hstop">
+        <div class="hstop-icon">&#x1f6a8;</div>
+        <h3>Blood pressure critically elevated</h3>
+        <p>A reading above 180/110 requires immediate evaluation. Please go to urgent care or the ER now. Call 911 if you have severe headache, vision changes, or chest pain.</p>
+        <button class="hstop-btn" onclick="window.location='tel:911'">Call 911</button>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(3)">&larr; Back</button>
+      <button class="btn-next" id="btn4" disabled onclick="goTo(5)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 5 — SYMPTOMS -->
+<div class="step" id="step-5">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 5 of 9</div>
+      <div class="step-q">Are you experiencing any of these symptoms?</div>
+      <div class="step-h">These can be signs of uncontrolled blood pressure. Answer honestly.</div>
+      <div class="opts" id="opts5">
+        <button class="opt" onclick="pickOpt('opts5',this);sympNone()"><span class="dot"></span><span><strong>None of the above</strong> &mdash; I feel fine</span></button>
+        <button class="opt" onclick="pickOpt('opts5',this);sympWarn()"><span class="dot"></span><span>Severe headache, especially on waking or at the back of the head</span></button>
+        <button class="opt" onclick="pickOpt('opts5',this);sympWarn()"><span class="dot"></span><span>Vision changes, blurring, or floaters</span></button>
+        <button class="opt" onclick="pickOpt('opts5',this);sympCrit()"><span class="dot"></span><span>Chest pain or pressure</span></button>
+        <button class="opt" onclick="pickOpt('opts5',this);sympCrit()"><span class="dot"></span><span>Shortness of breath at rest</span></button>
+        <button class="opt" onclick="pickOpt('opts5',this);sympWarn()"><span class="dot"></span><span>Ankle or leg swelling &mdash; new or worsening</span></button>
+        <button class="opt" onclick="pickOpt('opts5',this);sympWarn()"><span class="dot"></span><span>Palpitations or racing heart</span></button>
+        <button class="opt" onclick="pickOpt('opts5',this);sympWarn()"><span class="dot"></span><span>Nosebleed that was difficult to stop</span></button>
+      </div>
+      <div id="sympWarnBox" style="display:none">
+        <div class="notice n-warn" style="margin-top:10px">This symptom will be flagged for your physician. You may still continue.</div>
+      </div>
+      <div id="sympStopBox" style="display:none">
+        <div class="hstop" style="margin-top:12px">
+          <div class="hstop-icon">&#x1f6a8;</div>
+          <h3>Please seek emergency care now</h3>
+          <p>Chest pain and shortness of breath can be signs of a cardiac emergency. Call 911 or go to your nearest emergency room immediately.</p>
+          <button class="hstop-btn" onclick="window.location='tel:911'">Call 911</button>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(4)">&larr; Back</button>
+      <button class="btn-next" id="btn5" disabled onclick="goTo(6)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 6 — LABS -->
+<div class="step" id="step-6">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 6 of 9</div>
+      <div class="step-q">Have you had a basic metabolic panel (BMP) in the past 12 months?</div>
+      <div class="step-h">Many BP medications require annual kidney monitoring. This is a routine safety check.</div>
+      <div class="opts" id="opts6">
+        <button class="opt" onclick="pickOpt('opts6',this);show('labDate');hide('labWarn');document.getElementById('btn6').disabled=false"><span class="dot"></span><span><strong>Yes</strong> &mdash; within the past 12 months</span></button>
+        <button class="opt" onclick="pickOpt('opts6',this);hide('labDate');show('labWarn');document.getElementById('btn6').disabled=false"><span class="dot"></span><span><strong>No</strong> &mdash; more than 12 months ago or never</span></button>
+        <button class="opt" onclick="pickOpt('opts6',this);hide('labDate');hide('labWarn');document.getElementById('btn6').disabled=false"><span class="dot"></span><span>Not sure</span></button>
+      </div>
+      <div id="labDate" style="display:none;margin-top:12px">
+        <label class="lbl">Approximate date of most recent BMP (optional)</label>
+        <input class="inp" type="month" id="labDateVal">
+      </div>
+      <div id="labWarn" style="display:none">
+        <div class="notice n-warn" style="margin-top:10px">Your physician will note labs are overdue and will recommend getting them done. You may still proceed.</div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(5)">&larr; Back</button>
+      <button class="btn-next" id="btn6" disabled onclick="goTo(7)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 7 — MEDS & ALLERGIES -->
+<div class="step" id="step-7">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 7 of 9</div>
+      <div class="step-q">Medications, supplements, and allergies</div>
+      <div class="step-h">NSAIDs (ibuprofen, naproxen), decongestants, and some supplements can raise blood pressure or interact with antihypertensives.</div>
+      <label class="lbl">Any new prescription medications since your last refill?</label>
+      <div class="opts" id="opts7a">
+        <button class="opt" onclick="pickOpt('opts7a',this);show('newMeds');chk7()"><span class="dot"></span><span><strong>Yes</strong> &mdash; list below</span></button>
+        <button class="opt" onclick="pickOpt('opts7a',this);hide('newMeds');chk7()"><span class="dot"></span><span><strong>No</strong></span></button>
+      </div>
+      <div id="newMeds" style="display:none;margin-top:8px">
+        <textarea class="inp" id="newMedsTxt" rows="2" style="resize:none" placeholder="List new medications (name and dose if known)..."></textarea>
+      </div>
+      <label class="lbl" style="margin-top:18px">Any new supplements or regular OTC medications (including ibuprofen)?</label>
+      <div class="opts" id="opts7b">
+        <button class="opt" onclick="pickOpt('opts7b',this);show('suppsTxt')"><span class="dot"></span><span><strong>Yes</strong> &mdash; list below</span></button>
+        <button class="opt" onclick="pickOpt('opts7b',this);hide('suppsTxt')"><span class="dot"></span><span><strong>No</strong></span></button>
+      </div>
+      <div id="suppsTxt" style="display:none;margin-top:8px">
+        <textarea class="inp" id="suppsTxtVal" rows="2" style="resize:none" placeholder="List supplements (e.g. fish oil, ibuprofen, licorice root)..."></textarea>
+      </div>
+      <label class="lbl" style="margin-top:18px">Drug allergies (type None if none)</label>
+      <input class="inp" type="text" id="allergyTxt" placeholder="e.g. Sulfa, Penicillin, ACE inhibitors &mdash; or None" oninput="chk7()">
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(6)">&larr; Back</button>
+      <button class="btn-next" id="btn7" disabled onclick="goTo(8)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 8 — ADHERENCE -->
+<div class="step" id="step-8">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 8 of 9</div>
+      <div class="step-q">Medication adherence and refill request</div>
+      <div class="step-h">Your physician reviews adherence as part of every refill visit.</div>
+      <label class="lbl" style="margin-top:14px">How often do you miss a dose?</label>
+      <div class="opts" id="opts8a">
+        <button class="opt" onclick="pickOpt('opts8a',this);chk8()"><span class="dot"></span><span>Never or rarely &mdash; less than once per week</span></button>
+        <button class="opt" onclick="pickOpt('opts8a',this);chk8()"><span class="dot"></span><span>Occasionally &mdash; 1 to 2 times per week</span></button>
+        <button class="opt" onclick="pickOpt('opts8a',this);chk8()"><span class="dot"></span><span>Frequently &mdash; 3 or more times per week</span></button>
+      </div>
+      <label class="lbl" style="margin-top:18px">Days of medication remaining?</label>
+      <div class="opts" id="opts8b">
+        <button class="opt" onclick="pickOpt('opts8b',this);chk8()"><span class="dot"></span><span>14 days or fewer &mdash; running low</span></button>
+        <button class="opt" onclick="pickOpt('opts8b',this);chk8()"><span class="dot"></span><span>15 to 30 days remaining</span></button>
+        <button class="opt" onclick="pickOpt('opts8b',this);chk8()"><span class="dot"></span><span>More than 30 days remaining</span></button>
+      </div>
+      <div class="policy">
+        <h4>&#x2139;&#xfe0f; Ecura Health refill policy</h4>
+        <p>Ecura Health provides a maximum of <strong>two refills per condition per 12-month period</strong>. This ensures you receive appropriate ongoing monitoring from your primary care physician.</p>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(7)">&larr; Back</button>
+      <button class="btn-next" id="btn8" disabled onclick="goTo(9)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 9 — IDENTITY -->
+<div class="step" id="step-9">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 9 of 9</div>
+      <div class="step-q">Identity verification and consents</div>
+      <div class="step-h">Federal telemedicine law requires identity verification before a prescription is issued.</div>
+      <label class="lbl" style="margin-top:14px">Full legal name</label>
+      <input class="inp" type="text" id="fullName" placeholder="As it appears on your government ID" oninput="chk9()">
+      <label class="lbl">Date of birth</label>
+      <input class="inp" type="date" id="dob" onchange="chkAge()">
+      <div id="ageStop" style="display:none">
+        <div class="hstop" style="padding:14px;margin-top:10px">
+          <div class="hstop-icon" style="font-size:26px">&#x1f51e;</div>
+          <h3 style="font-size:17px">Must be 18 or older</h3>
+          <p>Ecura Health services are available to patients 18 and older only.</p>
+        </div>
+      </div>
+      <label class="lbl" style="margin-top:18px">Government-issued photo ID</label>
+      <div class="upload-box" onclick="document.getElementById('idFile').click()" id="upBox">
+        <div style="font-size:26px;margin-bottom:6px">&#x1faa6;</div>
+        <div style="font-size:14px;font-weight:600;color:var(--tm);margin-bottom:3px">Upload driver's license or passport</div>
+        <div style="font-size:12px;color:var(--tl)">Click to browse &middot; JPG, PNG, or PDF &middot; Max 10MB</div>
+        <input type="file" id="idFile" accept="image/*,.pdf" style="display:none" onchange="handleUpload(this)">
+      </div>
+      <div id="upDone" style="display:none;margin-top:8px">
+        <div class="notice n-ok">&#x2713; &nbsp;<span id="upName">ID uploaded</span></div>
+      </div>
+      <div style="margin-top:16px">
+        <label class="con-row"><input type="checkbox" id="c1" onchange="chk9()"><span>I consent to receive telemedicine services from Ecura Health. I understand this is an asynchronous visit reviewed within 2 hours.</span></label>
+        <label class="con-row"><input type="checkbox" id="c2" onchange="chk9()"><span>I have read and agree to the Ecura Health HIPAA Privacy Notice.</span></label>
+        <label class="con-row"><input type="checkbox" id="c3" onchange="chk9()"><span>I consent to receive SMS notifications about my visit status.</span></label>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(8)">&larr; Back</button>
+      <button class="btn-next" id="btn9" disabled onclick="goTo('pharm')">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<!-- PHARMACY -->
+<div class="step" id="step-pharm">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Almost done</div>
+      <div class="step-q">Where should we send your prescription?</div>
+      <div class="step-h">Your prescription will be sent electronically and ready within a few hours of physician approval.</div>
+      <div class="chain-grid">
+        <button class="chain" onclick="pickChain(this,'CVS')"><div class="chain-icon">&#x1f48a;</div>CVS</button>
+        <button class="chain" onclick="pickChain(this,'Walgreens')"><div class="chain-icon">&#x1f3e5;</div>Walgreens</button>
+        <button class="chain" onclick="pickChain(this,'Walmart')"><div class="chain-icon">&#x1f3ea;</div>Walmart</button>
+        <button class="chain" onclick="pickChain(this,'Rite Aid')"><div class="chain-icon">&#x1f489;</div>Rite Aid</button>
+        <button class="chain" onclick="pickChain(this,'Costco')"><div class="chain-icon">&#x1f3ac;</div>Costco</button>
+        <button class="chain" onclick="pickChain(this,'Other')"><div class="chain-icon">&#x1f4cd;</div>Other</button>
+      </div>
+      <input class="inp" type="text" id="pharmSearch" placeholder="Search by name or zip code..." style="display:none;margin-top:10px" oninput="chkPharm()">
+      <div id="pharmResults" style="display:none">
+        <div class="ph-res" onclick="selPharm(this,'CVS Pharmacy #1042','123 Main St, New Haven CT')"><div><div class="ph-nm">CVS Pharmacy #1042</div><div class="ph-ad">123 Main St, New Haven, CT 06510</div></div><span style="font-size:12px;color:var(--sl)">Select</span></div>
+        <div class="ph-res" onclick="selPharm(this,'Walgreens','456 Elm St, New Haven CT')"><div><div class="ph-nm">Walgreens</div><div class="ph-ad">456 Elm St, New Haven, CT 06511</div></div><span style="font-size:12px;color:var(--sl)">Select</span></div>
+        <div class="ph-res" onclick="selPharm(this,'CVS Pharmacy #2218','789 Chapel St, New Haven CT')"><div><div class="ph-nm">CVS Pharmacy #2218</div><div class="ph-ad">789 Chapel St, New Haven, CT 06511</div></div><span style="font-size:12px;color:var(--sl)">Select</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <p style="font-size:13px;font-weight:600;color:var(--tm);margin-bottom:10px">Or use mail-order pharmacy</p>
+      <div class="opts" id="optsMailOrder">
+        <button class="opt" onclick="pickOpt('optsMailOrder',this);selMailOrder('Express Scripts')"><span class="dot"></span><span>Express Scripts</span></button>
+        <button class="opt" onclick="pickOpt('optsMailOrder',this);selMailOrder('Optum Rx')"><span class="dot"></span><span>Optum Rx</span></button>
+        <button class="opt" onclick="pickOpt('optsMailOrder',this);selMailOrder('CVS Caremark')"><span class="dot"></span><span>CVS Caremark (mail order)</span></button>
+        <button class="opt" onclick="pickOpt('optsMailOrder',this);selMailOrder('Amazon Pharmacy')"><span class="dot"></span><span>Amazon Pharmacy</span></button>
+      </div>
+    </div>
+    <div id="pharmConfirm" style="display:none;margin-bottom:14px">
+      <div class="notice n-ok">&#x2713; &nbsp;<span id="pharmConfirmTxt">Pharmacy selected</span></div>
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(9)">&larr; Back</button>
+      <button class="btn-next" id="btnPharm" disabled onclick="submitVisit()">Submit visit &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<div class="step" id="step-summary">
+  <div class="page">
+    <div class="sum-hero">
+      <div class="sum-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h2>Visit Submitted Successfully</h2>
+      <p>Your Hypertension Refill intake form has been received. Your physician will review and respond within 2 hours.</p>
+    </div>
+    <div class="sum-sec">
+      <h3>What Happens Next</h3>
+      <div class="sum-row"><span class="sum-lbl">Physician review</span><span class="sum-val">Within 2 hours</span></div>
+      <div class="sum-row"><span class="sum-lbl">Notification</span><span class="sum-val">SMS when decision is made</span></div>
+      <div class="sum-row"><span class="sum-lbl">Prescription sent to</span><span class="sum-val" id="sumPharm">Your selected pharmacy</span></div>
+      <div class="sum-row"><span class="sum-lbl">Charge</span><span class="sum-val">$39.99 on approval only</span></div>
+    </div>
+    <div style="background:var(--aml);border:1.5px solid var(--amb);border-radius:12px;padding:15px 17px;margin-bottom:14px">
+      <div style="font-size:13px;font-weight:700;color:var(--am);margin-bottom:5px">&#x26a0;&#xfe0f; Important &mdash; Refill policy</div>
+      <p style="font-size:13px;color:var(--tm);line-height:1.7">Ecura Health provides a maximum of <strong>two refills per condition per 12-month period</strong>. This visit counts toward your hypertension refill limit. After two refills, please see your primary care physician for continued management.</p>
+    </div>
+    <div class="pcp">
+      <div class="pcp-icon">&#x1f9ea;</div>
+      <div>
+        <h4>Follow up with your primary care physician</h4>
+        <p>Hypertension requires regular in-person monitoring. Your PCP should check your blood pressure, review annual labs, and adjust medication as needed &mdash; at least once per year.</p>
+      </div>
+    </div>
+    <div class="sum-sec">
+      <h3>Hypertension Home Care &amp; Management</h3>
+      <p style="font-size:13px;color:var(--tl);margin-bottom:14px;line-height:1.7">These strategies can lower blood pressure by 5&ndash;15 mmHg and reduce dependence on higher medication doses.</p>
+      <div class="care"><h4>&#x1f9c2; Diet &amp; sodium</h4><ul><li>Limit sodium to under 2,300 mg per day &mdash; ideally 1,500 mg if BP is above goal</li><li>Follow a DASH diet: fruits, vegetables, whole grains, and low-fat dairy</li><li>Avoid processed foods, canned soups, and deli meats &mdash; the biggest hidden sodium sources</li></ul></div>
+      <div class="care"><h4>&#x1f3c3; Physical activity</h4><ul><li>Aim for 150 minutes of moderate aerobic exercise per week</li><li>Brisk walking, cycling, and swimming all count</li><li>Even 10-minute walks throughout the day add up significantly</li></ul></div>
+      <div class="care"><h4>&#x2696;&#xfe0f; Weight &amp; lifestyle</h4><ul><li>Losing 5&ndash;10 lbs can lower systolic BP by 5&ndash;10 mmHg</li><li>Limit alcohol: no more than 1 drink/day for women, 2 for men</li><li>Quit smoking &mdash; the single most impactful cardiovascular change</li></ul></div>
+      <div class="care"><h4>&#x1f634; Stress &amp; sleep</h4><ul><li>Aim for 7&ndash;9 hours of sleep per night &mdash; poor sleep raises blood pressure</li><li>Deep breathing, meditation, and yoga have measurable effects on BP</li></ul></div>
+      <div class="care"><h4>&#x1f4ca; Home monitoring</h4><ul><li>Check BP at the same time each day &mdash; morning and evening is ideal</li><li>Sit quietly 5 minutes before measuring, arm at heart level</li><li>A validated home monitor costs $25&ndash;50 at most pharmacies</li><li>Keep a log and bring your readings to your next in-person appointment</li></ul></div>
+    </div>
+    <div class="sum-sec">
+      <h3>When to Seek Immediate Care</h3>
+      <p style="font-size:13px;color:var(--tl);margin-bottom:10px">Go to the ER or call 911 if you experience:</p>
+      <ul class="warn-ul">
+        <li>Blood pressure above 180/110 on two separate readings</li>
+        <li>Sudden severe headache unlike any you have had before</li>
+        <li>Vision changes or sudden loss of vision</li>
+        <li>Chest pain, pressure, or tightness</li>
+        <li>Shortness of breath at rest</li>
+        <li>Weakness, numbness, or difficulty speaking &mdash; signs of stroke</li>
+      </ul>
+    </div>
+    <a href="ecura-patient-portal.html" class="portal-link">Go to my patient portal &rarr;</a>
+    <p style="font-size:12px;color:var(--tl);text-align:center;margin-bottom:14px">Track your visit status, view your prescription, and message your physician</p>
+    <button class="print-link" onclick="window.print()">&#x1f5a8; Print / Save summary</button>
+  </div>
+</div>
+
+<script>
+var PHARM = '';
+
+var PROG = {
+  'login':   [0,   'Sign in',                ''],
+  '1':       [10,  'State eligibility',       'Step 1 of 9'],
+  '2':       [22,  'Diagnosis confirmation',  'Step 2 of 9'],
+  '3':       [33,  'Current medication',      'Step 3 of 9'],
+  '4':       [44,  'Blood pressure readings', 'Step 4 of 9'],
+  '5':       [55,  'Symptom screening',       'Step 5 of 9'],
+  '6':       [66,  'Lab monitoring',          'Step 6 of 9'],
+  '7':       [75,  'Medications & allergies', 'Step 7 of 9'],
+  '8':       [84,  'Adherence & policy',      'Step 8 of 9'],
+  '9':       [92,  'Identity & consents',     'Step 9 of 9'],
+  'pharm':   [96,  'Pharmacy selection',      'Almost done'],
+  'summary': [100, 'Submitted',               '']
+};
+
+function goTo(id) {
+  var key = String(id);
+  document.querySelectorAll('.step').forEach(function(s) { s.classList.remove('on'); });
+  var el = document.getElementById('step-' + key);
+  if (el) { el.classList.add('on'); }
+  var p = PROG[key];
+  if (p) {
+    document.getElementById('progFill').style.width = p[0] + '%';
+    document.getElementById('progLabel').textContent = p[1];
+    document.getElementById('progStep').textContent = p[2];
+    document.getElementById('progWrap').style.display = p[0] === 100 ? 'none' : 'block';
+  }
+  window.scrollTo(0, 0);
+}
+
+function startVisit() { goTo(1); }
+
+function show(id) { var e = document.getElementById(id); if (e) e.style.display = 'block'; }
+function hide(id) { var e = document.getElementById(id); if (e) e.style.display = 'none'; }
+
+function pickOpt(gid, btn) {
+  var g = document.getElementById(gid);
+  if (g) g.querySelectorAll('.opt').forEach(function(o) { o.classList.remove('sel'); });
+  btn.classList.add('sel');
+}
+
+function getSel(gid) {
+  var g = document.getElementById(gid);
+  if (!g) return null;
+  var s = g.querySelector('.opt.sel');
+  return s ? s.textContent.trim() : null;
+}
+
+/* STEP 1 */
+var BLOCKED = ['Alaska','Arizona','Arkansas','Delaware','Indiana','Kansas','Kentucky',
+               'Minnesota','Mississippi','New Mexico','New York','Rhode Island',
+               'Tennessee','Vermont','West Virginia'];
+function chkState() {
+  var v = document.getElementById('stateSel').value;
+  hide('stateStop');
+  document.getElementById('btn1').disabled = true;
+  if (!v) return;
+  if (BLOCKED.indexOf(v) !== -1) {
+    document.getElementById('stateStopName').textContent = v;
+    show('stateStop');
+  } else {
+    document.getElementById('btn1').disabled = false;
+  }
+}
+
+/* STEP 2 */
+function pick2(val) {
+  var g = document.getElementById('opts2');
+  g.querySelectorAll('.opt').forEach(function(o) { o.classList.remove('sel'); });
+  var btns = g.querySelectorAll('.opt');
+  btns[val === 'Yes' ? 0 : 1].classList.add('sel');
+  hide('diagStop');
+  document.getElementById('btn2').disabled = true;
+  if (val === 'Yes') {
+    document.getElementById('btn2').disabled = false;
+  } else {
+    show('diagStop');
+  }
+}
+
+/* STEP 3 */
+
+// ── HTN DOSE DATA ────────────────────────────────────────────────────────────
+var HTN_DOSES = {
+  'Lisinopril':              ['2.5mg','5mg','10mg','20mg','30mg','40mg'],
+  'Enalapril':               ['2.5mg','5mg','10mg','20mg'],
+  'Ramipril':                ['1.25mg','2.5mg','5mg','10mg'],
+  'Benazepril':              ['5mg','10mg','20mg','40mg'],
+  'Fosinopril':              ['10mg','20mg','40mg'],
+  'Quinapril':               ['5mg','10mg','20mg','40mg'],
+  'Losartan':                ['25mg','50mg','100mg'],
+  'Valsartan':               ['40mg','80mg','160mg','320mg'],
+  'Olmesartan':              ['5mg','10mg','20mg','40mg'],
+  'Irbesartan':              ['75mg','150mg','300mg'],
+  'Candesartan':             ['4mg','8mg','16mg','32mg'],
+  'Telmisartan':             ['20mg','40mg','80mg'],
+  'Amlodipine':              ['2.5mg','5mg','10mg'],
+  'Nifedipine':              ['10mg','20mg','30mg','60mg','90mg'],
+  'Diltiazem':               ['30mg','60mg','90mg','120mg','180mg','240mg','300mg','360mg'],
+  'Verapamil':               ['40mg','80mg','120mg','180mg','240mg'],
+  'Felodipine':              ['2.5mg','5mg','10mg'],
+  'Hydrochlorothiazide (HCTZ)': ['12.5mg','25mg','50mg'],
+  'Chlorthalidone':          ['12.5mg','25mg','50mg'],
+  'Furosemide (Lasix)':      ['20mg','40mg','80mg'],
+  'Spironolactone':          ['12.5mg','25mg','50mg','100mg'],
+  'Triamterene/HCTZ':        ['37.5/25mg','75/50mg'],
+  'Metoprolol Succinate':    ['25mg','50mg','100mg','200mg'],
+  'Metoprolol Tartrate':     ['25mg','50mg','100mg'],
+  'Atenolol':                ['25mg','50mg','100mg'],
+  'Carvedilol':              ['3.125mg','6.25mg','12.5mg','25mg'],
+  'Bisoprolol':              ['2.5mg','5mg','10mg'],
+  'Nebivolol':               ['2.5mg','5mg','10mg','20mg'],
+  'Amlodipine/Benazepril':   ['2.5/10mg','5/10mg','5/20mg','5/40mg','10/20mg','10/40mg'],
+  'Amlodipine/Valsartan':    ['5/160mg','10/160mg','5/320mg','10/320mg'],
+  'Losartan/HCTZ':           ['50/12.5mg','100/12.5mg','100/25mg'],
+  'Valsartan/HCTZ':          ['80/12.5mg','160/12.5mg','160/25mg','320/12.5mg','320/25mg'],
+  'Lisinopril/HCTZ':         ['10/12.5mg','20/12.5mg','20/25mg'],
+  'Hydralazine':             ['10mg','25mg','50mg','100mg'],
+  'Minoxidil':               ['2.5mg','5mg','10mg'],
+  'Doxazosin':               ['1mg','2mg','4mg','8mg'],
+  'Terazosin':               ['1mg','2mg','5mg','10mg'],
+  'Other':                   ['Custom dose']
+};
+
+function onMedChange() {
+  var med = document.getElementById('medName').value;
+  var doseWrap = document.getElementById('doseWrap');
+  var tabletWrap = document.getElementById('tabletWrap');
+  var freqWrap = document.getElementById('freqWrap');
+  var rxSummary = document.getElementById('rxSummary');
+  var clonStop = document.getElementById('clonStop');
+
+  // Reset downstream
+  doseWrap.style.display = 'none';
+  tabletWrap.style.display = 'none';
+  freqWrap.style.display = 'none';
+  rxSummary.style.display = 'none';
+  clonStop.style.display = 'none';
+  document.getElementById('btn3').disabled = true;
+
+  if (!med) return;
+
+  if (med.toLowerCase() === 'clonidine') {
+    clonStop.style.display = 'block';
+    return;
+  }
+
+  // Populate dose dropdown
+  var doses = HTN_DOSES[med] || ['Custom dose'];
+  var doseEl = document.getElementById('medDose');
+  doseEl.innerHTML = '<option value="">-- Choose dose --</option>';
+  doses.forEach(function(d) {
+    var opt = document.createElement('option');
+    opt.value = d; opt.textContent = d;
+    doseEl.appendChild(opt);
+  });
+  doseWrap.style.display = 'block';
+  chkMed();
+}
+
+function chkMed() {
+  var med    = document.getElementById('medName').value;
+  var dose   = document.getElementById('medDose').value;
+  var tablet = getSel('optsTablets');
+  var freq   = getSel('optsFreq');
+
+  document.getElementById('tabletWrap').style.display = dose ? 'block' : 'none';
+  document.getElementById('freqWrap').style.display   = tablet ? 'block' : 'none';
+
+  if (med && dose && tablet && freq) {
+    document.getElementById('rxSummaryTxt').textContent =
+      med + ' ' + dose + ' — ' + tablet + ' — ' + freq;
+    document.getElementById('rxSummary').style.display = 'block';
+    document.getElementById('btn3').disabled = false;
+  } else {
+    document.getElementById('rxSummary').style.display = 'none';
+    document.getElementById('btn3').disabled = true;
+  }
+}
+
+
+/* STEP 4 */
+function chkBP() {
+  var s1 = parseInt(document.getElementById('b1s').value) || 0;
+  var d1 = parseInt(document.getElementById('b1d').value) || 0;
+  var s2 = parseInt(document.getElementById('b2s').value) || 0;
+  var d2 = parseInt(document.getElementById('b2d').value) || 0;
+  var dt1 = document.getElementById('b1dt').value;
+  var dt2 = document.getElementById('b2dt').value;
+  hide('bpWarn'); hide('bpStop');
+  document.getElementById('btn4').disabled = true;
+  if (!s1 || !d1 || !s2 || !d2 || !dt1 || !dt2) return;
+  var ms = Math.max(s1, s2), md = Math.max(d1, d2);
+  if (ms >= 180 || md >= 110) { show('bpStop'); return; }
+  if (ms > 150 || md > 95) { show('bpWarn'); }
+  document.getElementById('btn4').disabled = false;
+}
+
+/* STEP 5 */
+function sympNone() { hide('sympWarnBox'); hide('sympStopBox'); document.getElementById('btn5').disabled = false; }
+function sympWarn() { show('sympWarnBox'); hide('sympStopBox'); document.getElementById('btn5').disabled = false; }
+function sympCrit() { hide('sympWarnBox'); show('sympStopBox'); document.getElementById('btn5').disabled = true; }
+
+/* STEP 7 */
+function chk7() {
+  var meds = getSel('opts7a');
+  var alg = (document.getElementById('allergyTxt').value || '').trim();
+  document.getElementById('btn7').disabled = !meds || !alg;
+}
+
+/* STEP 8 */
+function chk8() {
+  var a = getSel('opts8a'), b = getSel('opts8b');
+  document.getElementById('btn8').disabled = !a || !b;
+}
+
+/* STEP 9 */
+function chkAge() {
+  var dob = document.getElementById('dob').value;
+  if (!dob) return;
+  var age = (Date.now() - new Date(dob).getTime()) / 31557600000;
+  document.getElementById('ageStop').style.display = age < 18 ? 'block' : 'none';
+  chk9();
+}
+function chk9() {
+  var nm = (document.getElementById('fullName').value || '').trim();
+  var dob = document.getElementById('dob').value;
+  var age = dob ? (Date.now() - new Date(dob).getTime()) / 31557600000 : 0;
+  var c1 = document.getElementById('c1').checked;
+  var c2 = document.getElementById('c2').checked;
+  var c3 = document.getElementById('c3').checked;
+  document.getElementById('btn9').disabled = !nm || !dob || age < 18 || !c1 || !c2 || !c3;
+}
+function handleUpload(inp) {
+  if (inp.files && inp.files[0]) {
+    document.getElementById('upName').textContent = inp.files[0].name;
+    show('upDone');
+    chk9();
+  }
+}
+
+/* PHARMACY */
+function pickChain(btn, name) {
+  document.querySelectorAll('.chain').forEach(function(c) { c.classList.remove('sel'); });
+  btn.classList.add('sel');
+  document.getElementById('optsMailOrder').querySelectorAll('.opt').forEach(function(o) { o.classList.remove('sel'); });
+  PHARM = '';
+  hide('pharmConfirm');
+  document.getElementById('btnPharm').disabled = true;
+  if (name === 'Other') {
+    var s = document.getElementById('pharmSearch');
+    s.style.display = 'block';
+    s.placeholder = 'Enter pharmacy name and address...';
+    hide('pharmResults');
+  } else {
+    var s2 = document.getElementById('pharmSearch');
+    s2.style.display = 'block';
+    s2.placeholder = 'Search ' + name + ' by zip code...';
+    show('pharmResults');
+  }
+}
+function chkPharm() {
+  var v = (document.getElementById('pharmSearch').value || '').trim();
+  if (v.length > 3) {
+    PHARM = v;
+    document.getElementById('pharmConfirmTxt').textContent = 'Sending to: ' + v;
+    show('pharmConfirm');
+    document.getElementById('btnPharm').disabled = false;
+  }
+}
+function selPharm(row, name, addr) {
+  document.querySelectorAll('.ph-res').forEach(function(r) { r.classList.remove('sel'); });
+  row.classList.add('sel');
+  PHARM = name + ' \u2014 ' + addr;
+  document.getElementById('pharmConfirmTxt').textContent = 'Sending to: ' + name;
+  show('pharmConfirm');
+  document.getElementById('btnPharm').disabled = false;
+}
+function selMailOrder(name) {
+  document.querySelectorAll('.chain').forEach(function(c) { c.classList.remove('sel'); });
+  hide('pharmSearch'); hide('pharmResults');
+  PHARM = name + ' (mail order)';
+  document.getElementById('pharmConfirmTxt').textContent = 'Sending to: ' + name;
+  show('pharmConfirm');
+  document.getElementById('btnPharm').disabled = false;
+}
+
+/* SUBMIT */
+function handleRxUpload(inp) {
+  if (inp.files && inp.files[0]) {
+    document.getElementById('rxFilename').textContent = inp.files[0].name;
+    show('rxDone');
+  }
+}
+
+function submitVisit() {
+  document.getElementById('sumPharm').textContent = PHARM || 'Your selected pharmacy';
+  goTo('summary');
+}
+
+goTo('login');
+</script>
+</body>
+</html>

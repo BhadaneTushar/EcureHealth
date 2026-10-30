@@ -40,7 +40,6 @@ agent:
     - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "READ-ONLY JIRA: Never create, edit, transition, assign, comment on, link or delete Jira issues. Only GET/search calls. Never create outputs/_system/flags/.jira-approved"
     - "Retrieval order (global Jira policy): 1) the project's Jira MCP server; 2) if it fails, retry the MCP once; 3) if the retry fails, the approved REST fallback `node automation/scripts/jira-bug-tracker/tracker.js fetch` (GET only, JIRA_URL / JIRA_EMAIL / JIRA_API_TOKEN from .env); 4) if all fail, report the error and STOP — no dashboard, no release-notes change"
-    - "Never use automation/api/jira-bug-tracker.js — it is a legacy script (wrong status grouping and output folder) superseded by automation/scripts/jira-bug-tracker/tracker.js"
     - "Never print, log or write credentials or tokens; never put them in commands, reports or release notes"
     - "Always fetch ALL pages and let tracker.js build validate completeness — never present partial data as current counts"
     - "Always compute every metric from the same validated dataset via tracker.js build — never hand-count or edit numbers in the dashboard"

@@ -23,7 +23,7 @@ cross-meeting feature change tracking, saved as Markdown and published to Google
    - `project-docs/recordings/` — meeting video/audio files
    - `project-docs/Existing-MoM/` — earlier MOMs (history source for change tracking, Step 2.4)
    - `project-docs/ba-workflows/` — BA workflow documents (supporting context)
-   - `project-docs/client-documents/` — client-shared documents (supporting context)
+   - `project-docs/client-documents/` — client-shared documents (supporting context; also the meeting invite / agenda document, if shared)
    - Pasted text — the user may paste meeting notes or a transcript directly into the chat
 2. **Present found documents** in a table:
    | # | File | Folder | Type | Size |
@@ -35,7 +35,10 @@ cross-meeting feature change tracking, saved as Markdown and published to Google
 5. **Confirm the Google Drive folder** for MOM Google Docs:
    - Reuse the folder from an earlier MOM's `Google Doc` header line if present; otherwise ask (folder URL/ID, or "My Drive").
    - Run `node automation/scripts/mom/gdoc.js list --folder <folder>` and show the existing MOM Docs, so the existing date-wise structure and naming are reused rather than duplicated.
-6. **Wait for the user to confirm** sources, MOM type, project, date, and Drive folder. Do NOT proceed until the user explicitly confirms.
+6. **Agenda (Date MOM)** — use the meeting invite / agenda document if one was found or pasted. If none, ask in chat once: "Paste the meeting agenda or invite, or reply *skip* (I'll use the agenda the host states at the start of the meeting, if any)."
+7. **Wait for the user to confirm** sources, MOM type, project, date, and Drive folder. Do NOT proceed until the user explicitly confirms.
+
+> **How to ask:** after the documents table, ask the choice questions — source (1), MOM type (3: Date-wise / Feature-wise / Both), Drive folder (5: reuse earlier folder / My Drive) — together in ONE `AskUserQuestion` picker call, never as plain-text questions. Ask in chat only for free-text values (project name, meeting date, agenda) that cannot be derived.
 
 ---
 
@@ -60,6 +63,7 @@ cross-meeting feature change tracking, saved as Markdown and published to Google
 ### 2.3 Identify
 - Meeting participants and their roles
 - Session focus / meeting type
+- Agenda items — the planned list from the invite / agenda document / pasted agenda, or as stated by the host at the start (with timestamp); then whether each was Covered / Partially covered / Not covered, and which discussed topics were outside the agenda. Never derive the agenda from the topics discussed.
 - All discussion topics, each mapped to a feature/module name
 - Decisions made (explicit and implicit agreements)
 - Action items with owners and deadlines
@@ -93,15 +97,24 @@ Rules:
 
 *Example*: 2026-10-19 MOM — client agreed Feature A follows the existing workflow. 2026-10-23 transcript `[00:14:05]` — client asks for a different workflow. → Row: Feature A · **Modified** · Earlier: existing workflow (2026-10-19) · Latest: new workflow (2026-10-23 [00:14:05]) · Change: <what differs> · Status: Proposed — pending client confirmation / impact assessment · Linked action: impact assessment owner.
 
-### 2.5 Extract timestamps
+### 2.5 Review previous minutes (Date MOM)
+1. Find the **previous MOM** — the latest earlier Date MOM of this meeting series, in this order: `outputs/mom-agent/date-mom/*.md`, `project-docs/Existing-MoM/`, MOM Google Docs in the confirmed folder (`gdoc.js list`, then `gdoc.js export`). None found → record "None found in <sources searched>" and skip to 2.6.
+2. **Approval** — record "Approved" or "Approved with corrections" with the timestamp only if the transcript shows it; otherwise "Not discussed in this meeting". Capture each correction with timestamp + short quote. Never edit the earlier MOM — corrections are recorded in this MOM only.
+3. **Previous action items** — list every action item from the previous MOM that was not already Done / Dropped there (plus its own carried-forward items), with owner and original deadline. Set each status from the transcript: Done / In progress / Not started / Blocked / Dropped, with timestamp + short quote as evidence. An item not mentioned is **"Not discussed — status unknown"** — never assume Done.
+4. Every item not Done / Dropped is **carried forward** into this MOM's Action Items with status `Carried forward (<previous date> #<n>)`.
+
+### 2.6 Extract timestamps
 - If the transcript contains timestamps (e.g., `00:05:12`, `[5:12]`), normalize them to `[HH:MM:SS]`
 - Attach the timestamp to the **start** of each discussion topic, decision, action item, and change request
 - If a topic spans a range, use `[HH:MM:SS – HH:MM:SS]`
 - If no timestamps exist, ask the user whether to provide a timestamped transcript or skip timestamps
 
-### 2.6 Present an analysis summary
+### 2.7 Present an analysis summary
 | Category | Count | Timestamped | Notes |
 |----------|-------|-------------|-------|
+| Agenda Items (Covered / Partial / Not covered) | N / N / N | Yes/No | source; off-agenda topics |
+| Previous Minutes | approved / corrections / not discussed | Yes/No | previous MOM date |
+| Previous Action Items (Done / Open / Not discussed) | N / N / N | Yes/No | carried forward: N |
 | Discussion Topics | N | Yes/No | ... |
 | Decisions | N | Yes/No | ... |
 | Action Items | N | Yes/No | ... |
@@ -122,33 +135,43 @@ Use the `_sdet/data/templates/mom-template.md` format:
 ### 3.2 Executive Summary
 - 3-5 sentence overview of what was covered and key outcomes, including any change requests raised
 
-### 3.3 Discussion Summary
+### 3.3 Agenda
+- Agenda source line, then one row per planned item: Covered / Partially covered / Not covered — carried forward, with the Discussion # it maps to
+- List topics discussed outside the agenda. No agenda found → "No agenda recorded" (do not build one from the discussion)
+
+### 3.4 Review of Previous Minutes
+- Previous MOM reference and date, approval status with timestamp, corrections
+- Previous Action Items Status table (from Step 2.5) with evidence for every status
+
+### 3.5 Discussion Summary
 For each topic:
 - **Numbered heading with timestamp** (e.g., `### 1. Appointment Module [00:05:30]`)
 - Key points and details with inline timestamps for important moments
 - Sub-items where applicable
 - Decision markers (checkmarks for confirmed decisions) with timestamp of when decided
 
-### 3.4 Feature Change Tracking
+### 3.6 Feature Change Tracking
 | # | Feature | Classification | Earlier Agreement (Date) | Latest Client Requirement (Date @ Timestamp) | What Changed | Status | Linked Action / CR |
 |---|---------|----------------|--------------------------|----------------------------------------------|--------------|--------|--------------------|
 
 One row per feature discussed (Unchanged rows may be grouped in one line).
 
-### 3.5 Key Decisions Recap
+### 3.7 Key Decisions Recap
 - Consolidated checklist of all decisions made, each with a checkmark
 
-### 3.6 Action Items
+### 3.8 Action Items
 | # | Timestamp | Action Item | Owner | Deadline | Status |
 |---|-----------|-------------|-------|----------|--------|
 
 - **Every action item MUST have an owner** — if unclear, ask the user
+- Include the carried-forward items from Step 2.5 with status `Carried forward (<previous date> #<n>)`
 
-### 3.7 Open Items / Parking Lot
+### 3.9 Open Items / Parking Lot
 - Unresolved questions, change requests pending confirmation, items deferred to future sessions
 - Ambiguous requirements flagged for clarification
+- Agenda items not covered (deferred to a future session)
 
-**Feature MOM only**: group discussion points by feature across sessions, tag each entry with `[YYYY-MM-DD @ HH:MM:SS]`, fill the Change Request History table, and APPEND to an existing feature-MOM file rather than overwriting.
+**Feature MOM only**: Agenda and Review of Previous Minutes are Date MOM sections — skip them. Group discussion points by feature across sessions, tag each entry with `[YYYY-MM-DD @ HH:MM:SS]`, fill the Change Request History table, and APPEND to an existing feature-MOM file rather than overwriting.
 
 ---
 
@@ -158,8 +181,9 @@ One row per feature discussed (Unchanged rows may be grouped in one line).
 2. **Cross-reference** action items against discussion points — nothing missed.
 3. **Verify** all decisions appear in the Key Decisions Recap.
 4. **Verify** every Modified/Superseded row has transcript evidence and a Proposed/Confirmed status.
-5. **Create output folders**: `mkdir -p outputs/mom-agent/date-mom outputs/mom-agent/feature-mom`
-6. **Save the Markdown**:
+5. **Verify** every previous action item has a status with evidence (or "Not discussed — status unknown"), and every item not Done / Dropped is carried forward into Action Items.
+6. **Create output folders**: `mkdir -p outputs/mom-agent/date-mom outputs/mom-agent/feature-mom`
+7. **Save the Markdown**:
    - Date MOM: `outputs/mom-agent/date-mom/MOM-YYYY-MM-DD-session-topic.md` — a new file per meeting date; never overwrite another date's file
    - Feature history: for each feature classified Clarified / New / Modified / Superseded, APPEND a dated timeline entry and Change Request History row to `outputs/mom-agent/feature-mom/MOM-FEATURE-<feature>.md` (if missing, create it from the Feature MOM template and seed it with the earlier agreements found in Step 2.4)
    - Feature MOM run: `outputs/mom-agent/feature-mom/MOM-FEATURE-feature-name.md`
@@ -174,6 +198,7 @@ One row per feature discussed (Unchanged rows may be grouped in one line).
    - Action items (all with owners)
    - Change requests — New / Modified / Superseded (plus Clarified / Unchanged)
    - Open items and pending confirmations
+   - Agenda items Covered / Partially covered / Not covered; previous action items Done / Open / Not discussed (carried forward)
    - Participants listed
    - Transcript coverage
 2. **Ask the user for next steps** (in the terminal — no Google Chat message):

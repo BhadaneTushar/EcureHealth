@@ -13,7 +13,7 @@
 - Required (R) vs Addressable (A) must be labeled on every Security Rule specification
   examined — Addressable is not optional; it requires implementation OR a documented
   risk-based alternative decision.
-- When architecture-agent or database-analysis-agent output does not answer a question, the
+- When database-analysis-agent output does not answer a question, the
   status is `Unverified — requires manual review`, never an assumed `Compliant`.
 - A Safe Harbor claim fails completely if even ONE of the 18 identifiers remains — there is
   no "mostly de-identified."

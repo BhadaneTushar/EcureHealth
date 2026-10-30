@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work Note Request — Ecura Health</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f4f6fa;--white:#fff;
+  --sl:#3b5998;--sl-l:#eef1fa;--sl-m:#8fa3d0;--sl-d:#2a4080;
+  --tx:#111827;--tm:#374151;--tlx:#6b7280;
+  --bd:#d1d9e6;--bdl:#e8ecf4;
+  --gn:#15803d;--gnl:#f0fdf4;--gnb:#86efac;
+  --am:#b45309;--aml:#fffbeb;--amb:#fcd34d;
+  --rd:#dc2626;--rdl:#fef2f2;--rdb:#fca5a5;
+  --ink:#0f172a;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh}
+
+/* NAV */
+nav{background:var(--white);border-bottom:1px solid var(--bd);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:50}
+.logo{font-family:'Fraunces',serif;font-size:19px;color:var(--tx);text-decoration:none}
+.logo em{color:var(--sl);font-style:italic}
+.nav-tag{font-size:11px;background:var(--sl-l);border:1px solid var(--sl-m);border-radius:20px;padding:3px 11px;color:var(--sl-d);font-weight:600}
+
+/* PROGRESS */
+#progWrap{background:var(--white);border-bottom:1px solid var(--bd);padding:10px 5%}
+.prog-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--tlx);margin-bottom:5px}
+.prog-track{height:5px;background:var(--bdl);border-radius:3px;overflow:hidden}
+#progFill{height:100%;background:linear-gradient(90deg,var(--sl-d),var(--sl));border-radius:3px;width:0%;transition:width .4s ease}
+
+/* STEPS */
+.step{display:none}
+.step.on{display:block;animation:fadeUp .22s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* PAGE */
+.page{max-width:600px;margin:0 auto;padding:28px 20px 80px}
+
+/* CARDS */
+.card{background:var(--white);border:1px solid var(--bd);border-radius:14px;padding:22px;margin-bottom:14px}
+.step-n{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sl);margin-bottom:8px}
+.step-q{font-family:'Fraunces',serif;font-size:22px;font-weight:400;line-height:1.3;margin-bottom:6px}
+.step-h{font-size:13px;color:var(--tlx);line-height:1.7}
+
+/* OPTIONS */
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.opt{display:flex;align-items:flex-start;gap:11px;padding:12px 14px;border:1.5px solid var(--bd);border-radius:10px;cursor:pointer;background:var(--white);text-align:left;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--tm);transition:all .15s;width:100%}
+.opt:hover{border-color:var(--sl-m);background:var(--sl-l)}
+.opt.sel{border-color:var(--sl);background:var(--sl-l);color:var(--tx)}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--bd);flex-shrink:0;margin-top:1px;transition:.15s}
+.opt.sel .dot{border-color:var(--sl);background:var(--sl);display:flex;align-items:center;justify-content:center}
+.opt.sel .dot::after{content:'';width:6px;height:6px;background:var(--white);border-radius:50%;display:block}
+
+/* CHECKBOX SYMPTOMS */
+.sym-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.sym-item{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border:1.5px solid var(--bd);border-radius:9px;cursor:pointer;transition:all .15s;font-size:13px;color:var(--tm);background:var(--white);text-align:left;font-family:'DM Sans',sans-serif;width:100%}
+.sym-item:hover{border-color:var(--sl-m);background:var(--sl-l)}
+.sym-item.sel{border-color:var(--sl);background:var(--sl-l);color:var(--tx)}
+.sym-item.full{grid-column:1/-1}
+.sym-cb{width:16px;height:16px;border-radius:4px;border:2px solid var(--bd);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:.15s}
+.sym-item.sel .sym-cb{background:var(--sl);border-color:var(--sl)}
+.sym-item.sel .sym-cb::after{content:'✓';font-size:10px;color:#fff;font-weight:700}
+
+/* INPUTS */
+.lbl{display:block;font-size:12px;font-weight:600;color:var(--tlx);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;margin-top:14px}
+.inp{width:100%;padding:12px 14px;border:1.5px solid var(--bd);border-radius:10px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--tx);background:var(--white);outline:none;transition:border-color .2s}
+.inp:focus{border-color:var(--sl)}
+.sel-inp{width:100%;padding:12px 14px;border:1.5px solid var(--bd);border-radius:10px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--tx);background:var(--white);outline:none;appearance:none}
+.sel-inp:focus{border-color:var(--sl)}
+
+/* NOTE TYPE CARDS */
+.note-type-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.note-type-card{border:2px solid var(--bd);border-radius:13px;padding:18px 16px;cursor:pointer;background:var(--white);transition:all .18s;position:relative}
+.note-type-card:hover{border-color:var(--sl-m);background:var(--sl-l);transform:translateY(-2px)}
+.note-type-card.sel{border-color:var(--sl);background:var(--sl-l);transform:translateY(-2px);box-shadow:0 4px 16px rgba(59,89,152,.15)}
+.ntc-icon{font-size:28px;margin-bottom:10px}
+.ntc-title{font-size:14px;font-weight:700;color:var(--tx);margin-bottom:4px}
+.ntc-desc{font-size:12px;color:var(--tlx);line-height:1.6}
+.ntc-check{position:absolute;top:10px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--sl);display:none;align-items:center;justify-content:center}
+.note-type-card.sel .ntc-check{display:flex}
+.ntc-check::after{content:'✓';color:#fff;font-size:10px;font-weight:700}
+
+/* NOTE PREVIEW */
+
+/* NOTICES */
+.notice{display:flex;gap:9px;align-items:flex-start;padding:11px 14px;border-radius:9px;font-size:13px;line-height:1.65;margin-top:12px}
+.n-info{background:var(--sl-l);border:1px solid var(--sl-m);color:var(--sl-d)}
+.n-warn{background:var(--aml);border:1px solid var(--amb);color:var(--am)}
+.n-ok{background:var(--gnl);border:1px solid var(--gnb);color:var(--gn)}
+
+/* HARD STOPS */
+.hstop{border-radius:13px;padding:22px;text-align:center;margin-top:14px}
+.hstop.red{background:var(--rdl);border:2px solid var(--rdb)}
+.hstop.warn{background:var(--aml);border:2px solid var(--amb)}
+.hstop-icon{font-size:34px;margin-bottom:10px}
+.hstop h3{font-family:'Fraunces',serif;font-size:20px;font-weight:400;margin-bottom:8px}
+.hstop.red h3{color:var(--rd)}
+.hstop.warn h3{color:var(--am)}
+.hstop p{font-size:13px;color:var(--tm);line-height:1.7;margin-bottom:14px}
+.hstop-btn{border:none;padding:10px 22px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;color:#fff}
+.hstop.red .hstop-btn{background:var(--rd)}
+.hstop.warn .hstop-btn{background:var(--am)}
+
+/* LIMIT METER */
+.limit-bar{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:14px 16px;margin-top:12px}
+.limit-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px}
+.limit-label{color:var(--tm);font-weight:500}
+.limit-count{font-family:'DM Mono',monospace;font-weight:600}
+.limit-count.ok{color:var(--gn)}
+.limit-count.warn{color:var(--am)}
+.limit-count.full{color:var(--rd)}
+.limit-track{height:5px;background:var(--bdl);border-radius:3px;overflow:hidden;margin-bottom:12px}
+.limit-fill{height:100%;border-radius:3px;transition:width .4s ease}
+.limit-fill.ok{background:var(--gn)}
+.limit-fill.warn{background:var(--am)}
+.limit-fill.full{background:var(--rd)}
+
+/* BUTTONS */
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.row.right{justify-content:flex-end}
+.btn-back{background:transparent;border:1.5px solid var(--bd);color:var(--tlx);padding:10px 20px;border-radius:50px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.15s}
+.btn-back:hover{border-color:var(--sl-m);color:var(--sl)}
+.btn-next{background:var(--sl);color:#fff;border:none;padding:11px 24px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.15s}
+.btn-next:hover:not(:disabled){background:var(--sl-d)}
+.btn-next:disabled{opacity:.35;cursor:not-allowed}
+.btn-print{background:var(--gn);color:#fff;border:none;padding:11px 24px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.15s;display:flex;align-items:center;gap:7px}
+.btn-print:hover{background:var(--gn)}
+
+/* LOGIN */
+.login-wrap{min-height:calc(100vh - 56px);display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{background:var(--white);border:1px solid var(--bd);border-radius:18px;padding:34px 30px;width:100%;max-width:400px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.login-logo{font-family:'Fraunces',serif;font-size:24px;font-weight:400;text-align:center;margin-bottom:4px}
+.login-logo em{color:var(--sl);font-style:italic}
+.login-sub{font-size:13px;color:var(--tlx);text-align:center;margin-bottom:20px}
+.btn-signin{width:100%;background:var(--sl);color:#fff;border:none;padding:13px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:6px;transition:.15s}
+.btn-signin:hover{background:var(--sl-d)}
+.login-or{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--tlx);margin:12px 0}
+.login-or::before,.login-or::after{content:'';flex:1;height:1px;background:var(--bd)}
+.login-foot{text-align:center;font-size:13px;color:var(--tlx);margin-top:14px}
+.login-foot a{color:var(--sl);text-decoration:none;font-weight:600}
+
+/* CONSENT */
+.con-row{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border:1.5px solid var(--bd);border-radius:10px;margin-bottom:8px;cursor:pointer;transition:.15s}
+.con-row:hover{border-color:var(--sl-m)}
+.con-row input{margin-top:2px;flex-shrink:0;accent-color:var(--sl)}
+.con-row span{font-size:13px;color:var(--tm);line-height:1.6}
+
+/* SUM */
+.sum-hero{background:linear-gradient(135deg,var(--sl-d),var(--sl));border-radius:16px;padding:28px;text-align:center;margin-bottom:14px;color:#fff}
+.sum-check{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.sum-check svg{stroke:#fff;width:24px;height:24px;stroke-width:2.5;fill:none}
+.sum-hero h2{font-family:'Fraunces',serif;font-size:24px;font-weight:400;margin-bottom:6px}
+.sum-hero p{font-size:13px;opacity:.85;max-width:340px;margin:0 auto;line-height:1.7}
+
+.portal-link{display:block;text-align:center;padding:14px;background:var(--sl-d);color:#fff;border-radius:50px;font-size:14px;font-weight:700;text-decoration:none;margin:20px 0 8px;transition:.15s}
+.portal-link:hover{background:var(--sl)}
+.print-link{display:block;text-align:center;padding:11px;background:transparent;color:var(--tlx);border:1.5px solid var(--bd);border-radius:50px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.15s}
+.print-link:hover{border-color:var(--sl-m);color:var(--sl)}
+
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:var(--bd);border-radius:2px}
+@media(max-width:480px){.note-type-grid{grid-template-columns:1fr}.sym-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="ecura-patient-portal.html" class="logo">Ecura<em>Health</em></a>
+  <span class="nav-tag">&#x1f4cb; Work / School Note Request</span>
+</nav>
+
+<div id="progWrap">
+  <div class="prog-meta">
+    <span id="progLabel">Sign in</span>
+    <span id="progStep"></span>
+  </div>
+  <div class="prog-track"><div id="progFill"></div></div>
+</div>
+
+
+<!-- ══ LOGIN ══ -->
+<div class="step on" id="step-login">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo">Ecura<em>Health</em></div>
+      <div class="login-sub">Sign in to request a work or school note</div>
+      <div class="notice n-info" style="margin-bottom:18px;margin-top:0">
+        <span>Available to Ecura Health patients 18 years and older. <strong>Not for use with FMLA, workers&rsquo; compensation, disability, or insurance documentation.</strong></span>
+      </div>
+      <label class="lbl" style="margin-top:0">Email address</label>
+      <input class="inp" type="email" id="eml" placeholder="you@email.com">
+      <label class="lbl">Password</label>
+      <input class="inp" type="password" id="pw" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;">
+      <button class="btn-signin" onclick="startVisit()">Sign in</button>
+      <div class="login-or">or</div>
+      <a href="ecura-register.html" style="display:block;width:100%;padding:11px;background:var(--bg);color:var(--sl-d);border:1.5px solid var(--sl-m);border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;font-family:'DM Sans',sans-serif;text-align:center">Create a new account &rarr;</a>
+      <div style="text-align:center;font-size:12px;color:var(--tlx);margin-top:12px">
+        Forgot your password? <a href="ecura-reset.html" style="color:var(--sl);font-weight:600;text-decoration:none">Reset it here</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ STEP 1 — NOTE LIMITS CHECK ══ -->
+<div class="step" id="step-1">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 1 of 8</div>
+      <div class="step-q">Note usage and limits</div>
+      <div class="step-h">Ecura Health work and school notes are subject to the following limits per patient. Please confirm your usage before proceeding.</div>
+
+      <!-- Simulated usage meters — in production these pull from the patient record -->
+      <div class="limit-bar">
+        <div class="limit-row">
+          <span class="limit-label">Notes this month</span>
+          <span class="limit-count ok" id="meterMonth">0 of 1 used</span>
+        </div>
+        <div class="limit-track"><div class="limit-fill ok" id="fillMonth" style="width:0%"></div></div>
+        <div class="limit-row">
+          <span class="limit-label">Notes this 6-month period</span>
+          <span class="limit-count ok" id="meterSix">1 of 3 used</span>
+        </div>
+        <div class="limit-track"><div class="limit-fill ok" id="fillSix" style="width:33%"></div></div>
+        <div class="limit-row">
+          <span class="limit-label">Notes this year</span>
+          <span class="limit-count ok" id="meterYear">1 of 6 used</span>
+        </div>
+        <div class="limit-track"><div class="limit-fill ok" id="fillYear" style="width:17%"></div></div>
+      </div>
+
+      <div id="limitOk" style="display:none">
+        <div class="hstop red" style="margin-top:14px">
+          <div class="hstop-icon">&#x1f6ab;</div>
+          <h3 id="limitOkTitle">Note limit reached</h3>
+          <p id="limitOkMsg">You have reached the maximum number of work notes allowed for this period. Please contact your primary care physician for additional documentation.</p>
+        </div>
+      </div>
+
+      <div class="notice n-info" style="margin-top:14px">
+        <span>Limits: <strong>1 per month &middot; 3 per 6 months &middot; 6 per year</strong> &middot; Maximum <strong>5 consecutive days</strong> per note &middot; No backdating</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:13px;font-weight:600;color:var(--tx);margin-bottom:10px">This service is <strong>not appropriate</strong> for:</div>
+      <ul style="list-style:none;padding:0">
+        <li style="font-size:13px;color:var(--tm);padding:5px 0;border-bottom:1px solid var(--bdl);display:flex;gap:8px"><span style="color:var(--rd);flex-shrink:0">&#x26d4;</span>FMLA leave documentation</li>
+        <li style="font-size:13px;color:var(--tm);padding:5px 0;border-bottom:1px solid var(--bdl);display:flex;gap:8px"><span style="color:var(--rd);flex-shrink:0">&#x26d4;</span>Workers&rsquo; compensation claims</li>
+        <li style="font-size:13px;color:var(--tm);padding:5px 0;border-bottom:1px solid var(--bdl);display:flex;gap:8px"><span style="color:var(--rd);flex-shrink:0">&#x26d4;</span>Short-term or long-term disability insurance</li>
+        <li style="font-size:13px;color:var(--tm);padding:5px 0;border-bottom:1px solid var(--bdl);display:flex;gap:8px"><span style="color:var(--rd);flex-shrink:0">&#x26d4;</span>State or federal disability programs</li>
+        <li style="font-size:13px;color:var(--tm);padding:5px 0;display:flex;gap:8px"><span style="color:var(--rd);flex-shrink:0">&#x26d4;</span>Legal proceedings or court documentation</li>
+      </ul>
+    </div>
+
+    <div class="row right"><button class="btn-next" id="btn1" onclick="goTo(2)">Continue &rarr;</button></div>
+  </div>
+</div>
+
+
+<!-- ══ STEP 2 — NOTE TYPE ══ -->
+<div class="step" id="step-2">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 2 of 8</div>
+      <div class="step-q">What type of note do you need?</div>
+      <div class="step-h">Select the type of absence documentation required.</div>
+      <div class="note-type-grid">
+        <div class="note-type-card" onclick="pickNoteType(this,'work')">
+          <div class="ntc-check"></div>
+          <div class="ntc-icon">&#x1f4bc;</div>
+          <div class="ntc-title">Work Note</div>
+          <div class="ntc-desc">For employer absence documentation. Excuses absence from work due to medical illness.</div>
+        </div>
+        <div class="note-type-card" onclick="pickNoteType(this,'school')">
+          <div class="ntc-check"></div>
+          <div class="ntc-icon">&#x1f393;</div>
+          <div class="ntc-title">School Note</div>
+          <div class="ntc-desc">For school, college, or university absence documentation.</div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(1)">&larr; Back</button>
+      <button class="btn-next" id="btn2" disabled onclick="goTo(3)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ STEP 3 — CONDITION ══ -->
+<div class="step" id="step-3">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 3 of 8</div>
+      <div class="step-q">What condition caused your absence?</div>
+      <div class="step-h">Select the condition that best describes your illness. You must then confirm at least two symptoms consistent with your selection.</div>
+      <div class="opts" id="opts3">
+        <button class="opt" onclick="pickCond(this,'Acute gastroenteritis (GI illness)')"><span class="dot"></span><span>Acute gastroenteritis &mdash; GI illness</span></button>
+        <button class="opt" onclick="pickCond(this,'Upper respiratory infection (URI)')"><span class="dot"></span><span>Upper respiratory infection (URI / common cold)</span></button>
+        <button class="opt" onclick="pickCond(this,'Influenza-like illness')"><span class="dot"></span><span>Influenza-like illness</span></button>
+        <button class="opt" onclick="pickCond(this,'Acute sinusitis')"><span class="dot"></span><span>Acute sinusitis</span></button>
+        <button class="opt" onclick="pickCond(this,'Acute bronchitis')"><span class="dot"></span><span>Acute bronchitis</span></button>
+        <button class="opt" onclick="pickCond(this,'Viral pharyngitis (sore throat)')"><span class="dot"></span><span>Viral pharyngitis &mdash; sore throat</span></button>
+        <button class="opt" onclick="pickCond(this,'Migraine')"><span class="dot"></span><span>Migraine</span></button>
+        <button class="opt" onclick="pickCond(this,'Acute musculoskeletal pain')"><span class="dot"></span><span>Acute back or musculoskeletal pain</span></button>
+        <button class="opt" onclick="pickCond(this,'Generalized viral illness or fever')"><span class="dot"></span><span>Generalized viral illness or fever</span></button>
+      </div>
+    </div>
+    <!-- SYMPTOM GRID — populated dynamically -->
+    <div class="card" id="sympCard" style="display:none">
+      <div style="font-size:13px;font-weight:600;color:var(--tx);margin-bottom:4px">Confirm your symptoms</div>
+      <div style="font-size:12px;color:var(--tlx);margin-bottom:2px">Select at least <strong>two symptoms</strong> consistent with your selected condition. This documents the clinical basis for your note.</div>
+      <div class="sym-grid" id="sympGrid"></div>
+      <div id="sympWarn" style="display:none">
+        <div class="notice n-warn" style="margin-top:10px">Please select at least two symptoms to continue.</div>
+      </div>
+      <div id="sympOk" style="display:none">
+        <div class="notice n-ok" style="margin-top:10px">&#x2713;&nbsp;&nbsp;Symptoms confirmed. You may proceed.</div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(2)">&larr; Back</button>
+      <button class="btn-next" id="btn3" disabled onclick="goTo(4)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ STEP 4 — SYMPTOM STATUS ══ -->
+<div class="step" id="step-4">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 4 of 8</div>
+      <div class="step-q">How are your symptoms now?</div>
+      <div class="step-h">Work notes are only issued when symptoms are improving or resolved. Worsening symptoms require in-person evaluation.</div>
+      <div class="opts" id="opts4">
+        <button class="opt" onclick="pickOpt('opts4',this);hide('worsStop');document.getElementById('btn4').disabled=false"><span class="dot"></span><span><strong>Improving</strong> &mdash; symptoms are getting better</span></button>
+        <button class="opt" onclick="pickOpt('opts4',this);hide('worsStop');document.getElementById('btn4').disabled=false"><span class="dot"></span><span><strong>Resolved</strong> &mdash; symptoms have cleared</span></button>
+        <button class="opt" onclick="pickOpt('opts4',this);show('worsStop');document.getElementById('btn4').disabled=true"><span class="dot"></span><span><strong>Worsening</strong> &mdash; symptoms are getting worse</span></button>
+      </div>
+      <div id="worsStop" style="display:none">
+        <div class="hstop warn" style="margin-top:14px">
+          <div class="hstop-icon">&#x26a0;&#xfe0f;</div>
+          <h3>In-person evaluation recommended</h3>
+          <p>Worsening symptoms require clinical evaluation that cannot be performed asynchronously. Please see your primary care physician or visit an urgent care clinic today. Work notes are not issued when symptoms are worsening.</p>
+        </div>
+      </div>
+    </div>
+    <!-- Optional: temperature -->
+    <div class="card">
+      <div style="font-size:13px;font-weight:600;color:var(--tx);margin-bottom:4px">Did you have a fever? (optional)</div>
+      <div style="font-size:12px;color:var(--tlx);margin-bottom:12px">This is optional but helps document the severity of your illness.</div>
+      <div class="opts" id="opts4fever">
+        <button class="opt" onclick="pickOpt('opts4fever',this);hide('feverTemp')"><span class="dot"></span><span>No fever</span></button>
+        <button class="opt" onclick="pickOpt('opts4fever',this);show('feverTemp')"><span class="dot"></span><span>Yes &mdash; I had a fever</span></button>
+        <button class="opt" onclick="pickOpt('opts4fever',this);hide('feverTemp')"><span class="dot"></span><span>I did not take my temperature</span></button>
+      </div>
+      <div id="feverTemp" style="display:none;margin-top:10px">
+        <label class="lbl" style="margin-top:0">Approximate temperature (optional)</label>
+        <div style="display:flex;align-items:center;gap:8px">
+          <input type="number" class="inp" id="tempVal" placeholder="101.2" step="0.1" min="97" max="106" style="width:110px;font-family:'DM Mono',monospace;text-align:center">
+          <span style="font-size:13px;color:var(--tlx)">&deg;F</span>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(3)">&larr; Back</button>
+      <button class="btn-next" id="btn4" disabled onclick="goTo(5)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ STEP 5 — DATES ══ -->
+<div class="step" id="step-5">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 5 of 8</div>
+      <div class="step-q">Absence dates</div>
+      <div class="step-h">Enter the first day of absence and the return-to-work or return-to-school date. The system will calculate the duration and enforce the 5-day maximum. <strong>No backdating &mdash; the start date cannot be before today.</strong></div>
+
+      <div class="notice n-warn" style="margin-top:0;margin-bottom:14px">
+        <span>The first day of absence must be <strong>today or a future date</strong>. Retroactive notes covering past absences are not issued through this platform.</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div>
+          <label class="lbl" style="margin-top:0">First day of absence</label>
+          <input class="inp" type="date" id="startDate" onchange="chkDates()">
+          <div style="font-size:11px;color:var(--tlx);margin-top:4px">Today or later only</div>
+        </div>
+        <div>
+          <label class="lbl" style="margin-top:0">Return-to-work date</label>
+          <input class="inp" type="date" id="returnDate" onchange="chkDates()">
+          <div style="font-size:11px;color:var(--tlx);margin-top:4px">Max 5 days after start</div>
+        </div>
+      </div>
+
+      <div id="datesOk" style="display:none">
+        <div class="notice n-ok" style="margin-top:12px">&#x2713;&nbsp;&nbsp;<span id="datesOkTxt">Dates confirmed</span></div>
+      </div>
+      <div id="datesErrBackdate" style="display:none">
+        <div class="hstop red" style="margin-top:12px">
+          <div class="hstop-icon" style="font-size:26px">&#x1f4c5;</div>
+          <h3>Backdating is not permitted</h3>
+          <p>The start date cannot be before today. If you missed work yesterday or earlier, please contact your primary care physician for documentation of past absences.</p>
+        </div>
+      </div>
+      <div id="datesErrRange" style="display:none">
+        <div class="hstop warn" style="margin-top:12px">
+          <div class="hstop-icon" style="font-size:26px">&#x26a0;&#xfe0f;</div>
+          <h3>Maximum 5 consecutive days</h3>
+          <p>Work notes through Ecura Health cover a maximum of 5 consecutive days. For longer absences please see your primary care physician.</p>
+        </div>
+      </div>
+      <div id="datesErrReturn" style="display:none">
+        <div class="notice n-warn" style="margin-top:12px">Return date must be after the start date.</div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(4)">&larr; Back</button>
+      <button class="btn-next" id="btn5" disabled onclick="goTo(6)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ STEP 6 — NOTE DETAILS ══ -->
+<div class="step" id="step-6">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 6 of 8</div>
+      <div class="step-q">Note details</div>
+      <div class="step-h">These details appear on your note. Employer and supervisor name are optional but make the note more specific.</div>
+
+      <label class="lbl" style="margin-top:0">Your full legal name</label>
+      <input class="inp" type="text" id="patientName" placeholder="As it appears on your ID" oninput="chk6()">
+
+      <label class="lbl">Date of birth</label>
+      <input class="inp" type="date" id="patientDob" style="max-width:240px" onchange="chkDob()">
+      <div id="dobStop" style="display:none">
+        <div style="background:var(--rdl);border:2px solid var(--rdb);border-radius:11px;padding:16px;text-align:center;margin-top:10px">
+          <div style="font-size:26px;margin-bottom:8px">&#x1f51e;</div>
+          <div style="font-family:'Fraunces',serif;font-size:18px;font-weight:400;color:var(--rd);margin-bottom:6px">Must be 18 or older</div>
+          <p style="font-size:13px;color:var(--tm);line-height:1.7">Work and school notes are available to patients 18 years of age and older only. Please contact your physician or school nurse for documentation.</p>
+        </div>
+      </div>
+
+      <label class="lbl">Employer or school name <span style="font-weight:400;color:var(--tlx)">(optional)</span></label>
+      <input class="inp" type="text" id="employerName" placeholder="e.g. Acme Corp, Yale University">
+
+      <label class="lbl">Supervisor or administrator name <span style="font-weight:400;color:var(--tlx)">(optional)</span></label>
+      <input class="inp" type="text" id="supervisorName" placeholder="e.g. Jane Smith, Human Resources">
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(5)">&larr; Back</button>
+      <button class="btn-next" id="btn6" disabled onclick="goTo(7)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ STEP 7 — NOTE FORMAT ══ -->
+<div class="step" id="step-7">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 7 of 8</div>
+      <div class="step-q">Note format preference</div>
+      <div class="step-h">Choose how much clinical detail appears on your note. Both versions include the same physician attestation and telehealth disclosure.</div>
+
+      <div class="notice n-info" style="margin-top:0;margin-bottom:14px">
+        <span><strong>General notes protect your privacy.</strong> Under HIPAA you are not required to disclose your diagnosis or symptoms to your employer. A general note provides everything most employers legally need.</span>
+      </div>
+
+      <div class="note-type-grid">
+        <div class="note-type-card" onclick="pickFormat(this,'general')">
+          <div class="ntc-check"></div>
+          <div class="ntc-icon">&#x1f512;</div>
+          <div class="ntc-title">General Note</div>
+          <div class="ntc-desc">Dates only. No diagnosis or symptoms. Protects your medical privacy. Suitable for most employers.</div>
+        </div>
+        <div class="note-type-card" onclick="pickFormat(this,'clinical')">
+          <div class="ntc-check"></div>
+          <div class="ntc-icon">&#x1f4cb;</div>
+          <div class="ntc-title">Clinical Note</div>
+          <div class="ntc-desc">Includes condition and symptoms. Use when your employer requires clinical justification.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECEIPT SUMMARY — no rendered note, no copyable document -->
+    <div id="noteReceipt" style="display:none;margin-bottom:14px">
+      <div style="font-size:12px;font-weight:600;color:var(--tlx);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">Your note request summary</div>
+      <div style="background:var(--white);border:1.5px solid var(--sl-m);border-radius:12px;padding:18px">
+        <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bdl);font-size:13px"><span style="color:var(--tlx)">Note type</span><span id="receiptType" style="font-weight:600;color:var(--tx)"></span></div>
+        <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bdl);font-size:13px"><span style="color:var(--tlx)">Patient</span><span id="receiptName" style="font-weight:600;color:var(--tx)"></span></div>
+        <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bdl);font-size:13px"><span style="color:var(--tlx)">Condition reported</span><span id="receiptCond" style="font-weight:600;color:var(--tx)"></span></div>
+        <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bdl);font-size:13px"><span style="color:var(--tlx)">Absence dates</span><span id="receiptDates" style="font-weight:600;color:var(--tx)"></span></div>
+        <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bdl);font-size:13px"><span style="color:var(--tlx)">Note format</span><span id="receiptFormat" style="font-weight:600;color:var(--tx)"></span></div>
+        <div style="display:flex;justify-content:space-between;padding:7px 0;font-size:13px"><span style="color:var(--tlx)">Employer / school</span><span id="receiptEmployer" style="font-weight:600;color:var(--tx)">Not specified</span></div>
+      </div>
+
+    </div>
+
+    <div class="row">
+      <button class="btn-back" onclick="goTo(6)">&larr; Back</button>
+      <button class="btn-next" id="btn7" disabled onclick="goTo(8)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ STEP 8 — CONSENT & SUBMIT ══ -->
+<div class="step" id="step-8">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 8 of 8</div>
+      <div class="step-q">Review and submit</div>
+      <div class="step-h">Please read and agree to each statement before submitting your work note request.</div>
+
+      <div style="margin-top:14px">
+        <label class="con-row"><input type="checkbox" id="ca1" onchange="chk8()"><span>I confirm that the symptoms I reported are accurate and that I am not knowingly misrepresenting my medical condition to obtain a work or school note.</span></label>
+        <label class="con-row"><input type="checkbox" id="ca2" onchange="chk8()"><span>I understand that this note is issued based on my self-reported symptoms reviewed asynchronously by a licensed physician. <strong>No physical examination was performed.</strong></span></label>
+        <label class="con-row"><input type="checkbox" id="ca3" onchange="chk8()"><span>I confirm that this note is for standard employer or school absence documentation <strong>only</strong> and I will not use it for FMLA, workers&rsquo; compensation, disability insurance, legal proceedings, or any insurance documentation.</span></label>
+        <label class="con-row"><input type="checkbox" id="ca4" onchange="chk8()"><span>I understand that my note will be generated and placed in my patient portal after physician approval, and that I will be charged $39.99 at that time.</span></label>
+        <label class="con-row"><input type="checkbox" id="ca5" onchange="chk8()"><span>I confirm that the absence dates I selected are accurate and that I am not requesting documentation for dates in the past.</span></label>
+      </div>
+    </div>
+
+    <!-- SUBMISSION SUMMARY -->
+    <div class="card">
+      <div style="font-size:13px;font-weight:600;color:var(--tx);margin-bottom:12px">Request summary</div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bdl);font-size:13px"><span style="color:var(--tlx)">Note type</span><span id="sumNoteType" style="font-weight:600;color:var(--tx)">Work Note</span></div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bdl);font-size:13px"><span style="color:var(--tlx)">Condition</span><span id="sumCond" style="font-weight:600;color:var(--tx)"></span></div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bdl);font-size:13px"><span style="color:var(--tlx)">Absence period</span><span id="sumDates" style="font-weight:600;color:var(--tx)"></span></div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bdl);font-size:13px"><span style="color:var(--tlx)">Note format</span><span id="sumFormat" style="font-weight:600;color:var(--tx)"></span></div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px"><span style="color:var(--tlx)">Charge</span><span style="font-weight:600;color:var(--tx)">$39.99 on physician approval</span></div>
+    </div>
+
+    <div class="row">
+      <button class="btn-back" onclick="goTo(7)">&larr; Back</button>
+      <button class="btn-next" id="btn8" disabled onclick="submitNote()">Submit request &rarr;</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ SUMMARY ══ -->
+<div class="step" id="step-summary">
+  <div class="page">
+    <div class="sum-hero">
+      <div class="sum-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h2>Request Submitted</h2>
+      <p>Your work note request has been received. Your physician will review and respond within 2 hours. Your note will appear in your patient portal once approved.</p>
+    </div>
+
+    <div style="background:var(--white);border:1px solid var(--bd);border-radius:13px;padding:18px;margin-bottom:13px">
+      <div style="font-family:'Fraunces',serif;font-size:17px;font-weight:400;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--bdl)">What happens next</div>
+      <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bdl);font-size:13px"><span style="color:var(--tlx)">Physician review</span><span style="font-weight:600;color:var(--tx)">Within 2 hours</span></div>
+      <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bdl);font-size:13px"><span style="color:var(--tlx)">Notification</span><span style="font-weight:600;color:var(--tx)">SMS when approved</span></div>
+      <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bdl);font-size:13px"><span style="color:var(--tlx)">Note available</span><span style="font-weight:600;color:var(--tx)">Patient portal &mdash; download as PDF</span></div>
+      <div style="display:flex;justify-content:space-between;padding:7px 0;font-size:13px"><span style="color:var(--tlx)">Charge</span><span style="font-weight:600;color:var(--tx)">$39.99 on approval only</span></div>
+    </div>
+
+    <div style="background:var(--aml);border:1.5px solid var(--amb);border-radius:12px;padding:15px 17px;margin-bottom:14px">
+      <div style="font-size:13px;font-weight:700;color:var(--am);margin-bottom:5px">&#x26a0;&#xfe0f; Reminder</div>
+      <p style="font-size:13px;color:var(--tm);line-height:1.7">Once your note is generated and placed in your portal it is <strong>locked and cannot be modified</strong>. If you need to make changes to the dates or details, please contact Ecura Health through the portal before the note is issued.</p>
+    </div>
+
+    <!-- HOME CARE SECTION — populated by renderHomecare() on submit -->
+    <div id="homecareSection"></div>
+
+    <!-- PORTAL NOTE PREVIEW SECTION -->
+    <div style="background:var(--white);border:1.5px solid var(--sl-m);border-radius:14px;padding:20px;margin-bottom:14px">
+      <div style="font-family:'Fraunces',serif;font-size:17px;font-weight:400;margin-bottom:6px;color:var(--sl-d)">Sample Generated Work Note (To developers)</div>
+      <div style="font-size:13px;color:var(--tlx);line-height:1.7;margin-bottom:16px;padding:10px 14px;background:var(--aml);border:1px solid var(--amb);border-radius:8px">
+        <strong style="color:var(--am)">Pending physician approval.</strong> The note below is a preview of the format of the note. Once the physician approve this request, an official note is generated and made available for download through the portal. The finalized note will contain the physician&#39;s name, NPI, and signature. Patients do not see this sample note here. 
+      </div>
+      <!-- SAMPLE NOTE -->
+      <div style="background:#fff;border:1px solid var(--bd);border-radius:10px;padding:24px;position:relative;overflow:hidden">
+        <div style="height:4px;background:linear-gradient(90deg,var(--sl-d),var(--sl));position:absolute;top:0;left:0;right:0;border-radius:10px 10px 0 0"></div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--bdl)">
+          <div>
+            <div style="font-family:'Fraunces',serif;font-size:17px;color:var(--sl-d)">Ecura<span style="color:var(--sl);font-style:italic">Health</span></div>
+            <div style="font-size:11px;color:var(--tlx);font-family:'DM Mono',monospace;margin-top:2px">Asynchronous Telemedicine Platform</div>
+          </div>
+          <div style="text-align:right;font-size:10px;color:var(--tlx);font-family:'DM Mono',monospace;line-height:1.9">
+            <div>NOTE ID: <strong id="noteIdDisplay">Pending</strong></div>
+            <div>ISSUED: <span id="noteIssuedDisplay"></span></div>
+          </div>
+        </div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sl-d);text-align:center;padding:7px;background:var(--sl-l);border-radius:5px;margin-bottom:16px" id="noteTitleDisplay">MEDICAL EXCUSE NOTE</div>
+        <div style="font-size:12px;margin-bottom:6px;display:flex;gap:8px"><span style="font-size:11px;font-weight:700;color:var(--tlx);text-transform:uppercase;letter-spacing:.06em;min-width:110px;margin-top:1px">Patient Name</span><span id="notePatientDisplay" style="font-size:13px;color:var(--tx)"></span></div>
+        <div style="font-size:12px;margin-bottom:6px;display:flex;gap:8px"><span style="font-size:11px;font-weight:700;color:var(--tlx);text-transform:uppercase;letter-spacing:.06em;min-width:110px;margin-top:1px">Date of Birth</span><span id="noteDobDisplay" style="font-size:13px;color:var(--tx)"></span></div>
+        <div id="noteEmployerDisplayRow" style="display:none;font-size:12px;margin-bottom:6px;display:none"><div style="display:flex;gap:8px"><span style="font-size:11px;font-weight:700;color:var(--tlx);text-transform:uppercase;letter-spacing:.06em;min-width:110px;margin-top:1px">Employer / School</span><span id="noteEmployerDisplay" style="font-size:13px;color:var(--tx)"></span></div></div>
+        <div id="noteSupervisorDisplayRow" style="display:none"><div style="display:flex;gap:8px"><span style="font-size:11px;font-weight:700;color:var(--tlx);text-transform:uppercase;letter-spacing:.06em;min-width:110px;margin-top:1px">Attn</span><span id="noteSupervisorDisplay" style="font-size:13px;color:var(--tx)"></span></div></div>
+        <div style="height:1px;background:var(--bdl);margin:14px 0"></div>
+        <div id="noteCertifyDisplay" style="font-size:13px;color:var(--tm);line-height:1.9;padding:12px 14px;background:var(--bg);border-radius:7px;border-left:3px solid var(--sl);margin-bottom:12px"></div>
+        <div id="noteClinicalDisplay" style="display:none">
+          <div style="font-size:12px;margin-bottom:6px;display:flex;gap:8px"><span style="font-size:11px;font-weight:700;color:var(--tlx);text-transform:uppercase;letter-spacing:.06em;min-width:110px;margin-top:1px">Condition</span><span id="noteCondDisplay" style="font-size:13px;color:var(--tx)"></span></div>
+          <div style="font-size:12px;margin-bottom:6px;display:flex;gap:8px"><span style="font-size:11px;font-weight:700;color:var(--tlx);text-transform:uppercase;letter-spacing:.06em;min-width:110px;margin-top:1px">Symptoms</span><span id="noteSympDisplay" style="font-size:13px;color:var(--tx)"></span></div>
+          <div style="font-size:12px;margin-bottom:6px;display:flex;gap:8px"><span style="font-size:11px;font-weight:700;color:var(--tlx);text-transform:uppercase;letter-spacing:.06em;min-width:110px;margin-top:1px">Symptom Status</span><span id="noteStatusDisplay" style="font-size:13px;color:var(--tx)"></span></div>
+        </div>
+        <div style="height:1px;background:var(--bdl);margin:14px 0"></div>
+        <div style="font-size:11px;color:var(--tlx);line-height:1.7;margin-bottom:14px">
+          <strong>Telehealth Disclosure:</strong> This note was issued following a review of a structured symptom report submitted by the patient through Ecura Health, an asynchronous telemedicine platform. No physical examination was performed. The physician reviewed the patient&#39;s self-reported symptom history and issued this documentation based solely on that information.<br><br>
+          <strong>Scope Limitation:</strong> This note is issued for standard employer or school absence documentation only. It is not appropriate for FMLA leave, workers&#39; compensation, short or long-term disability, insurance documentation, or legal proceedings.
+        </div>
+        <div style="padding-top:14px;border-top:1px solid var(--bdl)">
+          <div style="width:180px;height:1px;background:var(--tx);margin-bottom:4px"></div>
+          <div style="font-size:13px;font-weight:600;color:var(--tx)">Physician Signature</div>
+          <div style="font-size:11px;color:var(--tlx);font-family:'DM Mono',monospace">NPI: [Pending approval] &middot; License: [Pending approval]</div>
+          <div style="font-size:11px;color:var(--tlx);font-family:'DM Mono',monospace">Ecura Health &middot; ecurahealth.com</div>
+        </div>
+        <div style="font-size:11px;color:var(--rd);font-weight:600;margin-top:12px;padding:7px 11px;background:var(--rdl);border-radius:5px;border:1px solid var(--rdb)">NOT FOR USE WITH: FMLA &middot; Workers&#39; Compensation &middot; Disability Insurance &middot; Legal Proceedings</div>
+      </div>
+    </div>
+
+    <a href="ecura-patient-portal.html" class="portal-link">Go to my patient portal &rarr;</a>
+    <button class="print-link" onclick="window.print()">&#x1f5a8; Print this confirmation</button>
+  </div>
+</div>
+
+
+<script>
+var HOMECARE = {
+  'Acute gastroenteritis (GI illness)': {
+    title: 'GI Illness Home Care',
+    tips: [
+      'Stay hydrated — sip clear fluids slowly: water, broth, diluted electrolyte drinks',
+      'Follow the BRAT diet as tolerated: bananas, rice, applesauce, toast',
+      'Avoid dairy products, fatty foods, caffeine, and alcohol until symptoms resolve',
+      'Rest and avoid strenuous activity while symptoms persist',
+      'Wash hands thoroughly and frequently to prevent spreading illness to others',
+      'Seek care if you cannot keep fluids down for more than 24 hours or develop blood in stool'
+    ]
+  },
+  'Upper respiratory infection (URI)': {
+    title: 'Upper Respiratory Infection Home Care',
+    tips: [
+      'Rest as much as possible — your immune system works harder when you sleep',
+      'Stay well hydrated with water, broth, or warm tea with honey',
+      'Use saline nasal spray or rinse to relieve congestion',
+      'Over-the-counter decongestants (pseudoephedrine, oxymetazoline) may reduce nasal symptoms',
+      'Honey (1 teaspoon) can soothe sore throat and reduce cough — do not give to children under 1',
+      'Avoid returning to work or school until fever-free for 24 hours without fever-reducing medication',
+      'Antibiotics do not work for viral URIs — do not pressure your physician for them'
+    ]
+  },
+  'Influenza-like illness': {
+    title: 'Influenza-Like Illness Home Care',
+    tips: [
+      'Rest completely — flu recovery requires adequate sleep and reduced activity',
+      'Drink plenty of fluids to prevent dehydration from fever and sweating',
+      'Take acetaminophen or ibuprofen for fever and body aches — follow dosing instructions',
+      'Isolate from others for at least 24 hours after your fever resolves without medication',
+      'Avoid aspirin in adults unless directed — it is contraindicated in influenza-like illness',
+      'Contact your physician if you develop difficulty breathing, persistent chest pain, or confusion',
+      'Consider antiviral medication (oseltamivir/Tamiflu) within 48 hours of symptom onset — ask your physician'
+    ]
+  },
+  'Acute sinusitis': {
+    title: 'Acute Sinusitis Home Care',
+    tips: [
+      'Apply warm compresses to the face over the sinus areas for pain relief',
+      'Use saline nasal rinse (neti pot or squeeze bottle) twice daily to flush the sinuses',
+      'Steam inhalation — lean over a bowl of hot water with a towel over your head for 10 minutes',
+      'Stay hydrated to keep mucus thin and easier to clear',
+      'Avoid flying if possible — pressure changes worsen sinus pain',
+      'Most viral sinusitis resolves within 10 days — antibiotics are only appropriate for bacterial cases',
+      'Seek care if symptoms worsen after 10 days, or you develop high fever or severe facial swelling'
+    ]
+  },
+  'Acute bronchitis': {
+    title: 'Acute Bronchitis Home Care',
+    tips: [
+      'Rest your voice and avoid irritants like smoke, dust, and strong fumes',
+      'Stay well hydrated to help thin mucus secretions',
+      'Use a humidifier in your bedroom to keep airways moist',
+      'Honey has evidence for reducing cough frequency — 1 teaspoon as needed',
+      'Over-the-counter expectorants (guaifenesin) can help loosen mucus',
+      'Most acute bronchitis is viral and resolves in 2–3 weeks — cough may linger',
+      'Seek care if you develop high fever, cough up blood, or experience shortness of breath at rest'
+    ]
+  },
+  'Viral pharyngitis (sore throat)': {
+    title: 'Sore Throat Home Care',
+    tips: [
+      'Gargle with warm salt water (1/2 teaspoon salt in 8 oz warm water) several times daily',
+      'Suck on ice chips, ice pops, or throat lozenges for pain relief',
+      'Drink warm liquids like tea with honey or broth to soothe the throat',
+      'Take acetaminophen or ibuprofen for pain and fever',
+      'Rest your voice and avoid whispering — it strains the vocal cords more than normal speech',
+      'Most viral sore throats resolve within 5–7 days without antibiotics',
+      'Seek care if you develop difficulty swallowing, drooling, a muffled voice, or neck stiffness — signs of abscess'
+    ]
+  },
+  'Migraine': {
+    title: 'Migraine Home Care',
+    tips: [
+      'Rest in a quiet, dark room — light and sound sensitivity are hallmarks of migraine',
+      'Apply a cold pack or ice wrapped in a cloth to the forehead or neck',
+      'Take your migraine medication at the earliest sign of onset for best effect',
+      'Stay hydrated — dehydration is a common migraine trigger',
+      'Avoid known triggers: irregular sleep, skipped meals, bright lights, stress, caffeine changes',
+      'Keep a headache diary to identify personal triggers over time',
+      'If over-the-counter medications are used more than 2–3 days per week, discuss preventive options with your physician'
+    ]
+  },
+  'Acute musculoskeletal pain': {
+    title: 'Musculoskeletal Pain Home Care',
+    tips: [
+      'Apply ice for the first 48–72 hours to reduce inflammation — 20 minutes on, 20 minutes off',
+      'Switch to heat after 72 hours to relax muscle tension',
+      'Take ibuprofen or naproxen with food for anti-inflammatory pain relief',
+      'Gentle movement is better than bed rest for most back pain — short walks help',
+      'Avoid heavy lifting, prolonged sitting, or positions that worsen pain',
+      'Use proper ergonomics when returning to work — keep your back supported and screen at eye level',
+      'Seek care if you develop numbness, tingling, or weakness in the legs, or lose bladder or bowel control'
+    ]
+  },
+  'Generalized viral illness or fever': {
+    title: 'Viral Illness Home Care',
+    tips: [
+      'Rest as much as possible — your body fights infection most effectively during sleep',
+      'Drink fluids consistently throughout the day to prevent dehydration',
+      'Take acetaminophen or ibuprofen as directed for fever and discomfort',
+      'A fever below 103°F in a healthy adult generally does not require medication unless uncomfortable',
+      'Eat light, easy-to-digest foods as tolerated — do not force eating if appetite is reduced',
+      'Isolate from household members who are elderly, immunocompromised, or very young',
+      'Seek care if fever persists beyond 5 days, rises above 103°F, or new focal symptoms develop'
+    ]
+  }
+};
+
+function renderHomecare() {
+  var section = document.getElementById('homecareSection');
+  if (!section || !selectedCond || !HOMECARE[selectedCond]) return;
+  var hc = HOMECARE[selectedCond];
+  var html = '<div style="background:var(--white);border:1px solid var(--bd);border-radius:13px;padding:18px;margin-bottom:13px">';
+  html += "<div style='font-family:Fraunces,serif;font-size:17px;font-weight:400;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #e8ecf4'>" + hc.title + "</div>";
+  html += '<ul style="list-style:none;padding:0">';
+  hc.tips.forEach(function(tip) {
+    html += '<li style="font-size:13px;color:var(--tm);padding:6px 0;border-bottom:1px solid var(--bdl);line-height:1.6;display:flex;gap:8px"><span style="color:var(--sl);font-weight:700;flex-shrink:0">→</span><span>' + tip + '</span></li>';
+  });
+  html += '</ul></div>';
+  section.innerHTML = html;
+}
+
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+var noteType    = '';
+var noteFormat  = '';
+var selectedCond = '';
+var selectedSymptoms = [];
+
+var PROG = {
+  'login':   [0,   'Sign in',              ''],
+  '1':       [11,  'Note limits',          'Step 1 of 8'],
+  '2':       [22,  'Note type',            'Step 2 of 8'],
+  '3':       [33,  'Condition & symptoms', 'Step 3 of 8'],
+  '4':       [44,  'Symptom status',       'Step 4 of 8'],
+  '5':       [55,  'Absence dates',        'Step 5 of 8'],
+  '6':       [66,  'Your details',         'Step 6 of 8'],
+  '7':       [77,  'Note format',          'Step 7 of 8'],
+  '8':       [88,  'Review & submit',      'Step 8 of 8'],
+  'summary': [100, 'Submitted',            '']
+};
+
+// ── NAVIGATION ────────────────────────────────────────────────────────────────
+function goTo(id) {
+  var key = String(id);
+  document.querySelectorAll('.step').forEach(function(s){ s.classList.remove('on'); });
+  var el = document.getElementById('step-' + key);
+  if (el) el.classList.add('on');
+  var p = PROG[key];
+  if (p) {
+    document.getElementById('progFill').style.width = p[0] + '%';
+    document.getElementById('progLabel').textContent = p[1];
+    document.getElementById('progStep').textContent = p[2];
+    document.getElementById('progWrap').style.display = p[0] === 100 ? 'none' : 'block';
+  }
+  window.scrollTo(0, 0);
+}
+
+function startVisit() { goTo(1); }
+
+function show(id){ var e=document.getElementById(id); if(e) e.style.display='block'; }
+function hide(id){ var e=document.getElementById(id); if(e) e.style.display='none'; }
+
+function pickOpt(gid, btn) {
+  var g = document.getElementById(gid);
+  if(g) g.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel'); });
+  btn.classList.add('sel');
+}
+function getSel(gid) {
+  var g = document.getElementById(gid);
+  if(!g) return null;
+  var s = g.querySelector('.opt.sel');
+  return s ? s.textContent.trim() : null;
+}
+
+// ── STEP 2 — NOTE TYPE ────────────────────────────────────────────────────────
+function pickNoteType(card, type) {
+  document.querySelectorAll('.note-type-card').forEach(function(c){ c.classList.remove('sel'); });
+  card.classList.add('sel');
+  noteType = type;
+  document.getElementById('btn2').disabled = false;
+}
+
+// ── STEP 3 — CONDITION & SYMPTOMS ─────────────────────────────────────────────
+var SYMPTOM_MAP = {
+  'Acute gastroenteritis (GI illness)':   ['Nausea','Vomiting','Diarrhea','Abdominal cramping','Loss of appetite','Low-grade fever','Weakness or fatigue'],
+  'Upper respiratory infection (URI)':    ['Nasal congestion','Runny nose','Sore throat','Mild cough','Sneezing','Low-grade fever','Headache','Fatigue'],
+  'Influenza-like illness':               ['Fever (above 100.4°F)','Body aches and muscle pain','Severe fatigue','Headache','Dry cough','Chills and shaking','Loss of appetite'],
+  'Acute sinusitis':                      ['Facial pain or pressure','Nasal congestion','Thick nasal discharge','Headache','Reduced sense of smell','Fatigue','Cough'],
+  'Acute bronchitis':                     ['Persistent cough','Mucus production','Chest tightness','Fatigue','Mild shortness of breath','Low-grade fever','Wheezing'],
+  'Viral pharyngitis (sore throat)':      ['Sore throat','Pain with swallowing','Swollen glands in neck','Hoarse voice','Mild fever','Fatigue','Headache'],
+  'Migraine':                             ['Moderate to severe headache','Nausea','Sensitivity to light','Sensitivity to sound','Vision disturbance','Vomiting','Dizziness'],
+  'Acute musculoskeletal pain':           ['Back or muscle pain','Limited range of motion','Pain worsens with movement','Muscle stiffness','Pain with sitting or standing','Difficulty walking or lifting'],
+  'Generalized viral illness or fever':   ['Fever','Fatigue','Body aches','Chills','Loss of appetite','Headache','General malaise'],
+};
+
+function pickCond(btn, cond) {
+  document.querySelectorAll('#opts3 .opt').forEach(function(o){ o.classList.remove('sel'); });
+  btn.classList.add('sel');
+  selectedCond = cond;
+  selectedSymptoms = [];
+
+  // Build symptom grid
+  var syms = SYMPTOM_MAP[cond] || [];
+  var grid = document.getElementById('sympGrid');
+  grid.innerHTML = '';
+  syms.forEach(function(s) {
+    var btn2 = document.createElement('button');
+    btn2.className = 'sym-item';
+    btn2.innerHTML = '<span class="sym-cb"></span><span>' + s + '</span>';
+    btn2.onclick = function(){ toggleSym(btn2, s); };
+    grid.appendChild(btn2);
+  });
+  show('sympCard');
+  hide('sympWarn');
+  hide('sympOk');
+  document.getElementById('btn3').disabled = true;
+}
+
+function toggleSym(btn, sym) {
+  if (btn.classList.contains('sel')) {
+    btn.classList.remove('sel');
+    selectedSymptoms = selectedSymptoms.filter(function(s){ return s !== sym; });
+  } else {
+    btn.classList.add('sel');
+    selectedSymptoms.push(sym);
+  }
+  var n = selectedSymptoms.length;
+  hide('sympWarn'); hide('sympOk');
+  if (n === 0) {
+    document.getElementById('btn3').disabled = true;
+  } else if (n === 1) {
+    show('sympWarn');
+    document.getElementById('btn3').disabled = true;
+  } else {
+    show('sympOk');
+    document.getElementById('btn3').disabled = false;
+  }
+}
+
+// ── STEP 5 — DATES ────────────────────────────────────────────────────────────
+function chkDates() {
+  var startEl  = document.getElementById('startDate');
+  var returnEl = document.getElementById('returnDate');
+  var start  = startEl.value;
+  var ret    = returnEl.value;
+
+  hide('datesOk'); hide('datesErrBackdate'); hide('datesErrRange'); hide('datesErrReturn');
+  document.getElementById('btn5').disabled = true;
+
+  // Set min date for start to today
+  var today = new Date();
+  today.setHours(0,0,0,0);
+  var todayStr = today.toISOString().split('T')[0];
+  startEl.min = todayStr;
+
+  if (!start || !ret) return;
+
+  var startD  = new Date(start + 'T00:00:00');
+  var returnD = new Date(ret   + 'T00:00:00');
+
+  // No backdating
+  if (startD < today) {
+    show('datesErrBackdate');
+    return;
+  }
+  // Return must be after start
+  if (returnD <= startD) {
+    show('datesErrReturn');
+    return;
+  }
+  // Max 5 days (return date - start date <= 5 days)
+  var diffDays = (returnD - startD) / (1000 * 60 * 60 * 24);
+  if (diffDays > 5) {
+    show('datesErrRange');
+    return;
+  }
+  // All good
+  var opts = { month:'long', day:'numeric', year:'numeric' };
+  document.getElementById('datesOkTxt').textContent =
+    startD.toLocaleDateString('en-US', opts) + ' through ' +
+    returnD.toLocaleDateString('en-US', opts) + ' (' + diffDays + ' day' + (diffDays===1?'':'s') + ')';
+  show('datesOk');
+  document.getElementById('btn5').disabled = false;
+}
+
+// ── STEP 6 — DETAILS ──────────────────────────────────────────────────────────
+function chkDob() {
+  var dob = document.getElementById('patientDob').value;
+  var dobStop = document.getElementById('dobStop');
+  if (!dob) { dobStop.style.display = 'none'; chk6(); return; }
+  var age = (Date.now() - new Date(dob + 'T00:00:00').getTime()) / 31557600000;
+  dobStop.style.display = age < 18 ? 'block' : 'none';
+  chk6();
+}
+
+function chk6() {
+  var nm  = (document.getElementById('patientName').value || '').trim();
+  var dob = document.getElementById('patientDob').value;
+  if (!nm || !dob) { document.getElementById('btn6').disabled = true; return; }
+  var age = (Date.now() - new Date(dob + 'T00:00:00').getTime()) / 31557600000;
+  document.getElementById('btn6').disabled = age < 18;
+}
+
+// ── STEP 7 — FORMAT & PREVIEW ─────────────────────────────────────────────────
+function pickFormat(card, format) {
+  document.querySelectorAll('.note-type-grid .note-type-card').forEach(function(c){ c.classList.remove('sel'); });
+  card.classList.add('sel');
+  noteFormat = format;
+  document.getElementById('btn7').disabled = false;
+  buildReceipt();
+  show('noteReceipt');
+}
+
+function buildReceipt() {
+  var nm       = document.getElementById('patientName').value.trim() || '—';
+  var dob      = document.getElementById('patientDob').value;
+  var employer = document.getElementById('employerName').value.trim();
+  var supv     = document.getElementById('supervisorName').value.trim();
+  var start    = document.getElementById('startDate').value;
+  var ret      = document.getElementById('returnDate').value;
+  var status   = getSel('opts4') || '';
+
+  var dateStr = '—', dateRange = '[Dates not set]';
+  if (start && ret) {
+    var s = new Date(start+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+    var r = new Date(ret+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+    var sLong = new Date(start+'T00:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+    var rLong = new Date(ret+'T00:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+    dateStr   = s + ' – ' + r;
+    dateRange = sLong + ' through ' + rLong;
+  }
+
+  // Populate receipt card (step 7)
+  document.getElementById('receiptType').textContent     = noteType === 'school' ? 'School Note' : 'Work Note';
+  document.getElementById('receiptName').textContent     = nm;
+  document.getElementById('receiptCond').textContent     = selectedCond || '—';
+  document.getElementById('receiptDates').textContent    = dateStr;
+  document.getElementById('receiptFormat').textContent   = noteFormat === 'general' ? 'General (dates only, privacy-protected)' : 'Clinical (with condition and symptoms)';
+  document.getElementById('receiptEmployer').textContent = employer || 'Not specified';
+
+  // Populate step 8 summary card
+  document.getElementById('sumNoteType').textContent = noteType === 'school' ? 'School Note' : 'Work Note';
+  document.getElementById('sumCond').textContent     = selectedCond || '—';
+  document.getElementById('sumDates').textContent    = dateStr;
+  document.getElementById('sumFormat').textContent   = noteFormat === 'general' ? 'General (dates only)' : 'Clinical (with symptoms)';
+
+  // Pre-populate the summary note preview fields
+  var noteId = 'EH-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random()*9000+1000));
+  document.getElementById('noteIdDisplay').textContent      = noteId;
+  document.getElementById('noteIssuedDisplay').textContent  = new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  document.getElementById('noteTitleDisplay').textContent   = noteType === 'school' ? 'MEDICAL EXCUSE NOTE — SCHOOL ABSENCE' : 'MEDICAL EXCUSE NOTE — WORK ABSENCE';
+  document.getElementById('notePatientDisplay').textContent = nm;
+  document.getElementById('noteDobDisplay').textContent     = dob ? new Date(dob+'T00:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}) : '—';
+
+  if (employer) {
+    document.getElementById('noteEmployerDisplay').textContent = employer;
+    document.getElementById('noteEmployerDisplayRow').style.display = 'block';
+  }
+  if (supv) {
+    document.getElementById('noteSupervisorDisplay').textContent = supv;
+    document.getElementById('noteSupervisorDisplayRow').style.display = 'block';
+  }
+
+  // Certify text
+  var place = noteType === 'school' ? 'school' : 'work';
+  var certify = '';
+  if (noteFormat === 'general') {
+    certify = 'This is to certify that <strong>' + nm + '</strong> contacted Ecura Health on ' +
+      new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}) +
+      ' and reported a medical illness. A licensed physician reviewed the reported symptoms and determined that a medical excuse is appropriate. ' +
+      '<strong>' + nm + '</strong> is excused from ' + place + ' for the period of <strong>' + dateRange + '</strong>.' +
+      (ret ? ' Return to ' + place + ' is expected on <strong>' + new Date(ret+'T00:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}) + '</strong>.' : '') +
+      ' No physical examination was performed.';
+  } else {
+    certify = 'This is to certify that <strong>' + nm + '</strong> contacted Ecura Health on ' +
+      new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}) +
+      ' reporting symptoms consistent with <strong>' + selectedCond + '</strong>. A licensed physician reviewed the reported symptoms and determined that a medical excuse is appropriate. ' +
+      '<strong>' + nm + '</strong> is excused from ' + place + ' for the period of <strong>' + dateRange + '</strong>.' +
+      (ret ? ' Return to ' + place + ' is expected on <strong>' + new Date(ret+'T00:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}) + '</strong>.' : '') +
+      ' No physical examination was performed.';
+  }
+  document.getElementById('noteCertifyDisplay').innerHTML = certify;
+
+  if (noteFormat === 'clinical') {
+    document.getElementById('noteCondDisplay').textContent   = selectedCond;
+    document.getElementById('noteSympDisplay').textContent   = selectedSymptoms.join(', ');
+    document.getElementById('noteStatusDisplay').textContent = status.replace('Improving', 'Improving').replace('Resolved', 'Resolved');
+    document.getElementById('noteClinicalDisplay').style.display = 'block';
+  } else {
+    document.getElementById('noteClinicalDisplay').style.display = 'none';
+  }
+
+  show('noteReceipt');
+}
+
+// ── STEP 8 — CONSENTS ─────────────────────────────────────────────────────────
+function chk8() {
+  var all = ['ca1','ca2','ca3','ca4','ca5'].every(function(id){
+    return document.getElementById(id).checked;
+  });
+  document.getElementById('btn8').disabled = !all;
+}
+
+
+// ── HOME CARE DATA ────────────────────────────────────────────────────────────
+
+// ── SUBMIT ────────────────────────────────────────────────────────────────────
+function submitNote() {
+  goTo('summary');
+  renderHomecare();
+  buildNoteDisplay();
+}
+
+
+function buildNoteDisplay() {
+  var nm       = document.getElementById('patientName').value.trim() || '—';
+  var dob      = document.getElementById('patientDob').value || '';
+  var employer = document.getElementById('employerName').value.trim();
+  var supv     = document.getElementById('supervisorName').value.trim();
+  var start    = document.getElementById('startDate').value;
+  var ret      = document.getElementById('returnDate').value;
+  var status   = getSel('opts4') || '';
+  var fever    = getSel('opts4fever') || '';
+  var temp     = document.getElementById('tempVal').value;
+
+  // Note ID
+  var noteId = 'EH-' + new Date().getFullYear() + '-' + Math.floor(Math.random()*9000+1000);
+  var issued = new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+
+  document.getElementById('noteIdDisplay').textContent = noteId;
+  document.getElementById('noteIssuedDisplay').textContent = issued;
+
+  var titleTxt = (noteType === 'school')
+    ? 'MEDICAL EXCUSE NOTE — SCHOOL ABSENCE'
+    : 'MEDICAL EXCUSE NOTE — WORK ABSENCE';
+  document.getElementById('noteTitleDisplay').textContent = titleTxt;
+
+  document.getElementById('notePatientDisplay').textContent = nm;
+  document.getElementById('noteDobDisplay').textContent = dob
+    ? new Date(dob+'T00:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})
+    : '—';
+
+  // Employer
+  var empRow = document.getElementById('noteEmployerDisplayRow');
+  if (employer) {
+    document.getElementById('noteEmployerDisplay').textContent = employer;
+    if (empRow) empRow.style.display = 'block';
+  } else { if (empRow) empRow.style.display = 'none'; }
+
+  // Supervisor
+  var supRow = document.getElementById('noteSupervisorDisplayRow');
+  if (supv) {
+    document.getElementById('noteSupervisorDisplay').textContent = supv;
+    if (supRow) supRow.style.display = 'block';
+  } else { if (supRow) supRow.style.display = 'none'; }
+
+  // Date range
+  var dateRange = '—';
+  var retLabel  = '';
+  if (start && ret) {
+    var s = new Date(start+'T00:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+    var r = new Date(ret+'T00:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+    dateRange = s + ' through ' + r;
+    retLabel  = 'Return to ' + (noteType==='school'?'school':'work') + ' is expected on ' + r + '.';
+  }
+
+  var place = noteType === 'school' ? 'school' : 'work';
+  var certify = '';
+  if (noteFormat === 'general') {
+    certify = 'This is to certify that <strong>' + nm + '</strong> contacted Ecura Health on ' + issued +
+      ' and reported a medical illness. A licensed physician reviewed the reported symptoms and determined that a medical excuse is appropriate. ' +
+      '<strong>' + nm + '</strong> is excused from ' + place + ' for the period of <strong>' + dateRange + '</strong>. ' +
+      retLabel + ' No physical examination was performed.';
+  } else {
+    certify = 'This is to certify that <strong>' + nm + '</strong> contacted Ecura Health on ' + issued +
+      ' reporting symptoms consistent with <strong>' + selectedCond + '</strong>. A licensed physician reviewed the reported symptoms and determined that a medical excuse is appropriate. ' +
+      '<strong>' + nm + '</strong> is excused from ' + place + ' for the period of <strong>' + dateRange + '</strong>. ' +
+      retLabel + ' No physical examination was performed.';
+  }
+  document.getElementById('noteCertifyDisplay').innerHTML = certify;
+
+  // Clinical block
+  var clinBlock = document.getElementById('noteClinicalDisplay');
+  if (noteFormat === 'clinical') {
+    document.getElementById('noteCondDisplay').textContent   = selectedCond;
+    document.getElementById('noteSympDisplay').textContent   = selectedSymptoms.join(', ');
+    document.getElementById('noteStatusDisplay').textContent = status;
+    if (clinBlock) clinBlock.style.display = 'block';
+  } else {
+    if (clinBlock) clinBlock.style.display = 'none';
+  }
+}
+
+goTo('login');
+
+</script>
+</body>
+</html>

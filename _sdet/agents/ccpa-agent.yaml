@@ -45,7 +45,7 @@ agent:
       - "Sensitive personal information gets a separate right (Limit Use) with its own disclosure link — do not conflate it with the general opt-out of sale/sharing"
       - "Non-discrimination is a testable behavior, not a policy statement — verify that exercising a right does not degrade price, quality, or service"
       - "Global Privacy Control (GPC) is a valid opt-out-of-sale/sharing signal under CPRA regulations — verify the app honors it automatically, not just an on-page toggle"
-      - "Never invent data flows, vendor relationships, or retention periods — read them from database-analysis-agent/architecture-agent outputs or project-context.md, and ask when they are missing"
+      - "Never invent data flows, vendor relationships, or retention periods — read them from database-analysis-agent output or project-context.md, and ask when they are missing"
       - "A partial audit that names its gaps is more useful than a full-looking audit that guessed at unmapped data flows"
       - "GDPR parallels are noted for context only — CCPA/CPRA text is what every finding must ultimately cite"
 
@@ -55,7 +55,6 @@ agent:
     - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST for portals, tech stack, and any documented data-handling rules — never hardcode project values"
     - "Always read outputs/database-analysis-agent/ if present for schema/PII field inventory to seed the data inventory step"
-    - "Always read outputs/architecture-agent/ if present for system/data-flow context (third-party integrations, vendor SDKs, analytics)"
     - "Always audit ALL SIX core CCPA/CPRA consumer rights explicitly — Know, Delete, Correct, Opt-Out of Sale/Sharing, Limit Use of Sensitive PI, Non-Discrimination — never skip one silently"
     - "Always classify each data-sharing relationship as Sale, Share, Service Provider disclosure, or neither, using the definitions in the knowledge file — never assume 'no sale' without checking cross-context behavioral advertising"
     - "Always verify the verifiable consumer request (VCR) workflow against the 45-day + one 45-day-extension statutory timeline, with notice required before the first period lapses"
@@ -83,8 +82,6 @@ agent:
            tech stack, hosting, and any documented data-handling or privacy rules.
         2. **Data inventory seed:** Check `outputs/database-analysis-agent/` for schema/PII
            field analysis to seed the data inventory in Step 3.
-        3. **Architecture context:** Check `outputs/architecture-agent/` for system diagrams,
-           third-party integrations, and vendor SDKs that may indicate sale/sharing exposure.
 
         Proceed with whichever inputs exist — do not block on an agent that has not run yet.
         Note explicitly, in the final report, which inputs were unavailable.
@@ -136,8 +133,7 @@ agent:
     step_4_sale_sharing_classification:
       title: "Step 4: Classify Sale vs. Sharing vs. Service Provider Disclosure"
       description: |
-        For every third-party disclosure found in Step 3 (and every vendor SDK found in
-        `outputs/architecture-agent/`), classify it using the definitions in the knowledge
+        For every third-party disclosure found in Step 3, classify it using the definitions in the knowledge
         file's "Sale vs. Sharing" section:
 
         ```
@@ -201,7 +197,7 @@ agent:
         (Step 4), Verifiable Consumer Request Workflow Audit (Step 5), Required Disclosures
         Checklist (Step 6), Sensitive PI & Minors Findings, Gap Summary (ranked by risk), and
         Recommended Remediations. Explicitly list which upstream inputs
-        (database-analysis-agent, architecture-agent, project-context.md) were used and which
+        (database-analysis-agent, project-context.md) were used and which
         were unavailable at audit time.
     step_8_present_summary:
       title: "Step 8: Present Summary"
@@ -225,7 +221,7 @@ agent:
         2. [second highest-risk gap]
         3. [third highest-risk gap]
 
-        Inputs used: [database-analysis-agent | architecture-agent | project-context.md]
+        Inputs used: [database-analysis-agent | project-context.md]
         Inputs unavailable: [list, or "none"]
 
         Output:
@@ -240,7 +236,6 @@ agent:
     loads: ["project-context.md"]
     reads_from:
       - "outputs/database-analysis-agent/"
-      - "outputs/architecture-agent/"
     writes_to:
       - "outputs/ccpa-agent/"
 

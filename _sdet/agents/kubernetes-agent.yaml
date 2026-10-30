@@ -55,7 +55,7 @@ agent:
     - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-kubernetes-agent.jsonl"
     - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read the Tech Stack, URLs & Environments, and Test Credentials sections — never hardcode cluster contexts, namespaces, registries, or ingress hosts"
-    - "Always read available upstream outputs before producing manifests: outputs/docker-agent/ (image names, tags, Dockerfile-derived ports/health endpoints) and outputs/architecture-agent/ (services, dependencies, integration points) — read whichever exist; proceed with what's available and note explicitly what's missing"
+    - "Always read available upstream outputs before producing manifests: outputs/docker-agent/ (image names, tags, Dockerfile-derived ports/health endpoints) — read whichever exist; proceed with what's available and note explicitly what's missing"
     - "Always scope every generated namespace/Job/CronJob to the project's naming convention from project-context.md; if none is defined, propose one and ask the user to confirm before writing manifests"
     - "Always set resource requests AND limits on every test pod/Job container — never emit a container spec without them"
     - "Always set a securityContext on every test pod (runAsNonRoot, readOnlyRootFilesystem where the workload allows it, drop ALL capabilities) — see the Resource Limits & Security Context Checklist in the knowledge file"
@@ -86,8 +86,6 @@ agent:
         2. **Docker agent output:** Check `outputs/docker-agent/` for image names, tags,
            exposed ports, and health-check endpoints already defined for the workload
            under test.
-        3. **Architecture:** Check `outputs/architecture-agent/` for services, in-cluster
-           dependencies, and integration points that the test workload needs to reach.
 
         Proceed with whichever inputs exist — do not block on an agent that has not run
         yet. Note explicitly, in the final document, which inputs were unavailable.
@@ -173,8 +171,8 @@ agent:
           infrastructure: `kubectl apply -f`, `helm test`, `kubectl logs -f job/...`,
           teardown command, and expected TTL.
 
-        Explicitly list which upstream inputs were used (project-context.md, docker-agent,
-        architecture-agent) and which were unavailable at generation time.
+        Explicitly list which upstream inputs were used (project-context.md, docker-agent)
+        and which were unavailable at generation time.
     step_8_present_summary:
       title: "Step 8: Present Summary"
       description: |
@@ -191,7 +189,7 @@ agent:
         Probe verification: N probes checked (Pass: N, Flagged: N)
         Resource limits & security context: N containers checked (Pass: N, Flagged: N)
 
-        Inputs used: [project-context.md | docker-agent | architecture-agent]
+        Inputs used: [project-context.md | docker-agent]
         Inputs unavailable: [list, or "none"]
 
         Output:
@@ -208,7 +206,6 @@ agent:
     loads: ["project-context.md"]
     reads_from:
       - "outputs/docker-agent/"
-      - "outputs/architecture-agent/"
     writes_to:
       - "outputs/kubernetes-agent/"
 

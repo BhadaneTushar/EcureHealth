@@ -22,6 +22,45 @@
 
 ---
 
+## Agenda
+
+<!-- Planned items only, taken from the meeting invite / agenda document / pasted agenda, or as stated by the host at the start
+     of the meeting. Never build the agenda from the topics discussed. No agenda found → keep the "No agenda recorded" line only.
+     Covered: Covered / Partially covered / Not covered — carried forward. -->
+
+**Agenda source:** [Meeting invite / agenda document <file> / stated by host [HH:MM:SS] / No agenda recorded]
+
+| # | Agenda Item (Planned) | Covered | Discussion Ref |
+|---|-----------------------|---------|----------------|
+| 1 | [Planned item] | Covered | Discussion #1 [HH:MM:SS] |
+| 2 | [Planned item] | Not covered — carried forward | — |
+
+**Topics discussed outside the agenda:** [Topic → Discussion #N, or "None"]
+
+---
+
+## Review of Previous Minutes
+
+<!-- Previous MOM = the latest earlier Date MOM of this meeting series (date-mom / Existing-MoM / Google Docs).
+     Approval and every status update need transcript evidence. An item not discussed is "Not discussed — status unknown",
+     never Done. Items not Done / Dropped are carried forward into this MOM's Action Items. -->
+
+**Previous MOM:** [MOM-YYYY-MM-DD-session-topic / Google Doc link] ([YYYY-MM-DD]) — or "None found in <sources searched>"
+**Approval:** [Approved [HH:MM:SS] / Approved with corrections [HH:MM:SS] / Not discussed in this meeting]
+**Corrections to previous minutes:** [Correction — "quote" [HH:MM:SS], or "None"]
+
+### Previous Action Items Status
+
+| # | From MOM (Date) | Action Item | Owner | Original Deadline | Status | Evidence |
+|---|-----------------|-------------|-------|-------------------|--------|----------|
+| 1 | [YYYY-MM-DD] #[n] | [Action description] | [Owner] | [Date] | Done | [HH:MM:SS] "[short quote]" |
+| 2 | [YYYY-MM-DD] #[n] | [Action description] | [Owner] | [Date] | In progress — carried forward | [HH:MM:SS] "[short quote]" |
+| 3 | [YYYY-MM-DD] #[n] | [Action description] | [Owner] | [Date] | Not discussed — status unknown, carried forward | — |
+
+<!-- Status: Done / In progress / Not started / Blocked / Dropped / Not discussed — status unknown. -->
+
+---
+
 ## Discussion Summary
 
 ### 1. [Topic Title]
@@ -87,6 +126,7 @@
 | 1 | [HH:MM:SS] | [Action description] | [Owner] | [Date] | Open |
 | 2 | [HH:MM:SS] | [Action description] | [Owner] | [Date] | Open |
 | 3 | [HH:MM:SS] | [Action description] | [Owner] | [Date] | Open |
+| 4 | — | [Carried-forward action] | [Owner] | [Original date] | Carried forward ([YYYY-MM-DD] #[n]) |
 
 ---
 

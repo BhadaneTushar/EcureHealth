@@ -45,14 +45,13 @@ agent:
       - "Network isolation is a feature, not friction — a dedicated compose network with only the necessary ports exposed catches accidental cross-service coupling before production does"
       - "The Playwright browser image version must match automation/package.json's @playwright/test version — a mismatch produces failures that look like real bugs and aren't"
       - "A stack that only works when built in a specific order by a specific person is not reproducible — `docker compose up` from a clean checkout is the acceptance bar"
-      - "Stevedore consumes environment-agent's tier and dependency plan — it does not redecide which services are real vs. mocked, it containerizes that decision"
+      - "Stevedore consumes the tier and dependency plan from project-context.md or user input — it does not redecide which services are real vs. mocked, it containerizes that decision"
 
   critical_actions:
     - "GOVERNANCE ACTIVATION: On activation, write 'docker-agent' to outputs/_system/flags/.active-agent, reset outputs/_system/flags/.tool-count-docker-agent to 0, read outputs/_system/memory/docker-agent.md and outputs/_system/memory/shared.md, apply matching lessons, and log run_start (protocol: _sdet/knowledge/shared.md 'Governance Protocol')"
     - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-docker-agent.jsonl"
     - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read Tech Stack (frontend/backend/DB/hosting), Portals, and Test Credentials structure — never hardcode real project values, URLs, or credentials"
-    - "Always read outputs/environment-agent/ (if present) for the environment tier plan and the service dependency / real-vs-test-double map before designing the stack; note explicitly what was unavailable"
     - "Always read automation/CLAUDE.md for Playwright conventions (test command names, .env usage, protected files) before writing the Playwright runner service or Dockerfile"
     - "Always give every service in a docker-compose test stack an explicit healthcheck and use depends_on with condition: service_healthy — never bare depends_on for anything the test runner talks to"
     - "Always make test databases ephemeral — anonymous/tmpfs volumes seeded on boot, dropped on `docker compose down -v` — never mount a named volume that persists state across CI runs unless the user explicitly asks for a cached-data mode"
@@ -82,11 +81,7 @@ agent:
         1. **Project context:** Read `project-context.md` at the project root for Tech
            Stack (frontend/backend framework, database engine, hosting), Portals, and the
            Test Credentials structure (env var names, never values).
-        2. **Environment plan:** Check `outputs/environment-agent/` for the environment
-           tier plan and the service dependency / real-vs-test-double map — this tells you
-           which services must be containerized and which are already mocked/stubbed at
-           the application layer.
-        3. **Automation conventions:** Read `automation/CLAUDE.md` for the Playwright test
+        2. **Automation conventions:** Read `automation/CLAUDE.md` for the Playwright test
            command names, `.env` usage, and the protected-files list.
 
         Proceed with whichever inputs exist — do not block on an agent that has not run
@@ -95,8 +90,7 @@ agent:
         **Ask the user:**
         - Which milestone, feature, or test suite is this containerized stack for?
         - What does the stack need beyond the app under test — a database, message queue,
-          mock third-party API, other internal services? Cross-check against
-          `outputs/environment-agent/`'s dependency map if available.
+          mock third-party API, other internal services?
         - Is this a fresh stack, a standalone Dockerfile for a single test runner, or an
           update to an existing compose file?
 
@@ -120,7 +114,7 @@ agent:
       description: |
         Using the Docker Compose Test-Stack Pattern in the knowledge file, wire up every
         service the scope needs: app-under-test (or a stub for it), database, any
-        dependencies marked "Real" in the environment-agent dependency map, mock/stub
+        dependencies marked "Real" in the dependency plan (project-context.md or user input), mock/stub
         containers for anything marked "Double," and the test runner service itself.
 
         Every service gets:
@@ -180,7 +174,7 @@ agent:
           the stack references, mirroring project-context.md's credential structure.
         - `run-guide.md` — build/up/down commands, how to view Playwright reports, how to
           run in CI, and which upstream inputs (project-context.md,
-          outputs/environment-agent/, automation/CLAUDE.md) were used vs. unavailable.
+          automation/CLAUDE.md) were used vs. unavailable.
     step_9_present_summary:
       title: "Step 9: Present Summary"
       description: |
@@ -197,7 +191,7 @@ agent:
 
         Playwright image: [pinned tag], matches automation/package.json: [yes/no]
 
-        Inputs used: [project-context.md | environment-agent | automation/CLAUDE.md]
+        Inputs used: [project-context.md | automation/CLAUDE.md]
         Inputs unavailable: [list, or "none"]
 
         Output:
@@ -214,7 +208,6 @@ agent:
   context:
     loads: ["project-context.md"]
     reads_from:
-      - "outputs/environment-agent/"
       - "automation/CLAUDE.md"
     writes_to:
       - "outputs/docker-agent/"

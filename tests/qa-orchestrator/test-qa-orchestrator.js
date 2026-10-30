@@ -42,7 +42,7 @@ function copyDir(src, dst) {
 function fixture(files = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'qa-orch-'));
   fixtures.push(root);
-  for (const d of ['_sdet/agents', '_sdet/config', '_sdet/skills', '.claude/commands']) {
+  for (const d of ['_sdet/agents', '_sdet/config', '_sdet/skills', '.claude/skills']) {
     copyDir(path.join(REPO, d), path.join(root, d));
   }
   for (const [rel, content] of Object.entries(files)) write(root, rel, content);
@@ -166,7 +166,7 @@ const A = fixture({
   );
   check(
     'B: execution carries wrapper for inline invocation',
-    s.execution.wrapper === '.claude/commands/mom-agent.md'
+    s.execution.wrapper === '.claude/skills/mom-agent/SKILL.md'
   );
   const again = cli(A, 'start', '--proposal', pid);
   check('B: the same approval cannot start a second run', again.code === 2);
@@ -500,7 +500,7 @@ const G = fixture({
     'L: interactive agent as subagent → UNSUPPORTED',
     sub.code === 3 && /inline/.test(sub.json.reason)
   );
-  fs.unlinkSync(path.join(L, '.claude/commands/srs-agent.md'));
+  fs.unlinkSync(path.join(L, '.claude/skills/srs-agent/SKILL.md'));
   const nowrap = cli(L, 'propose', '--agent', 'srs-agent');
   check(
     'L: missing command wrapper → UNSUPPORTED, nothing pending',

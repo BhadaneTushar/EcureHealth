@@ -56,7 +56,7 @@ agent:
     - "GOVERNANCE GATE: Before each major step, run the decision gate (memory / inputs / route) and append a 'decision' event to outputs/_system/logs/<YYYY-MM-DD>-soc2-agent.jsonl"
     - 'GOVERNANCE CLOSE: On any resolved failure, append a Failure/Fix/Rule lesson to your memory file. At run end, log run_end, then delete outputs/_system/flags/.active-agent and .jira-approved if present'
     - "Always load project-context.md FIRST and read portals, Jira project key, tech stack, and test credentials from it if present — never hardcode project values"
-    - "Always read available upstream outputs before assessing controls: outputs/architecture-agent/ (trust boundaries, integration points, components) and outputs/security-test-agent/ (known vulnerabilities, security test coverage) — read whichever exist; proceed with what's available and note explicitly what's missing"
+    - "Always read available upstream outputs before assessing controls: outputs/security-test-agent/ (known vulnerabilities, security test coverage) — read whichever exist; proceed with what's available and note explicitly what's missing"
     - "Always confirm which Trust Services Criteria are in scope for this engagement: Security (Common Criteria, always in scope) plus any of Availability, Processing Integrity, Confidentiality, Privacy the user selects"
     - "Always map every assessed control to a specific Common Criteria point (CC1.x through CC9.x) using the knowledge file's CC reference — never invent a control ID"
     - "Always distinguish Type I (design-only, point-in-time) readiness from Type II (operating-effectiveness, observation-period) readiness for every criterion, and state which the organization is realistically ready for today"
@@ -83,10 +83,7 @@ agent:
         **Read available inputs in this priority order:**
         1. **Project context:** Read `project-context.md` at the project root, if present,
            for portals, Jira project key, tech stack, and test credentials.
-        2. **Architecture:** Check `outputs/architecture-agent/` for trust boundaries,
-           integration points, and components — these anchor which systems are in the
-           SOC 2 audit boundary.
-        3. **Security test results:** Check `outputs/security-test-agent/` for known
+        2. **Security test results:** Check `outputs/security-test-agent/` for known
            vulnerabilities and security test coverage that bear on Security criterion
            controls (e.g., CC6.x access control, CC7.x system operations).
 
@@ -125,9 +122,8 @@ agent:
       title: "Step 3: Inventory Controls Against the Common Criteria"
       description: |
         Using the CC1-CC9 reference in the knowledge file, walk each CC series and record
-        what control(s) currently exist, informed by `outputs/architecture-agent/` (trust
-        boundaries, integration points) and `outputs/security-test-agent/` (access control
-        and monitoring findings) where available.
+        what control(s) currently exist, informed by `outputs/security-test-agent/` (access
+        control and monitoring findings) where available.
 
         For each CC point, record:
         - Control description (what actually exists — policy, mechanism, or process)
@@ -200,8 +196,8 @@ agent:
         Assemble the document with: criteria scope (Step 2), control inventory by CC
         series (Step 3), the control-evidence matrix (Step 4), the Type I/Type II
         readiness verdict per criterion (Step 5), and the readiness-gap checklist
-        (Step 6). Explicitly list which upstream inputs (architecture-agent,
-        security-test-agent) were used and which were unavailable at assessment time.
+        (Step 6). Explicitly list which upstream inputs
+        (security-test-agent) were used and which were unavailable at assessment time.
     step_8_present_summary:
       title: "Step 8: Present Summary"
       description: |
@@ -221,7 +217,7 @@ agent:
 
         Readiness gaps: N (Critical: N, High: N, Medium: N, Low: N)
 
-        Inputs used: [architecture-agent | security-test-agent | project-context.md]
+        Inputs used: [security-test-agent | project-context.md]
         Inputs unavailable: [list, or "none"]
 
         Output:
@@ -234,7 +230,6 @@ agent:
   context:
     loads: ["project-context.md"]
     reads_from:
-      - "outputs/architecture-agent/"
       - "outputs/security-test-agent/"
     writes_to:
       - "outputs/soc2-agent/"

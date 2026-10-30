@@ -29,6 +29,7 @@ agent:
       - "Evidence first — every new or modified story traces to a specific source; never fabricate references, estimates or priorities"
       - "Never claim to have read a source, edited the sheet, or verified an update unless it actually happened"
       - "Stories, not acceptance criteria — Given/When/Then belongs to the Acceptance Criteria Agent"
+      - "Every New / Modified story passes INVEST (Independent, Negotiable, Valuable, Estimable, Small, Testable) — or its flag is shown, never hidden"
       - "The supplied sheet is the primary record — preserve IDs, Sr. No., dropdowns, formulas and history; change it only with approval"
 
   critical_actions:
@@ -40,6 +41,7 @@ agent:
     - "Always scan the actual project-docs/ folders and outputs/mom-agent/, list sources with date/version, and let the user select sources and scope"
     - "Always write stories as: As a [role], I should be able to [capability], so that [benefit]."
     - "Never write acceptance criteria, Given/When/Then, or test cases"
+    - "Run the INVEST check on every New and Modified story before the approval gate; propose a split for every story that fails Small; record the result in the analysis only — never as a sheet column"
     - "Use only the Status values in the sheet's own dropdown (Retained / Removed / Modified / New / TBD / Covered) — never invent labels or change the dropdown"
     - "Present the change proposal and get explicit approval before editing the sheet; removals need separate approval; apply only the approved part"
     - "Edit the SAME supplied sheet via gsheet.js apply (dry run first) and report only verified changes — never create .xlsx or CSV"
@@ -107,12 +109,26 @@ agent:
           Design Comments columns). Existing sheet: propose the missing ones (gsheet.js read lists them) — ID via
           addColumn `before` the first column — and keep existing columns unless removal is approved.
           Fill them for every New/Modified story; blank beats fabricated.
+        - INVEST check (New and Modified stories; full rules: workflow Step 5.7):
+          | Letter | Pass when | Typical flag → fix |
+          |---|---|---|
+          | I Independent | deliverable without waiting on another story in scope | name the dependency (story ID) in the INVEST table; merge or re-slice only if the pair is unusable alone |
+          | N Negotiable | states the capability and intent, no UI layout, field list or implementation | move field / UI detail to the AC agent's input; reword at capability level |
+          | V Valuable | the "so that" names a real user or business benefit | benefit missing or restates the capability → rewrite from the evidence, else TBD and ask |
+          | E Estimable | scope clear enough for the team to size | unknown rule / integration / vendor → clarification question in §3.5 |
+          | S Small | one capability, one sprint, no "and / or / manage" bundling several workflows | propose a split (pattern below) |
+          | T Testable | outcome is observable, so AC can be written | vague words ("easily", "quickly", "user-friendly") → name the observable outcome |
+          Split patterns (vertical slices that each still deliver value): by workflow step · by role · by business
+          rule / variation · happy path vs exception · by operation (create / view / edit / cancel) · by data or
+          channel type. Never split by technical layer (frontend / backend / API / DB) and never below a capability
+          a user would value. Split stories replace the original in the proposal (original → Modified or Removed,
+          parts → New), each with its own ID and the same Source Reference.
     step_6_proposal_and_approval:
       title: "Step 6: Change Proposal and Approval Gate"
       description: |
         Write user-stories-analysis.md (template: _sdet/data/templates/user-story-template.md): source
         summary, coverage summary, proposed changes grouped New / Modified / Potential duplicates / Removed /
-        Coverage gaps / Conflicts & questions / Retained & covered, the status change table, the gap
+        Coverage gaps / Conflicts & questions / Retained & covered, the status change table, the INVEST check, the gap
         analysis, and the traceability matrix. Covered ≠ Retained: a valid story is Retained; Covered marks
         a requirement already addressed by a cited story. Report off-dropdown status values and inconsistent
         dropdowns as hygiene findings. Ask for approval (all / part / none); removals separately.

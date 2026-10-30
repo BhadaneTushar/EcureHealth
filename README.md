@@ -14,30 +14,36 @@ Full project details live in [`project-context.md`](project-context.md), which e
 
 **The product.** Ecura Health treats low-complexity urgent conditions and bridges maintenance refills with no video, phone or appointments. A patient picks a condition, completes a condition-specific intake, chooses a medication from a physician-curated list and a pharmacy, and one physician reviews and signs every case. The prescription goes to the pharmacy electronically, and the patient is charged only if the visit is approved.
 
-| Item                        | Value                                                                                                                                                                            |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Build scope                 | Phase 1: acute/situational visits ($39.99) and refill visits ($49.99, to confirm). Phase 3 chronic-care subscription is architected for, not built                               |
-| Target go-live              | January 2027                                                                                                                                                                     |
-| Current phase               | Discovery. PRD (26 Oct 2026) is the baseline; PRD §12 open items pending                                                                                                         |
-| Surfaces                    | Public Website · Patient App (intake + portal) · Physician Dashboard · Admin & Configuration (32 modules)                                                                        |
-| Roles                       | Patient · Physician · Administrator · Coverage Physician (to confirm)                                                                                                            |
-| Conditions                  | ~51 across 7 categories, driven by the Clinical Intake Form (CIF) Library; refills at launch: hypertension, hyperlipidemia, hypothyroidism                                       |
-| Integrations                | Surescripts e-prescribing (DoseSpot or DrFirst) · Stripe · Twilio · SendGrid · Puppeteer (after-visit summary PDF)                                                               |
-| Environments / repos / Jira | To be confirmed. See [`project-context.md`](project-context.md)                                                                                                                  |
-| Requirements                | [Project Drive folder](https://drive.google.com/drive/folders/18NIMvveiZQf6Ia5prQc2MROsoTE--u_R): PRD, Requirements Summary, `00-START-HERE`, feature list, client handoff files |
+| Item                        | Value                                                                                                                                                                                                                              |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Build scope                 | Phase 1: acute/situational visits ($39.99) and refill ("bridging") visits ($49.99, Requirements Summary §1). Phase 3 chronic-care subscription is architected for, not built                                                       |
+| Target go-live              | January 2027                                                                                                                                                                                                                       |
+| Current phase               | Discovery. PRD (26 Oct 2026) is the baseline; the 26-Oct workflow-confirmation call changed several points. PRD §12 and MOM open items O1–O11 pending (next call 29 Oct 2026)                                                      |
+| Team                        | PM Pranali Tanpure · BA Rushabh Deshmukh · Design Shubham Patil · FE Nilesh Chavare · BE Chhagan Raut · QA Manager Agam Mishra · QA Tushar Bhadane, Manish Mohdure                                                                 |
+| Tech stack                  | Backend Java + Spring Boot (agreed 26 Oct 2026); REST/JSON; frontend, database and hosting to be confirmed                                                                                                                         |
+| Surfaces                    | Public Website · Patient App (intake + Patient Portal) · Physician Dashboard (Provider Portal in the design) · Admin & Configuration (32 modules)                                                                                  |
+| Roles                       | Patient · Physician · Administrator · Coverage Physician (to confirm) · Clinic staff (card entry in the Provider Portal)                                                                                                           |
+| Conditions                  | 44–52 depending on the source, across 7 categories, driven by the Clinical Intake Form (CIF) Library; refills at launch: hypertension, hyperlipidemia, hypothyroidism                                                              |
+| Integrations                | Surescripts e-prescribing (DoseSpot or DrFirst) · Stripe · Twilio · SendGrid · Puppeteer (after-visit summary PDF)                                                                                                                 |
+| Design source               | [erica-khaki.vercel.app](https://erica-khaki.vercel.app/) (live; re-check before design-based work). HTML prototypes in `project-docs/client-documents/03-prototypes/` define behaviour                                            |
+| Environments / repos / Jira | To be confirmed. See [`project-context.md`](project-context.md)                                                                                                                                                                    |
+| Requirements                | [Project Drive folder](https://drive.google.com/drive/folders/18NIMvveiZQf6Ia5prQc2MROsoTE--u_R): PRD, Requirements Summary, `00-START-HERE`, feature list, client handoff files. Local copies in [`project-docs/`](project-docs/) |
 
 **Rules that drive the test design** (full list in [`project-context.md`](project-context.md) → Critical Rules):
 
-- **Four screening outcomes.** A _hard stop_ ends the intake at that question with an on-screen referral page: no case, nothing stored, no charge. A _red flag_ lets the patient finish and puts a pre-marked rejection in front of the physician. A _yellow flag_ adds a clinician note but the patient continues. _Green_ is normal.
+- **Four screening outcomes.** A _hard stop_ ends the visit with an on-screen referral page: no account, no case, nothing stored, no charge. A _red flag_ lets the patient finish, shows a generic referral at submit, and shows the flagged answers in red to the physician. A _yellow flag_ adds a clinician note but the patient continues. _Green_ is normal.
 - **Medication transparency.** Medications are visible before signup, intake or payment. Options ruled out by an allergy or by pregnancy/lactation are grayed out with a reason, never hidden.
 - **Charge on approval only.** Declined, referred and hard-stopped visits show $0.
-- **Eligibility first.** State at step 1, then age 18+ at step 2, before any clinical question or payment.
-- **Structured messaging only.** No free-text messages to the physician; threads lock after a response; urgent reasons route to a 911 screen.
+- **Eligibility first.** State (current physical location), then age 18+, then sex for sex-specific conditions, all on the website before account creation.
+- **Identity.** Government ID and selfie, both mandatory (26-Oct call; may change).
+- **Structured messaging only.** Visit-specific and asynchronous, no free text to the physician beyond a 300-character detail; open for 7 days after approval; urgent reasons route to a 911 screen.
 - **Clinical logic is configuration.** Conditions, flags, state blocks, medication lists and pharmacy notes change in admin without a release. Clinical wording comes verbatim from the CIF and Rejection Response Library.
+
+**Open conflicts.** Several of these rules differ between the client documents and the 26-Oct call (thread locking vs the messaging window, ID only vs ID + selfie, red-flag handling, configurability of hard-stop logic). They are listed in [`project-context.md`](project-context.md) → Open Conflicts and must not be built or tested as final.
 
 **Source precedence when documents conflict:** written instruction from Dr. Perez > Requirements Summary > EMR Dev Spec > CIF Library > Messaging System Reference > HTML prototypes. On clinical matters the CIF Library outranks everything except Dr. Perez. Conflicts are raised, never resolved silently.
 
-**Local folders:** client and meeting material goes in [`project-docs/`](project-docs/) (existing MOMs are in `project-docs/Existing-MoM/`); agent outputs go to `outputs/<agent-name>/`.
+**Local folders:** client documents, BA workflows and call transcripts are in [`project-docs/`](project-docs/); Ecura MOMs are in `outputs/mom-agent/date-mom/` (latest: `MOM-2026-10-26-discovery-workflow-confirmation.md`); agent outputs go to `outputs/<agent-name>/`. `project-docs/Existing-MoM/`, `outputs/mom-agent/feature-mom/` and `MOM-2026-10-09-team-discussion.md` belong to another client — don't use them as Ecura sources.
 
 ---
 
@@ -298,10 +304,12 @@ SDET/
 │   └── <agent-id>/                  # Created on first write by each agent
 │
 ├── project-docs/                    # Input documents for MOM & User Stories agents
-│   ├── transcripts/                 # Meeting transcripts
+│   ├── transcripts/                 # Ecura call transcripts (pre-discovery, scoping, kick-off)
 │   ├── recordings/                  # Video recording references
-│   ├── ba-workflows/                # BA workflow documents
-│   ├── client-documents/            # Client-shared specs and docs
+│   ├── ba-workflows/                # PRD and Visit Flow (Thinkitive BA)
+│   ├── client-documents/            # Client handoff: 01-governing, 02-specifications,
+│   │                                #   03-prototypes, 04-client-vision, digests
+│   ├── Existing-MoM/                # Another client's MOMs (not Ecura)
 │   └── screenshots/                 # Wireframes, mockups
 │
 ├── docs/                            # Team docs
@@ -788,6 +796,8 @@ Before using any agent, fill in `project-context.md` at the project root. This f
 | **Portals**                   | Application portals (e.g., Super Admin Portal, Provider Portal, Patient App). Once set, ALL agents use these names consistently. |
 | **Conventions**               | ID formats, locator strategy, branch strategy                                                                                    |
 | **Jira / Project Management** | Project key, bug workflow, sprint duration                                                                                       |
+| **Critical Rules**            | Product rules that tests must enforce (Ecura: screening outcomes, eligibility, charging, messaging)                              |
+| **Open Conflicts**            | Unresolved Discovery items that must not be built or tested as final                                                             |
 | **Current Phase**             | Which phase the project is in (Discovery, Planning, Test Design, Automation, Execution)                                          |
 
 **Portal names are project-specific** — agents read them from project-context.md. If not defined, agents will ask you and update the file.

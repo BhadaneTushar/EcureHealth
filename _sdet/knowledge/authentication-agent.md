@@ -108,7 +108,7 @@
 
 4. **For ABAC**, add an Attribute column (ownership, tenant/org, department, time-of-day) next to Role when access depends on more than role alone.
 5. **Flag every "Verified At: UI-only" cell** as an open gap requiring an API-layer test — a UI-hidden button is not proof of server-side enforcement.
-6. Cross-check against `outputs/architecture-agent/` trust boundaries — any resource crossing a trust boundary gets its own matrix rows, since a role check at one service does not guarantee the same check downstream.
+6. Cross-check against trust boundaries (from project-context.md or user input) — any resource crossing a trust boundary gets its own matrix rows, since a role check at one service does not guarantee the same check downstream.
 
 ## Privilege Escalation & IDOR Test Procedure
 
