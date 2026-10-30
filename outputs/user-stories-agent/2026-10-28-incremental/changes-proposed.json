@@ -1,0 +1,2122 @@
+{
+ "changes": [
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 4
+   },
+   "expect": {
+    "capability": "Secure Login",
+    "userStory": "As a provider, I should be able to securely login with two-factor authentication to protect patient data"
+   },
+   "set": {
+    "capability": "Second-factor sign-in",
+    "userStory": "As a Physician, I should be able to confirm my sign-in with a second factor, so that a stolen password alone cannot open patient records.",
+    "sourceRef": "PRD §11.2 (Security)",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. MFA is required for physicians; not in the design (no provider sign-in screen)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 5
+   },
+   "expect": {
+    "capability": "Key metrics",
+    "userStory": "As a provider, I should see a dashboard with key metrics (pending cases, completed today) to manage my workflow"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to see key queue metrics at the top of the Visit queue, so that I can see my workload at a glance.",
+    "sourceRef": "live design erica-khaki.vercel.app /physician (KPI cards)",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. Design KPIs: Pending review, Flagged, Completed today, past SLA, nearing, unlicensed state (for AC)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 6
+   },
+   "expect": {
+    "capability": "Notifications",
+    "userStory": "As a provider, I should receive email/SMS alerts when new patients enter the queue to ensure timely response"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to receive an alert with no patient details when a new visit enters my queue, so that I can review it promptly.",
+    "sourceRef": "MOM 2025-08-28 (Pre-discovery) §6 [00:08:07]",
+    "notes": "Alert content carries no patient details (PRD §8.1) — for AC; Channel (email or SMS) never decided (MOM 2025-08-28 OI 3)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 7
+   },
+   "expect": {
+    "capability": "Send secure messages",
+    "userStory": "As a provider, I should be able to send secure messages to patients about their care"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to send a patient a message about their visit from the message center, so that I can follow up on their care.",
+    "notes": "Overlaps rows 58–59; \"send secure messages\" reads as free text, which is out of scope. Fold into the message center or remove — client decision; Design has no physician-started message, only replies (/physician/messages)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 9
+   },
+   "expect": {
+    "capability": "All pending cases",
+    "userStory": "As a Physician, I should be able to see all pending cases ordered by submission time, with the visit type (acute or refill) shown on each case, so that I review cases in order and know which flow each one followed."
+   },
+   "set": {
+    "notes": "Was \"sorted by wait time\"; refill is now a Phase 1 visit type; Design: no acute/refill column and rows not in strict submission order (/physician)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 10
+   },
+   "expect": {
+    "capability": "Search patients",
+    "userStory": "As a provider, I should be able to search for any patient by name, DOB, email, or phone so that I can access records outside the active queue"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to search for any patient by name, date of birth, email or phone, so that I can open records outside the active queue.",
+    "sourceRef": "live design erica-khaki.vercel.app \"Search patients\"; /physician/patients",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 11
+   },
+   "expect": {
+    "capability": "Wait Time Display",
+    "userStory": "As a provider, I should see how long each patient has been waiting to manage expectations"
+   },
+   "set": {
+    "status": "Modified",
+    "capability": "Wait time and SLA",
+    "userStory": "As a Physician, I should be able to see how long each case has waited and whether it is nearing or past the review SLA, so that I meet the review time patients are promised.",
+    "sourceRef": "EMR Dev Spec (default_sla_hours); live design erica-khaki.vercel.app /physician (Wait column: Past SLA / Nearing SLA)",
+    "notes": "Adds SLA status. Response-time commitment unconfirmed: \"within 2 hours\" (CIF, Dev Spec) vs 24 h (Messaging U-11) — Q3"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 13
+   },
+   "expect": {
+    "capability": "Disposition segregation",
+    "userStory": "As a Physician, I should be able to view the queue separated by disposition, including a Rejected queue, so that I can work each type of case efficiently."
+   },
+   "set": {
+    "notes": "Adds the Rejected queue. Status vocabulary differs across sources (DP 14); Design tab is \"Declined\", Patients list says \"Rejected\" — align the name"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 14
+   },
+   "expect": {
+    "capability": "Visit status tracking",
+    "userStory": "As a provider, I should be able to see the current status of each visit (new, in review, awaiting my action, closed) so that I know where every case stands"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to see the current status of each visit, so that I can pick up the cases that need my action next.",
+    "sourceRef": "live design erica-khaki.vercel.app /physician (queue tabs)",
+    "notes": "Status set differs: PRD §8.1 vs Visit Flow [v1] vs this row — confirm; Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 16
+   },
+   "expect": {
+    "capability": "(Demographics, ID verification, location)",
+    "userStory": "As a provider, I should see all patient information (demographics, ID verification, location) in one view"
+   },
+   "set": {
+    "capability": "Case header",
+    "userStory": "As a Physician, I should be able to see the patient's demographics, identity verification state, current state and visit details in one case header, so that I know who and where the patient is before I decide.",
+    "sourceRef": "live design erica-khaki.vercel.app /physician/cases (case header)",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. Capability was \"(Demographics, ID verification, location)\""
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 18
+   },
+   "expect": {
+    "capability": "All patient responses",
+    "userStory": "As a provider, I should see all patient responses clearly formatted for quick review"
+   },
+   "set": {
+    "capability": "Intake answers",
+    "userStory": "As a Physician, I should be able to read all of the patient's intake answers in one formatted view, so that I can review the questionnaire quickly.",
+    "sourceRef": "live design erica-khaki.vercel.app case tab \"Intake\"",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 19
+   },
+   "expect": {
+    "capability": "View patient's medication history",
+    "userStory": "As a provider, I should view patient's medication history and allergies to ensure safe prescribing"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to see the patient's medication history and allergies, so that I prescribe safely.",
+    "sourceRef": "live design erica-khaki.vercel.app case tab \"History\"",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 20
+   },
+   "expect": {
+    "capability": "Visit history",
+    "userStory": "As a provider, I should see the patient's visit history within the platform for continuity of care"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to see the patient's previous Ecura visits, so that I keep continuity of care.",
+    "sourceRef": "live design erica-khaki.vercel.app case tab \"History\"",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 21
+   },
+   "expect": {
+    "capability": "Prominent alerts",
+    "userStory": "As a Physician, I should be able to see red- and yellow-flagged answers highlighted in the case, each with the clinician note that explains the flag, so that I know what to weigh without searching for it."
+   },
+   "set": {
+    "notes": "Was \"prominent alerts\"; red flags are clinician-facing and come with a note; Design shows the flag title only, no separate clinician note (Intake tab)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 22
+   },
+   "expect": {
+    "capability": "View uploaded photos",
+    "userStory": "As a provider, I should be able to view photos uploaded by the patient during intake so that I can visually assess conditions such as rashes"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to view and zoom the photos the patient uploaded during intake, so that I can assess visible conditions such as rashes.",
+    "sourceRef": "live design erica-khaki.vercel.app case tab \"Photos\"",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 23
+   },
+   "expect": {
+    "capability": "Attachments on facesheet",
+    "userStory": "As a provider, I should be able to see all patient-uploaded images and documents in the facesheet so that clinical media is available alongside the chart"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to see every image and document the patient uploaded for a visit, so that all clinical media sits with the chart.",
+    "notes": "Overlaps row 22 (photos) — keep both unless the client merges them; Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 24
+   },
+   "expect": {
+    "capability": "Licensure eligibility",
+    "userStory": "As a Physician, I should be able to see a licensure alert before review when the patient's current location does not match one of my licensed states, so that I only treat patients I am permitted to treat."
+   },
+   "set": {
+    "notes": "\"State of residence\" → current physical location (DP 11); Design disables approval and offers Refer or Reject"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 25
+   },
+   "expect": {
+    "capability": "Physician Brief summary",
+    "userStory": "As a Physician, I should be able to see a Physician Brief at the top of case review showing the patient-reported condition, the treatment selected by patient, what the rules cannot assess, and a link to each source answer, so that I can make a safe decision quickly."
+   },
+   "set": {
+    "notes": "Placement and scope open (PRD §12.2-11); Design conflict K1: header \"Condition\", decision \"Patient requested …\", no \"Rules cannot assess\""
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 26
+   },
+   "expect": {
+    "capability": "Review non-approved answers",
+    "userStory": "As a Physician, I should be able to review the answers of patients who were not approved and see when a returning patient changes an earlier answer, so that I can tune my questionnaires and spot repeat attempts."
+   },
+   "set": {
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §4 (KD 26); ecura-physician-dashboard.html (Triage Log); MOM 2026-08-26 (Phase 1 scoping) §14 (KD 6) [00:25:56 – 00:26:28]"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 28
+   },
+   "expect": {
+    "capability": "Response library selection",
+    "userStory": "As a provider, I should be able to have the applicable message from the Rejection Response Library pre-populated by condition and rejection reason so that my default action is to confirm rather than compose"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to have the matching Rejection Response Library message pre-filled by condition and reason, so that I confirm rather than compose the rejection.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 29
+   },
+   "expect": {
+    "capability": "Edit before release",
+    "userStory": "As a provider, I should be able to edit the pre-written rejection message before releasing it so that the wording fits the specific case"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to edit the pre-filled rejection message before releasing it, so that the wording fits the case.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 30
+   },
+   "expect": {
+    "capability": "Release to patient",
+    "userStory": "As a provider, I should be able to release the rejection so that the patient is notified their visit was reviewed and not approved"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to release the rejection to the patient, so that the patient learns the visit was reviewed and not approved.",
+    "sourceRef": "live design erica-khaki.vercel.app \"Confirm and release\"",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 31
+   },
+   "expect": {
+    "capability": "Referral disposition review",
+    "userStory": "As a provider, I should be able to review visits that the system has flagged for referral before the referral is released to the patient so that I retain clinical oversight"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to review a red-flagged visit before its referral is released to the patient, so that every case keeps my clinical oversight.",
+    "notes": "Requirements Summary: Physician confirms and releases. 26-Oct: generic referral shown at submit. Prototypes: Triage Log only (digest conflict #2, DP 6); Design shows both models plus a referral auto-signed with no physician action, and an \"Approve anyway\" override (K2)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 33
+   },
+   "expect": {
+    "capability": "Edit referral before release",
+    "userStory": "As a provider, I should be able to edit the referral content and add clinical notes before it is sent so that the guidance is accurate"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to edit the referral and add a clinical note before releasing it, so that the in-person guidance is accurate.",
+    "sourceRef": "live design erica-khaki.vercel.app \"Refer for in-person care\" dialog",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 35
+   },
+   "expect": {
+    "capability": "Referral history",
+    "userStory": "As a provider, I should be able to view all referrals issued to a patient so that I have a record of care routed out of the platform"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to see every referral issued to a patient, so that I have a record of care routed outside Ecura.",
+    "sourceRef": "live design erica-khaki.vercel.app queue tab \"Referral issued\"",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 37
+   },
+   "expect": {
+    "capability": "One-Click Approve",
+    "userStory": "As a provider, I should be able to approve a visit with one click when everything is appropriate"
+   },
+   "set": {
+    "capability": "Approve and send",
+    "userStory": "As a Physician, I should be able to approve a visit and send its prescription in one action, so that straightforward cases close quickly.",
+    "sourceRef": "live design erica-khaki.vercel.app \"Approve & send prescription\"",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. Design enables Approve with no checklist and with identity unverified (K12) — see EPIC-DEC-US-013"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 38
+   },
+   "expect": {
+    "capability": "Make changes and then approve",
+    "userStory": "As a provider, I should be able to make changes and then approve in a streamlined workflow"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to change the order and then approve in the same review, so that adjusting a case does not slow me down.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. Overlaps EPIC-ERX-US-002"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 39
+   },
+   "expect": {
+    "capability": "Decline a visit and select/enter a reason for the patient",
+    "userStory": "As a Physician, I should be able to reject a visit and record the reason in the chart, so that the visit moves to the Rejected queue and the patient is told clearly that the visit was not approved."
+   },
+   "set": {
+    "notes": "Adds chart reason, Rejected queue, no charge. Rejection SMS wording open (O4); Design: 11 reject reasons, multi-select, \"No charge\""
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 40
+   },
+   "expect": {
+    "capability": "Refer",
+    "userStory": "As a provider, I should be able to refer patients to in-person care when conditions are beyond scope"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to refer a patient to in-person care at a chosen level of care, so that needs beyond asynchronous care get the right next step.",
+    "notes": "Client comment (stop at hard stops) is now met by the website hard stops — PtP row 7; Client comment (stop at hard stops) is met by the website hard stops (EPIC-ELIG-US-001); Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 41
+   },
+   "expect": {
+    "capability": "Personally reviewed the case before final approval",
+    "userStory": "As a Physician, I should be able to complete the acknowledgment checklist before any decision button (Treat, Request clarification, Refer) is enabled, so that every decision follows my own review of the case."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to complete the acknowledgment checklist before I can record any decision, so that every decision follows my own review of the case.",
+    "notes": "Was \"before final approval\" only; the gate covers all decisions; Button names (Treat, Request clarification, Refer) moved out of the story — for AC. Design conflict K12: Approve works with no checklist"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 42
+   },
+   "expect": {
+    "capability": "Visit notes auto-generated",
+    "userStory": "As a provider, I should have visit notes auto-generated from the questionnaire and actions taken"
+   },
+   "set": {
+    "capability": "Auto-drafted chart note",
+    "userStory": "As a Physician, I should be able to have the chart note drafted from the intake answers and my decision, so that I do not write notes from scratch.",
+    "sourceRef": "live design erica-khaki.vercel.app case tab \"Chart note\"",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 43
+   },
+   "expect": {
+    "capability": "Digitally sign visit documentation",
+    "userStory": "As a provider, I should be able to digitally sign visit documentation for legal compliance"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to sign the chart note when I decide, so that the visit record is legally complete and locked.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 44
+   },
+   "expect": {
+    "capability": "Summary",
+    "userStory": "As a Physician, I should be able to have a condition-specific after-visit summary PDF generated when I approve a visit and attached to the approval notification, so that the patient has a clear record of care."
+   },
+   "set": {
+    "notes": "Template ecura-avs-template-generic.html not yet received (DP 36); Design shows the AVS in the portal with no download control"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 45
+   },
+   "expect": {
+    "capability": "Note amendment",
+    "userStory": "As a provider, I should be able to add an addendum to a visit note after it has been signed so that I can correct or supplement the record compliantly"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to add an addendum to a signed chart note, so that I can correct or add to the record without changing the original.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 48
+   },
+   "expect": {
+    "capability": "Issue a work or school note",
+    "userStory": "As a Physician, I should be able to review a work-note request and issue a signed note to the patient's portal, so that the patient has valid documentation."
+   },
+   "set": {
+    "notes": "No physician UI in any prototype; no CIF (PRD §12.2-6); Design /visit/worknote shows limits (max 5 days, no backdating, 1/month, 3 per 6 months, 6/year)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 50
+   },
+   "expect": {
+    "capability": "Potential drug interactions",
+    "userStory": "As a provider, I should receive alerts about potential drug interactions based on patient's medications"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to see an alert when a medication I am prescribing interacts with the patient's current medications, so that I avoid harmful combinations.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 51
+   },
+   "expect": {
+    "capability": "Warnings",
+    "userStory": "As a provider, I should see warnings if selected medications conflict with patient allergies"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to see a warning when a medication conflicts with the patient's reported allergies, so that I do not prescribe an unsafe option.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. Design shows allergy screening as a passed check only"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 52
+   },
+   "expect": {
+    "capability": "Contraindications (pregnancy, conditions)",
+    "userStory": "As a provider, I should receive alerts for contraindications (pregnancy, conditions)"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to see contraindication alerts such as pregnancy or a conflicting condition, so that I do not prescribe an unsafe option.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. Breastfeeding handling open (Q5)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 53
+   },
+   "expect": {
+    "capability": "Recommended dosing",
+    "userStory": "As a provider, I should see recommended dosing for patient's age/weight when relevant"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to see the recommended dose for the patient's age or weight when it applies, so that I prescribe the right amount.",
+    "sourceRef": "MOM 2025-08-28 (Pre-discovery) §6 [00:09:09 – 00:09:22]; Visit Flow [p8]; PRD §6.5",
+    "notes": "Sources say the dose is the standard guideline for every patient; weight-based options are discrete medication choices (DP 17); Citation re-dated (was Transcript 2026-08-18)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 56
+   },
+   "expect": {
+    "capability": "Patient's selected medication",
+    "userStory": "As a provider, I should see the patient's selected medication auto-populated in the prescription field to save time"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to see the patient's selected medication pre-filled in the order, so that I do not re-enter it.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 57
+   },
+   "expect": {
+    "capability": "Prescription Editing",
+    "userStory": "As a provider, I should be able to modify medication, dosage, or duration before approval if clinically necessary"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to change the medication, strength, directions, quantity or duration before approval, so that the prescription fits the patient.",
+    "sourceRef": "live design erica-khaki.vercel.app \"Order · Edit\"",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. 2025-08-28: dose is a standard guideline and edit = remove a medication (OI 4) — Q6"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 58
+   },
+   "expect": {
+    "capability": "Substitute medications",
+    "userStory": "As a provider, I should be able to substitute medications if the patient's choice is contraindicated"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to substitute another medication in the same class when the patient's choice is contraindicated, so that the patient can still be treated.",
+    "sourceRef": "live design erica-khaki.vercel.app \"Substitute in class\"",
+    "notes": "Off-list substitutes and patient notice open (DP 18); Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 59
+   },
+   "expect": {
+    "capability": "Patient's selected pharmacy",
+    "userStory": "As a provider, I should see the patient's selected pharmacy clearly displayed for prescription routing"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to see the patient's selected pharmacy with its address and contact details, so that the prescription goes to the right place.",
+    "sourceRef": "live design erica-khaki.vercel.app \"Pharmacy & patient\"",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 60
+   },
+   "expect": {
+    "capability": "e-Prescribing",
+    "userStory": "As a provider, I should be able to send prescriptions electronically with one click after approval"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to send the prescription electronically to the selected pharmacy when I approve, so that the patient can collect it without delay.",
+    "notes": "Charge only after successful transmission (Visit Flow [s7]) — for AC; Design charges after pharmacy receipt, not on approval (K3) — Q4; Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 61
+   },
+   "expect": {
+    "capability": "Transmission status",
+    "userStory": "As a provider, I should be able to see the status and timestamp of each electronic prescription (sent, pending, failed, acknowledged) so that I can confirm delivery to the pharmacy"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to see each prescription's transmission status and time, so that I can confirm the pharmacy received it.",
+    "sourceRef": "MOM 2026-08-26 (Phase 1 scoping) §19 [00:34:16 – 00:34:40]",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. Pickup tracking (\"would be great\") depends on the eRx vendor (DP 41)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 62
+   },
+   "expect": {
+    "capability": "Resend or cancel prescription",
+    "userStory": "As a provider, I should be able to resend or cancel a prescription when transmission fails so that the patient still receives their medication"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to resend or cancel a prescription whose transmission failed, so that the patient still gets the medication.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 65
+   },
+   "expect": {
+    "capability": "Structured Inbox",
+    "userStory": "As a provider, I should be able to view patient messages in a structured inbox with unread indicators."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to work patient messages in a structured inbox with unread and needs-reply indicators, so that no patient message is missed.",
+    "sourceRef": "live design erica-khaki.vercel.app /physician/messages",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 66
+   },
+   "expect": {
+    "capability": "Response Templates",
+    "userStory": "As a provider, I should be able to use, create, edit, and delete response templates."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to reply from response templates and create, edit and delete my templates, so that I answer common questions consistently.",
+    "sourceRef": "live design erica-khaki.vercel.app \"Reply from template\", \"Templates\"",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 67
+   },
+   "expect": {
+    "capability": "Thread Locking",
+    "userStory": "As a provider, I should be able to permanently lock a thread after responding to prevent further replies."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to have a thread close after I respond, so that patient messaging stays within its defined scope.",
+    "notes": "Lock is automatic after delivery (Messaging Ref), not a Physician action; 7-day window and \"you may reply\" conflict (digest conflict #1, O10, O11); Design: \"Resolve\", patient can \"Reopen\" (K6)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 68
+   },
+   "expect": {
+    "capability": "Clarification & Auto-Response",
+    "userStory": "As a provider, I should be able to send structured clarification requests and configure automated responses for predefined reasons."
+   },
+   "set": {
+    "status": "Modified",
+    "capability": "Request clarification",
+    "userStory": "As a Physician, I should be able to send the patient a structured clarification request, so that I get the missing information before I decide.",
+    "sourceRef": "Requirements Summary §5 (Clinical decision); EMR Dev Spec §3.3; live design erica-khaki.vercel.app \"Request clarification\" dialog",
+    "notes": "Split: automatic responses move to EPIC-MSG-US-011. Expires after 72 h (DP 19) — for AC. Channel SMS vs portal open (Q9)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 69
+   },
+   "expect": {
+    "capability": "Emergency & Unresolved Handling",
+    "userStory": "As a provider, I should be able to configure emergency 911 bypasses and receive unresolved messages when patients indicate their issue was not resolved."
+   },
+   "set": {
+    "status": "Modified",
+    "capability": "Unresolved messages",
+    "userStory": "As a Physician, I should be able to receive a patient message when an automatic reply did not resolve the issue, so that unresolved problems still reach me.",
+    "sourceRef": "Messaging System Reference §1; MOM 2026-08-26 (Phase 1 scoping) §9 [00:14:52 – 00:15:16]",
+    "notes": "Split: the 911 route is the patient story EPIC-MSG-US-007; reply configuration moves to EPIC-MSG-US-011. Whether emergency messages are also copied to Erica is open (Q8)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 71
+   },
+   "expect": {
+    "capability": "Profile",
+    "userStory": "As a Physician, I should be able to view and edit my profile details, including NPI and licensed states, so that licensure checks and prescriptions use my current credentials."
+   },
+   "set": {
+    "notes": "Adds licensed states, needed for the licensure alert (row 24); Design keeps licences under Configuration › Eligibility; no profile page or NPI edit"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 72
+   },
+   "expect": {
+    "capability": "Practice",
+    "userStory": "As a provider Admin, I should be able to view and edit practice profile details"
+   },
+   "set": {
+    "userStory": "As an Administrator, I should be able to view and edit the practice profile, so that practice details on prescriptions and documents stay current.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. Was \"provider Admin\""
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 73
+   },
+   "expect": {
+    "capability": "Manage users",
+    "userStory": "As an Administrator, I should be able to add, edit, and disable Physician and Administrator users, so that access matches the practice team."
+   },
+   "set": {
+    "sourceRef": "Requirements Summary §6 (Administrative backend); MOM 2025-09-04 (Feature list & costing) §3 [00:03:03 – 00:03:15]; MOM 2026-08-26 (Phase 1 scoping) §17 (KD 7) [00:28:12 – 00:28:20]",
+    "notes": "2025-09-04: Thinkitive proposed Should Have (second phase); 2026-08-26: no role-based access now. Overview row 23 in scope. Design Team & access shows Owner / Provider / Staff. DP 12"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 75
+   },
+   "expect": {
+    "capability": "Create Customise Intake form",
+    "userStory": "As a Provider, I should be able to drag-and-drop pre-built form sections and questions, allowing me to quickly design forms without needing technical expertise."
+   },
+   "set": {
+    "capability": "Build a questionnaire",
+    "userStory": "As a Physician or Administrator, I should be able to build a condition's questionnaire by adding, reordering and removing questions and setting each answer's outcome, so that intake changes need no developer.",
+    "sourceRef": "PRD §12.1-1, §12.2-14; MOM 2026-10-26 (Discovery / workflow confirmation) §14 (KD 17); EMR Dev Spec §8.2; live design erica-khaki.vercel.app /admin#questionnaires",
+    "notes": "Drag-and-drop builder vs CIF-driven engine; re-estimate. Client comment asks for own questions and hard stops (DP 23); Drag-and-drop wording removed (UI detail). Design: Move up/down, outcomes Green / Yellow / Red / Hard stop"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 76
+   },
+   "expect": {
+    "capability": "Preview form",
+    "userStory": "As a Provider, I should be able to see a preview of a form as patients will see it."
+   },
+   "set": {
+    "userStory": "As a Physician or Administrator, I should be able to preview a questionnaire as patients will see it, so that I can check it before publishing.",
+    "sourceRef": "live design erica-khaki.vercel.app \"Patient preview\"",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 77
+   },
+   "expect": {
+    "capability": "Update and delete intake form",
+    "userStory": "As a Physician or Administrator, I should be able to update or archive any intake form, so that changes never alter questionnaires that patients have already answered."
+   },
+   "set": {
+    "notes": "Delete → archive; answers keep their form version; Design versions all configuration (Save draft / Publish)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 79
+   },
+   "expect": {
+    "capability": "Manage conditions",
+    "userStory": "As a provider, I should be able to add, edit, and deactivate the conditions offered on the website so that I control my service lines"
+   },
+   "set": {
+    "userStory": "As a Physician or Administrator, I should be able to add, edit and deactivate the conditions offered on the website, so that I control my service lines.",
+    "sourceRef": "live design erica-khaki.vercel.app /admin Conditions",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. Design statuses Live / Coming soon / Archived"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 80
+   },
+   "expect": {
+    "capability": "Set condition pricing",
+    "userStory": "As a provider, I should be able to set and update the price for each condition so that patients see accurate pricing before starting a visit"
+   },
+   "set": {
+    "userStory": "As a Physician or Administrator, I should be able to set the price for each condition, so that patients see the right price before they start.",
+    "notes": "Price per condition vs flat price per visit type (row 79). DP 22; Role rewritten"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 81
+   },
+   "expect": {
+    "capability": "Map condition to form",
+    "userStory": "As a provider, I should be able to map each condition to its intake form and eligible medication list so that the correct workflow runs"
+   },
+   "set": {
+    "userStory": "As a Physician or Administrator, I should be able to map each condition to its questionnaire and medication list, so that the correct workflow runs for each condition.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 82
+   },
+   "expect": {
+    "capability": "Manage patient-facing content",
+    "userStory": "As a provider, I should be able to edit the condition description, included medications, and preview content shown to patients so that expectations are set correctly"
+   },
+   "set": {
+    "userStory": "As a Physician or Administrator, I should be able to edit a condition's patient-facing description and medication list, so that patients know what to expect before they start.",
+    "sourceRef": "live design erica-khaki.vercel.app Edit condition dialog",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. Design routes clinical wording changes to Dr. Perez"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 84
+   },
+   "expect": {
+    "capability": "Visit payment status",
+    "userStory": "As a provider, I should be able to see the payment status of each visit so that I know which encounters have been paid"
+   },
+   "set": {
+    "userStory": "As a Physician or Administrator, I should be able to see the payment status of each visit, so that I know which visits have been charged.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 85
+   },
+   "expect": {
+    "capability": "Refund on decline or referral",
+    "userStory": "As a provider, I should be able to issue a full or partial refund when I decline a visit or issue a referral so that patients are charged fairly"
+   },
+   "set": {
+    "userStory": "As a Physician or Administrator, I should be able to issue a full or partial refund for a charged visit, so that a dissatisfied patient can get their money back.",
+    "sourceRef": "Requirements Summary §5 (\"Refund capability … for denied or referred cases\") vs §6 Payment; MOM 2026-08-26 (Phase 1 scoping) §20 (KD 9) [00:43:04 – 00:43:36], §13 [00:21:08 – 00:21:48]",
+    "notes": "Erica (2026-08-26): refunds for dissatisfied patients after a charge; declined/referred visits are never charged. Requirements Summary still says refunds for denied/referred. DP 7"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 86
+   },
+   "expect": {
+    "capability": "Transaction history",
+    "userStory": "As a provider, I should be able to view a history of all transactions and refunds so that I can reconcile revenue"
+   },
+   "set": {
+    "userStory": "As an Administrator, I should be able to view all transactions and refunds, so that I can reconcile revenue.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 87
+   },
+   "expect": {
+    "capability": "Price configuration",
+    "userStory": "As a provider, I should be able to configure the flat price per visit type so that acute and refill pricing can be updated without a release"
+   },
+   "set": {
+    "userStory": "As an Administrator, I should be able to set the price for each visit type, so that acute and refill prices change without a release.",
+    "notes": "Acute $39.99 / refill $49.99 (Requirements Summary §1); Dev Spec says $39.99 flat; Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 90
+   },
+   "expect": {
+    "capability": "Hard stop criteria",
+    "userStory": "As a provider, I should be able to define which responses constitute a hard stop for each condition so that categorical ineligibility ends the encounter immediately"
+   },
+   "set": {
+    "userStory": "As a Physician or Administrator, I should be able to define which answers are a hard stop for each condition, so that categorical ineligibility ends the visit immediately.",
+    "notes": "Requirements Summary: no deployment. 26-Oct: hard-stop logic needs a code change. DP 23, DP 46 (priority); Role rewritten"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 91
+   },
+   "expect": {
+    "capability": "Red flag criteria",
+    "userStory": "As a provider, I should be able to define red flag criteria and thresholds per condition without a deployment so that clinical logic evolves with real cases"
+   },
+   "set": {
+    "userStory": "As a Physician or Administrator, I should be able to define red-flag criteria for each condition, so that clinical logic evolves with real cases.",
+    "notes": "Same conflict as row 81 for red-flag logic; Role rewritten; \"without a deployment\" is the open conflict"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 92
+   },
+   "expect": {
+    "capability": "Yellow flag criteria",
+    "userStory": "As a provider, I should be able to define yellow flag criteria per condition so that judgement calls surface without blocking the visit"
+   },
+   "set": {
+    "userStory": "As a Physician or Administrator, I should be able to define the yellow-flag answers for each condition, so that judgement calls reach me without stopping the visit.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 93
+   },
+   "expect": {
+    "capability": "Allergy mapping",
+    "userStory": "As a Physician or Administrator, I should be able to maintain the allergy and pregnancy/lactation mappings to medications, so that unsafe options gray out for the patient with a reason."
+   },
+   "set": {
+    "notes": "Adds pregnancy/lactation mapping. Pregnancy relaxed for some conditions — awaiting client sheet (A7); Breastfeeding: grayed out vs red flag vs Physician edit (Q5). No mapping screen in the design"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 94
+   },
+   "expect": {
+    "capability": "Per-condition state blocks",
+    "userStory": "As a provider, I should be able to set additional state restrictions for individual conditions so that condition-specific rules are enforced"
+   },
+   "set": {
+    "userStory": "As an Administrator, I should be able to block additional states for an individual condition, so that condition-specific state rules are enforced.",
+    "sourceRef": "live design erica-khaki.vercel.app /admin Eligibility",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 95
+   },
+   "expect": {
+    "capability": "Maintain state lists",
+    "userStory": "As an Administrator, I should be able to maintain the async-restricted state list and the launch-state list as separate configurations, so that hard stops and marketing reach are managed independently."
+   },
+   "set": {
+    "notes": "Updated state list pending from the client. DP 27; Design launch list (CA, CT, FL, IA, IL, ME, MI, NC, PA, WI) differs from the PRD list (K8)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 97
+   },
+   "expect": {
+    "capability": "Maintain rejection library",
+    "userStory": "As a Physician or Administrator, I should be able to maintain the Rejection Response Library messages by condition and reason, so that pre-filled rejection text stays accurate."
+   },
+   "set": {
+    "notes": "Design: wording read-only; changes proposed to Dr. Perez and published as a version"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 99
+   },
+   "expect": {
+    "capability": "Login",
+    "userStory": "- As a Provider, I should be able to login the the Provider portal"
+   },
+   "set": {
+    "capability": "Sign in",
+    "userStory": "As a Physician or Administrator, I should be able to sign in to the Provider Portal with my email and password, so that I can reach my work securely.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. Leading \"- \" removed"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 100
+   },
+   "expect": {
+    "capability": "Forgot Password",
+    "userStory": "- As a Provider, I should be able to set the password if I forgot it"
+   },
+   "set": {
+    "userStory": "As a Physician or Administrator, I should be able to reset my password by email when I forget it, so that I can regain access without support.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 101
+   },
+   "expect": {
+    "capability": "Set Password",
+    "userStory": "- As a Provider, I should be able to Set the password"
+   },
+   "set": {
+    "userStory": "As a Physician or Administrator, I should be able to set my password from my invitation, so that I can activate my account.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 104
+   },
+   "expect": {
+    "capability": "QA case review",
+    "userStory": "As a Physician, I should be able to review a sample of completed cases and auto-routed message threads in a QA interface, so that I can check quality over time."
+   },
+   "set": {
+    "notes": "Monthly sample: greater of 10% or 20 threads. DP 38; Design: message CDS audit seen; completed-case sampling not seen"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 105
+   },
+   "expect": {
+    "capability": "View the audit log",
+    "userStory": "As an Administrator, I should be able to view the audit log of PHI access, decisions, prescriptions, and configuration changes, so that the practice can demonstrate HIPAA compliance."
+   },
+   "set": {
+    "sourceRef": "Requirements Summary §6 (HIPAA infrastructure); MOM 2026-08-26 (Phase 1 scoping) §20 [00:42:40 – 00:43:04]"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 4
+   },
+   "expect": {
+    "capability": "Find my condition",
+    "userStory": "As a patient, I should be able to find my condition through a search bar, category tiles, or a browse-all list so that I can reach the right care path quickly"
+   },
+   "set": {
+    "userStory": "As a Visitor, I should be able to find my condition by search, category tiles or an A–Z list, so that I reach the right care path quickly.",
+    "sourceRef": "live design erica-khaki.vercel.app /conditions",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 5
+   },
+   "expect": {
+    "capability": "See medications before committing",
+    "userStory": "As a patient, I should be able to see the specific medications available for my condition without an account, intake, or payment so that I know what Ecura will prescribe"
+   },
+   "set": {
+    "userStory": "As a Visitor, I should be able to see the medications available for a condition without an account, intake or payment, so that I know what Ecura can prescribe before I commit.",
+    "sourceRef": "live design erica-khaki.vercel.app /conditions/uti",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 6
+   },
+   "expect": {
+    "capability": "Know the cost upfront",
+    "userStory": "As a patient, I should be able to see the flat price and the pay-only-if-approved policy on the first screen so that there are no surprises"
+   },
+   "set": {
+    "status": "Modified",
+    "userStory": "As a Visitor, I should be able to see the visit fee, that it does not include the medication, and that I pay only if approved, so that the cost holds no surprises.",
+    "sourceRef": "Requirements Summary §1 (Pricing); MOM 2026-08-26 (Phase 1 scoping) §15 (KD 11) [00:26:36 – 00:27:00]; live design erica-khaki.vercel.app / and /conditions/uti",
+    "notes": "Adds: fee excludes medication; cash only, no insurance (KD 11, Pending Review — Q2). Acute $39.99 / refill $49.99"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 7
+   },
+   "expect": {
+    "capability": "Be screened before I start",
+    "userStory": "As a Visitor, I should be able to have my current state, age, and sex (for sex-specific conditions) checked on the website before I create an account, so that I am not led through a visit I cannot complete and none of my data is stored if I am stopped."
+   },
+   "set": {
+    "notes": "Adds the sex hard stop (UTI, yeast, BV, ED), website placement and no data on a hard stop (DP 2, 24, 25); Design asks name, email and mobile on the same form and sex on the HTN refill (K4)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 8
+   },
+   "expect": {
+    "capability": "Start my visit",
+    "userStory": "As a patient, I should be able to start a visit from a condition page and create my account so that I move into intake without friction"
+   },
+   "set": {
+    "status": "Modified",
+    "capability": "Create my account",
+    "userStory": "As a Visitor, I should be able to create my patient account after I pass the eligibility check, so that I can continue my visit in the Patient Portal.",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §12 (KD 15); live design erica-khaki.vercel.app /sign-in \"Activate your account\"",
+    "notes": "Account now follows the eligibility check. Design: emailed 6-digit activation code, then password. Where the health questions run is open (O1); the design puts them in the portal (K10)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 10
+   },
+   "expect": {
+    "capability": "Read privacy and terms",
+    "userStory": "As a Visitor, I should be able to read the privacy policy, terms and conditions, and HIPAA notice on the website, so that I understand how my information is used before I start."
+   },
+   "set": {
+    "notes": "Content to come from the client; Design footer links are placeholders"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 11
+   },
+   "expect": {
+    "capability": "Choose acute or refill",
+    "userStory": "As a Visitor, I should be able to choose between a new (acute) visit and a refill visit when I start, so that I enter the right flow for my need."
+   },
+   "set": {
+    "notes": "Patient-facing name for \"refill\" pending (A3); Design uses a separate refill catalogue (/conditions?type=refill)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 12
+   },
+   "expect": {
+    "capability": "See why I cannot be treated",
+    "userStory": "As a Visitor, I should be able to see an on-screen referral page when a hard stop ends my visit, explaining why Ecura cannot help and what care to seek, so that I know where to go next."
+   },
+   "set": {
+    "notes": "Printable; nothing stored or emailed; no charge; Design dialog has no \"what care to seek\" and offers \"Change my answer\" (K11)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 14
+   },
+   "expect": {
+    "capability": "View upcoming appointments",
+    "userStory": "As a patient, I should be able to securely login using my credentials and logout when finished to protect my health information"
+   },
+   "set": {
+    "capability": "Sign in and sign out",
+    "userStory": "As a Patient, I should be able to sign in to the Patient Portal and sign out when I finish, so that my health information stays protected.",
+    "notes": "Hygiene: Capability says \"View upcoming appointments\" for a login story; Rewritten to the story format (actual role + benefit); scope unchanged. Capability was \"View upcoming appointments\" (hygiene)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 15
+   },
+   "expect": {
+    "capability": "Via email if forgotten",
+    "userStory": "As a patient, I should be able to reset my password via email if forgotten so that I can regain access to my account"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to reset my password by email when I forget it, so that I can regain access to my account.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 16
+   },
+   "expect": {
+    "capability": "(Address, phone, email)",
+    "userStory": "As a patient, I should be able to update my personal information (address, phone, email) to keep my records current"
+   },
+   "set": {
+    "capability": "Update my contact details",
+    "userStory": "As a Patient, I should be able to update my address, phone and email, so that my records stay current.",
+    "sourceRef": "live design erica-khaki.vercel.app /portal/account",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 19
+   },
+   "expect": {
+    "capability": "Upload a photo of my government-issued ID",
+    "userStory": "As a patient, I should be able to upload a photo of my government-issued ID to verify my identity for prescription services"
+   },
+   "set": {
+    "capability": "Verify my identity",
+    "userStory": "As a Patient, I should be able to upload photos of my government-issued ID and a headshot, so that the Physician can verify who I am before prescribing.",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §5 (KD 8); EMR Dev Spec §6.5; Overview row 4 client comment; live design erica-khaki.vercel.app /portal/visit?step=identity",
+    "notes": "26-Oct: ID and selfie both mandatory (client may revise, O5). Dev Spec and prototypes: ID only. Client comment: any method (DP 1); Design takes ID front + back + headshot (K9); still open (O5)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 21
+   },
+   "expect": {
+    "capability": "select my current state",
+    "userStory": "As a patient, I should be able to select my current state to ensure I receive care compliant with local regulations"
+   },
+   "set": {
+    "userStory": "As a Visitor, I should be able to select the state I am in right now, so that I am only offered care that is legal where I am.",
+    "notes": "Overlaps row 7 now that the state check is a website hard stop; Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 22
+   },
+   "expect": {
+    "capability": "Search",
+    "userStory": "As a patient, I should be able to search for pharmacies by name or zip code to find my preferred pharmacy"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to search for a pharmacy by name or ZIP code, so that I can find my preferred pharmacy.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. Design shows a nearby list only"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 23
+   },
+   "expect": {
+    "capability": "List of nearby pharmacies",
+    "userStory": "As a patient, I should see a list of nearby pharmacies based on my location to easily select a convenient option"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to see a list of pharmacies near me, so that I can choose a convenient one.",
+    "sourceRef": "live design erica-khaki.vercel.app \"Where should we send your prescription?\"",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 24
+   },
+   "expect": {
+    "capability": "Save",
+    "userStory": "As a patient, I should be able to save my preferred pharmacy for future visits to streamline the process"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to save a preferred pharmacy for future visits, so that I do not choose it again each time.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 25
+   },
+   "expect": {
+    "capability": "Change my selected pharmacy",
+    "userStory": "As a patient, I should be able to change my selected pharmacy before provider approval to ensure prescriptions go to the right location"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to change my pharmacy until the Physician approves my visit, so that my prescription goes to the right place.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 27
+   },
+   "expect": {
+    "capability": "View all available conditions",
+    "userStory": "As a patient, I should be able to view all available conditions with descriptions to select the appropriate care"
+   },
+   "set": {
+    "userStory": "As a Visitor, I should be able to view all available conditions with short descriptions, so that I can choose the right care.",
+    "notes": "Overlaps row 4 (browse-all); Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 28
+   },
+   "expect": {
+    "capability": "Details",
+    "userStory": "As a patient, I should be able to read about each condition's symptoms and available treatments before proceeding"
+   },
+   "set": {
+    "userStory": "As a Visitor, I should be able to read a condition's details, including who it is for and which treatments are available, so that I know whether it fits my need before I start.",
+    "sourceRef": "live design erica-khaki.vercel.app /conditions/uti",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 29
+   },
+   "expect": {
+    "capability": "Condition-specific questionnaire",
+    "userStory": "As a patient, I should complete a condition-specific questionnaire that adapts based on my responses to gather relevant information"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to complete a condition-specific questionnaire that adapts to my answers, so that the Physician gets the information my condition needs.",
+    "sourceRef": "live design erica-khaki.vercel.app /portal/visit",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 30
+   },
+   "expect": {
+    "capability": "Select symptoms",
+    "userStory": "As a patient, I should be able to select symptoms from checkboxes to quickly indicate what I'm experiencing"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to select my symptoms from a checklist, so that I can report them quickly and accurately.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 32
+   },
+   "expect": {
+    "capability": "Symptoms",
+    "userStory": "As a patient, I should be able to indicate how long I've had symptoms to help the provider assess urgency"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to say how long I have had my symptoms, so that the Physician can judge urgency.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 33
+   },
+   "expect": {
+    "capability": "Medical History",
+    "userStory": "As a patient, I should answer questions about relevant medical history (allergies, pregnancy status, chronic conditions) for safe treatment"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to answer questions about my relevant medical history, such as pregnancy status and chronic conditions, so that I am treated safely.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged (allergies are EPIC-MED-US-004)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 34
+   },
+   "expect": {
+    "capability": "Request a bridging refill",
+    "userStory": "As a Patient, I should be able to request a refill visit for hypertension, hyperlipidemia, or hypothyroidism by selecting my current medication, dose, and frequency, so that I can bridge my existing prescription until I see my own doctor."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to request a bridging refill visit for my hypertension, hyperlipidemia or hypothyroidism medication, so that I can bridge my existing prescription until I see my own doctor.",
+    "notes": "Clonidine and PCSK9 inhibitors excluded before start. Price $49.99 (RS) vs $39.99 (Dev Spec). DP 28; Field list (medication, dose, frequency) moved out of the story — for AC"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 40
+   },
+   "expect": {
+    "capability": "Upload condition photos",
+    "userStory": "As a Patient, I should be able to upload photos of my condition when the questionnaire asks for them, so that the Physician can assess it visually."
+   },
+   "set": {
+    "sourceRef": "MOM 2026-08-22 (Pre-discovery) §5 [00:04:40 – 00:04:52]; PRD §6.6; ecura-acne-questionnaire.html, ecura-melasma-questionnaire.html"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 41
+   },
+   "expect": {
+    "capability": "Request a work or school note",
+    "userStory": "As a Patient, I should be able to request a work or school note through a short questionnaire, so that I can document a short absence."
+   },
+   "set": {
+    "notes": "No CIF for Work Note (PRD §12.2-6); Design /visit/worknote shows usage limits and exclusions"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 44
+   },
+   "expect": {
+    "capability": "Confirm or update my current medications",
+    "userStory": "As a patient, I should be able to confirm or update my current medications to prevent drug interactions"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to confirm or update my current medications, so that the Physician can check for interactions.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 45
+   },
+   "expect": {
+    "capability": "Select from pre-approved medications",
+    "userStory": "As a patient, I should be able to select from pre-approved medications for my condition to expedite treatment"
+   },
+   "set": {
+    "status": "Modified",
+    "capability": "Choose one medication",
+    "userStory": "As a Patient, I should be able to choose one medication, including a liquid form where offered, from my condition's curated list, so that I get the treatment I prefer.",
+    "sourceRef": "MOM 2026-08-26 (Phase 1 scoping) §7 [00:11:08 – 00:11:24]; live design erica-khaki.vercel.app health question \"Treatment preference\"",
+    "notes": "Adds the single-choice rule and liquid forms"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 46
+   },
+   "expect": {
+    "capability": "View information",
+    "userStory": "As a patient, I should be able to view information about each medication option (dosing, side effects) to make an informed choice"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to see the dosing and side effects of each medication option, so that I can make an informed choice.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. Design shows dosing only"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 47
+   },
+   "expect": {
+    "capability": "Medication allergies",
+    "userStory": "As a patient, I should be able to declare medication allergies to ensure safe prescribing"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to declare my drug allergies before treatment is chosen, so that unsafe options are ruled out.",
+    "sourceRef": "live design erica-khaki.vercel.app health question \"Drug allergies\"",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 50
+   },
+   "expect": {
+    "capability": "Add symptom relief",
+    "userStory": "As a Patient, I should be able to add one optional symptom-relief add-on to my treatment, so that I can manage symptoms while the main medication works."
+   },
+   "set": {
+    "sourceRef": "Overview row 7; MOM 2026-08-26 (Phase 1 scoping) §7 [00:11:24 – 00:11:40]; Requirements Summary §7 (Bundles)",
+    "notes": "Phase 1 scope open; post-approval only, max one add-on (DP 8); Timing conflict: Erica demo selects the add-on in the intake before consent (Q7)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 52
+   },
+   "expect": {
+    "capability": "Review and consent to telemedicine treatment",
+    "userStory": "As a patient, I should review and consent to telemedicine treatment terms before proceeding"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to review and accept the telemedicine consents before I submit, so that I understand the terms of asynchronous care.",
+    "sourceRef": "live design erica-khaki.vercel.app \"Review & confirm\"",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 53
+   },
+   "expect": {
+    "capability": "Information Accuracy Confirmation",
+    "userStory": "As a patient, I should confirm that all provided information is accurate to ensure safe treatment"
+   },
+   "set": {
+    "status": "Modified",
+    "capability": "Review and submit",
+    "userStory": "As a Patient, I should be able to review all my answers, edit them and confirm they are accurate before I submit, so that the Physician decides on correct information.",
+    "sourceRef": "live design erica-khaki.vercel.app \"Review and submit\"",
+    "notes": "Adds the final review page with edit links"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 55
+   },
+   "expect": {
+    "capability": "Raise an issue in a defined way",
+    "userStory": "As a Patient, I should be able to raise an issue about a specific visit only by choosing a topic and sub-option, with an optional short detail, so that routine questions resolve automatically, urgent ones route to emergency care, and only genuine clinical issues reach the Physician."
+   },
+   "set": {
+    "notes": "Adds visit-specific scope. 7-day window from approval (O10) — for AC once confirmed; Design does not enforce the window (K7). 24-hour reply notice after a free-text message open (Q8)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 56
+   },
+   "expect": {
+    "capability": "Manage patient contact efficiently",
+    "userStory": "As a provider, I should be able to work a structured message inbox with templated responses and locked threads so that a solo practice can absorb patient communication"
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Duplicate: Physician story on the Patient Portal tab, same capability as EPIC-MSG-US-002/003/004 (Provider Portal). Needs separate approval"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 57
+   },
+   "expect": {
+    "capability": "Follow up on a closed thread",
+    "userStory": "As a Patient, I should be able to choose \"Start a new visit\" or \"This didn't answer my question\" on a closed thread, so that I can still get help in a structured way."
+   },
+   "set": {
+    "notes": "Thread lock vs 7-day window vs \"you may reply\" open (digest conflict #1, O10, O11); Design offers \"Reopen\" and \"Start a new visit\" (K6)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 60
+   },
+   "expect": {
+    "capability": "Confirmation",
+    "userStory": "As a patient, I should receive confirmation of successful payment with a receipt"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to receive a receipt when my card is charged, so that I have a record of the payment.",
+    "sourceRef": "live design erica-khaki.vercel.app /portal/payments",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 64
+   },
+   "expect": {
+    "capability": "Estimated wait time",
+    "userStory": "As a patient, I should see estimated wait time for provider review to set expectations"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to see the expected review time for my visit, so that I know when to expect a decision.",
+    "notes": "Wait-time logic outside working hours open (DP 15); Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 65
+   },
+   "expect": {
+    "capability": "My past visits",
+    "userStory": "As a Patient, I should be able to view my past visits with the condition, date, visit type, and a plain-language outcome, along with my prescriptions, so that I can refer back to the care I received."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to view my past visits with the condition, date, visit type and outcome, so that I can refer back to the care I received.",
+    "sourceRef": "Requirements Summary §4 (Visit history, Prescriptions); live design erica-khaki.vercel.app /portal/visits",
+    "notes": "Adds visit type and plain-language outcome; Split: prescriptions move to EPIC-PORTAL-US-007"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 66
+   },
+   "expect": {
+    "capability": "Receive a summary",
+    "userStory": "As a Patient, I should be able to view and download a condition-specific after-visit summary for each approved visit, so that I understand my treatment plan."
+   },
+   "set": {
+    "notes": "Removes \"diagnosis\" wording (DP 10); Design shows no download or print control"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 67
+   },
+   "expect": {
+    "capability": "Care instructions",
+    "userStory": "As a patient, I should receive care instructions and warning signs to watch for"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to read care instructions and warning signs for my treatment, so that I know when to seek more help.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 68
+   },
+   "expect": {
+    "capability": "Answer a clarification",
+    "userStory": "As a Patient, I should be able to answer the Physician's clarification request in my portal, so that my visit can continue to a decision."
+   },
+   "set": {
+    "notes": "Expires after 72 h with no charge (DP 19); Patient screen not in the design"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 72
+   },
+   "expect": {
+    "capability": "SMS Notifications",
+    "userStory": "As a patient, I should receive text updates about my visit status to stay informed"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to receive text updates about my visit status, so that I know when to check my portal.",
+    "notes": "No PHI; max 3 SMS per 24 h (PRD §11.1) — for AC; Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 73
+   },
+   "expect": {
+    "capability": "Email Notifications",
+    "userStory": "As a patient, I should receive email confirmations of important actions for my records"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to receive email confirmations of key visit events, so that I have a record outside the portal.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 74
+   },
+   "expect": {
+    "capability": "In-App Messages",
+    "userStory": "As a patient, I should be able to view messages from my provider within the platform"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to read messages from my Physician in my portal, so that I receive care guidance securely.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 75
+   },
+   "expect": {
+    "capability": "Prescription Status",
+    "userStory": "As a Patient, I should be able to receive a notification when my prescription is sent to the pharmacy or my medication is changed, so that I know what to collect and where."
+   },
+   "set": {
+    "sourceRef": "Patient Portal row 53 client comment; MOM 2025-08-28 (Pre-discovery) §6 [00:08:49 – 00:09:42]; MOM 2026-08-26 (Phase 1 scoping) §12 [00:22:12 – 00:22:36]; PRD §7.5",
+    "notes": "Client comment \"Also notified if medication was changed\" folded into the story; Citation fixed: the old transcript line was the Edit step, not the notice"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Third party Integrations",
+   "match": {
+    "row": 3
+   },
+   "expect": {
+    "capability": "Credit card processor",
+    "userStory": "Processes credit card payments"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to have my saved card charged securely by a payment processor, so that I pay only for approved care.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Third party Integrations",
+   "match": {
+    "row": 4
+   },
+   "expect": {
+    "capability": "E-prescriptions",
+    "userStory": "Medication order managment"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to send prescriptions through a Surescripts-certified e-prescribing partner, so that pharmacies receive them electronically.",
+    "notes": "Vendor open: DrFirst Rcopia vs DoseSpot (DP 41); Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Third party Integrations",
+   "match": {
+    "row": 5
+   },
+   "expect": {
+    "capability": "email",
+    "userStory": "Send receive email"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to receive account and visit emails from a transactional email service, so that confirmations reach me reliably.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Third party Integrations",
+   "match": {
+    "row": 6
+   },
+   "expect": {
+    "capability": "Messaging",
+    "userStory": "Send SMS notifications from fixed templates with opt-out handling and no PHI"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to receive SMS updates from fixed templates with no health details, and opt out, so that I stay informed without exposing PHI.",
+    "notes": "Was \"two way messages\"; messaging is structured and in-portal only; Format rewrite"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Third party Integrations",
+   "match": {
+    "row": 7
+   },
+   "expect": {
+    "capability": "Location service",
+    "userStory": "Find nearby urgent care and pharmacies and support location checks"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to see nearby pharmacies and urgent-care centres based on my location, so that I can choose where to go.",
+    "notes": "Vendor and scope open (DP 42); Format rewrite"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Third party Integrations",
+   "match": {
+    "row": 8
+   },
+   "expect": {
+    "capability": "PDF generation",
+    "userStory": "Generate after-visit summary PDFs from the AVS template"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to download my after-visit summary as a print-ready PDF, so that I can keep or share it.",
+    "notes": "DP 43; Format rewrite"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Provider Portal",
+   "section": "Patient Chart Review",
+   "values": {
+    "storyId": "EPIC-IDV-US-002",
+    "category": "Identity Verification",
+    "capability": "Verify patient identity",
+    "userStory": "As a Physician, I should be able to compare the patient's ID photos and headshot with their details and mark the identity verified or not matching, so that I only prescribe for the right person.",
+    "status": "New",
+    "sourceRef": "EMR Dev Spec §6.5; MOM 2026-10-26 (Discovery / workflow confirmation) §5 (KD 8); live design erica-khaki.vercel.app case tab \"Photos\" (Verify identity / Doesn't match)",
+    "notes": "Verification is kept for future visits (design); re-verify after 2 years (project-context IDV)"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Provider Portal",
+   "section": "Prescription Management",
+   "values": {
+    "storyId": "EPIC-ERX-US-009",
+    "category": "Pharmacy Verification",
+    "capability": "Cross-state pharmacy warning",
+    "userStory": "As a Physician, I should be able to see a warning when the patient's pharmacy is in a different state from the one they declared, so that I only send prescriptions where I can prescribe.",
+    "status": "TBD",
+    "sourceRef": "MOM 2026-08-26 (Phase 1 scoping) §4 [00:29:52 – 00:30:48]; MOM 2026-10-26 (Discovery / workflow confirmation) §2; live design erica-khaki.vercel.app \"Pharmacy is in Connecticut; patient declared Ohio\"",
+    "notes": "Pharmacy geolocation check \"added later\" (26-Oct) — phase and rule open (Q10)"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Provider Portal",
+   "section": "Messaging",
+   "values": {
+    "storyId": "EPIC-MSG-US-011",
+    "category": "Messaging",
+    "capability": "Automatic reply rules",
+    "userStory": "As a Physician or Administrator, I should be able to set which message reasons get an automatic reply, so that routine questions resolve without my time.",
+    "status": "New",
+    "sourceRef": "Messaging System Reference §1; MOM 2026-10-26 (Discovery / workflow confirmation) §15 (KD 18); live design erica-khaki.vercel.app Content libraries (Auto-send / Physician review / Emergency)",
+    "notes": "Split from EPIC-MSG-US-005/006. \"Prescription not received\" auto-reply: yes (2026-08-22, 2026-08-26) vs no (2026-10-26) — Q1"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Provider Portal",
+   "section": "Provider Onboarding",
+   "values": {
+    "storyId": "EPIC-AUTH-US-011",
+    "category": "Session Timeout",
+    "capability": "Sign out after inactivity",
+    "userStory": "As a Physician, I should be able to be signed out automatically after a period of inactivity, so that an unattended session cannot expose patient records.",
+    "status": "New",
+    "sourceRef": "EMR Dev Spec (Session timeouts: physician 4 hours of inactivity)",
+    "notes": "Split by role from EPIC-AUTH-US-010"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Patient Portal",
+   "section": "Website Flow",
+   "values": {
+    "storyId": "EPIC-WEB-US-010",
+    "category": "Home Page",
+    "capability": "Learn how Ecura works",
+    "userStory": "As a Visitor, I should be able to read how Ecura works, how it compares with other care options and answers to common questions, so that I can decide whether it is right for me.",
+    "status": "New",
+    "sourceRef": "ecura-slate.html (hero page: how it works, comparison tables, FAQ); live design erica-khaki.vercel.app / (\"How it works\", \"How Ecura compares\", \"Questions answered.\")",
+    "notes": "Content (FAQ answers, comparison) from the client"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Patient Portal",
+   "section": "Website Flow",
+   "values": {
+    "storyId": "EPIC-WEB-US-011",
+    "category": "Physician Credentials",
+    "capability": "See physician credentials",
+    "userStory": "As a Visitor, I should be able to see the physician's credentials and the states she is licensed in, so that I can trust who reviews my visit.",
+    "status": "TBD",
+    "sourceRef": "live design erica-khaki.vercel.app /physician-credentials",
+    "notes": "Design only; no client document asks for it — confirm (Q11)"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Patient Portal",
+   "section": "Website Flow",
+   "values": {
+    "storyId": "EPIC-REF-US-003",
+    "category": "Red-Flag Referral",
+    "capability": "Referral at submit",
+    "userStory": "As a Patient, I should be able to see a general in-person referral when I submit a visit that my answers flag red, without being asked for ID or payment, so that I know to get in-person care and am not charged.",
+    "status": "New",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §4 (KD 5); MOM 2026-08-26 (Phase 1 scoping) §5 [00:24:44 – 00:25:08]; Requirements Summary §2 (RED FLAG); live design erica-khaki.vercel.app \"In-person care recommended\"",
+    "notes": "Patient is never told which answer flagged. Queue handling is conflict #2 (EPIC-DEC-US-004)"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Patient Portal",
+   "section": "Account Management",
+   "values": {
+    "storyId": "EPIC-AUTH-US-010",
+    "category": "Session Timeout",
+    "capability": "Sign out after inactivity",
+    "userStory": "As a Patient, I should be able to be signed out automatically after a period of inactivity, so that no one else can see my health information on a shared device.",
+    "status": "New",
+    "sourceRef": "EMR Dev Spec (Session timeouts: patient 2 hours); live design erica-khaki.vercel.app /portal/account",
+    "notes": "Physician side is EPIC-AUTH-US-011"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Patient Portal",
+   "section": "Structured Messaging",
+   "values": {
+    "storyId": "EPIC-MSG-US-010",
+    "category": "Crisis Support",
+    "capability": "Crisis line for self-harm",
+    "userStory": "As a Patient, I should be able to reach the 988 crisis line immediately when I say I am having thoughts of harming myself, so that I get help right away instead of waiting for a reply.",
+    "status": "New",
+    "sourceRef": "Messaging System Reference (Thoughts of self-harm: URGENT HARD STOP, 988 crisis line); live design erica-khaki.vercel.app message reason \"I'm having thoughts of harming myself\"",
+    "notes": "Wording verbatim from the Messaging System Reference"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Patient Portal",
+   "section": "Visit Management",
+   "values": {
+    "storyId": "EPIC-PORTAL-US-007",
+    "category": "Prescriptions",
+    "capability": "My prescriptions",
+    "userStory": "As a Patient, I should be able to view my current and past prescriptions with their pharmacy status, so that I know what to collect and when I need a refill visit.",
+    "status": "New",
+    "sourceRef": "Requirements Summary §4 (Prescriptions); live design erica-khaki.vercel.app /portal/prescriptions",
+    "notes": "Split from EPIC-PORTAL-US-003. Design: read-only, \"Start a refill visit\""
+   }
+  }
+ ]
+}

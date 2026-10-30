@@ -1,0 +1,116 @@
+name: Playwright CI
+
+# PR + push to Development run the @smoke gate; nightly and manual runs default to the full suite.
+# Path filter: only automation changes are CI-relevant (the rest of the repo is agent docs/config).
+on:
+  pull_request:
+    branches: [Development]
+    paths:
+      - "automation/**"
+      - ".github/workflows/playwright-ci.yml"
+  push:
+    branches: [Development]
+    paths:
+      - "automation/**"
+      - ".github/workflows/playwright-ci.yml"
+  schedule:
+    - cron: "0 3 * * *" # 03:00 UTC nightly full regression
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: "Which suite to run"
+        type: choice
+        options: [full, smoke, regression, critical]
+        default: full
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  e2e-tests:
+    name: e2e-tests # referenced by branch protection — do not rename without updating the rule
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: automation
+    env:
+      BASE_URL: ${{ secrets.BASE_URL }}
+      API_BASE_URL: ${{ secrets.API_BASE_URL }}
+      TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
+      TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
+      TEST_ADMIN_EMAIL: ${{ secrets.TEST_ADMIN_EMAIL }}
+      TEST_ADMIN_PASSWORD: ${{ secrets.TEST_ADMIN_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Cache npm dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-npm-${{ hashFiles('automation/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-npm-
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('automation/package-lock.json') }}
+
+      - name: Install Chromium + OS deps (cache miss)
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+
+      - name: Install OS deps only (cache hit)
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+
+      # PR/push -> @smoke; schedule -> full; dispatch -> chosen suite
+      - name: Resolve suite
+        id: suite
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            SUITE="${{ inputs.suite }}"
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
+            SUITE="full"
+          else
+            SUITE="smoke"
+          fi
+          if [ "$SUITE" = "full" ]; then GREP=""; else GREP="--grep @$SUITE"; fi
+          echo "suite=$SUITE" >> "$GITHUB_OUTPUT"
+          echo "grep=$GREP" >> "$GITHUB_OUTPUT"
+
+      # --project=chromium also runs its 'setup' dependency (auth.setup.js)
+      - name: Run Playwright (${{ steps.suite.outputs.suite }})
+        run: npm run test:chromium -- ${{ steps.suite.outputs.grep }}
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-chromium-${{ steps.suite.outputs.suite }}
+          path: automation/playwright-report/
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Upload traces, screenshots & videos on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces-chromium-${{ steps.suite.outputs.suite }}
+          path: automation/test-results/
+          retention-days: 30
+          if-no-files-found: ignore

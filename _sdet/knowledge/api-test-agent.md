@@ -70,47 +70,14 @@
 **Isolation:** `Helpers.uniqueId(prefix)` — generate unique test IDs
 **Assertions:** `Helpers.softAssert(assertions)` — collect multiple failures
 
-### API Helper Rules
-1. **Every API helper MUST extend BaseApi** — `class UsersApi extends BaseApi`
-2. **Constructor pattern** — define `basePath` in constructor (e.g., `this.basePath = '/users'`)
-3. **One file per resource** — `automation/api/ResourceNameApi.js` (PascalCase)
-4. **One method per endpoint action** — descriptive names (e.g., `createUser`, `getUserById`)
-5. **JSDoc** — document all public methods with `@param` and `@returns`
-6. **NEVER duplicate BaseApi methods** — call `this.get()`, `this.post()`, etc.
-
-### API Test Spec Rules
-1. **File naming** — `automation/tests/api/resource-name.api.spec.js` (kebab-case)
-2. **Structure** — `test.describe` → `beforeEach`/`afterEach` → `test` blocks only
-3. **Test naming** — `should [expected behavior] when [condition]`
-4. **Tags** — every test gets `@api` + (`@smoke` | `@regression` | `@critical`)
-5. **Independence** — each test runs independently, no dependency on other tests
-6. **No inline API calls** — all requests through API helper methods
-7. **No hardcoded data** — import from `fixtures/test-data.js`
-8. **No hardcoded tokens** — use `loginAndGetToken()` or `process.env`
-9. **Clean up** — created test data cleaned in `afterEach` or `afterAll`
-10. **Arrange-Act-Assert** — every test block follows AAA pattern
-
-### Directory Structure
-```
-automation/
-├── api/                          # API helper classes (PascalCase, extend BaseApi)
-│   ├── BaseApi.js                # FOUNDATION — common HTTP & validation methods
-│   └── [ResourceName]Api.js      # One file per resource
-├── tests/
-│   └── api/                      # API test specs (kebab-case.api.spec.js)
-│       └── [resource].api.spec.js
-├── fixtures/
-│   └── test-data.js              # FOUNDATION — reuse for API test data
-├── utils/
-│   └── helpers.js                # FOUNDATION — reuse for API utilities
-├── playwright.config.js          # PROTECTED — has 'api' project configured
-└── package.json                  # PROTECTED — has 'test:api' script
-```
+### API Helper Rules, Test Spec Rules, Directory Structure
+Single source: `_sdet/agents/api-test-agent.yaml` — helper rules in `step_3_helpers`, spec rules in
+`step_4_tests` (Rules), directory layout and protected files in `framework_structure`.
 
 ## Anti-Patterns
 
 - **Making raw API calls in test specs** — always use API helper methods
-- **Hardcoding auth tokens** — use loginAndGetToken() or process.env
+- **Hardcoding auth tokens** — see YAML critical_actions
 - **Testing only status codes** — always validate response schemas and body content
 - **Testing only happy path** — every endpoint needs positive + negative + auth tests
 - **Hardcoding API URLs** — use BaseApi.baseUrl from process.env.API_BASE_URL

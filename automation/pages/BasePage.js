@@ -232,7 +232,7 @@ class BasePage {
   /**
    * Wait for navigation to complete after an action.
    * @param {Function} action — async function that triggers navigation
-   * @param {string} [urlPattern='**/*'] — expected URL pattern
+   * @param {string} [urlPattern] — expected URL glob (default: any URL)
    */
   async doAndWaitForNavigation(action, urlPattern = '**/*') {
     await Promise.all([

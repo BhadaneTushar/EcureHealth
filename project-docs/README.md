@@ -26,4 +26,5 @@ Use descriptive names with date prefix for easy sorting:
 | Agent | How It Uses These Docs |
 |-------|----------------------|
 | **MOM Agent** | Reads transcripts to generate Minutes of Meeting |
+| **Requirements Agent** | Reads MOMs + all client documents to derive source-traced requirements, conflicts and open questions |
 | **User Stories Agent** | Reads all docs to extract and generate user stories |

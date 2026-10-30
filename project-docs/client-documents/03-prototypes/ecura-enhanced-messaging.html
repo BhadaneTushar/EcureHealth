@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Message Your Physician — Ecura Health</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f4f5f8;
+  --white:#ffffff;
+  --slate:#4a6580;
+  --slate-light:#e8edf4;
+  --slate-mid:#9bb0c8;
+  --slate-dark:#344f66;
+  --text:#111827;
+  --text-mid:#374151;
+  --text-light:#6b7280;
+  --border:#dde3ed;
+  --border-light:#eaeef5;
+  --green:#15803d;
+  --green-bg:#f0fdf4;
+  --green-border:#86efac;
+  --amber:#b45309;
+  --amber-bg:#fffbeb;
+  --amber-border:#fcd34d;
+  --red:#dc2626;
+  --red-bg:#fef2f2;
+  --red-border:#fca5a5;
+  --purple:#7c3aed;
+  --purple-bg:#f5f3ff;
+  --purple-border:#c4b5fd;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5}
+
+/* ── NAV ── */
+nav{background:var(--white);border-bottom:1px solid var(--border);height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:100}
+.logo{font-family:'Fraunces',serif;font-size:20px;color:var(--text);font-weight:400;text-decoration:none}
+.logo em{color:var(--slate);font-style:italic}
+.nav-pill{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-light)}
+.nav-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.6;transform:scale(0.85)}}
+
+/* ── CONDITION SELECTOR ── */
+.condition-bar{background:var(--white);border-bottom:1px solid var(--border);padding:0 5%}
+.cond-tabs{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.cond-tabs::-webkit-scrollbar{display:none}
+.cond-tab{padding:14px 20px;font-size:13px;font-weight:500;color:var(--text-light);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all 0.15s;font-family:'DM Sans',sans-serif;background:none;border-top:none;border-left:none;border-right:none}
+.cond-tab:hover{color:var(--text);border-bottom-color:var(--border)}
+.cond-tab.active{color:var(--slate-dark);border-bottom-color:var(--slate);font-weight:600}
+
+/* ── PAGE ── */
+.page{max-width:620px;margin:0 auto;padding:32px 20px 80px}
+
+/* ── VISIT CARD ── */
+.visit-card{background:var(--white);border:1px solid var(--border-light);border-radius:16px;padding:16px 20px;margin-bottom:24px;display:flex;gap:14px;align-items:flex-start}
+.vc-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.vc-dot.green{background:var(--green)}
+.vc-dot.amber{background:var(--amber)}
+.vc-dot.purple{background:var(--purple)}
+.vc-info{flex:1}
+.vc-label{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-light);margin-bottom:3px}
+.vc-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px}
+.vc-meta{font-size:12px;color:var(--text-light)}
+
+/* ── PROGRESS ── */
+.progress-wrap{margin-bottom:28px}
+.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.progress-step{font-size:12px;font-weight:600;color:var(--slate)}
+.progress-title{font-size:12px;color:var(--text-light)}
+.track{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,var(--slate-dark),var(--slate));border-radius:2px;transition:width 0.5s cubic-bezier(0.4,0,0.2,1)}
+
+/* ── STEP CARD ── */
+.step{background:var(--white);border:1px solid var(--border-light);border-radius:18px;padding:28px;display:none;animation:slideUp 0.25s ease}
+.step.active{display:block}
+@keyframes slideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.step-eyebrow{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--slate);margin-bottom:10px}
+.step-q{font-family:'Fraunces',serif;font-size:21px;font-weight:400;color:var(--text);line-height:1.3;margin-bottom:6px}
+.step-hint{font-size:13px;color:var(--text-light);margin-bottom:22px;line-height:1.65;font-weight:300}
+
+/* ── NOTICE BOX ── */
+.notice{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;border-radius:10px;margin-bottom:20px;font-size:13px;line-height:1.6}
+.notice.info{background:var(--slate-light);border:1px solid var(--slate-mid)}
+.notice.warn{background:var(--amber-bg);border:1px solid var(--amber-border);color:var(--amber)}
+.notice.urgent{background:var(--red-bg);border:1px solid var(--red-border);color:var(--red)}
+.notice svg{flex-shrink:0;margin-top:1px}
+.notice-text{color:var(--text-mid)}
+.notice.warn .notice-text,.notice.urgent .notice-text{color:inherit}
+
+/* ── OPTIONS ── */
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;align-items:flex-start;gap:13px;padding:13px 16px;border:1.5px solid var(--border);border-radius:12px;cursor:pointer;transition:all 0.15s;background:var(--white);text-align:left;width:100%;font-family:'DM Sans',sans-serif}
+.opt:hover{border-color:var(--slate-mid);background:var(--slate-light)}
+.opt.selected{border-color:var(--slate);background:var(--slate-light)}
+.opt-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;margin-top:1px}
+.opt-body{flex:1}
+.opt-body strong{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px}
+.opt-body span{font-size:12px;color:var(--text-light);line-height:1.5;font-weight:300}
+.opt-radio{width:18px;height:18px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all 0.15s;margin-left:auto}
+.opt.selected .opt-radio{border-color:var(--slate);background:var(--slate)}
+.radio-dot{width:7px;height:7px;border-radius:50%;background:white;opacity:0;transition:opacity 0.15s}
+.opt.selected .radio-dot{opacity:1}
+
+/* ── GRID OPTIONS (2-col) ── */
+.opts-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.opt-grid{border:1.5px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;transition:all 0.15s;background:var(--white);text-align:center;font-family:'DM Sans',sans-serif}
+.opt-grid:hover{border-color:var(--slate-mid);background:var(--slate-light)}
+.opt-grid.selected{border-color:var(--slate);background:var(--slate-light)}
+.opt-grid-icon{font-size:22px;margin-bottom:7px;display:block}
+.opt-grid-label{font-size:12px;font-weight:600;color:var(--text);margin-bottom:2px}
+.opt-grid-sub{font-size:11px;color:var(--text-light);line-height:1.4}
+
+/* ── SEVERITY SCALE ── */
+.severity-scale{display:flex;gap:6px}
+.sev-btn{flex:1;padding:10px 6px;border:1.5px solid var(--border);border-radius:10px;cursor:pointer;text-align:center;transition:all 0.15s;background:var(--white);font-family:'DM Sans',sans-serif}
+.sev-btn:hover{border-color:var(--slate-mid)}
+.sev-btn.selected{border-color:var(--slate);background:var(--slate-light)}
+.sev-num{font-size:18px;font-weight:600;color:var(--text);display:block}
+.sev-label{font-size:10px;color:var(--text-light);display:block;margin-top:2px}
+
+/* ── TEXTAREA ── */
+.field-label{font-size:11px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--text-light);margin-bottom:7px;display:block}
+.field-hint{font-size:12px;color:var(--text-light);margin-bottom:10px;font-weight:300;line-height:1.5}
+textarea{width:100%;padding:13px 15px;border:1.5px solid var(--border);border-radius:12px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--text);resize:none;outline:none;line-height:1.6;transition:border-color 0.2s}
+textarea:focus{border-color:var(--slate);box-shadow:0 0 0 3px rgba(74,101,128,0.08)}
+textarea::placeholder{color:var(--text-light)}
+
+/* ── URGENCY FLAG ── */
+.urgency-bar{display:none;background:var(--red-bg);border:1.5px solid var(--red-border);border-radius:14px;padding:20px;margin-top:16px;text-align:center}
+.urgency-bar.show{display:block;animation:slideUp 0.25s ease}
+.urgency-title{font-family:'Fraunces',serif;font-size:20px;color:var(--red);margin-bottom:8px;font-weight:400}
+.urgency-body{font-size:13px;color:var(--text-mid);line-height:1.7;margin-bottom:16px}
+.btn-911{background:var(--red);color:white;border:none;padding:13px 28px;border-radius:50px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
+.btn-back-link{display:block;margin-top:12px;font-size:12px;color:var(--text-light);cursor:pointer;text-decoration:underline;background:none;border:none;font-family:'DM Sans',sans-serif}
+
+/* ── AUTO RESOLVE ── */
+.auto-panel{display:none;background:var(--white);border:1px solid var(--border-light);border-radius:18px;overflow:hidden;margin-top:0}
+.auto-panel.show{display:block;animation:slideUp 0.3s ease}
+.auto-header{background:var(--slate-dark);padding:14px 22px;display:flex;align-items:center;gap:10px}
+.auto-header-text{font-size:13px;font-weight:600;color:white}
+.auto-body{padding:22px}
+.auto-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--slate);background:var(--slate-light);border:1px solid var(--slate-mid);padding:3px 10px;border-radius:50px;margin-bottom:10px}
+.auto-msg{background:var(--bg);border-left:3px solid var(--slate-mid);border-radius:0 10px 10px 0;padding:15px 18px;font-size:13px;color:var(--text-mid);line-height:1.8;white-space:pre-wrap;margin-bottom:14px}
+.auto-note{font-size:11px;color:var(--text-light);padding:10px 14px;background:var(--green-bg);border:1px solid var(--green-border);border-radius:8px}
+
+/* ── SUMMARY CARD ── */
+.summary-card{background:var(--bg);border-radius:12px;padding:14px 16px;margin-bottom:20px}
+.summary-row{display:flex;justify-content:space-between;align-items:flex-start;padding:5px 0;border-bottom:1px solid var(--border-light);font-size:12px;gap:12px}
+.summary-row:last-child{border-bottom:none}
+.summary-row .key{color:var(--text-light);flex-shrink:0}
+.summary-row .val{font-weight:500;color:var(--text);text-align:right}
+
+/* ── BUTTONS ── */
+.btn-row{display:flex;gap:10px;margin-top:22px}
+.btn-next{background:var(--slate-dark);color:white;border:none;padding:13px 28px;border-radius:50px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s}
+.btn-next:hover:not(:disabled){background:var(--slate);transform:translateY(-1px)}
+.btn-next:disabled{opacity:0.3;cursor:not-allowed}
+.btn-back{background:transparent;color:var(--text-light);border:1px solid var(--border);padding:12px 20px;border-radius:50px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s}
+.btn-back:hover{border-color:var(--slate-mid);color:var(--text-mid)}
+
+/* ── SUBMITTED ── */
+.submitted{display:none;text-align:center;padding:48px 20px}
+.submitted.show{display:block;animation:slideUp 0.3s ease}
+.sub-ring{width:72px;height:72px;border-radius:50%;border:2px solid var(--green-border);background:var(--green-bg);display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+.sub-ring svg{stroke:var(--green);width:34px;height:34px;stroke-width:2.5}
+.sub-h{font-family:'Fraunces',serif;font-size:24px;font-weight:400;color:var(--text);margin-bottom:8px}
+.sub-p{font-size:13px;color:var(--text-light);max-width:400px;margin:0 auto 20px;line-height:1.7}
+.sub-ref{font-size:11px;color:var(--text-light);padding:8px 16px;background:var(--bg);border-radius:50px;display:inline-block}
+
+@media(max-width:500px){.opts-grid{grid-template-columns:1fr}.severity-scale{flex-wrap:wrap}.cond-tab{padding:12px 14px;font-size:12px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="ecura-conditions.html" class="logo">Ecura<em>Health</em></a>
+  <div class="nav-pill">
+    <div class="nav-dot"></div>
+    Physician on call
+  </div>
+</nav>
+
+<!-- CONDITION TABS -->
+<div class="condition-bar">
+  <div class="cond-tabs">
+    <button class="cond-tab active" onclick="switchCondition('herpes',this)">Genital Herpes</button>
+    <button class="cond-tab" onclick="switchCondition('shingles',this)">Shingles</button>
+    <button class="cond-tab" onclick="switchCondition('bc',this)">Birth Control</button>
+    <button class="cond-tab" onclick="switchCondition('ed',this)">ED / PE</button>
+    <button class="cond-tab" onclick="switchCondition('acne',this)">Facial Acne</button>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- VISIT CARDS (one per condition) -->
+  <div class="visit-card" id="vc-herpes">
+    <div class="vc-dot purple"></div>
+    <div class="vc-info">
+      <div class="vc-label">Current visit</div>
+      <div class="vc-title">Genital Herpes Treatment — Valacyclovir 500mg</div>
+      <div class="vc-meta">Visit date: Apr 5, 2026 · CVS Pharmacy #1042 · Day 4 of treatment</div>
+    </div>
+  </div>
+  <div class="visit-card" id="vc-shingles" style="display:none">
+    <div class="vc-dot amber"></div>
+    <div class="vc-info">
+      <div class="vc-label">Current visit</div>
+      <div class="vc-title">Shingles — Valacyclovir 1000mg</div>
+      <div class="vc-meta">Visit date: Apr 7, 2026 · Walgreens #2210 · Day 2 of treatment</div>
+    </div>
+  </div>
+  <div class="visit-card" id="vc-bc" style="display:none">
+    <div class="vc-dot green"></div>
+    <div class="vc-info">
+      <div class="vc-label">Current visit</div>
+      <div class="vc-title">Birth Control — Sprintec (norgestimate/ethinyl estradiol)</div>
+      <div class="vc-meta">Visit date: Mar 15, 2026 · CVS Pharmacy #1042 · Week 6 of pack 2</div>
+    </div>
+  </div>
+  <div class="visit-card" id="vc-ed" style="display:none">
+    <div class="vc-dot" style="background:var(--slate)"></div>
+    <div class="vc-info">
+      <div class="vc-label">Current visit</div>
+      <div class="vc-title">Erectile Dysfunction — Sildenafil 50mg</div>
+      <div class="vc-meta">Visit date: Apr 1, 2026 · Walgreens #2210</div>
+    </div>
+  </div>
+  <div class="visit-card" id="vc-acne" style="display:none">
+    <div class="vc-dot" style="background:#f59e0b"></div>
+    <div class="vc-info">
+      <div class="vc-label">Current visit</div>
+      <div class="vc-title">Facial Acne — Tretinoin 0.025% cream</div>
+      <div class="vc-meta">Visit date: Mar 1, 2026 · CVS Pharmacy #1042 · Week 6 of treatment</div>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-top">
+      <span class="progress-step" id="progressStep">Step 1 of 3</span>
+      <span class="progress-title" id="progressTitle">What is your message about?</span>
+    </div>
+    <div class="track"><div class="fill" id="fill" style="width:33%"></div></div>
+  </div>
+
+  <!-- ══ STEP 1: TOPIC ══ -->
+  <div class="step active" id="step-1">
+    <div class="step-eyebrow">Step 1</div>
+    <div class="step-q">What is your message about?</div>
+    <div class="step-hint">Select the option that best describes your question or concern.</div>
+
+    <div class="notice info">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="#4a6580" stroke-width="1.3"/><path d="M7.5 6.5v4M7.5 5h.01" stroke="#4a6580" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <span class="notice-text">For prescription questions — dosing, interactions, refills — your pharmacist at <strong id="vc-pharmacy-name">your pharmacy</strong> is available 24 hours a day. For emergencies, call 911.</span>
+    </div>
+
+    <div class="opts" id="topic-opts">
+      <button class="opt" onclick="selectTopic(this,'not_improving')">
+        <div class="opt-icon" style="background:#fffbeb">📉</div>
+        <div class="opt-body"><strong>My symptoms are not improving</strong><span>I have been taking my medication but I am not feeling better</span></div>
+        <div class="opt-radio"><div class="radio-dot"></div></div>
+      </button>
+      <button class="opt" onclick="selectTopic(this,'side_effect')">
+        <div class="opt-icon" style="background:#fef2f2">⚠️</div>
+        <div class="opt-body"><strong>I am experiencing a side effect</strong><span>Something feels different since starting my medication</span></div>
+        <div class="opt-radio"><div class="radio-dot"></div></div>
+      </button>
+      <button class="opt" onclick="selectTopic(this,'med_question')">
+        <div class="opt-icon" style="background:#f5f3ff">💬</div>
+        <div class="opt-body"><strong>I have a question about my medication</strong><span>Dosing, timing, or how to take it</span></div>
+        <div class="opt-radio"><div class="radio-dot"></div></div>
+      </button>
+      <button class="opt" onclick="selectTopic(this,'other')">
+        <div class="opt-icon" style="background:#f4f5f8">🗒️</div>
+        <div class="opt-body"><strong>Something else</strong><span>My question does not fit the categories above</span></div>
+        <div class="opt-radio"><div class="radio-dot"></div></div>
+      </button>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-next" id="btn-1" disabled onclick="goStep2()">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ══ STEP 2: CONDITION-SPECIFIC DEEP INTAKE ══ -->
+  <div class="step" id="step-2">
+    <div class="step-eyebrow">Step 2</div>
+    <div id="s2-content"></div>
+    <div class="btn-row" id="s2-btns">
+      <button class="btn-back" onclick="goStep(1)">← Back</button>
+      <button class="btn-next" id="btn-2" disabled onclick="goStep3()">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ══ STEP 3: REVIEW & SEND ══ -->
+  <div class="step" id="step-3">
+    <div class="step-eyebrow">Step 3</div>
+    <div class="step-q">Review and send</div>
+    <div class="step-hint" id="s3-hint"></div>
+    <div id="s3-content"></div>
+    <div class="btn-row">
+      <button class="btn-back" onclick="goStep(2)">← Back</button>
+      <button class="btn-next" onclick="submitMessage()">Send message</button>
+    </div>
+  </div>
+
+  <!-- ══ URGENT ALERT ══ -->
+  <div class="urgency-bar" id="urgencyBar">
+    <div class="urgency-title" id="urgencyTitle">Seek immediate care</div>
+    <div class="urgency-body" id="urgencyBody"></div>
+    <button class="btn-911" onclick="window.open('tel:911')">Call 911 now</button>
+    <button class="btn-back-link" onclick="hideUrgency()">← I am not in an emergency — go back</button>
+  </div>
+
+  <!-- ══ AUTO RESPONSE ══ -->
+  <div class="auto-panel" id="autoPanel">
+    <div class="auto-header">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="white" stroke-width="1.2"/><path d="M7 6v3.5M7 4.5h.01" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <span class="auto-header-text" id="autoPanelTitle">Ecura Health — Automatic Response</span>
+    </div>
+    <div class="auto-body">
+      <div class="auto-tag">Sent to your portal</div>
+      <div class="auto-msg" id="autoMsg"></div>
+      <div class="auto-note" id="autoNote"></div>
+    </div>
+  </div>
+
+  <!-- ══ SUBMITTED ══ -->
+  <div class="submitted" id="submitted">
+    <div class="sub-ring"><svg viewBox="0 0 36 36" fill="none"><path d="M8 18l7 7 13-14" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="sub-h">Message sent to your physician</div>
+    <div class="sub-p">Your physician has been notified and will review your message. You can expect a response within 24 hours through your Ecura Health portal. If your symptoms worsen significantly, please seek in-person care or call 911.</div>
+    <div class="sub-ref" id="subRef"></div>
+  </div>
+
+</div><!-- /page -->
+
+<script>
+// ── STATE ──────────────────────────────────────────────────────────────────
+let condition = 'herpes';
+let topic = null;
+let answers = {};
+
+const VISITS = {
+  herpes:  { name:'Genital Herpes Treatment', rx:'Valacyclovir 500mg', pharmacy:'CVS Pharmacy #1042', days:4 },
+  shingles:{ name:'Shingles',                 rx:'Valacyclovir 1000mg', pharmacy:'Walgreens #2210',   days:2 },
+  bc:      { name:'Birth Control',            rx:'Sprintec',           pharmacy:'CVS Pharmacy #1042', days:42 },
+  ed:      { name:'Erectile Dysfunction',     rx:'Sildenafil 50mg',    pharmacy:'Walgreens #2210',   days:9 },
+  acne:    { name:'Facial Acne',              rx:'Tretinoin 0.025%',   pharmacy:'CVS Pharmacy #1042', days:42 },
+};
+
+// ── CONDITION SWITCH ───────────────────────────────────────────────────────
+function switchCondition(cond, tab) {
+  condition = cond;
+  answers = {};
+  topic = null;
+
+  // Tabs
+  document.querySelectorAll('.cond-tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+
+  // Visit cards
+  Object.keys(VISITS).forEach(k => {
+    const el = document.getElementById('vc-' + k);
+    if (el) el.style.display = k === cond ? 'flex' : 'none';
+  });
+
+  // Pharmacy name in notice
+  document.getElementById('vc-pharmacy-name').textContent = VISITS[cond].pharmacy;
+
+  // Reset form
+  resetForm();
+}
+
+function resetForm() {
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById('step-1').classList.add('active');
+  document.getElementById('autoPanel').classList.remove('show');
+  document.getElementById('urgencyBar').classList.remove('show');
+  document.getElementById('submitted').classList.remove('show');
+  document.getElementById('progressWrap').style.display = '';
+  document.querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+  document.getElementById('btn-1').disabled = true;
+  topic = null;
+  answers = {};
+  setProgress(1, 33, 'What is your message about?');
+}
+
+// ── TOPIC SELECT ───────────────────────────────────────────────────────────
+function selectTopic(btn, t) {
+  document.querySelectorAll('#topic-opts .opt').forEach(o => o.classList.remove('selected'));
+  btn.classList.add('selected');
+  topic = t;
+  document.getElementById('btn-1').disabled = false;
+}
+
+// ── STEP NAVIGATION ────────────────────────────────────────────────────────
+function goStep(n) {
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById('step-' + n).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function setProgress(step, pct, title) {
+  document.getElementById('fill').style.width = pct + '%';
+  document.getElementById('progressStep').textContent = 'Step ' + step + ' of 3';
+  document.getElementById('progressTitle').textContent = title;
+}
+
+// ── STEP 2 BUILDER ─────────────────────────────────────────────────────────
+function goStep2() {
+  document.getElementById('btn-2').disabled = true;
+  answers = {};
+  const s2 = document.getElementById('s2-content');
+  s2.innerHTML = buildStep2();
+  setProgress(2, 66, 'Tell us more');
+  goStep(2);
+}
+
+function buildStep2() {
+  // ── HERPES ──────────────────────────────────────────────────────────────
+  if (condition === 'herpes') {
+    if (topic === 'not_improving') {
+      return `
+        <div class="step-q">A few more details about your outbreak</div>
+        <div class="step-hint">These questions help your physician understand your situation before reviewing your message — so they can respond without needing to ask you anything further.</div>
+
+        <div class="field-label" style="margin-bottom:6px">Is this your first ever outbreak or a recurrent one?</div>
+        <div class="opts" style="margin-bottom:18px">
+          <button class="opt" onclick="setA(this,'outbreak_type','first')"><div class="opt-icon" style="background:#fef2f2">1️⃣</div><div class="opt-body"><strong>First outbreak</strong><span>I have never had genital herpes before this</span></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'outbreak_type','recurrent')"><div class="opt-icon" style="background:#fffbeb">🔁</div><div class="opt-body"><strong>Recurrent outbreak</strong><span>I have had outbreaks before this one</span></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+        </div>
+
+        <div class="field-label" style="margin-bottom:6px">How many days have you been taking your medication?</div>
+        <div class="opts" style="margin-bottom:18px">
+          <button class="opt" onclick="setA(this,'days_on_med','1_2')"><div class="opt-icon" style="background:#eff6ff">1–2</div><div class="opt-body"><strong>1–2 days</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'days_on_med','3_5')"><div class="opt-icon" style="background:#fffbeb">3–5</div><div class="opt-body"><strong>3–5 days</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'days_on_med','finished')"><div class="opt-icon" style="background:#fef2f2">✓</div><div class="opt-body"><strong>I have finished my full course</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+        </div>
+
+        <div class="field-label" style="margin-bottom:6px">How would you describe the lesions right now?</div>
+        <div class="opts" style="margin-bottom:18px">
+          <button class="opt" onclick="setA(this,'lesion_status','improving')"><div class="opt-icon" style="background:#f0fdf4">📈</div><div class="opt-body"><strong>Getting better but not fully healed</strong><span>Some improvement, still noticeable</span></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'lesion_status','no_change')"><div class="opt-icon" style="background:#fffbeb">➡</div><div class="opt-body"><strong>No change since starting medication</strong><span>Exactly the same as when I started</span></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'lesion_status','worse')"><div class="opt-icon" style="background:#fef2f2">📉</div><div class="opt-body"><strong>Getting worse</strong><span>Spreading or more painful than before</span></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+        </div>
+
+        <div class="field-label" style="margin-bottom:6px">Any new symptoms since starting treatment?</div>
+        <div class="opts">
+          <button class="opt" onclick="setA(this,'new_symptoms','fever_chills')"><div class="opt-icon" style="background:#fef2f2">🌡️</div><div class="opt-body"><strong>Fever or chills</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'new_symptoms','urinary')"><div class="opt-icon" style="background:#fffbeb">🚿</div><div class="opt-body"><strong>Difficulty urinating</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'new_symptoms','none')"><div class="opt-icon" style="background:#f0fdf4">✓</div><div class="opt-body"><strong>No new symptoms</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+        </div>`;
+    }
+    if (topic === 'med_question') {
+      return `
+        <div class="step-q">What is your question about?</div>
+        <div class="step-hint">Select the option that best matches your question.</div>
+        <div class="opts">
+          <button class="opt" onclick="setA(this,'med_q_type','suppressive'); autoResolve('herpes_suppressive')"><div class="opt-icon" style="background:#f5f3ff">💊</div><div class="opt-body"><strong>Can I switch to daily suppressive therapy?</strong><span>To reduce future outbreak frequency</span></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'med_q_type','safety'); autoResolve('herpes_longterm')"><div class="opt-icon" style="background:#eff6ff">🛡️</div><div class="opt-body"><strong>Is this medication safe to take long-term?</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'med_q_type','partner')"><div class="opt-icon" style="background:#fef2f2">👥</div><div class="opt-body"><strong>Does my partner need to be tested or treated?</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'med_q_type','other')"><div class="opt-icon" style="background:#f4f5f8">💬</div><div class="opt-body"><strong>Something else</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+        </div>`;
+    }
+  }
+
+  // ── SHINGLES ─────────────────────────────────────────────────────────────
+  if (condition === 'shingles') {
+    if (topic === 'not_improving') {
+      return `
+        <div class="step-q">Help us understand your symptoms</div>
+        <div class="step-hint">Your answers go directly to your physician so they can respond without any back-and-forth.</div>
+
+        <div class="field-label" style="margin-bottom:6px">How many days since your rash first appeared?</div>
+        <div class="opts" style="margin-bottom:18px">
+          <button class="opt" onclick="setA(this,'rash_days','1_3')"><div class="opt-body"><strong>1–3 days</strong><span>Very recent onset</span></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'rash_days','4_7')"><div class="opt-body"><strong>4–7 days</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'rash_days','over_7')"><div class="opt-body"><strong>More than 7 days</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+        </div>
+
+        <div class="field-label" style="margin-bottom:6px">Where is the rash located?</div>
+        <div class="opts-grid" style="margin-bottom:18px">
+          <button class="opt-grid" onclick="setAGrid(this,'rash_location','trunk')"><span class="opt-grid-icon">🫁</span><div class="opt-grid-label">Trunk or back</div></button>
+          <button class="opt-grid" onclick="setAGrid(this,'rash_location','limb')"><span class="opt-grid-icon">💪</span><div class="opt-grid-label">Arm or leg</div></button>
+          <button class="opt-grid" onclick="setAGrid(this,'rash_location','face')"><span class="opt-grid-icon">😐</span><div class="opt-grid-label">Face or forehead</div></button>
+          <button class="opt-grid" onclick="setAGrid(this,'rash_location','eye_ear',true)"><span class="opt-grid-icon">👁️</span><div class="opt-grid-label">Near eye or ear</div><div class="opt-grid-sub" style="color:var(--red);font-weight:600">Requires urgent review</div></button>
+        </div>
+
+        <div class="field-label" style="margin-bottom:6px">How is your pain level compared to when you started?</div>
+        <div class="opts" style="margin-bottom:18px">
+          <button class="opt" onclick="setA(this,'pain_trend','improving')"><div class="opt-icon" style="background:#f0fdf4">📈</div><div class="opt-body"><strong>Improving</strong><span>Less pain than when I started medication</span></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'pain_trend','same')"><div class="opt-icon" style="background:#fffbeb">➡</div><div class="opt-body"><strong>About the same</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'pain_trend','worse')"><div class="opt-icon" style="background:#fef2f2">📉</div><div class="opt-body"><strong>Worse than when I started</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+        </div>
+
+        <div class="field-label" style="margin-bottom:6px">Any of these new symptoms?</div>
+        <div class="opts">
+          <button class="opt" onclick="setA(this,'new_sx','vision',true)"><div class="opt-icon" style="background:#fef2f2">👁️</div><div class="opt-body"><strong>Vision changes or eye pain</strong><span style="color:var(--red);font-weight:500">Seek care today</span></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'new_sx','spreading')"><div class="opt-icon" style="background:#fffbeb">⬆</div><div class="opt-body"><strong>Rash spreading to new areas</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'new_sx','none')"><div class="opt-icon" style="background:#f0fdf4">✓</div><div class="opt-body"><strong>None of the above</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+        </div>`;
+    }
+  }
+
+  // ── BIRTH CONTROL ─────────────────────────────────────────────────────────
+  if (condition === 'bc') {
+    if (topic === 'not_improving' || topic === 'side_effect') {
+      return `
+        <div class="step-q">What are you experiencing?</div>
+        <div class="step-hint">Select the option that best describes your concern so we can route your message to the right place.</div>
+        <div class="opts">
+          <button class="opt" onclick="setA(this,'bc_issue','missed_pills')"><div class="opt-icon" style="background:#fef2f2">💊</div><div class="opt-body"><strong>I missed one or more pills</strong><span>I forgot to take my pill on time</span></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'bc_issue','breakthrough_bleeding')"><div class="opt-icon" style="background:#fef2f2">🩸</div><div class="opt-body"><strong>Unexpected bleeding or spotting</strong><span>Bleeding that is not my regular period</span></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'bc_issue','nausea')"><div class="opt-icon" style="background:#fffbeb">🤢</div><div class="opt-body"><strong>Nausea after taking my pill</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'bc_issue','switch')"><div class="opt-icon" style="background:#f5f3ff">🔄</div><div class="opt-body"><strong>I want to switch to a different formulation</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+        </div>`;
+    }
+    if (topic === 'med_question') {
+      return `
+        <div class="step-q">What is your question about?</div>
+        <div class="opts">
+          <button class="opt" onclick="autoResolve('bc_timing')"><div class="opt-icon" style="background:#eff6ff">⏰</div><div class="opt-body"><strong>What time of day should I take my pill?</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="autoResolve('bc_interaction')"><div class="opt-icon" style="background:#f5f3ff">🔬</div><div class="opt-body"><strong>Can I take this with another medication?</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'bc_q','other')"><div class="opt-icon" style="background:#f4f5f8">💬</div><div class="opt-body"><strong>Something else</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+        </div>`;
+    }
+  }
+
+  // ── ED / PE ───────────────────────────────────────────────────────────────
+  if (condition === 'ed') {
+    if (topic === 'not_improving') {
+      return `
+        <div class="step-q">Help us understand what you are experiencing</div>
+        <div class="step-hint">Your answers go directly to your physician. All responses are completely confidential and protected by HIPAA.</div>
+
+        <div class="field-label" style="margin-bottom:6px">How many times have you used your medication so far?</div>
+        <div class="opts" style="margin-bottom:18px">
+          <button class="opt" onclick="setA(this,'times_used','once')"><div class="opt-body"><strong>Once</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'times_used','2_3')"><div class="opt-body"><strong>2–3 times</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'times_used','more')"><div class="opt-body"><strong>More than 3 times</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+        </div>
+
+        <div class="field-label" style="margin-bottom:6px">How are you taking it?</div>
+        <div class="opts" style="margin-bottom:18px">
+          <button class="opt" onclick="setA(this,'timing','correct')"><div class="opt-body"><strong>30–60 minutes before, without a heavy meal</strong><span>As directed in my visit summary</span></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'timing','with_food')"><div class="opt-body"><strong>With or shortly after a heavy or fatty meal</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'timing','unsure')"><div class="opt-body"><strong>I am not sure of the correct timing</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+        </div>
+
+        <div class="field-label" style="margin-bottom:6px">Have you used alcohol before taking the medication?</div>
+        <div class="opts">
+          <button class="opt" onclick="setA(this,'alcohol','no')"><div class="opt-body"><strong>No</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'alcohol','yes_light')"><div class="opt-body"><strong>Yes — a small amount</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'alcohol','yes_heavy')"><div class="opt-body"><strong>Yes — a significant amount</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+        </div>`;
+    }
+    if (topic === 'med_question') {
+      return `
+        <div class="step-q">What is your question about?</div>
+        <div class="opts">
+          <button class="opt" onclick="autoResolve('ed_timing')"><div class="opt-icon" style="background:#eff6ff">⏱️</div><div class="opt-body"><strong>When is the best time to take it?</strong><span>Timing relative to activity</span></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="autoResolve('ed_alcohol')"><div class="opt-icon" style="background:#fffbeb">🍷</div><div class="opt-body"><strong>Can I drink alcohol while taking this?</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="autoResolve('ed_dose')"><div class="opt-icon" style="background:#f0fdf4">📋</div><div class="opt-body"><strong>Can I take more than one dose?</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'ed_q','other')"><div class="opt-icon" style="background:#f4f5f8">💬</div><div class="opt-body"><strong>Something else</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+        </div>`;
+    }
+  }
+
+  // ── ACNE ─────────────────────────────────────────────────────────────────
+  if (condition === 'acne') {
+    if (topic === 'not_improving') {
+      return `
+        <div class="step-q">Tell us about your skin right now</div>
+        <div class="step-hint">Acne treatment responses vary significantly based on how long you have been using the medication — your answers help your physician give you the most accurate guidance.</div>
+
+        <div class="field-label" style="margin-bottom:6px">How many weeks have you been using your medication?</div>
+        <div class="opts" style="margin-bottom:18px">
+          <button class="opt" onclick="setA(this,'weeks','1_3'); checkAcneAutoResolve()"><div class="opt-body"><strong>1–3 weeks</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'weeks','4_7'); checkAcneAutoResolve()"><div class="opt-body"><strong>4–7 weeks</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'weeks','8_plus'); checkAcneAutoResolve()"><div class="opt-body"><strong>8 weeks or more</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+        </div>
+
+        <div class="field-label" style="margin-bottom:6px">How would you describe your skin compared to when you started?</div>
+        <div class="opts" style="margin-bottom:18px">
+          <button class="opt" onclick="setA(this,'skin_status','worse_first')"><div class="opt-body"><strong>Worse than when I started — more breakouts</strong><span>Skin looked better before I started the medication</span></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'skin_status','no_change')"><div class="opt-body"><strong>About the same — no noticeable improvement</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'skin_status','slightly_better')"><div class="opt-body"><strong>Slightly better but not where I hoped</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+        </div>
+
+        <div class="field-label" style="margin-bottom:6px">Are you experiencing any skin irritation?</div>
+        <div class="opts">
+          <button class="opt" onclick="setA(this,'irritation','dryness_peeling')"><div class="opt-body"><strong>Dryness, peeling, or redness</strong><span>Common with retinoid therapy</span></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'irritation','burning')"><div class="opt-body"><strong>Significant burning or stinging</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+          <button class="opt" onclick="setA(this,'irritation','none')"><div class="opt-body"><strong>No irritation</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+        </div>`;
+    }
+  }
+
+  // ── FALLBACK ──────────────────────────────────────────────────────────────
+  return `
+    <div class="step-q">Please describe your question</div>
+    <div class="step-hint">Your physician will review this message within 24 hours.</div>
+    <span class="field-label">Your message</span>
+    <div class="field-hint">Please include any relevant details about your symptoms, how long they have been occurring, and any changes you have noticed.</div>
+    <textarea id="freetext" rows="5" placeholder="Describe your question or concern here..." oninput="document.getElementById('btn-2').disabled=this.value.trim().length<15"></textarea>`;
+}
+
+// ── ANSWER SELECTION ───────────────────────────────────────────────────────
+function setA(btn, key, val, urgent) {
+  // Deselect siblings in same opts group
+  btn.closest('.opts').querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+  btn.classList.add('selected');
+  answers[key] = val;
+
+  if (urgent) {
+    showUrgency(key, val);
+    return;
+  }
+  checkAllAnswered();
+}
+
+function setAGrid(btn, key, val, urgent) {
+  btn.closest('.opts-grid').querySelectorAll('.opt-grid').forEach(o => o.classList.remove('selected'));
+  btn.classList.add('selected');
+  answers[key] = val;
+  if (urgent) { showUrgency(key, val); return; }
+  checkAllAnswered();
+}
+
+function checkAllAnswered() {
+  // Simple heuristic — if at least one answer per visible opts group
+  const groups = document.querySelectorAll('#s2-content .opts, #s2-content .opts-grid');
+  let allDone = true;
+  groups.forEach(g => {
+    const hasSel = g.querySelector('.selected, .opt-grid.selected');
+    if (!hasSel) allDone = false;
+  });
+  document.getElementById('btn-2').disabled = !allDone;
+}
+
+function checkAcneAutoResolve() {
+  if (answers.weeks === '1_3' || answers.weeks === '4_7') {
+    // Will auto-resolve in step 3
+  }
+  checkAllAnswered();
+}
+
+// ── AUTO RESOLVE ───────────────────────────────────────────────────────────
+const AUTO_RESPONSES = {
+  herpes_suppressive: {
+    title:'Suppressive therapy question — automatic response',
+    msg:`Hi,\n\nIf you are experiencing frequent outbreaks or would like to reduce the risk of transmission to a partner, daily suppressive therapy is an option worth discussing.\n\nTo be evaluated for suppressive therapy, please start a new visit through your Ecura Health portal and select "Genital Herpes Prevention." Your physician will review your outbreak history and determine whether daily suppressive therapy is appropriate for you.\n\nThank you for choosing Ecura Health.`,
+    note:'This response was generated automatically. No physician review required.'
+  },
+  herpes_longterm: {
+    title:'Long-term safety question — automatic response',
+    msg:`Hi,\n\nValacyclovir has been used safely for many years, including as long-term daily suppressive therapy, and has a well-established safety profile. It is generally very well tolerated. The most commonly reported side effects are mild and include headache and nausea.\n\nIf you have specific concerns about a health condition that might interact with long-term antiviral use, please mention this in a new message and your physician can review your individual situation.\n\nThank you for choosing Ecura Health.`,
+    note:'Automatically resolved from visit record.'
+  },
+  bc_timing: {
+    title:'Pill timing question — automatic response',
+    msg:`Hi,\n\nFor best results and cycle consistency, take your pill at the same time every day. Most patients find it easiest to tie pill-taking to a daily habit such as brushing their teeth in the morning or at bedtime.\n\nThe specific time of day matters less than consistency — taking your pill within the same 1–2 hour window daily provides optimal effectiveness.\n\nIf you miss a pill or take it significantly late, please message us again and select "I missed one or more pills" for specific guidance.\n\nThank you for choosing Ecura Health.`,
+    note:'Automatically resolved.'
+  },
+  bc_interaction: {
+    title:'Drug interaction question — automatic response',
+    msg:`Hi,\n\nFor questions about whether a specific medication interacts with your birth control, your pharmacist is the most accurate and quickest resource. They have access to your complete medication profile and can advise you immediately.\n\nCertain antibiotics, anticonvulsants, and antifungals are known to reduce birth control effectiveness. If you have been prescribed any of these, please use a backup method such as condoms for the remainder of your pack.\n\nThank you for choosing Ecura Health.`,
+    note:'Automatically resolved. Directed to pharmacist.'
+  },
+  ed_timing: {
+    title:'Timing question — automatic response',
+    msg:`Hi,\n\nSildenafil works best when taken 30–60 minutes before sexual activity on an empty stomach or after a light meal. A heavy or fatty meal can delay absorption and reduce effectiveness significantly.\n\nThe medication remains active for approximately 4 hours. Do not take more than one dose in a 24-hour period.\n\nAvoid grapefruit juice on days you take sildenafil, as it can increase the medication's concentration in your bloodstream and intensify side effects.\n\nThank you for choosing Ecura Health.`,
+    note:'Automatically resolved from prescribing instructions.'
+  },
+  ed_alcohol: {
+    title:'Alcohol question — automatic response',
+    msg:`Hi,\n\nModerate alcohol consumption — generally defined as one to two standard drinks — is unlikely to cause a significant problem when combined with sildenafil. However, both alcohol and sildenafil can lower blood pressure, and combining them in larger amounts can cause dizziness, lightheadedness, or fainting.\n\nFor the best result and the safest experience, it is advisable to avoid heavy alcohol use on days you take this medication.\n\nThank you for choosing Ecura Health.`,
+    note:'Automatically resolved.'
+  },
+  ed_dose: {
+    title:'Dosing question — automatic response',
+    msg:`Hi,\n\nPlease take only the prescribed dose of sildenafil — one 50mg tablet as needed, and no more than once in any 24-hour period. Taking a higher dose does not improve effectiveness and significantly increases the risk of side effects including severe headache, flushing, vision changes, and low blood pressure.\n\nIf your current dose is not providing the effect you expected, please start a new visit through your portal so your physician can evaluate whether a dose adjustment is appropriate.\n\nThank you for choosing Ecura Health.`,
+    note:'Automatically resolved.'
+  },
+};
+
+function autoResolve(key) {
+  const resp = AUTO_RESPONSES[key];
+  if (!resp) return;
+  hideAll();
+  document.getElementById('autoPanelTitle').textContent = resp.title;
+  document.getElementById('autoMsg').textContent = resp.msg;
+  document.getElementById('autoNote').textContent = resp.note;
+  document.getElementById('autoPanel').classList.add('show');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ── URGENCY ────────────────────────────────────────────────────────────────
+const URGENCY_MSGS = {
+  rash_location_eye_ear: 'A shingles rash near the eye or ear requires same-day in-person evaluation. This can affect your vision or hearing and needs to be assessed by a physician today. Please go to an urgent care clinic, emergency room, or ophthalmologist immediately.',
+  new_sx_vision: 'Vision changes or eye pain during a shingles outbreak require emergency evaluation. Please go to an emergency room or ophthalmologist today — do not wait.',
+};
+
+function showUrgency(key, val) {
+  const msgKey = key + '_' + val;
+  const msg = URGENCY_MSGS[msgKey] || 'This symptom requires prompt in-person evaluation. Please seek care today.';
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById('progressWrap').style.display = 'none';
+  document.getElementById('urgencyBar').classList.add('show');
+  document.getElementById('urgencyTitle').textContent = 'Seek in-person care today';
+  document.getElementById('urgencyBody').textContent = msg;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function hideUrgency() {
+  document.getElementById('urgencyBar').classList.remove('show');
+  document.getElementById('progressWrap').style.display = '';
+  goStep(2);
+  // Deselect the urgent option
+  document.querySelectorAll('.opt-grid.selected,.opt.selected').forEach(o => o.classList.remove('selected'));
+  delete answers.rash_location;
+  delete answers.new_sx;
+  document.getElementById('btn-2').disabled = true;
+}
+
+// ── STEP 3 ─────────────────────────────────────────────────────────────────
+function goStep3() {
+  // Check for auto-resolve cases
+  if (condition === 'acne' && topic === 'not_improving') {
+    const weeks = answers.weeks;
+    if (weeks === '1_3') {
+      autoResolveAcne('purge');
+      return;
+    }
+    if (weeks === '4_7' && answers.skin_status === 'worse_first') {
+      autoResolveAcne('purge');
+      return;
+    }
+  }
+  if (condition === 'bc' && answers.bc_issue === 'missed_pills') {
+    buildMissedPillStep3();
+    return;
+  }
+  if (condition === 'bc' && answers.bc_issue === 'breakthrough_bleeding') {
+    buildBleedingStep3();
+    return;
+  }
+  if (condition === 'bc' && answers.bc_issue === 'nausea') {
+    autoResolveBCNausea();
+    return;
+  }
+  if (condition === 'ed' && answers.timing === 'with_food') {
+    autoResolve('ed_timing');
+    return;
+  }
+
+  // Build review screen
+  buildReviewStep3();
+}
+
+function autoResolveAcne(type) {
+  hideAll();
+  const msg = type === 'purge'
+    ? `Hi,\n\nWhat you are experiencing is a normal and expected part of retinoid therapy. During the first 4–8 weeks of treatment, existing congestion in your pores comes to the surface before the skin clears — this is commonly referred to as a purging phase and is a sign that the medication is working.\n\nPlease continue using your tretinoin as directed. Significant improvement typically becomes visible at 6–8 weeks, with full results at 12 weeks. Use a gentle non-comedogenic moisturizer daily and apply broad-spectrum SPF 30 or higher every morning, as retinoids increase sun sensitivity.\n\nIf your skin is not showing meaningful improvement by week 10–12, please start a new visit through your portal.\n\nThank you for choosing Ecura Health.`
+    : `Auto response`;
+  document.getElementById('autoPanelTitle').textContent = 'Acne treatment timeline — automatic response';
+  document.getElementById('autoMsg').textContent = msg;
+  document.getElementById('autoNote').textContent = 'Automatically resolved based on treatment timeline. No physician review required.';
+  document.getElementById('autoPanel').classList.add('show');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function autoResolveBCNausea() {
+  hideAll();
+  document.getElementById('autoPanelTitle').textContent = 'Birth control nausea — automatic response';
+  document.getElementById('autoMsg').textContent = `Hi,\n\nNausea is a common side effect when first starting a combined oral contraceptive, and typically improves significantly within the first 2–3 months as your body adjusts to the hormones.\n\nTaking your pill at bedtime rather than in the morning often reduces nausea. If you take it in the morning, try taking it with food.\n\nIf your nausea is severe or persisting beyond 3 months, please message us again and your physician will review your situation.\n\nThank you for choosing Ecura Health.`;
+  document.getElementById('autoNote').textContent = 'Automatically resolved. No physician review required.';
+  document.getElementById('autoPanel').classList.add('show');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function buildMissedPillStep3() {
+  const s3 = document.getElementById('s3-content');
+  s3.innerHTML = `
+    <div class="step-q">How many pills did you miss?</div>
+    <div class="step-hint">Select the option that applies so we can give you the correct guidance.</div>
+    <div class="opts">
+      <button class="opt" onclick="missedPillResolve('one')"><div class="opt-body"><strong>I missed 1 pill</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+      <button class="opt" onclick="missedPillResolve('two')"><div class="opt-body"><strong>I missed 2 pills in a row</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+      <button class="opt" onclick="missedPillResolve('three')"><div class="opt-body"><strong>I missed 3 or more pills</strong></div><div class="opt-radio"><div class="radio-dot"></div></div></button>
+    </div>
+    <div class="btn-row"><button class="btn-back" onclick="goStep(2)">← Back</button></div>`;
+  document.getElementById('s3-hint').textContent = '';
+  setProgress(3, 100, 'Review and send');
+  goStep(3);
+}
+
+function missedPillResolve(count) {
+  hideAll();
+  const msgs = {
+    one:`Hi,\n\nIf you missed 1 pill: take it as soon as you remember, even if that means taking two pills in one day. Then continue the rest of your pack as normal. No backup method is needed if this was the only missed pill.\n\nThank you for choosing Ecura Health.`,
+    two:`Hi,\n\nIf you missed 2 pills in a row: take 2 pills on the day you remember and 2 pills the following day, then continue your pack as normal. Use a backup method such as condoms for the next 7 days.\n\nThank you for choosing Ecura Health.`,
+    three:`Hi,\n\nIf you missed 3 or more pills, please discard the rest of your current pack and start a new pack immediately. Use a backup method for at least 7 days. If you had unprotected intercourse during this time, emergency contraception may be an option — please contact your pharmacist or a healthcare provider today.\n\nThank you for choosing Ecura Health.`
+  };
+  document.getElementById('autoPanelTitle').textContent = 'Missed pill guidance — automatic response';
+  document.getElementById('autoMsg').textContent = msgs[count];
+  document.getElementById('autoNote').textContent = 'Automatically resolved based on standard missed pill protocol. No physician review required.';
+  document.getElementById('autoPanel').classList.add('show');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function buildBleedingStep3() {
+  const s3 = document.getElementById('s3-content');
+  s3.innerHTML = `
+    <div class="step-q">How many months have you been on this pill?</div>
+    <div class="step-hint">This helps determine whether your bleeding is a normal adjustment response or something to evaluate further.</div>
+    <div class="opts">
+      <button class="opt" onclick="bleedingResolve('early')"><div class="opt-body"><strong>Less than 3 months</strong><span>Still in the adjustment period</span></div><div class="opt-radio"><div class="radio-dot"></div></button>
+      <button class="opt" onclick="bleedingResolve('established')"><div class="opt-body"><strong>3 months or more</strong><span>I have been stable on this pill for a while</span></div><div class="opt-radio"><div class="radio-dot"></div></button>
+    </div>
+    <div class="btn-row"><button class="btn-back" onclick="goStep(2)">← Back</button></div>`;
+  document.getElementById('s3-hint').textContent = '';
+  setProgress(3, 100, 'Review and send');
+  goStep(3);
+}
+
+function bleedingResolve(timing) {
+  if (timing === 'early') {
+    hideAll();
+    document.getElementById('autoPanelTitle').textContent = 'Breakthrough bleeding — automatic response';
+    document.getElementById('autoMsg').textContent = `Hi,\n\nBreakthrough bleeding and spotting during the first 1–3 months of a new oral contraceptive is very common and expected. Your body is adjusting to the hormones and the uterine lining is reestablishing a regular cycle. This type of bleeding is not dangerous and does not mean the pill is failing.\n\nContinue taking your pill consistently at the same time each day. The spotting typically resolves on its own by the end of your third pack.\n\nIf bleeding is heavy, lasts more than 7 days, or is accompanied by significant pain, please message us again.\n\nThank you for choosing Ecura Health.`;
+    document.getElementById('autoNote').textContent = 'Automatically resolved — early adjustment bleeding. No physician review required.';
+    document.getElementById('autoPanel').classList.add('show');
+  } else {
+    // Needs physician review
+    buildReviewStep3('Unexpected breakthrough bleeding after 3+ months of stable use requires physician review.');
+    goStep(3);
+  }
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function buildReviewStep3(hint) {
+  const s3 = document.getElementById('s3-content');
+  const visit = VISITS[condition];
+  const answerRows = Object.entries(answers).map(([k,v]) =>
+    `<div class="summary-row"><span class="key">${k.replace(/_/g,' ')}</span><span class="val">${v.replace(/_/g,' ')}</span></div>`
+  ).join('');
+
+  s3.innerHTML = `
+    <div class="summary-card">
+      <div class="summary-row"><span class="key">Condition</span><span class="val">${visit.name}</span></div>
+      <div class="summary-row"><span class="key">Medication</span><span class="val">${visit.rx}</span></div>
+      <div class="summary-row"><span class="key">Topic</span><span class="val">${topic ? topic.replace(/_/g,' ') : 'General'}</span></div>
+      ${answerRows}
+    </div>
+    <span class="field-label">Add any additional detail (optional)</span>
+    <div class="field-hint">Your physician will have all of the above information. You can add anything else you think is relevant here.</div>
+    <textarea rows="3" placeholder="Any other details your physician should know..."></textarea>`;
+
+  document.getElementById('s3-hint').textContent = hint || 'Your physician has been notified and will review your message. Expected response: within 24 hours.';
+  setProgress(3, 100, 'Review and send');
+  goStep(3);
+}
+
+// ── SUBMIT ─────────────────────────────────────────────────────────────────
+function submitMessage() {
+  hideAll();
+  document.getElementById('submitted').classList.add('show');
+  const ref = 'MSG-' + Date.now().toString().slice(-8);
+  document.getElementById('subRef').textContent = 'Message reference: ' + ref + ' · ' + new Date().toLocaleDateString('en-US', {month:'long',day:'numeric',year:'numeric'});
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function hideAll() {
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById('progressWrap').style.display = 'none';
+  document.getElementById('urgencyBar').classList.remove('show');
+}
+</script>
+</body>
+</html>

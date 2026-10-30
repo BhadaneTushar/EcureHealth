@@ -16,6 +16,8 @@
 - [ ] SRS follows IEEE 830 standard structure
 - [ ] Introduction section complete (purpose, scope, definitions, references)
 - [ ] Overall Description complete (product perspective, user classes, constraints)
+- [ ] Project sections included (document header, source documents table, portals & user roles, third-party integrations, revision history — instructions 3.11)
+- [ ] Module workflow block present for every module (workflow steps, key discussion points with source refs, business rules, validations, UI, edge cases, open items)
 
 ### SRS Content — Requirements
 - [ ] Functional Requirements use FR-MODULE-NNN format

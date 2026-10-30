@@ -1,0 +1,1 @@
+- [MOM chain scan patterns](feedback_mom-chain-patterns.md) — owner drift, weak Done evidence, Decisions vs FCT status mismatch in Ecura Date MOMs

@@ -10,12 +10,54 @@
 - [Name] ([Role])
 
 **Meeting Type:** [Workflow Clarification / Functional Deep Dive / Discovery / Sprint Planning / etc.]
+**Sources:** [Transcript file(s) used] — transcript coverage [lines read]/[total lines]
+**Google Doc:** [URL — filled after publishing] (Drive folder: [folder URL/ID or My Drive])
+**Version:** [1.0]
 
 ---
 
 ## Executive Summary
 
 [3-5 sentence overview of the session. What was the primary focus? What key outcomes were achieved? What decisions were finalized?]
+
+---
+
+## Agenda
+
+<!-- Planned items only, taken from the meeting invite / agenda document / pasted agenda, or as stated by the host at the start
+     of the meeting. Never build the agenda from the topics discussed. No agenda found → keep the "No agenda recorded" line only.
+     Covered: Covered / Partially covered / Not covered — carried forward. -->
+
+**Agenda source:** [Meeting invite / agenda document <file> / stated by host [HH:MM:SS] / No agenda recorded]
+
+| # | Agenda Item (Planned) | Covered | Discussion Ref |
+|---|-----------------------|---------|----------------|
+| 1 | [Planned item] | Covered | Discussion #1 [HH:MM:SS] |
+| 2 | [Planned item] | Not covered — carried forward | — |
+
+**Topics discussed outside the agenda:** [Topic → Discussion #N, or "None"]
+
+---
+
+## Review of Previous Minutes
+
+<!-- Previous MOM = the latest earlier Date MOM of this meeting series (date-mom / Existing-MoM / Google Docs).
+     Approval and every status update need transcript evidence. An item not discussed is "Not discussed — status unknown",
+     never Done. Items not Done / Dropped are carried forward into this MOM's Action Items. -->
+
+**Previous MOM:** [MOM-YYYY-MM-DD-session-topic / Google Doc link] ([YYYY-MM-DD]) — or "None found in <sources searched>"
+**Approval:** [Approved [HH:MM:SS] / Approved with corrections [HH:MM:SS] / Not discussed in this meeting]
+**Corrections to previous minutes:** [Correction — "quote" [HH:MM:SS], or "None"]
+
+### Previous Action Items Status
+
+| # | From MOM (Date) | Action Item | Owner | Original Deadline | Status | Evidence |
+|---|-----------------|-------------|-------|-------------------|--------|----------|
+| 1 | [YYYY-MM-DD] #[n] | [Action description] | [Owner] | [Date] | Done | [HH:MM:SS] "[short quote]" |
+| 2 | [YYYY-MM-DD] #[n] | [Action description] | [Owner] | [Date] | In progress — carried forward | [HH:MM:SS] "[short quote]" |
+| 3 | [YYYY-MM-DD] #[n] | [Action description] | [Owner] | [Date] | Not discussed — status unknown, carried forward | — |
+
+<!-- Status: Done / In progress / Not started / Blocked / Dropped / Not discussed — status unknown. -->
 
 ---
 
@@ -31,7 +73,7 @@
   - Sub-detail
 
 **Decision:**
-- [ ] [Decision statement]
+- ✅ [Decision statement] [HH:MM:SS]
 
 ---
 
@@ -44,7 +86,7 @@
 - Point 2
 
 **Decision:**
-- [ ] [Decision statement]
+- ✅ [Decision statement] [HH:MM:SS]
 
 ---
 
@@ -52,23 +94,39 @@
 
 ---
 
+## Feature Change Tracking
+
+<!-- One row per feature discussed. Classification: Unchanged / Clarified / New / Modified / Superseded.
+     Modified / Superseded need transcript evidence (timestamp + short quote).
+     Status: "Proposed — pending client confirmation / impact assessment" unless the transcript records confirmation. -->
+
+| # | Feature | Classification | Earlier Agreement (Date) | Latest Client Requirement (Date @ Timestamp) | What Changed | Status | Linked Action / CR |
+|---|---------|----------------|--------------------------|----------------------------------------------|--------------|--------|--------------------|
+| 1 | [Feature] | Modified | [Earlier agreed behavior] ([YYYY-MM-DD]) | [New request — "quote"] ([YYYY-MM-DD] @ [HH:MM:SS]) | [Previous vs requested behavior] | Proposed — pending client confirmation / impact assessment | [Action # / CR] |
+| 2 | [Feature] | Clarified | [Earlier agreed behavior] ([YYYY-MM-DD]) | [Added detail] ([YYYY-MM-DD] @ [HH:MM:SS]) | No change — clarification | — | — |
+
+**History searched:** [feature-mom / date-mom / Existing-MoM / Google Docs — note any source that could not be searched]
+
+---
+
 ## Key Decisions Recap
 
-| # | Decision | Status |
-|---|----------|--------|
-| 1 | [Decision description] | Confirmed |
-| 2 | [Decision description] | Confirmed |
-| 3 | [Decision description] | Pending Review |
+| # | Timestamp | Decision | Status |
+|---|-----------|----------|--------|
+| 1 | [HH:MM:SS] | ✅ [Decision description] | Confirmed |
+| 2 | [HH:MM:SS] | ✅ [Decision description] | Confirmed |
+| 3 | [HH:MM:SS] | [Decision description] | Pending Review |
 
 ---
 
 ## Action Items
 
-| # | Action Item | Owner | Deadline | Status |
-|---|-------------|-------|----------|--------|
-| 1 | [Action description] | [Owner] | [Date] | Open |
-| 2 | [Action description] | [Owner] | [Date] | Open |
-| 3 | [Action description] | [Owner] | [Date] | Open |
+| # | Timestamp | Action Item | Owner | Deadline | Status |
+|---|-----------|-------------|-------|----------|--------|
+| 1 | [HH:MM:SS] | [Action description] | [Owner] | [Date] | Open |
+| 2 | [HH:MM:SS] | [Action description] | [Owner] | [Date] | Open |
+| 3 | [HH:MM:SS] | [Action description] | [Owner] | [Date] | Open |
+| 4 | — | [Carried-forward action] | [Owner] | [Original date] | Carried forward ([YYYY-MM-DD] #[n]) |
 
 ---
 
@@ -173,11 +231,13 @@
 
 ---
 
-## Changes & Contradictions Log
+## Change Request History
 
-| # | Topic | Original (Date) | Changed To (Date) | Reason |
-|---|-------|-----------------|-------------------|--------|
-| 1 | [What changed] | [Original decision + date] | [New decision + date] | [Why] |
+<!-- Append one row per meeting where this feature was Clarified / New / Modified / Superseded. Never delete earlier rows. -->
+
+| # | Meeting Date @ Timestamp | Classification | Previous Behavior (Agreed On) | Requested Behavior | Evidence | Status | Linked Action / CR | MOM Link |
+|---|--------------------------|----------------|-------------------------------|--------------------|----------|--------|--------------------|----------|
+| 1 | [YYYY-MM-DD @ HH:MM:SS] | Modified | [Earlier behavior] ([YYYY-MM-DD]) | [New behavior] | "[Transcript quote]" | Proposed — pending client confirmation / impact assessment | [Action / CR] | [Date MOM Google Doc URL] |
 
 ---
 

@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ecura Health — Physician Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=DM+Mono:wght@400;500&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0d1117;--ink2:#1c2433;--ink3:#2d3748;--surf:#f4f6fa;--card:#fff;--bdr:#e2e8f2;--bdr2:#c8d3e8;--sl:#3b5998;--sll:#ebeffa;--slm:#8fa3d0;--sld:#2a4080;--gn:#16a34a;--gnl:#f0fdf4;--gnb:#86efac;--am:#d97706;--aml:#fffbeb;--amb:#fcd34d;--rd:#dc2626;--rdl:#fef2f2;--rdb:#fca5a5;--pu:#7c3aed;--pul:#f5f3ff;--pub:#c4b5fd;--mu:#64748b;--mu2:#94a3b8}
+html{font-size:14px}body{font-family:'Sora',sans-serif;background:var(--surf);color:var(--ink);height:100vh;display:flex;flex-direction:column;overflow:hidden;line-height:1.5}
+.topbar{height:50px;background:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 18px;flex-shrink:0;border-bottom:1px solid var(--ink3)}
+.tbl{font-family:'Fraunces',serif;font-size:16px;color:#fff;font-weight:400}.tbl em{color:var(--slm);font-style:italic}.tbl span{font-family:'Sora',sans-serif;font-size:10px;color:#ffffff35;font-weight:300;margin-left:8px}
+.tbr{display:flex;align-items:center;gap:12px}.tbname{font-size:11px;color:#ffffff45}.tbav{width:28px;height:28px;border-radius:50%;background:var(--sl);display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;font-family:'DM Mono',monospace;cursor:pointer}
+.app{display:flex;flex:1;overflow:hidden}
+.sb{width:190px;background:var(--ink2);display:flex;flex-direction:column;flex-shrink:0;border-right:1px solid var(--ink3)}
+.sbs{padding:16px 10px 4px;font-size:9px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#ffffff25}
+.sbi{display:flex;align-items:center;gap:8px;padding:8px 12px;margin:1px 5px;border-radius:6px;cursor:pointer;font-size:11px;color:#ffffff60;transition:all .14s}
+.sbi:hover{background:#ffffff0a;color:#fff}.sbi.on{background:var(--sl);color:#fff;font-weight:500}
+.sbi svg{width:13px;height:13px;flex-shrink:0;opacity:.7}.sbi.on svg{opacity:1}
+.sbb{margin-left:auto;font-size:9px;font-weight:700;padding:1px 5px;border-radius:20px;min-width:16px;text-align:center;font-family:'DM Mono',monospace}.sbb.r{background:#ef4444;color:#fff}.sbb.a{background:var(--am);color:#fff}
+.sbdiv{height:1px;background:#ffffff0a;margin:6px 12px}.sbbot{margin-top:auto;padding:8px 5px}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.scr{display:none;flex:1;flex-direction:column;overflow:hidden}.scr.on{display:flex}
+.sh{background:var(--card);border-bottom:1px solid var(--bdr);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.sh h2{font-family:'Fraunces',serif;font-size:19px;font-weight:400;color:var(--ink);letter-spacing:-.3px}.sh p{font-size:10px;color:var(--mu);margin-top:1px}
+.shr{display:flex;gap:7px}
+.stats{display:flex;gap:1px;background:var(--bdr);border-bottom:1px solid var(--bdr);flex-shrink:0}
+.st{flex:1;background:var(--card);padding:11px 14px}.stv{font-family:'Fraunces',serif;font-size:22px;font-weight:400;line-height:1;margin-bottom:2px}.stl{font-size:9px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em}
+.stv.g{color:var(--gn)}.stv.r{color:var(--rd)}.stv.a{color:var(--am)}.stv.s{color:var(--sl)}
+.btn{padding:6px 12px;font-size:11px;font-weight:500;border-radius:7px;cursor:pointer;font-family:'Sora',sans-serif;transition:all .14s;border:1px solid transparent;display:inline-flex;align-items:center;gap:4px}
+.bp{background:var(--sl);color:#fff;border-color:var(--sl)}.bp:hover{background:var(--sld)}
+.bg{background:transparent;color:var(--mu);border-color:var(--bdr)}.bg:hover{border-color:var(--bdr2);color:var(--ink)}
+.bgrn{background:var(--gn);color:#fff}.bgrn:hover{background:#15803d}
+.bred{background:var(--rd);color:#fff}.bred:hover{background:#b91c1c}
+.bsm{padding:4px 9px;font-size:10px;border-radius:5px}
+.qbody{display:flex;flex:1;overflow:hidden}
+.qlist{width:340px;border-right:1px solid var(--bdr);display:flex;flex-direction:column;background:var(--card);flex-shrink:0}
+.qfilt{padding:9px 13px;border-bottom:1px solid var(--bdr);display:flex;gap:4px;flex-wrap:wrap}
+.chip{padding:3px 9px;font-size:10px;border:1px solid var(--bdr);border-radius:20px;background:transparent;color:var(--mu);cursor:pointer;font-family:'Sora',sans-serif;transition:all .14s}
+.chip:hover{border-color:var(--bdr2);color:var(--ink)}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.qitems{overflow-y:auto;flex:1}
+.qi{padding:12px 14px;border-bottom:1px solid var(--bdr);cursor:pointer;transition:background .1s;position:relative}
+.qi:hover{background:#f8f9fc}.qi.sel{background:var(--sll);border-left:3px solid var(--sl)}
+.qi.urg{border-left:3px solid var(--rd)}.qi.urg:not(.sel){background:#fff8f8}
+.qitop{display:flex;justify-content:space-between;margin-bottom:3px;gap:6px}
+.qiname{font-size:12px;font-weight:600;color:var(--ink)}.qitime{font-size:10px;color:var(--mu2);font-family:'DM Mono',monospace;white-space:nowrap}
+.qibadge{display:inline-block;font-size:9px;font-weight:700;padding:2px 6px;border-radius:20px;margin-bottom:2px;letter-spacing:.03em}
+.bu{background:#eff6ff;color:#1d4ed8}.ba{background:#fef3c7;color:#92400e}.bh{background:var(--pul);color:var(--pu)}.bs{background:var(--rdl);color:var(--rd)}.be{background:var(--gnl);color:var(--gn)}.bbc{background:#fdf4ff;color:#7e22ce}.bbv{background:#fff7ed;color:#c2410c}.bhl{background:#f1f5f9;color:#475569}
+.qisub{font-size:10px;color:var(--mu);margin-bottom:2px}.qiprev{font-size:10px;color:var(--mu2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qiflags{display:flex;gap:3px;margin-top:4px}.qf{font-size:8px;font-weight:700;padding:1px 5px;border-radius:3px}
+.qfn{background:#eff6ff;color:#1d4ed8}.qfp{background:#fef3c7;color:#92400e}.qfu{background:var(--rdl);color:var(--rd)}.qfr{background:var(--gnl);color:var(--gn)}
+.ndot{width:7px;height:7px;border-radius:50%;background:var(--sl);position:absolute;right:12px;top:16px}
+.vd{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.vdtabs{background:var(--card);border-bottom:1px solid var(--bdr);display:flex;padding:0 16px;flex-shrink:0}
+.vdtab{padding:10px 13px;font-size:11px;font-weight:500;color:var(--mu);cursor:pointer;border-bottom:2px solid transparent;transition:all .14s;background:none;border-top:none;border-left:none;border-right:none;white-space:nowrap;font-family:'Sora',sans-serif}
+.vdtab:hover{color:var(--ink)}.vdtab.on{color:var(--sl);border-bottom-color:var(--sl);font-weight:600}
+.vdbody{flex:1;overflow-y:auto;padding:16px 20px}
+.pthdr{background:var(--card);border:1px solid var(--bdr);border-radius:11px;padding:14px 16px;margin-bottom:12px;display:flex;gap:12px;align-items:flex-start}
+.ptav{width:46px;height:46px;border-radius:9px;background:var(--sll);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:17px;color:var(--sl);flex-shrink:0}
+.ptname{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:1px}.ptmeta{font-size:10px;color:var(--mu);margin-bottom:6px}
+.pttags{display:flex;gap:4px;flex-wrap:wrap}
+.tag{font-size:9px;font-weight:700;padding:2px 7px;border-radius:4px;letter-spacing:.03em;display:inline-block}
+.tg{background:var(--gnl);color:var(--gn)}.tr{background:var(--rdl);color:var(--rd)}.ta{background:var(--aml);color:var(--am)}.ts{background:var(--sll);color:var(--sl)}.tb{background:#eff6ff;color:#1d4ed8}
+.sec{background:var(--card);border:1px solid var(--bdr);border-radius:10px;margin-bottom:11px;overflow:hidden}
+.sech{padding:9px 15px;border-bottom:1px solid var(--bdr);background:var(--surf);display:flex;align-items:center}
+.sech h3{font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.1em}
+.secb{padding:13px 15px}
+.qa{display:flex;gap:12px;padding:6px 0;border-bottom:1px solid var(--bdr);align-items:flex-start}
+.qa:last-child{border-bottom:none;padding-bottom:0}
+.qq{font-size:10px;color:var(--mu);width:200px;flex-shrink:0;padding-top:1px;line-height:1.5}
+.qaa{font-size:11px;color:var(--ink);flex:1;line-height:1.5}
+.pill{display:inline-block;font-size:8px;font-weight:700;padding:1px 5px;border-radius:3px;margin-left:4px;vertical-align:middle}
+/* ═══════════════════════════════════════════
+   PHYSICIAN ACKNOWLEDGMENT CHECKLIST
+   All 8 must be checked to unlock buttons
+═══════════════════════════════════════════ */
+.ack-panel{background:linear-gradient(135deg,#1a2e4a,#0d1f35);border-radius:12px;padding:18px 20px;margin-bottom:12px;border:1px solid #2a4a6b}
+.ack-title{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7fa8d0;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.ack-title svg{stroke:#7fa8d0;width:13px;height:13px}
+.ack-sub{font-size:11px;color:#8fb8d8;font-weight:300;margin-bottom:14px;line-height:1.6}
+.ack-single{display:flex;align-items:flex-start;gap:11px;padding:12px 15px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.12);border-radius:9px;cursor:pointer;transition:all .18s;user-select:none;margin-bottom:10px}
+.ack-single:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.2)}
+.ack-single.ck{background:rgba(22,163,74,.16);border-color:rgba(22,163,74,.45)}
+.ack-box{width:20px;height:20px;border-radius:6px;border:2px solid rgba(255,255,255,.3);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .18s}
+.ack-single.ck .ack-box{border-color:#22c55e;background:#22c55e}
+.ack-chk{display:none;stroke:white;width:12px;height:12px;stroke-width:2.5}
+.ack-single.ck .ack-chk{display:block}
+.ack-single-text{font-size:12px;color:rgba(255,255,255,.82);line-height:1.6;font-weight:300}
+.ack-single.ck .ack-single-text{color:rgba(255,255,255,.55)}
+.ack-warn{display:none;background:rgba(217,119,6,.2);border:1px solid rgba(217,119,6,.4);border-radius:7px;padding:8px 12px;font-size:11px;color:#fbbf24;margin-top:8px;line-height:1.5}
+.ack-warn.show{display:block}
+/* DECISION PANEL */
+.dp{background:var(--card);border-top:2px solid var(--bdr);padding:12px 20px;flex-shrink:0}
+.dp-label{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin-bottom:8px}
+.dp-acts{display:flex;gap:7px;flex-wrap:wrap}
+.dpa{padding:9px 14px;font-size:11px;font-weight:600;border-radius:8px;cursor:pointer;font-family:'Sora',sans-serif;border:2px solid transparent;transition:all .17s;display:flex;align-items:center;gap:5px}
+.dpa:disabled{opacity:.28;cursor:not-allowed}
+.dpa-ap{background:var(--gn);color:#fff;border-color:var(--gn)}.dpa-ap:not(:disabled):hover{background:#15803d;transform:translateY(-1px)}
+.dpa-rj{background:var(--rdl);color:var(--rd);border-color:var(--rdb)}.dpa-rj:not(:disabled):hover{background:var(--rd);color:#fff}
+.dpa-cl{background:var(--sll);color:var(--sl);border-color:var(--slm)}.dpa-cl:not(:disabled):hover{background:var(--sl);color:#fff}
+.dpa-rf{background:var(--surf);color:var(--mu);border-color:var(--bdr)}.dpa-rf:not(:disabled):hover{border-color:var(--bdr2);color:var(--ink)}
+.dpa-es{background:var(--pul);color:var(--pu);border-color:var(--pub)}.dpa-es:not(:disabled):hover{background:var(--pu);color:#fff}
+.subp{display:none;margin-top:11px;border-radius:10px;overflow:hidden;border:1px solid var(--bdr);animation:su .2s ease}
+.subp.show{display:block}
+@keyframes su{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.ph{padding:10px 15px;display:flex;align-items:center;gap:7px}
+.ph span{font-size:11px;font-weight:600;color:#fff}
+.rxrow{display:flex;gap:7px;margin-bottom:8px;flex-wrap:wrap;align-items:flex-end}
+.rxf{display:flex;flex-direction:column;gap:3px;flex:1;min-width:90px}
+.rxf label{font-size:9px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}
+.rxf input{padding:6px 8px;border:1.5px solid var(--gnb);border-radius:6px;font-size:11px;font-family:'Sora',sans-serif;color:var(--ink);background:var(--card);outline:none}
+.rr-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:10px}
+.rr{padding:6px 10px;font-size:10px;font-weight:500;border:1.5px solid var(--rdb);border-radius:6px;background:var(--card);color:var(--ink3);cursor:pointer;font-family:'Sora',sans-serif;text-align:left;transition:all .14s}
+.rr:hover{border-color:var(--rd);color:var(--rd)}.rr.on{border-color:var(--rd);background:var(--rd);color:#fff}
+.ep-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:10px}
+.ep-r{padding:6px 10px;font-size:10px;border:1.5px solid var(--pub);border-radius:6px;background:var(--card);color:var(--ink3);cursor:pointer;font-family:'Sora',sans-serif;transition:all .14s;text-align:left}
+.ep-r:hover{border-color:var(--pu);color:var(--pu)}.ep-r.on{border-color:var(--pu);background:var(--pu);color:#fff}
+.sms-prev{background:var(--ink);border-radius:10px;padding:12px 14px;margin-top:11px}
+.sms-lbl{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7fa8d0;margin-bottom:9px;display:flex;align-items:center;gap:5px}
+.sms-lbl svg{stroke:#7fa8d0;width:11px;height:11px}
+.sms-phone{background:var(--ink2);border-radius:13px;padding:13px;max-width:290px;margin:0 auto;border:1px solid var(--ink3)}
+.sms-hdr{display:flex;align-items:center;gap:7px;margin-bottom:9px;padding-bottom:8px;border-bottom:1px solid var(--ink3)}
+.sms-av{width:24px;height:24px;border-radius:50%;background:var(--sl);display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:700;flex-shrink:0}
+.sms-from{font-size:10px;font-weight:600;color:#fff}.sms-num{font-size:9px;color:#ffffff45;font-family:'DM Mono',monospace}
+.sms-bub{background:var(--sl);border-radius:11px 11px 3px 11px;padding:9px 11px;font-size:11px;color:#fff;line-height:1.65;margin-bottom:5px;white-space:pre-wrap}
+.sms-time{font-size:9px;color:#ffffff35;text-align:right;font-family:'DM Mono',monospace}
+.sms-stop{font-size:9px;color:#ffffff22;text-align:center;margin-top:5px;font-style:italic}
+.sms-note{font-size:10px;color:#7fa8d0;text-align:center;margin-top:8px;line-height:1.5}
+.pfooter{display:flex;justify-content:flex-end;gap:7px;margin-top:10px}
+.cov{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(13,17,23,.85);backdrop-filter:blur(4px);z-index:500;display:none;align-items:center;justify-content:center}
+.cov.show{display:flex;animation:fi .25s ease}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.cc{background:var(--card);border-radius:18px;width:500px;max-width:92vw;max-height:88vh;overflow-y:auto;box-shadow:0 32px 80px rgba(0,0,0,.5)}
+.cc-hdr{padding:18px 22px;display:flex;align-items:flex-start;gap:14px;border-bottom:1px solid var(--bdr)}
+.cc-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cc-icon.g{background:var(--gnl)}.cc-icon.r{background:var(--rdl)}.cc-icon.s{background:var(--sll)}
+.cc-title{font-family:'Fraunces',serif;font-size:20px;font-weight:400;color:var(--ink);margin-bottom:2px}
+.cc-sub{font-size:11px;color:var(--mu);line-height:1.6}
+.cc-body{padding:18px 22px}
+.cc-sect{margin-bottom:14px}
+.cc-st{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--mu);margin-bottom:7px}
+.cc-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--bdr);font-size:11px}
+.cc-row:last-child{border-bottom:none}
+.cc-k{color:var(--mu)}.cc-v{font-weight:500;color:var(--ink);text-align:right}
+.cc-footer{padding:12px 22px;border-top:1px solid var(--bdr);display:flex;gap:7px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.cc-note{font-size:10px;color:var(--mu);flex:1}
+.mlayout{display:flex;flex:1;overflow:hidden}
+.ml{width:290px;border-right:1px solid var(--bdr);background:var(--card);display:flex;flex-direction:column;flex-shrink:0}
+.mli{padding:10px 13px;border-bottom:1px solid var(--bdr);cursor:pointer;transition:background .1s}
+.mli:hover{background:var(--surf)}.mli.sel{background:var(--sll);border-left:3px solid var(--sl)}
+.mitop{display:flex;justify-content:space-between;margin-bottom:2px}
+.miname{font-size:11px;color:var(--ink);font-weight:600}.mitime{font-size:9px;color:var(--mu2);font-family:'DM Mono',monospace}
+.micat{font-size:8px;font-weight:700;padding:2px 6px;border-radius:20px;display:inline-block;margin-bottom:2px}
+.catse{background:var(--rdl);color:var(--rd)}.catni{background:var(--aml);color:var(--am)}.catau{background:var(--sll);color:var(--sl)}
+.miprev{font-size:10px;color:var(--mu2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tpanel{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.thdr{background:var(--card);border-bottom:1px solid var(--bdr);padding:10px 16px;display:flex;justify-content:space-between;align-items:flex-start;flex-shrink:0}
+.ttitle{font-size:12px;font-weight:600;color:var(--ink);margin-bottom:1px}.tsub{font-size:10px;color:var(--mu)}
+.tmbar{background:var(--surf);border-bottom:1px solid var(--bdr);padding:6px 16px;display:flex;gap:5px;flex-wrap:wrap;align-items:center;flex-shrink:0}
+.tml{font-size:9px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;margin-right:2px}
+.tc{padding:3px 9px;font-size:10px;border:1px solid var(--bdr2);border-radius:20px;background:var(--card);color:var(--ink3);cursor:pointer;font-family:'Sora',sans-serif;transition:all .14s;white-space:nowrap}
+.tc:hover{border-color:var(--slm);color:var(--sl);background:var(--sll)}
+.thread{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:11px}
+.bw{display:flex;flex-direction:column;gap:2px}.bw.pt{align-items:flex-start}.bw.md{align-items:flex-end}
+.bsend{font-size:9px;color:var(--mu);padding:0 4px}
+.bub{max-width:440px;border-radius:11px;padding:8px 12px;font-size:11px;line-height:1.65}
+.bub.pt{background:var(--card);border:1px solid var(--bdr);border-bottom-left-radius:3px;color:var(--ink3)}
+.bub.md{background:var(--sl);color:#fff;border-bottom-right-radius:3px}
+.sysmsg{text-align:center;font-size:9px;color:var(--mu2)}
+.repa{background:var(--card);border-top:1px solid var(--bdr);padding:11px 16px;flex-shrink:0}
+.repbox{border:1.5px solid var(--bdr);border-radius:8px;overflow:hidden;transition:border-color .2s}
+.repbox:focus-within{border-color:var(--sl)}
+.repbox textarea{width:100%;padding:8px 11px;font-size:11px;font-family:'Sora',sans-serif;color:var(--ink);resize:none;border:none;outline:none;min-height:52px;line-height:1.6}
+.repfoot{display:flex;align-items:center;justify-content:space-between;padding:5px 10px;border-top:1px solid var(--bdr);background:var(--surf)}
+.repnote{font-size:9px;color:var(--mu2)}
+.elay{display:flex;flex:1;overflow:hidden}
+.esnav{width:180px;border-right:1px solid var(--bdr);background:var(--card);padding:12px 8px;flex-shrink:0}
+.esi{display:flex;align-items:center;gap:6px;padding:7px 11px;border-radius:6px;cursor:pointer;font-size:11px;color:var(--mu);transition:all .14s;margin-bottom:2px}
+.esi:hover{background:var(--surf);color:var(--ink)}.esi.on{background:var(--sll);color:var(--sl);font-weight:600}
+.esi svg{width:12px;height:12px;flex-shrink:0}
+.ebody{flex:1;overflow-y:auto;padding:16px 20px}
+.krow{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:16px}
+.kcard{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:13px 15px}
+.kv{font-family:'Fraunces',serif;font-size:24px;font-weight:400;color:var(--ink);line-height:1;margin-bottom:2px}
+.kl{font-size:9px;color:var(--mu);text-transform:uppercase;letter-spacing:.1em}
+.kd{font-size:10px;color:var(--gn);margin-top:2px}
+.ledtbl{width:100%;border-collapse:collapse;font-size:11px}
+.ledtbl th{text-align:left;padding:8px 12px;background:var(--ink);color:#ffffff75;font-size:9px;text-transform:uppercase;letter-spacing:.1em;font-weight:500}
+.ledtbl td{padding:8px 12px;border-bottom:1px solid var(--bdr);color:var(--ink3);font-family:'DM Mono',monospace;font-size:10px;vertical-align:middle}
+.ledtbl tr:hover td{background:var(--surf)}.ledtbl .tot td{background:var(--ink);color:#fff;font-weight:700}
+.pos{color:var(--gn);font-weight:600}
+.sp{background:var(--gnl);color:var(--gn);font-size:8px;font-weight:700;padding:2px 7px;border-radius:4px;font-family:'Sora',sans-serif}
+.spnd{background:var(--aml);color:var(--am);font-size:8px;font-weight:700;padding:2px 7px;border-radius:4px;font-family:'Sora',sans-serif}
+.angrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:11px}
+.ancard{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:15px}
+.antitle{font-size:9px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.1em;margin-bottom:11px}
+.barrow{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.barl{font-size:10px;color:var(--ink3);width:140px;flex-shrink:0}
+.bart{flex:1;height:6px;background:var(--bdr);border-radius:3px;overflow:hidden}
+.barf{height:100%;border-radius:3px;background:var(--sl);transition:width .8s cubic-bezier(.4,0,.2,1)}
+.barf.g{background:var(--gn)}.barf.r{background:var(--rd)}.barf.a{background:var(--am)}
+.barv{font-size:10px;font-family:'DM Mono',monospace;color:var(--mu2);width:30px;text-align:right;flex-shrink:0}
+.msrow{display:flex;gap:9px;padding-top:9px;border-top:1px solid var(--bdr);margin-top:9px}
+.ms{flex:1;text-align:center}.msv{font-family:'Fraunces',serif;font-size:18px;color:var(--ink);font-weight:400}.msl{font-size:8px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;margin-top:1px}
+.tl{height:52px;display:flex;align-items:flex-end;gap:3px;margin-bottom:9px}
+.tlb{flex:1;border-radius:3px 3px 0 0;background:var(--sll);cursor:pointer;transition:all .2s}.tlb:hover{background:var(--sl)}.tlb.td{background:var(--sl)}
+.setgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.sc{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:15px}
+.sctitle{font-size:12px;font-weight:600;color:var(--ink);margin-bottom:2px}.scsub{font-size:10px;color:var(--mu);margin-bottom:11px;line-height:1.5}
+.sr{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--bdr)}.sr:last-child{border-bottom:none}
+.srl{font-size:11px;font-weight:500;color:var(--ink)}.srd{font-size:9px;color:var(--mu);margin-top:1px}
+.tog{width:32px;height:18px;border-radius:9px;background:var(--bdr2);cursor:pointer;position:relative;transition:background .2s;flex-shrink:0}
+.tog.on{background:var(--gn)}.tog::after{content:'';position:absolute;width:14px;height:14px;background:#fff;border-radius:50%;top:2px;left:2px;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}.tog.on::after{left:16px}
+.fg{margin-bottom:9px}.fg label{display:block;font-size:9px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px}
+.fg input,.fg select{width:100%;padding:6px 9px;border:1.5px solid var(--bdr);border-radius:7px;font-size:11px;font-family:'Sora',sans-serif;color:var(--ink);background:var(--card);outline:none}
+.dbtbl{width:100%;border-collapse:collapse;font-size:11px}
+.dbtbl th{text-align:left;padding:7px 12px;background:var(--surf);font-size:9px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;border-bottom:2px solid var(--bdr)}
+.dbtbl td{padding:8px 12px;border-bottom:1px solid var(--bdr);color:var(--ink3);vertical-align:middle}
+.dbtbl tr:hover td{background:#f8f9fc;cursor:pointer}
+.ptmin{display:flex;align-items:center;gap:7px}
+.ptminav{width:26px;height:26px;border-radius:6px;background:var(--sll);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--sl);font-weight:700;flex-shrink:0}
+.ptminname{font-weight:600;color:var(--ink)}.ptminid{font-size:9px;color:var(--mu2);font-family:'DM Mono',monospace}
+.sw{position:relative;flex:1;max-width:300px}
+.sw input{width:100%;padding:7px 10px 7px 29px;border:1.5px solid var(--bdr);border-radius:7px;font-size:11px;font-family:'Sora',sans-serif;color:var(--ink);outline:none;background:var(--card)}
+.sw input:focus{border-color:var(--slm)}.sw svg{position:absolute;left:8px;top:50%;transform:translateY(-50%);stroke:var(--mu2);width:12px;height:12px}
+
+/* ── TRIAGE LOG ── */
+.tlog-table{width:100%;border-collapse:collapse;font-size:11px}
+.tlog-table th{background:var(--surf);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--mu);padding:8px 12px;text-align:left;border-bottom:2px solid var(--bdr);white-space:nowrap}
+.tlog-table td{padding:10px 12px;border-bottom:1px solid var(--bdr);vertical-align:top;line-height:1.5}
+.tlog-table tr:hover td{background:#f8f9fc}
+.tlog-table tr:last-child td{border-bottom:none}
+.tlog-name{font-weight:600;color:var(--ink);margin-bottom:1px}
+.tlog-visit{font-size:9px;color:var(--mu2);font-family:'DM Mono',monospace}
+.tlog-flag{display:inline-block;font-size:9px;font-weight:700;padding:2px 7px;border-radius:4px;font-family:'DM Mono',monospace;letter-spacing:.02em}
+.tlog-flag.r{background:var(--rdl);color:var(--rd)}
+.tlog-flag.a{background:var(--aml);color:var(--am)}
+.tlog-action{font-size:10px;color:var(--mu);line-height:1.5}
+.tlog-action strong{color:var(--ink);font-weight:600}
+.tlog-empty{text-align:center;padding:40px;color:var(--mu);font-size:11px}
+.tlog-filter{display:flex;gap:6px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--bdr);background:var(--card);flex-shrink:0}
+.tlog-count{font-size:10px;color:var(--mu);margin-left:auto;font-family:'DM Mono',monospace}
+.tlog-badge{display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:700;padding:2px 8px;border-radius:20px}
+.tlog-badge.r{background:var(--rdl);color:var(--rd)}
+.tlog-badge.g{background:var(--gnl);color:var(--gn)}
+.tlog-cond{font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;display:inline-block;margin-bottom:2px}
+/* Modal version */
+.tlog-modal{padding:0}
+.tlog-modal .tlog-filter{border-radius:0;border-top:none}
+
+::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-thumb{background:var(--bdr2);border-radius:2px}::-webkit-scrollbar-track{background:transparent}
+@media(max-width:860px){.sb{display:none}.qlist{width:260px}.angrid,.setgrid,.krow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="tbl">Ecura<em>Health</em><span>Physician Portal</span></div>
+  <div class="tbr"><div class="tbname">Dr. [Your Name]</div><div class="tbav">MD</div></div>
+</div>
+<div class="app">
+
+<div class="sb">
+  <div class="sbs">Clinical</div>
+  <div class="sbi on" onclick="showScr('queue',this)"><svg viewBox="0 0 16 16" fill="none"><rect x="1.5" y="1.5" width="13" height="13" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M4.5 5h7M4.5 8h5M4.5 11h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>UC Visit Queue<span class="sbb r">7</span></div>
+  <div class="sbi" onclick="showScr('messages',this)"><svg viewBox="0 0 16 16" fill="none"><path d="M1.5 2.5h13v9a1 1 0 01-1 1h-11a1 1 0 01-1-1V2.5z" stroke="currentColor" stroke-width="1.3"/><path d="M1.5 2.5l6.5 5 6.5-5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Messages<span class="sbb a">4</span></div>
+  <div class="sbi" onclick="showScr('patients',this)"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5.5" r="2.5" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 13.5c0-3 2.5-4.5 5.5-4.5s5.5 1.5 5.5 4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Patients</div>
+  <div class="sbdiv"></div>
+  <div class="sbs">Phase 3</div>
+  <div class="sbi" onclick="window.location.href='ecura-phase3-dashboard.html'" id="sbi-ccm"><svg viewBox="0 0 16 16" fill="none"><path d="M2 12V7l6-5 6 5v5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="5.5" y="9" width="5" height="6" rx=".5" stroke="currentColor" stroke-width="1.2"/></svg>CCM Panel<span class="sbb" style="background:#7c3aed;color:#fff">12</span></div>
+  <div class="sbdiv"></div>
+  <div class="sbs">Finance</div>
+  <div class="sbi" onclick="showScr('ledger',this)"><svg viewBox="0 0 16 16" fill="none"><rect x="1.5" y="1.5" width="13" height="13" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M4.5 5.5h7M4.5 8h7M4.5 10.5h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Ledger</div>
+  <div class="sbi" onclick="showScr('analytics',this)"><svg viewBox="0 0 16 16" fill="none"><path d="M2 12l4-4 3 3 5-6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Analytics</div>
+  <div class="sbdiv"></div>
+  <div class="sbs">System</div>
+  <div class="sbi" onclick="showScr('triage',this)"><svg viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h9M2 12h6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="13" cy="11" r="2" stroke="currentColor" stroke-width="1.3"/><path d="M13 9.5V8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Triage Log</div>
+  <div class="sbi" onclick="showScr('settings',this)"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5v1M8 13.5v1M1.5 8h1M13.5 8h1M3.4 3.4l.7.7M11.9 11.9l.7.7M11.9 3.4l-.7.7M4.1 11.9l-.7.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Settings</div>
+  <div class="sbbot"><div class="sbi" style="color:#ef444460;font-size:10px" onclick="alert('Signed out')"><svg viewBox="0 0 16 16" fill="none"><path d="M6 2H2.5A1 1 0 001.5 3v10a1 1 0 001 1H6M11 11l3-3-3-3M14 8H6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Sign out</div></div>
+</div>
+
+<div class="main">
+
+<!-- QUEUE SCREEN -->
+<div class="scr on" id="scr-queue">
+  <div class="sh"><div><h2>Visit Queue</h2><p>Saturday Apr 11, 2026 &middot; 7 visits pending review</p></div><div class="shr"><button class="btn bg bsm">Sort: Oldest first</button><button class="btn bp bsm">Batch review</button></div></div>
+  <div class="stats">
+    <div class="st"><div class="stv r">7</div><div class="stl">Pending</div></div>
+    <div class="st"><div class="stv a">2</div><div class="stl">Flagged</div></div>
+    <div class="st"><div class="stv g">23</div><div class="stl">Approved today</div></div>
+    <div class="st" onclick="showTriageLog()" style="cursor:pointer;transition:background .14s" onmouseover="this.style.background='#fff8f8'" onmouseout="this.style.background=''"><div class="stv r">3</div><div class="stl">Rejected today &#x2197;</div></div>
+    <div class="st"><div class="stv">$1,036</div><div class="stl">Revenue today</div></div>
+    <div class="st"><div class="stv s">1h 12m</div><div class="stl">Avg review time</div></div>
+  </div>
+  <div class="qbody">
+    <div class="qlist">
+      <div class="qfilt">
+        <button class="chip on" onclick="chipOn(this)">All (7)</button>
+        <button class="chip" onclick="chipOn(this)">New (4)</button>
+        <button class="chip" onclick="chipOn(this)">Photo (2)</button>
+        <button class="chip" onclick="chipOn(this)">Urgent (1)</button>
+      </div>
+      <div class="qitems">
+        <div class="qi sel" onclick="selV(this)"><div class="ndot"></div><div class="qitop"><span class="qiname">Sarah M., 33F</span><span class="qitime">9:04 AM</span></div><span class="qibadge bu">UTI</span><div class="qisub">Uncomplicated &middot; First visit &middot; CT</div><div class="qiprev">Burning, frequency &middot; Sulfa/PCN allergy &middot; CVS #1042</div><div class="qiflags"><span class="qf qfn">NEW</span></div></div>
+        <div class="qi urg" onclick="selV(this)"><div class="qitop"><span class="qiname">James T., 41M</span><span class="qitime">8:51 AM</span></div><span class="qibadge bs">Shingles</span><div class="qisub">Day 2 &middot; Forehead rash &middot; Photo &middot; CT</div><div class="qiprev">Onset 48h &middot; Pain 7/10 &middot; No eye symptoms</div><div class="qiflags"><span class="qf qfu">URGENT</span><span class="qf qfp">PHOTO</span></div></div>
+        <div class="qi" onclick="selV(this)"><div class="ndot"></div><div class="qitop"><span class="qiname">Linda K., 28F</span><span class="qitime">8:33 AM</span></div><span class="qibadge ba">Facial Acne</span><div class="qisub">Moderate &middot; Tretinoin candidate &middot; MA</div><div class="qiprev">Comedonal+inflammatory &middot; Photo uploaded</div><div class="qiflags"><span class="qf qfn">NEW</span><span class="qf qfp">PHOTO</span></div></div>
+        <div class="qi" onclick="selV(this)"><div class="ndot"></div><div class="qitop"><span class="qiname">Michael R., 55M</span><span class="qitime">8:18 AM</span></div><span class="qibadge bhl">Male Hair Loss</span><div class="qisub">Androgenic alopecia &middot; CT</div><div class="qiprev">Hamilton-Norwood III &middot; No contraindications</div><div class="qiflags"><span class="qf qfn">NEW</span></div></div>
+        <div class="qi" onclick="selV(this)"><div class="qitop"><span class="qiname">Diane F., 34F</span><span class="qitime">7:52 AM</span></div><span class="qibadge bbc">Birth Control</span><div class="qisub">Refill &middot; Sprintec &middot; Returning &middot; CT</div><div class="qiprev">4th Ecura visit &middot; No new medical changes</div><div class="qiflags"><span class="qf qfr">RETURNING</span></div></div>
+        <div class="qi" onclick="selV(this)"><div class="qitop"><span class="qiname">Amy L., 26F</span><span class="qitime">7:41 AM</span></div><span class="qibadge bbv">BV</span><div class="qisub">First visit &middot; Metronidazole candidate &middot; MA</div><div class="qiprev">Classic BV symptoms &middot; No drug allergies</div><div class="qiflags"><span class="qf qfn">NEW</span></div></div>
+        <div class="qi" onclick="selV(this)"><div class="qitop"><span class="qiname">Tom W., 38M</span><span class="qitime">7:28 AM</span></div><span class="qibadge bh">Genital Herpes</span><div class="qisub">First outbreak &middot; Valacyclovir &middot; CT</div><div class="qiprev">Confirmed dx &middot; 3 days of lesions &middot; No systemic sx</div><div class="qiflags"><span class="qf qfn">NEW</span></div></div>
+      </div>
+    </div>
+    <div class="vd">
+      <div class="vdtabs">
+        <button class="vdtab on" onclick="switchTab(this,'intake')">Intake Form</button>
+        <button class="vdtab" onclick="switchTab(this,'history')">Visit History</button>
+        <button class="vdtab" onclick="switchTab(this,'photos')">Photos</button>
+        <button class="vdtab" onclick="switchTab(this,'chart')">Chart Note</button>
+      </div>
+      <div class="vdbody" id="tab-intake">
+        <div class="pthdr">
+          <div class="ptav">SM</div>
+          <div style="flex:1">
+            <div class="ptname">Sarah M.</div>
+            <div class="ptmeta">DOB: Aug 14, 1992 &middot; Age 33 &middot; Female &middot; New Haven, CT &middot; Visit: EH-20260411-SM-001</div>
+            <div class="pttags"><span class="tag tb">FIRST VISIT</span><span class="tag tg">CT &mdash; ELIGIBLE</span><span class="tag tg">ID VERIFIED</span><span class="tag tr">SULFA ALLERGY</span><span class="tag tr">PCN ALLERGY</span></div>
+          </div>
+          <div style="text-align:right;font-size:10px;color:var(--mu)">Submitted 9:04 AM<br>9 min in queue</div>
+        </div>
+        <div class="sec"><div class="sech"><h3>Chief Complaint &amp; Symptoms</h3></div><div class="secb">
+          <div class="qa"><div class="qq">Condition</div><div class="qaa">Urinary tract infection (UTI)</div></div>
+          <div class="qa"><div class="qq">Prior physician diagnosis</div><div class="qaa">Yes &mdash; diagnosed by PCP <span class="pill tg">ELIGIBLE</span></div></div>
+          <div class="qa"><div class="qq">Current symptoms</div><div class="qaa">Burning with urination &middot; Urinary frequency &middot; Urinary urgency</div></div>
+          <div class="qa"><div class="qq">Severe symptoms</div><div class="qaa">None &mdash; no fever, chills, flank pain, vomiting, or hematuria <span class="pill tg">CLEARED</span></div></div>
+          <div class="qa"><div class="qq">Symptom duration</div><div class="qaa">2 days</div></div>
+        </div></div>
+        <div class="sec"><div class="sech"><h3>Medical History &amp; Safety</h3></div><div class="secb">
+          <div class="qa"><div class="qq">Medical conditions</div><div class="qaa">None <span class="pill tg">CLEARED</span></div></div>
+          <div class="qa"><div class="qq">Current medications</div><div class="qaa">Loratadine 10mg daily</div></div>
+          <div class="qa"><div class="qq">Drug allergies</div><div class="qaa">Sulfonamides &middot; Penicillin <span class="pill tr">BACTRIM CONTRAINDICATED</span></div></div>
+          <div class="qa"><div class="qq">Recent antibiotics (3 mo)</div><div class="qaa">None <span class="pill tg">CLEARED</span></div></div>
+          <div class="qa"><div class="qq">Pregnancy</div><div class="qaa">Not pregnant <span class="pill tg">CLEARED</span></div></div>
+          <div class="qa"><div class="qq">Breastfeeding</div><div class="qaa">No</div></div>
+          <div class="qa"><div class="qq">Kidney disease</div><div class="qaa">No <span class="pill tg">CLEARED</span></div></div>
+          <div class="qa"><div class="qq">G6PD deficiency</div><div class="qaa">No <span class="pill tg">CLEARED</span></div></div>
+        </div></div>
+        <div class="sec"><div class="sech"><h3>Medication &amp; Pharmacy</h3></div><div class="secb">
+          <div class="qa"><div class="qq">Medication selected</div><div class="qaa"><strong>Macrobid (nitrofurantoin) 100mg BID &times; 5 days</strong></div></div>
+          <div class="qa"><div class="qq">Pain relief add-on</div><div class="qaa">Pyridium 200mg TID &times; 2 days &mdash; selected</div></div>
+          <div class="qa"><div class="qq">Pharmacy</div><div class="qaa">CVS Pharmacy #1042 &middot; 123 Main St, New Haven, CT 06510</div></div>
+        </div></div>
+        <div class="sec"><div class="sech"><h3>Identity &amp; Consents</h3></div><div class="secb">
+          <div class="qa"><div class="qq">Legal name</div><div class="qaa">Sarah Marie Monroe</div></div>
+          <div class="qa"><div class="qq">Date of birth</div><div class="qaa">Aug 14, 1992 &middot; Age 33 <span class="pill tg">18+ CONFIRMED</span></div></div>
+          <div class="qa"><div class="qq">State at time of visit</div><div class="qaa">Connecticut <span class="pill tg">ASYNC PERMITTED</span></div></div>
+          <div class="qa"><div class="qq">Government ID</div><div class="qaa">CT Driver License &middot; Uploaded <span class="pill tg">VERIFIED</span></div></div>
+          <div class="qa"><div class="qq">HIPAA consent</div><div class="qaa">Signed <span class="pill tg">COMPLETE</span></div></div>
+	  <div class="qa"><div class="qq">Telemedicine consent</div><div class="qaa">Signed <span class="pill tg">COMPLETE</span></div></div>
+          <div class="qa"><div class="qq">SMS notification consent</div><div class="qaa">Opted in <span class="pill tg">CONSENTED</span></div></div>
+        </div></div>
+        
+<div class="ack-panel" id="ackPanel">
+  <div class="ack-title">
+    <svg viewBox="0 0 16 16" fill="none"><path d="M8 1.5a6.5 6.5 0 100 13A6.5 6.5 0 008 1.5zM8 5v4M8 10.5h.01" stroke-width="1.4" stroke-linecap="round"/></svg>
+    Physician Chart Review Acknowledgment
+  </div>
+  <div class="ack-sub">Before taking action on this visit, confirm that you have reviewed the patient&#39;s chart in full.</div>
+  <div class="ack-single" id="ackSingle" onclick="ackToggle()">
+    <div class="ack-box" id="ackBox"><svg class="ack-chk" id="ackChkIcon" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="ack-single-text">I have reviewed this patient&#39;s responses, allergies, medications, medical history, state eligibility, and identity verification &mdash; and I confirm this visit is appropriate for asynchronous treatment</div>
+  </div>
+  <div class="ack-warn" id="ackWarn">Please confirm chart review above before taking action.</div>
+</div>
+</div>
+      <!-- HISTORY TAB -->
+      <div class="vdbody" id="tab-history" style="display:none">
+        <div class="sec">
+          <div class="sech"><h3>Visit History &mdash; Sarah M.</h3><span style="margin-left:auto;font-size:9px;color:var(--mu2);font-family:'DM Mono',monospace">3 visits total</span></div>
+          <div class="secb" style="padding:0">
+            <table style="width:100%;border-collapse:collapse;font-size:11px">
+              <tr style="background:var(--surf)">
+                <th style="padding:8px 14px;text-align:left;font-size:9px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--bdr)">Date</th>
+                <th style="padding:8px 14px;text-align:left;font-size:9px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--bdr)">Condition</th>
+                <th style="padding:8px 14px;text-align:left;font-size:9px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--bdr)">Prescription issued</th>
+                <th style="padding:8px 14px;text-align:left;font-size:9px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--bdr)">Outcome</th>
+                <th style="padding:8px 14px;text-align:left;font-size:9px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--bdr)">Notes</th>
+              </tr>
+              <tr>
+                <td style="padding:9px 14px;border-bottom:1px solid var(--bdr);font-family:'DM Mono',monospace;font-size:10px">Apr 11, 2026</td>
+                <td style="padding:9px 14px;border-bottom:1px solid var(--bdr)">UTI</td>
+                <td style="padding:9px 14px;border-bottom:1px solid var(--bdr)">Pending</td>
+                <td style="padding:9px 14px;border-bottom:1px solid var(--bdr)"><span class="tag ts">IN QUEUE</span></td>
+                <td style="padding:9px 14px;border-bottom:1px solid var(--bdr);font-size:10px;color:var(--mu)">Current visit</td>
+              </tr>
+              <tr>
+                <td style="padding:9px 14px;border-bottom:1px solid var(--bdr);font-family:'DM Mono',monospace;font-size:10px">Jan 12, 2026</td>
+                <td style="padding:9px 14px;border-bottom:1px solid var(--bdr)">Seasonal Allergies</td>
+                <td style="padding:9px 14px;border-bottom:1px solid var(--bdr)">Loratadine 10mg &middot; once daily</td>
+                <td style="padding:9px 14px;border-bottom:1px solid var(--bdr)"><span class="tag tg">TREATED</span></td>
+                <td style="padding:9px 14px;border-bottom:1px solid var(--bdr);font-size:10px;color:var(--mu)">Responding well at follow-up</td>
+              </tr>
+              <tr>
+                <td style="padding:9px 14px;font-family:'DM Mono',monospace;font-size:10px">Sep 3, 2025</td>
+                <td style="padding:9px 14px">UTI</td>
+                <td style="padding:9px 14px">Macrobid 100mg &middot; BID &times; 5 days</td>
+                <td style="padding:9px 14px"><span class="tag tg">TREATED</span></td>
+                <td style="padding:9px 14px;font-size:10px;color:var(--mu)">Symptoms resolved. Sulfa allergy noted at intake.</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sech"><h3>Allergy &amp; Medication Record</h3></div>
+          <div class="secb">
+            <div class="qa"><div class="qq">Known drug allergies</div><div class="qaa">Sulfonamides &middot; Penicillin <span class="pill tr">ON FILE</span></div></div>
+            <div class="qa"><div class="qq">Current medications</div><div class="qaa">Loratadine 10mg daily (added Jan 2026)</div></div>
+            <div class="qa"><div class="qq">Medications prescribed via Ecura</div><div class="qaa">Macrobid 100mg (Sep 3, 2025) &middot; Loratadine 10mg (Jan 12, 2026)</div></div>
+            <div class="qa"><div class="qq">Medication changes since last visit</div><div class="qaa">None reported <span class="pill tg">CONFIRMED</span></div></div>
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sech"><h3>Message History</h3></div>
+          <div class="secb" style="padding:0">
+            <table style="width:100%;border-collapse:collapse;font-size:11px">
+              <tr style="background:var(--surf)">
+                <th style="padding:7px 14px;text-align:left;font-size:9px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--bdr)">Date</th>
+                <th style="padding:7px 14px;text-align:left;font-size:9px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--bdr)">Type</th>
+                <th style="padding:7px 14px;text-align:left;font-size:9px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--bdr)">Subject</th>
+                <th style="padding:7px 14px;text-align:left;font-size:9px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--bdr)">Resolution</th>
+              </tr>
+              <tr>
+                <td style="padding:8px 14px;border-bottom:1px solid var(--bdr);font-family:'DM Mono',monospace;font-size:10px">Sep 4, 2025</td>
+                <td style="padding:8px 14px;border-bottom:1px solid var(--bdr)"><span class="micat catse" style="display:inline-block">Side effect</span></td>
+                <td style="padding:8px 14px;border-bottom:1px solid var(--bdr);font-size:11px">Orange urine after starting Pyridium</td>
+                <td style="padding:8px 14px;border-bottom:1px solid var(--bdr)"><span class="tag tg">AUTO-RESOLVED</span></td>
+              </tr>
+              <tr>
+                <td style="padding:8px 14px;font-family:'DM Mono',monospace;font-size:10px">Jan 15, 2026</td>
+                <td style="padding:8px 14px"><span class="micat catau" style="display:inline-block">Rx status</span></td>
+                <td style="padding:8px 14px;font-size:11px">Prescription not showing at pharmacy</td>
+                <td style="padding:8px 14px"><span class="tag tg">AUTO-RESOLVED</span></td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHOTOS TAB -->
+      <div class="vdbody" id="tab-photos" style="display:none">
+        <div style="background:var(--aml);border:1px solid var(--amb);border-radius:9px;padding:11px 15px;margin-bottom:14px;font-size:11px;color:var(--am);line-height:1.6">
+          <strong>No clinical photos required for UTI.</strong> Photo submission is required for dermatology and skin conditions only (acne, eczema, shingles, ringworm, razor bumps, and all other photo-dependent conditions).
+        </div>
+        <div class="sec">
+          <div class="sech"><h3>Identity Document</h3></div>
+          <div class="secb">
+            <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">
+              <div style="width:180px;height:112px;background:var(--surf);border:1px solid var(--bdr);border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:pointer;transition:border-color .15s" onclick="alert('Secure ID document viewer would open here in the live system.')" onmouseover="this.style.borderColor='var(--bdr2)'" onmouseout="this.style.borderColor='var(--bdr)'">
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="4" width="18" height="14" rx="2" stroke="var(--mu2)" stroke-width="1.5"/><circle cx="7.5" cy="9" r="2" stroke="var(--mu2)" stroke-width="1.5"/><path d="M5 17c0-2 1.5-3 2.5-3h3c1 0 2.5 1 2.5 3" stroke="var(--mu2)" stroke-width="1.5" stroke-linecap="round"/><path d="M14 9h4M14 12h3" stroke="var(--mu2)" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span style="font-size:10px;color:var(--mu);font-weight:500">CT Driver License</span>
+                <span class="tag tg">VERIFIED</span>
+              </div>
+              <div style="flex:1;min-width:200px">
+                <div class="qa" style="border-bottom:1px solid var(--bdr)"><div class="qq">ID type</div><div class="qaa">Connecticut Driver License</div></div>
+                <div class="qa" style="border-bottom:1px solid var(--bdr)"><div class="qq">Name on ID</div><div class="qaa">Sarah Marie Monroe <span class="pill tg">MATCHES</span></div></div>
+                <div class="qa" style="border-bottom:1px solid var(--bdr)"><div class="qq">Date of birth on ID</div><div class="qaa">August 14, 1992 <span class="pill tg">MATCHES</span></div></div>
+                <div class="qa"><div class="qq">Verification status</div><div class="qaa">Uploaded and verified at intake <span class="pill tg">VERIFIED</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sech"><h3>Photo Requirements by Condition</h3><span style="margin-left:auto;font-size:9px;color:var(--mu2)">Developer reference</span></div>
+          <div class="secb" style="padding:0">
+            <table style="width:100%;border-collapse:collapse;font-size:11px">
+              <tr style="background:var(--surf)">
+                <th style="padding:8px 14px;text-align:left;font-size:9px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--bdr)">Condition category</th>
+                <th style="padding:8px 14px;text-align:left;font-size:9px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--bdr)">Photos required</th>
+                <th style="padding:8px 14px;text-align:left;font-size:9px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--bdr)">Notes</th>
+              </tr>
+              <tr><td style="padding:8px 14px;border-bottom:1px solid var(--bdr)">Skin &amp; Dermatology</td><td style="padding:8px 14px;border-bottom:1px solid var(--bdr)"><span class="tag tr">REQUIRED</span></td><td style="padding:8px 14px;border-bottom:1px solid var(--bdr);font-size:10px;color:var(--mu)">Min. 2 photos &mdash; affected area + close-up</td></tr>
+              <tr><td style="padding:8px 14px;border-bottom:1px solid var(--bdr)">Shingles</td><td style="padding:8px 14px;border-bottom:1px solid var(--bdr)"><span class="tag tr">REQUIRED</span></td><td style="padding:8px 14px;border-bottom:1px solid var(--bdr);font-size:10px;color:var(--mu)">Rash location + full affected dermatome</td></tr>
+              <tr><td style="padding:8px 14px;border-bottom:1px solid var(--bdr)">Lice / Scabies</td><td style="padding:8px 14px;border-bottom:1px solid var(--bdr)"><span class="tag tr">REQUIRED</span></td><td style="padding:8px 14px;border-bottom:1px solid var(--bdr);font-size:10px;color:var(--mu)">Affected area close-up required</td></tr>
+              <tr><td style="padding:8px 14px;border-bottom:1px solid var(--bdr)">Facial Acne / Eczema</td><td style="padding:8px 14px;border-bottom:1px solid var(--bdr)"><span class="tag tr">REQUIRED</span></td><td style="padding:8px 14px;border-bottom:1px solid var(--bdr);font-size:10px;color:var(--mu)">Frontal face + affected area</td></tr>
+              <tr><td style="padding:8px 14px;border-bottom:1px solid var(--bdr)">Fungal conditions</td><td style="padding:8px 14px;border-bottom:1px solid var(--bdr)"><span class="tag tr">REQUIRED</span></td><td style="padding:8px 14px;border-bottom:1px solid var(--bdr);font-size:10px;color:var(--mu)">Toenail fungus: 3 photos minimum</td></tr>
+              <tr><td style="padding:8px 14px;border-bottom:1px solid var(--bdr)">UTI / BV / Yeast</td><td style="padding:8px 14px;border-bottom:1px solid var(--bdr)"><span class="tag" style="background:#f1f5f9;color:#475569">NOT REQUIRED</span></td><td style="padding:8px 14px;border-bottom:1px solid var(--bdr);font-size:10px;color:var(--mu)">Gov. ID only</td></tr>
+              <tr><td style="padding:8px 14px;border-bottom:1px solid var(--bdr)">Men&rsquo;s / Women&rsquo;s Health</td><td style="padding:8px 14px;border-bottom:1px solid var(--bdr)"><span class="tag" style="background:#f1f5f9;color:#475569">NOT REQUIRED</span></td><td style="padding:8px 14px;border-bottom:1px solid var(--bdr);font-size:10px;color:var(--mu)">Gov. ID only</td></tr>
+              <tr><td style="padding:8px 14px">Travel / Allergy / Respiratory</td><td style="padding:8px 14px"><span class="tag" style="background:#f1f5f9;color:#475569">NOT REQUIRED</span></td><td style="padding:8px 14px;font-size:10px;color:var(--mu)">Gov. ID only</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sech"><h3>Photo Quality Standards</h3><span style="margin-left:auto;font-size:9px;color:var(--mu2)">Enforced at patient upload</span></div>
+          <div class="secb">
+            <div class="qa"><div class="qq">Minimum resolution</div><div class="qaa">1080px on shortest side &mdash; enforced before submission</div></div>
+            <div class="qa"><div class="qq">Blur detection</div><div class="qaa">Auto-reject blurry images &mdash; patient prompted to retake before submitting</div></div>
+            <div class="qa"><div class="qq">Lighting check</div><div class="qaa">Flag underexposed or overexposed images for patient correction</div></div>
+            <div class="qa"><div class="qq">Maximum file size</div><div class="qaa">10MB per photo &middot; JPEG or PNG only</div></div>
+            <div class="qa"><div class="qq">Rejection reason available</div><div class="qaa">&ldquo;Poor photo quality&rdquo; available as a rejection reason in the decision panel</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHART TAB -->
+      <div class="vdbody" id="tab-chart" style="display:none">
+
+        <div class="sec">
+          <div class="sech" style="display:flex;align-items:center;justify-content:space-between">
+            <h3>Chart Note &mdash; Auto-Populated</h3>
+            <span style="font-size:9px;color:var(--mu2)">Editable before finalizing</span>
+          </div>
+          <div class="secb">
+
+            <!-- Header row -->
+            <p style="font-size:11px;line-height:1.9;color:var(--ink3);margin-bottom:10px">
+              <strong>Date:</strong> April 11, 2026 &nbsp;&nbsp;
+              <strong>Visit Type:</strong> Asynchronous telemedicine &nbsp;&nbsp;
+              <strong>Platform:</strong> Ecura Health
+            </p>
+            <div style="height:1px;background:var(--bdr);margin-bottom:12px"></div>
+
+            <!-- Patient line -->
+            <p style="font-size:11px;line-height:1.9;color:var(--ink3);margin-bottom:8px">
+              <strong>Patient:</strong> Sarah Marie Monroe, 33-year-old female, Connecticut resident
+            </p>
+
+            <!-- CC -->
+            <p style="font-size:11px;line-height:1.9;color:var(--ink3);margin-bottom:8px">
+              <strong>Chief Complaint:</strong> Dysuria, urinary frequency, and urinary urgency &times; 2 days
+            </p>
+
+            <!-- HPI -->
+            <p style="font-size:11px;line-height:1.9;color:var(--ink3);margin-bottom:8px">
+              <strong>History of Present Illness:</strong> Patient presents with a 2-day history of burning with urination, increased urinary frequency, and urinary urgency. She reports a prior diagnosis of UTI by a primary care physician. No fever, chills, flank pain, nausea, vomiting, or hematuria. No recent antibiotic use. This information was obtained through a structured Condition Intake Form completed by the patient via the Ecura Health platform.
+            </p>
+
+            <!-- Allergies -->
+            <p style="font-size:11px;line-height:1.9;color:var(--ink3);margin-bottom:8px">
+              <strong>Allergies:</strong> Sulfonamides (sulfa drugs) &mdash; reaction type unspecified. Penicillin &mdash; reaction type unspecified.
+            </p>
+
+            <!-- Medications -->
+            <p style="font-size:11px;line-height:1.9;color:var(--ink3);margin-bottom:8px">
+              <strong>Current Medications:</strong> Loratadine 10mg daily
+            </p>
+
+            <!-- PMH -->
+            <p style="font-size:11px;line-height:1.9;color:var(--ink3);margin-bottom:8px">
+              <strong>Past Medical History:</strong> No significant conditions reported
+            </p>
+
+            <!-- Pregnancy -->
+            <p style="font-size:11px;line-height:1.9;color:var(--ink3);margin-bottom:8px">
+              <strong>Pregnancy / Breastfeeding:</strong> Not pregnant. Not breastfeeding.
+            </p>
+
+            <div style="height:1px;background:var(--bdr);margin:12px 0"></div>
+
+            <!-- Assessment -->
+            <p style="font-size:11px;line-height:1.9;color:var(--ink3);margin-bottom:8px">
+              <strong>Assessment:</strong> Uncomplicated lower urinary tract infection in a non-pregnant adult female with symptoms consistent with cystitis. No upper tract symptoms present. Sulfonamide allergy noted &mdash; trimethoprim/sulfamethoxazole contraindicated.
+            </p>
+
+            <!-- Plan -->
+            <p style="font-size:11px;line-height:1.9;color:var(--ink3);margin-bottom:8px">
+              <strong>Plan:</strong> Prescribe nitrofurantoin macrocrystal (Macrobid) 100mg orally twice daily with food &times; 5 days. Prescribe phenazopyridine (Pyridium) 200mg orally three times daily &times; 2 days for urinary pain relief, with patient counseled that orange urine discoloration is expected. Prescriptions transmitted electronically to CVS Pharmacy #1042, New Haven, CT. Patient instructed to complete full antibiotic course, seek in-person evaluation if fever, flank pain, or worsening symptoms develop, and to return for follow-up if symptoms do not resolve within 5&ndash;7 days.
+            </p>
+
+            <!-- Documentation note -->
+            <p style="font-size:11px;line-height:1.9;color:var(--ink3);margin-bottom:0">
+              <strong>Documentation note:</strong> This encounter was conducted via asynchronous telemedicine through the Ecura Health platform. Clinical assessment is based entirely on patient-submitted information through a structured intake form. No synchronous audio or video contact was made.
+            </p>
+
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:4px">
+          <button class="btn bg bsm" onclick="alert('Chart note editing would open here.')">Edit note</button>
+          <button class="btn bp bsm" onclick="alert('Chart note saved to EMR.')">Save to chart</button>
+        </div>
+
+        <!-- Prior chart notes -->
+        <div class="sec" style="margin-top:14px">
+          <div class="sech"><h3>Prior Chart Notes</h3></div>
+          <div class="secb" style="padding:0">
+
+            <div style="padding:11px 15px;border-bottom:1px solid var(--bdr);cursor:pointer;transition:background .1s"
+                 onclick="const n=this.nextElementSibling;n.style.display=n.style.display==='none'?'block':'none'"
+                 onmouseover="this.style.background='var(--surf)'"
+                 onmouseout="this.style.background='transparent'">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div>
+                  <span style="font-size:11px;font-weight:600;color:var(--ink)">Jan 12, 2026</span>
+                  <span style="font-size:10px;color:var(--mu);margin-left:8px">Seasonal Allergies &mdash; Approved</span>
+                </div>
+                <span style="font-size:10px;color:var(--mu2)">Click to expand &#9660;</span>
+              </div>
+            </div>
+            <div style="display:none;padding:14px 16px;background:var(--surf);border-bottom:1px solid var(--bdr)">
+              <p style="font-size:11px;line-height:1.9;color:var(--ink3);margin-bottom:6px"><strong>Chief Complaint:</strong> Seasonal nasal congestion, sneezing, and watery eyes.</p>
+              <p style="font-size:11px;line-height:1.9;color:var(--ink3);margin-bottom:6px"><strong>Assessment:</strong> Seasonal allergic rhinitis, mild-moderate severity. No contraindications identified.</p>
+              <p style="font-size:11px;line-height:1.9;color:var(--ink3);margin-bottom:0"><strong>Plan:</strong> Loratadine 10mg once daily. 2 refills. Transmitted to CVS Pharmacy #1042.</p>
+            </div>
+
+            <div style="padding:11px 15px;cursor:pointer;transition:background .1s"
+                 onclick="const n=this.nextElementSibling;n.style.display=n.style.display==='none'?'block':'none'"
+                 onmouseover="this.style.background='var(--surf)'"
+                 onmouseout="this.style.background='transparent'">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div>
+                  <span style="font-size:11px;font-weight:600;color:var(--ink)">Sep 3, 2025</span>
+                  <span style="font-size:10px;color:var(--mu);margin-left:8px">UTI &mdash; Approved</span>
+                </div>
+                <span style="font-size:10px;color:var(--mu2)">Click to expand &#9660;</span>
+              </div>
+            </div>
+            <div style="display:none;padding:14px 16px;background:var(--surf)">
+              <p style="font-size:11px;line-height:1.9;color:var(--ink3);margin-bottom:6px"><strong>Chief Complaint:</strong> Dysuria and urinary frequency &times; 1 day.</p>
+              <p style="font-size:11px;line-height:1.9;color:var(--ink3);margin-bottom:6px"><strong>Allergies:</strong> Sulfonamides &mdash; reaction type unspecified. Penicillin &mdash; reaction type unspecified.</p>
+              <p style="font-size:11px;line-height:1.9;color:var(--ink3);margin-bottom:6px"><strong>Assessment:</strong> Uncomplicated lower UTI, non-pregnant adult female. Sulfonamide allergy documented &mdash; Bactrim contraindicated.</p>
+              <p style="font-size:11px;line-height:1.9;color:var(--ink3);margin-bottom:0"><strong>Plan:</strong> Macrobid 100mg BID &times; 5 days + Pyridium 200mg TID &times; 2 days. Transmitted to CVS Pharmacy #1042. Sulfa allergy flagged for all future visits.</p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Prescription record -->
+        <div class="sec" style="margin-top:14px">
+          <div class="sech"><h3>Prescription Record</h3></div>
+          <div class="secb" style="padding:0">
+            <table style="width:100%;border-collapse:collapse;font-size:11px">
+              <tr style="background:var(--surf)">
+                <th style="padding:8px 14px;text-align:left;font-size:9px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--bdr)">Medication</th>
+                <th style="padding:8px 14px;text-align:left;font-size:9px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--bdr)">Sig</th>
+                <th style="padding:8px 14px;text-align:left;font-size:9px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--bdr)">Qty</th>
+                <th style="padding:8px 14px;text-align:left;font-size:9px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--bdr)">Refills</th>
+                <th style="padding:8px 14px;text-align:left;font-size:9px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--bdr)">Status</th>
+              </tr>
+              <tr>
+                <td style="padding:9px 14px;border-bottom:1px solid var(--bdr)"><strong>Nitrofurantoin (Macrobid) 100mg</strong></td>
+                <td style="padding:9px 14px;border-bottom:1px solid var(--bdr);font-size:10px;color:var(--ink3)">1 cap PO BID with food &times; 5 days</td>
+                <td style="padding:9px 14px;border-bottom:1px solid var(--bdr);font-family:'DM Mono',monospace;font-size:10px">#10</td>
+                <td style="padding:9px 14px;border-bottom:1px solid var(--bdr);font-family:'DM Mono',monospace;font-size:10px">0</td>
+                <td style="padding:9px 14px;border-bottom:1px solid var(--bdr)"><span class="tag ts">PENDING</span></td>
+              </tr>
+              <tr>
+                <td style="padding:9px 14px"><strong>Phenazopyridine (Pyridium) 200mg</strong></td>
+                <td style="padding:9px 14px;font-size:10px;color:var(--ink3)">1 tab PO TID PRN urinary pain &times; 2 days</td>
+                <td style="padding:9px 14px;font-family:'DM Mono',monospace;font-size:10px">#6</td>
+                <td style="padding:9px 14px;font-family:'DM Mono',monospace;font-size:10px">0</td>
+                <td style="padding:9px 14px"><span class="tag ts">PENDING</span></td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- DECISION PANEL -->
+      <div class="dp">
+        <div class="dp-label">Physician Decision &mdash; confirm acknowledgment before proceeding</div>
+        <div class="dp-acts">
+          <button class="dpa dpa-ap" id="btn-ap" disabled onclick="showAp()"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M3.5 6l2 2 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Approve &amp; Prescribe</button>
+          <button class="dpa" id="btn-editrx" disabled onclick="showEditRx()" style="background:var(--aml);color:var(--am);border:2px solid var(--amb);"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 2l2 2-6 6H2V8l6-6z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Edit Rx</button>
+          <button class="dpa dpa-rj" id="btn-rj" disabled onclick="showRj()"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M4 4l4 4M8 4l-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Reject Visit</button>
+          <button class="dpa dpa-cl" id="btn-cl" disabled onclick="showCl()"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1.5 2h9v5.5a1 1 0 01-1 1H2.5a1 1 0 01-1-1V2z" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 2l4.5 3.5L10.5 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Request Clarification</button>
+          <button class="dpa dpa-rf" id="btn-rf" disabled onclick="showComp('refer')"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v7M3 5.5l3-3.5 3 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 10h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Refer &mdash; In-Person</button>
+          <button class="dpa dpa-es" id="btn-es" disabled onclick="showEs()"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1.5L10 5.5H7.5V10H4.5V5.5H2L6 1.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Escalate / Flag</button>
+        </div>
+        <!-- APPROVE PANEL -->
+        <div class="subp" id="ap-panel">
+          <div class="ph" style="background:var(--gn)"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 6-6" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Confirm &amp; approve</span></div>
+          <div style="padding:13px 15px;background:var(--gnl)">
+            <div style="background:var(--card);border:1px solid var(--gnb);border-radius:8px;padding:10px 14px;margin-bottom:10px;font-size:11px;line-height:1.8;color:var(--ink3)">
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="color:var(--mu);font-size:10px">Prescription 1</span><span style="font-weight:600">Macrobid (nitrofurantoin) 100mg &middot; BID with food &middot; 5 days</span></div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="color:var(--mu);font-size:10px">Prescription 2</span><span style="font-weight:600">Pyridium 200mg &middot; TID PRN &middot; 2 days</span></div>
+              <div style="display:flex;justify-content:space-between;border-top:1px solid var(--gnb);padding-top:6px;margin-top:4px"><span style="color:var(--mu);font-size:10px">Pharmacy</span><span style="font-weight:600">CVS #1042 &middot; New Haven, CT</span></div>
+              <div style="display:flex;justify-content:space-between"><span style="color:var(--mu);font-size:10px">Charge</span><span style="font-weight:600;color:var(--gn)">$39.99 on approval</span></div>
+            </div>
+            <div class="sms-prev">
+              <div class="sms-lbl"><svg viewBox="0 0 14 14" fill="none"><rect x="1.5" y="2" width="11" height="8.5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 12.5l1.5-2h3L10 12.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>SMS sent to patient on approval</div>
+              <div class="sms-phone"><div class="sms-hdr"><div class="sms-av">EH</div><div><div class="sms-from">Ecura Health</div><div class="sms-num">+1 (888) 000-0000</div></div></div><div class="sms-bub">Your Ecura Health visit is complete. Your prescription has been sent to your pharmacy. Log in to your portal for details and medication instructions.
+
+ecurahealth.com/portal</div><div class="sms-time">Delivered &middot; Now</div><div class="sms-stop">Reply STOP to opt out</div></div>
+              <div class="sms-note">No condition name, medication name, or clinical detail in SMS.</div>
+            </div>
+            <div class="pfooter"><button class="btn bg bsm" onclick="hideAll()">Cancel</button><button class="btn bgrn bsm" onclick="showComp('approve')">&#10003; Approve &amp; transmit prescription</button></div>
+          </div>
+        </div>
+	<!-- EDIT RX PANEL -->
+        <div class="subp" id="editrx-panel" style="border:1px solid var(--amb)">
+          <div class="ph" style="background:var(--am)">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 2l2 2-6 6H2V8l6-6z" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Select alternative antibiotic — UTI</span>
+          </div>
+          <div style="padding:13px 15px;background:var(--aml)">
+
+            <div style="font-size:10px;font-weight:600;color:var(--am);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px">Choose replacement antibiotic</div>
+
+            <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:14px" id="rx-options">
+
+              <div class="rx-alt" onclick="selectAlt(this,'Bactrim DS (trimethoprim/sulfamethoxazole) 800/160mg','1 tablet PO BID &times; 3 days','#6','0')" style="padding:10px 13px;border:1.5px solid var(--amb);border-radius:8px;background:var(--card);cursor:pointer;transition:all .14s">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <div>
+                    <div style="font-size:12px;font-weight:600;color:var(--ink)">Bactrim DS (TMP-SMX) 800/160mg</div>
+                    <div style="font-size:10px;color:var(--mu);margin-top:2px">1 tablet BID &times; 3 days &middot; #6 tablets</div>
+                  </div>
+                  <div style="font-size:9px;font-weight:700;background:var(--rdl);color:var(--rd);padding:2px 8px;border-radius:20px;flex-shrink:0">Sulfa allergy</div>
+                </div>
+              </div>
+
+              <div class="rx-alt" onclick="selectAlt(this,'Cephalexin (Keflex) 500mg','1 tablet PO BID &times; 5 days','#10','0')" style="padding:10px 13px;border:1.5px solid var(--amb);border-radius:8px;background:var(--card);cursor:pointer;transition:all .14s">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <div>
+                    <div style="font-size:12px;font-weight:600;color:var(--ink)">Cephalexin (Keflex) 500mg</div>
+                    <div style="font-size:10px;color:var(--mu);margin-top:2px">1 tablet BID &times; 5 days &middot; #10 tablets</div>
+                  </div>
+                  <div style="font-size:9px;font-weight:700;background:#eff6ff;color:#1d4ed8;padding:2px 8px;border-radius:20px;flex-shrink:0">PCN cross-reactivity ~1%</div>
+                </div>
+              </div>
+
+              <div class="rx-alt" onclick="selectAlt(this,'Fosfomycin (Monurol) 3g','1 sachet PO &times; single dose','#1','0')" style="padding:10px 13px;border:1.5px solid var(--amb);border-radius:8px;background:var(--card);cursor:pointer;transition:all .14s">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <div>
+                    <div style="font-size:12px;font-weight:600;color:var(--ink)">Fosfomycin (Monurol) 3g</div>
+                    <div style="font-size:10px;color:var(--mu);margin-top:2px">Single dose &middot; #1 sachet &middot; No allergy concerns</div>
+                  </div>
+                  <div style="font-size:9px;font-weight:700;background:var(--gnl);color:var(--gn);padding:2px 8px;border-radius:20px;flex-shrink:0">Good alternative</div>
+                </div>
+              </div>
+
+              <div class="rx-alt" onclick="selectAlt(this,'Amoxicillin 250mg','1 tablet PO BID &times; 5 days','#10','0')" style="padding:10px 13px;border:1.5px solid var(--amb);border-radius:8px;background:var(--card);cursor:pointer;transition:all .14s">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <div>
+                    <div style="font-size:12px;font-weight:600;color:var(--ink)">Amoxiillin 250mg</div>
+                    <div style="font-size:10px;color:var(--mu);margin-top:2px">1 tablet BID &times; 5 days &middot; #10 tablets</div>
+                  </div>
+                  <div style="font-size:9px;font-weight:700;background:var(--rdl);color:var(--rd);padding:2px 8px;border-radius:20px;flex-shrink:0">PCN allergy</div>
+                </div>
+              </div>
+
+              <div class="rx-alt" onclick="selectAlt(this,'Nitrofurantoin (Macrobid) 100mg','1 capsule PO BID with food &times; 5 days','#10','0')" style="padding:10px 13px;border:1.5px solid var(--amb);border-radius:8px;background:var(--card);cursor:pointer;transition:all .14s">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <div>
+                    <div style="font-size:12px;font-weight:600;color:var(--ink)">Nitrofurantoin (Macrobid) 100mg</div>
+                    <div style="font-size:10px;color:var(--mu);margin-top:2px">1 capsule BID with food &times; 5 days &middot; #10 capsules</div>
+                  </div>
+                  <div style="font-size:9px;font-weight:700;background:#f1f5f9;color:#475569;padding:2px 8px;border-radius:20px;flex-shrink:0">Original selection</div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Selected Rx preview -->
+            <div id="editrx-preview" style="display:none;background:var(--card);border:1.5px solid var(--gn);border-radius:9px;padding:11px 14px;margin-bottom:12px">
+              <div style="font-size:9px;font-weight:700;color:var(--gn);text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px">New prescription selected</div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span style="color:var(--mu)">Medication</span><span id="erx-med" style="font-weight:600;color:var(--ink)"></span></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span style="color:var(--mu)">Sig</span><span id="erx-sig" style="font-weight:600;color:var(--ink)"></span></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span style="color:var(--mu)">Qty</span><span id="erx-qty" style="font-weight:600;color:var(--ink)"></span></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px"><span style="color:var(--mu)">Pharmacy</span><span style="font-weight:600;color:var(--ink)">CVS #1042 &middot; New Haven, CT</span></div>
+            </div>
+
+            <!-- SMS preview -->
+            <div class="sms-prev" id="editrx-sms" style="display:none">
+              <div class="sms-lbl"><svg viewBox="0 0 14 14" fill="none"><rect x="1.5" y="2" width="11" height="8.5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 12.5l1.5-2h3L10 12.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>SMS sent to patient when Rx is changed</div>
+              <div class="sms-phone">
+                <div class="sms-hdr"><div class="sms-av">EH</div><div><div class="sms-from">Ecura Health</div><div class="sms-num">+1 (888) 000-0000</div></div></div>
+                <div class="sms-bub">Your Ecura Health prescription has been updated. A new prescription has been sent to your pharmacy. Log in to your portal for details.
+
+ecurahealth.com/portal</div>
+                <div class="sms-time">Delivered &middot; Now</div>
+                <div class="sms-stop">Reply STOP to opt out</div>
+              </div>
+              <div class="sms-note">No medication name or clinical detail included in SMS.</div>
+            </div>
+
+            <div class="pfooter">
+              <button class="btn bg bsm" onclick="hideAll()">Cancel</button>
+              <button class="btn bsm" id="editrx-confirm-btn" disabled onclick="confirmEditRx()" style="background:var(--am);color:#fff;border:none;font-family:'Sora',sans-serif;cursor:pointer;border-radius:5px;font-size:10px;font-weight:500;padding:4px 9px">&#10003; Confirm &amp; send updated prescription</button>
+            </div>
+          </div>
+        </div>
+        <!-- REJECT PANEL -->
+        <div class="subp" id="rj-panel">
+          <div class="ph" style="background:var(--rd)"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="#fff" stroke-width="1.3"/><path d="M4 4l4 4M8 4l-4 4" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg><span>Select rejection reason(s)</span></div>
+          <div style="padding:13px 15px;background:var(--rdl)">
+            <div class="rr-grid">
+              <button class="rr" onclick="this.classList.toggle('on')">Drug interaction identified</button>
+              <button class="rr" onclick="this.classList.toggle('on')">Contraindication to requested Rx</button>
+              <button class="rr" onclick="this.classList.toggle('on')">Requires in-person evaluation</button>
+              <button class="rr" onclick="this.classList.toggle('on')">Poor photo quality</button>
+              <button class="rr" onclick="this.classList.toggle('on')">Incomplete or inconsistent intake</button>
+              <button class="rr" onclick="this.classList.toggle('on')">Red flag symptoms present</button>
+              <button class="rr" onclick="this.classList.toggle('on')">Suspected misuse or diversion</button>
+              <button class="rr" onclick="this.classList.toggle('on')">Outside scope of async care</button>
+              <button class="rr" onclick="this.classList.toggle('on')">Pregnancy &mdash; Rx not safe</button>
+              <button class="rr" onclick="this.classList.toggle('on')">State licensing issue</button>
+            </div>
+            <div style="margin-bottom:10px"><label style="display:block;font-size:9px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Internal chart note (not visible to patient)</label><textarea rows="2" style="width:100%;padding:7px 10px;border:1.5px solid var(--rdb);border-radius:7px;font-size:10px;font-family:'Sora',sans-serif;color:var(--ink);resize:none;outline:none;background:var(--card)" placeholder="Additional clinical notes for the record&#8230;"></textarea></div>
+            
+<div class="sms-prev">
+  <div class="sms-lbl"><svg viewBox="0 0 14 14" fill="none"><rect x="1.5" y="2" width="11" height="8.5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 12.5l1.5-2h3L10 12.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>SMS automatically sent to patient on rejection</div>
+  <div class="sms-phone">
+    <div class="sms-hdr"><div class="sms-av">EH</div><div><div class="sms-from">Ecura Health</div><div class="sms-num">+1 (888) 000-0000</div></div></div>
+    <div class="sms-bub">Your Ecura Health visit has been reviewed. We were unable to approve your request at this time. Please log in to your portal for details and next steps.
+
+ecurahealth.com/portal</div>
+    <div class="sms-time">Delivered &middot; Now</div><div class="sms-stop">Reply STOP to opt out</div>
+  </div>
+  <div class="sms-note">No rejection reason or clinical detail in SMS. Full explanation in patient portal only.</div>
+</div>
+
+            <div class="pfooter"><button class="btn bg bsm" onclick="hideAll()">Cancel</button><button class="btn bred bsm" onclick="confirmReject()">Confirm rejection &mdash; no charge to patient</button></div>
+          </div>
+        </div>
+        <!-- CLARIFY PANEL -->
+        <div class="subp" id="cl-panel" style="border:1px solid var(--slm)">
+          <div class="ph" style="background:var(--sl)"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1.5 2h9v5.5a1 1 0 01-1 1H2.5a1 1 0 01-1-1V2z" stroke="#fff" stroke-width="1.2"/><path d="M1.5 2l4.5 3.5L10.5 2" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>Request clarification from patient</span></div>
+          <div style="padding:13px 15px;background:var(--sll)">
+            <div style="background:var(--aml);border:1px solid var(--amb);border-radius:7px;padding:8px 12px;font-size:10px;color:var(--am);margin-bottom:10px;line-height:1.5"><strong>Use sparingly.</strong> Each clarification request pauses the visit, delays the patient, and adds time to your review. If this question recurs, flag it as an intake form improvement.</div>
+            <div style="margin-bottom:10px"><label style="display:block;font-size:9px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px">Quick prompts</label>
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <button class="chip" onclick="this.classList.toggle('on');fillCl(this.textContent)" style="text-align:left;border-radius:6px;padding:6px 10px;font-size:10px">Please describe your allergy reaction type &mdash; rash, hives, or anaphylaxis</button>
+                <button class="chip" onclick="this.classList.toggle('on');fillCl(this.textContent)" style="text-align:left;border-radius:6px;padding:6px 10px;font-size:10px">Please confirm the exact name and dosage of the medication you listed</button>
+                <button class="chip" onclick="this.classList.toggle('on');fillCl(this.textContent)" style="text-align:left;border-radius:6px;padding:6px 10px;font-size:10px">Please upload a clearer photo of the affected area</button>
+                <button class="chip" onclick="this.classList.toggle('on');fillCl(this.textContent)" style="text-align:left;border-radius:6px;padding:6px 10px;font-size:10px">Please confirm your current state of residence</button>
+              </div>
+            </div>
+            <div style="margin-bottom:10px"><label style="display:block;font-size:9px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Message to patient</label><textarea id="clText" rows="2" style="width:100%;padding:7px 10px;border:1.5px solid var(--slm);border-radius:7px;font-size:11px;font-family:'Sora',sans-serif;color:var(--ink);outline:none;resize:none" placeholder="Your question for the patient&#8230;"></textarea></div>
+            
+<div class="sms-prev">
+  <div class="sms-lbl"><svg viewBox="0 0 14 14" fill="none"><rect x="1.5" y="2" width="11" height="8.5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 12.5l1.5-2h3L10 12.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>SMS automatically sent to patient</div>
+  <div class="sms-phone">
+    <div class="sms-hdr"><div class="sms-av">EH</div><div><div class="sms-from">Ecura Health</div><div class="sms-num">+1 (888) 000-0000</div></div></div>
+    <div class="sms-bub">Your Ecura Health physician has a follow-up question about your visit. Please log in to your portal to respond.
+
+ecurahealth.com/portal</div>
+    <div class="sms-time">Delivered &middot; Now</div><div class="sms-stop">Reply STOP to opt out</div>
+  </div>
+  <div class="sms-note">No clinical detail in SMS. Full question visible in patient portal only.</div>
+</div>
+
+            <div class="pfooter"><button class="btn bg bsm" onclick="hideAll()">Cancel</button><button class="btn bp bsm" onclick="showComp('clarify')">Send question to patient</button></div>
+          </div>
+        </div>
+        <!-- ESCALATE PANEL -->
+        <div class="subp" id="es-panel" style="border:1px solid var(--pub)">
+          <div class="ph" style="background:var(--pu)"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1.5L10 5.5H7.5V10H4.5V5.5H2L6 1.5Z" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg><span>Escalate or flag this visit</span></div>
+          <div style="padding:13px 15px;background:var(--pul)">
+            <div style="font-size:10px;color:var(--pu);background:var(--pul);border:1px solid var(--pub);border-radius:6px;padding:8px 12px;margin-bottom:10px;line-height:1.6">Escalation routes this case to a covering physician, flags it for quality review, or marks it for future follow-up. Use when the situation requires second opinion, specialist input, or ongoing monitoring.</div>
+            <div class="ep-grid">
+              <button class="ep-r" onclick="this.classList.toggle('on')">Refer to covering physician</button>
+              <button class="ep-r" onclick="this.classList.toggle('on')">Flag for quality review</button>
+              <button class="ep-r" onclick="this.classList.toggle('on')">Complex clinical picture</button>
+              <button class="ep-r" onclick="this.classList.toggle('on')">Specialist review needed</button>
+              <button class="ep-r" onclick="this.classList.toggle('on')">Flag for follow-up in 7 days</button>
+              <button class="ep-r" onclick="this.classList.toggle('on')">Potential safety concern</button>
+              <button class="ep-r" onclick="this.classList.toggle('on')">Unusual drug interaction</button>
+              <button class="ep-r" onclick="this.classList.toggle('on')">Protocol edge case</button>
+            </div>
+            <div style="margin-bottom:10px"><label style="display:block;font-size:9px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Internal notes</label><textarea rows="2" style="width:100%;padding:7px 10px;border:1.5px solid var(--pub);border-radius:7px;font-size:11px;font-family:'Sora',sans-serif;color:var(--ink);outline:none;resize:none;background:var(--card)" placeholder="Notes for escalation record&#8230;"></textarea></div>
+            <div class="pfooter"><button class="btn bg bsm" onclick="hideAll()">Cancel</button><button class="btn bsm" style="background:var(--pu);color:#fff;border:none;font-family:'Sora',sans-serif;cursor:pointer;border-radius:5px;font-size:10px;font-weight:500;padding:4px 9px" onclick="alert('Escalated and flagged.');hideAll()">Confirm escalation</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MESSAGES SCREEN -->
+<div class="scr" id="scr-messages">
+  <div class="sh"><div><h2>Messages</h2><p>4 unread &middot; 2 need physician reply &middot; 18 auto-resolved today</p></div></div>
+  <div class="stats"><div class="st"><div class="stv r">2</div><div class="stl">Needs reply</div></div><div class="st"><div class="stv a">1</div><div class="stl">Side effect</div></div><div class="st"><div class="stv g">18</div><div class="stl">Auto-resolved</div></div><div class="st"><div class="stv s">94%</div><div class="stl">Auto-resolve rate</div></div></div>
+  <div class="mlayout">
+    <div class="ml">
+      <div style="padding:10px 13px;border-bottom:1px solid var(--bdr)"><div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px">Inbox</div><div style="display:flex;gap:4px"><button class="chip on" onclick="chipOn(this)">All</button><button class="chip" onclick="chipOn(this)">Needs reply</button><button class="chip" onclick="chipOn(this)">Auto</button></div></div>
+      <div class="mli sel"><div class="mitop"><span class="miname">Sarah M.</span><span class="mitime">9:14 AM</span></div><div class="micat catse">&#9888; Side effect</div><div class="miprev">My urine is bright orange &mdash; normal?</div></div>
+      <div class="mli"><div class="mitop"><span class="miname">Diane F.</span><span class="mitime">8:48 AM</span></div><div class="micat catni">&#128197; Not improving</div><div class="miprev">Day 3 Bactrim &mdash; still have burning</div></div>
+      <div class="mli"><div class="mitop"><span class="miname">Linda K.</span><span class="mitime">Yesterday</span></div><div class="micat catau">&#10003; Auto-resolved</div><div class="miprev">Where is my prescription?</div></div>
+      <div class="mli"><div class="mitop"><span class="miname">Michael R.</span><span class="mitime">Yesterday</span></div><div class="micat catau">&#10003; Auto-resolved</div><div class="miprev">Can I take this with ibuprofen?</div></div>
+    </div>
+    <div class="tpanel">
+      <div class="thdr"><div><div class="ttitle">Sarah M. &mdash; Side Effect Concern</div><div class="tsub">Visit: UTI &middot; Macrobid 100mg + Pyridium 200mg &middot; Apr 7, 2026</div></div><div style="display:flex;gap:7px"><button class="btn bg bsm">Mark resolved</button><button class="btn bp bsm">Reply</button></div></div>
+      <div class="tmbar"><span class="tml">Templates:</span><button class="tc" onclick="fillReply('pyridium')">Pyridium &mdash; orange urine</button><button class="tc" onclick="fillReply('expected')">Expected side effect</button><button class="tc" onclick="fillReply('urgent')">Refer to urgent care</button><button class="tc" onclick="fillReply('pharmacist')">Redirect to pharmacist</button></div>
+      <div class="thread"><div class="sysmsg">Visit completed Apr 7 &middot; Macrobid 100mg + Pyridium 200mg prescribed</div><div class="bw pt"><div class="bsend">Sarah M. &middot; 9:14 AM</div><div class="bub pt">Hi, I started the medication this morning and my urine has turned bright orange. Is this something I should worry about? It&rsquo;s a bit alarming.</div></div></div>
+      <div class="repa"><div class="repbox"><textarea id="msgReply" rows="3" placeholder="Type reply or select a template above&#8230;"></textarea><div class="repfoot"><span class="repnote">Logged in chart &middot; HIPAA secure &middot; Delivered to portal</span><div style="display:flex;gap:7px"><button class="btn bg bsm" onclick="document.getElementById('msgReply').value=''">Clear</button><button class="btn bp bsm" onclick="alert('Reply sent and logged.')">Send reply</button></div></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PATIENTS SCREEN -->
+<div class="scr" id="scr-patients">
+  <div class="sh"><div><h2>Patient Database</h2><p>47 total patients &middot; 12 active in last 30 days</p></div><div class="shr"><button class="btn bg bsm" onclick="alert('Exporting CSV&#8230;')">Export CSV</button><button class="btn bp bsm">+ New patient</button></div></div>
+  <div style="flex:1;overflow-y:auto;padding:16px 20px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div class="sw"><svg viewBox="0 0 16 16" fill="none"><circle cx="6.5" cy="6.5" r="4.5" stroke="currentColor" stroke-width="1.3"/><path d="M10 10l4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><input type="text" placeholder="Search patients&#8230;"></div>
+      <div style="display:flex;gap:7px"><select style="padding:5px 9px;font-size:11px;border:1px solid var(--bdr);border-radius:7px;font-family:'Sora',sans-serif;background:var(--card)"><option>All conditions</option><option>UTI</option><option>Acne</option></select><button class="btn bg bsm">Filter</button></div>
+    </div>
+    <table class="dbtbl">
+      <tr><th>Patient</th><th>Last visit</th><th>Condition</th><th>Visits</th><th>Status</th><th>Pharmacy</th><th></th></tr>
+      <tr onclick="alert('Open chart')"><td><div class="ptmin"><div class="ptminav">SM</div><div><div class="ptminname">Sarah Monroe</div><div class="ptminid">EH-2026-0047</div></div></div></td><td style="font-family:'DM Mono',monospace;font-size:10px">Apr 11, 2026</td><td><span class="qibadge bu">UTI</span></td><td>3</td><td><span class="tag ts">IN QUEUE</span></td><td style="font-size:10px;color:var(--mu)">CVS #1042</td><td><button class="btn bg bsm">View</button></td></tr>
+      <tr onclick="alert('Open chart')"><td><div class="ptmin"><div class="ptminav">JT</div><div><div class="ptminname">James Torres</div><div class="ptminid">EH-2026-0046</div></div></div></td><td style="font-family:'DM Mono',monospace;font-size:10px">Apr 11, 2026</td><td><span class="qibadge bs">Shingles</span></td><td>1</td><td><span class="tag ts">IN QUEUE</span></td><td style="font-size:10px;color:var(--mu)">Walgreens</td><td><button class="btn bg bsm">View</button></td></tr>
+      <tr onclick="alert('Open chart')"><td><div class="ptmin"><div class="ptminav">DF</div><div><div class="ptminname">Diane Forsythe</div><div class="ptminid">EH-2026-0031</div></div></div></td><td style="font-family:'DM Mono',monospace;font-size:10px">Apr 5, 2026</td><td><span class="qibadge bbc">Birth Control</span></td><td>4</td><td><span class="tag tg">ACTIVE</span></td><td style="font-size:10px;color:var(--mu)">CVS #1042</td><td><button class="btn bg bsm">View</button></td></tr>
+      <tr onclick="alert('Open chart')"><td><div class="ptmin"><div class="ptminav">LK</div><div><div class="ptminname">Linda Kim</div><div class="ptminid">EH-2026-0029</div></div></div></td><td style="font-family:'DM Mono',monospace;font-size:10px">Apr 6, 2026</td><td><span class="qibadge ba">Facial Acne</span></td><td>2</td><td><span class="tag tg">ACTIVE</span></td><td style="font-size:10px;color:var(--mu)">CVS #1042</td><td><button class="btn bg bsm">View</button></td></tr>
+      <tr onclick="alert('Open chart')"><td><div class="ptmin"><div class="ptminav">TW</div><div><div class="ptminname">Tom Wallace</div><div class="ptminid">EH-2026-0012</div></div></div></td><td style="font-family:'DM Mono',monospace;font-size:10px">Apr 11, 2026</td><td><span class="qibadge bh">Genital Herpes</span></td><td>1</td><td><span class="tag ts">IN QUEUE</span></td><td style="font-size:10px;color:var(--mu)">Walgreens</td><td><button class="btn bg bsm">View</button></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- LEDGER SCREEN -->
+<div class="scr" id="scr-ledger">
+  <div class="sh"><div><h2>Financial Ledger</h2><p>April 2026 &middot; All figures USD</p></div><div class="shr"><button class="btn bg bsm">April 2026 &#9660;</button><button class="btn bg bsm" onclick="alert('CSV&#8230;')">CSV</button><button class="btn bg bsm" onclick="alert('XLSX&#8230;')">XLSX</button><button class="btn bp bsm" onclick="alert('PDF&#8230;')">PDF Statement</button></div></div>
+  <div class="elay">
+    <div class="esnav">
+      <div class="esi on"><svg viewBox="0 0 16 16" fill="none"><rect x="1.5" y="1.5" width="13" height="13" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M4.5 5.5h7M4.5 8h7M4.5 10.5h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Transaction Log</div>
+      <div class="esi"><svg viewBox="0 0 16 16" fill="none"><path d="M2 12l4-4 3 3 5-6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Monthly Summary</div>
+      <div class="esi"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.3"/><path d="M8 5v3l2 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Pending</div>
+      <div class="esi"><svg viewBox="0 0 16 16" fill="none"><path d="M2 2h12v12H2z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M5 8h6M5 5.5h6M5 10.5h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Tax / Expenses</div>
+    </div>
+    <div class="ebody">
+      <div class="krow"><div class="kcard"><div class="kv">$7,482</div><div class="kl">Month to date</div><div class="kd">&#8593; 14% vs March</div></div><div class="kcard"><div class="kv">187</div><div class="kl">Visits charged</div><div class="kd">&#8593; 22 vs March</div></div><div class="kcard"><div class="kv">$39.99</div><div class="kl">Avg per visit</div><div class="kd">Stable</div></div><div class="kcard"><div class="kv">$6,890</div><div class="kl">Net after fees</div><div class="kd">Stripe 2.9% + $0.30</div></div></div>
+      <div style="font-size:10px;color:var(--mu);margin-bottom:10px">April 2026 &middot; 187 transactions &middot; Showing most recent 10</div>
+      <table class="ledtbl">
+        <tr><th>Date</th><th>Visit ID</th><th>Patient</th><th>Condition</th><th>Gross</th><th>Fee</th><th>Net</th><th>Status</th></tr>
+        <tr><td>Apr 11</td><td>EH-0411-047</td><td>Sarah M.</td><td>UTI</td><td class="pos">$39.99</td><td style="color:var(--mu2)">-$1.46</td><td class="pos">$38.53</td><td><span class="spnd">Pending</span></td></tr>
+        <tr><td>Apr 11</td><td>EH-0411-046</td><td>James T.</td><td>Shingles</td><td class="pos">$39.99</td><td style="color:var(--mu2)">-$1.46</td><td class="pos">$38.53</td><td><span class="spnd">Pending</span></td></tr>
+        <tr><td>Apr 10</td><td>EH-0410-045</td><td>Robert K.</td><td>Seasonal Allergies</td><td class="pos">$39.99</td><td style="color:var(--mu2)">-$1.46</td><td class="pos">$38.53</td><td><span class="sp">Paid</span></td></tr>
+        <tr><td>Apr 10</td><td>EH-0410-044</td><td>Maria S.</td><td>Eczema</td><td class="pos">$39.99</td><td style="color:var(--mu2)">-$1.46</td><td class="pos">$38.53</td><td><span class="sp">Paid</span></td></tr>
+        <tr><td>Apr 10</td><td>EH-0410-043</td><td>David L.</td><td>Male Hair Loss</td><td class="pos">$39.99</td><td style="color:var(--mu2)">-$1.46</td><td class="pos">$38.53</td><td><span class="sp">Paid</span></td></tr>
+        <tr><td>Apr 9</td><td>EH-0409-042</td><td>Jennifer M.</td><td>Facial Acne</td><td class="pos">$39.99</td><td style="color:var(--mu2)">-$1.46</td><td class="pos">$38.53</td><td><span class="sp">Paid</span></td></tr>
+        <tr><td>Apr 9</td><td>EH-0409-041</td><td>Carlos R.</td><td>UTI</td><td class="pos">$39.99</td><td style="color:var(--mu2)">-$1.46</td><td class="pos">$38.53</td><td><span class="sp">Paid</span></td></tr>
+        <tr><td>Apr 8</td><td>EH-0408-040</td><td>Emma T.</td><td>BV</td><td class="pos">$39.99</td><td style="color:var(--mu2)">-$1.46</td><td class="pos">$38.53</td><td><span class="sp">Paid</span></td></tr>
+        <tr><td>Apr 7</td><td>EH-0407-039</td><td>Alex W.</td><td>Motion Sickness</td><td class="pos">$39.99</td><td style="color:var(--mu2)">-$1.46</td><td class="pos">$38.53</td><td><span class="sp">Paid</span></td></tr>
+        <tr><td>Apr 6</td><td>EH-0406-038</td><td>Priya N.</td><td>Genital Herpes</td><td class="pos">$39.99</td><td style="color:var(--mu2)">-$1.46</td><td class="pos">$38.53</td><td><span class="sp">Paid</span></td></tr>
+        <tr class="tot"><td colspan="4">Month to date total</td><td>$7,482.13</td><td>-$592.13</td><td>$6,890.00</td><td></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ANALYTICS SCREEN -->
+<div class="scr" id="scr-analytics">
+  <div class="sh"><div><h2>Analytics</h2><p>April 2026 &middot; Rolling 30 days</p></div><div class="shr"><button class="btn bg bsm">30 days &#9660;</button><button class="btn bp bsm">Export</button></div></div>
+  <div style="flex:1;overflow-y:auto;padding:16px 20px">
+    <div class="krow"><div class="kcard"><div class="kv" style="color:var(--gn)">187</div><div class="kl">Total visits</div><div class="kd">&#8593; 14% vs last month</div></div><div class="kcard"><div class="kv">94%</div><div class="kl">Approval rate</div><div class="kd">6% rejected or referred</div></div><div class="kcard"><div class="kv">1h 12m</div><div class="kl">Avg review time</div><div class="kd">&#8595; 18 min vs last month</div></div><div class="kcard"><div class="kv" style="color:var(--gn)">$7,482</div><div class="kl">Gross revenue</div><div class="kd">&#8593; $892 vs March</div></div></div>
+    <div class="angrid">
+      <div class="ancard"><div class="antitle">Top conditions by volume</div>
+        <div class="barrow"><div class="barl">UTI</div><div class="bart"><div class="barf" style="width:72%"></div></div><div class="barv">54</div></div>
+        <div class="barrow"><div class="barl">Facial Acne</div><div class="bart"><div class="barf" style="width:42%"></div></div><div class="barv">31</div></div>
+        <div class="barrow"><div class="barl">Seasonal Allergies</div><div class="bart"><div class="barf" style="width:34%"></div></div><div class="barv">25</div></div>
+        <div class="barrow"><div class="barl">Eczema</div><div class="bart"><div class="barf" style="width:24%"></div></div><div class="barv">18</div></div>
+        <div class="barrow"><div class="barl">Birth Control</div><div class="bart"><div class="barf" style="width:18%"></div></div><div class="barv">14</div></div>
+        <div class="barrow"><div class="barl">Other (30+)</div><div class="bart"><div class="barf" style="width:46%"></div></div><div class="barv">45</div></div>
+      </div>
+      <div class="ancard"><div class="antitle">Visit outcomes</div>
+        <div class="barrow"><div class="barl">Approved &amp; prescribed</div><div class="bart"><div class="barf g" style="width:94%"></div></div><div class="barv">94%</div></div>
+        <div class="barrow"><div class="barl">Rejected</div><div class="bart"><div class="barf r" style="width:4%"></div></div><div class="barv">4%</div></div>
+        <div class="barrow"><div class="barl">Referred in-person</div><div class="bart"><div class="barf a" style="width:1%"></div></div><div class="barv">1%</div></div>
+        <div class="barrow"><div class="barl">Clarification sent</div><div class="bart"><div class="barf" style="width:1%;background:var(--slm)"></div></div><div class="barv">1%</div></div>
+        <div class="msrow"><div class="ms"><div class="msv">7</div><div class="msl">Rejections</div></div><div class="ms"><div class="msv">2</div><div class="msl">Referrals</div></div><div class="ms"><div class="msv">2</div><div class="msl">Clarifications</div></div><div class="ms"><div class="msv">$0</div><div class="msl">Charged on reject</div></div></div>
+      </div>
+      <div class="ancard"><div class="antitle">Daily volume (April)</div>
+        <div class="tl" id="trendLine"></div>
+        <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--mu2);font-family:'DM Mono',monospace"><span>Apr 1</span><span>Apr 7</span><span>Apr 11</span></div>
+        <div class="msrow"><div class="ms"><div class="msv">8.5</div><div class="msl">Avg/day</div></div><div class="ms"><div class="msv">17</div><div class="msl">Peak day</div></div><div class="ms"><div class="msv">2h 10m</div><div class="msl">Daily review</div></div></div>
+      </div>
+      <div class="ancard"><div class="antitle">Message resolution</div>
+        <div class="barrow"><div class="barl">Auto-resolved</div><div class="bart"><div class="barf g" style="width:94%"></div></div><div class="barv">94%</div></div>
+        <div class="barrow"><div class="barl">Physician reply needed</div><div class="bart"><div class="barf a" style="width:6%"></div></div><div class="barv">6%</div></div>
+        <div style="height:1px;background:var(--bdr);margin:9px 0"></div>
+        <div class="barrow"><div class="barl">Rx status queries</div><div class="bart"><div class="barf" style="width:48%;background:var(--slm)"></div></div><div class="barv">48%</div></div>
+        <div class="barrow"><div class="barl">Side effects</div><div class="bart"><div class="barf r" style="width:18%"></div></div><div class="barv">18%</div></div>
+        <div class="barrow"><div class="barl">Not improving</div><div class="bart"><div class="barf a" style="width:12%"></div></div><div class="barv">12%</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS SCREEN -->
+
+<!-- TRIAGE LOG SCREEN -->
+<div class="scr" id="scr-triage">
+  <div class="sh">
+    <div>
+      <h2>Triage Log</h2>
+      <p>Auto-redirected visits &middot; System screening decisions &middot; Separate from physician queue</p>
+    </div>
+    <div class="shr">
+      <button class="btn bg bsm" onclick="exportTriageLog()">&#x2193; Export CSV</button>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="st"><div class="stv r">3</div><div class="stl">Redirected today</div></div>
+    <div class="st"><div class="stv a">11</div><div class="stl">This week</div></div>
+    <div class="st"><div class="stv">47</div><div class="stl">This month</div></div>
+    <div class="st"><div class="stv s">94%</div><div class="stl">Top flag: Severe symptoms</div></div>
+    <div class="st"><div class="stv g">0</div><div class="stl">Physician actions required</div></div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+    <div class="tlog-filter">
+      <button class="chip on" onclick="chipOn(this);filterTlog('all')">All conditions</button>
+      <button class="chip" onclick="chipOn(this);filterTlog('uti')">UTI</button>
+      <button class="chip" onclick="chipOn(this);filterTlog('bv')">BV</button>
+      <button class="chip" onclick="chipOn(this);filterTlog('shingles')">Shingles</button>
+      <button class="chip" onclick="chipOn(this);filterTlog('other')">Other</button>
+      <span class="tlog-count" id="tlogCount">Showing 3 of 47 records</span>
+    </div>
+    <div style="flex:1;overflow-y:auto">
+      <table class="tlog-table" id="tlogTable">
+        <thead>
+          <tr>
+            <th style="width:180px">Patient</th>
+            <th style="width:90px">Date &amp; Time</th>
+            <th style="width:100px">Condition</th>
+            <th>Triggering Response</th>
+            <th style="width:200px">Action Taken</th>
+          </tr>
+        </thead>
+        <tbody id="tlogBody">
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="scr" id="scr-settings">
+  <div class="sh"><div><h2>Settings</h2><p>Physician account &middot; Ecura Health</p></div><div class="shr"><button class="btn bp bsm" onclick="alert('Settings saved.')">Save changes</button></div></div>
+  <div style="flex:1;overflow-y:auto;padding:16px 20px">
+    <div class="setgrid">
+      <div class="sc"><div class="sctitle">Physician profile</div><div class="scsub">Your credentials &mdash; used on prescriptions and in the patient portal.</div>
+        <div class="fg"><label>Full name (as on license)</label><input value="[Your Name], MD"></div>
+        <div class="fg"><label>NPI number</label><input value="1234567890" style="font-family:'DM Mono',monospace"></div>
+        <div class="fg"><label>State license(s)</label><input value="CT, MA"></div>
+        <div class="fg"><label>Contact email</label><input type="email" value="physician@ecurahealth.com"></div>
+      </div>
+      <div class="sc"><div class="sctitle">Notifications</div><div class="scsub">Control how you are alerted to new visits and messages.</div>
+        <div class="sr"><div><div class="srl">New visit email alert</div><div class="srd">Email for each new queue entry</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="sr"><div><div class="srl">New visit SMS alert</div><div class="srd">Text for each new submission</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="sr"><div><div class="srl">Urgent case priority alert</div><div class="srd">Immediate alert for flagged urgent visits</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="sr"><div><div class="srl">Message inbox alert</div><div class="srd">Alert when message needs physician reply</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="sr"><div><div class="srl">Daily summary email</div><div class="srd">EOD summary of visits, revenue, messages</div></div><div class="tog" onclick="this.classList.toggle('on')"></div></div>
+      </div>
+      <div class="sc"><div class="sctitle">Review &amp; billing</div><div class="scsub">Configure your SLA and payment settings.</div>
+        <div class="fg"><label>Patient-facing SLA</label><select><option>2 hours (current)</option><option>4 hours</option><option>Same business day</option></select></div>
+        <div class="sr"><div><div class="srl">Charge on approval only</div><div class="srd">No charge for rejected visits</div></div><div class="tog on"></div></div>
+        <div class="fg"><label>Visit fee</label><input value="$39.99"></div>
+        <div class="fg"><label>Stripe payout schedule</label><select><option>Daily automatic</option><option>Weekly</option><option>Manual</option></select></div>
+      </div>
+      <div class="sc"><div class="sctitle">Autoresponder controls</div><div class="scsub">Configure which message types auto-resolve vs. reach your queue.</div>
+        <div class="sr"><div><div class="srl">Rx status auto-resolve (&lt;4 hrs)</div><div class="srd">Send pharmacy info automatically</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="sr"><div><div class="srl">Drug interaction &rarr; pharmacist</div><div class="srd">Auto-redirect to pharmacist</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="sr"><div><div class="srl">Dosing questions auto-resolve</div><div class="srd">Pull answer from visit record</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="sr"><div><div class="srl">Side effects always escalate</div><div class="srd">Never auto-resolve side effects</div></div><div class="tog on"></div></div>
+        <div class="sr"><div><div class="srl">Emergency hard stop active</div><div class="srd">911 screen for breathing/swelling</div></div><div class="tog on"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div></div>
+<div class="cov" id="covOverlay"><div class="cc" id="ccCard"></div></div>
+
+<!-- TRIAGE LOG MODAL -->
+<div class="cov" id="triageModal" onclick="if(event.target===this)closeTriageModal()">
+  <div class="cc" style="width:760px;max-width:95vw">
+    <div class="cc-hdr" style="padding:16px 22px">
+      <div class="cc-icon r" style="background:var(--rdl)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 9v4M12 17h.01" stroke="var(--rd)" stroke-width="2" stroke-linecap="round"/><path d="M3 12a9 9 0 1018 0 9 9 0 00-18 0z" stroke="var(--rd)" stroke-width="1.8"/></svg>
+      </div>
+      <div style="flex:1">
+        <div class="cc-title">Triage Log &mdash; Rejected Today</div>
+        <div class="cc-sub">Auto-redirected by intake screening &middot; No physician action required &middot; No charges processed</div>
+      </div>
+      <button class="btn bg bsm" onclick="closeTriageModal()" style="margin-left:8px">&#x2715; Close</button>
+    </div>
+    <div style="padding:0">
+      <div class="tlog-filter tlog-modal">
+        <div style="font-size:10px;color:var(--mu)">Today, Saturday Apr 18, 2026</div>
+        <div style="display:flex;gap:6px;margin-left:12px">
+          <span class="tlog-badge r">&#x26A0; 2 severe symptoms</span>
+          <span class="tlog-badge r">&#x26A0; 1 male UTI</span>
+        </div>
+        <span class="tlog-count" style="margin-left:auto">3 redirections today</span>
+      </div>
+      <table class="tlog-table" style="width:100%">
+        <thead>
+          <tr>
+            <th style="width:170px">Patient</th>
+            <th style="width:80px">Time</th>
+            <th style="width:85px">Condition</th>
+            <th>Triggering Response</th>
+            <th style="width:180px">Action Taken</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="tlog-name">Sarah J.</div>
+              <div class="tlog-visit">EH-20260418-SJ-003</div>
+            </td>
+            <td style="font-family:'DM Mono',monospace;font-size:10px;color:var(--mu)">11:42 AM</td>
+            <td><span class="tlog-cond bu">UTI</span></td>
+            <td>
+              <span class="tlog-flag r">fever: yes</span>
+              <span style="font-size:10px;color:var(--mu);margin-left:5px">102.4&deg;F &mdash; severe symptom cluster triggered</span>
+              <div style="font-size:10px;color:var(--mu2);margin-top:3px">Also reported: back pain, chills</div>
+            </td>
+            <td class="tlog-action"><strong>Auto-redirected to urgent care</strong><br>Safety redirect page shown &middot; Nearby urgent cares displayed &middot; No charge</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="tlog-name">Michael R.</div>
+              <div class="tlog-visit">EH-20260418-MR-007</div>
+            </td>
+            <td style="font-family:'DM Mono',monospace;font-size:10px;color:var(--mu)">10:18 AM</td>
+            <td><span class="tlog-cond bu">UTI</span></td>
+            <td>
+              <span class="tlog-flag r">sex: male</span>
+              <span style="font-size:10px;color:var(--mu);margin-left:5px">Biological sex assigned at birth: Male</span>
+              <div style="font-size:10px;color:var(--mu2);margin-top:3px">UTIs in biological males require in-person evaluation</div>
+            </td>
+            <td class="tlog-action"><strong>Auto-redirected to in-person care</strong><br>Safety redirect page shown &middot; Primary care referral suggested &middot; No charge</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="tlog-name">Lisa T.</div>
+              <div class="tlog-visit">EH-20260418-LT-001</div>
+            </td>
+            <td style="font-family:'DM Mono',monospace;font-size:10px;color:var(--mu)">8:05 AM</td>
+            <td><span class="tlog-cond bbv">BV</span></td>
+            <td>
+              <span class="tlog-flag r">pregnant: yes</span>
+              <span style="font-size:10px;color:var(--mu);margin-left:5px">Currently pregnant &mdash; BV in pregnancy requires OB management</span>
+            </td>
+            <td class="tlog-action"><strong>Auto-redirected to OB provider</strong><br>Safety redirect page shown &middot; No charge &middot; OB referral recommended</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cc-footer" style="justify-content:space-between;align-items:center">
+      <span class="cc-note" style="font-size:10px;color:var(--mu)">This log is for audit purposes only &middot; No physician action required &middot; All redirections handled by triage system</span>
+      <div style="display:flex;gap:7px">
+        <button class="btn bg bsm" onclick="exportTriageLog()">&#x2193; Export</button>
+        <button class="btn bp bsm" onclick="closeTriageModal();showScr('triage',null)">View full log &rarr;</button>
+        <button class="btn bg bsm" onclick="closeTriageModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showScr(id,el){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));document.getElementById('scr-'+id).classList.add('on');document.querySelectorAll('.sbi').forEach(i=>i.classList.remove('on'));if(el)el.classList.add('on');}
+function selV(el){document.querySelectorAll('.qi').forEach(q=>q.classList.remove('sel'));el.classList.add('sel');el.querySelector('.ndot')?.remove();hideAll();resetAck();}
+function switchTab(btn,id){document.querySelectorAll('.vdtab').forEach(t=>t.classList.remove('on'));btn.classList.add('on');['intake','history','photos','chart'].forEach(t=>{const el=document.getElementById('tab-'+t);if(el)el.style.display=t===id?'block':'none';});}
+let ackDone=false;
+function ackToggle(){
+  const s=document.getElementById('ackSingle');
+  const b=document.getElementById('ackBox');
+  ackDone=!s.classList.contains('ck');
+  s.classList.toggle('ck',ackDone);
+  ['ap','rj','cl','rf','es','editrx'].forEach(id=>{const btn=document.getElementById('btn-'+id);if(btn)btn.disabled=!ackDone;});
+  document.getElementById('ackWarn')?.classList.toggle('show',!ackDone);
+}
+function resetAck(){
+  ackDone=false;
+  const s=document.getElementById('ackSingle');
+  if(s)s.classList.remove('ck');
+  ['ap','rj','cl','rf','es','editrx'].forEach(id=>{const btn=document.getElementById('btn-'+id);if(btn)btn.disabled=true;});
+  document.getElementById('ackWarn')?.classList.remove('show');
+}
+function confirmReject(){
+  const selected=[...document.querySelectorAll('.rr.on')].map(b=>b.textContent.trim()).join(', ');
+  const reasons=selected||'No reason specified';
+  const card=document.getElementById('ccCard');
+  const t=new Date().toLocaleTimeString();
+  card.innerHTML=`<div class="cc-hdr"><div class="cc-icon r"><svg width="28" height="28" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" stroke="#dc2626" stroke-width="2" fill="none"/><path d="M11 11l10 10M21 11l-10 10" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg></div><div><div class="cc-title" style="color:var(--rd)">Visit rejected</div><div class="cc-sub">No prescription issued &middot; No charge to patient &middot; Patient notified</div></div></div><div class="cc-body"><div class="cc-sect"><div class="cc-st">This page says</div><div style="background:var(--rdl);border:1px solid var(--rdb);border-radius:9px;padding:14px 16px;font-size:12px;color:var(--rd);margin-bottom:12px"><strong>Visit rejected.</strong><br>Reason(s): ${reasons}</div><div class="cc-st" style="margin-top:14px">In the live system this would</div><div class="cc-row"><span class="cc-k">1.</span><span class="cc-v">Mark visit as rejected in chart</span></div><div class="cc-row"><span class="cc-k">2.</span><span class="cc-v">Send rejection notification to patient</span></div><div class="cc-row"><span class="cc-k">3.</span><span class="cc-v">Record no charge to patient</span></div><div class="cc-row"><span class="cc-k">4.</span><span class="cc-v">Log rejection reason in EMR</span></div><div class="cc-row"><span class="cc-k">5.</span><span class="cc-v">Send SMS: "Your visit has been reviewed. Please log in for details."</span></div><div class="cc-row"><span class="cc-k">6.</span><span class="cc-v">Move visit to Rejected queue</span></div></div></div><div class="cc-footer"><span class="cc-note">No charge issued &middot; Visit closed &middot; Patient notified</span><button class="btn bg bsm" onclick="document.getElementById('covOverlay').classList.remove('show')">Close</button><button class="btn bred bsm" onclick="document.getElementById('covOverlay').classList.remove('show');hideAll();resetAck()">Done &mdash; next visit</button></div>`;
+  document.getElementById('covOverlay').classList.add('show');
+}
+function showAp(){hideAll();document.getElementById('ap-panel').classList.add('show');}
+function showEditRx(){hideAll();document.getElementById('editrx-panel').classList.add('show');}
+
+function selectAlt(el, med, sig, qty, refills) {
+  document.querySelectorAll('.rx-alt').forEach(r => {
+    r.style.borderColor = 'var(--amb)';
+    r.style.background = 'var(--card)';
+  });
+  el.style.borderColor = 'var(--gn)';
+  el.style.background = 'var(--gnl)';
+  document.getElementById('erx-med').textContent = med;
+  document.getElementById('erx-sig').innerHTML = sig;
+  document.getElementById('erx-qty').textContent = qty;
+  document.getElementById('editrx-preview').style.display = 'block';
+  document.getElementById('editrx-sms').style.display = 'block';
+  document.getElementById('editrx-confirm-btn').disabled = false;
+}
+
+function confirmEditRx() {
+  const med = document.getElementById('erx-med').textContent;
+  const card = document.getElementById('ccCard');
+  const t = new Date().toLocaleTimeString();
+  card.innerHTML = `
+    <div class="cc-hdr">
+      <div class="cc-icon" style="background:var(--aml)"><svg width="28" height="28" viewBox="0 0 32 32" fill="none"><path d="M8 2l16 16-16 16" stroke="var(--am)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 16l2 2-6 6H16V20l6-6z" stroke="var(--am)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+      <div><div class="cc-title" style="color:var(--am)">Prescription updated</div><div class="cc-sub">New Rx transmitted &middot; Patient notified by SMS</div></div>
+    </div>
+    <div class="cc-body">
+      <div class="cc-sect">
+        <div class="cc-st">Updated prescription — In the live system this would</div>
+        <div class="cc-row"><span class="cc-k">1.</span><span class="cc-v">Follow Approve & Prescribe protocol. But if replacing an already sent prescription, cancel original prescription at pharmacy and use the following protocal.</span></div>
+        <div class="cc-row"><span class="cc-k">2.</span><span class="cc-v">Transmit new e-prescription: ${med}</span></div>
+        <div class="cc-row"><span class="cc-k">3.</span><span class="cc-v">Update chart note with prescription change and reason</span></div>
+        <div class="cc-row"><span class="cc-k">4.</span><span class="cc-v">Send patient SMS: "Your prescription has been updated"</span></div>
+        <div class="cc-row"><span class="cc-k">5.</span><span class="cc-v">Log change in EMR audit trail</span></div>
+        <div class="cc-row"><span class="cc-k">6.</span><span class="cc-v">Pharmacy notified &middot; CVS #1042 &middot; New Haven, CT</span></div>
+      </div>
+    </div>
+    <div class="cc-footer">
+      <span class="cc-note">Sent at ${t} &middot; Chart updated &middot; Patient notified</span>
+      <button class="btn bg bsm" onclick="document.getElementById('covOverlay').classList.remove('show')">Close</button>
+      <button class="btn bsm" style="background:var(--am);color:#fff;border:none;font-family:'Sora',sans-serif;cursor:pointer;border-radius:5px;font-size:10px;font-weight:500;padding:4px 9px" onclick="document.getElementById('covOverlay').classList.remove('show');hideAll();resetAck()">Done &mdash; next visit</button>
+    </div>`;
+  document.getElementById('covOverlay').classList.add('show');
+}function showRj(){hideAll();document.getElementById('rj-panel').classList.add('show');}
+function showCl(){hideAll();document.getElementById('cl-panel').classList.add('show');}
+function showEs(){hideAll();document.getElementById('es-panel').classList.add('show');}
+function hideAll(){['ap-panel','rj-panel','cl-panel','es-panel'].forEach(id=>document.getElementById(id)?.classList.remove('show'));document.getElementById('covOverlay').classList.remove('show');}
+function fillCl(t){const ta=document.getElementById('clText');if(ta)ta.value=t;}
+function showComp(type){
+  const card=document.getElementById('ccCard');const t=new Date().toLocaleTimeString();
+  const C={
+    approve:{ic:'g',svg:'<path d="M6 14l6 6 10-10" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',title:'Visit approved',sub:'Prescription transmitted &middot; Patient charged &middot; Chart note generated',color:'var(--gn)',rows:[
+  ['1.','Charge $39.99 to patient&#39;s card on file'],
+  ['2.','When charge is authorized/approved,<br>send e-prescription electronically to CVS Pharmacy #1042'],
+  ['3.','Issue a visit receipt to patient'],
+  ['4.','Generate and save chart note to EMR'],
+  ['5.','Move visit to Completed queue'],
+  ['6.','Send patient SMS confirmation (no clinical detail)']
+],sms:'Your Ecura Health visit is complete. Your prescription has been sent to your pharmacy. Log in to your portal for details and medication instructions.\n\necurahealth.com/portal',smsnote:'No condition name, medication name, or clinical detail in SMS.',note:'Visit moved to Completed queue &middot; Ledger updated &middot; Patient notified',btnC:'var(--gn)',btnL:'Done &mdash; next visit'},
+    reject:{ic:'r',svg:'<circle cx="16" cy="16" r="12" stroke="#dc2626" stroke-width="2" fill="none"/><path d="M11 11l10 10M21 11l-10 10" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round" fill="none"/>',title:'Visit rejected',sub:'No prescription &middot; No charge &middot; Patient notified',color:'var(--rd)',rows:[['Patient','Sarah Monroe (EH-20260411-SM-001)'],['Rejection reason(s)','Selected by physician — logged in chart'],['Patient charge','$0.00 — no charge issued'],['Chart note','Rejection reason saved in EMR'],['Portal message','Reason shown to patient in portal'],['Visit status','Rejected — closed']],sms:'Your Ecura Health visit has been reviewed. We were unable to approve your request at this time. Please log in to your portal for details and next steps.\n\necurahealth.com/portal',smsnote:'No rejection reason or clinical detail in SMS. Full explanation in patient portal only.',note:'No charge issued &middot; Visit closed &middot; Patient portal updated',btnC:'var(--rd)',btnL:'Done &mdash; next visit'},
+    clarify:{ic:'s',svg:'<path d="M4 4h24v16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" stroke="var(--sl)" stroke-width="2" fill="none"/><path d="M4 4l12 9 12-9" stroke="var(--sl)" stroke-width="2" stroke-linecap="round" fill="none"/>',title:'Clarification requested',sub:'Visit paused &middot; Question sent &middot; No charge yet',color:'var(--sl)',rows:[['Patient','Sarah Monroe (EH-20260411-SM-001)'],['Visit status','Paused &mdash; awaiting patient response'],['Patient charge','$0.00 &mdash; held until decision'],['Response window','Patient has 72 hours to respond'],['Auto-close','Visit closes if no response in 72 hours']],sms:'Your Ecura Health physician has a follow-up question about your visit. Please log in to your portal to respond.\n\necurahealth.com/portal',smsnote:'No clinical detail in SMS. Full question in patient portal only.',note:'Visit paused &middot; Patient notified &middot; Queue entry updated',btnC:'var(--sl)',btnL:'Done &mdash; next visit'},
+    refer:{ic:'r',svg:'<path d="M16 4v18M8 12l8-8 8 8" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4 22h24" stroke="#dc2626" stroke-width="2" stroke-linecap="round" fill="none"/>',title:'Patient referred for in-person care',sub:'No prescription &middot; No charge &middot; Patient directed to in-person evaluation',color:'var(--rd)',rows:[['Patient','Sarah Monroe (EH-20260411-SM-001)'],['Referral','In-person evaluation required'],['Patient charge','$0.00 &mdash; no charge'],['Visit status','Referred &mdash; closed']],sms:'Your Ecura Health visit has been reviewed. Your physician recommends an in-person evaluation. Please log in to your portal for details.\n\necurahealth.com/portal',smsnote:'No clinical detail in SMS.',note:'No charge &middot; Visit closed &middot; Patient directed to appropriate care',btnC:'var(--rd)',btnL:'Done &mdash; next visit'}
+  };
+  const cfg=C[type];if(!cfg){hideAll();return;}
+  card.innerHTML=`<div class="cc-hdr"><div class="cc-icon ${cfg.ic}"><svg width="28" height="28" viewBox="0 0 32 32">${cfg.svg}</svg></div><div><div class="cc-title" style="color:${cfg.color}">${cfg.title}</div><div class="cc-sub">${cfg.sub}</div></div></div><div class="cc-body"><div class="cc-sect"><div class="cc-st">Visit summary</div>${cfg.rows.map(r=>`<div class="cc-row"><span class="cc-k">${r[0]}</span><span class="cc-v">${r[1]}</span></div>`).join('')}</div><div class="cc-sect"><div class="cc-st">SMS sent to patient</div><div style="background:var(--ink);border-radius:10px;padding:12px 14px"><div style="background:var(--ink2);border-radius:12px;padding:12px;max-width:280px;margin:0 auto;border:1px solid var(--ink3)"><div style="display:flex;align-items:center;gap:7px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--ink3)"><div style="width:22px;height:22px;border-radius:50%;background:var(--sl);display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:700">EH</div><div><div style="font-size:10px;font-weight:600;color:#fff">Ecura Health</div><div style="font-size:9px;color:#ffffff45;font-family:DM Mono,monospace">+1 (888) 000-0000</div></div></div><div style="background:var(--sl);border-radius:10px 10px 3px 10px;padding:8px 11px;font-size:11px;color:#fff;line-height:1.65;white-space:pre-wrap;margin-bottom:5px">${cfg.sms}</div><div style="font-size:9px;color:#ffffff35;text-align:right;font-family:DM Mono,monospace">Delivered &middot; ${t}</div><div style="font-size:9px;color:#ffffff20;text-align:center;margin-top:5px;font-style:italic">Reply STOP to opt out</div></div><div style="font-size:10px;color:#7fa8d0;text-align:center;margin-top:8px;line-height:1.5">${cfg.smsnote}</div></div></div></div><div class="cc-footer"><span class="cc-note">${cfg.note}</span><button class="btn bg bsm" onclick="document.getElementById('covOverlay').classList.remove('show')">Close</button><button class="btn bsm" style="background:${cfg.btnC};color:#fff;border:none;font-family:'Sora',sans-serif;cursor:pointer;border-radius:5px;font-size:10px;font-weight:500;padding:4px 9px" onclick="document.getElementById('covOverlay').classList.remove('show');hideAll();resetAck()">${cfg.btnL}</button></div>`;
+  document.getElementById('covOverlay').classList.add('show');
+}
+
+// ── TRIAGE LOG ────────────────────────────────────────────────────────────
+const TLOG_DATA = [
+  { id:'EH-20260418-SJ-003', name:'Sarah J.',   time:'11:42 AM', cond:'UTI',      condClass:'bu',
+    flag:'fever: yes', flagDetail:'102.4°F — severe symptom cluster: fever, back pain, chills',
+    action:'Auto-redirected to urgent care', actionDetail:'Safety redirect shown · No charge · Nearby urgent cares displayed', cat:'uti' },
+  { id:'EH-20260418-MR-007', name:'Michael R.', time:'10:18 AM', cond:'UTI',      condClass:'bu',
+    flag:'sex: male',  flagDetail:'Biological sex: Male — UTIs in biological males require in-person evaluation',
+    action:'Auto-redirected to in-person care', actionDetail:'Safety redirect shown · Primary care referral suggested · No charge', cat:'uti' },
+  { id:'EH-20260418-LT-001', name:'Lisa T.',    time:'8:05 AM',  cond:'BV',       condClass:'bbv',
+    flag:'pregnant: yes', flagDetail:'Currently pregnant — BV in pregnancy requires OB management',
+    action:'Auto-redirected to OB provider', actionDetail:'Safety redirect shown · OB referral recommended · No charge', cat:'bv' },
+  { id:'EH-20260416-KW-002', name:'Karen W.',   time:'2:14 PM',  cond:'Shingles', condClass:'bs',
+    flag:'rash_location: eye', flagDetail:'Rash near eye reported — possible herpes zoster ophthalmicus',
+    action:'Emergency hard stop — ER referral', actionDetail:'911 screen shown immediately · No message queued · No charge', cat:'shingles' },
+  { id:'EH-20260415-DM-004', name:'David M.',   time:'9:33 AM',  cond:'UTI',      condClass:'bu',
+    flag:'catheter: yes', flagDetail:'Urinary catheter in place — CAUTI requires in-person evaluation',
+    action:'Auto-redirected to urologist', actionDetail:'Safety redirect shown · Urology referral recommended · No charge', cat:'uti' },
+  { id:'EH-20260414-RP-011', name:'Rachel P.',  time:'4:52 PM',  cond:'BV',       condClass:'bbv',
+    flag:'age: 16',    flagDetail:'Date of birth indicates patient is 16 years old — under 18',
+    action:'Auto-redirected — age requirement', actionDetail:'Safety redirect shown · Pediatric/OB referral suggested · No charge', cat:'bv' },
+  { id:'EH-20260414-TC-009', name:'Tom C.',     time:'11:07 AM', cond:'UTI',      condClass:'bu',
+    flag:'severe: flank_pain', flagDetail:'Flank pain reported — possible pyelonephritis',
+    action:'Auto-redirected to urgent care', actionDetail:'Safety redirect shown · Urgent care recommended · No charge', cat:'uti' },
+];
+
+let tlogFilter = 'all';
+
+function renderTlogBody(filter) {
+  var tbody = document.getElementById('tlogBody');
+  if (!tbody) return;
+  var data = filter === 'all' ? TLOG_DATA : TLOG_DATA.filter(function(r){ return r.cat === filter; });
+  tbody.innerHTML = data.map(function(r) {
+    return '<tr>' +
+      '<td><div class="tlog-name">'+r.name+'</div><div class="tlog-visit">'+r.id+'</div></td>' +
+      '<td style="font-family:DM Mono,monospace;font-size:10px;color:var(--mu)">'+r.time+'</td>' +
+      '<td><span class="tlog-cond '+r.condClass+'">'+r.cond+'</span></td>' +
+      '<td><span class="tlog-flag r">'+r.flag+'</span><span style="font-size:10px;color:var(--mu);margin-left:5px">'+r.flagDetail+'</span></td>' +
+      '<td class="tlog-action"><strong>'+r.action+'</strong><br><span style="font-size:9px">'+r.actionDetail+'</span></td>' +
+      '</tr>';
+  }).join('');
+  var countEl = document.getElementById('tlogCount');
+  if (countEl) countEl.textContent = 'Showing ' + data.length + ' of ' + TLOG_DATA.length + ' records';
+}
+
+function filterTlog(cat) {
+  tlogFilter = cat;
+  renderTlogBody(cat);
+}
+
+function showTriageLog() {
+  document.getElementById('triageModal').classList.add('show');
+}
+
+function closeTriageModal() {
+  document.getElementById('triageModal').classList.remove('show');
+}
+
+function exportTriageLog() {
+  var rows = [['Patient Name','Visit ID','Time','Condition','Triggering Response','Flag Detail','Action Taken','Action Detail']];
+  TLOG_DATA.forEach(function(r){ rows.push([r.name, r.id, r.time, r.cond, r.flag, r.flagDetail, r.action, r.actionDetail]); });
+  var csv = rows.map(function(r){ return r.map(function(v){ return '"'+String(v).replace(/"/g,'""')+'"'; }).join(','); }).join('\n');
+  var a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+  a.download = 'ecura-triage-log-' + new Date().toISOString().slice(0,10) + '.csv';
+  a.click();
+}
+
+// Init triage table on load
+renderTlogBody('all');
+
+const TMPLS={pyridium:'Hi Sarah,\n\nThe orange discoloration is caused by Pyridium (phenazopyridine) — a known and harmless side effect. It can temporarily stain clothing and contact lenses. Take it for 1–2 days only alongside your antibiotic.\n\nContinue your Macrobid and complete the full 5-day course.\n\nEcura Health',expected:'Hi Sarah,\n\nThe side effect you described is a known and expected response to your medication.\n\nContinue as prescribed. Reach out if symptoms worsen.\n\nEcura Health',urgent:'Hi Sarah,\n\nBased on what you have described, please seek in-person evaluation at an urgent care clinic today.\n\nEcura Health',pharmacist:'Hi Sarah,\n\nFor this question, your pharmacist at CVS is the fastest resource — available 24 hours a day.\n\nEcura Health'};
+function fillReply(key){const ta=document.getElementById('msgReply');if(ta)ta.value=TMPLS[key]||'';}
+function chipOn(btn){btn.closest('.qfilt,div').querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));btn.classList.add('on');}
+const data=[5,8,12,7,11,9,15,10,13,17,8];const mx=Math.max(...data);const tl=document.getElementById('trendLine');
+if(tl)data.forEach((v,i)=>{const b=document.createElement('div');b.className='tlb'+(i===data.length-1?' td':'');b.style.height=Math.round(v/mx*100)+'%';b.title=v+' visits';tl.appendChild(b);});
+document.querySelectorAll('.tog').forEach(t=>t.addEventListener('click',function(){this.classList.toggle('on');}));
+</script>
+</body>
+</html>

@@ -19,7 +19,7 @@ workflow:
       description: "Name of the project for which to generate the SRS"
       required: true
     - name: "documents"
-      description: "Specific documents to analyze (defaults to scanning project-docs/ if not provided)"
+      description: "Specific documents to analyze (defaults to scanning project-docs/ plus outputs/requirements-agent/<feature>/requirements-spec.md and open-questions-log.md when present)"
       required: false
 
   instructions: "instructions.md"
@@ -33,9 +33,6 @@ workflow:
 
   handoff:
     suggest:
-      - workflow: "create-test-strategy"
-        agent: "qa-architect"
-        message: "SRS document is complete. Recommend activating Planner (QA Architect) to create a test strategy based on the requirements specification."
       - workflow: "generate-test-cases"
-        agent: "test-case-generator"
+        agent: "test-case-agent"
         message: "SRS document is complete. Recommend activating Scriptor (Test Case Generator) to generate test cases from the functional and non-functional requirements."

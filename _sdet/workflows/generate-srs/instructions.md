@@ -4,7 +4,7 @@
 
 Follow these steps in order to produce a complete IEEE 830 Software Requirements Specification.
 
-**IMPORTANT**: Specifier reads ONLY from `project-docs/`. Do NOT read source code, test files, or any files outside `project-docs/`.
+**IMPORTANT**: Specifier reads ONLY from `project-docs/`, plus one exception: the requirements agent's `outputs/requirements-agent/<feature>/requirements-spec.md` and `open-questions-log.md`. Do NOT read source code, test files, or any other files outside `project-docs/`.
 
 ---
 
@@ -18,6 +18,7 @@ Follow these steps in order to produce a complete IEEE 830 Software Requirements
    - `project-docs/client-documents/` — Client-provided specifications, contracts
    - `project-docs/screenshots/` — UI screenshots and mockups
    - `project-docs/recordings/` — Video or audio recordings (note titles only)
+   - `outputs/requirements-agent/<feature>/requirements-spec.md` + `open-questions-log.md` — Elicitor's validated requirements, when present. Each FR/NFR derived from a `REQ-` requirement cites that ID in **Source**; Blocked requirements and open questions go to Open Items, not into FRs
 3. **Present found documents** in a table:
    | # | File | Location | Type | Size |
    |---|------|----------|------|------|
@@ -131,6 +132,128 @@ Create a matrix linking:
 - Raw data tables
 - Additional diagrams
 - Document version history
+
+### 3.11 Project Sections and Module Workflow Block (required)
+
+These sections are mandatory in addition to the IEEE 830 structure above (moved from the srs-agent YAML, which now points here). Use them at the positions shown.
+
+**Document header** — top of the document:
+```markdown
+# Software Requirements Specification (SRS)
+
+**Project:** {project_name}
+**Version:** 1.0
+**Date:** {date}
+**Prepared By:** SRS Agent
+**Status:** Draft
+```
+
+**Source documents table** — inside 3.1 References:
+```markdown
+### 1.4 Source Documents
+{List of all MOMs, transcripts, and documents used}
+
+| # | Document | Type | Date |
+|---|----------|------|------|
+| 1 | {doc_name} | MOM / Transcript / Client Doc | {date} |
+```
+
+**Portals and user roles** — inside 3.2 User Classes and Characteristics (read portal names from `project-context.md`):
+```markdown
+### 2.2 Portals & Platforms
+{List of portals: Super Admin, Provider, Patient, etc.}
+
+### 2.3 User Roles
+{Actors/personas who will use the system}
+
+| Role | Portal | Description |
+|------|--------|-------------|
+```
+
+**Module workflow block** — inside 3.3, one block per module, placed before that module's `FR-MODULE-NNN` entries. Business rules stated here are also carried into the FR entries; open items roll up into 3.9:
+```markdown
+### 3.1 {Module Name} (e.g., Appointment Management)
+
+#### Overview
+{Brief description of this module -- what it does, why it exists,
+which portal(s) it belongs to}
+
+#### User Roles
+{Who interacts with this module and in what capacity}
+
+#### Workflow Description
+{Detailed step-by-step workflow of how the feature works end-to-end.
+Write as a narrative with numbered steps:}
+
+1. {User does X}
+2. {System responds with Y}
+3. {User selects Z}
+4. ...
+
+{Include sub-workflows where applicable:}
+- **Happy path:** the normal successful flow
+- **Alternate flows:** other valid paths (e.g., recurring appointment vs single)
+- **Error/exception flows:** what happens when something goes wrong
+
+#### Key Discussion Points
+{What was discussed in meetings about this module. Reference which MOM/meeting:}
+- [MOM 2025-10-27] {Decision or discussion point}
+- [MOM 2025-11-11] {Changed from X to Y because...}
+- [Client feedback] {Client requested/clarified...}
+
+#### Business Rules
+{Rules that govern this workflow:}
+- BR-1: {rule}
+- BR-2: {rule}
+
+#### Validations
+{Field-level and form-level validations:}
+- {Field}: {validation rule}
+- {Field}: {validation rule}
+
+#### UI/Screen Details
+{What screens/pages are involved, key UI elements, layout notes:}
+- {Screen name}: {description of key elements}
+- {Form fields}: {list of fields with types}
+
+#### Edge Cases & Exceptions
+{Things that can go wrong, boundary conditions:}
+- {Edge case 1}
+- {Edge case 2}
+
+#### Open Items
+{Unresolved questions or TBD items for this module:}
+- {Open item 1}
+- {Open item 2}
+
+{Repeat Section 3.X for each module/feature}
+```
+
+**Third-party integrations** — inside 3.6 Software Interfaces, one block per integration:
+```markdown
+### 4.1 {Integration Name} (e.g., Twilio SMS)
+- **Purpose:** {what it does}
+- **Vendor:** {preferred vendor}
+- **Integration Points:** {where in the app it connects}
+- **Data Flow:** {what data goes in/out}
+- **Key Discussion Points:** {what was decided about this integration}
+```
+
+**Open items table** — format for 3.9:
+```markdown
+## Open Items & Gaps
+
+| # | Module | Item | Source | Impact | Action Needed |
+|---|--------|------|--------|--------|---------------|
+```
+
+**Revision history** — inside 3.10 Appendix:
+```markdown
+### A. Revision History
+| Version | Date | Author | Changes |
+|---------|------|--------|---------|
+| 1.0 | {date} | SRS Agent | Initial draft |
+```
 
 ---
 

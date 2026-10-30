@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hypothyroidism Refill — Ecura Health</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,300&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f4f6fa; --white:#fff;
+  --sl:#3b5998; --sl-l:#eef1fa; --sl-m:#8fa3d0; --sl-d:#2a4080;
+  --tl-c:#0d9488; --tl-l:#f0fdfa; --tl-m:#5eead4; --tl-d:#0f766e;
+  --tx:#111827; --tm:#374151; --tlx:#6b7280;
+  --bd:#d1d9e6; --bdl:#e8ecf4;
+  --gn:#15803d; --gnl:#f0fdf4; --gnb:#86efac;
+  --am:#b45309; --aml:#fffbeb; --amb:#fcd34d;
+  --rd:#dc2626; --rdl:#fef2f2; --rdb:#fca5a5;
+  --pu:#7c3aed; --pul:#f5f3ff; --pub:#c4b5fd;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh}
+
+/* NAV */
+nav{background:var(--white);border-bottom:1px solid var(--bd);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:50}
+.logo{font-family:'Fraunces',serif;font-size:19px;color:var(--tx);text-decoration:none}
+.logo em{color:var(--sl);font-style:italic}
+.nav-tag{font-size:11px;color:var(--tlx);background:var(--tl-l);border:1px solid var(--tl-m);border-radius:20px;padding:3px 11px;color:var(--tl-d);font-weight:600}
+
+/* PROGRESS */
+#progWrap{background:var(--white);border-bottom:1px solid var(--bd);padding:10px 5%}
+.prog-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--tlx);margin-bottom:5px}
+.prog-track{height:5px;background:var(--bdl);border-radius:3px;overflow:hidden}
+#progFill{height:100%;background:linear-gradient(90deg,var(--tl-d),var(--tl-c));border-radius:3px;width:0%;transition:width .4s ease}
+
+/* STEPS */
+.step{display:none}
+.step.on{display:block;animation:fadeUp .22s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* PAGE */
+.page{max-width:600px;margin:0 auto;padding:28px 20px 80px}
+
+/* CARDS */
+.card{background:var(--white);border:1px solid var(--bd);border-radius:14px;padding:22px;margin-bottom:14px}
+.step-n{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tl-c);margin-bottom:8px}
+.step-q{font-family:'Fraunces',serif;font-size:22px;font-weight:400;line-height:1.3;margin-bottom:6px}
+.step-h{font-size:13px;color:var(--tlx);line-height:1.7}
+
+/* OPTIONS */
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.opt{display:flex;align-items:flex-start;gap:11px;padding:12px 14px;border:1.5px solid var(--bd);border-radius:10px;cursor:pointer;background:var(--white);text-align:left;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--tm);transition:all .15s;width:100%}
+.opt:hover{border-color:var(--tl-m);background:var(--tl-l)}
+.opt.sel{border-color:var(--tl-c);background:var(--tl-l);color:var(--tx)}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--bd);flex-shrink:0;margin-top:1px;transition:.15s}
+.opt.sel .dot{border-color:var(--tl-c);background:var(--tl-c);display:flex;align-items:center;justify-content:center}
+.opt.sel .dot::after{content:'';width:6px;height:6px;background:var(--white);border-radius:50%;display:block}
+
+/* INPUTS */
+.lbl{display:block;font-size:12px;font-weight:600;color:var(--tlx);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;margin-top:14px}
+.inp{width:100%;padding:12px 14px;border:1.5px solid var(--bd);border-radius:10px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--tx);background:var(--white);outline:none;transition:border-color .2s}
+.inp:focus{border-color:var(--tl-c)}
+.sel-inp{width:100%;padding:12px 14px;border:1.5px solid var(--bd);border-radius:10px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--tx);background:var(--white);outline:none;appearance:none}
+.sel-inp:focus{border-color:var(--tl-c)}
+
+/* NOTICES */
+.notice{display:flex;gap:9px;align-items:flex-start;padding:11px 14px;border-radius:9px;font-size:13px;line-height:1.65;margin-top:12px}
+.n-info{background:var(--tl-l);border:1px solid var(--tl-m);color:var(--tl-d)}
+.n-warn{background:var(--aml);border:1px solid var(--amb);color:var(--am)}
+.n-ok{background:var(--gnl);border:1px solid var(--gnb);color:var(--gn)}
+.n-sl{background:var(--sl-l);border:1px solid var(--sl-m);color:var(--sl-d)}
+
+/* HARD STOPS */
+.hstop{border-radius:13px;padding:22px;text-align:center;margin-top:14px}
+.hstop.red{background:var(--rdl);border:2px solid var(--rdb)}
+.hstop.warn{background:var(--aml);border:2px solid var(--amb)}
+.hstop-icon{font-size:34px;margin-bottom:10px}
+.hstop h3{font-family:'Fraunces',serif;font-size:20px;font-weight:400;margin-bottom:8px}
+.hstop.red h3{color:var(--rd)}
+.hstop.warn h3{color:var(--am)}
+.hstop p{font-size:13px;color:var(--tm);line-height:1.7;margin-bottom:14px}
+.hstop-btn{border:none;padding:10px 22px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;color:#fff}
+.hstop.red .hstop-btn{background:var(--rd)}
+.hstop.warn .hstop-btn{background:var(--am)}
+
+/* SYMPTOM GRID - two column checkboxes */
+.sym-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.sym-item{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border:1.5px solid var(--bd);border-radius:9px;cursor:pointer;transition:all .15s;font-size:13px;color:var(--tm);background:var(--white)}
+.sym-item:hover{border-color:var(--tl-m);background:var(--tl-l)}
+.sym-item.sel{border-color:var(--tl-c);background:var(--tl-l);color:var(--tx)}
+.sym-cb{width:16px;height:16px;border-radius:4px;border:2px solid var(--bd);flex-shrink:0;margin-top:1px;transition:.15s;display:flex;align-items:center;justify-content:center}
+.sym-item.sel .sym-cb{background:var(--tl-c);border-color:var(--tl-c)}
+.sym-item.sel .sym-cb::after{content:'✓';font-size:10px;color:#fff;font-weight:700}
+.sym-none{grid-column:1/-1}
+
+/* SEVERITY BADGE */
+.sev-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.04em;margin-left:6px;vertical-align:middle}
+.sev-under{background:var(--sl-l);color:var(--sl-d);border:1px solid var(--sl-m)}
+.sev-over{background:var(--rdl);color:var(--rd);border:1px solid var(--rdb)}
+
+/* TSH RESULT INPUT */
+.tsh-row{display:flex;align-items:center;gap:10px;margin-top:10px}
+.tsh-inp{width:120px;padding:11px 14px;border:1.5px solid var(--bd);border-radius:10px;font-size:18px;font-family:'DM Mono',monospace;text-align:center;outline:none;transition:border-color .2s;color:var(--tx)}
+.tsh-inp:focus{border-color:var(--tl-c)}
+.tsh-unit{font-size:13px;color:var(--tlx)}
+.tsh-range{font-size:11px;color:var(--tlx);background:var(--bdl);border-radius:6px;padding:4px 9px;margin-top:6px;display:inline-block}
+
+/* BUTTONS */
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.row.right{justify-content:flex-end}
+.btn-back{background:transparent;border:1.5px solid var(--bd);color:var(--tlx);padding:10px 20px;border-radius:50px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.15s}
+.btn-back:hover{border-color:var(--tl-m);color:var(--tl-c)}
+.btn-next{background:var(--tl-c);color:#fff;border:none;padding:11px 24px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.15s}
+.btn-next:hover:not(:disabled){background:var(--tl-d)}
+.btn-next:disabled{opacity:.35;cursor:not-allowed}
+
+/* LOGIN */
+.login-wrap{min-height:calc(100vh - 56px);display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{background:var(--white);border:1px solid var(--bd);border-radius:18px;padding:34px 30px;width:100%;max-width:400px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.login-logo{font-family:'Fraunces',serif;font-size:24px;font-weight:400;text-align:center;margin-bottom:4px}
+.login-logo em{color:var(--sl);font-style:italic}
+.login-sub{font-size:13px;color:var(--tlx);text-align:center;margin-bottom:20px}
+.btn-signin{width:100%;background:var(--tl-c);color:#fff;border:none;padding:13px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:6px;transition:.15s}
+.btn-signin:hover{background:var(--tl-d)}
+.btn-guest{width:100%;background:var(--bg);color:var(--tx);border:1.5px solid var(--bd);padding:11px;border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:8px;transition:.15s}
+.btn-guest:hover{border-color:var(--tl-m);background:var(--tl-l)}
+.login-or{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--tlx);margin:12px 0}
+.login-or::before,.login-or::after{content:'';flex:1;height:1px;background:var(--bd)}
+.login-foot{text-align:center;font-size:13px;color:var(--tlx);margin-top:14px}
+.login-foot a{color:var(--tl-c);text-decoration:none;font-weight:600}
+
+/* REFILL BADGE */
+.refill-badge{display:inline-flex;align-items:center;gap:4px;background:var(--tl-l);border:1px solid var(--tl-m);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;color:var(--tl-d);margin-bottom:10px}
+
+/* POLICY / INFO BOXES */
+.policy{background:var(--sl-l);border:1.5px solid var(--sl-m);border-radius:11px;padding:14px 16px;margin-top:14px}
+.policy h4{font-size:13px;font-weight:700;color:var(--sl-d);margin-bottom:5px}
+.policy p{font-size:13px;color:var(--tm);line-height:1.7}
+.pcp{background:var(--tl-l);border:1.5px solid var(--tl-m);border-radius:12px;padding:16px 18px;margin-bottom:14px;display:flex;gap:11px}
+.pcp-icon{font-size:22px;flex-shrink:0}
+.pcp h4{font-size:14px;font-weight:700;color:var(--tl-d);margin-bottom:4px}
+.pcp p{font-size:13px;color:var(--tm);line-height:1.7}
+
+/* PHARMACY */
+.chain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.chain{border:1.5px solid var(--bd);border-radius:10px;padding:12px 6px;text-align:center;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;color:var(--tm);background:var(--white);transition:.15s}
+.chain:hover{border-color:var(--tl-m);background:var(--tl-l)}
+.chain.sel{border-color:var(--tl-c);background:var(--tl-l);color:var(--tl-d)}
+.chain-icon{font-size:18px;margin-bottom:4px}
+.ph-res{border:1.5px solid var(--bd);border-radius:10px;padding:11px 14px;margin-top:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:.15s}
+.ph-res:hover{border-color:var(--tl-m);background:var(--tl-l)}
+.ph-res.sel{border-color:var(--tl-c);background:var(--tl-l)}
+.ph-nm{font-size:13px;font-weight:600}
+.ph-ad{font-size:11px;color:var(--tlx)}
+
+/* CONSENTS */
+.con-row{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border:1.5px solid var(--bd);border-radius:10px;margin-bottom:8px;cursor:pointer;transition:.15s}
+.con-row:hover{border-color:var(--tl-m)}
+.con-row input{margin-top:2px;flex-shrink:0;accent-color:var(--tl-c)}
+.con-row span{font-size:13px;color:var(--tm);line-height:1.6}
+
+/* UPLOAD */
+.upload-box{border:2px dashed var(--bd);border-radius:11px;padding:22px;text-align:center;cursor:pointer;transition:.2s;background:var(--bg)}
+.upload-box:hover{border-color:var(--tl-m);background:var(--tl-l)}
+
+/* SUMMARY */
+.sum-hero{background:var(--white);border:1px solid var(--bd);border-radius:14px;padding:26px;text-align:center;margin-bottom:14px}
+.sum-check{width:60px;height:60px;border-radius:50%;background:var(--gnl);border:2px solid var(--gnb);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.sum-check svg{stroke:var(--gn);width:26px;height:26px;stroke-width:2.5;fill:none}
+.sum-hero h2{font-family:'Fraunces',serif;font-size:24px;font-weight:400;margin-bottom:8px}
+.sum-hero p{font-size:13px;color:var(--tlx);max-width:360px;margin:0 auto;line-height:1.7}
+.sum-sec{background:var(--white);border:1px solid var(--bd);border-radius:13px;padding:18px;margin-bottom:13px}
+.sum-sec h3{font-family:'Fraunces',serif;font-size:17px;font-weight:400;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--bdl)}
+.sum-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bdl);font-size:13px}
+.sum-row:last-child{border-bottom:none}
+.sum-lbl{color:var(--tlx)}
+.sum-val{font-weight:600;color:var(--tx);text-align:right}
+.care{background:var(--white);border:1px solid var(--bd);border-radius:11px;padding:15px 17px;margin-bottom:10px}
+.care h4{font-size:14px;font-weight:600;margin-bottom:9px;display:flex;align-items:center;gap:6px}
+.care ul{list-style:none;padding:0}
+.care ul li{font-size:13px;color:var(--tm);padding:5px 0;border-bottom:1px solid var(--bdl);line-height:1.6;display:flex;gap:7px}
+.care ul li:last-child{border-bottom:none}
+.care ul li::before{content:"→";color:var(--tl-c);font-weight:700;flex-shrink:0}
+.warn-ul{list-style:none;padding:0}
+.warn-ul li{font-size:13px;color:var(--tm);padding:6px 0;border-bottom:1px solid var(--bdl);line-height:1.6;display:flex;gap:6px}
+.warn-ul li:last-child{border-bottom:none}
+.warn-ul li::before{content:"⚠";font-size:11px;flex-shrink:0;margin-top:2px}
+.portal-link{display:block;text-align:center;padding:14px;background:var(--tl-d);color:#fff;border-radius:50px;font-size:14px;font-weight:700;text-decoration:none;margin:20px 0 8px;transition:.15s}
+.portal-link:hover{background:var(--tl-c)}
+.print-link{display:block;text-align:center;padding:11px;background:transparent;color:var(--tlx);border:1.5px solid var(--bd);border-radius:50px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.15s}
+.print-link:hover{border-color:var(--tl-m);color:var(--tl-c)}
+
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:var(--bd);border-radius:2px}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="ecura-conditions-v2.html" class="logo">Ecura<em>Health</em></a>
+  <span class="nav-tag">&#x1f98b; Hypothyroidism &mdash; Refill Visit</span>
+</nav>
+
+<div id="progWrap">
+  <div class="prog-meta">
+    <span id="progLabel">Sign in</span>
+    <span id="progStep"></span>
+  </div>
+  <div class="prog-track"><div id="progFill"></div></div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     LOGIN
+══════════════════════════════════════ -->
+<div class="step on" id="step-login">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo">Ecura<em>Health</em></div>
+      <div class="login-sub">Sign in to start your Hypothyroidism refill visit</div>
+      <div class="notice n-info" style="margin-bottom:18px">
+        For patients 18+ with an existing hypothyroidism diagnosis currently taking levothyroxine or liothyronine.
+      </div>
+      <label class="lbl" style="margin-top:0">Email address</label>
+      <input class="inp" type="email" id="eml" placeholder="you@email.com">
+      <label class="lbl">Password</label>
+      <input class="inp" type="password" id="pw" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;">
+      <button class="btn-signin" onclick="startVisit()">Sign in and start visit</button>
+      <div class="login-or">or</div>
+      <button class="btn-guest" onclick="startVisit()">Continue as guest / new patient</button>
+      <div class="login-foot">No account? <a href="#" onclick="startVisit();return false">Create one free</a></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     STEP 1 — STATE
+══════════════════════════════════════ -->
+<div class="step" id="step-1">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 1 of 10</div>
+      <div class="step-q">What state are you currently in?</div>
+      <div class="step-h">We need to confirm your location. Ecura Health is not available in all states for asynchronous telemedicine.</div>
+      <label class="lbl">Select your state</label>
+      <select class="sel-inp" id="stateSel" onchange="chkState()">
+        <option value="">Choose a state...</option>
+        <option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option>
+        <option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option>
+        <option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option>
+        <option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option>
+        <option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option>
+        <option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option>
+        <option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option>
+        <option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option>
+        <option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option>
+        <option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option>
+        <option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option>
+        <option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option>
+        <option>Wisconsin</option><option>Wyoming</option>
+      </select>
+      <div id="stateStop" style="display:none">
+        <div class="hstop warn" style="margin-top:14px">
+          <div class="hstop-icon">&#x26a0;&#xfe0f;</div>
+          <h3>Not available in your state</h3>
+          <p>Ecura Health does not currently offer async telemedicine in <strong id="stateStopName"></strong>. Please contact your prescribing physician for your refill.</p>
+          <button class="hstop-btn" onclick="document.getElementById('stateSel').value='';document.getElementById('stateStop').style.display='none';document.getElementById('btn1').disabled=true">Choose another state</button>
+        </div>
+      </div>
+    </div>
+    <div class="row right"><button class="btn-next" id="btn1" disabled onclick="goTo(2)">Continue &rarr;</button></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     STEP 2 — DIAGNOSIS CONFIRMATION
+══════════════════════════════════════ -->
+<div class="step" id="step-2">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 2 of 10</div>
+      <div style="margin-bottom:8px"><span class="refill-badge">&#x1f98b; Refill Visit</span></div>
+      <div class="step-q">Has hypothyroidism been diagnosed by a licensed physician?</div>
+      <div class="step-h">This service is for patients with an existing documented diagnosis. We do not provide new thyroid diagnoses.</div>
+      <div class="opts" id="opts2">
+        <button class="opt" onclick="pick2('Yes')"><span class="dot"></span><span><strong>Yes</strong> &mdash; I have a diagnosed hypothyroidism from a physician</span></button>
+        <button class="opt" onclick="pick2('No')"><span class="dot"></span><span><strong>No</strong> &mdash; I have not been formally diagnosed</span></button>
+      </div>
+      <div id="diagStop" style="display:none">
+        <div class="hstop red" style="margin-top:14px">
+          <div class="hstop-icon">&#x1f9ea;</div>
+          <h3>In-person evaluation required</h3>
+          <p>A hypothyroidism diagnosis requires blood work (TSH test) and physician evaluation done in person. Please see your primary care provider or endocrinologist for an initial workup.</p>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(1)">&larr; Back</button>
+      <button class="btn-next" id="btn2" disabled onclick="goTo(3)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     STEP 3 — CURRENT MEDICATION
+══════════════════════════════════════ -->
+<div class="step" id="step-3">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 3 of 10</div>
+      <div class="step-q">What thyroid medication are you currently taking?</div>
+      <div class="step-h">Enter the name exactly as it appears on your prescription label, including the dose.</div>
+
+      <div class="notice n-warn" style="margin-top:12px">
+        <strong>Methimazole and PTU are not available through Ecura Health.</strong> Anti-thyroid medications for hyperthyroidism require close specialist monitoring and cannot be managed asynchronously.
+      </div>
+
+<label class="lbl" style="margin-top:14px">Select your thyroid medication</label>
+      <select class="sel-inp" id="medName" onchange="onMedChange()">
+        <option value="">-- Choose medication --</option>
+        <optgroup label="Levothyroxine (T4) — Generic">
+          <option value="Levothyroxine">Levothyroxine (generic)</option>
+        </optgroup>
+        <optgroup label="Levothyroxine (T4) — Brand Name">
+          <option value="Synthroid">Synthroid</option>
+          <option value="Levoxyl">Levoxyl</option>
+          <option value="Tirosint">Tirosint (gel cap)</option>
+          <option value="Euthyrox">Euthyrox</option>
+          <option value="Unithroid">Unithroid</option>
+        </optgroup>
+        <optgroup label="Liothyronine (T3)">
+          <option value="Liothyronine">Liothyronine (generic)</option>
+          <option value="Cytomel">Cytomel (brand)</option>
+        </optgroup>
+        <optgroup label="Combination T4/T3">
+          <option value="Armour Thyroid">Armour Thyroid (desiccated)</option>
+          <option value="Nature-Throid">Nature-Throid (desiccated)</option>
+          <option value="NP Thyroid">NP Thyroid (desiccated)</option>
+        </optgroup>
+        <optgroup label="Other">
+          <option value="Other">Other (not listed)</option>
+        </optgroup>
+      </select>
+
+      <div id="methStop" style="display:none">
+        <div class="hstop red" style="margin-top:12px">
+          <div class="hstop-icon">&#x26d4;</div>
+          <h3>Not available on this platform</h3>
+          <p>Methimazole, PTU, and other anti-thyroid medications cannot be managed through Ecura Health. Please contact your endocrinologist for your refill.</p>
+        </div>
+      </div>
+
+      <div id="doseWrap" style="display:none;margin-top:14px">
+        <label class="lbl" style="margin-top:0">Select your dose</label>
+        <select class="sel-inp" id="medDose" onchange="chkMed()">
+          <option value="">-- Choose dose --</option>
+        </select>
+      </div>
+
+      <div id="tabletWrap" style="display:none;margin-top:14px">
+        <label class="lbl" style="margin-top:0">How many tablets (or capsules) do you take per dose?</label>
+        <div class="opts" id="optsTablets">
+          <button class="opt" onclick="pickOpt('optsTablets',this);chkMed()"><span class="dot"></span><span>&frac12; tablet (0.5 tablet)</span></button>
+          <button class="opt" onclick="pickOpt('optsTablets',this);chkMed()"><span class="dot"></span><span>1 tablet / capsule</span></button>
+          <button class="opt" onclick="pickOpt('optsTablets',this);chkMed()"><span class="dot"></span><span>1&frac12; tablets (1.5 tablets)</span></button>
+          <button class="opt" onclick="pickOpt('optsTablets',this);chkMed()"><span class="dot"></span><span>2 tablets</span></button>
+        </div>
+      </div>
+
+      <div id="freqWrap" style="display:none;margin-top:14px">
+        <label class="lbl" style="margin-top:0">How often do you take it?</label>
+        <div class="opts" id="optsFreq">
+          <button class="opt" onclick="pickOpt('optsFreq',this);chkMed()"><span class="dot"></span><span>Once daily &mdash; morning on empty stomach (recommended)</span></button>
+          <button class="opt" onclick="pickOpt('optsFreq',this);chkMed()"><span class="dot"></span><span>Once daily &mdash; bedtime (at least 3 hours after eating)</span></button>
+          <button class="opt" onclick="pickOpt('optsFreq',this);chkMed()"><span class="dot"></span><span>Once daily &mdash; another time</span></button>
+          <button class="opt" onclick="pickOpt('optsFreq',this);chkMed()"><span class="dot"></span><span>Twice daily</span></button>
+        </div>
+      </div>
+
+      <div id="rxSummary" style="display:none;margin-top:12px">
+        <div class="notice n-ok">
+          &#x2713;&nbsp;&nbsp;<span id="rxSummaryTxt">Medication selected</span>
+        </div>
+      </div>
+
+
+
+      <label class="lbl" style="margin-top:18px">Photo of your prescription bottle label</label>
+      <p style="font-size:12px;color:var(--tlx);margin-bottom:8px;line-height:1.6">Upload a clear photo of your current prescription bottle showing the medication name, dose, prescribing physician, and the date it was last filled. This helps your physician verify your prescription before issuing a refill.</p>
+      <div class="upload-box" onclick="document.getElementById('rxBottle').click()">
+        <div style="font-size:26px;margin-bottom:6px">&#x1f4a4;</div>
+        <div style="font-size:14px;font-weight:600;color:var(--tm);margin-bottom:3px">Upload prescription bottle photo</div>
+        <div style="font-size:12px;color:var(--tlx)">Click to browse &middot; JPG or PNG &middot; Max 10MB</div>
+        <input type="file" id="rxBottle" accept="image/*" style="display:none" onchange="handleRxUpload(this)">
+      </div>
+      <div id="rxDone" style="display:none;margin-top:8px">
+        <div class="notice n-ok">&#x2713;&nbsp;&nbsp;<span id="rxFilename">Photo uploaded</span></div>
+      </div>
+      <div class="notice n-warn" style="margin-top:8px">
+        Uploading a photo is strongly recommended. If you cannot upload one, your physician may follow up before approving your refill.
+      </div>
+      <p style="font-size:12px;color:var(--tlx);margin-top:10px">Eligible medications: Levothyroxine (generic), Synthroid, Levoxyl, Tirosint, Euthyrox, Liothyronine (Cytomel) for established T3 patients.</p>
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(2)">&larr; Back</button>
+      <button class="btn-next" id="btn3" disabled onclick="goTo(4)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     STEP 4 — UNDERTREATED SYMPTOMS
+══════════════════════════════════════ -->
+<div class="step" id="step-4">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 4 of 10</div>
+      <div class="step-q">Symptoms of <em>undertreated</em> hypothyroidism</div>
+      <div class="step-h">These symptoms suggest your thyroid medication may be too low or not absorbing well. Select any you are currently experiencing, or choose None.</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:12px;margin-bottom:4px">
+        <span style="font-size:12px;font-weight:600;color:var(--tlx)">These are signs your dose may be</span>
+        <span class="sev-badge sev-under">&#x2193; TOO LOW</span>
+      </div>
+      <div class="sym-grid" id="syms4">
+        <button class="sym-item sym-none sel" id="sym4-none" onclick="sym4None()"><span class="sym-cb"></span><span>None of these &mdash; I feel well controlled</span></button>
+        <button class="sym-item" onclick="sym4Toggle(this)"><span class="sym-cb"></span><span>Fatigue or low energy</span></button>
+        <button class="sym-item" onclick="sym4Toggle(this)"><span class="sym-cb"></span><span>Weight gain</span></button>
+        <button class="sym-item" onclick="sym4Toggle(this)"><span class="sym-cb"></span><span>Feeling cold when others are not</span></button>
+        <button class="sym-item" onclick="sym4Toggle(this)"><span class="sym-cb"></span><span>Constipation</span></button>
+        <button class="sym-item" onclick="sym4Toggle(this)"><span class="sym-cb"></span><span>Dry skin or brittle hair/nails</span></button>
+        <button class="sym-item" onclick="sym4Toggle(this)"><span class="sym-cb"></span><span>Brain fog or difficulty concentrating</span></button>
+        <button class="sym-item" onclick="sym4Toggle(this)"><span class="sym-cb"></span><span>Depressed mood</span></button>
+        <button class="sym-item" onclick="sym4Toggle(this)"><span class="sym-cb"></span><span>Muscle aches or cramps</span></button>
+        <button class="sym-item" onclick="sym4Toggle(this)"><span class="sym-cb"></span><span>Puffy face or eyes</span></button>
+        <button class="sym-item" onclick="sym4Toggle(this)"><span class="sym-cb"></span><span>Heavy or irregular periods</span></button>
+        <button class="sym-item" onclick="sym4Toggle(this)"><span class="sym-cb"></span><span>Slow heart rate</span></button>
+      </div>
+      <div id="sym4Warn" style="display:none">
+        <div class="notice n-warn" style="margin-top:10px">
+          Multiple undertreated symptoms noted. Your physician will review these carefully. Your TSH result and absorption timing will also be considered. You may still proceed.
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(3)">&larr; Back</button>
+      <button class="btn-next" id="btn4" onclick="goTo(5)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     STEP 5 — OVERTREATED SYMPTOMS
+══════════════════════════════════════ -->
+<div class="step" id="step-5">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 5 of 10</div>
+      <div class="step-q">Symptoms of <em>overtreated</em> hypothyroidism</div>
+      <div class="step-h">These symptoms suggest your medication dose may be too high. Select any you are experiencing, or choose None.</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:12px;margin-bottom:4px">
+        <span style="font-size:12px;font-weight:600;color:var(--tlx)">These are signs your dose may be</span>
+        <span class="sev-badge sev-over">&#x2191; TOO HIGH</span>
+      </div>
+      <div class="sym-grid" id="syms5">
+        <button class="sym-item sym-none sel" id="sym5-none" onclick="sym5None()"><span class="sym-cb"></span><span>None of these &mdash; I feel well controlled</span></button>
+        <button class="sym-item" onclick="sym5Toggle(this)"><span class="sym-cb"></span><span>Heart racing or palpitations</span></button>
+        <button class="sym-item" onclick="sym5Toggle(this)"><span class="sym-cb"></span><span>Feeling shaky or trembling</span></button>
+        <button class="sym-item" onclick="sym5Toggle(this)"><span class="sym-cb"></span><span>Excessive sweating</span></button>
+        <button class="sym-item" onclick="sym5Toggle(this)"><span class="sym-cb"></span><span>Weight loss despite normal eating</span></button>
+        <button class="sym-item" onclick="sym5Toggle(this)"><span class="sym-cb"></span><span>Anxiety or nervousness</span></button>
+        <button class="sym-item" onclick="sym5Toggle(this)"><span class="sym-cb"></span><span>Heat intolerance</span></button>
+        <button class="sym-item" onclick="sym5Toggle(this)"><span class="sym-cb"></span><span>Diarrhea or loose stools</span></button>
+        <button class="sym-item" onclick="sym5Toggle(this)"><span class="sym-cb"></span><span>Difficulty sleeping</span></button>
+        <button class="sym-item" onclick="sym5Toggle(this)"><span class="sym-cb"></span><span>Irritability</span></button>
+      </div>
+      <div id="sym5Warn" style="display:none">
+        <div class="notice n-warn" style="margin-top:10px">
+          Symptoms of overtreatment noted. Your physician will assess whether a dose adjustment is appropriate. You may still proceed.
+        </div>
+      </div>
+      <div id="sym5Stop" style="display:none">
+        <div class="hstop warn" style="margin-top:12px">
+          <div class="hstop-icon">&#x26a0;&#xfe0f;</div>
+          <h3>Heart symptoms — physician review required</h3>
+          <p>Significant palpitations or rapid heart rate while on levothyroxine may indicate your dose is too high and needs urgent adjustment. Your physician will prioritize your review. You may still submit your visit.</p>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(4)">&larr; Back</button>
+      <button class="btn-next" id="btn5" onclick="goTo(6)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     STEP 6 — TSH LAB RESULT
+══════════════════════════════════════ -->
+<div class="step" id="step-6">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 6 of 10</div>
+      <div class="step-q">Most recent TSH lab result</div>
+      <div class="step-h">TSH (thyroid stimulating hormone) is the primary monitoring test for hypothyroidism. A result within the past 12 months is required for refill approval.</div>
+
+      <label class="lbl">Have you had a TSH test in the past 12 months?</label>
+      <div class="opts" id="opts6">
+        <button class="opt" onclick="pickOpt('opts6',this);show('tshEntry');hide('tshOverdue');document.getElementById('btn6').disabled=false">
+          <span class="dot"></span><span><strong>Yes</strong> &mdash; within the past 12 months</span>
+        </button>
+        <button class="opt" onclick="pickOpt('opts6',this);hide('tshEntry');show('tshOverdue');document.getElementById('btn6').disabled=false">
+          <span class="dot"></span><span><strong>No</strong> &mdash; more than 12 months ago or never</span>
+        </button>
+        <button class="opt" onclick="pickOpt('opts6',this);hide('tshEntry');hide('tshOverdue');document.getElementById('btn6').disabled=false">
+          <span class="dot"></span><span>Not sure &mdash; I cannot remember</span>
+        </button>
+      </div>
+
+      <div id="tshEntry" style="display:none;margin-top:14px">
+        <label class="lbl" style="margin-top:0">TSH result value</label>
+        <div class="tsh-row">
+          <input type="number" class="tsh-inp" id="tshVal" placeholder="2.1" step="0.1" min="0" max="150" oninput="chkTSH()">
+          <span class="tsh-unit">mIU/L</span>
+        </div>
+        <div class="tsh-range">Normal range: 0.5 &ndash; 4.5 mIU/L (may vary by lab)</div>
+        <div id="tshHigh" style="display:none">
+          <div class="notice n-warn" style="margin-top:10px">
+            TSH above 4.5 mIU/L suggests undertreatment. Your physician will review whether a dose adjustment is appropriate.
+          </div>
+        </div>
+        <div id="tshVeryHigh" style="display:none">
+          <div class="hstop red" style="margin-top:12px">
+            <div class="hstop-icon" style="font-size:26px">&#x1f9ec;</div>
+            <h3>TSH significantly elevated</h3>
+            <p>A TSH above 10 mIU/L requires careful physician review. You may still submit your visit &mdash; your physician will decide whether a dose adjustment or in-person evaluation is appropriate.</p>
+          </div>
+        </div>
+        <div id="tshLow" style="display:none">
+          <div class="hstop warn" style="margin-top:12px">
+            <div class="hstop-icon" style="font-size:26px">&#x26a0;&#xfe0f;</div>
+            <h3>TSH below normal range</h3>
+            <p>A TSH below 0.5 mIU/L may indicate your dose is too high. Your physician will review this result. If you have palpitations or heart symptoms, please seek in-person care.</p>
+          </div>
+        </div>
+        <div id="tshOk" style="display:none">
+          <div class="notice n-ok" style="margin-top:10px">
+            &#x2713; TSH within the normal range. Your physician will confirm.
+          </div>
+        </div>
+        <label class="lbl" style="margin-top:14px">Date of TSH test</label>
+        <input class="inp" type="month" id="tshDate">
+      </div>
+
+      <div id="tshOverdue" style="display:none">
+        <div class="notice n-warn" style="margin-top:10px">
+          A TSH test is required for thyroid medication refills. Your physician may approve a short bridge supply and require labs before your next refill. Please plan to get a TSH test soon.
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(5)">&larr; Back</button>
+      <button class="btn-next" id="btn6" disabled onclick="goTo(7)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     STEP 7 — ABSORPTION & INTERACTIONS
+══════════════════════════════════════ -->
+<div class="step" id="step-7">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 7 of 10</div>
+      <div class="step-q">Calcium, iron, and absorption interactions</div>
+      <div class="step-h">Several common supplements and medications can significantly reduce levothyroxine absorption if taken too close together.</div>
+
+      <div class="notice n-info" style="margin-top:0;margin-bottom:14px">
+        <span><strong>Key rule:</strong> Take levothyroxine at least 4 hours apart from calcium carbonate, iron supplements, antacids (calcium-containing), and cholestyramine.</span>
+      </div>
+
+      <label class="lbl" style="margin-top:0">Do you take any calcium supplements?</label>
+      <div class="opts" id="opts7ca">
+        <button class="opt" onclick="pickOpt('opts7ca',this);chk7()"><span class="dot"></span><span>Yes &mdash; and I space them at least 4 hours from my thyroid medication</span></button>
+        <button class="opt" onclick="pickOpt('opts7ca',this);show('caWarn');chk7()"><span class="dot"></span><span>Yes &mdash; but I take them close together or at the same time</span></button>
+        <button class="opt" onclick="pickOpt('opts7ca',this);hide('caWarn');chk7()"><span class="dot"></span><span>No &mdash; I do not take calcium supplements</span></button>
+      </div>
+      <div id="caWarn" style="display:none">
+        <div class="notice n-warn" style="margin-top:8px">
+          Taking calcium close to levothyroxine can significantly reduce how much medication your body absorbs. Your physician will note this as a potential cause of undertreated symptoms.
+        </div>
+      </div>
+
+      <label class="lbl" style="margin-top:18px">Do you take any iron supplements?</label>
+      <div class="opts" id="opts7fe">
+        <button class="opt" onclick="pickOpt('opts7fe',this);chk7()"><span class="dot"></span><span>Yes &mdash; spaced at least 4 hours apart</span></button>
+        <button class="opt" onclick="pickOpt('opts7fe',this);show('feWarn');chk7()"><span class="dot"></span><span>Yes &mdash; taken close together or at the same time</span></button>
+        <button class="opt" onclick="pickOpt('opts7fe',this);hide('feWarn');chk7()"><span class="dot"></span><span>No</span></button>
+      </div>
+      <div id="feWarn" style="display:none">
+        <div class="notice n-warn" style="margin-top:8px">
+          Iron supplements taken within 4 hours of levothyroxine can reduce absorption. Your physician will note this.
+        </div>
+      </div>
+
+      <label class="lbl" style="margin-top:18px">Do you take any antacids regularly? (Tums, Rolaids, proton pump inhibitors)</label>
+      <div class="opts" id="opts7antacid">
+        <button class="opt" onclick="pickOpt('opts7antacid',this);chk7()"><span class="dot"></span><span>Yes &mdash; list below</span></button>
+        <button class="opt" onclick="pickOpt('opts7antacid',this);hide('antacidInput');chk7()"><span class="dot"></span><span>No</span></button>
+      </div>
+      <div id="antacidInput" style="display:none;margin-top:8px">
+        <input class="inp" type="text" id="antacidTxt" placeholder="e.g. Tums daily, Omeprazole 20mg">
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(6)">&larr; Back</button>
+      <button class="btn-next" id="btn7" disabled onclick="goTo(8)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     STEP 8 — MEDICATIONS, PREGNANCY & ALLERGIES
+══════════════════════════════════════ -->
+<div class="step" id="step-8">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 8 of 10</div>
+      <div class="step-q">New medications, pregnancy, and allergies</div>
+      <div class="step-h">Some medications interact with thyroid function or levothyroxine absorption.</div>
+
+      <label class="lbl" style="margin-top:0">Any new prescription medications since your last refill?</label>
+      <div class="opts" id="opts8meds">
+        <button class="opt" onclick="pickOpt('opts8meds',this);show('newMedsInput');chk8()"><span class="dot"></span><span><strong>Yes</strong> &mdash; list below</span></button>
+        <button class="opt" onclick="pickOpt('opts8meds',this);hide('newMedsInput');chk8()"><span class="dot"></span><span><strong>No</strong></span></button>
+      </div>
+      <div id="newMedsInput" style="display:none;margin-top:8px">
+        <textarea class="inp" id="newMedsTxt" rows="2" style="resize:none" placeholder="List new medications (name and dose)..."></textarea>
+      </div>
+
+      <label class="lbl" style="margin-top:18px">Are you pregnant or trying to become pregnant?</label>
+      <div class="opts" id="opts8preg">
+        <button class="opt" onclick="pickOpt('opts8preg',this);show('pregStop');chk8()"><span class="dot"></span><span><strong>Yes</strong> &mdash; I am pregnant or trying to conceive</span></button>
+        <button class="opt" onclick="pickOpt('opts8preg',this);hide('pregStop');chk8()"><span class="dot"></span><span><strong>No</strong></span></button>
+      </div>
+      <div id="pregStop" style="display:none">
+        <div class="hstop warn" style="margin-top:10px">
+          <div class="hstop-icon" style="font-size:26px">&#x1f930;</div>
+          <h3>Pregnancy requires closer monitoring</h3>
+          <p>Thyroid hormone requirements often increase significantly during pregnancy, and TSH targets are tighter than in non-pregnant adults. Your physician will flag this for careful review. We recommend coordinating with your OB or endocrinologist alongside Ecura Health management.</p>
+        </div>
+      </div>
+
+      <label class="lbl" style="margin-top:18px">Are you breastfeeding?</label>
+      <div class="opts" id="opts8bf">
+        <button class="opt" onclick="pickOpt('opts8bf',this);chk8()"><span class="dot"></span><span>Yes</span></button>
+        <button class="opt" onclick="pickOpt('opts8bf',this);chk8()"><span class="dot"></span><span>No</span></button>
+      </div>
+
+      <label class="lbl" style="margin-top:18px">Drug allergies (type None if none)</label>
+      <input class="inp" type="text" id="allergyTxt" placeholder="e.g. Sulfa, Penicillin &mdash; or None" oninput="chk8()">
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(7)">&larr; Back</button>
+      <button class="btn-next" id="btn8" disabled onclick="goTo(9)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     STEP 9 — ADHERENCE & REFILL POLICY
+══════════════════════════════════════ -->
+<div class="step" id="step-9">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 9 of 10</div>
+      <div class="step-q">Medication adherence and refill request</div>
+      <div class="step-h">Consistent daily dosing is especially important for levothyroxine because thyroid hormone levels change slowly &mdash; consistency matters more than with many other medications.</div>
+
+      <label class="lbl" style="margin-top:14px">How consistently do you take your thyroid medication?</label>
+      <div class="opts" id="opts9adh">
+        <button class="opt" onclick="pickOpt('opts9adh',this);chk9()"><span class="dot"></span><span>Every day &mdash; I very rarely miss a dose</span></button>
+        <button class="opt" onclick="pickOpt('opts9adh',this);chk9()"><span class="dot"></span><span>Most days &mdash; I occasionally miss 1 to 2 days per week</span></button>
+        <button class="opt" onclick="pickOpt('opts9adh',this);chk9()"><span class="dot"></span><span>Inconsistently &mdash; I frequently miss doses</span></button>
+      </div>
+
+      <label class="lbl" style="margin-top:18px">How many days of medication do you have remaining?</label>
+      <div class="opts" id="opts9days">
+        <button class="opt" onclick="pickOpt('opts9days',this);chk9()"><span class="dot"></span><span>14 days or fewer &mdash; running low</span></button>
+        <button class="opt" onclick="pickOpt('opts9days',this);chk9()"><span class="dot"></span><span>15 to 30 days remaining</span></button>
+        <button class="opt" onclick="pickOpt('opts9days',this);chk9()"><span class="dot"></span><span>More than 30 days remaining</span></button>
+      </div>
+
+      <div class="policy">
+        <h4>&#x2139;&#xfe0f; Ecura Health refill policy</h4>
+        <p>Ecura Health provides a maximum of <strong>two refills per condition per 12-month period</strong>. Thyroid medication requires ongoing TSH monitoring that must be done in person. After two refills, please schedule an appointment with your prescribing physician or endocrinologist.</p>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(8)">&larr; Back</button>
+      <button class="btn-next" id="btn9" disabled onclick="goTo(10)">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     STEP 10 — IDENTITY & CONSENTS
+══════════════════════════════════════ -->
+<div class="step" id="step-10">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Step 10 of 10</div>
+      <div class="step-q">Identity verification and consents</div>
+      <div class="step-h">Federal telemedicine law requires identity verification before a prescription is issued. This is a one-time requirement.</div>
+
+      <label class="lbl" style="margin-top:14px">Full legal name</label>
+      <input class="inp" type="text" id="fullName" placeholder="As it appears on your government ID" oninput="chk10()">
+
+      <label class="lbl">Date of birth</label>
+      <input class="inp" type="date" id="dob" onchange="chkAge()">
+      <div id="ageStop" style="display:none">
+        <div class="hstop red" style="padding:14px;margin-top:10px">
+          <div class="hstop-icon" style="font-size:26px">&#x1f51e;</div>
+          <h3 style="font-size:17px">Must be 18 or older</h3>
+          <p>Ecura Health services are for patients 18 years and older.</p>
+        </div>
+      </div>
+
+      <label class="lbl" style="margin-top:18px">Government-issued photo ID</label>
+      <div class="upload-box" onclick="document.getElementById('idFile').click()" id="upBox">
+        <div style="font-size:26px;margin-bottom:6px">&#x1faa6;</div>
+        <div style="font-size:14px;font-weight:600;color:var(--tm);margin-bottom:3px">Upload driver's license or passport</div>
+        <div style="font-size:12px;color:var(--tlx)">Click to browse &middot; JPG, PNG, or PDF &middot; Max 10MB</div>
+        <input type="file" id="idFile" accept="image/*,.pdf" style="display:none" onchange="handleUpload(this)">
+      </div>
+      <div id="upDone" style="display:none;margin-top:8px">
+        <div class="notice n-ok">&#x2713;&nbsp;&nbsp;<span id="upName">ID uploaded</span></div>
+      </div>
+
+      <div style="margin-top:16px">
+        <label class="con-row"><input type="checkbox" id="c1" onchange="chk10()"><span>I consent to receive telemedicine services from Ecura Health. I understand this is an asynchronous visit reviewed within 2 hours.</span></label>
+        <label class="con-row"><input type="checkbox" id="c2" onchange="chk10()"><span>I have read and agree to the Ecura Health HIPAA Privacy Notice.</span></label>
+        <label class="con-row"><input type="checkbox" id="c3" onchange="chk10()"><span>I consent to receive SMS notifications about my visit status.</span></label>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(9)">&larr; Back</button>
+      <button class="btn-next" id="btn10" disabled onclick="goTo('pharm')">Continue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PHARMACY
+══════════════════════════════════════ -->
+<div class="step" id="step-pharm">
+  <div class="page">
+    <div class="card">
+      <div class="step-n">Almost done</div>
+      <div class="step-q">Where should we send your prescription?</div>
+      <div class="step-h">Your prescription will be sent electronically and ready within a few hours of physician approval.</div>
+      <div class="chain-grid">
+        <button class="chain" onclick="pickChain(this,'CVS')"><div class="chain-icon">&#x1f48a;</div>CVS</button>
+        <button class="chain" onclick="pickChain(this,'Walgreens')"><div class="chain-icon">&#x1f3e5;</div>Walgreens</button>
+        <button class="chain" onclick="pickChain(this,'Walmart')"><div class="chain-icon">&#x1f3ea;</div>Walmart</button>
+        <button class="chain" onclick="pickChain(this,'Rite Aid')"><div class="chain-icon">&#x1f489;</div>Rite Aid</button>
+        <button class="chain" onclick="pickChain(this,'Costco')"><div class="chain-icon">&#x1f3ac;</div>Costco</button>
+        <button class="chain" onclick="pickChain(this,'Other')"><div class="chain-icon">&#x1f4cd;</div>Other</button>
+      </div>
+      <input class="inp" type="text" id="pharmSearch" placeholder="Search by name or zip code..." style="display:none;margin-top:10px" oninput="chkPharm()">
+      <div id="pharmResults" style="display:none">
+        <div class="ph-res" onclick="selPharm(this,'CVS Pharmacy #1042','123 Main St, New Haven CT')">
+          <div><div class="ph-nm">CVS Pharmacy #1042</div><div class="ph-ad">123 Main St, New Haven, CT 06510</div></div>
+          <span style="font-size:12px;color:var(--tl-c)">Select</span>
+        </div>
+        <div class="ph-res" onclick="selPharm(this,'Walgreens','456 Elm St, New Haven CT')">
+          <div><div class="ph-nm">Walgreens</div><div class="ph-ad">456 Elm St, New Haven, CT 06511</div></div>
+          <span style="font-size:12px;color:var(--tl-c)">Select</span>
+        </div>
+        <div class="ph-res" onclick="selPharm(this,'CVS Pharmacy #2218','789 Chapel St, New Haven CT')">
+          <div><div class="ph-nm">CVS Pharmacy #2218</div><div class="ph-ad">789 Chapel St, New Haven, CT 06511</div></div>
+          <span style="font-size:12px;color:var(--tl-c)">Select</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <p style="font-size:13px;font-weight:600;color:var(--tm);margin-bottom:10px">Or use mail-order pharmacy</p>
+      <div class="opts" id="optsMailOrder">
+        <button class="opt" onclick="pickOpt('optsMailOrder',this);selMailOrder('Express Scripts')"><span class="dot"></span><span>Express Scripts</span></button>
+        <button class="opt" onclick="pickOpt('optsMailOrder',this);selMailOrder('Optum Rx')"><span class="dot"></span><span>Optum Rx</span></button>
+        <button class="opt" onclick="pickOpt('optsMailOrder',this);selMailOrder('CVS Caremark')"><span class="dot"></span><span>CVS Caremark (mail order)</span></button>
+        <button class="opt" onclick="pickOpt('optsMailOrder',this);selMailOrder('Amazon Pharmacy')"><span class="dot"></span><span>Amazon Pharmacy</span></button>
+      </div>
+    </div>
+    <div id="pharmConfirm" style="display:none;margin-bottom:14px">
+      <div class="notice n-ok">&#x2713;&nbsp;&nbsp;<span id="pharmConfirmTxt">Pharmacy selected</span></div>
+    </div>
+    <div class="row">
+      <button class="btn-back" onclick="goTo(10)">&larr; Back</button>
+      <button class="btn-next" id="btnPharm" disabled onclick="submitVisit()">Submit visit &rarr;</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     SUMMARY
+══════════════════════════════════════ -->
+<div class="step" id="step-summary">
+  <div class="page">
+
+    <div class="sum-hero">
+      <div class="sum-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h2>Visit Submitted Successfully</h2>
+      <p>Your Hypothyroidism Refill intake form has been received. Your physician will review and respond within 2 hours.</p>
+    </div>
+
+    <div class="sum-sec">
+      <h3>What Happens Next</h3>
+      <div class="sum-row"><span class="sum-lbl">Physician review</span><span class="sum-val">Within 2 hours</span></div>
+      <div class="sum-row"><span class="sum-lbl">Notification</span><span class="sum-val">SMS when decision is made</span></div>
+      <div class="sum-row"><span class="sum-lbl">Prescription sent to</span><span class="sum-val" id="sumPharm">Your selected pharmacy</span></div>
+      <div class="sum-row"><span class="sum-lbl">Charge</span><span class="sum-val">$39.99 on approval only</span></div>
+    </div>
+
+    <!-- Refill policy -->
+    <div style="background:var(--aml);border:1.5px solid var(--amb);border-radius:12px;padding:15px 17px;margin-bottom:14px">
+      <div style="font-size:13px;font-weight:700;color:var(--am);margin-bottom:5px">&#x26a0;&#xfe0f; Refill policy</div>
+      <p style="font-size:13px;color:var(--tm);line-height:1.7">Ecura Health provides a maximum of <strong>two refills per condition per 12-month period</strong>. This visit counts toward your hypothyroidism refill limit. After two refills, please see your prescribing physician or endocrinologist for ongoing management.</p>
+    </div>
+
+    <!-- PCP follow-up -->
+    <div class="pcp">
+      <div class="pcp-icon">&#x1f9ea;</div>
+      <div>
+        <h4>Follow up with your physician or endocrinologist</h4>
+        <p>Hypothyroidism requires regular TSH monitoring that cannot be fully managed asynchronously. Your prescribing physician should review your labs, check your dose, and evaluate your symptoms at least once per year &mdash; and sooner if your symptoms are not well controlled.</p>
+      </div>
+    </div>
+
+    <!-- Home care -->
+    <div class="sum-sec">
+      <h3>Hypothyroidism Home Care &amp; Management</h3>
+      <p style="font-size:13px;color:var(--tlx);margin-bottom:14px;line-height:1.7">These strategies support optimal thyroid hormone absorption and overall thyroid health.</p>
+
+      <div class="care">
+        <h4>&#x23f0; Medication timing &amp; absorption</h4>
+        <ul>
+          <li>Take levothyroxine first thing in the morning on an empty stomach, 30&ndash;60 minutes before food, coffee, or other medications</li>
+          <li>Wait at least 4 hours before taking calcium carbonate, iron supplements, or antacids</li>
+          <li>Avoid taking it with fiber supplements, cholestyramine, or sucralfate</li>
+          <li>If you switch brands or go from brand to generic, get a TSH recheck in 6 weeks &mdash; absorption can vary</li>
+          <li>If morning dosing is not possible, bedtime dosing (at least 3 hours after the last meal) is an acceptable alternative</li>
+        </ul>
+      </div>
+
+      <div class="care">
+        <h4>&#x1f957; Diet &amp; nutrition</h4>
+        <ul>
+          <li>Soy products (tofu, soy milk, edamame) in large amounts can interfere with levothyroxine absorption &mdash; avoid around medication time</li>
+          <li>High-fiber diets may reduce absorption &mdash; keep fiber intake consistent rather than suddenly increasing it</li>
+          <li>Selenium-rich foods (Brazil nuts, tuna, sardines) support thyroid function &mdash; one Brazil nut per day is sufficient</li>
+          <li>Iodine deficiency is rare in the US &mdash; avoid high-dose iodine supplements unless directed by your doctor</li>
+        </ul>
+      </div>
+
+      <div class="care">
+        <h4>&#x1f3c3; Energy &amp; activity</h4>
+        <ul>
+          <li>Fatigue often improves as your TSH reaches goal &mdash; be patient when starting or adjusting medication</li>
+          <li>Regular moderate exercise helps with energy, mood, and weight management</li>
+          <li>If fatigue is severe despite a normal TSH, discuss other causes with your physician (vitamin D, B12, iron deficiency)</li>
+        </ul>
+      </div>
+
+      <div class="care">
+        <h4>&#x1f9e0; Monitoring &amp; tracking</h4>
+        <ul>
+          <li>Keep a symptom log &mdash; note energy levels, weight, mood, and temperature sensitivity weekly</li>
+          <li>Don't skip doses then double up &mdash; take the missed dose as soon as you remember unless it is almost time for the next one</li>
+          <li>Travel tip: keep a 2-week emergency supply in your carry-on when flying</li>
+          <li>Alert any new prescriber or surgeon that you take levothyroxine &mdash; it interacts with several perioperative medications</li>
+        </ul>
+      </div>
+
+      <div class="care">
+        <h4>&#x1f9b7; Dental &amp; procedure considerations</h4>
+        <ul>
+          <li>If you are scheduled for a procedure requiring sedation, inform your anesthesiologist that you take levothyroxine</li>
+          <li>Some dental procedures use epinephrine &mdash; alert your dentist if you have symptoms of overtreatment (palpitations, tremor)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- When to seek care -->
+    <div class="sum-sec">
+      <h3>When to Seek Immediate Care</h3>
+      <p style="font-size:13px;color:var(--tlx);margin-bottom:10px">Contact your physician promptly or go to the ER if you experience:</p>
+      <ul class="warn-ul">
+        <li>Chest pain, palpitations, or irregular heartbeat &mdash; may indicate overtreatment</li>
+        <li>Severe shortness of breath or swelling in legs &mdash; rare myxedema emergency</li>
+        <li>Extreme fatigue, confusion, or very low body temperature &mdash; signs of myxedema coma (rare, seek emergency care)</li>
+        <li>Rapid unexplained weight loss, excessive sweating, tremors &mdash; may indicate over-medication</li>
+        <li>New neck swelling, difficulty swallowing, or change in voice &mdash; see your physician promptly</li>
+      </ul>
+    </div>
+
+    <a href="ecura-patient-portal.html" class="portal-link">Go to my patient portal &rarr;</a>
+    <p style="font-size:12px;color:var(--tlx);text-align:center;margin-bottom:14px">Track your visit status, view your prescription, and message your physician</p>
+    <button class="print-link" onclick="window.print()">&#x1f5a8; Print / Save summary</button>
+
+  </div>
+</div>
+
+
+<script>
+var PHARM = '';
+
+var PROG = {
+  'login':   [0,   'Sign in',                  ''],
+  '1':       [9,   'State eligibility',         'Step 1 of 10'],
+  '2':       [18,  'Diagnosis confirmation',    'Step 2 of 10'],
+  '3':       [27,  'Current medication',        'Step 3 of 10'],
+  '4':       [36,  'Undertreated symptoms',     'Step 4 of 10'],
+  '5':       [45,  'Overtreated symptoms',      'Step 5 of 10'],
+  '6':       [54,  'TSH lab result',            'Step 6 of 10'],
+  '7':       [63,  'Absorption & interactions', 'Step 7 of 10'],
+  '8':       [72,  'Medications & pregnancy',   'Step 8 of 10'],
+  '9':       [81,  'Adherence & policy',        'Step 9 of 10'],
+  '10':      [90,  'Identity & consents',       'Step 10 of 10'],
+  'pharm':   [96,  'Pharmacy selection',        'Almost done'],
+  'summary': [100, 'Submitted',                 '']
+};
+
+// ── NAVIGATION ────────────────────────────────────────────────────────────────
+function goTo(id) {
+  var key = String(id);
+  document.querySelectorAll('.step').forEach(function(s){ s.classList.remove('on'); });
+  var el = document.getElementById('step-' + key);
+  if (el) el.classList.add('on');
+  var p = PROG[key];
+  if (p) {
+    document.getElementById('progFill').style.width = p[0] + '%';
+    document.getElementById('progLabel').textContent = p[1];
+    document.getElementById('progStep').textContent = p[2];
+    document.getElementById('progWrap').style.display = p[0] === 100 ? 'none' : 'block';
+  }
+  window.scrollTo(0, 0);
+}
+
+function startVisit() { goTo(1); }
+
+// ── HELPERS ───────────────────────────────────────────────────────────────────
+function show(id) { var e = document.getElementById(id); if(e) e.style.display='block'; }
+function hide(id) { var e = document.getElementById(id); if(e) e.style.display='none'; }
+
+function pickOpt(gid, btn) {
+  var g = document.getElementById(gid);
+  if(g) g.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel'); });
+  btn.classList.add('sel');
+}
+
+function getSel(gid) {
+  var g = document.getElementById(gid);
+  if(!g) return null;
+  var s = g.querySelector('.opt.sel');
+  return s ? s.textContent.trim() : null;
+}
+
+// ── STEP 1 — STATE ────────────────────────────────────────────────────────────
+var BLOCKED = ['Alaska','Arizona','Arkansas','Delaware','Indiana','Kansas','Kentucky',
+               'Minnesota','Mississippi','New Mexico','New York','Rhode Island',
+               'Tennessee','Vermont','West Virginia'];
+
+function chkState() {
+  var v = document.getElementById('stateSel').value;
+  hide('stateStop');
+  document.getElementById('btn1').disabled = true;
+  if (!v) return;
+  if (BLOCKED.indexOf(v) !== -1) {
+    document.getElementById('stateStopName').textContent = v;
+    show('stateStop');
+  } else {
+    document.getElementById('btn1').disabled = false;
+  }
+}
+
+// ── STEP 2 — DIAGNOSIS ────────────────────────────────────────────────────────
+function pick2(val) {
+  var g = document.getElementById('opts2');
+  g.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel'); });
+  g.querySelectorAll('.opt')[val === 'Yes' ? 0 : 1].classList.add('sel');
+  hide('diagStop');
+  document.getElementById('btn2').disabled = true;
+  if (val === 'Yes') {
+    document.getElementById('btn2').disabled = false;
+  } else {
+    show('diagStop');
+  }
+}
+
+// ── STEP 3 — MEDICATION ───────────────────────────────────────────────────────
+
+// ── THYROID DOSE DATA ────────────────────────────────────────────────────────
+var THYROID_DOSES = {
+  'Levothyroxine':   ['12.5mcg','25mcg','37.5mcg','50mcg','62.5mcg','75mcg','88mcg','100mcg','112mcg','125mcg','137mcg','150mcg','175mcg','200mcg','300mcg'],
+  'Synthroid':       ['12.5mcg (0.0125mg)','25mcg (0.025mg)','37.5mcg (0.0375mg)','50mcg (0.05mg)','75mcg (0.075mg)','88mcg (0.088mg)','100mcg (0.1mg)','112mcg (0.112mg)','125mcg (0.125mg)','137mcg (0.137mg)','150mcg (0.15mg)','175mcg (0.175mg)','200mcg (0.2mg)'],
+  'Levoxyl':         ['25mcg','50mcg','75mcg','88mcg','100mcg','112mcg','125mcg','137mcg','150mcg','175mcg','200mcg'],
+  'Tirosint':        ['13mcg','25mcg','37.5mcg','44mcg','50mcg','62.5mcg','75mcg','88mcg','100mcg','112mcg','125mcg','137mcg','150mcg','175mcg','200mcg'],
+  'Euthyrox':        ['25mcg','50mcg','75mcg','100mcg','112mcg','125mcg','137mcg','150mcg','175mcg','200mcg'],
+  'Unithroid':       ['25mcg','50mcg','75mcg','88mcg','100mcg','112mcg','125mcg','150mcg','175mcg','200mcg','300mcg'],
+  'Liothyronine':    ['5mcg','10mcg','25mcg','50mcg'],
+  'Cytomel':         ['5mcg','10mcg','25mcg','50mcg'],
+  'Armour Thyroid':  ['15mg (1/4 grain)','30mg (1/2 grain)','60mg (1 grain)','90mg (1.5 grain)','120mg (2 grain)','180mg (3 grain)','240mg (4 grain)','300mg (5 grain)'],
+  'Nature-Throid':   ['16.25mg (1/4 grain)','32.5mg (1/2 grain)','48.75mg (3/4 grain)','65mg (1 grain)','97.5mg (1.5 grain)','130mg (2 grain)','195mg (3 grain)'],
+  'NP Thyroid':      ['15mg','30mg','60mg','90mg','120mg'],
+  'Other':           ['Custom dose']
+};
+
+function onMedChange() {
+  var med = document.getElementById('medName').value;
+  var doseWrap   = document.getElementById('doseWrap');
+  var tabletWrap = document.getElementById('tabletWrap');
+  var freqWrap   = document.getElementById('freqWrap');
+  var rxSummary  = document.getElementById('rxSummary');
+
+  doseWrap.style.display   = 'none';
+  tabletWrap.style.display = 'none';
+  freqWrap.style.display   = 'none';
+  rxSummary.style.display  = 'none';
+  document.getElementById('btn3').disabled = true;
+
+  if (!med) return;
+
+  var doses = THYROID_DOSES[med] || ['Custom dose'];
+  var doseEl = document.getElementById('medDose');
+  doseEl.innerHTML = '<option value="">-- Choose dose --</option>';
+  doses.forEach(function(d) {
+    var opt = document.createElement('option');
+    opt.value = d; opt.textContent = d;
+    doseEl.appendChild(opt);
+  });
+  doseWrap.style.display = 'block';
+  chkMed();
+}
+
+function chkMed() {
+  var med    = document.getElementById('medName').value;
+  var dose   = document.getElementById('medDose').value;
+  var tablet = getSel('optsTablets');
+  var freq   = getSel('optsFreq');
+
+  document.getElementById('tabletWrap').style.display = dose ? 'block' : 'none';
+  document.getElementById('freqWrap').style.display   = tablet ? 'block' : 'none';
+
+  var isMeth = false; // handled in dropdown — no hyperthyroid meds available to select
+
+  if (med && dose && tablet && freq) {
+    document.getElementById('rxSummaryTxt').textContent =
+      med + ' ' + dose + ' — ' + tablet + ' — ' + freq;
+    document.getElementById('rxSummary').style.display = 'block';
+    document.getElementById('btn3').disabled = false;
+  } else {
+    document.getElementById('rxSummary').style.display = 'none';
+    document.getElementById('btn3').disabled = true;
+  }
+}
+
+
+// ── STEP 4 — UNDERTREATED SYMPTOMS ───────────────────────────────────────────
+var sym4Selected = [];
+
+function sym4None() {
+  sym4Selected = [];
+  document.querySelectorAll('#syms4 .sym-item').forEach(function(s){ s.classList.remove('sel'); });
+  document.getElementById('sym4-none').classList.add('sel');
+  hide('sym4Warn');
+}
+
+function sym4Toggle(btn) {
+  document.getElementById('sym4-none').classList.remove('sel');
+  btn.classList.toggle('sel');
+  var sel = document.querySelectorAll('#syms4 .sym-item.sel:not(.sym-none)');
+  document.getElementById('sym4Warn').style.display = sel.length >= 3 ? 'block' : 'none';
+}
+
+// ── STEP 5 — OVERTREATED SYMPTOMS ────────────────────────────────────────────
+function sym5None() {
+  document.querySelectorAll('#syms5 .sym-item').forEach(function(s){ s.classList.remove('sel'); });
+  document.getElementById('sym5-none').classList.add('sel');
+  hide('sym5Warn');
+  hide('sym5Stop');
+}
+
+function sym5Toggle(btn) {
+  document.getElementById('sym5-none').classList.remove('sel');
+  btn.classList.toggle('sel');
+  var sel = document.querySelectorAll('#syms5 .sym-item.sel:not(.sym-none)');
+  var texts = Array.from(sel).map(function(s){ return s.textContent.toLowerCase(); });
+  var hasPalp = texts.some(function(t){ return t.indexOf('palpit') !== -1 || t.indexOf('heart') !== -1; });
+  hide('sym5Warn');
+  hide('sym5Stop');
+  if (hasPalp) {
+    show('sym5Stop');
+  } else if (sel.length >= 2) {
+    show('sym5Warn');
+  }
+}
+
+// ── STEP 6 — TSH ─────────────────────────────────────────────────────────────
+function chkTSH() {
+  var v = parseFloat(document.getElementById('tshVal').value);
+  hide('tshHigh'); hide('tshVeryHigh'); hide('tshLow'); hide('tshOk');
+  if (isNaN(v) || v <= 0) return;
+  if (v > 10)      { show('tshVeryHigh'); }
+  else if (v > 4.5) { show('tshHigh'); }
+  else if (v < 0.5) { show('tshLow'); }
+  else               { show('tshOk'); }
+}
+
+// ── STEP 7 — ABSORPTION ───────────────────────────────────────────────────────
+function chk7() {
+  var ca = getSel('opts7ca');
+  var fe = getSel('opts7fe');
+  var ac = getSel('opts7antacid');
+  document.getElementById('btn7').disabled = !ca || !fe || !ac;
+  // show antacid input if Yes selected
+  var acSel = document.querySelector('#opts7antacid .opt.sel');
+  if (acSel && acSel.textContent.trim().indexOf('Yes') === 0) {
+    show('antacidInput');
+  }
+}
+
+// ── STEP 8 — MEDS & PREGNANCY ─────────────────────────────────────────────────
+function chk8() {
+  var meds = getSel('opts8meds');
+  var preg = getSel('opts8preg');
+  var bf   = getSel('opts8bf');
+  var alg  = (document.getElementById('allergyTxt').value || '').trim();
+  document.getElementById('btn8').disabled = !meds || !preg || !bf || !alg;
+}
+
+// ── STEP 9 — ADHERENCE ───────────────────────────────────────────────────────
+function chk9() {
+  var a = getSel('opts9adh');
+  var d = getSel('opts9days');
+  document.getElementById('btn9').disabled = !a || !d;
+}
+
+// ── STEP 10 — IDENTITY ───────────────────────────────────────────────────────
+function chkAge() {
+  var dob = document.getElementById('dob').value;
+  if (!dob) return;
+  var age = (Date.now() - new Date(dob).getTime()) / 31557600000;
+  document.getElementById('ageStop').style.display = age < 18 ? 'block' : 'none';
+  chk10();
+}
+function chk10() {
+  var nm  = (document.getElementById('fullName').value || '').trim();
+  var dob = document.getElementById('dob').value;
+  var age = dob ? (Date.now() - new Date(dob).getTime()) / 31557600000 : 0;
+  var c1  = document.getElementById('c1').checked;
+  var c2  = document.getElementById('c2').checked;
+  var c3  = document.getElementById('c3').checked;
+  document.getElementById('btn10').disabled = !nm || !dob || age < 18 || !c1 || !c2 || !c3;
+}
+function handleUpload(inp) {
+  if (inp.files && inp.files[0]) {
+    document.getElementById('upName').textContent = inp.files[0].name;
+    show('upDone');
+    chk10();
+  }
+}
+
+// ── PHARMACY ──────────────────────────────────────────────────────────────────
+function pickChain(btn, name) {
+  document.querySelectorAll('.chain').forEach(function(c){ c.classList.remove('sel'); });
+  btn.classList.add('sel');
+  document.getElementById('optsMailOrder').querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel'); });
+  PHARM = '';
+  hide('pharmConfirm');
+  document.getElementById('btnPharm').disabled = true;
+  if (name === 'Other') {
+    var s = document.getElementById('pharmSearch');
+    s.style.display = 'block';
+    s.placeholder = 'Enter pharmacy name and address...';
+    hide('pharmResults');
+  } else {
+    var s2 = document.getElementById('pharmSearch');
+    s2.style.display = 'block';
+    s2.placeholder = 'Search ' + name + ' by zip code...';
+    show('pharmResults');
+  }
+}
+function chkPharm() {
+  var v = (document.getElementById('pharmSearch').value || '').trim();
+  if (v.length > 3) {
+    PHARM = v;
+    document.getElementById('pharmConfirmTxt').textContent = 'Sending to: ' + v;
+    show('pharmConfirm');
+    document.getElementById('btnPharm').disabled = false;
+  }
+}
+function selPharm(row, name, addr) {
+  document.querySelectorAll('.ph-res').forEach(function(r){ r.classList.remove('sel'); });
+  row.classList.add('sel');
+  PHARM = name + ' \u2014 ' + addr;
+  document.getElementById('pharmConfirmTxt').textContent = 'Sending to: ' + name;
+  show('pharmConfirm');
+  document.getElementById('btnPharm').disabled = false;
+}
+function selMailOrder(name) {
+  document.querySelectorAll('.chain').forEach(function(c){ c.classList.remove('sel'); });
+  hide('pharmSearch'); hide('pharmResults');
+  PHARM = name + ' (mail order)';
+  document.getElementById('pharmConfirmTxt').textContent = 'Sending to: ' + name;
+  show('pharmConfirm');
+  document.getElementById('btnPharm').disabled = false;
+}
+
+// ── SUBMIT ────────────────────────────────────────────────────────────────────
+function handleRxUpload(inp) {
+  if (inp.files && inp.files[0]) {
+    document.getElementById('rxFilename').textContent = inp.files[0].name;
+    show('rxDone');
+  }
+}
+
+function submitVisit() {
+  document.getElementById('sumPharm').textContent = PHARM || 'Your selected pharmacy';
+  goTo('summary');
+}
+
+goTo('login');
+</script>
+</body>
+</html>

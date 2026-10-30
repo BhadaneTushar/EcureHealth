@@ -1,44 +1,61 @@
 # Generate User Stories Workflow
 # Agent: Narrator (User Stories Agent)
-# Purpose: Extract and organize user stories from project documents into epics with acceptance criteria
+# Purpose: Review the existing user-story Google Sheet against all project evidence (transcripts, MOMs, documents,
+#          screenshots, Figma, HTML prototypes), classify coverage, propose New / Modified / Removed / TBD stories
+#          with source traceability, and update the SAME supplied sheet only after explicit approval
 
 workflow:
   metadata:
     id: "generate-user-stories"
     name: "Generate User Stories"
-    trigger: "generate user stories, create user stories, extract stories, epics"
+    trigger: "generate user stories, update user stories, user story coverage, story gap analysis, extract stories, epics"
     agent: "user-stories-agent"
 
   config:
     loads:
       - "{project-root}/project-context.md"
+    template: "_sdet/data/templates/user-story-template.md"
     scale_aware: true
 
   inputs:
+    - name: "story_sheet"
+      description: "Google Sheet URL (or downloaded copy) holding the existing user stories — the baseline and the primary record. If none exists, a new sheet is created in the reference layout."
+      required: true
+    - name: "sources"
+      description: "Evidence the user selects: project-docs/ (transcripts, recordings, Existing-MoM, ba-workflows, client-documents, screenshots, Userstories), outputs/mom-agent/, outputs/requirements-agent/<feature>/requirements-spec.md, Figma files, HTML prototypes"
+      required: true
     - name: "scope"
-      description: "Scope of story generation: 'full' (all features), 'feature-specific' (single feature), or 'incremental' (new/changed features only)"
-      required: false
+      description: "'full' (all selected sources + whole inventory), 'feature-specific' (one module/feature/workflow), or 'incremental' (new/changed requirements only)"
+      required: true
     - name: "feature_focus"
-      description: "Specific feature or module to focus on (used when scope is 'feature-specific')"
+      description: "Module, feature, workflow, or story group (when scope is 'feature-specific')"
       required: false
+    - name: "drive_folder"
+      description: "Google Drive folder URL/ID for a NEW sheet (only when no existing sheet is supplied)"
+      required: false
+
+  tools:
+    - "automation/scripts/user-stories/gsheet.js"
 
   instructions: "instructions.md"
   checklist: "checklist.md"
 
   outputs:
-    - path: "outputs/user-stories-agent/"
+    - path: "outputs/user-stories-agent/<YYYY-MM-DD>-<scope-or-feature>/"
       files:
-        - "user-stories-{feature-or-date}.md"
-        - "user-stories-{feature-or-date}.xlsx"
+        - "baseline.json — read-only snapshot of the supplied sheet (gsheet.js read)"
+        - "user-stories-analysis.md — sources, coverage, proposed changes, gaps, traceability, update summary"
+        - "changes.json — ONLY the user-approved change set (gsheet.js apply input)"
+        - "user-stories.md — full story list in the SAME format as the sheet (gsheet.js md: one table per tab, sheet columns in sheet order, bold section rows)"
+    - path: "Google Sheet (supplied copy)"
+      files:
+        - "Approved New / Modified / Removed / TBD rows applied in place; IDs, Sr. No., dropdowns, formulas and formatting preserved; verified by re-read"
 
   handoff:
     suggest:
-      - workflow: "generate-test-cases"
-        agent: "test-case-generator"
-        message: "User stories are complete. Recommend activating Scriptor (Test Case Generator) to generate test cases from the acceptance criteria in each story."
-      - workflow: "create-test-strategy"
-        agent: "qa-architect"
-        message: "User stories are complete. Recommend activating Planner (QA Architect) to create a test strategy covering all epics and stories."
-      - workflow: "generate-srs"
-        agent: "srs-agent"
-        message: "User stories are complete. Recommend activating Specifier (SRS Agent) to generate a formal SRS document incorporating these stories as requirements."
+      - workflow: "write-acceptance-criteria"
+        agent: "acceptance-criteria-agent"
+        message: "User stories are reviewed and the sheet is updated. Recommend activating the Acceptance Criteria Agent to write acceptance criteria for the New and Modified stories."
+      - workflow: "generate-test-scenarios"
+        agent: "test-scenario-agent"
+        message: "After acceptance criteria are approved, the configured pipeline continues with Strategist (Test Scenario Agent) and then Scriptor (Test Case Agent)."

@@ -1,0 +1,1 @@
+- [Design-review scan patterns](design-review-scan-patterns.md) — CIF compliance report: count/status quirks and tooling notes

@@ -2,198 +2,87 @@
 
 **Workflow:** generate-test-cases
 **Agent:** Scriptor (Test Case Generator)
-**Purpose:** Analyze user stories and requirements to generate comprehensive, structured test cases.
+**Purpose:** Expand the finalized scenario set from test-scenario-agent (Strategist) into detailed, traceable, executable manual test cases — Google Sheet + Markdown per portal, plus a scenario coverage report.
+
+The agent definition (`_sdet/agents/test-case-agent.yaml`) is the source of truth; this file is the run sequence. Strategist owns scenario generation, scenario-level technique design, coverage optimization, and the final coverage audit. Scriptor does not regenerate scenarios.
 
 ---
 
-## Step 1: Feature Analysis (from User Stories)
+## Step 1: Context, Scope & Mode
 
-Thoroughly understand the feature from user stories before writing any test cases.
+1. Read `project-context.md`, the governance protocol, and lesson memory.
+2. Look in `outputs/test-scenario-agent/milestone-N/` for `scenarios-milestone-N.json`, `test-scenarios-milestone-N.md`, and the scenario sheet URL.
+3. Pick the mode:
+   - **Scenario-driven** — finalized scenarios exist for every in-scope feature (preferred)
+   - **Hybrid** — scenarios for some features; approved stories for the rest
+   - **Story-driven** — no usable scenarios. STOP and recommend `/test-scenario-agent`; continue only if the user explicitly chooses the fallback, and say in every output that no scenario-level coverage audit was run
+4. Announce the mode, why, inputs found / unavailable. Ask only for what is not known: milestone, portal(s) (`## Portals`), scale level.
 
-### 1.1 Obtain User Stories
+## Step 2: Load & Check the Scenario Set
 
-**Use this priority order to get user stories:**
+- Join JSON rows (sheet columns + `userStory`, `technique`) with the Markdown (Risk, Dependency Map, Final Coverage Audit, Open Questions) by Scenario ID (`TS-MODULE-NNN`; legacy `SC-` accepted).
+- Split `userStory` ("EPIC-AUTH-US-001 · AC-EPIC-AUTH-US-001.2") into story IDs and AC IDs.
+- Finalized check: Final Coverage Audit present; JSON and Markdown agree; every scenario has User Story, Category, Technique, Priority/Risk; list Open items in scope. If not finalized or stale, ask: re-run Strategist, or proceed with affected cases flagged.
+- Story-driven part: extract role, action, goal, AC, fields, rules, states, permissions, error paths. Ask about ambiguous AC.
+- Re-run: load the existing `testcases-[Portal]-milestone-N.json` — keep its IDs.
 
-1. **If a file path was provided:** Read user stories from the specified path.
-2. **If no path provided, check default location:** Look for user stories in `outputs/user-stories-agent/` for the target feature.
-3. **If no files found:** Ask the user — "Would you like to provide the file path, paste the user stories directly in chat, or provide a Jira ticket number?"
-4. **If user pastes stories in chat:** Use them directly as input.
-5. **If user provides a Jira ticket/epic number** (e.g., PROJ-123): Use the Jira MCP tool to fetch the ticket details. Extract user stories, acceptance criteria, and description from the Jira issue. If the ticket is an Epic, also fetch all child stories linked to it.
+## Step 3: Plan the Expansion
 
-**Once user stories are obtained, extract from each story:**
-1. **User role** (As a...)
-2. **Action** (I want to...)
-3. **Goal** (So that...)
-4. **All acceptance criteria** — these are the primary source for test scenarios
-5. Identify all user interactions and expected behaviors described in the stories.
-6. Identify input fields, validation rules, and business rules from acceptance criteria.
-7. Identify error scenarios and edge cases implied by the criteria.
+For each scenario list its distinct conditions (technique, Test Surface Map, Dependency Map) → planned cases, and Blocked / Skipped items with reasons. No fixed count per scenario. Split on different data, preconditions, path, permission, or outcome; never pad. Undocumented limits / messages / states / endpoints / sync rules → Blocked with an Open Question. Scenario gaps → recorded for Strategist.
 
-### 1.2 Read SRS Document (if available)
-1. If `srs_document` path is provided, read the SRS from `outputs/srs-agent/`.
-2. Cross-reference functional requirements (FR-xxx) with user stories.
-3. Extract detailed validation rules, data constraints, and business logic.
-4. Note non-functional requirements that may need test coverage (performance, security).
+## Step 4: Write the Cases
 
-### 1.3 Read Test Strategy (if available)
-1. If `test_strategy` path is provided, read the test strategy from QA Architect.
-2. Note the risk level assigned to this feature.
-3. Note any specific testing recommendations from the strategy.
+Read `_sdet/knowledge/test-case-agent/case-design.md`. Write the testcases JSON (format at the top of `automation/scripts/test-case/gsheet.js`): `TC-MODULE-NNN` IDs, parents (stories, AC, scenarios), techniques, source, type, severity (Critical/P1→S0 … Low/P4→S3), preconditions, synthetic test data, numbered steps with per-step expected results, overall expected result, comments.
 
-### 1.4 Clarify Ambiguities
-If any user story has unclear or missing acceptance criteria:
-- Flag it with `[ASSUMPTION]` tag
-- Ask the user for clarification before proceeding
-- Document assumptions made
+## Step 5: Cross-Portal, API, Security & Permission Cases
 
-**Output of this step:** A complete understanding of the feature's expected behavior, validation rules, and user workflows — all derived from user stories and acceptance criteria.
+Follow case-design.md Sections 5-7: Dependency-Map-driven source → destination verification by record identifier, persistence, no-collateral, role checks; API cases only from documented endpoints; security cases in the authorized environment only.
 
----
+## Step 6: Self-Review & Validate
 
-## Step 2: Scenario Identification
+Run the review.md checklist on your own cases, then:
 
-Systematically identify test scenarios across all categories.
-
-### 2.1 Positive Scenarios (Happy Path)
-- Valid inputs that should succeed.
-- Complete workflows from start to finish.
-- All valid combinations of optional fields.
-- Successful CRUD operations with correct data.
-
-### 2.2 Negative Scenarios (Invalid Inputs)
-- Missing required fields (one at a time, then all at once).
-- Invalid data formats (wrong email format, letters in number fields, etc.).
-- Values exceeding maximum length or below minimum.
-- Unauthorized actions (wrong role, no permission).
-- Duplicate entries where uniqueness is required.
-
-### 2.3 Edge Cases (Boundary Values)
-- Minimum and maximum allowed values (exact boundary).
-- One above and one below boundaries.
-- Empty strings vs. null vs. whitespace-only.
-- Special characters in text fields.
-- Very long strings at the character limit.
-- Zero values, negative numbers (where applicable).
-
-### 2.4 Integration Scenarios
-- Cross-feature interactions (e.g., creating a record and verifying it appears in a list).
-- End-to-end flows spanning multiple pages or API calls.
-- Data consistency across frontend and backend.
-
-### 2.5 Error Handling Scenarios
-- Network failure during submission.
-- Server returning 500 errors.
-- Timeout scenarios.
-- Concurrent modification conflicts.
-
-### 2.6 Security Scenarios
-- XSS payloads in input fields.
-- SQL injection attempts (where applicable).
-- Accessing resources without authentication.
-- Accessing another user's resources (IDOR).
-- CSRF token validation.
-
-### 2.7 CRUD Lifecycle (where applicable)
-For each entity that supports CRUD operations:
-- **Create:** Valid creation, duplicate prevention, required field validation.
-- **Read:** List view with data, empty state, detail view, search/filter.
-- **Update:** Valid updates, partial updates, reverting changes, updating non-existent records.
-- **Delete:** Successful deletion, confirm/cancel dialog, cascade effects, deleting already-deleted records.
-- **Full Lifecycle:** Create -> Read -> Update -> Verify -> Delete -> Verify deletion.
-
----
-
-## Step 3: Test Case Writing
-
-Write each test case using the standard format.
-
-### 3.1 Naming Convention
-- Format: `TC-[MODULE]-[NUMBER]`
-- Examples: `TC-LOGIN-001`, `TC-CART-015`, `TC-USER-003`
-- Numbers are sequential within each module, starting at 001.
-
-### 3.2 Test Case Format
 ```
-TC-[MODULE]-[NUMBER]
-Title: [Clear, descriptive title that explains what is being tested]
-Priority: [Critical / High / Medium / Low]
-Category: [Positive / Negative / Edge Case / Security / CRUD / Integration / Error Handling]
-Preconditions:
-  - [What must be true before this test can run]
-  - [Required data, user state, environment conditions]
-Steps:
-  1. [Specific action with exact data to enter]
-  2. [Next action — be explicit about what to click, type, or verify]
-  3. [Continue until the test is complete]
-Expected Result:
-  - [Exactly what should happen after executing the steps]
-  - [Include specific messages, redirects, data changes, or visual states]
+node automation/scripts/test-case/gsheet.js validate outputs/test-case-agent/milestone-N/testcases-[Portal]-milestone-N.json \n  --scenarios outputs/test-scenario-agent/milestone-N/scenarios-milestone-N.json
+```
+`--scenarios` refuses an unfinalized or edited-after-approval scenario set and any TS ID not in it (omit it only for a story-driven run).
+
+Fix every ERROR; fix or explain every WARN.
+
+## Step 7: Output (per portal)
+
+```
+node automation/scripts/test-case/gsheet.js md <json> outputs/test-case-agent/milestone-N/TestCases-[Portal]-Milestone-N.md
 ```
 
-### 3.3 Priority Assignment
-- **Critical:** Auth flows, payment processing, data loss prevention, security-sensitive operations.
-- **High:** Core CRUD operations, primary user workflows, data validation.
-- **Medium:** Secondary features, UI/UX validations, filtering/sorting.
-- **Low:** Cosmetic checks, tooltips, static content, rarely used features.
+Show the plan and wait for explicit approval in the terminal:
+- new sheet → title, tabs, counts
+- existing sheet → `node automation/scripts/test-case/gsheet.js update <sheet URL> <json> --dry-run`
+
+Then publish:
+- `node automation/scripts/test-case/gsheet.js create <json>` (stores `sheetUrl` in the JSON), or
+- `node automation/scripts/test-case/gsheet.js update <sheet URL> <json>` (keeps STATUS / Jira / Regression / Comments for the same Test Case ID; refuses to drop executed cases without `--allow-remove`)
+
+Re-render the Markdown and run `validate <json> <TestCases-...md>`.
+`BLOCKED (Google Sheets)` → keep JSON + Markdown, point the user to `Google-Drive-Local-MCP-Team-Setup-2.md`, re-publish once fixed. Never write .xlsx or CSV.
+
+## Step 8: Scenario Coverage Report
+
+Fill the JSON `coverage` array (Scenario Coverage tab) and write `scenario-coverage-milestone-N.md`: summary, coverage matrix (Covered / Partial / Skipped / Blocked with reasons, Test Case IDs listed individually), orphans, requirements without a finalized scenario, gaps for Strategist, spec conflicts, open questions. Run `validate <json> scenario-coverage-milestone-N.md` per portal JSON.
+
+## Step 9: Summary
+
+Present the summary block from the agent YAML. Report only files that exist and sheets that were created; name every Partial / Blocked scenario.
 
 ---
 
-## Step 4: Review and Organize
+## [RV] Review Mode
 
-### 4.1 Group by Module
-Organize all test cases by module/feature area. Each module should have its own section.
-
-### 4.2 Create Summary Table
-Generate a summary table at the top of the document:
-
-| Module | Total | Critical | High | Medium | Low | Positive | Negative | Edge | Security | CRUD |
-|--------|-------|----------|------|--------|-----|----------|----------|------|----------|------|
-| Login  | 11    | 3        | 4    | 2      | 2   | 3        | 4        | 2    | 2        | 0    |
-| **Total** | **XX** | **X** | **X** | **X** | **X** | **X** | **X** | **X** | **X** | **X** |
-
-### 4.3 Mark Automation-Suitable Cases
-Flag test cases that are good candidates for automation with `[AUTOMATE]` tag:
-- Repetitive tests (login, CRUD operations).
-- Tests with deterministic expected results.
-- Regression-prone areas.
-
-### 4.4 Flag Unclear Requirements
-Document any assumptions or ambiguities with `[ASSUMPTION]` tag. List all assumptions in a dedicated section at the end.
-
----
-
-## Step 5: Output
-
-Save all outputs to `outputs/test-case-generator/`.
-
-### 5.1 XLSX Output (Primary)
-Generate an Excel file using the `xlsx` npm package (SheetJS):
-- **File name:** `TestCases-{feature}-{date}.xlsx`
-- **One sheet per module/feature.**
-- **Columns:** TC ID, Title, Priority, Category, Preconditions, Steps, Expected Result, Actual Result, Status.
-- **Include a "Summary" sheet** with counts by priority and category.
-
-### 5.2 Markdown Output (Secondary)
-Generate a Markdown file for quick terminal readability:
-- **File name:** `TestCases-{feature}-{date}.md`
-- Use markdown tables for the summary.
-- Use structured format for each test case.
-- Include all tags ([AUTOMATE], [ASSUMPTION]).
-
-### Handoff Notes
-
-Include at the end of the output:
-- Total test cases generated with breakdown by priority and category.
-- List of cases marked `[AUTOMATE]` for Automator (Automation Agent).
-- Any test data requirements for Feeder (Test Data Agent).
-- Assumptions and ambiguities that need clarification.
-
----
+Follow `_sdet/knowledge/test-case-agent/review.md`: `gsheet.js read` the sheet, compare with the local JSON, review every case against the checklist, write `review-[Portal]-milestone-N.md`, apply only approved corrections, then Steps 6-8.
 
 ## Scale-Aware Behavior
 
-Adjust depth based on the active scale profile:
-
-- **Quick:** 3-5 test cases per feature. Happy path + top negative scenarios only. Skip edge cases and CRUD lifecycle. Markdown output only.
-- **Standard:** 8-12 test cases per feature. Full scenario coverage including CRUD lifecycle. Both XLSX and Markdown outputs. Complete summary table.
-- **Enterprise:** 15-25 test cases per feature. Include security, performance, accessibility, and compliance scenarios. Full CRUD lifecycle with negative CRUD and security CRUD. Detailed traceability to requirements. Both XLSX and Markdown outputs with comprehensive summary and coverage matrix.
+Depth, never a fixed case count:
+- **Quick:** P1/P2 scenarios only; others recorded as Skipped "out of scale: quick".
+- **Standard:** every applicable scenario, all conditions.
+- **Enterprise:** standard + extra error-guessing cases from defect history, full negative / security CRUD, regression relevance noted per case.

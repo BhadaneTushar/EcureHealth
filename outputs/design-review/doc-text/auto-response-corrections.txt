@@ -1,0 +1,686 @@
+
+=== PAGE 1 ===
+Corrections  to  the  Auto-Response  Template  Library  
+Oct  27,  2026  ·  Erica  Perez  
+These  are  changes  to  the  existing  Automated  Response  Template  Library  that  Thinkitive  already  has.  
+Templates
+ 
+not
+ 
+listed
+ 
+here
+ 
+stay
+ 
+as
+ 
+they
+ 
+are.
+ 
+New
+ 
+templates
+ 
+are
+ 
+in
+ 
+a
+ 
+separate
+ 
+document.
+ 
+Document-wide  changes  
+1.
+ 
+Fix
+ 
+the
+ 
+labels.
+ 
+Every
+ 
+ESCALATE
+ 
+template
+ 
+also
+ 
+says
+ 
+"No
+ 
+physician
+ 
+needed."
+ 
+Replace
+ 
+the
+ 
+labels
+ 
+with
+ 
+three
+ 
+types:
+ 
+AUTO-SEND
+ 
+(education
+ 
+only),
+ 
+PHYSICIAN
+ 
+REVIEW
+ 
+(message
+ 
+sent
+ 
+and
+ 
+added
+ 
+to
+ 
+the
+ 
+physician
+ 
+queue),
+ 
+and
+ 
+EMERGENCY
+ 
+(patient
+ 
+told
+ 
+to
+ 
+call
+ 
+911
+ 
+or
+ 
+go
+ 
+to
+ 
+the
+ 
+ER;
+ 
+no
+ 
+waiting
+ 
+for
+ 
+Ecura).
+ 
+2.
+ 
+Emergency
+ 
+hard
+ 
+stop
+ 
+must
+ 
+be
+ 
+logged.
+ 
+Keep
+ 
+the
+ 
+immediate
+ 
+911
+ 
+alert
+ 
+as
+ 
+written.
+ 
+Also
+ 
+record
+ 
+the
+ 
+event
+ 
+in
+ 
+the
+ 
+visit
+ 
+record
+ 
+and
+ 
+flag
+ 
+it
+ 
+in
+ 
+the
+ 
+physician
+ 
+dashboard
+ 
+for
+ 
+the
+ 
+next
+ 
+review.
+ 
+This
+ 
+is
+ 
+a
+ 
+flag,
+ 
+not
+ 
+an
+ 
+overnight
+ 
+page.
+ 
+3.
+ 
+Routing
+ 
+order.
+ 
+Check
+ 
+emergency
+ 
+symptoms
+ 
+first,
+ 
+then
+ 
+physician-review
+ 
+triggers,
+ 
+then
+ 
+education
+ 
+templates.
+ 
+An
+ 
+automatic
+ 
+clinical
+ 
+response
+ 
+may
+ 
+only
+ 
+send
+ 
+when
+ 
+the
+ 
+condition,
+ 
+actual
+ 
+medication
+ 
+and
+ 
+formulation,
+ 
+treatment
+ 
+start
+ 
+date,
+ 
+and
+ 
+absence
+ 
+of
+ 
+warning
+ 
+symptoms
+ 
+all
+ 
+match.
+ 
+Missing
+ 
+or
+ 
+conflicting
+ 
+answers
+ 
+go
+ 
+to
+ 
+physician
+ 
+review.
+ 
+4.
+ 
+An
+ 
+acknowledgment
+ 
+does
+ 
+not
+ 
+close
+ 
+a
+ 
+request.
+ 
+A
+ 
+holding
+ 
+message
+ 
+sent
+ 
+to
+ 
+the
+ 
+patient
+ 
+does
+ 
+not
+ 
+resolve
+ 
+the
+ 
+physician-review
+ 
+item.
+ 
+The
+ 
+patient
+ 
+must
+ 
+be
+ 
+able
+ 
+to
+ 
+reopen
+ 
+an
+ 
+unresolved
+ 
+concern.
+ 
+5.
+ 
+Replace
+ 
+fixed
+ 
+time
+ 
+promises
+ 
+with
+ 
+{review_eta}.
+ 
+Remove
+ 
+"within
+ 
+a
+ 
+few
+ 
+hours,"
+ 
+"within
+ 
+24
+ 
+hours,"
+ 
+"shortly"
+ 
+and
+ 
+"as
+ 
+a
+ 
+priority"
+ 
+from
+ 
+all
+ 
+escalation
+ 
+templates.
+ 
+Use
+ 
+the
+ 
+{review_eta}
+ 
+variable,
+ 
+calculated
+ 
+from
+ 
+review
+ 
+hours
+ 
+of
+ 
+7am
+ 
+to
+ 
+1am
+ 
+ET.
+ 
+The
+ 
+2-hour
+ 
+target
+ 
+applies
+ 
+to
+ 
+new
+ 
+visits;
+ 
+follow-up
+ 
+message
+ 
+timing
+ 
+is
+ 
+[to
+ 
+be
+ 
+decided].
+  
+Universal  templates  
+Template  Problem  Change  
+Drug  interaction  question  
+Says  pharmacists  have  the  complete  medication  history  and  are  available  24  hours.  Closes  automatically.  
+Hi  {patient_name},  
+For  questions  about  medication  interactions,  your  pharmacist  at  {pharmacy_name}  is  a  great  resource.  They  can  review  the  medications  you  fill  with  them  and  give  you  personalized  guidance,  free  of  charge.  
+Pharmacists  are  specifically  trained  in  drug  interactions.  Many  pharmacies  have  extended  hours,  and  some  are  open  24  hours.  
+If  you’re  taking  a  medication  you  didn’t  list  during  your  visit,  or  started  a  new  one  since,  please  reply  
+=== PAGE 2 ===
+Template  Problem  Change  
+and  select  “Update  my  medications”  so  your  physician  can  review  it.  
+If  your  concern  feels  urgent  or  you  are  experiencing  any  new  symptoms,  please  message  us  again  and  select  “I  am  experiencing  a  side  effect.”  
+Thank  you  for  choosing  Ecura  Health.  
+Do  I  need  to  finish  my  medication?  
+Applies  "finish  the  full  course"  to  every  prescription.  
+Replace  the  single  template  with  four  versions.  The  system  picks  one  based  on  how  the  medication  was  prescribed  (new  field:  {course_type}).  If  the  patient  also  reports  a  side  effect,  the  side-effect  path  always  takes  priority.  
+Version  1:  Fixed  course  (antibiotics,  antifungals,  antivirals  for  an  outbreak,  short  courses  of  topical  treatment)  
+Trigger:
+ 
+Medication
+ 
+question
+ 
+→
+ 
+course
+ 
+duration
+ 
++
+ 
+{course_type}
+ 
+=
+ 
+fixed
+ 
+course
+ 
+ 
+Type:
+ 
+AUTO-SEND
+  Variables:  {patient_name}  ·  {medication_name}  ·  {course_length}  
+Hi  {patient_name},  
+Yes.  Please  keep  taking  {medication_name}  for  the  full  time  your  physician  prescribed,  even  if  you  feel  better  before  the  last  dose.  Your  prescribed  course  is  {course_length}.  
+Your  physician  chose  this  length  of  treatment  for  your  condition,  and  stopping  early  can  allow  it  to  come  back.  
+If  you’re  having  a  side  effect  that  makes  it  hard  to  continue,  please  message  us  again  and  select  “I  am  experiencing  a  side  effect.”  
+=== PAGE 3 ===
+Template  Problem  Change  
+Thank  you  for  choosing  Ecura  Health.  
+Version  2:  Ongoing  daily  medication  (finasteride,  suppressive  antivirals,  daily  allergy  medication,  PPIs,  smoking  cessation  medication)  
+Trigger:
+ 
+Medication
+ 
+question
+ 
+→
+ 
+course
+ 
+duration
+ 
++
+ 
+{course_type}
+ 
+=
+ 
+ongoing
+ 
+daily
+ 
+ 
+Type:
+ 
+AUTO-SEND
+  Variables:  {patient_name}  ·  {medication_name}  
+Hi  {patient_name},  
+{medication_name}  is  meant  to  be  taken  every  day  to  keep  working.  It  doesn’t  have  a  set  end  date  the  way  a  short  course  of  antibiotics  does.  Your  instructions  are  in  your  visit  summary  in  your  Ecura  Health  portal.  
+If  you’re  thinking  about  stopping,  please  message  us  first  so  your  physician  can  tell  you  whether  it’s  safe  to  stop  and  what  to  expect.  
+If  you’re  having  a  side  effect,  please  message  us  again  and  select  “I  am  experiencing  a  side  effect.”  
+Thank  you  for  choosing  Ecura  Health.  
+Version  3:  As-needed  medication  (propranolol  for  flight  or  performance  anxiety,  motion  sickness  medication)  
+Trigger:
+ 
+Medication
+ 
+question
+ 
+→
+ 
+course
+ 
+duration
+ 
++
+ 
+{course_type}
+ 
+=
+ 
+as
+ 
+needed
+ 
+ 
+Type:
+ 
+AUTO-SEND
+  Variables:  {patient_name}  ·  {medication_name}  
+Hi  {patient_name},  
+{medication_name}  is  prescribed  to  take  only  when  you  need  it,  so  there’s  
+=== PAGE 4 ===
+Template  Problem  Change  
+no  course  to  finish.  Take  it  as  directed  before  the  situation  it  was  prescribed  for,  and  don’t  take  more  than  the  prescribed  dose.  
+Your  instructions  are  in  your  visit  summary  in  your  Ecura  Health  portal.  
+Thank  you  for  choosing  Ecura  Health.  
+Version  4:  Single  dose  (single-dose  fluconazole  or  fosfomycin)  
+Trigger:
+ 
+Medication
+ 
+question
+ 
+→
+ 
+course
+ 
+duration
+ 
++
+ 
+{course_type}
+ 
+=
+ 
+single
+ 
+dose
+ 
+ 
+Type:
+ 
+AUTO-SEND
+  Variables:  {patient_name}  ·  {medication_name}  
+Hi  {patient_name},  
+{medication_name}  was  prescribed  as  a  single  dose,  so  once  you’ve  taken  it,  your  treatment  is  complete.  Symptoms  may  take  a  few  days  to  fully  improve  after  the  dose.  
+If  your  symptoms  aren’t  improving  as  expected,  please  message  us  again  and  select  “My  symptoms  are  not  improving.”  
+Thank  you  for  choosing  Ecura  Health.  
+Symptoms  not  improving,  Day  1  
+One  timeline  for  all  conditions  and  medications.  
+Hi  {patient_name},  
+Thank  you  for  checking  in.  Treatment  for  {condition_name}  can  take  some  time  to  work,  and  how  long  depends  on  your  condition  and  medication.  Your  visit  summary  in  your  Ecura  Health  portal  explains  what  to  expect.  
+Please  keep  using  {medication_name}  as  prescribed.  
+=== PAGE 5 ===
+Template  Problem  Change  
+If  you’ve  reached  the  time  described  in  your  visit  summary  without  any  improvement,  please  message  us  again  so  your  physician  can  review  your  treatment.  
+If  your  symptoms  get  worse,  or  you  develop  fever  above  101°F,  chills,  severe  pain,  vomiting  or  trouble  breathing,  please  seek  in-person  care  right  away  instead  of  waiting.  
+Thank  you  for  choosing  Ecura  Health.  
+ 
+ 
+Symptoms  not  improving,  Day  2  
+"Your  medication  is  working."  Hi  {patient_name},  
+Thank  you  for  checking  in.  Treatment  for  {condition_name}  can  take  some  time  to  work,  and  how  long  depends  on  your  condition  and  medication.  Your  visit  summary  in  your  Ecura  Health  portal  explains  what  to  expect.  
+Please  keep  using  {medication_name}  as  prescribed.  
+If  you’ve  reached  the  time  described  in  your  visit  summary  without  any  improvement,  please  message  us  again  so  your  physician  can  review  your  treatment.  
+If  your  symptoms  get  worse,  or  you  develop  fever  above  101°F,  chills,  severe  pain,  vomiting  or  trouble  breathing,  please  seek  in-person  care  right  away  instead  of  waiting.  
+Thank  you  for  choosing  Ecura  Health.  
+.  
+Symptoms  not  improving,  Day  3+  
+"You  will  hear  back  shortly."  Use  {review_eta}.  
+=== PAGE 6 ===
+Template  Problem  Change  
+Emergency  hard  stop  
+No  physician  notification.  Keep  the  alert;  log  the  event  and  flag  it  for  physician  review  (see  document-wide  change  2).  
+Side  effect,  escalate  
+"You  will  receive  a  response  within  24  hours."  
+Use  {review_eta}.  
+Condition-specific  templates  
+Condition  Template  Problem  Change  
+UTI  Symptoms  not  clearing,  Day  3+  
+"You  will  receive  a  response  from  your  physician  shortly."  
+Use  {review_eta}.  
+Facial  acne  Skin  getting  worse  (purging)  
+"This  is  a  sign  that  the  medication  is  working."  
+Remove  that  sentence.  Add  a  check  for  severe  irritation,  swelling  or  signs  of  infection  before  this  sends.  
+Eczema  Flare  not  improving  
+"Respond  shortly."  Use  {review_eta}.  
+Genital  herpes  Outbreak  not  clearing  
+No  time  promise,  but  no  {review_eta}  either.  
+Add  {review_eta}.  
+Shingles  Pain  getting  worse  
+"Review  your  situation  as  a  priority"  and  "respond  shortly."  
+Use  {review_eta}.  Keep  the  advice  to  seek  in-person  care  today  for  severe  pain.  
+Shingles  Rash  spreading  
+Correct  urgent  advice;  no  time  promise.  
+Add  {review_eta}.  Keep  the  eye  warning  exactly  as  is.  
+Male  pattern  baldness  
+No  hair  growth  after  2  to  3  months  
+Shedding  described  as  "a  sign  that  the  treatment  is  working."  
+Change  to  "Some  patients  notice  temporary  shedding  in  the  first  few  months."  
+Influenza  exposure  
+Developed  flu  symptoms  
+No  time  promise.  Add  {review_eta}.  
+Lice  Still  seeing  lice  after  treatment  
+Tells  patients  to  wait  until  after  a  second  treatment  to  report  lice.  CDC  advises  contacting  a  clinician  if  lice  are  as  active  as  before  8  to  12  hours  after  treatment.  
+Add:  "If  after  8  to  12  hours  the  lice  seem  just  as  active  as  before  treatment,  please  have  an  in-person  evaluation  at  your  local  urgent  care  or  family  physician."   
+=== PAGE 7 ===
+Condition  Template  Problem  Change  
+Scabies  Still  itching  after  treatment  
+Says  to  wait  4  weeks  before  reporting  new  burrows  or  a  new  rash.  
+New  burrows  or  a  new  rash  should  be  reported  right  away.  Keep  the  2  to  4  week  timeline  for  itching  alone.  
+Flight  anxiety  Will  this  make  me  fall  asleep?  
+Says  beta-blockers  do  not  cause  sedation  or  affect  alertness.  The  propranolol  label  lists  fatigue  and  lightheadedness.  
+Change  to:  "Propranolol  usually  doesn't  cause  sleepiness,  but  some  people  feel  tired  or  lightheaded.  Try  a  dose  before  your  flight  or  event  to  see  how  it  affects  you."  
+Hemorrhoids  Pain  or  bleeding  after  3  to  5  days  
+No  {review_eta}.  Add  {review_eta}.  
+ 

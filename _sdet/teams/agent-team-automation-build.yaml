@@ -1,0 +1,57 @@
+# Agent Team — Automation Build with QA Loop (Claude Code agent teams, opt-in)
+# Use for: turning approved test cases into Playwright tests with a reviewer who sends work back
+# Requires: CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 (see docs/agent-teams.md)
+# Start the lead in plan mode so teammates get plan approval before editing.
+
+team:
+  name: "Automation Build Team"
+  icon: "🔁"
+  type: "agent-team"          # real Claude Code agent team — NOT party mode
+  description: "Page-object author and spec author build in parallel; reviewer rejects or passes; loop until pass"
+  model: "sonnet"
+  teammates:
+    - name: "page-author"
+      agent: automation-agent       # Automator — page objects only
+      owns: "automation/pages/"
+      produces: "page objects for the target module"
+      messages: ["spec-author", "reviewer"]
+    - name: "spec-author"
+      agent: automation-agent       # Automator — specs + fixtures only
+      owns: "automation/tests/e2e/, automation/fixtures/"
+      produces: "spec files tagged @smoke/@regression/@critical"
+      messages: ["page-author", "reviewer"]
+    - name: "reviewer"
+      agent: automation-reviewer    # .claude/agents subagent type — read-only gate
+      owns: "none (read-only — verdicts via message)"
+      produces: "PASS/FAIL verdict with file:line issues"
+      messages: ["page-author", "spec-author"]
+
+  final_deliverables:
+    - "Page objects + specs for the target module, reviewer PASS"
+    - "Test run summary (passed/failed/skipped) and the failures only"
+    - "Short note: what was built, key decisions, how to run it"
+
+  spawn_prompt: |
+    GOAL: Automate <module / story IDs> from the approved test cases in outputs/test-case-agent/<file>.
+    The reviewer exists so nothing ships that breaks automation/CLAUDE.md conventions.
+    END STATE: specs run locally against the project's test environment (from project-context.md) and reviewer gives PASS.
+
+    Create an agent team of 3 teammates using Sonnet.
+    1. Name "page-author" — follow _sdet/agents/automation-agent.yaml and automation/CLAUDE.md.
+       OWNS automation/pages/ only. When each page object is ready, message "spec-author" with its public methods.
+    2. Name "spec-author" — follow the same agent. OWNS automation/tests/e2e/ and automation/fixtures/ only.
+       Wait for page-author's message before using a page object. When specs are written, message "reviewer".
+    3. Name "reviewer" — spawn from the automation-reviewer agent type. Read-only.
+       Review the diff; message the owning teammate with file:line issues (FAIL) or message the lead with PASS.
+    Loop until reviewer PASS (max 3 rounds; then report open issues to the lead).
+    Never modify protected files (playwright.config.js, package.json, explorer/). Credentials from .env only.
+    No commits, no pushes, no Jira writes.
+    FINAL DELIVERABLES (lead): the three items in final_deliverables.
+    Require plan approval before any teammate edits files.
+    When all tasks are complete, ask each teammate to shut down and confirm its work is saved.
+
+  team_rules:
+    - "File ownership is strict: page-author → pages/, spec-author → tests/e2e/ + fixtures/, reviewer → read-only"
+    - "Reviewer rejection goes straight to the owning teammate, not through the lead"
+    - "Max 3 review rounds, then escalate to the lead"
+    - "Safety floors (protected files, no push, no external writes) still apply in every teammate"

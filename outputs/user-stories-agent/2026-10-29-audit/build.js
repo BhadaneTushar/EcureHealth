@@ -1,0 +1,17 @@
+const T='Provider Portal', S='Audit Logs', C='Audit Log';
+const A=(id,cap,story,status,src,notes='')=>({op:'add',tab:T,section:S,values:{storyId:id,category:C,capability:cap,userStory:story,status,sourceRef:src,notes}});
+const changes=[
+ {op:'modify',tab:T,match:{row:108},expect:{storyId:'Reporting & Audit'},set:{storyId:'Reports'}},
+ {op:'modify',tab:T,match:{storyId:'EPIC-RPT-US-004'},expect:{status:'New'},set:{status:'Removed',notes:'DP 39; Replaced by EPIC-AUDIT-US-004 (Audit Logs epic)'}},
+ {op:'addSection',tab:T,name:S},
+ A('EPIC-AUDIT-US-001','Record PHI access','As a System, I should record an audit entry every time a user views, creates, updates or deletes patient information, with the user, role, action, date and time, patient, affected record and outcome, so that all PHI access can be traced.','New','Requirements Summary §6 (HIPAA infrastructure); PRD Audit requirement'),
+ A('EPIC-AUDIT-US-002','Record clinical and admin actions','As a System, I should record an audit entry for every acknowledgment tick and reset, visit decision, prescription, refund and configuration change, with the previous and new values, so that every clinical and business decision can be traced.','New','PRD §8.4 (Decision & Documentation), §9.7; PRD Audit requirement'),
+ A('EPIC-AUDIT-US-003','Record access events','As a System, I should record sign-in, failed sign-in, sign-out, MFA and role or permission changes, so that account access can be traced.','New','QA audit story set (2026-10-29)','Not in client documents; HIPAA audit controls'),
+ A('EPIC-AUDIT-US-004','View and filter audit log','As an Administrator, I should be able to view the audit log and filter it by date range, action type, user, patient and module, so that I can trace who did what and when.','New','PRD §9.7 (Reporting, QA & Audit); MOM 2026-08-26 (Phase 1 scoping) §20 [00:42:40 – 00:43:04]','DP 39; Replaces EPIC-RPT-US-004; Physician access to full log open'),
+ A('EPIC-AUDIT-US-005','View change details','As an Administrator, I should be able to open an audit entry and see the previous and new value of each changed field, so that I can see exactly what changed.','New','QA audit story set (2026-10-29)','Not in client documents'),
+ A('EPIC-AUDIT-US-006','Visit audit trail','As a Physician, I should be able to see a visit\'s audit trail of patient input, system auto-populated items and my acknowledgment, changes and decision, so that I can confirm how the visit was handled.','New','ERICA - Asynchronous Telemedicine §7 (Documentation & Compliance)'),
+ A('EPIC-AUDIT-US-007','Export audit log','As an Administrator, I should be able to export the filtered audit log to CSV, so that I can share it for compliance review.','New','PRD §9.7 (Reports export to CSV)'),
+ A('EPIC-AUDIT-US-008','Protect audit log','As a System, I should keep audit entries append-only and permanently, block every user (Administrators included) from editing or deleting them, and limit audit log access to permitted roles, so that the audit trail can be trusted.','New','PRD Audit requirement; Requirements Summary §6'),
+ A('EPIC-AUDIT-US-009','Audit display configuration','As an Administrator, I should be able to choose whether audit views show staff names or user IDs, so that the audit view meets the practice\'s needs.','TBD','QA audit story set (2026-10-29)','Not in client documents; Phase 1 scope to confirm'),
+];
+require('fs').writeFileSync('changes.json',JSON.stringify({changes},null,1));

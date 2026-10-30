@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coming Soon — Ecura Health</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;1,300;1,400&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f6f7f9;--white:#fff;
+  --sl:#4f6b8a;--sl-l:#eaecf4;--sl-m:#aabcd0;--sl-d:#3d5570;
+  --tx:#151c28;--tm:#3a4a5c;--tl:#7a8898;
+  --bd:#d0d8e4;--bdl:#e4e8f0;
+  --gn:#15803d;--gnl:#f0fdf4;--gnb:#bbf7d0;
+  --am:#b45309;--aml:#fffbeb;--amb:#fde68a;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;display:flex;flex-direction:column}
+
+nav{background:var(--white);border-bottom:1px solid var(--bd);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;z-index:50}
+.logo{font-family:'Fraunces',serif;font-size:22px;color:var(--tx);font-weight:400;text-decoration:none}
+.logo em{color:var(--sl);font-style:italic}
+.nav-back{font-size:13px;color:var(--tl);text-decoration:none;display:flex;align-items:center;gap:6px;transition:color .15s}
+.nav-back:hover{color:var(--sl)}
+
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+
+.card{background:var(--white);border:1px solid var(--bd);border-radius:20px;max-width:540px;width:100%;padding:48px 40px;text-align:center;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--sl-d),var(--sl))}
+
+.status-badge{display:inline-flex;align-items:center;gap:6px;background:var(--aml);border:1px solid var(--amb);border-radius:20px;padding:5px 14px;font-size:11px;font-weight:700;color:var(--am);letter-spacing:.06em;margin-bottom:20px}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--am);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+.cond-name{font-family:'Fraunces',serif;font-size:32px;font-weight:400;color:var(--tx);line-height:1.2;margin-bottom:10px}
+.cond-sub{font-size:15px;color:var(--tl);margin-bottom:32px;line-height:1.6}
+
+.divider{height:1px;background:var(--bdl);margin:0 -40px 32px}
+
+.what-next{text-align:left;margin-bottom:28px}
+.what-next h3{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--tl);margin-bottom:14px}
+.step-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--bdl)}
+.step-row:last-child{border-bottom:none}
+.step-num{width:24px;height:24px;border-radius:50%;background:var(--sl-l);border:1px solid var(--sl-m);color:var(--sl-d);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-text{font-size:13px;color:var(--tm);line-height:1.6}
+.step-text strong{color:var(--tx)}
+
+.notify-section{background:var(--sl-l);border:1px solid var(--sl-m);border-radius:12px;padding:20px;margin-bottom:24px;text-align:left}
+.notify-label{font-size:12px;font-weight:700;color:var(--sl-d);margin-bottom:4px}
+.notify-sub{font-size:12px;color:var(--tl);margin-bottom:14px;line-height:1.6}
+.notify-row{display:flex;gap:8px}
+.notify-input{flex:1;padding:10px 14px;border:1.5px solid var(--bd);border-radius:8px;font-size:13px;font-family:'Nunito',sans-serif;color:var(--tx);background:var(--white);outline:none;transition:border-color .2s}
+.notify-input:focus{border-color:var(--sl)}
+.notify-btn{background:var(--sl);color:#fff;border:none;padding:10px 18px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Nunito',sans-serif;white-space:nowrap;transition:background .15s}
+.notify-btn:hover{background:var(--sl-d)}
+.notify-confirm{font-size:12px;color:var(--gn);font-weight:600;display:none;margin-top:8px}
+
+.back-btn{display:block;width:100%;padding:13px;background:var(--sl);color:#fff;border:none;border-radius:50px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;text-decoration:none;text-align:center;transition:background .15s;margin-bottom:10px}
+.back-btn:hover{background:var(--sl-d)}
+.secondary-btn{display:block;width:100%;padding:11px;background:transparent;color:var(--tl);border:1px solid var(--bd);border-radius:50px;font-size:13px;cursor:pointer;font-family:'Nunito',sans-serif;text-decoration:none;text-align:center;transition:all .15s}
+.secondary-btn:hover{border-color:var(--sl-m);color:var(--sl)}
+
+/* Dev badge — only visible in local/dev environments */
+.dev-note{margin-top:20px;padding:12px 16px;background:var(--aml);border:1px solid var(--amb);border-radius:9px;font-size:11px;color:var(--am);text-align:left;line-height:1.7;display:none}
+.dev-note strong{display:block;margin-bottom:3px}
+
+footer{padding:24px 6%;text-align:center;font-size:12px;color:var(--tl);border-top:1px solid var(--bdl)}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="ecura-slate.html" class="logo">Ecura<em>Health</em></a>
+  <a href="ecura-conditions-v2.html" class="nav-back">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Back to conditions</span>
+  </a>
+</nav>
+
+<main>
+  <div class="card">
+
+    <div class="status-badge">
+      <span class="status-dot"></span>
+      <span>QUESTIONNAIRE IN PROGRESS</span>
+    </div>
+
+    <div class="cond-name" id="condName">This Condition</div>
+    <div class="cond-sub" id="condSub">Intake questionnaire launching soon</div>
+
+    <div class="divider"></div>
+
+    <div class="what-next">
+      <h3>What to expect</h3>
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-text"><strong>Complete a short intake form</strong> — typically 5 to 8 minutes covering your symptoms, medical history, and any current medications.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-text"><strong>Physician reviews your information</strong> — asynchronously within 2 hours. No appointment needed.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="step-text"><strong>Prescription sent to your pharmacy</strong> — if treatment is appropriate. You are charged $39.99 on approval only. $0 if not approved.</div>
+      </div>
+    </div>
+
+    <div class="notify-section">
+      <div class="notify-label">Get notified when this launches</div>
+      <div class="notify-sub">Leave your email and we will let you know the moment this questionnaire is available.</div>
+      <div class="notify-row">
+        <input type="email" class="notify-input" id="notifyEmail" placeholder="you@email.com">
+        <button class="notify-btn" onclick="submitNotify()">Notify me</button>
+      </div>
+      <div class="notify-confirm" id="notifyConfirm">&#x2713;&nbsp; You are on the list. We will notify you when this launches.</div>
+    </div>
+
+    <a href="ecura-conditions-v2.html" class="back-btn">Browse other conditions</a>
+    <a href="ecura-uti-questionnaire.html" class="secondary-btn">Start a UTI visit now &mdash; available today</a>
+
+    <!-- Dev reference badge — shows file ID for developer use -->
+    <div class="dev-note" id="devNote">
+      <strong>Developer reference</strong>
+      Condition ID: <span id="devId"></span><br>
+      To wire this questionnaire: set <code>QUESTIONNAIRE_LINKS['<span id="devId2"></span>'] = 'your-filename.html'</code> in <code>ecura-conditions-v2.html</code>.
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  &copy; 2026 Ecura Health &nbsp;&middot;&nbsp; Not for emergencies &mdash; call 911 if you are experiencing a medical emergency. &nbsp;&middot;&nbsp; Services for individuals 18 years and older.
+</footer>
+
+<script>
+// Read URL parameters
+var params   = new URLSearchParams(window.location.search);
+var condName = params.get('condition') || 'This Condition';
+var condId   = params.get('id')        || '';
+var phase    = params.get('phase')     || '1';
+
+// Set condition name
+document.getElementById('condName').textContent = condName;
+
+// Set subtitle based on phase
+var subs = {
+  '1': 'New visit \u2014 intake questionnaire launching soon',
+  '2': 'Prescription refill \u2014 check-in form launching soon',
+  '3': 'Chronic care subscription \u2014 enrollment form launching soon'
+};
+document.getElementById('condSub').textContent = subs[phase] || subs['1'];
+
+// Show dev note only on localhost or if ?dev=1
+if (window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1' ||
+    params.get('dev') === '1') {
+  document.getElementById('devNote').style.display = 'block';
+  document.getElementById('devId').textContent  = condId || '(none)';
+  document.getElementById('devId2').textContent = condId || '(none)';
+}
+
+// Notify form
+function submitNotify() {
+  var email = document.getElementById('notifyEmail').value.trim();
+  if (!email || !email.includes('@')) {
+    document.getElementById('notifyEmail').focus();
+    return;
+  }
+  // In production: POST to your notification endpoint
+  // For now, just show the confirmation
+  document.getElementById('notifyEmail').disabled = true;
+  document.querySelector('.notify-btn').disabled   = true;
+  document.getElementById('notifyConfirm').style.display = 'block';
+}
+
+// Allow Enter key on email input
+document.getElementById('notifyEmail').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') submitNotify();
+});
+</script>
+</body>
+</html>

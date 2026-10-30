@@ -2,31 +2,47 @@
 
 ## Agent: Narrator (User Stories Agent)
 
-### Context & Document Collection
-- [ ] project-docs/ scanned for available documents
-- [ ] User confirmed document selection
-- [ ] Scope determined (Full / Feature-specific / Incremental)
+### Sources & Baseline
+- [ ] Existing user-story Google Sheet read with `gsheet.js read` (baseline.json saved), or a new sheet confirmed for a greenfield project
+- [ ] Source table presented with dates or versions; inaccessible sources listed separately
+- [ ] User selected the sources and confirmed the scope (Full / Feature-specific / Incremental)
+- [ ] Only missing project context was asked for (project-context.md checked first)
 
-### Document Analysis
-- [ ] All selected documents analyzed
-- [ ] User roles/personas identified
-- [ ] Business rules and constraints documented
+### Analysis
+- [ ] Existing user stories were reviewed before any new story was proposed
+- [ ] All selected, accessible sources analyzed (transcripts line by line); nothing claimed as analyzed that wasn't read
+- [ ] Requirement evolution tracked across meetings (original → latest confirmed, with sources)
+- [ ] Requirements and design coverage checked across roles, workflows, and screens (screenshots / Figma / HTML)
+- [ ] Every requirement classified Covered / Partially covered / Missing / Conflicting / Unclear (no double counting)
+- [ ] Conflicts and assumptions kept separate from confirmed requirements
 
-### Epic Definition
-- [ ] Epics defined using EPIC-MODULE format
+### Stories
+- [ ] Every proposed story reads "As a [role], I should be able to [capability], so that [benefit]."
+- [ ] Every story names the actual role(s) (no umbrella term such as "Provider", no role-note row)
+- [ ] No acceptance criteria, Given/When/Then, or test cases generated
+- [ ] New stories are not duplicates of capabilities already covered
+- [ ] Estimates and priority not invented for New stories
+- [ ] INVEST check run on every New and Modified story; each ⚠️ has a reason and a proposed fix
+- [ ] Every story failing Small has a proposed split into vertical slices (not by frontend / backend / API / DB layer); split parts listed as New with their own IDs
+- [ ] INVEST results recorded in the analysis (§3.8) only — no INVEST column added to the sheet
+- [ ] Existing IDs, Sr. No., and history preserved; ID format or new columns proposed and approved before use
+- [ ] User Story ID is the first column; Source Reference and Notes or Change Rationale exist (or the missing ones were proposed)
+- [ ] ID, Source Reference, and Notes filled for every New and Modified story where evidence exists; nothing fabricated
 
-### User Stories
-- [ ] User stories follow "As a... I want... So that..." format
-- [ ] Acceptance criteria use Given/When/Then format
-- [ ] Stories are independent and testable
-- [ ] Priorities assigned using MoSCoW framework
-- [ ] Source document references included per story
-- [ ] Story IDs follow EPIC-ID-US-NNN format
+### Status & Approval
+- [ ] Status values come only from the sheet's own dropdown (Retained / Removed / Modified / New / TBD / Covered); no new labels
+- [ ] Statuses follow the definitions (Modified ≠ wording-only; Removed needs evidence; Covered ≠ Retained)
+- [ ] Change proposal (status table, gap analysis, traceability matrix) presented and approved before any edit
+- [ ] Removals separately approved; only the approved part of the proposal was applied
 
-### Gaps & Traceability
-- [ ] Gaps and assumptions documented
-- [ ] Dependency map created
-- [ ] Coverage matrix links stories to source documents
+### Sheet Update
+- [ ] `apply --dry-run` passed before the real apply
+- [ ] The same supplied sheet was updated (no replacement copy, no .xlsx or CSV)
+- [ ] Every verification line OK, or the failure or limitation was reported with a manual change list
+- [ ] No unauthorized deletion, renumbering, or overwrite
 
 ### Output
-- [ ] Output saved to outputs/user-stories-agent/
+- [ ] user-stories-analysis.md saved with source summary, coverage summary, proposed changes, INVEST check, gap analysis, traceability matrix, and update summary
+- [ ] changes.json contains only approved changes
+- [ ] user-stories.md generated with `gsheet.js md` in the same format as the sheet; analysis story tables use the sheet columns
+- [ ] Acceptance Criteria Agent suggested as the next step (not triggered automatically)

@@ -1,0 +1,163 @@
+{
+ "changes": [
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 4
+   },
+   "expect": {
+    "capability": "Secure Login",
+    "userStory": "As a provider, I should be able to securely login with two-factor authentication to protect patient data"
+   },
+   "set": {
+    "capability": "Second-factor sign-in",
+    "userStory": "As a Physician, I should be able to confirm my sign-in with a second factor, so that a stolen password alone cannot open patient records.",
+    "sourceRef": "PRD §11.2 (Security)",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. MFA is required for physicians; not in the design (no provider sign-in screen)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 5
+   },
+   "expect": {
+    "capability": "Key metrics",
+    "userStory": "As a provider, I should see a dashboard with key metrics (pending cases, completed today) to manage my workflow"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to see key queue metrics at the top of the Visit queue, so that I can see my workload at a glance.",
+    "sourceRef": "live design erica-khaki.vercel.app /physician (KPI cards)",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. Design KPIs: Pending review, Flagged, Completed today, past SLA, nearing, unlicensed state (for AC)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 6
+   },
+   "expect": {
+    "capability": "Notifications",
+    "userStory": "As a provider, I should receive email/SMS alerts when new patients enter the queue to ensure timely response"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to receive an alert with no patient details when a new visit enters my queue, so that I can review it promptly.",
+    "sourceRef": "MOM 2025-08-28 (Pre-discovery) §6 [00:08:07]",
+    "notes": "Alert content carries no patient details (PRD §8.1) — for AC; Channel (email or SMS) never decided (MOM 2025-08-28 OI 3)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 7
+   },
+   "expect": {
+    "capability": "Send secure messages",
+    "userStory": "As a provider, I should be able to send secure messages to patients about their care"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to send a patient a message about their visit from the message center, so that I can follow up on their care.",
+    "notes": "Overlaps rows 58–59; \"send secure messages\" reads as free text, which is out of scope. Fold into the message center or remove — client decision; Design has no physician-started message, only replies (/physician/messages)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 9
+   },
+   "expect": {
+    "capability": "All pending cases",
+    "userStory": "As a Physician, I should be able to see all pending cases ordered by submission time, with the visit type (acute or refill) shown on each case, so that I review cases in order and know which flow each one followed."
+   },
+   "set": {
+    "notes": "Was \"sorted by wait time\"; refill is now a Phase 1 visit type; Design: no acute/refill column and rows not in strict submission order (/physician)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 10
+   },
+   "expect": {
+    "capability": "Search patients",
+    "userStory": "As a provider, I should be able to search for any patient by name, DOB, email, or phone so that I can access records outside the active queue"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to search for any patient by name, date of birth, email or phone, so that I can open records outside the active queue.",
+    "sourceRef": "live design erica-khaki.vercel.app \"Search patients\"; /physician/patients",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 11
+   },
+   "expect": {
+    "capability": "Wait Time Display",
+    "userStory": "As a provider, I should see how long each patient has been waiting to manage expectations"
+   },
+   "set": {
+    "status": "Modified",
+    "capability": "Wait time and SLA",
+    "userStory": "As a Physician, I should be able to see how long each case has waited and whether it is nearing or past the review SLA, so that I meet the review time patients are promised.",
+    "sourceRef": "EMR Dev Spec (default_sla_hours); live design erica-khaki.vercel.app /physician (Wait column: Past SLA / Nearing SLA)",
+    "notes": "Adds SLA status. Response-time commitment unconfirmed: \"within 2 hours\" (CIF, Dev Spec) vs 24 h (Messaging U-11) — Q3"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 13
+   },
+   "expect": {
+    "capability": "Disposition segregation",
+    "userStory": "As a Physician, I should be able to view the queue separated by disposition, including a Rejected queue, so that I can work each type of case efficiently."
+   },
+   "set": {
+    "notes": "Adds the Rejected queue. Status vocabulary differs across sources (DP 14); Design tab is \"Declined\", Patients list says \"Rejected\" — align the name"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 14
+   },
+   "expect": {
+    "capability": "Visit status tracking",
+    "userStory": "As a provider, I should be able to see the current status of each visit (new, in review, awaiting my action, closed) so that I know where every case stands"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to see the current status of each visit, so that I can pick up the cases that need my action next.",
+    "sourceRef": "live design erica-khaki.vercel.app /physician (queue tabs)",
+    "notes": "Status set differs: PRD §8.1 vs Visit Flow [v1] vs this row — confirm; Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 16
+   },
+   "expect": {
+    "capability": "(Demographics, ID verification, location)",
+    "userStory": "As a provider, I should see all patient information (demographics, ID verification, location) in one view"
+   },
+   "set": {
+    "capability": "Case header",
+    "userStory": "As a Physician, I should be able to see the patient's demographics, identity verification state, current state and visit details in one case header, so that I know who and where the patient is before I decide.",
+    "sourceRef": "live design erica-khaki.vercel.app /physician/cases (case header)",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. Capability was \"(Demographics, ID verification, location)\""
+   }
+  }
+ ]
+}

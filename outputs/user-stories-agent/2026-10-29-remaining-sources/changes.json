@@ -1,0 +1,146 @@
+{
+ "changes": [
+  {
+   "op": "add",
+   "tab": "Provider Portal",
+   "section": "Messaging",
+   "values": {
+    "status": "New",
+    "storyId": "EPIC-MSG-US-012",
+    "category": "Messaging",
+    "capability": "Emergency stops flagged",
+    "userStory": "As a Physician, I should be able to see every emergency stop a patient reaches in messaging recorded in the visit record and flagged on my dashboard, so that I can follow up at my next review.",
+    "sourceRef": "Corrections to the Auto-Response Template Library (Dr. Perez, 27-Oct-2026) p1 #2",
+    "notes": "\"This is a flag, not an overnight page.\" The patient's immediate 911 alert is unchanged. Whether the 988 self-harm stop is also logged is open"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Provider Portal",
+   "section": "Settings",
+   "values": {
+    "status": "New",
+    "storyId": "EPIC-CFG-US-016",
+    "category": "Review Hours",
+    "capability": "Review hours and closed days",
+    "userStory": "As a Physician, I should be able to set my review hours and mark days as closed, so that patients are told when their visit or message will be reviewed.",
+    "sourceRef": "New Auto-Response Templates (Dr. Perez, 27-Oct-2026) p1–3 ({review_hours}, {reopen_time}, A1, A3); Corrections to the Auto-Response Template Library (Dr. Perez, 27-Oct-2026) p1 #5",
+    "notes": "Review hours 7am to 1am ET; which days apply is open (NEW open item). Drives {review_eta}"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-MSG-US-009"
+   },
+   "expect": {
+    "status": "TBD"
+   },
+   "set": {
+    "capability": "Reopen or follow up on a closed thread",
+    "userStory": "As a Patient, I should be able to reopen an unresolved concern or start a new visit from a closed thread, so that I can still get help in a structured way.",
+    "sourceRef": "Requirements Summary §4 (No open chat box); Messaging System Reference §1; Corrections to the Auto-Response Template Library (Dr. Perez, 27-Oct-2026) p1 #4",
+    "notes": "Dr. Perez (27-Oct): \"The patient must be able to reopen an unresolved concern\", replacing the permanent lock in the Messaging Ref; Design offers \"Reopen\" and \"Start a new visit\" (K6). 7-day window still open (O10)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-MSG-US-004"
+   },
+   "expect": {
+    "status": "TBD"
+   },
+   "set": {
+    "sourceRef": "Messaging System Reference §1; MOM 2026-10-26 (Discovery / workflow confirmation) §15 (KD 19); Corrections to the Auto-Response Template Library (Dr. Perez, 27-Oct-2026) p1 #4",
+    "notes": "Superseded in part by Dr. Perez (27-Oct): the patient must be able to reopen an unresolved concern, and a holding message does not resolve the physician-review item. 7-day window open (O10, O11); Design: \"Resolve\", patient can \"Reopen\" (K6)"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Patient Portal",
+   "section": "Visit Management",
+   "values": {
+    "status": "TBD",
+    "storyId": "EPIC-PORTAL-US-010",
+    "category": "Visit Cancellation",
+    "capability": "Cancel a waiting visit",
+    "userStory": "As a Patient, I should be able to cancel my visit before the Physician decides, so that I am not charged for care I no longer need.",
+    "sourceRef": "New Auto-Response Templates (Dr. Perez, 27-Oct-2026) D2 p9 (\"Cancel my visit\")",
+    "notes": "Template marked \"[only if cancellation is allowed]\"; whether patients can cancel is an open item in the source"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Patient Portal",
+   "section": "Structured Messaging",
+   "values": {
+    "status": "New",
+    "storyId": "EPIC-MSG-US-013",
+    "category": "Records Request",
+    "capability": "Send my records",
+    "userStory": "As a Patient, I should be able to ask for my records to be sent to another clinician, so that my other providers have a record of my Ecura care.",
+    "sourceRef": "New Auto-Response Templates (Dr. Perez, 27-Oct-2026) D7 p11–12 (\"Send my records\")",
+    "notes": "Who fulfils the request is not stated"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Provider Portal",
+   "section": "Clinical Decision Support",
+   "values": {
+    "status": "New",
+    "storyId": "EPIC-CDS-US-006",
+    "category": "Duplicate Therapy",
+    "capability": "Duplicate therapy alert",
+    "userStory": "As a Physician, I should be able to see an alert when the patient has an active or recent Ecura prescription for the same condition, so that I do not issue a duplicate or overlapping prescription.",
+    "sourceRef": "Rejection Response Library (duplicate-therapy reason in 41 conditions: \"It is too soon to prescribe an additional course\")",
+    "notes": "\"Too soon\" interval not defined (per condition, global or physician judgement)"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Provider Portal",
+   "section": "Rules Configurations",
+   "values": {
+    "status": "New",
+    "storyId": "EPIC-CFG-US-017",
+    "category": "Rules Config",
+    "capability": "Non-controlled medications only",
+    "userStory": "As an Administrator, I should be able to add only non-controlled medications to a condition's medication list, so that no controlled substance is ever offered or prescribed.",
+    "sourceRef": "EMR Dev Spec §7.4 (Ryan Haight Act: non-controlled substances only); Requirements Summary",
+    "notes": "Pharmacy Toolkit lists lorazepam for Flight Anxiety and the Rejection Library mentions benzodiazepines — conflict C8"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-QUEUE-US-004"
+   },
+   "expect": {
+    "status": "Modified"
+   },
+   "set": {
+    "sourceRef": "EMR Dev Spec (default_sla_hours); live design erica-khaki.vercel.app /physician (Wait column: Past SLA / Nearing SLA); Corrections to the Auto-Response Template Library (Dr. Perez, 27-Oct-2026) p1 #5",
+    "notes": "Adds SLA status. Review-time commitment settled by Dr. Perez (27-Oct): 2-hour target for new visits within review hours 7am–1am ET; follow-up message timing TBD; fixed promises (24 h) removed (Q3)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-PORTAL-US-002"
+   },
+   "expect": {
+    "status": "Retained"
+   },
+   "set": {
+    "sourceRef": "Corrections to the Auto-Response Template Library (Dr. Perez, 27-Oct-2026) p1 #5 ({review_eta}); New Auto-Response Templates (Dr. Perez, 27-Oct-2026) p1 (A1, A2)",
+    "notes": "Expected time shown as {review_eta}, e.g. \"by about 9:00am ET\", from review hours 7am–1am ET; new visits 2-hour target (Q3, DP 15)"
+   }
+  }
+ ]
+}

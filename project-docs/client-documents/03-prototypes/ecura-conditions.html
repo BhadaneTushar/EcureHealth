@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conditions &mdash; Ecura Health</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0d1117;--mid:#4a5568;--quiet:#718096;--ghost:#a0aec0;
+  --rule:#e2e8f0;--tint:#f7f8fa;--white:#fff;
+  --navy:#1b3558;--navy2:#243f68;--navy3:#0f2035;
+  --slate:#4f6b8a;--slatl:#eef1fa;--slatm:#8fa3d0;
+  --gold:#c8a96e;--gold2:#e8cfa0;--goldl:#fdf8f0;--goldb:#e8cfa0;
+  --gn:#16a34a;--gnl:#f0fdf4;--gnb:#86efac;--gnd:#15803d;
+  --rd:#dc2626;--rdl:#fef2f2;--rdb:#fca5a5;
+  --pu:#7c3aed;--pul:#f5f3ff;--pub:#c4b5fd;
+  --ts:cubic-bezier(.22,.68,0,1.2);
+}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased}
+
+/* ── NAV ── */
+nav{
+  background:rgba(255,255,255,.96);border-bottom:1px solid var(--rule);
+  padding:0 clamp(20px,4vw,56px);height:112px;
+  display:flex;align-items:center;justify-content:flex-end;
+  position:sticky;top:0;z-index:100;
+  transition:height .28s ease,box-shadow .28s ease,background .28s ease;
+}
+nav.scrolled{
+  height:64px;
+  background:rgba(255,255,255,.98);
+  box-shadow:0 6px 22px rgba(27,53,88,.08);
+}
+.nav-logo{
+  position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  z-index:1;
+  pointer-events:none;
+}
+.nav-logo img{
+  height:74px;display:block;
+  transition:height .28s ease,filter .28s ease;
+}
+nav.scrolled .nav-logo img{height:36px}
+.nav-right{display:flex;align-items:center;gap:14px;position:relative;z-index:2}
+.nav-back{font-size:.84rem;font-weight:500;color:var(--mid);display:flex;align-items:center;gap:5px;text-decoration:none;transition:color .14s}
+.nav-back:hover{color:var(--navy)}
+.nav-back svg{stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round}
+.nav-signin{background:var(--navy);color:#fff;padding:9px 20px;border-radius:8px;font-size:.84rem;font-weight:600;text-decoration:none;transition:background .14s}
+.nav-signin:hover{background:var(--navy2)}
+
+/* ── HERO — centered, calm ── */
+.hero{
+  background:var(--white);
+  padding:clamp(48px,9vh,96px) clamp(20px,6vw,80px) clamp(40px,7vh,72px);
+  border-bottom:1px solid var(--rule);
+  text-align:center;
+}
+.hero-inner{max-width:680px;margin:0 auto}
+
+.hero-kicker{
+  font-size:.7rem;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--slate);
+  margin-bottom:18px;display:block;
+}
+.hero-h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4.5vw,3.4rem);
+  font-weight:400;color:var(--navy);
+  line-height:1.12;letter-spacing:-.02em;
+  margin-bottom:16px;
+}
+.hero-h1 em{font-style:italic;color:var(--slate)}
+.hero-sub{
+  font-size:clamp(.9rem,1.4vw,1.05rem);
+  color:var(--quiet);line-height:1.72;
+  margin-bottom:clamp(28px,5vh,44px);
+  max-width:520px;margin-left:auto;margin-right:auto;
+}
+
+/* ── SEARCH BAR — visually dominant ── */
+.search-outer{
+  max-width:560px;margin:0 auto clamp(14px,2.5vh,22px);
+}
+.search-wrap{
+  position:relative;
+  box-shadow:0 4px 24px rgba(27,53,88,.1),0 1px 4px rgba(27,53,88,.06);
+  border-radius:14px;
+}
+.search-input{
+  width:100%;
+  padding:18px 56px 18px 56px;
+  font-size:1rem;
+  font-family:'DM Sans',sans-serif;
+  color:var(--ink);
+  background:var(--white);
+  border:2px solid var(--rule);
+  border-radius:14px;
+  outline:none;
+  transition:border-color .18s,box-shadow .18s;
+}
+.search-input:focus{
+  border-color:var(--slate);
+  box-shadow:0 0 0 4px rgba(79,107,138,.12),0 4px 24px rgba(27,53,88,.1);
+}
+.search-input::placeholder{color:var(--ghost)}
+.search-ico{
+  position:absolute;left:18px;top:50%;
+  transform:translateY(-50%);
+  color:var(--quiet);pointer-events:none;
+  transition:color .18s;
+}
+.search-input:focus ~ .search-ico{color:var(--slate)}
+.search-wrap:focus-within .search-ico{color:var(--slate)}
+.search-x{
+  position:absolute;right:16px;top:50%;transform:translateY(-50%);
+  width:26px;height:26px;border-radius:50%;
+  background:var(--ghost);color:#fff;border:none;
+  display:none;align-items:center;justify-content:center;
+  cursor:pointer;font-size:.82rem;transition:background .13s;
+}
+.search-x.show{display:flex}
+.search-x:hover{background:var(--mid)}
+
+/* Search chips */
+.search-chips{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:6px;
+  margin-bottom:clamp(28px,5vh,44px);
+}
+.chip{
+  font-size:.74rem;font-weight:600;
+  padding:5px 13px;border-radius:20px;
+  background:var(--tint);border:1.5px solid var(--rule);
+  color:var(--mid);cursor:pointer;transition:all .13s;
+}
+.chip:hover{background:var(--slatl);border-color:var(--slatm);color:var(--navy)}
+.chip-label{font-size:.74rem;color:var(--ghost);display:flex;align-items:center;margin-right:4px;white-space:nowrap}
+
+/* ── CATEGORY TILES ── */
+.tiles-section{
+  max-width:860px;margin:0 auto;
+}
+.cat-row{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:10px;
+  margin-bottom:10px;
+}
+.phase-row{
+  display:flex;justify-content:center;gap:10px;
+}
+.phase-row .cat-tile{
+  flex:0 0 200px;
+}
+
+.cat-tile,.sub-tile{
+  background:var(--tint);
+  border:1.5px solid var(--rule);
+  border-radius:12px;
+  padding:clamp(14px,2vw,20px) clamp(8px,1.2vw,14px);
+  cursor:pointer;text-align:center;
+  transition:all .2s var(--ts);
+  position:relative;overflow:hidden;
+}
+.cat-tile::after,.sub-tile::after{
+  content:'';position:absolute;inset:0;
+  background:var(--navy);
+  transform:scaleY(0);transform-origin:bottom;
+  transition:transform .22s var(--ts);z-index:0;
+}
+.cat-tile:hover::after,.cat-tile.active::after,
+.sub-tile:hover::after,.sub-tile.active::after{transform:scaleY(1)}
+.cat-tile > *,.sub-tile > *{position:relative;z-index:1;transition:color .18s}
+.cat-tile:hover .ct-icon,.cat-tile.active .ct-icon,
+.sub-tile:hover .ct-icon,.sub-tile.active .ct-icon{color:var(--gold2)}
+.cat-tile:hover .ct-name,.cat-tile.active .ct-name,
+.sub-tile:hover .ct-name,.sub-tile.active .ct-name{color:#fff}
+.cat-tile:hover .ct-count,.cat-tile.active .ct-count,
+.sub-tile:hover .ct-count,.sub-tile.active .ct-count{color:rgba(255,255,255,.5)}
+.ct-icon{color:var(--slate);margin-bottom:8px;display:flex;justify-content:center}
+.ct-icon svg{width:clamp(18px,2vw,24px);height:clamp(18px,2vw,24px);stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ct-name{font-size:clamp(.66rem,.8vw,.8rem);font-weight:700;color:var(--navy);line-height:1.3}
+.ct-count{font-size:.6rem;color:var(--ghost);margin-top:2px}
+
+/* Phase tiles */
+.phase2-tile{background:var(--gnl);border-color:var(--gnb)}
+.phase2-tile .ct-name{color:var(--gnd)}
+.phase2-tile .ct-count{color:#4ade80}
+.phase2-tile .ct-icon{color:var(--gn)}
+.phase2-tile::after{background:var(--gnd)}
+.phase3-tile{background:var(--goldl);border-color:var(--goldb)}
+.phase3-tile .ct-name{color:#92400e}
+.phase3-tile .ct-count{color:var(--gold)}
+.phase3-tile .ct-icon{color:var(--gold)}
+.phase3-tile::after{background:#92400e}
+.phase3-tile:hover .ct-icon,.phase3-tile.active .ct-icon{color:var(--gold2)}
+
+/* Phase legend */
+.phase-legend{
+  display:flex;justify-content:center;align-items:center;
+  gap:20px;margin-top:12px;flex-wrap:wrap;
+}
+.pl-item{display:flex;align-items:center;gap:6px;font-size:.71rem;color:var(--ghost)}
+.pl-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.pl-dot.navy{background:var(--navy)}
+.pl-dot.green{background:var(--gn)}
+.pl-dot.gold{background:var(--gold)}
+
+/* ── RESULTS ── */
+.results-section{
+  max-width:1060px;margin:0 auto;
+  padding:0 clamp(16px,4vw,48px);
+  min-height:50vh;
+}
+
+/* Default — hidden until tile clicked */
+.state-default{
+  padding:clamp(48px,8vh,80px) 0;
+  text-align:center;display:none;
+}
+.state-default.on{display:block}
+.sd-icon{
+  width:52px;height:52px;border-radius:13px;
+  background:var(--slatl);border:1px solid var(--slatm);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 14px;color:var(--slate);
+}
+.sd-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:400;color:var(--navy);margin-bottom:5px}
+.sd-sub{font-size:.84rem;color:var(--ghost);line-height:1.7}
+
+/* Panels */
+.panel{display:none;padding:clamp(24px,4vh,40px) 0;animation:fadeUp .22s var(--ts)}
+.panel.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Breadcrumb */
+.breadcrumb{display:flex;align-items:center;gap:8px;margin-bottom:clamp(16px,2.5vh,24px);flex-wrap:wrap}
+.bc-btn{background:none;border:1.5px solid var(--rule);color:var(--mid);padding:5px 12px;border-radius:7px;font-size:.76rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .14s;display:flex;align-items:center;gap:5px}
+.bc-btn:hover{border-color:var(--slate);color:var(--navy);background:var(--slatl)}
+.bc-sep{color:var(--ghost);font-size:.8rem}
+.bc-current{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:400;color:var(--navy)}
+.bc-phase{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:20px;padding:3px 10px;margin-left:4px}
+.bc-phase.p2{background:var(--gnl);color:var(--gnd);border:1px solid var(--gnb)}
+.bc-phase.p3{background:var(--goldl);color:#92400e;border:1px solid var(--goldb)}
+
+/* Sub-grid */
+.sub-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:10px;margin-bottom:0;
+}
+
+/* Condition cards */
+.cond-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.cond-card{background:var(--white);border:1.5px solid var(--rule);border-radius:12px;padding:17px 19px;cursor:pointer;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;transition:all .16s var(--ts)}
+.cond-card:hover{border-color:var(--slatm);background:var(--slatl);transform:translateY(-2px);box-shadow:0 6px 20px rgba(27,53,88,.1)}
+.cond-card.p2c:hover{border-color:var(--gnb);background:var(--gnl)}
+.cond-card.p3c:hover{border-color:var(--goldb);background:var(--goldl)}
+.cc-body{flex:1}
+.cc-name{font-size:.92rem;font-weight:700;color:var(--navy);margin-bottom:3px}
+.cc-tag{font-size:.74rem;color:var(--quiet);margin-bottom:5px}
+.cc-meds{font-size:.71rem;font-weight:600;color:var(--slate)}
+.cond-card:hover .cc-meds{color:var(--navy)}
+.cc-arr{color:var(--slatm);font-size:1rem;flex-shrink:0;margin-top:2px;transition:transform .14s,color .14s}
+.cond-card:hover .cc-arr{color:var(--navy);transform:translateX(3px)}
+
+/* Search results */
+.sp-meta{font-size:.82rem;color:var(--quiet);margin-bottom:16px;display:flex;align-items:center;gap:6px}
+.sp-meta strong{color:var(--navy);font-weight:700}
+.sp-clear{cursor:pointer;color:var(--slate);font-weight:600;font-size:.74rem;margin-left:4px}
+.sp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:9px}
+.sp-card{background:var(--white);border:1.5px solid var(--rule);border-radius:10px;padding:14px 17px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:all .14s}
+.sp-card:hover{border-color:var(--slatm);background:var(--slatl);box-shadow:0 3px 12px rgba(27,53,88,.08);transform:translateY(-1px)}
+.sp-card.p2c:hover{border-color:var(--gnb);background:var(--gnl)}
+.sp-card.p3c:hover{border-color:var(--goldb);background:var(--goldl)}
+.sp-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.sp-dot.p1{background:var(--navy)}
+.sp-dot.p2{background:var(--gn)}
+.sp-dot.p3{background:var(--gold)}
+.spc-name{font-size:.9rem;font-weight:700;color:var(--navy);margin-bottom:2px}
+.spc-cat{font-size:.72rem;color:var(--quiet)}
+.spc-badge{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:10px;padding:2px 7px;margin-top:3px}
+.spc-badge.p1{color:var(--slate);background:var(--slatl);border:1px solid var(--slatm)}
+.spc-badge.p2{color:var(--gnd);background:var(--gnl);border:1px solid var(--gnb)}
+.spc-badge.p3{color:#92400e;background:var(--goldl);border:1px solid var(--goldb)}
+.spc-arr{color:var(--slatm);font-size:.9rem;flex-shrink:0;margin-left:auto;transition:transform .14s,color .14s}
+.sp-card:hover .spc-arr{color:var(--navy);transform:translateX(2px)}
+.sp-empty{text-align:center;padding:36px 0;color:var(--ghost)}
+.sp-empty p{font-size:.88rem;margin-top:10px}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(13,17,23,.55);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal-box{background:var(--white);width:100%;max-width:640px;max-height:90vh;border-radius:20px 20px 0 0;overflow-y:auto;padding:10px 28px 44px;animation:slideUp .28s var(--ts);position:relative}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-handle{width:44px;height:4px;background:var(--rule);border-radius:2px;margin:10px auto 20px}
+.modal-close{position:absolute;top:18px;right:18px;width:30px;height:30px;border-radius:50%;background:var(--tint);border:1px solid var(--rule);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--mid);transition:background .13s}
+.modal-close:hover{background:var(--rule)}
+.modal-badge{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:4px 12px;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.modal-badge.p1{background:var(--slatl);color:var(--slate);border:1px solid var(--slatm)}
+.modal-badge.p2{background:var(--gnl);color:var(--gnd);border:1px solid var(--gnb)}
+.modal-badge.p3{background:var(--goldl);color:#92400e;border:1px solid var(--goldb)}
+.modal-box h2{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,1.9rem);font-weight:400;color:var(--navy);margin-bottom:4px;line-height:1.2}
+.modal-sub{font-size:.84rem;color:var(--quiet);margin-bottom:18px}
+.modal-price-row{display:flex;gap:10px;margin-bottom:18px}
+.mpr{flex:1;background:var(--tint);border:1px solid var(--rule);border-radius:9px;padding:13px 10px;text-align:center}
+.mpr-val{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:500;color:var(--navy);line-height:1}
+.mpr-lbl{font-size:.66rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ghost);margin-top:4px}
+.modal-divider{height:1px;background:var(--rule);margin:16px 0}
+.modal-section{margin-bottom:16px}
+.ms-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--slate);margin-bottom:7px}
+.ms-body{font-size:.86rem;color:var(--mid);line-height:1.75}
+.rc-meds{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rc-med{font-size:.76rem;font-weight:600;color:var(--navy);background:var(--slatl);border:1px solid var(--slatm);border-radius:5px;padding:3px 10px}
+.excluded-banner{background:var(--rdl);border:1px solid var(--rdb);border-radius:8px;padding:10px 14px;font-size:.82rem;color:var(--rd);font-weight:600;margin-bottom:14px}
+.info-banner{background:var(--slatl);border:1px solid var(--slatm);border-radius:8px;padding:10px 14px;font-size:.82rem;color:var(--navy);margin-bottom:14px}
+.modal-features{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.mf{display:flex;align-items:flex-start;gap:10px;font-size:.84rem;color:var(--mid);line-height:1.5}
+.mf-icon{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0;color:#fff;margin-top:1px}
+.mf-icon.s{background:var(--navy)}
+.mf-icon.g{background:var(--gn)}
+.mf-icon.gold{background:#92400e}
+.modal-cta{display:block;width:100%;text-align:center;background:var(--navy);color:#fff;padding:14px 24px;border-radius:10px;font-size:.95rem;font-weight:700;margin-top:20px;text-decoration:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .15s,transform .15s;box-shadow:0 4px 14px rgba(27,53,88,.2)}
+.modal-cta:hover{background:var(--navy2);transform:translateY(-1px)}
+.modal-cta.green{background:var(--gn)}.modal-cta.green:hover{background:var(--gnd)}
+.modal-cta.gold{background:#92400e}.modal-cta.gold:hover{background:#7c2d12}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .cat-row{grid-template-columns:repeat(4,1fr)}
+  .sub-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:580px){
+  nav{height:96px;padding:0 16px}
+  .nav-logo img{height:58px;max-width:180px;object-fit:contain}
+  nav.scrolled .nav-logo img{height:32px}
+  .nav-right{gap:8px}
+  .nav-back{font-size:.78rem}
+  .nav-signin{padding:8px 13px;font-size:.78rem}
+  .cat-row{grid-template-columns:repeat(3,1fr)}
+  .phase-row{flex-wrap:wrap}
+  .phase-row .cat-tile{flex:1;min-width:140px}
+  .cond-grid{grid-template-columns:1fr}
+  .sp-grid{grid-template-columns:1fr}
+  .modal-price-row{flex-wrap:wrap}
+  .mpr{min-width:calc(50% - 5px)}
+}
+@media(max-width:380px){.cat-row{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><img src="data:image/png;base64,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" alt="Ecura Health"></div>
+  <div class="nav-right">
+    <a href="ecura-slate.html" class="nav-back">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Home
+    </a>
+    <a href="ecura-patient-portal.html" class="nav-signin">Sign in</a>
+  </div>
+</nav>
+
+<!-- CENTERED HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <span class="hero-kicker">Ecura Health &mdash; New visit</span>
+    <h1 class="hero-h1">What brings you<br><em>in today?</em></h1>
+    <p class="hero-sub">Search for a condition or medication, or choose a category to find the right focused visit.</p>
+
+    <!-- DOMINANT SEARCH BAR -->
+    <div class="search-outer">
+      <div class="search-wrap">
+        <svg class="search-ico" width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.7"/>
+          <path d="M14 14l4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <input class="search-input" type="text" id="searchInput"
+          placeholder="Search acne, UTI, heartburn, valacyclovir&hellip;"
+          autocomplete="off" oninput="handleSearch(this.value)">
+        <button class="search-x" id="searchX" onclick="clearSearch()" aria-label="Clear">&times;</button>
+      </div>
+    </div>
+
+    <!-- SUGGESTION CHIPS -->
+    <div class="search-chips" id="searchChips">
+      <span class="chip-label">Try:</span>
+      <span class="chip" onclick="setSearch('acne')">Acne</span>
+      <span class="chip" onclick="setSearch('UTI')">UTI</span>
+      <span class="chip" onclick="setSearch('hair loss')">Hair loss</span>
+      <span class="chip" onclick="setSearch('tretinoin')">Tretinoin</span>
+      <span class="chip" onclick="setSearch('Macrobid')">Macrobid</span>
+      <span class="chip" onclick="setSearch('herpes')">Herpes</span>
+    </div>
+
+    <!-- CATEGORY TILES -->
+    <div class="tiles-section">
+      <div class="cat-row"><div class="cat-tile" id="ct-skin" onclick="selectCat('skin')"><div class="ct-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M8.5 12a3.5 3.5 0 017 0"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg></div><div class="ct-name">Skin &amp; Hair</div><div class="ct-count">18 conditions</div></div><div class="cat-tile" id="ct-womens" onclick="selectCat('womens')"><div class="ct-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="4.5"/><path d="M12 13.5v7M9.5 17.5h5"/></svg></div><div class="ct-name">Women's Health</div><div class="ct-count">7 conditions</div></div><div class="cat-tile" id="ct-mens" onclick="selectCat('mens')"><div class="ct-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="12" r="4.5"/><path d="M15 8l5-5M20 3h-3.5M20 3v3.5"/></svg></div><div class="ct-name">Men's Health</div><div class="ct-count">3 conditions</div></div><div class="cat-tile" id="ct-digestive" onclick="selectCat('digestive')"><div class="ct-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3c0 4-5 4-5 8a8 8 0 0016 0c0-4-5-4-5-8"/><path d="M12 19v2"/></svg></div><div class="ct-name">Digestive &amp; GI</div><div class="ct-count">4 conditions</div></div><div class="cat-tile" id="ct-allergy" onclick="selectCat('allergy')"><div class="ct-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c0 0-6 4.5-6 9a6 6 0 0012 0c0-4.5-6-9-6-9z"/><path d="M9 16h6"/></svg></div><div class="ct-name">Allergy &amp; Respiratory</div><div class="ct-count">3 conditions</div></div><div class="cat-tile" id="ct-travel" onclick="selectCat('travel')"><div class="ct-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><div class="ct-name">Travel &amp; Lifestyle</div><div class="ct-count">6 conditions</div></div><div class="cat-tile" id="ct-medicalnote" onclick="selectCat('medicalnote')"><div class="ct-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><div class="ct-name">Medical Note</div><div class="ct-count">1 service</div></div></div>
+      <div class="phase-row" style="margin-top:10px"><div class="cat-tile phase2-tile" id="ct-refill" onclick="selectCat('refill')"><div class="ct-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-6.219-8.56"/><path d="M21 3v6h-6"/></svg></div><div class="ct-name">Refill Bridging</div><div class="ct-count">3 conditions</div></div><div class="cat-tile phase3-tile" id="ct-chronic" onclick="selectCat('chronic')"><div class="ct-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V7L12 2z"/><path d="M9 12l2.5 2.5 4-4"/></svg></div><div class="ct-name">Chronic Care Management</div><div class="ct-count">Subscription service: 3 programs</div></div></div>
+      <div style="text-align:center;margin-top:16px;margin-bottom:4px">
+      <a href="ecura-all-conditions.html"
+         style="font-size:.82rem;color:var(--slate);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:color .14s;padding:4px 0"
+         onmouseover="this.style.color='var(--navy)'"
+         onmouseout="this.style.color='var(--slate)'">
+        Not sure which category fits? Browse all conditions
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path d="M2.5 6.5h8M7 3l3.5 3.5L7 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+    <div class="phase-legend">
+        <div class="pl-item"><div class="pl-dot navy"></div>Phase 1 &mdash; New visit &middot; $39.99 on approval</div>
+        <div class="pl-item"><div class="pl-dot green"></div>Phase 2 &mdash; Refill bridging &middot; $39.99 on approval</div>
+        <div class="pl-item"><div class="pl-dot gold"></div>Phase 3 &mdash; Chronic care &middot; from $99/quarter</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div class="results-section" id="resultsSection">
+  <div class="state-default" id="stateDefault"></div>
+  <div class="panel" id="panel-skin"><div class="breadcrumb"><button class="bc-btn" onclick="clearCat()"><svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7.5 1.5l-4 4 4 4"/></svg>Categories</button> <span class="bc-sep">/</span> <span class="bc-current">Skin &amp; Hair</span></div><div class="sub-grid"><div class="sub-tile" id="ct-acne" onclick="selectSub('acne')"><div class="ct-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="2"/><circle cx="17" cy="9" r="2"/><circle cx="11" cy="18" r="2"/></svg></div><div class="ct-name">Acne &amp; Complexion</div><div class="ct-count">7 conditions</div></div><div class="sub-tile" id="ct-inflam" onclick="selectSub('inflam')"><div class="ct-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-1 3-5 5-5 9a5 5 0 0010 0c0-4-4-6-5-9z"/></svg></div><div class="ct-name">Rashes & Inflammation</div><div class="ct-count">7 conditions</div></div><div class="sub-tile" id="ct-fungal" onclick="selectSub('fungal')"><div class="ct-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10m0 0a4 4 0 100-8 4 4 0 000 8z"/><path d="M9 20h6"/></svg></div><div class="ct-name">Fungal Skin &amp; Nail</div><div class="ct-count">6 conditions</div></div><div class="sub-tile" id="ct-viral" onclick="selectSub('viral')"><div class="ct-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1l2.1-2.1M17 7l2.1-2.1"/></svg></div><div class="ct-name">Herpes &amp; Shingles Care</div><div class="ct-count">5 conditions</div></div></div><div class="panel" id="panel-acne"><div class="breadcrumb"><button class="bc-btn" onclick="clearSub()"><svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7.5 1.5l-4 4 4 4"/></svg>Skin &amp; Hair</button> <span class="bc-sep">/</span> <span class="bc-current">Acne &amp; Complexion</span></div><div class="cond-grid" id="cg-acne"></div></div><div class="panel" id="panel-inflam"><div class="breadcrumb"><button class="bc-btn" onclick="clearSub()"><svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7.5 1.5l-4 4 4 4"/></svg>Skin &amp; Hair</button> <span class="bc-sep">/</span> <span class="bc-current">Rashes & Inflammation</span></div><div class="cond-grid" id="cg-inflam"></div></div><div class="panel" id="panel-fungal"><div class="breadcrumb"><button class="bc-btn" onclick="clearSub()"><svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7.5 1.5l-4 4 4 4"/></svg>Skin &amp; Hair</button> <span class="bc-sep">/</span> <span class="bc-current">Fungal Skin &amp; Nail</span></div><div class="cond-grid" id="cg-fungal"></div></div><div class="panel" id="panel-viral"><div class="breadcrumb"><button class="bc-btn" onclick="clearSub()"><svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7.5 1.5l-4 4 4 4"/></svg>Skin &amp; Hair</button> <span class="bc-sep">/</span> <span class="bc-current">Herpes &amp; Shingles Care</span></div><div class="cond-grid" id="cg-viral"></div></div></div><div class="panel" id="panel-womens"><div class="breadcrumb"><button class="bc-btn" onclick="clearCat()"><svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7.5 1.5l-4 4 4 4"/></svg>Categories</button> <span class="bc-sep">/</span> <span class="bc-current">Women's Health</span></div><div class="cond-grid" id="cg-womens"></div></div><div class="panel" id="panel-mens"><div class="breadcrumb"><button class="bc-btn" onclick="clearCat()"><svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7.5 1.5l-4 4 4 4"/></svg>Categories</button> <span class="bc-sep">/</span> <span class="bc-current">Men's Health</span></div><div class="cond-grid" id="cg-mens"></div></div><div class="panel" id="panel-digestive"><div class="breadcrumb"><button class="bc-btn" onclick="clearCat()"><svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7.5 1.5l-4 4 4 4"/></svg>Categories</button> <span class="bc-sep">/</span> <span class="bc-current">Digestive &amp; GI</span></div><div class="cond-grid" id="cg-digestive"></div></div><div class="panel" id="panel-allergy"><div class="breadcrumb"><button class="bc-btn" onclick="clearCat()"><svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7.5 1.5l-4 4 4 4"/></svg>Categories</button> <span class="bc-sep">/</span> <span class="bc-current">Allergy &amp; Respiratory</span></div><div class="cond-grid" id="cg-allergy"></div></div><div class="panel" id="panel-travel"><div class="breadcrumb"><button class="bc-btn" onclick="clearCat()"><svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7.5 1.5l-4 4 4 4"/></svg>Categories</button> <span class="bc-sep">/</span> <span class="bc-current">Travel &amp; Lifestyle</span></div><div class="cond-grid" id="cg-travel"></div></div><div class="panel" id="panel-medicalnote"><div class="breadcrumb"><button class="bc-btn" onclick="clearCat()"><svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7.5 1.5l-4 4 4 4"/></svg>Categories</button> <span class="bc-sep">/</span> <span class="bc-current">Medical Note</span></div><div class="cond-grid" id="cg-medicalnote"></div></div><div class="panel" id="panel-refill"><div class="breadcrumb"><button class="bc-btn" onclick="clearCat()"><svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7.5 1.5l-4 4 4 4"/></svg>Categories</button> <span class="bc-sep">/</span> <span class="bc-current">Refill Bridging</span><span class="bc-phase p2">Phase 2</span></div><div class="cond-grid" id="cg-refill"></div></div><div class="panel" id="panel-chronic"><div class="breadcrumb"><button class="bc-btn" onclick="clearCat()"><svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7.5 1.5l-4 4 4 4"/></svg>Categories</button> <span class="bc-sep">/</span> <span class="bc-current">Chronic Care</span><span class="bc-phase p3">Phase 3</span></div><div class="cond-grid" id="cg-chronic"></div></div><div class="panel" id="panel-search">
+  <div class="sp-meta"><strong id="spCount">0</strong>&nbsp;results for &ldquo;<span id="spQuery"></span>&rdquo; <span class="sp-clear" onclick="clearSearch()">&times; Clear</span></div>
+  <div class="sp-grid" id="spGrid"></div>
+  <div class="sp-empty" id="spEmpty" style="display:none">
+    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="15" cy="15" r="11"/><path d="M28 28l-6-6"/></svg>
+    <p id="spEmptyMsg">No conditions found.</p>
+  </div>
+</div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal-box">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+const PHASE1_CONDITIONS = {
+  womens:[
+    {id:'uti',name:'UTI',tag:'Urinary tract infection',desc:'A urinary tract infection is a common condition that affects the bladder and may cause symptoms such as burning with urination, frequent urination, or urgency.<p><br>At Ecura Health, we treat mild to moderate urinary tract infections using medications such as oral antibiotics, which help clear the infection and relieve symptoms. If your symptoms sound consistent with a urinary tract infection and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Macrobid','Bactrim DS','Keflex', 'Fosfomycin', 'Augmentin', 'Cefdinir', 'Pyridium']},
+    {id:'bv',name:'Bacterial Vaginosis',tag:'Vaginal bacterial infection, BV',desc:'Bacterial vaginosis is a common vaginal condition caused by an imbalance of the normal bacteria in the vagina. It may cause symptoms such as thin discharge, odor, or irritation.<p><br>At Ecura Health, we treat mild to moderate BV using medications such as oral or topical antibiotics, which help restore the normal balance of bacteria and treat the infection causing BV. If your symptoms sound consistent with bacterial vaginosis and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Metronidazole tablets','Clindamycin capsules', 'Tinidazole tablets', 'Secnidazole packet', 'Metronidazole gel', 'Clindamycin cream']},
+    {id:'yeast',name:'Yeast Infection',tag:'Vaginal yeast infection',desc:'A yeast infection is a common vaginal condition caused by an overgrowth of yeast. It may cause itching, irritation, and thick discharge. <p><br>At Ecura Health, we treat mild to moderate yeast infections using medications such as antifungal treatments, which help eliminate the yeast causing the infection. If your symptoms sound consistent with a yeast infection and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Fluconazole','Clotrimazole', 'Miconazole', 'Terconazole']},
+    {id:'bc',name:'Birth Control',tag:'Oral contraceptive prescription',desc:'Refill or starting contraception.',meds:['Combined OCP','Progestin-only']},
+    {id:'plan-b',name:'Plan B / Emergency',tag:'Emergency contraception',desc:'Emergency contraception is used to help prevent pregnancy after unprotected intercourse or contraceptive failure. It is most effective when taken as soon as possible.<p><br>At Ecura Health, we provide emergency contraception using medications such as oral levonorgestrel, which helps prevent ovulation and reduce the chance of pregnancy. If your situation is appropriate and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Levonorgestrel 1.5mg']},
+    {id:'cramps',name:'Menstrual Cramps',tag:'Dysmenorrhea',desc:'Menstrual cramps are a common condition that may cause lower abdominal pain, discomfort, or pressure during a menstrual cycle.<p><br>At Ecura Health, we treat mild to moderate menstrual cramps using medications such as nonsteroidal anti inflammatory drugs, which help reduce pain and inflammation. If your symptoms sound consistent with menstrual cramps and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Ibuprofen','Naproxen']},
+    {id:'vdry',name:'Vaginal Dryness',tag:'Vaginal atrophy',desc:'Vaginal dryness is a common condition that may cause discomfort, irritation, or pain, especially during intercourse. It can be related to hormonal changes or other factors. <p><br>At Ecura Health, we treat mild to moderate vaginal dryness using medications such as topical estrogen or moisturizers, which help improve moisture and relieve symptoms. If your symptoms sound consistent with vaginal dryness and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Estradiol cream']}
+  ],
+  mens:[
+    {id:'ed',name:'Erectile Dysfunction',tag:"Men's sexual health. ED",desc:'Erectile dysfunction is a common condition that affects the ability to achieve or maintain an erection suitable for sexual activity. It may occur occasionally or more consistently and can be influenced by physical or psychological factors. <p><br>At Ecura Health, we treat mild to moderate erectile dysfunction in men ages 30-65 using medications such as phosphodiesterase type 5 inhibitors, which help improve blood flow and support the ability to achieve and maintain an erection. If your symptoms sound consistent with erectile dysfunction and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Sildenafil 25mg','Sildenafil 50mg','Tadalafil 5mg','Tadalafil 10mg']},
+    {id:'pe',name:'Premature Ejaculation',tag:'Topical anesthetics',desc:'Premature ejaculation is a common condition where ejaculation occurs sooner than desired during sexual activity. It may lead to frustration or difficulty with sexual satisfaction.<p><br>At Ecura Health, we treat mild to moderate premature ejaculation using medications such as topical anesthetics, which help reduce sensitivity and improve control. If your symptoms sound consistent with premature ejaculation and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Lidocaine', 'Prilocaine']},
+    {id:'hair',name:'Male Pattern Baldness',tag:'Finasteride / Minoxidil. Hair loss.',desc:'Male pattern baldness is a common condition that causes gradual thinning of hair, typically at the temples or crown. It is influenced by genetics and hormones.<p><br>At Ecura Health, we treat mild to moderate male pattern baldness using medications that help slow hair loss and promote regrowth over time. If your symptoms sound consistent with male pattern baldness and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Finasteride tablet','Minoxidil solution']}
+,
+    
+  ],
+  acne:[
+    {id:'acne',name:'Facial Acne',tag:'Topical acne treatment',desc:'Facial acne is a common skin condition that may include whiteheads, blackheads, or inflamed pimples. It can be caused by clogged pores, excess oil production, and bacteria. <p><br>At Ecura Health, we treat mild to moderate facial acne using medications such as topical retinoids or topical antibiotics, which help unclog pores, reduce inflammation, and improve skin clarity. If your symptoms sound consistent with facial acne and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Tretinoin','Adapalene','Tazarotene','Topical clindamycin','Erythromycin gel','Minocycline foam','Benzoyl Peroxide','Azelaic Acid','Winlevi']},
+    {id:'melasma',name:'Melasma',tag:'Hyperpigmentation. Dark Spot/patches',desc:'Melasma is a common skin condition that causes dark patches, usually on the face. It is often triggered by sun exposure, hormonal changes, or genetics.<p><br>At Ecura Health, we treat mild to moderate melasma using medications such as topical retinoids or skin lightening treatments, which help improve skin tone and reduce pigmentation over time. If your symptoms sound consistent with melasma and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Tretinoin cream','Hydroquinone cream', 'Azelaic Acid cream']},
+    {id:'aging',name:'Fine Facial Wrinkles',tag:'Wrinkles, anti-aging',desc:'Facial wrinkles are a common part of aging and may appear as fine lines or deeper creases, especially on the forehead, around the eyes, and around the mouth. They can be influenced by factors such as sun exposure, skin type, and natural aging.<p><br>At Ecura Health, we treat mild to moderate facial wrinkles using medications such as topical retinoids, which help improve skin texture and reduce the appearance of fine lines over time. If your concerns sound consistent with facial wrinkles and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Tretinoin', 'Tazarotene']},
+    {id:'razor',name:'Razor Bumps (PFB)',tag:'Pseudofolliculitis barbae',desc:'Razor bumps, also known as pseudofolliculitis barbae, occur when hair grows back into the skin after shaving, causing irritation, bumps, or inflammation.<p><br>At Ecura Health, we treat mild to moderate razor bumps using medications such as topical anti-inflammatory or antibacterial treatments, which help reduce irritation and prevent further bumps. If your symptoms sound consistent with razor bumps and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Tretinoin cream','Clindamycin gel', 'Hydrocortisone cream']},
+    {id:'rosacea',name:'Rosacea',tag:'Red facial rash',desc:'Rosacea is a chronic skin condition that causes redness, flushing, and sometimes small bumps on the face. It may be triggered by factors such as heat, stress, or certain foods.<p><br>At Ecura Health, we treat mild to moderate rosacea using medications such as topical anti inflammatory or antimicrobial treatments, which help reduce redness and improve skin appearance. If your symptoms sound consistent with rosacea and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Metronidazole topical','Azelaic acid', 'Ivermectin cream']},
+    {id:'sweat',name:'Excessive Sweating',tag:'Hyperhidrosis',desc:'Excessive sweating, also known as hyperhidrosis, is a condition where the body produces more sweat than necessary, often affecting areas such as the underarms, hands, or feet. It can occur even when not exercising or exposed to heat.<p><br>At Ecura Health, we treat mild to moderate excessive sweating using medications such as topical antiperspirants, which help reduce sweat production and improve comfort. If your symptoms sound consistent with excessive sweating and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Aluminum chloride solution', 'Glycopyrronium wipes']},
+    {id:'lash',name:'Eyelash Lengthening',tag:'Lash growth',desc:'Some individuals may experience thinning or loss of eyelashes over time, which can affect the appearance of fullness and length. This may occur gradually or due to factors such as aging, cosmetic use, or irritation.<p><br>At Ecura Health, we treat mild to moderate eyelash thinning using medications such as topical prostaglandin analogs, which help promote eyelash growth and improve length and fullness over time. If your symptoms sound consistent with eyelash thinning and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Bimatoprost']}
+  ],
+  inflam:[
+    {id:'eczema',name:'Eczema / Atopic Dermatitis',tag:'Dry itchy skin',desc:'Eczema is a common skin condition that causes dry, itchy, and inflamed skin. It can come and go over time and may be triggered by irritants, weather changes, stress, or allergies. <p><br> At Ecura, we treat mild to moderate eczema using medications such as topical corticosteroids or topical calcineurin inhibitors to reduce inflammation and relieve itching. If your symptoms sound consistent with eczema and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Triamcinolone','Hydrocortisone','Desonide','Mometasone', 'Betamethasone', 'Clobetasol', 'Pimecrolimus', 'Tacrolimus']},
+    {id:'perioral',name:'Periorificial Dermatitis',tag:'Facial rash. Perioral dermatitis.',desc:'Periorificial dermatitis is a skin condition that causes small red bumps or irritation around the mouth, nose, or eyes. It may be triggered by topical products, steroids, or irritation and can resemble acne or eczema.<p><br>At Ecura Health, we treat mild to moderate periorificial dermatitis using medications such as topical anti inflammatory or antimicrobial treatments, which help reduce irritation and improve skin appearance. If your symptoms sound consistent with periorificial dermatitis and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Metronidazole gel','Erythromycin gel','Azelaic acid']},
+    {id:'kp',name:'Keratosis Pilaris',tag:'Rough skin bumps',desc:'Keratosis pilaris is a common skin condition that causes small, rough bumps, often on the arms, thighs, or cheeks. It is caused by buildup of keratin in the hair follicles and may feel like dry or bumpy skin.<p><br>At Ecura Health, we treat mild to moderate keratosis pilaris using medications such as keratolytic or topical retinoid treatments, which help smooth the skin and reduce buildup in the pores. If your symptoms sound consistent with keratosis pilaris and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Ammonium lactate','Urea','Salicylic acid','Tretinoin']},
+    {id:'sunburn',name:'Mild Sunburn',tag:'UV skin irritation',desc:'Sunburn is a skin condition caused by overexposure to ultraviolet light, leading to redness, irritation, and discomfort. Mild cases may involve tenderness and peeling.<p><br>At Ecura Health, we treat mild sunburn using medications such as topical anti inflammatory treatments, which help reduce redness and soothe irritated skin. If your symptoms sound consistent with mild sunburn and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Hydrocortisone','Triamcinolone','Ibuprofen','Naproxen']},
+    {id:'poison',name:'Poison Ivy',tag:'Rash from poison ivy plant',desc:'Poison ivy dermatitis is a skin reaction caused by contact with poison ivy, oak, or sumac. It may cause itching, redness, swelling, or a rash that can develop into blisters.<p><br>At Ecura Health, we treat mild to moderate poison ivy dermatitis using medications such as topical corticosteroids or anti inflammatory treatments, which help reduce inflammation and relieve itching. If your symptoms sound consistent with poison ivy dermatitis and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Topical triamcinolone', 'Topical clobetasol', 'Oral hydroxyzine']},
+    {id:'intertrigo',name:'Intertrigo',tag:'Skin fold rash',desc:'Intertrigo is a skin condition that occurs in areas where skin rubs together, such as under the breasts, in the groin, or between skin folds. It may cause redness, irritation, itching, or discomfort and is often worsened by moisture.<p><br>At Ecura Health, we treat mild to moderate intertrigo using medications such as topical antifungals or anti inflammatory treatments, which help reduce irritation and treat the underlying cause. If your symptoms sound consistent with intertrigo and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Clotrimazole/betamethasone cream','Ketoconazole/Hydrocortisone cream']},
+    {id:'angular',name:'Angular Cheilitis',tag:'Cracked corners of mouth, mouth fissures',desc:'Angular cheilitis is a common condition that causes redness, cracking, and irritation at the corners of the mouth. It is often caused by moisture buildup, irritation, or overgrowth of yeast or bacteria.<p><br> At Ecura Health, we treat mild to moderate angular cheilitis using medications such as topical antifungals or topical anti inflammatory treatments, which help reduce irritation and treat the underlying cause of the condition. If your symptoms sound consistent with angular cheilitis and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Clotrimazole cream', 'Nystatin cream', 'Hydrocortisone cream', 'Triamcinolone cream']}
+  ],
+  fungal:[
+    {id:'ringworm',name:'Ringworm',tag:'Antifungal treatment',desc:'Ringworm is a common fungal skin infection that causes a red, circular rash with clearer skin in the center. It can appear on various parts of the body and may cause itching or irritation.<p><br>At Ecura Health, we treat mild to moderate ringworm using medications such as topical antifungals, which help eliminate the fungus causing the infection and relieve symptoms. If your symptoms sound consistent with ringworm and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Clotrimazole cream','Terbinafine cream', 'Ketoconazole cream']},
+    {id:'jock-itch',name:'Jock Itch',tag:'Tinea cruris treatment',desc:'Intertrigo is a skin condition that occurs in areas where skin rubs together, such as under the breasts, in the groin, or between skin folds. It may cause redness, irritation, itching, or discomfort and is often worsened by moisture. <p><br>At Ecura Health, we treat mild to moderate intertrigo using medications such as topical antifungals or anti inflammatory treatments, which help reduce irritation and treat the underlying cause. If your symptoms sound consistent with intertrigo and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Clotrimazole cream','Terbinafine cream', 'Ketoconazole cream', 'Clotrimazole/betamethasone cream']},
+    {id:'toenail',name:'Nail Fungus',tag:'Onychomycosis. Yellow nails.',desc:'Nail fungus is a common infection that affects the toenails or fingernails, causing thickening, discoloration, or brittleness of the nail.<p><br>At Ecura Health, we treat mild to moderate nail fungus using medications such as topical antifungal treatments, which help reduce fungal growth and improve the appearance of the nail over time. If your symptoms sound consistent with nail fungus and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Ciclopirox solution', 'Efinaconazole (Jublia) solution']},
+    {id:'versicolor',name:'Tinea Versicolor',tag:'Malassezia',desc:'Tinea versicolor is a common fungal skin condition that causes lighter or darker patches on the skin, often on the chest, back, or shoulders.<p><br>At Ecura Health, we treat mild to moderate tinea versicolor using medications such as topical antifungal treatments, which help eliminate the fungus and restore normal skin appearance over time. If your symptoms sound consistent with tinea versicolor and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Ketoconazole shampoo', 'Selenium sulfide lotion', 'Ketoconazole cream', 'Clotrimazole cream']},
+    {id:'athletes',name:"Athlete's Foot",tag:'Tinea pedis',desc:'Athlete\'s foot is a common fungal skin infection that affects the feet, often between the toes. It may cause itching, redness, peeling, or cracking of the skin.<p><br> At Ecura Health, we treat mild to moderate athlete\'s foot using medications such as topical antifungals, which help eliminate the fungus causing the infection and relieve symptoms. If your symptoms sound consistent with athlete\'s foot and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Clotrimazole cream','Terbinafine cream', 'Clotrimazole cream', 'Ketoconazole cream', 'Butenafine cream', 'Ciclopirox cream']},
+    {id:'dandruff',name:'Dandruff',tag:'Seborrheic dermatitis, scalp flaking.',desc:'Dandruff is a common scalp condition that causes flaking, itching, and sometimes redness. It can be triggered by excess oil, yeast on the scalp, or sensitivity to hair products. Symptoms may come and go over time. <p><br>At Ecura Health, we treat  mild to moderate dandruff using medications such as antifungal shampoos and topical anti-inflammatory treatments to reduce flaking, itching, and irritation. If your symptoms sound consistent with dandruff and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Ketoconazole shampoo', 'Selenium sulfide shampoo', 'Ciclopirox shampoo', 'Fluocinolone solution', 'Betamethasone lotion']},
+    {id:'thrush',name:'Thrush',tag:'Oral candidiasis',desc:'Thrush is a fungal infection in the mouth that may cause white patches, soreness, or difficulty eating or swallowing.<p><br>At Ecura Health, we treat mild to moderate thrush using medications such as antifungal treatments, which help eliminate the yeast causing the infection. If your symptoms sound consistent with thrush and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Nystatin suspension','Clotrimazole troches', 'Miconazole buccal tablet']}
+  ],
+  viral:[
+    {id:'shingles',name:'Shingles',tag:'Herpes Zoster',desc:'Shingles is a viral infection caused by reactivation of the chickenpox virus. It typically presents as a painful rash or blisters on one side of the body and may be associated with burning or tingling.<p><br>At Ecura Health, we treat mild to moderate shingles using medications such as oral antivirals, which help reduce the severity and duration of symptoms when started early. If your symptoms sound consistent with shingles and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Valacyclovir']},
+    {id:'cold-sore',name:'Cold Sores Outbreak (HSV-1)',tag:'Oral herpes',desc:'Cold sores are small, painful blisters that typically appear on or around the lips. They are caused by the herpes simplex virus and may be preceded by tingling, burning, or itching.<p><br>At Ecura Health, we treat mild to moderate cold sore outbreaks using medications such as oral antivirals, which help reduce the severity and duration of symptoms by limiting viral replication. If your symptoms sound consistent with a cold sore outbreak and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Valacyclovir', 'Acyclovir', 'Famciclovir', 'Acyclovir cream']},
+    {id:'cold-sore-suppressive',name:'Cold Sores Suppressive Therapy (HSV-1)',tag:'Oral herpes prevention',desc:'Cold sores can recur over time, often triggered by stress, illness, or sun exposure. Preventive treatment may help reduce how often outbreaks occur. <p><br> At Ecura Health, we offer prevention therapy for recurrent cold sores using medications such as oral antivirals, which help reduce the likelihood and severity of future outbreaks when taken at early signs or triggers. If your symptoms sound consistent with recurrent cold sores and you are interested in prevention, answer a few questions to see if treatment is right for you.',meds:['Valacyclovir', 'Acyclovir']},
+    {id:'herpes',name:'Genital Herpes Outbreak',tag:'Outbreak treatment',desc:'Genital herpes is a common viral infection that can cause painful sores or blisters in the genital area. Outbreaks may be preceded by tingling, burning, or itching and can recur over time.<p><br>At Ecura Health, we treat mild to moderate genital herpes outbreaks using medications such as oral antivirals, which help reduce the severity and duration of symptoms by limiting viral replication. If your symptoms sound consistent with a genital herpes outbreak and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Valacyclovir','Acyclovir', 'Famciclovir']},
+    {id:'herpes-suppressive',name:'Genital Herpes Suppressive Therapy',tag:'Genital herpes prevention',desc:'Genital herpes can recur over time, and some individuals may benefit from preventive treatment to reduce the frequency or severity of outbreaks. <p><br>At Ecura Health, we offer episodic prevention for recurrent genital herpes using medications such as oral antivirals, which help reduce the likelihood and severity of future outbreaks when taken at early signs or triggers. If your symptoms sound consistent with recurrent genital herpes and you are interested in prevention, answer a few questions to see if treatment is right for you.',meds:['Valacyclovir','Acyclovir']}
+  ],
+  infections:[
+    {id:'canker',name:'Canker Sores',tag:'Oral sores treatment',desc:'Canker sores are small, painful ulcers that develop inside the mouth, such as on the gums, cheeks, or tongue. They may cause discomfort with eating, drinking, or speaking. <p><br>At Ecura Health, we treat mild to moderate canker sores using medications such as topical anti inflammatory or topical numbing agent treatments, which help reduce pain. If your symptoms sound consistent with canker sores and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Triamcinolone dental paste','Lidocaine viscous']},
+    {id:'lice',name:'Lice',tag:'Pediculosis treatment',desc:'Head lice are small insects that live on the scalp and feed on blood. They commonly cause itching and can spread through close contact or sharing personal items such as combs, hats, or bedding.<p><br>At Ecura Health, we treat mild to moderate lice infestations using medications such as topical antiparasitic treatments, which help eliminate lice and their eggs. If your symptoms sound consistent with lice and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Permethrin cream', 'Pyrethrin + piperonyl butoxide shampoo','Ivermectin lotion']},
+    {id:'scabies',name:'Scabies',tag:'Mite infestation treatment',desc:'Scabies is a skin infestation caused by tiny mites that burrow into the skin, leading to intense itching and a rash. It often spreads through close physical contact.<p><br>At Ecura Health, we treat mild to moderate scabies using medications such as topical antiparasitic treatments, which help eliminate the mites causing the infestation. If your symptoms sound consistent with scabies and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Permethrin cream']}
+  ],
+  digestive:[
+    {id:'halitosis',name:'Halitosis',tag:'Bad breath',desc:'Halitosis, or bad breath, is a common condition often caused by bacteria in the mouth, dry mouth, or buildup on the teeth and tongue. It may persist despite regular brushing. <p><br>At Ecura Health, we treat mild to moderate halitosis using medications such as antimicrobial oral rinses, which help reduce the bacteria responsible for bad breath. If your symptoms sound consistent with halitosis and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Chlorhexidine oral rinse']},
+    {id:'gerd',name:'Heartburn / GERD',tag:'Acid Reflux. Proton pump inhibitor',desc:'Gastroesophageal reflux disease — maintenance or new PPI therapy.',meds:['Famotidine', 'Cimetidine', 'Omeprazole', 'Esomeprazole', 'Lansoprazole','Pantoprazole']},
+    {id:'hemorrhoids',name:'Hemorrhoids',tag:'Rectal swelling & discomfort',desc:'Hemorrhoids are swollen veins in the rectal area that can cause discomfort, itching, pain, or minor bleeding, especially with bowel movements.<p><br>At Ecura Health, we treat mild to moderate hemorrhoids using medications such as topical anti inflammatory or anesthetic treatments, which help reduce swelling, relieve discomfort, and improve symptoms. If your symptoms sound consistent with hemorrhoids and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Hydrocortisone suppositories','Hydrocortisone/Pramoxine cream','Lidocaine ointment']},
+    {id:'nausea',name:'Nausea / Vomiting',tag:'Antiemetic. Zofran.',desc:'Nausea and vomiting are common symptoms that can occur due to various causes, including infections, food-related illness, or motion. Symptoms may include an upset stomach, queasiness, or episodes of vomiting.<p><br>At Ecura Health, we treat mild to moderate nausea and vomiting using medications such as antiemetics, which help reduce nausea and prevent vomiting. If your symptoms sound consistent with nausea and vomiting and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Ondansetron ODT','Ondansetron tablet']}
+  ],
+  allergy:[
+    {id:'allergy',name:'Seasonal Allergies',tag:'Antihistamine / nasal steroid',desc:'Seasonal allergies occur when the immune system reacts to allergens such as pollen, causing symptoms like sneezing, runny nose, congestion, or itchy eyes.<p><br>At Ecura Health, we treat mild to moderate seasonal allergies using medications such as antihistamines or other allergy treatments, which help reduce symptoms and improve comfort. If your symptoms sound consistent with seasonal allergies and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Loratadine','Cetirizine', 'Fexofenadine', 'Levocetirizine', 'Desloratadine', 'Fluticasone nasal', 'Triamcinolone nasal', 'Budesonide nasal', 'Mometasone nasal', 'Azelastine nasal', 'Oloptadine nasal', 'Ketotifen eyedrops', 'Oloptadine eyedrops', 'Azelastine eyedrops' ]},
+    {id:'ear',name:"Swimmer's Ear",tag:'Otitis externa',desc:'Swimmer\'s ear is an infection of the outer ear canal that may cause pain, itching, or drainage. It often occurs after water exposure.<p><br>At Ecura Health, we treat mild to moderate swimmer\'s ear using medications such as antibiotic or anti inflammatory ear drops, which help clear the infection and relieve symptoms. If your symptoms sound consistent with swimmer\'s ear and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Ciprofloxacin drops', 'Ofloxacin drops', 'Ciprofloxacin/dexamethasone drops']},
+    {id:'flu',name:'Influenza Exposure',tag:'Tamiflu',desc:'Influenza exposure occurs when you have been in close contact with someone diagnosed with the flu. Early preventive treatment may help reduce the risk of developing symptoms.<p><br>At Ecura Health, we offer treatment for recent influenza exposure using antiviral medications, which help reduce the risk of developing illness when taken soon after exposure. If your situation sounds consistent with influenza exposure and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Oseltamivir (Tamiflu)','Xofluza']}
+  ],
+  situation:[
+    {id:'motion',name:'Motion Sickness',tag:'Travel nausea',desc:'Motion sickness is a condition that occurs during travel, such as in a car, plane, or boat. It may cause symptoms like nausea, dizziness, or vomiting.<p><br>At Ecura Health, we treat mild to moderate motion sickness using medications that help prevent nausea and improve comfort during travel. If your symptoms sound consistent with motion sickness and you are interested in treatment, answer a few questions to see if treatment is right for you..',meds:['Scopolamine patch','Meclizine tablet']},
+    {id:'flight',name:'Flight Anxiety',tag:'Fear of flying',desc:'Flight anxiety is a form of situational anxiety that occurs before or during air travel. It may cause symptoms such as nervousness, rapid heartbeat, sweating, or fear during flights.<p><br> At Ecura Health, we treat mild to moderate flight anxiety using medications such as antihistamine or beta blockers, which help reduce the physical symptoms of anxiety and improve comfort during travel. If your symptoms sound consistent with flight anxiety and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Hydroxyzine', 'Propranolol']},
+    {id:'performance',name:'Performance Anxiety',tag:'Stage fright / public speaking',desc:'Performance anxiety is a form of situational anxiety that occurs in specific situations such as public speaking, presentations, or performances. It may cause symptoms such as nervousness, rapid heartbeat, sweating, or shakiness.<p><br>At Ecura Health, we treat mild to moderate performance anxiety using medications such as beta blockers, which help reduce the physical symptoms of anxiety and improve confidence during performance. If your symptoms sound consistent with performance anxiety and you are interested in treatment, answer a few questions to see if treatment is right for you.',meds:['Propranolol']},
+    {id:'smoking',name:'Smoking Cessation',tag:'Quit smoking support',desc:'Nicotine dependence can make it difficult to quit smoking and may lead to withdrawal symptoms such as cravings, irritability, or difficulty concentrating.<p><br>At Ecura Health, we support smoking cessation using medications such as nicotine replacement therapy or prescription medications, which help reduce cravings and support quitting. If you are interested in quitting smoking, answer a few questions to see if treatment is right for you.',meds:['Varenicline','Bupropion', 'Nicotine patch', 'Nicotine gum']}
+  ],
+  medicalnote:[
+    {id:'worknote',name:'Work / School Note',tag:'Medical absence documentation',desc:'Medical excuse documentation for employer or school absence. Choose a general note, which includes dates and name only to protect privacy, or a clinical note, which includes condition and symptoms for employers or schools requiring clinical justification. Available to adults regardless of phase of care. No prescription is issued with this service.',meds:[]}
+  ]
+};
+
+
+
+const PHASE2_CONDITIONS = [
+  {
+    id:'htn-refill',
+    name:'Hypertension',
+    tag:'Blood pressure medication refill',
+    desc:'Refill of existing antihypertensive medication for patients with a documented diagnosis and stable blood pressure. Requires recent BMP within 12 months.',
+    meds:['Lisinopril','Amlodipine','Losartan','Metoprolol','Hydrochlorothiazide','Atenolol','Valsartan'],
+    excluded:['Clonidine (not available — rebound risk)'],
+    labs:'BMP within 12 months',
+    labNote:'Kidney function monitoring required for ACE inhibitors and diuretics.',
+    who:'Existing HTN diagnosis · Stable on current medication · BMP within 12 months · No recent hospitalization',
+    cif:'Two self-reported BP readings · Symptom screen · Medication adherence · New medications & supplements'
+  },
+  {
+    id:'lip-refill',
+    name:'Hyperlipidemia',
+    tag:'Statin / cholesterol medication refill',
+    desc:'Refill of existing statin or cholesterol-lowering medication. Includes symptom screening for statin-related side effects (muscle pain, dark urine). Lipid panel within 12 months required.',
+    meds:['Atorvastatin','Rosuvastatin','Pravastatin','Simvastatin','Ezetimibe (Zetia)'],
+    excluded:['PCSK9 inhibitors (specialist required)'],
+    labs:'Fasting lipid panel within 12 months',
+    labNote:'CK level requested only if muscle symptoms are reported.',
+    who:'Existing hyperlipidemia diagnosis · Stable on current statin · Lipid panel within 12 months',
+    cif:'Statin symptom screen · Medication adherence · Grapefruit & supplement check · New medications'
+
+  },
+  {
+    id:'thy-refill',
+    name:'Hypothyroidism',
+    tag:'Levothyroxine / thyroid medication refill',
+    desc:'Refill of levothyroxine or liothyronine for patients with documented hypothyroidism. Separate screens for undertreated and overtreated symptoms. TSH within 12 months required.',
+    meds:['Levothyroxine (generic)','Synthroid','Levoxyl','Tirosint','Liothyronine (Cytomel)'],
+    excluded:['Methimazole / PTU (hyperthyroid — specialist required)'],
+    labs:'TSH within 12 months',
+    labNote:'Free T4 only if clinically indicated — not required routinely.',
+    who:'Existing hypothyroidism diagnosis · Stable on current dose for 6+ months · TSH within 12 months',
+    cif:'Undertreated & overtreated symptom screens · Empty-stomach dosing check · Calcium/iron timing · TSH date & result'
+  },
+];
+
+
+
+const PHASE3_CONDITIONS = [
+  {
+    id:'htn-sub',
+    name:'Hypertension',
+    tag:'Blood pressure monitoring subscription',
+    icon:'❤️',
+    desc:'Quarterly subscription for stable hypertension management. Submit bi-weekly BP readings, complete a quarterly check-in, and receive your refill without a separate visit. Physician monitors your trend and proactively reaches out if readings change.',
+    features:['Quarterly check-in & refill','Bi-weekly BP reading tracking','Physician reviews your trend','Proactive outreach if readings rise','Same physician every quarter'],
+    excluded:['Clonidine — not available on platform'],
+    quarterly:99,annual:299,
+    trigger:'Refill held if BMP overdue or BP consistently above 160/100',
+    who:'Stable HTN · On medication 6+ months · BMP within 12 months · No recent hospitalization'
+  },
+  {
+    id:'lip-sub',
+    name:'Hyperlipidemia',
+    tag:'Cholesterol management subscription',
+    icon:'🫀',
+    desc:'Quarterly subscription for stable cholesterol management. Includes statin symptom monitoring, annual lipid panel tracking, and supplement interaction screening. Physician reviews your labs and approves refills each quarter.',
+    features:['Quarterly check-in & refill','Annual lipid panel tracking','Statin symptom monitoring','Supplement interaction check','Same physician every quarter'],
+    excluded:['PCSK9 inhibitors — specialist required'],
+    quarterly:99,annual:299,
+    trigger:'Refill review if muscle symptoms, dark urine, or lipid panel overdue',
+    who:'Stable hyperlipidemia · On statin 6+ months · Lipid panel within 12 months'
+  },
+  {
+    id:'thy-sub',
+    name:'Hypothyroidism',
+    tag:'Thyroid management subscription',
+    icon:'🦋',
+    desc:'Quarterly subscription for stable thyroid management. Includes quarterly TSH tracking, symptom monitoring for over- and under-treatment, and medication absorption screening. Most stable thyroid patients need 2–4 minutes of physician review per quarter.',
+    features:['Quarterly check-in & refill','TSH lab tracking','Over & under-treatment screening','Absorption timing review','Same physician every quarter'],
+    excluded:['Anti-thyroid medications — specialist required'],
+    quarterly:99,annual:299,
+    trigger:'Refill held if TSH overdue, TSH >4.5 or <0.3, or pregnancy disclosed',
+    who:'Stable hypothyroidism · Stable dose 6+ months · TSH within 12 months'
+  },
+];
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+var currentPhase = 1;
+var currentCat = 'all';
+var currentSearch = '';
+
+// ── PHASE SWITCH ──────────────────────────────────────────────────────────────
+const PHASE_DESCS = {
+  1: {cls:'p1',icon:'💊',title:'Phase 1 — New Visit',text:'Submit a structured intake form for a new condition. Your physician reviews your information asynchronously and issues a prescription if appropriate. No waiting room, no appointment.',price:'$39.99 per visit · Pay only on approval'},
+  2: {cls:'p2',icon:'🔄',title:'Phase 2 — Prescription Refill',text:'Already on a medication for hypertension, hyperlipidemia, or hypothyroidism? Request a refill without a full new visit. Complete a structured monitoring check-in and your physician reviews and re-prescribes.',price:'$39.99 per refill · Same physician · Pay only on approval'},
+  3: {cls:'p3',icon:'📋',title:'Phase 3 — Chronic Care Subscription',text:'Subscribe for quarterly management of your chronic condition. Instead of individual refill visits, your physician monitors your readings and labs over time, proactively reaches out when things change, and handles your refills automatically each quarter.',price:'$99–149 per quarter · $299–399 per year · Saves vs. quarterly visits'},
+};
+
+function setPhase(n, el) {
+  currentPhase = n;
+  document.querySelectorAll('.pt-btn').forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+  var d = PHASE_DESCS[n];
+  var desc = document.getElementById('phaseDesc');
+  desc.className = 'phase-desc ' + d.cls;
+  desc.innerHTML = '<div class="pd-icon">'+d.icon+'</div><div class="pd-body"><div class="pd-title">'+d.title+'</div><div class="pd-text">'+d.text+'</div><div class="pd-price">'+d.price+'</div></div>';
+  // Show/hide category filter
+  document.getElementById('catFilter').style.display = n === 1 ? 'flex' : 'none';
+  renderConditions();
+}
+
+// ── FILTER ────────────────────────────────────────────────────────────────────
+function setCat(el, cat) {
+  currentCat = cat;
+  document.querySelectorAll('.cf').forEach(c => c.classList.remove('on'));
+  el.classList.add('on');
+  renderConditions();
+}
+
+function filterConditions() {
+  currentSearch = document.getElementById('searchBox').value.toLowerCase();
+  renderConditions();
+}
+
+// ── RENDER ────────────────────────────────────────────────────────────────────
+function renderConditions() {
+  var area = document.getElementById('conditionsArea');
+  area.innerHTML = '';
+  var totalVisible = 0;
+  if (currentPhase === 1) totalVisible = renderPhase1(area);
+  else if (currentPhase === 2) totalVisible = renderPhase2(area);
+  else totalVisible = renderPhase3(area);
+  var countEl = document.getElementById('visibleCount');
+  if (countEl) countEl.textContent = totalVisible;
+}
+
+
+
+// ── QUESTIONNAIRE LINKS ────────────────────────────────────────────────────
+// To activate a questionnaire: replace null with the filename string.
+// Pending conditions automatically route to the placeholder page.
+var QUESTIONNAIRE_LINKS = {
+  // COMPLETED
+  'uti':                  'ecura-uti-questionnaire.html',
+  'worknote':             'ecura-work-note.html',
+  'htn-refill':           'ecura-htn-questionnaire.html',
+  'lip-refill':           'ecura-hld-questionnaire.html',
+  'thy-refill':           'ecura-thyroid-questionnaire.html',
+  'htn-sub':              'ecura-ccm-htn.html',
+  // PENDING
+  'bv':'ecura-bv-questionnaire.html','yeast':'ecura-yeast-questionnaire.html','bc':null,'plan-b':null,'cramps':null,'vdry':null,
+  'ed':'ecura-ed-questionnaire.html','pe':null,'hair':null,'performance':null,
+  'acne':'ecura-acne-questionnaire.html','melasma':'ecura-melasma-questionnaire.html','aging':null,'razor':null,'rosacea':null,
+  'sweat':null,'lash':null,
+  'eczema':null,'perioral':null,'kp':null,'sunburn':null,'poison':null,
+  'intertrigo':null,'angular':null,
+  'ringworm':null,'jock-itch':null,'toenail':null,'versicolor':null,
+  'athletes':null,'dandruff':null,'thrush':null,
+  'shingles':null,'cold-sore':null,'cold-sore-suppressive':null,
+  'herpes':null,'herpes-suppressive':null,
+  'canker':null,'lice':null,'scabies':null,
+  'halitosis':null,'gerd':null,'hemorrhoids':null,'nausea':null,
+  'allergy':null,'smoking':null,'flu':null,'ear':null,
+  'motion':null,'flight':null,
+  'lip-sub':null,'thy-sub':null
+};
+function getLink(id, name, phase) {
+  var dest = QUESTIONNAIRE_LINKS[id];
+  if (dest) return dest;
+  return 'ecura-intake-placeholder.html?condition=' + encodeURIComponent(name)
+       + '&id=' + id + (phase ? '&phase=' + phase : '');
+}
+
+
+function getLink(id,name,phase){
+  var dest=QUESTIONNAIRE_LINKS[id];
+  if(dest)return dest;
+  return 'ecura-intake-placeholder.html?condition='+encodeURIComponent(name)+(phase?'&phase='+phase:'');
+}
+
+// ── FLAT SEARCH INDEX ────────────────────────────────────────
+
+// ── QUESTIONNAIRE LINKS ────────────────────────────────────────────────────
+// To activate a questionnaire: replace null with the filename string.
+// Pending conditions automatically route to the placeholder page.
+var QUESTIONNAIRE_LINKS = {
+  // COMPLETED
+  'uti':                  'ecura-uti-questionnaire.html',
+  'worknote':             'ecura-work-note.html',
+  'htn-refill':           'ecura-htn-questionnaire.html',
+  'lip-refill':           'ecura-hld-questionnaire.html',
+  'thy-refill':           'ecura-thyroid-questionnaire.html',
+  'htn-sub':              'ecura-ccm-htn.html',
+  // PENDING
+  'bv':'ecura-bv-questionnaire.html','yeast':'ecura-yeast-questionnaire.html','bc':null,'plan-b':null,'cramps':null,'vdry':null,
+  'ed':'ecura-ed-questionnaire.html','pe':null,'hair':null,'performance':null,
+  'acne':'ecura-acne-questionnaire.html','melasma':'ecura-melasma-questionnaire.html','aging':null,'razor':null,'rosacea':null,
+  'sweat':null,'lash':null,
+  'eczema':null,'perioral':null,'kp':null,'sunburn':null,'poison':null,
+  'intertrigo':null,'angular':null,
+  'ringworm':null,'jock-itch':null,'toenail':null,'versicolor':null,
+  'athletes':null,'dandruff':null,'thrush':null,
+  'shingles':null,'cold-sore':null,'cold-sore-suppressive':null,
+  'herpes':null,'herpes-suppressive':null,
+  'canker':null,'lice':null,'scabies':null,
+  'halitosis':null,'gerd':null,'hemorrhoids':null,'nausea':null,
+  'allergy':null,'smoking':null,'flu':null,'ear':null,
+  'motion':null,'flight':null,
+  'lip-sub':null,'thy-sub':null
+};
+function getLink(id, name, phase) {
+  var dest = QUESTIONNAIRE_LINKS[id];
+  if (dest) return dest;
+  return 'ecura-intake-placeholder.html?condition=' + encodeURIComponent(name)
+       + '&id=' + id + (phase ? '&phase=' + phase : '');
+}
+
+
+function getLink(id,name,phase){
+  var d=QUESTIONNAIRE_LINKS[id];if(d)return d;
+  return 'ecura-intake-placeholder.html?condition='+encodeURIComponent(name)+(phase?'&phase='+phase:'');
+}
+
+var CAT_MAP={
+  womens:['womens'],mens:['mens'],
+  acne:['acne'],inflam:['inflam'],fungal:['fungal'],viral:['viral'],
+  digestive:['digestive'],allergy:['allergy'],
+  travel:['situation'],medicalnote:['medicalnote'],
+};
+
+var CAT_NAMES={
+  womens:"Women's Health",mens:"Men's Health",
+  acne:'Acne & Complexion',inflam:'Rashes & Inflammation',
+  fungal:'Fungal Skin & Nail',viral:'Herpes & Shingles Care',
+  digestive:'Digestive & GI',allergy:'Allergy & Respiratory',
+  travel:'Travel & Lifestyle',medicalnote:'Medical Note',
+  skin:'Skin & Hair',refill:'Refill Bridging',chronic:'Chronic Care',
+};
+
+// Build search index
+var ALL=[];
+Object.keys(PHASE1_CONDITIONS).forEach(function(cat){
+  PHASE1_CONDITIONS[cat].forEach(function(c){
+    var cn=CAT_NAMES[cat]||cat;
+    if(cat==='situation')cn='Travel & Lifestyle';
+    ALL.push({c:c,cat:cat,phase:1,catName:cn});
+  });
+});
+PHASE2_CONDITIONS.forEach(function(c){ALL.push({c:c,cat:'refill',phase:2,catName:'Refill Bridging'});});
+PHASE3_CONDITIONS.forEach(function(c){ALL.push({c:c,cat:'chronic',phase:3,catName:'Chronic Care'});});
+
+var activeCat=null,activeSub=null;
+var P1_TILES=['skin','womens','mens','digestive','allergy','travel','medicalnote','refill','chronic'];
+var SUB_TILES=['acne','inflam','fungal','viral'];
+var ALL_PANELS=['skin','womens','mens','digestive','allergy','travel','medicalnote','refill','chronic','search','acne','inflam','fungal','viral'];
+
+function populateGrids(){
+  Object.keys(CAT_MAP).forEach(function(tid){
+    var el=document.getElementById('cg-'+tid);if(!el)return;
+    CAT_MAP[tid].forEach(function(cat){
+      (PHASE1_CONDITIONS[cat]||[]).forEach(function(c){el.appendChild(buildCard(c,1));});
+    });
+  });
+  var rg=document.getElementById('cg-refill');
+  if(rg)PHASE2_CONDITIONS.forEach(function(c){rg.appendChild(buildCard(c,2));});
+  var cg=document.getElementById('cg-chronic');
+  if(cg)PHASE3_CONDITIONS.forEach(function(c){cg.appendChild(buildCard(c,3));});
+}
+
+function buildCard(c,phase){
+  var card=document.createElement('div');
+  card.className='cond-card'+(phase===2?' p2c':phase===3?' p3c':'');
+  var meds='';
+  if(c.meds&&c.meds.length)
+    meds='<div class="cc-meds">&#x1F48A;&nbsp;'+c.meds.slice(0,2).join(', ')+(c.meds.length>2?' &amp; '+(c.meds.length-2)+' more':'')+'</div>';
+  else if(c.features&&c.features.length)
+    meds='<div class="cc-meds">&#x2713;&nbsp;'+c.features[0]+'</div>';
+  card.innerHTML='<div class="cc-body"><div class="cc-name">'+c.name+'</div><div class="cc-tag">'+c.tag+'</div>'+meds+'</div><span class="cc-arr">&#x2192;</span>';
+  card.onclick=function(){openModal(c,phase);};
+  return card;
+}
+
+function selectCat(id){
+  if(activeCat===id){clearCat();return;}
+  activeCat=id;activeSub=null;
+  P1_TILES.forEach(function(t){var el=document.getElementById('ct-'+t);if(el)el.classList.toggle('active',t===id);});
+  ALL_PANELS.forEach(function(p){var el=document.getElementById('panel-'+p);if(el)el.classList.remove('on');});
+  var panel=document.getElementById('panel-'+id);
+  if(panel)panel.classList.add('on');
+  scrollDown();
+}
+
+function selectSub(id){
+  if(activeSub===id){clearSub();return;}
+  activeSub=id;
+  SUB_TILES.forEach(function(s){
+    var t=document.getElementById('ct-'+s);if(t)t.classList.toggle('active',s===id);
+    var p=document.getElementById('panel-'+s);if(p)p.classList.remove('on');
+  });
+  var p=document.getElementById('panel-'+id);if(p)p.classList.add('on');
+  scrollDown();
+}
+
+function clearSub(){
+  activeSub=null;
+  SUB_TILES.forEach(function(s){
+    var t=document.getElementById('ct-'+s);if(t)t.classList.remove('active');
+    var p=document.getElementById('panel-'+s);if(p)p.classList.remove('on');
+  });
+}
+
+function clearCat(){
+  activeCat=null;activeSub=null;
+  P1_TILES.forEach(function(t){var el=document.getElementById('ct-'+t);if(el)el.classList.remove('active');});
+  SUB_TILES.forEach(function(s){var el=document.getElementById('ct-'+s);if(el)el.classList.remove('active');});
+  ALL_PANELS.forEach(function(p){var el=document.getElementById('panel-'+p);if(el)el.classList.remove('on');});
+}
+
+function handleSearch(val){
+  var q=val.trim();
+  var x=document.getElementById('searchX');
+  var chips=document.getElementById('searchChips');
+  if(!q){
+    x.classList.remove('show');chips.style.display='flex';
+    ALL_PANELS.forEach(function(p){var el=document.getElementById('panel-'+p);if(el)el.classList.remove('on');});
+    if(activeCat){
+      var panel=document.getElementById('panel-'+activeCat);
+      if(panel)panel.classList.add('on');
+      if(activeSub){var sp=document.getElementById('panel-'+activeSub);if(sp)sp.classList.add('on');}
+    }
+    return;
+  }
+  activeCat=null;activeSub=null;
+  P1_TILES.forEach(function(t){var el=document.getElementById('ct-'+t);if(el)el.classList.remove('active');});
+  SUB_TILES.forEach(function(s){var el=document.getElementById('ct-'+s);if(el)el.classList.remove('active');});
+  ALL_PANELS.forEach(function(p){var el=document.getElementById('panel-'+p);if(el)el.classList.remove('on');});
+  x.classList.add('show');chips.style.display='none';
+  var ql=q.toLowerCase();
+  var filtered=ALL.filter(function(item){
+    var c=item.c;
+    return c.name.toLowerCase().includes(ql)||c.tag.toLowerCase().includes(ql)||
+           (c.meds&&c.meds.join(' ').toLowerCase().includes(ql))||
+           (c.features&&c.features.join(' ').toLowerCase().includes(ql));
+  });
+  document.getElementById('spCount').textContent=filtered.length;
+  document.getElementById('spQuery').textContent=q;
+  var grid=document.getElementById('spGrid');
+  var empty=document.getElementById('spEmpty');
+  grid.innerHTML='';
+  if(!filtered.length){
+    empty.style.display='block';
+    document.getElementById('spEmptyMsg').textContent='No conditions match "'+q+'". Try a different term or medication name.';
+  }else{
+    empty.style.display='none';
+    filtered.forEach(function(item){
+      var c=item.c,ph='p'+item.phase;
+      var labels={p1:'Phase 1 — New Visit',p2:'Phase 2 — Refill',p3:'Phase 3 — Chronic Care'};
+      var card=document.createElement('div');
+      card.className='sp-card'+(item.phase===2?' p2c':item.phase===3?' p3c':'');
+      card.innerHTML='<div class="sp-dot '+ph+'"></div><div style="flex:1"><div class="spc-name">'+c.name+'</div><div class="spc-cat">'+item.catName+'</div><span class="spc-badge '+ph+'">'+labels[ph]+'</span></div><span class="spc-arr">&#x2192;</span>';
+      card.onclick=function(){openModal(c,item.phase);};
+      grid.appendChild(card);
+    });
+  }
+  document.getElementById('panel-search').classList.add('on');
+  scrollDown();
+}
+
+function clearSearch(){var b=document.getElementById('searchInput');b.value='';handleSearch('');b.focus();}
+function setSearch(v){var b=document.getElementById('searchInput');b.value=v;handleSearch(v);}
+function scrollDown(){setTimeout(function(){document.getElementById('resultsSection').scrollIntoView({behavior:'smooth',block:'start'});},60);}
+
+function openModal(c,phase){
+  var html='';
+  if(phase===1){
+    html='<div class="modal-badge p1">Phase 1 — New Visit</div>';
+    html+='<h2>'+c.name+'</h2><div class="modal-sub">'+c.tag+'</div>';
+    html+='<div class="modal-price-row"><div class="mpr"><div class="mpr-val">$39.99</div><div class="mpr-lbl">Per visit</div></div><div class="mpr"><div class="mpr-val">&lt; 2 hrs</div><div class="mpr-lbl">Response time</div></div><div class="mpr"><div class="mpr-val">$0</div><div class="mpr-lbl">If not approved</div></div></div>';
+    html+='<div class="modal-divider"></div>';
+    html+='<div class="modal-section"><div class="ms-label">About this condition</div><div class="ms-body">'+c.desc+'</div></div>';
+    if(c.id==='uti')html+='<div class="info-banner">This visit is designed for female patients. Male patients experiencing urinary symptoms should seek in-person evaluation.</div>';
+    if(c.meds&&c.meds.length)html+='<div class="modal-section"><div class="ms-label">Medications available</div><div class="rc-meds">'+c.meds.map(function(m){return '<span class="rc-med">'+m+'</span>';}).join('')+'</div></div>';
+    else if(c.id==='worknote'){html+='<div class="excluded-banner">Not for FMLA, workers compensation, disability insurance, legal proceedings, or backdated notes</div><div class="modal-section"><div class="ms-label">Service limits</div><div class="ms-body">1 per month · 3 per 6 months · 6 per year · Maximum 5 consecutive days</div></div>';}
+    html+='<div class="modal-section"><div class="ms-label">How it works</div><div class="modal-features">';
+    if(c.id==='worknote'){html+='<div class="mf"><div class="mf-icon s">1</div>Complete a symptom questionnaire</div><div class="mf"><div class="mf-icon s">2</div>Select general or clinical format</div><div class="mf"><div class="mf-icon s">3</div>Physician reviews and approves</div><div class="mf"><div class="mf-icon s">4</div>Note delivered to your portal · $39.99 on approval</div>';}
+    else{html+='<div class="mf"><div class="mf-icon s">1</div>Complete a structured clinical intake — 1 to 3 minutes</div><div class="mf"><div class="mf-icon s">2</div>A board-certified physician reviews your intake within 2 hours</div><div class="mf"><div class="mf-icon s">3</div>If approved, your prescription is sent to your chosen pharmacy</div><div class="mf"><div class="mf-icon s">4</div>You are charged $39.99 only if approved — $0 if not</div>';}
+    html+='</div></div><a href="'+getLink(c.id,c.name,1)+'" class="modal-cta">Start '+c.name+' visit — $39.99 →</a>';
+  }else if(phase===2){
+    html='<div class="modal-badge p2">Phase 2 — Refill Bridging</div>';
+    html+='<h2>'+c.name+' Refill</h2><div class="modal-sub">'+c.tag+'</div>';
+    html+='<div class="modal-price-row"><div class="mpr"><div class="mpr-val">$39.99</div><div class="mpr-lbl">Per refill</div></div><div class="mpr"><div class="mpr-val">&lt; 2 hrs</div><div class="mpr-lbl">Response time</div></div><div class="mpr"><div class="mpr-val">$0</div><div class="mpr-lbl">If not approved</div></div></div>';
+    html+='<div class="modal-divider"></div>';
+    html+='<div class="modal-section"><div class="ms-label">About this refill</div><div class="ms-body">'+c.desc+'</div></div>';
+    if(c.excluded&&c.excluded.length)html+='<div class="excluded-banner">Not available for: '+c.excluded.join(' · ')+'</div>';
+    html+='<div class="modal-section"><div class="ms-label">Medications available</div><div class="rc-meds">'+c.meds.map(function(m){return '<span class="rc-med">'+m+'</span>';}).join('')+'</div></div>';
+    html+='<div class="modal-section"><div class="ms-label">Lab requirement</div><div class="ms-body"><strong>'+c.labs+'</strong><br>'+c.labNote+'</div></div>';
+    html+='<div class="modal-section"><div class="ms-label">Who can use this</div><div class="ms-body">'+c.who+'</div></div>';
+    html+='<div class="modal-section"><div class="ms-label">How it works</div><div class="modal-features"><div class="mf"><div class="mf-icon g">1</div>Complete a monitoring check-in form</div><div class="mf"><div class="mf-icon g">2</div>Upload or confirm your recent lab results</div><div class="mf"><div class="mf-icon g">3</div>Physician reviews and approves the refill</div><div class="mf"><div class="mf-icon g">4</div>Prescription refilled · $39.99 charged on approval</div></div></div>';
+    html+='<a href="'+getLink(c.id,c.name,2)+'" class="modal-cta green">Start '+c.name+' refill →</a>';
+  }else if(phase===3){
+    html='<div class="modal-badge p3">Phase 3 — Chronic Care</div>';
+    html+='<h2>'+c.name+'</h2><div class="modal-sub">'+c.tag+'</div>';
+    html+='<div class="modal-price-row"><div class="mpr"><div class="mpr-val">$'+c.quarterly+'</div><div class="mpr-lbl">Per quarter</div></div><div class="mpr"><div class="mpr-val">$'+c.annual+'</div><div class="mpr-lbl">Per year</div></div><div class="mpr"><div class="mpr-val">Unlimited</div><div class="mpr-lbl">Portal messages</div></div></div>';
+    html+='<div class="modal-divider"></div>';
+    html+='<div class="modal-section"><div class="ms-label">About this program</div><div class="ms-body">'+c.desc+'</div></div>';
+    if(c.excluded)html+='<div class="excluded-banner">Not available for: '+c.excluded+'</div>';
+    html+='<div class="modal-section"><div class="ms-label">What’s included every quarter</div><div class="modal-features">'+c.features.map(function(f){return '<div class="mf"><div class="mf-icon gold">✓</div>'+f+'</div>';}).join('')+'</div></div>';
+    html+='<div class="modal-section"><div class="ms-label">Who is eligible</div><div class="ms-body">'+c.who+'</div></div>';
+    html+='<div class="modal-section"><div class="ms-label">Clinical safeguard</div><div class="ms-body">'+c.trigger+'</div></div>';
+    html+='<div class="modal-section"><div class="ms-label">How it works</div><div class="modal-features"><div class="mf"><div class="mf-icon gold">1</div>Enroll and complete onboarding check-in</div><div class="mf"><div class="mf-icon gold">2</div>Physician reviews and approves enrollment</div><div class="mf"><div class="mf-icon gold">3</div>Quarterly check-ins sent every 90 days</div><div class="mf"><div class="mf-icon gold">4</div>Physician reviews each quarter and issues your refill</div></div></div>';
+    html+='<a href="'+getLink(c.id,c.name,3)+'" class="modal-cta gold">Enroll in '+c.name+' program →</a>';
+  }
+  document.getElementById('modalContent').innerHTML=html;
+  document.getElementById('modalOverlay').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(){document.getElementById('modalOverlay').classList.remove('show');document.body.style.overflow='';}
+function handleOverlayClick(e){if(e.target===document.getElementById('modalOverlay'))closeModal();}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+
+function handleNavLogoShrink(){
+  var nav=document.querySelector('nav');
+  if(!nav)return;
+  if(window.scrollY>24){nav.classList.add('scrolled');}
+  else{nav.classList.remove('scrolled');}
+}
+window.addEventListener('scroll',handleNavLogoShrink,{passive:true});
+window.addEventListener('load',handleNavLogoShrink);
+handleNavLogoShrink();
+
+populateGrids();
+</script>
+</body>
+</html>

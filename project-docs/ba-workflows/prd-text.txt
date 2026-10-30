@@ -1,0 +1,833 @@
+=== Page 1
+Ecura Health – Product Requirements
+Document
+ Oct 26, 2026  · @Rushabh
+Telemedicine platform: public website, patient intake and portal, physician review
+dashboard, and configuration backend.
+1. Project summary
+Ecura Health treats low-complexity urgent conditions and bridges maintenance refills
+without video, phone or appointments. A patient chooses a condition, completes a
+condition-specific questionnaire, selects a medication from a physician-curated list and a
+pharmacy, and Dr. Perez reviews and signs every case. Prescriptions go electronically to
+the pharmacy within hours.
+Field Detail
+Prepared by Thinkitive Inc.
+Client Ecura Health (Dr. Erica Perez, DO, Connecticut).
+Legal entity to confirm: LLC or PLLC
+Audience Engineering, QA, UX, Integration, Project
+Management
+Scope source of truth Ecura Requirements Summary, EMR Dev Spec, CIF
+Library, Messaging System Reference, Rejection
+Response Library, Pharmacy Toolkit, HTML
+prototypes, Thinkitive feature list (24 Oct 2026),
+call records Aug 2025 to Oct 2026
+Document precedence Written instruction from Dr. Perez > Requirements
+Summary > Dev Spec > CIF Library (governs all
+clinical logic) > Messaging Reference > prototypes
+Build scope Phase 1 (acute and refill visits). Phase 3 architected
+for, not built
+Status Baseline for Discovery. Section 12 is unresolved
+and must not be built
+Target go-live January 2027
+Ecura Health – Product Requirements Document
+Page 1 of 23
+=== Page 2
+The practice is a single physician. Every design decision serves one goal: let one physician
+make a safe decision fast, at volume, and get paid only when she treats. There is no
+insurance billing, no video, and no controlled substances.
+The clinical logic for roughly 51 conditions is already written by Dr. Perez in the Clinical
+Intake Form (CIF) Library. We are building the engine that runs it, the physician's review
+surface, e-prescribing, payment, structured messaging, and the admin layer that lets her
+change clinical rules without a release.
+At a glance
+Fixed operating rules
+One physician reviews every case. No delegation to NPs or PAs, and no unattended
+approval. The system may pre-check criteria; it never releases a prescription on its
+own.
+The medications available for a condition are visible before account creation, intake or
+payment. This is the practice's only verified differentiator and must not move behind a
+signup wall.
+The patient is charged only on approval. $0 on decline, referral or hard stop, and no pre-
+authorisation hold that reads as a charge.
+Element Count Detail
+Surfaces 4 Public website, patient intake and portal, physician
+dashboard, admin and configuration
+Functional modules 32 Across all surfaces
+Visit types 2 Acute/situational ($39.99) and refill ($49.99),
+charged on approval only
+Conditions ~51 7 patient-facing categories; 44 complete CIFs
+today, library still under revision
+Refill conditions at launch 3 Hypertension, hyperlipidemia, hypothyroidism
+Third-party integrations 5 e-prescribing (Surescripts), payments, SMS, email,
+PDF rendering
+User roles 4 Patient, physician, administrator, coverage
+physician (to confirm)
+Prototypes supplied 22 10 intake flows built; the remaining conditions exist
+as CIF content only
+Ecura Health – Product Requirements Document
+Page 2 of 23
+=== Page 3
+No controlled substances (Schedules II to V) in any phase.
+Patients never get a free-text message field to the physician.
+Clinical logic is configuration, never code. Conditions, categories, state blocks, flag
+criteria, medication lists and pharmacy notes are editable by Ecura without a
+deployment.
+Patient-facing clinical wording (hard-stop text, rejection messages, explanations) is
+reproduced exactly. Copy changes are proposed, never made.
+No clinical rule is inferred. If the CIF Library does not state it, Dr. Perez is asked.
+Priority order for engineering
+Six capabilities carry this product. Everything else is table stakes.
+End-to-end workflow
+CONDITION TO PRESCRIPTION
+1. Patient finds a condition by search, category tile or browse-all list.
+2. Condition page shows price, pay-on-approval policy and the exact medications
+offered.
+3. Patient starts a visit and signs in or creates an account.
+# Capability Why
+1 Configurable intake engine driven by CIF
+data
+One engine runs ~51 conditions; Dr. Perez
+refines rules against real cases without a
+release
+2 Silent triage: hard stop, red, yellow,
+medication narrowing
+Safety and liability; confusing hard stop
+with red flag is the most expensive
+mistake available
+3 Physician review with Physician Brief
+and pre-filled order
+One physician's review speed decides
+whether the business is viable
+4 e-Prescribing with pharmacy note rules One-click transmission; pharmacy
+callbacks are an operating cost the
+practice cannot absorb
+5 Charge-on-approval payment The pricing promise patients are told on
+the first screen
+6 Structured messaging with thread
+locking
+Caps a solo physician's communication
+load and liability
+Ecura Health – Product Requirements Document
+Page 3 of 23
+=== Page 4
+4. State checked first, then age 18+. Ineligible patients are hard-stopped before any
+clinical question.
+5. Condition-specific questionnaire runs with skip logic and silent triage.
+6. Patient selects a medication; options ruled out by allergy or pregnancy are grayed with
+a reason.
+7. Photos uploaded where required; ID captured on first visit; pharmacy chosen; card
+details saved, not charged.
+8. Consent and accuracy confirmed. Case created with any red or yellow flags; patient
+sees expected review time.
+9. Physician opens the case: Physician Brief, intake, history, photos, alerts; completes the
+acknowledgment.
+10. Decision: Treat, Request clarification, or Refer for in-person care.
+11. On Treat: e-prescription transmitted, card charged, after-visit summary generated,
+SMS sent.
+12. On Refer or red-flag rejection: referral page in the portal, $0 shown in payment history.
+13. Afterwards, the patient raises issues only through structured messaging; routine
+reasons are answered by template, urgent ones go to a 911 screen, the rest escalate.
+2. Solution structure
+Four surfaces, thirty-two modules. The patient-facing application covers both intake and
+the portal; the physician dashboard carries the clinical decision; the admin layer holds
+every clinical rule as data.
+Surface Modules Purpose
+Public website 4 Condition discovery, pricing and medication
+transparency before any account
+Patient application 12 Intake (7) and portal (5): eligibility, questionnaire,
+medication choice, fulfilment, visit records,
+messaging
+Physician dashboard 9 Queue, case review, decision, e-prescribing,
+messaging and refunds for one physician
+Admin & configuration 7 Condition catalogue, clinical rules, content
+libraries, users, reporting and audit
+Total 32
+Ecura Health – Product Requirements Document
+Page 4 of 23
+=== Page 5
+2.1 Public website — 4 modules
+2.2 Patient application — 12 modules
+# Module One-line description
+1 Home & Pricing Landing page with flat price, pay-on-approval
+policy and clinical process on the first screen
+2 Condition Discovery "What brings you in today?" search, category tiles,
+subcategories, browse-all fallback
+3 Condition Detail Symptoms, available medications and price, visible
+without an account
+4 Coming-Soon & Notify Placeholder for conditions not yet live; captures a
+notify-me email
+# Module One-line description
+INTAKE (7 modules)
+1 Account & Sign-in Email/password with optional 2FA; social sign-in
+per prototype
+2 Identity Verification ID captured on first visit and retained for pharmacy
+verification
+3 Eligibility Gate State check at step 1, age 18+ at step 2, per-
+condition gates
+4 Dynamic Intake CIF-driven questionnaire with branching, silent
+triage and hard stops
+5 Medication Selection Curated list with allergy and pregnancy graying,
+add-ons, clinician-choice option
+6 Fulfilment & Consent Photos, pharmacy selection, card saved without
+charge, consents, submit
+7 Referral Page Printable explanation and recommended level of
+care when Ecura cannot treat
+PORTAL (5 modules)
+8 Visit Status & Home Live status and expected review time for open
+visits
+Ecura Health – Product Requirements Document
+Page 5 of 23
+=== Page 6
+2.3 Physician dashboard — 9 modules
+# Module One-line description
+9 Visit History & AVS Past visits with plain-language outcome, after-visit
+summaries, referral pages
+10 Prescriptions & Payments Read-only prescription history; receipts, including
+$0 for declined visits
+11 Structured Messaging Reason-selector messaging, emergency routing,
+locked threads
+12 Return Visits & Recurrence Simplified return questionnaire and recurrence-
+limit redirect
+# Module One-line description
+1 Queue Pending cases by submission time, flag
+highlighting, visit type, licensure alert
+2 Case Review & Physician Brief Summary panel, full intake, history, photos, every
+claim linked to its source
+3 Clinical Decision Support Allergy, interaction and contraindication alerts;
+"Rules cannot assess"
+4 Decision & Documentation Acknowledgment gate, Treat / Clarify / Refer, auto-
+drafted note, sign and lock
+5 Prescription & e-Prescribing Pre-filled order, edit or substitute, transmission
+status, resend or cancel
+6 Rejection & Referral Pre-filled rejection message for red flags, editable,
+released to the portal
+7 Clarification Structured clarification request to the patient with
+expiry
+8 Message Center Structured inbox, templates, escalations, thread
+locking
+9 Payments & Refunds Payment status per visit, refunds, transaction
+history
+Ecura Health – Product Requirements Document
+Page 6 of 23
+=== Page 7
+2.4 Admin & configuration — 7 modules
+3. Users and roles
+Only a physician may review and decide a case. No workflow may route a case to a non-
+physician reviewer.
+# Module One-line description
+1 Condition & Category Catalogue Conditions, categories, content, prices, status,
+without deployment
+2 Intake Rules Configuration CIF questions, branching, hard stop, red and
+yellow criteria, versioned
+3 Medication & Contraindication
+Config
+Medication lists per condition, allergy and
+pregnancy/lactation mappings
+4 Eligibility Configuration Global and per-condition state blocks, launch
+states, licensed states
+5 Content Libraries Rejection messages, messaging templates,
+pharmacy notes, SMS templates
+6 Users & Practice Physician and administrator accounts, practice
+profile, security settings
+7 Reporting, QA & Audit Volume and revenue reports, QA case review,
+audit log viewer
+Role Description
+Patient Adult (18+) in an allowed state. Browses, completes
+intake, pays on approval, views records, sends
+structured messages
+Physician Dr. Perez. Reviews every case, prescribes, signs
+notes, answers escalations, audits intake-routed
+messages, edits clinical configuration
+Administrator Manages catalogue content, users, reports and
+refunds. Cannot sign notes or release
+prescriptions
+Ecura Health – Product Requirements Document
+Page 7 of 23
+=== Page 8
+Role-based access separates patient, physician and administrator data at the API layer. A
+physician sees only patients in states where they hold an active licence. Pharmacists are
+external recipients of prescriptions and are not platform users.
+4. System boundary
+We build the patient experience, the clinical record, the decision workflow and all
+configuration. Prescription transport, card processing and message delivery run through
+certified vendors under BAAs.
+Role Description
+Coverage physician Backup physician for solo-provider absence; a pre-
+launch requirement for the practice. Whether the
+platform routes to multiple physicians at launch is
+unresolved (section 12)
+Function Disposition
+Website, intake engine, portal, physician
+dashboard, admin
+Build
+Triage, flag logic and medication narrowing Build, driven by CIF configuration
+Prescription creation and status tracking Build. Transmitted via a Surescripts-
+certified eRx partner
+Pharmacy directory and routing eRx partner. We integrate; we do not
+replicate
+Card storage and capture Stripe or HIPAA-eligible equivalent.
+Tokenised; card numbers never stored
+After-visit summary PDF Build (server-side rendering)
+SMS and email delivery Twilio and SendGrid or equivalents
+Identity verification Build upload and physician review.
+Automated ID vendor optional
+Lab results (refills) Patient upload only. Lab aggregator
+deferred to Phase 3
+Clinical guides site (guides.ecurahealth.com) Separate WordPress property, out of
+scope; consistent cross-linking only
+Ecura Health – Product Requirements Document
+Page 8 of 23
+=== Page 9
+5. Public website — module descriptions
+The website's job is to take a first-time visitor from "I have a problem" to knowing exactly
+what Ecura will prescribe, what it costs and whether they are eligible, before an account
+or payment method exists.
+5.1 Home & Pricing
+The flat price and the pay-only-if-approved policy are stated on the first screen, not on a
+pricing page or in a footer. The process is framed clinically: select condition, complete a
+brief intake, physician reviews, pay only if approved. Tagline "Where Care Meets Clarity";
+Navy #1b3558, Slate #4f6b8a; Fraunces for display, DM Sans for body, Nunito on login
+screens. The word "cure" never appears, and all copy is reviewed against "holding out"
+rules, because present-tense claims about services not yet offered are a licensure
+exposure. The landing prototype inlines its images; assets are extracted and served
+properly.
+5.2 Condition Discovery
+The entry is a dominant search bar asking "What brings you in today?" with suggestion
+chips, not a wall of condition names. Category tiles lead to concern subcategories, which
+lead to conditions; Skin, Hair & Nails needs a two-level subgroup. Seven categories:
+Women's Health; Men's Health; Skin, Hair & Nails; Mouth, Digestive & GI; Infections &
+Allergies; Travel & Prevention; Musculoskeletal & Joints. Category names stay specific,
+because broad labels were tested and patients did not self-select into them. A flat
+"Browse all conditions" page remains as a fallback. Categories and conditions render from
+the admin catalogue, never from code.
+5.3 Condition Detail
+The non-negotiable screen. Each condition shows its description, typical symptoms, price
+and the specific medications available, with no account, intake or payment. A patient with
+a suspected UTI sees that nitrofurantoin is offered before answering a single clinical
+question. Any proposal to gate this list for conversion is raised, not implemented.
+Function Disposition
+Prior authorisation Not offered by Ecura. Stated in pharmacy-
+facing text
+Ecura Health – Product Requirements Document
+Page 9 of 23
+=== Page 10
+5.4 Coming-Soon & Notify
+Conditions not yet live open a placeholder that accepts condition, ID and phase as URL
+parameters and captures a notify-me email, so the catalogue can be published ahead of
+the clinical content.
+On hold: the "Ask AI" feature is not built until attorney clearance is confirmed.
+6. Patient intake — module descriptions
+Intake is one configurable engine that runs every condition's CIF. Do not build 51 forms:
+the ten built prototypes show the patterns the engine must support, and the remaining
+conditions are generated from CIF data.
+6.1 Account & Sign-in
+Email and password with optional two-factor; the UTI prototype also offers Google and
+Apple sign-in. Password reset by email. Profile holds address, phone, email and SMS
+consent. Patient sessions time out after two hours.
+6.2 Identity Veriﬁcation
+A government ID photo is captured on the first visit and retained on the patient record for
+pharmacy verification; the physician checks it during review. The client accepts any
+reliable verification method, since requiring a driver licence excludes some patients. An
+automated vendor (Stripe Identity, Persona) is optional. Re-verification after two years.
+6.3 Eligibility Gate
+State is collected at step 1 and hard-stops immediately for states where asynchronous
+prescribing is restricted, before any clinical question or payment step. Age 18+ is a hard
+stop at step 2; no paediatric care in any phase. Some conditions carry their own gates (ED:
+additional state restriction and age 30 to 65), so block lists are configurable per condition
+as well as globally. The state at the time of the visit is stored on the visit.
+6.4 Dynamic Intake
+Each condition's questionnaire follows the CIF pattern: condition fit, alarm symptoms,
+comorbidities, pregnancy and breastfeeding, allergies, current medications, treatment
+preference and a five-statement confirmation. Questions use checkboxes, single choice
+and sliders; free text is minimised. Skip logic hides irrelevant questions. Returning
+patients review and update stored allergies and medications rather than re-entering
+them. Responses are stored exactly as answered with the CIF version, and never altered
+afterwards.
+Ecura Health – Product Requirements Document
+Page 10 of 23
+=== Page 11
+The engine evaluates every answer silently and produces one of four outcomes:
+A hard stop is a system decision used only where no clinical judgement could change the
+answer. A red flag is a physician decision the system pre-marks. They are separate
+mechanisms, not one mechanism with two labels. Which a finding is comes from the CIF
+for that condition and is never changed to simplify code. A case may carry several flags; all
+are kept, and the highest severity sets the highlight.
+6.5 Medication Selection
+The curated list for the condition is shown with dose, directions, side effects and when to
+seek care. Answers narrow it: an allergy grays out every contraindicated option, and
+pregnancy or breastfeeding grays out unsafe options while safe ones remain. Grayed
+options stay visible with a short reason, because removing them looks like they were
+never offered. Where every option is unsafe in pregnancy, the CIF defines that answer as
+a hard stop instead. The engine also supports independent selections (oral and topical for
+yeast), add-ons (e.g. Pyridium), weight-based options (Xofluza 40 or 80 mg), flags that
+hide a drug (propranolol in flight anxiety), and "let the physician choose". Mappings live in
+configuration, not per form.
+6.6 Fulﬁlment & Consent
+The patient uploads clinical photos where the CIF requires them, with quality rules
+(minimum 1080 px, blur rejection, JPEG or PNG up to 10 MB). They choose a retail or mail-
+order pharmacy through the eRx partner's directory and can change it until approval.
+Card details are collected and saved but not charged. The patient accepts the
+Outcome Patient experience Case Charge
+Hard stop Form ends at the triggering
+question; referral page on
+screen
+None; never reaches the
+queue
+Never
+Red flag Completes the form; told it is
+under review
+Created, auto-marked
+ineligible, red, rejection
+message pre-filled
+None
+initiated
+Yellow
+flag
+Completes the form and
+proceeds normally
+Created, yellow, with a
+clinician note naming the
+trigger
+Only if
+approved
+Green Normal Created Only if
+approved
+Ecura Health – Product Requirements Document
+Page 11 of 23
+=== Page 12
+telemedicine consent, confirms accuracy, and acknowledges condition-specific limits
+(e.g. "Ecura does not manage complicated UTIs"). On submit the case is created and the
+expected review time is shown.
+6.7 Referral Page
+Every patient Ecura cannot treat sees why and where to go instead: urgent care,
+emergency department, primary care or a specialist. It is one component used in two
+contexts. After a hard stop it is shown on screen only, with nothing generated, stored or
+emailed. After a physician rejection or referral it appears in the portal against the visit,
+using the Rejection Response Library text plus any physician note. Both versions carry a
+print stylesheet producing a clean one-page document (Ecura identification, date, clinical
+reason, recommended care, "no charge was made") with no navigation or chrome. It is a
+page, not a file.
+REFILL VISITS
+Refills run through the same engine, queue and review as acute visits; only the questions
+differ. The patient must already hold a diagnosis from another licensed physician, and
+Ecura issues a time-limited bridge prescription only, stated in the intake and the summary.
+Launch conditions: hypertension (two blood-pressure readings, bottle photo, 911 screen
+above 180/110, clonidine block), hyperlipidemia (statin symptom screen, LDL) and
+hypothyroidism (TSH, symptom screens). Labs older than 365 days raise a flag; lab reports
+are uploaded by the patient.
+WORK NOTE
+A non-prescription visit type at $39.99 on approval. Each request is an independent
+encounter, limited to one per month, three per six months and six per year, up to five days,
+with no backdating.
+7. Patient portal — module descriptions
+The portal is a record of care received, not a communication channel. It should make a
+second visit fast and make a prior visit's outcome obvious without the patient having to
+ask.
+7.1 Visit Status & Home
+Open visits show their live status (submitted, under review, clarification requested,
+approved, referred) and the expected review time. A visit tracker shows where the case
+stands, which removes most "where is my prescription?" contacts.
+Ecura Health – Product Requirements Document
+Page 12 of 23
+=== Page 13
+7.2 Visit History & AVS
+Every visit lists condition, date, visit type (acute or refill) and outcome in plain language
+(treated, clarification requested, referred), never internal status codes. Every approved
+visit produces a condition-specific after-visit summary PDF, viewable and downloadable
+here and attached to the approval notification. It is generated on approval from the
+supplied template (ecura-avs-template-generic.html) at Letter size, printBackground on,
+zero margin. Declined and referred visits show the referral page. Hard-stopped
+encounters never appear, because no visit record exists.
+7.3 Prescriptions & Payments
+Prescription history shows medication, dosage, date and the pharmacy it was sent to. It is
+read-only: there is no refill button, because a refill is a new visit. Payment history shows
+receipts, and declined or referred visits appear at $0, so the pay-on-approval promise is
+visibly demonstrated.
+7.4 Structured Messaging
+There is no free-text box to the physician anywhere in the product. This is a permanent
+solo-physician scope and liability position, not an MVP shortcut.
+The patient selects the visit, a topic and a sub-reason from defined lists; an optional
+detail field is capped at 300 characters (counter amber at 100 remaining, red at 50).
+Each combination maps to one of three response types: intake-routed (pre-written
+reply sent, physician notified and accountable, thread locks), escalate (to the
+physician's inbox with a category tag; patient gets a holding message), or urgent hard
+stop (no message; emergency screen with 911, or 988 for self-harm).
+Locked threads offer only "Start a new visit" or "This did not answer my question",
+which opens a four-option reason selector; three options escalate with an ESC-
+reference number, one starts a new intake.
+Examples: prescription not received under four hours is intake-routed, four hours or
+more escalates; orange urine on Pyridium is intake-routed; rash escalates; breathing
+difficulty, swelling or jaundice is a 911 hard stop; acute refill requests redirect to a new
+visit.
+Content comes from the Messaging System Reference: 14 universal templates, 25
+condition-specific branching tables, 17 server-filled variables. An unfilled placeholder
+is never shown.
+Ecura Health – Product Requirements Document
+Page 13 of 23
+=== Page 14
+7.5 Return Visits & Recurrence
+If a prior visit exists for the condition and the condition is configured for simplified return,
+the return questionnaire loads; otherwise full intake. This is one universal return engine
+with condition-specific variable blocks, not a second form per condition. Conditions with
+a recurrence threshold (a set number of visits within a set window) redirect to in-person
+care with a clinical explanation, never a system error, and no charge.
+NOTIFICATIONS
+SMS and email confirm submission, decision, prescription sent (or changed) and
+clarification requests. SMS never contains PHI and uses fixed templates, with at most
+three SMS per patient per 24 hours and STOP handling.
+8. Physician dashboard — module descriptions
+This is where the business works or fails. One physician reviews every case, so the
+screen's job is to make a safe decision fast, and to show what automated screening could
+not assess, not only what it passed.
+8.1 Queue
+Pending cases sorted by submission time (oldest first, urgent on top), each showing
+patient, age and sex, condition, state, wait time, visit type and badges (new, returning,
+photo, urgent). Red cases are highlighted red and yellow cases yellow; a case with several
+flags shows all of them. Status moves pending, in review, then complete or referred. The
+queue refreshes in real time with a tab badge and an email or SMS alert for new cases. A
+licensure alert appears before review whenever the patient's state does not match an
+active physician licence. A hard-stopped encounter appearing here is a defect. Patient
+search by name, date of birth, email or phone reaches records outside the queue.
+Condition filtering is not required.
+8.2 Case Review & Physician Brief
+A summary panel sits at the top of case review so key facts are read before scrolling into
+the full intake.
+The condition is labelled "Patient-reported condition", never "Diagnosis"; the drug is
+"Treatment selected by patient", never "Recommendation". Both are liability positions
+in the record.
+Constraints already resolved (an allergy screened against the chosen drug) read as
+resolved; only genuinely open items stay flagged.
+A "Rules cannot assess" row names what structured intake is blind to: recurrence
+patterns, clinical gestalt, anything not captured.
+Ecura Health – Product Requirements Document
+Page 14 of 23
+=== Page 15
+Every line jumps to its source in the intake with scroll-and-flash, so any claim is verified
+in one click.
+Below the brief, tabs show the intake grouped by section, visit history with prior notes
+and messages, photos (ID match and clinical images), and the chart note. Pharmacy, home
+address and current state are always visible.
+8.3 Clinical Decision Support
+Alerts for drug interactions with reported medications, allergy conflicts and
+contraindications such as pregnancy, all driven by the CIF mappings. Refill visits add flags
+such as elevated or critical blood pressure, abnormal TSH, statin muscle symptoms and
+overdue labs. All alerts are informational except those the CIF defines as stops.
+8.4 Decision & Documentation
+Decision buttons stay disabled until the physician ticks the acknowledgment: "I have
+reviewed this patient's responses, allergies, medications, medical history, pregnancy
+status, state eligibility, and identity verification — and I confirm this visit is appropriate for
+asynchronous treatment." Ticking and resetting are both audit-logged. On a pre-cleared
+case the system may pre-check items, but the physician still reviews and signs. Three
+outcomes:
+Treat: releases the pre-filled prescription, charges the card, generates the AVS, saves
+the note and sends the SMS.
+Request clarification: a structured request to the patient using the same constraints
+as messaging; expires after 72 hours.
+Refer for in-person care: no prescription and no charge; the referral page appears in
+the portal with an optional physician note.
+The chart note auto-populates from intake responses as a structured note with editable
+assessment, rationale and plan. Notes are digitally signed and locked on approval; later
+corrections are addenda. Re-authentication is required before a prescription is approved,
+and physician sessions time out after four hours.
+8.5 Prescription & e-Prescribing
+The patient's chosen medication arrives as a pre-filled order: drug, strength, directions,
+quantity, refills, duration and pharmacy. The physician approves in one click, edits the
+dose or duration, or substitutes an in-class alternative where the patient's choice is
+contraindicated. A visit may carry a primary and an add-on prescription. Transmission
+status (sent, pending, failed, acknowledged) is shown with timestamps; a failed
+prescription can be resent or cancelled, and a failed transmission does not complete
+approval or trigger a charge.
+Ecura Health – Product Requirements Document
+Page 15 of 23
+=== Page 16
+Pharmacy notes follow fixed rules:
+Hard-coded per condition and editable only in configuration, limited to 210 characters
+at field level (NCPDP SCRIPT).
+Never contain drug name, dose or quantity, because a conflict with the script forces a
+pharmacist callback.
+The applicable state telemedicine statute is injected automatically by the patient's
+state.
+A universal footer states the encounter was asynchronous, no phone clarifications are
+accepted, and gives the fax and platform contact route.
+Pharmacy-facing text states that Ecura does not complete prior authorisations.
+8.6 Rejection & Referral
+Red-flagged cases open with the matching message from the Rejection Response Library
+already filled in an editable field, chosen by condition and rejection reason. The default
+action is to confirm and release; writing from scratch should never be needed. Releasing it
+notifies the patient and places the referral page in the portal. A referral history shows
+every referral issued to a patient.
+8.7 Clariﬁcation
+The physician picks from quick prompts or a structured question set; the patient answers
+through structured fields. The case returns to the queue on reply, or expires after 72
+hours with no charge.
+8.8 Message Center
+A structured inbox with unread markers, category tags and ESC- references. The
+physician answers from a template library (create, edit, delete), and threads lock
+permanently after a reply. Auto-response rules and emergency bypasses are
+configurable. Escalations are reviewed within two hours. As the clinical decision support
+position requires, the physician audits the greater of 10% or 20 intake-routed threads
+each month. UI text never says "Automatically resolved", "No physician review required"
+or similar.
+8.9 Payments & Refunds
+Each visit shows its payment status. The physician or administrator can issue a full or
+partial refund and view all transactions and refunds for reconciliation.
+Ecura Health – Product Requirements Document
+Page 16 of 23
+=== Page 17
+9. Admin & configuration — module descriptions
+The practice must change its clinical logic without calling us. A solo physician refining
+rules against real cases cannot wait on a release cycle; the client calls this the single most
+important architectural instruction.
+9.1 Condition & Category Catalogue
+Conditions are added, renamed, re-categorised, priced and archived as data. Each
+condition carries its category and subcategory, patient-facing description, medication list
+shown on the website, price by visit type, status (live, coming soon, archived) and its
+intake mapping. The count will shift as the CIF audit continues, which is why none of this
+is code.
+9.2 Intake Rules Conﬁguration
+Each condition's CIF is held as structured configuration: questions, response options,
+question types, skip logic, and the logic attached to each answer (hard stop, red flag,
+yellow flag with clinician note, medication filter, patient-facing warning text).
+Configurations are versioned, and each visit records the version it ran. A preview shows
+the form as a patient sees it. Whether Dr. Perez authors CIFs herself in a builder, or
+Thinkitive loads the library and she edits it, is unresolved (section 12).
+9.3 Medication & Contraindication Conﬁguration
+Medication lists per condition with strength, directions, quantity, refills, duration, patient
+information and in-class substitutes. Allergy-to-medication and pregnancy/lactation-to-
+medication mappings drive graying on the patient side and alerts on the physician side.
+9.4 Eligibility Conﬁguration
+Two independent, editable state lists: the async-restricted list that drives hard stops
+(currently 15 states: AK, AZ, AR, DE, IN, KS, KY, MN, MS, NM, NY, RI, TN, VT, WV) and the
+launch list that drives marketing (proposed CT, FL, GA, NC, OH, PA, IL, MI, CO, WA).
+Additional blocks per condition. The physician's licensed states drive the licensure alert.
+Hard-stop warning text names the patient's actual state, not a fixed value.
+9.5 Content Libraries
+Editable libraries for the Rejection Response Library (272 messages across 46 conditions,
+by reason), messaging templates and routing tables, pharmacy notes per condition (210-
+character limit, statute injection, footer), SMS templates, end-of-visit summary content
+and recurrence thresholds. Clinical wording is stored exactly as supplied.
+Ecura Health – Product Requirements Document
+Page 17 of 23
+=== Page 18
+9.6 Users & Practice
+Physician and administrator accounts with NPI, DEA, licensed states and review SLA
+(default two hours), practice profile, MFA policy and session settings.
+9.7 Reporting, QA & Audit
+Visit volume by condition, visit type and date range; revenue by date range; outcome mix
+(treated, referred, rejected, hard-stopped counts without PHI); review turnaround. A QA
+interface supports case review and the monthly audit sample of intake-routed messages.
+The audit log viewer covers PHI access, acknowledgments, decisions, configuration
+changes and refunds. Reports export to CSV.
+10. Phase 3 architecture accommodation
+Phase 3 is not in build scope, but Phase 1 must not be built in a way that makes it a
+database refactor.
+Phase 3 is a direct-pay chronic care subscription (not Medicare CCM, not insurance-
+billed) in which Ecura becomes the managing physician for stable chronic conditions, with
+continuous data submission, quarterly structured check-ins and lab tracking. It is a panel
+model, the inverse of Phase 1's queue: the physician sees all enrolled patients with trends
+over time and works an exception list.
+The Phase 1 schema therefore must provide:
+An extensible patient record, with structured chronic-condition fields captured on
+every Phase 1 visit regardless of type. This data decides whether Phase 3 is viable and
+cannot be reconstructed later.
+Visit type and billing relationship as separate attributes; visits that can be recurring
+and scheduled, not only patient-initiated (visit_type acute, refill,
+subscription_checkin).
+Pharmacy integration able to support refill scheduling.
+Longitudinal clinical data (home readings, labs) stored apart from any single visit.
+A dashboard data layer that does not hard-code a queue-only model.
+The supplied Phase 3 prototypes (CCM enrolment and panel dashboard) are reference
+only and are not built against. The client has asked Thinkitive to price these extension
+points now versus a later retrofit.
+Ecura Health – Product Requirements Document
+Page 18 of 23
+=== Page 19
+11. Integrations, non-functional requirements and exclusions
+11.1 Integrations
+11.2 Non-functional requirements
+Integration Target Notes
+e-Prescribing DoseSpot or DrFirst
+(Rcopia)
+Surescripts-certified; all library
+medications; retail and mail-order; status
+callbacks; vendor approved by Ecura
+Payments Stripe or HIPAA-eligible
+equivalent
+Card saved at intake, charged on
+approval only; refunds; receipts;
+tokenised
+SMS Twilio 10DLC registration, STOP handling, no
+PHI, three per patient per 24 hours
+Email SendGrid or equivalent Notifications and receipts; client has no
+vendor preference
+PDF rendering Puppeteer After-visit summary at Letter,
+printBackground on, zero margin
+Identity
+verification
+Optional (Stripe Identity,
+Persona)
+Phase 1 default is upload and physician
+review
+Area Requirement
+Platform Web-based, mobile-first and fully responsive;
+patient and physician both work from phones and
+tablets. JSON-only versioned API so a native app
+can follow
+Speed Review is designed for minimal clicks; one-click
+approve on a pre-cleared case
+Hosting HIPAA-eligible infrastructure (AWS, Azure
+Healthcare or Google Cloud Healthcare API);
+separate dev, staging and production
+BAA Executed BAA delivered to Ecura before launch;
+BAA with every PHI vendor and a BAA register
+Ecura Health – Product Requirements Document
+Page 19 of 23
+=== Page 20
+11.3 Explicitly out of scope
+Do not build, stub, or leave dead UI for: insurance billing in any phase; real-time video or
+audio visits; controlled substance prescribing; free-text patient-to-physician messaging;
+any workflow routing a case to a non-physician reviewer; prior authorisation handling; the
+"Ask AI" feature until cleared; the guides.ecurahealth.com WordPress site; Phase 3
+subscription, panel and outreach features; lab aggregator integration; paediatric care.
+Area Requirement
+Security TLS 1.2+ in transit, encryption at rest, role-based
+access at the API, MFA for physicians, session
+timeouts, re-authentication before prescribing
+Audit Append-only audit log, kept permanently: PHI
+reads and writes, acknowledgments, decisions,
+prescriptions, refunds, configuration changes
+Retention Medical records seven years or more with soft
+delete only; uploaded documents seven years; SMS
+logs at least one year; chart notes locked after
+approval
+Compliance HIPAA; Ryan Haight Act (no controlled
+substances); state telemedicine rules by geofence;
+clinical decision support positioning under the 21st
+Century Cures Act; TCPA for messaging; PCI via
+tokenisation
+Configuration Every clinical rule listed in section 9 editable
+without deployment
+Accessibility and print Referral page and AVS print cleanly to one legible
+document
+Documentation Compliance approach documented before final
+payment
+Ecura Health – Product Requirements Document
+Page 20 of 23
+=== Page 21
+12. Open items — do not build until resolved
+12.1 Scope items not settled in the current estimate
+12.2 Client questions to close
+# Item Action
+1 Intake engine and rules configuration Feature list sizes a drag-and-drop form
+builder (24 FE / 32 BE) with rules config
+as Should Have. A CIF-driven engine with
+stops, flags, graying, weight-based and
+drug-hiding logic is larger and Must Have.
+Re-estimate
+2 Phase 3 extension points Client wants a concrete price now versus
+retrofit. Price as a separate line
+3 Refill visit type Refill intakes, BP capture, lab upload and
+currency flags, clonidine block, $49.99
+pricing are not in the feature list. Add
+and estimate
+4 AVS generation, referral page, Physician
+Brief, clarification outcome
+Not in the feature list. Add and estimate
+5 Admin reporting, QA interface, audit
+viewer, content libraries
+Partly or wholly missing from the feature
+list. Add and estimate
+6 Multi-physician routing Coverage physician is a pre-launch
+requirement; confirm whether routing is
+needed at launch
+# Question Status
+1 Refill price: $49.99 (Requirements
+Summary) or $39.99 (Dev Spec)?
+PRD uses $49.99 per precedence;
+confirm
+2 Payment timing: save card and charge on
+approval, or authorise at submission and
+capture on approval (Dev Spec)?
+PRD uses save-and-charge, since a hold
+may read as a charge; confirm
+3 Definitive condition list and count (44 to
+52 across documents) and the 7
+categories (prototype shows 9)
+Provide final list
+Ecura Health – Product Requirements Document
+Page 21 of 23
+=== Page 22
+# Question Status
+4 Red flag definition: CIF mostly uses
+"stop" and undefined "soft flag / soft
+redirect / soft warning" terms
+Map each to hard stop, red, yellow or
+warning
+5 Medication conflicts: UTI prototype
+offers drugs not in the UTI CIF; Pharmacy
+Toolkit lists controlled drugs for flight
+anxiety and other different drugs and
+strengths
+CIF governs; confirm per condition
+6 Missing CIF content: Birth Control,
+Emergency Contraception, ED,
+Premature Ejaculation, Performance
+Anxiety, Tick-bite Prophylaxis, Work
+Note, Shingles
+Provide or defer from launch
+7 AVS template ecura-avs-template-
+generic.html
+Not in the handoff folder; provide
+8 Pharmacy note content: per-condition
+notes, statute text per state, universal
+footer
+Supplied toolkit lacks the 210-character
+notes; provide current version
+9 Labels for the four-option "did not
+answer my question" selector
+Provide
+10 Rejection messages say "you may reply"
+while threads lock
+Confirm whether rejection threads
+accept a structured reply
+11 Physician Brief on all cases or only zero-
+flag cases; pinned above tabs or inside
+the Intake tab
+Thinkitive to recommend
+12 Checkout bundles (post-approval only,
+maximum one add-on) in launch scope?
+Confirm
+13 Photo requirements: dashboard lists lice,
+scabies, shingles and nail fungus; their
+CIFs have no photo question
+Confirm
+14 Will Dr. Perez author CIFs in a builder, or
+edit a library Thinkitive loads?
+Decides the size of item 12.1-1
+Ecura Health – Product Requirements Document
+Page 22 of 23
+=== Page 23
+12.3 Technical and commercial unknowns
+# Item Owner / next step
+1 e-Prescribing vendor (DoseSpot vs
+DrFirst) and contract
+Ecura to approve; Thinkitive to confirm
+API coverage and certification timeline
+2 Payment processor and BAA Ecura to approve Stripe or equivalent
+3 Physician licensed-state list Ecura to provide
+4 Legal entity name (LLC or PLLC) for
+branding and documents
+Ecura to confirm
+5 Commercial model, milestones and
+acceptance criteria
+The specification has none; 2025 budget
+expectation was $8,000 to $10,000 per
+year. Settle in proposal
+6 Timeline Dev Spec estimates 14 to 18 weeks for
+the Phase 1 MVP against a January 2027
+launch; confirm start date
+7 Attorney review CIF Library and Rejection Library marked
+for attorney review before launch; "Ask
+AI" on hold pending the same
+Ecura Health – Product Requirements Document
+Page 23 of 23

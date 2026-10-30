@@ -4,12 +4,13 @@
 
 INPUT=$(cat)
 
-# Extract file_path from tool input JSON
-FILE_PATH=$(echo "$INPUT" | jq -r '.tool_input.file_path // empty' 2>/dev/null)
-
-# Fallback if jq is not available
-if [ -z "$FILE_PATH" ]; then
-  FILE_PATH=$(echo "$INPUT" | grep -oP '"file_path"\s*:\s*"([^"]*)"' | head -1 | sed 's/.*"file_path"\s*:\s*"//;s/"//')
+# Extract tool_input.file_path — jq if present, else node (grep -P is broken on this Git Bash locale)
+if command -v jq &>/dev/null; then
+  FILE_PATH=$(echo "$INPUT" | jq -r '.tool_input.file_path // empty' 2>/dev/null)
+elif command -v node &>/dev/null; then
+  FILE_PATH=$(echo "$INPUT" | FIELD=file_path node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const j=JSON.parse(s);const v=j.tool_input&&j.tool_input[process.env.FIELD];if(v)process.stdout.write(String(v));}catch(_){}})' 2>/dev/null)
+else
+  FILE_PATH=$(echo "$INPUT" | sed -n 's/.*"file_path"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)
 fi
 
 # No file path found — allow the action

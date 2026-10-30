@@ -1,0 +1,187 @@
+{
+  "changes": [
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "row": 11
+      },
+      "expect": {
+        "storyId": "EPIC-WEB-US-009",
+        "status": "New",
+        "capability": "Choose acute or refill"
+      },
+      "set": {
+        "capability": "Choose my visit type",
+        "status": "Modified",
+        "userStory": "As a Visitor or Patient, I should be able to choose a new visit, a prescription refill or a work or school note when I start, so that I enter the right flow for my need.",
+        "sourceRef": "Requirements Summary §1; MOM 2026-10-26 (Discovery / workflow confirmation) §9 (KD 11); live design /conditions?type=refill; MOM 2026-10-29 (Integrations and design flow review) §3; live design \"What can we help with?\" popup",
+        "notes": "Patient-facing name for \"refill\" pending (A3); Design uses a separate refill catalogue (/conditions?type=refill); Was two options; now three, and the same popup is in the portal"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "row": 24
+      },
+      "expect": {
+        "storyId": "EPIC-WEB-US-004",
+        "status": "Modified",
+        "capability": "Create my account"
+      },
+      "set": {
+        "capability": "Activate my account",
+        "status": "Modified",
+        "userStory": "As a Visitor, I should be able to activate my patient account from an email invite with a code and a new password after I pass the eligibility check, so that I can complete my visit in the Patient Portal.",
+        "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §12 (KD 15); live design erica-khaki.vercel.app /sign-in \"Activate your account\"; MOM 2026-10-29 (Integrations and design flow review) §5 [00:10:00]",
+        "notes": "Was \"create my account\". Account follows the eligibility check. Design: emailed 6-digit activation code, then password. Questionnaire runs in the portal (closes O1). Pending Dr. Perez's detailed review (A13)"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "row": 77
+      },
+      "expect": {
+        "storyId": "EPIC-REF-US-002",
+        "status": "New",
+        "capability": "View my referral"
+      },
+      "set": {
+        "status": "Modified",
+        "userStory": "As a Patient, I should be able to view a referral page for a visit that was not approved or was referred, showing primary care and at least two urgent cares near my current location, so that I know where to get in-person care.",
+        "sourceRef": "Requirements Summary §2, §4 (Referral page); MOM 2026-10-26 (Discovery / workflow confirmation) §4; MOM 2026-10-29 (Integrations and design flow review) §12 [00:40:00]",
+        "notes": "Was \"take it to another provider\"; Dr. Perez: \"it's more for the patient\". Printing is for AC. Uses current location, not the ID address. Answers DP 30. Fallback when location is denied is open"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "row": 47
+      },
+      "expect": {
+        "storyId": "EPIC-REF-US-003",
+        "status": "New",
+        "capability": "Referral at submit"
+      },
+      "set": {
+        "status": "Modified",
+        "userStory": "As a Patient, I should be able to see an in-person referral with primary care and at least two urgent cares near my current location when I submit a visit that my answers flag red, without being asked for ID or payment, so that I know where to go and am not charged.",
+        "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §4 (KD 5); MOM 2026-08-26 (Phase 1 scoping) §5 [00:24:44 – 00:25:08]; Requirements Summary §2 (RED FLAG); live design erica-khaki.vercel.app \"In-person care recommended\"; MOM 2026-10-29 (Integrations and design flow review) §12 [00:40:00]",
+        "notes": "Patient is never told which answer flagged. Queue handling is conflict #2 (EPIC-DEC-US-004); Adds the location list; design shows level of care only"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "row": 28
+      },
+      "expect": {
+        "storyId": "EPIC-FUL-US-001",
+        "status": "Retained",
+        "capability": "Search"
+      },
+      "set": {
+        "capability": "Search another area",
+        "status": "Modified",
+        "userStory": "As a Patient, I should be able to search for pharmacies in a different area, so that I can use a pharmacy away from my current location.",
+        "sourceRef": "MOM 2026-10-29 (Integrations and design flow review) §12 [01:00:00 – 01:05:00]",
+        "notes": "Was search by name or ZIP. Airport example on the call. Name search was not mentioned; keeping it is open. Design shows a nearby list only"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "row": 29
+      },
+      "expect": {
+        "storyId": "EPIC-FUL-US-002",
+        "status": "Retained",
+        "capability": "List of nearby pharmacies"
+      },
+      "set": {
+        "status": "Modified",
+        "userStory": "As a Patient, I should be able to see an unfiltered list of pharmacies near my current location by default, so that I can choose a convenient one.",
+        "sourceRef": "live design erica-khaki.vercel.app \"Where should we send your prescription?\"; MOM 2026-10-29 (Integrations and design flow review) §12 [01:05:00]",
+        "notes": "Adds current device location, map lookup and no filtering. Fallback when location is denied and the map data source are open"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "row": 57
+      },
+      "expect": {
+        "storyId": "EPIC-FUL-US-005",
+        "status": "Modified",
+        "capability": "Review and consent to telemedicine treatment"
+      },
+      "set": {
+        "status": "Modified",
+        "userStory": "As a Patient, I should be able to read each consent form from a link and accept the visit confirmations and telemedicine consents before I save my card, so that I understand the terms of asynchronous care.",
+        "sourceRef": "live design erica-khaki.vercel.app \"Review & confirm\"; CIF Library Common elements (Confirmation); MOM 2026-10-29 (Integrations and design flow review) §8 [00:20:00]",
+        "notes": "Adds the 5 required confirmations from every CIF (\"Please confirm before submitting\", all required). CIF letters two of them \"d)\"; Was \"before I submit\". Adds form links; placeholders until the lawyers finish (A6)"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "row": 45
+      },
+      "expect": {
+        "storyId": "EPIC-INTAKE-US-009",
+        "status": "TBD",
+        "capability": "Request a work or school note"
+      },
+      "set": {
+        "status": "Modified",
+        "userStory": "As a Patient, I should be able to request a work or school note through a separate visit without proof of illness, after verifying my identity and age, so that I can document an absence when I received no treatment from Ecura.",
+        "sourceRef": "PRD §6.7 (WORK NOTE); ecura-work-note.html; MOM 2026-10-29 (Integrations and design flow review) §11 [00:35:00 – 00:40:00]",
+        "notes": "No CIF for Work Note (PRD §12.2-6); Design /visit/worknote shows usage limits and exclusions; Dr. Perez confirmed the flow follows her HTML. Dates rules for AC"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "row": 41
+      },
+      "expect": {
+        "storyId": "EPIC-RET-US-001",
+        "status": "TBD",
+        "capability": "Refill limit per year"
+      },
+      "set": {
+        "status": "Modified",
+        "userStory": "As a Patient, I should be able to see how many of my two bridge refills a year remain and be directed to my own doctor when the limit is reached, so that I understand the bridging limit.",
+        "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §7; ecura-htn-questionnaire.html, ecura-hld-questionnaire.html, ecura-thyroid-questionnaire.html (refill policy); MOM 2026-10-29 (Integrations and design flow review) §9 [00:25:00]",
+        "notes": "Limit applies to HTN, HLD and hypothyroidism bridge refills (closes O2). Acute visits have no refills"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "row": 78
+      },
+      "expect": {
+        "storyId": "EPIC-PORTAL-US-006",
+        "status": "New",
+        "capability": "Start a new visit"
+      },
+      "set": {
+        "status": "Modified",
+        "userStory": "As a Patient, I should be able to start a new visit from my portal without re-entering information already on file, so that I can get care for another issue quickly.",
+        "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §12; ecura-patient-portal.html; MOM 2026-10-29 (Integrations and design flow review) §9 [00:25:00]; live design portal New visit popup",
+        "notes": "Was \"return to the website's condition discovery\" (answers DP 32). Same stepper flow. Which fields are skipped is for AC"
+      }
+    }
+  ]
+}

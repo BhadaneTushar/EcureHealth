@@ -20,8 +20,8 @@
 - [ ] Regression test passed on staging
 - [ ] All Critical/High priority test cases executed
 - [ ] All P1/P2 bugs fixed and verified
-- [ ] No open S1 (Blocker) bugs
-- [ ] No open S2 (Critical) bugs
+- [ ] No open S0 (Blocker) bugs
+- [ ] No open S1 (Critical) bugs
 - [ ] E2E automation tests passed
 
 ### Test Results

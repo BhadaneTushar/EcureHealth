@@ -1,0 +1,381 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ecura Visit Flow</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one wide swimlane diagram (lanes = surfaces, rows = time) inside its own horizontal scroller, framed by a short header and legend. Palette follows Ecura's own brand: navy and slate. */
+:root{
+  --bg:#f5f7fa; --surface:#ffffff; --fg:#17243a; --muted:#5b6a80; --line:#b9c4d3; --grid:#e3e8ef;
+  --navy:#1b3558; --slate:#4f6b8a; --phys:#e6edf6; --auto:#eef1f5; --band:#edf1f6;
+  --crit:#b3261e; --critbg:#fbe9e7; --ok:#2e6b4f; color-scheme:light;
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --body:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+.wrap{max-width:1420px;margin:0 auto;display:grid;gap:20px}
+header{display:grid;gap:6px;max-width:72ch}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);font-weight:600}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0;text-wrap:balance;color:var(--fg)}
+header p{margin:0;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:26px;height:16px;border-radius:4px;border:1.25px solid var(--line);background:var(--surface);display:inline-block}
+.sw.auto{background:var(--auto);border-style:dashed}
+.sw.phys{background:var(--phys);border-color:var(--navy)}
+.sw.stop{background:var(--critbg);border-color:var(--crit)}
+.sw.end{border-radius:999px;border-color:var(--fg);border-width:1.6px}
+.sw.dec{width:16px;height:16px;transform:rotate(45deg);border-color:var(--slate)}
+.scroller{overflow-x:auto;background:var(--surface);border:1px solid var(--grid);border-radius:10px;-webkit-overflow-scrolling:touch}
+.scroller svg{display:block;width:1390px;max-width:none;height:auto}
+.hint{font-size:13px;color:var(--muted);margin:0}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.notes div{min-width:0}
+.notes h2{font-family:var(--display);font-weight:600;font-size:18px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:4px}
+svg text{font-family:var(--body)}
+.node{cursor:pointer;outline:none}
+.node:hover .shape{stroke-width:2.4}
+.node:focus-visible .shape,.node.sel .shape{stroke:var(--navy);stroke-width:3}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--surface);border-left:1px solid var(--line);
+  box-shadow:-12px 0 32px rgba(15,22,34,.16);z-index:20;overflow-y:auto;
+  padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:max(24px,env(safe-area-inset-bottom,0px));
+  padding-right:max(20px,env(safe-area-inset-right,0px));padding-left:20px;display:grid;align-content:start;gap:14px}
+@media (max-width:640px){.drawer{top:auto;left:0;width:100%;max-height:72vh;border-left:0;border-top:1px solid var(--line);border-radius:14px 14px 0 0;
+  padding-left:max(20px,env(safe-area-inset-left,0px));box-shadow:0 -12px 32px rgba(15,22,34,.18)}}
+.dr-top{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.dr-lane{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--slate)}
+.drawer h2{font-family:var(--display);font-weight:600;font-size:24px;line-height:1.2;margin:4px 0 0;text-wrap:balance}
+.close{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;width:36px;height:36px;font-size:20px;line-height:1;cursor:pointer;flex:none}
+.close:focus-visible,.navb:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.dr-chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--phys);color:var(--fg)}
+.chip.stop{background:var(--critbg);color:var(--crit)}
+.dr-sec h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px;font-weight:600}
+.dr-sec p,.dr-sec ul{margin:0;font-size:14.5px}
+.dr-sec ul{padding-left:18px;display:grid;gap:3px}
+.dr-nav{display:flex;gap:8px;padding-top:6px;border-top:1px solid var(--grid)}
+.navb{flex:1;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:8px;padding:8px 10px;font:inherit;font-size:13px;cursor:pointer;text-align:left}
+.navb:disabled{opacity:.4;cursor:default}
+@media (prefers-reduced-motion:no-preference){.drawer{transition:transform .2s ease}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Ecura Health · Phase 1</div>
+    <h1>From condition page to pharmacy: who does what, and where</h1>
+    <p>Each column is a place in the product. Read top to bottom. Only steps confirmed by Dr. Perez in writing or on calls are shown. Money moves only after the physician approves and the prescription transmits.</p>
+  </header>
+
+  <div class="legend" aria-label="Legend">
+    <span><i class="sw"></i>Patient or pharmacy step</span>
+    <span><i class="sw phys"></i>Physician step</span>
+    <span><i class="sw auto"></i>Automatic system step</span>
+    <span><i class="sw dec"></i>Decision</span>
+    <span><i class="sw stop"></i>Hard stop or emergency</span>
+    <span><i class="sw end"></i>Start or end</span>
+  </div>
+
+  <p class="hint">Click any box or decision to see its details. On a narrow screen, scroll the diagram sideways.</p>
+  <div class="scroller" id="flow" role="region" aria-label="Swimlane flow of an Ecura visit across website, patient portal, system, provider portal and pharmacy"></div>
+
+  <section class="notes">
+    <div>
+      <h2>Hard stop vs red flag</h2>
+      <ul>
+        <li>Hard stop: form ends at that question, referral page on screen, no case, no charge.</li>
+        <li>Red flag: patient finishes, case reaches the physician pre-marked with a rejection message to confirm.</li>
+        <li>Yellow flag: patient continues; physician sees a note on what to weigh.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Money</h2>
+      <ul>
+        <li>Card saved at intake, never charged at submit.</li>
+        <li>Charged the flat visit price only after approval and successful transmission.</li>
+        <li>Referred, rejected, expired or hard-stopped visits: $0.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<aside class="drawer" id="drawer" hidden aria-live="polite" aria-labelledby="dr-title">
+  <div class="dr-top">
+    <div><div class="dr-lane" id="dr-lane"></div><h2 id="dr-title"></h2></div>
+    <button class="close" id="dr-close" aria-label="Close details">×</button>
+  </div>
+  <div class="dr-chips" id="dr-chips"></div>
+  <div class="dr-sec"><h3>What happens</h3><p id="dr-what"></p></div>
+  <div class="dr-sec" id="dr-detail-wrap"><h3>Details</h3><ul id="dr-detail"></ul></div>
+  <div class="dr-sec"><h3>Feature list</h3><p id="dr-feat"></p></div>
+  <div class="dr-sec" id="dr-note-wrap"><h3>Note</h3><p id="dr-note"></p></div>
+  <div class="dr-nav"><button class="navb" id="dr-prev">← Previous</button><button class="navb" id="dr-next">Next →</button></div>
+</aside>
+
+<script>
+window.ECURA_DETAILS={
+a0:{who:'Physician',what:'Dr. Perez receives an invite, sets her password and signs in to the provider portal with two-factor authentication.',det:['Profile: name, NPI, DEA, licensed states','Session times out after 4 hours','Re-authentication is required later before approving a prescription'],feat:'Provider Portal › Provider Onboarding (Login, Forgot Password, Set Password); Dashboard › Secure Login'},
+a1:{who:'Physician or administrator',what:'Everything patients will see is set up as data, so it can change later without a release.',det:['Conditions and categories with descriptions and the medications shown on the website','Flat price per visit type','Questionnaire per condition (from the CIF Library), with preview','Rules: hard stop, red flag, yellow flag, allergy and pregnancy mappings','Async-restricted states and per-condition state blocks','Message templates, rejection messages, pharmacy notes'],feat:'Provider Portal › Settings, Condition Catalog, Intake Form Builder, Rules Configuration, Eligibility Config, Payments › Price configuration'},
+a2:{who:'Thinkitive',what:'Third-party services are connected before launch, each under a BAA.',det:['Stripe (or equivalent) for card storage and charges','e-Prescribing partner on Surescripts (DoseSpot or DrFirst, Ecura to approve)','Twilio for SMS (10DLC registration)','SendGrid for email'],feat:'Third-party Integrations: Credit card processor, E-prescriptions, Email, Messaging'},
+w1:{who:'Patient',what:'A patient with a minor urgent problem, or needing a short refill, arrives at ecurahealth.com. No login is needed for anything on the website.',feat:'Patient Portal › Website Flow'},
+w2:{who:'Patient',what:'The first screen states the flat price and that the patient pays only if approved, and explains the process: choose condition, short questionnaire, physician reviews, pay only if approved.',det:['Tagline: Where Care Meets Clarity','The word "cure" never appears','No claims about services not yet offered'],feat:'Website Flow › Pricing Clarity'},
+w3:{who:'Patient',what:'The patient finds their condition through a search box ("What brings you in today?"), category tiles that open subcategories, or a browse-all list.',det:['7 categories: Women\'s Health; Men\'s Health; Skin, Hair & Nails; Mouth, Digestive & GI; Infections & Allergies; Travel & Prevention; Musculoskeletal & Joints','About 51 conditions in total','Categories come from the admin catalogue, not code'],feat:'Website Flow › Condition Discovery; Condition Selection › Condition Browse',note:'Conditions not yet live open a coming-soon page with a notify-me email (not in the feature list).'},
+w4:{who:'Patient',what:'The condition page explains what the condition is and its typical symptoms, and lists the exact medications available and the price, before any account or payment.',det:['Example: a UTI page shows nitrofurantoin, TMP-SMX and fosfomycin','This is the practice\'s main differentiator and must never move behind sign-up'],feat:'Website Flow › Medication Transparency; Condition Selection › Condition Information'},
+w5:{who:'Patient',what:'The patient clicks Start visit; the chosen condition is carried into the patient portal.',feat:'Website Flow › Visit Initiation'},
+p1:{who:'Patient',what:'A returning patient signs in; a new patient creates an account.',det:['Demographics: name, date of birth, address, email, phone','Password reset by email','The chosen condition carries into intake'],feat:'Patient Portal › Account Management (Login/Logout, Password Reset, Profile); Website Flow › Visit Initiation'},
+p2:{who:'Patient',what:'Intake step 1: the patient selects the state they are physically in right now.',det:['Stored on the visit as state at time of visit','Drives the licensure check and the state statute in the pharmacy note'],feat:'Location & Pharmacy › Location Selection; Website Flow › Eligibility Gating'},
+p3:{who:'System (automatic)',what:'The state is checked against the async-restricted list and any extra blocks for this condition.',det:['15 restricted states: AK, AZ, AR, DE, IN, KS, KY, MN, MS, NM, NY, RI, TN, VT, WV','No → hard stop; Yes → continue'],feat:'Eligibility Config › Per-condition state blocks'},
+p4:{who:'Patient',what:'Intake step 2: the patient confirms their age.',feat:'Website Flow › Eligibility Gating'},
+p5:{who:'System (automatic)',what:'Under 18 is a hard stop in every phase. No paediatric care.',feat:'Website Flow › Eligibility Gating'},
+hs:{who:'System (automatic)',tags:['$0 charged','No case created'],what:'The questionnaire ends at the question that triggered it. The patient sees a referral page explaining in clinical terms why Ecura cannot help and what care to seek instead.',det:['Triggers: restricted state, under 18, categorical answers such as a male patient on the UTI form, or an absolute contraindication','Recommends urgent care, emergency department, primary care or a specialist','Printable one-page layout: Ecura identity, date, reason, recommended care, "no charge was made"','Nothing generated, stored or emailed; no physician involvement'],feat:'Condition Selection › Red Flag Detection ("immediate alerts")',note:'A hard stop is a system decision. A red flag is different: the patient finishes and the physician decides.'},
+p6:{who:'Patient',what:'The patient answers the condition-specific questionnaire, built from the CIF Library. Questions use checkboxes, single choice and sliders; free text is minimal and irrelevant questions are skipped.',det:['Sex at birth; pregnant, breastfeeding or trying to conceive','Symptoms and how long','Alarm symptoms (fever, back pain, vomiting…)','Relevant history (diabetes, kidney disease, immune problems)','Allergies and current medications (returning patients review what is on file)'],feat:'Condition Selection › Dynamic Questionnaire, Symptom Checklist, Symptom Duration, Medical History; Medication Management › Allergy Declaration, Current Medications'},
+p7:{who:'System (automatic)',what:'Each answer is checked. A categorical or absolute answer ends the visit with a hard stop; everything else continues.',det:['Yes → hard stop (e.g. no matching symptoms, wrong sex for the condition)','No → continue to medication choice','Red-flag symptoms (e.g. fever and chills on UTI) no longer stop the form; they are flagged for the physician'],feat:'Rules Config › Hard stop criteria',note:'Aug 2026 call: Dr. Perez moved red-flag symptoms from mid-form stops to a referral at the end.'},
+tr:{who:'System (automatic)',what:'A silent rules engine evaluates every answer as the patient goes, using the rules configured for this condition.',det:['Red flag: case auto-marked ineligible, highlighted red, rejection message pre-filled; no charge','Yellow flag: highlighted yellow with a clinician note; charge only if approved','Medication narrowing: allergy, pregnancy or breastfeeding answers gray out unsafe options','Several flags can apply; the highest severity sets the colour'],feat:'Rules Config › Red flag, Yellow flag, Allergy mapping'},
+p8:{who:'Patient',what:'The patient picks a medication from the curated list for the condition, or lets the physician choose.',det:['Each option shows dose, how to take it, side effects, when to seek care','Unsafe options stay visible but grayed, with a short reason','Add-ons where offered (e.g. Pyridium with a UTI antibiotic)','Dose is the standard guideline, the same for every patient'],feat:'Medication Management › Medication Selection, Medication Information'},
+p9:{who:'Patient',what:'For conditions that need it (rashes, acne, melasma, eczema), the patient uploads clinical photos.',det:['Minimum 1080 px, blurry photos rejected','JPEG or PNG up to 10 MB'],feat:'Not in the Patient Portal tab yet; Provider Portal has "View uploaded photos"',note:'Dr. Perez asked for photo upload on the Aug 2026 call because she will treat rashes.'},
+p10:{who:'Patient',what:'On the first visit the patient uploads a government ID photo, kept on file for pharmacy verification. The physician checks it during review.',det:['Client accepts any reliable verification method; an ID card is not mandatory'],feat:'Identity Verification › ID Upload'},
+p11:{who:'Patient',what:'The patient chooses where the prescription goes.',det:['Search by pharmacy name or zip code from the eRx directory','Nearby pharmacies or mail order','Save as preferred for next time','Can change it until the physician approves'],feat:'Location & Pharmacy › Pharmacy Search, Nearby Suggestions, Preferred Pharmacy Save, Pharmacy Change'},
+p12:{who:'Patient',what:'The patient accepts the telemedicine terms, confirms the information is accurate, and acknowledges the condition\'s limits.',det:['Example: "I understand that if my symptoms worsen… I will seek in-person care"','Example: "Ecura does not manage complicated UTIs or kidney infections"'],feat:'Consent & Acknowledgments › Treatment Consent, Information Accuracy Confirmation'},
+p13:{who:'Patient',tags:['Not charged yet'],what:'The patient types card details. The card is saved with the payment processor and charged only if the physician approves.',det:['Card scanning is optional (client comment)','Card numbers are never stored by Ecura (tokenised)'],feat:'Payment Processing › Payment Methods'},
+p14:{who:'Patient',what:'The patient reviews the answers and submits the visit.',feat:'Condition Selection › Dynamic Questionnaire'},
+s1:{who:'System (automatic)',what:'The submission becomes a visit record.',det:['Answers stored exactly as given, never altered','Questionnaire version recorded','State at time of visit, visit type (acute or refill), status submitted','Structured chronic-condition fields captured for future phases'],feat:'Visit Management › Visit Status Tracking'},
+p15:{who:'Patient',what:'The patient sees that the visit is under review and the expected review time, plus education on the condition and the chosen medication.',det:['Confirmation by email and SMS (no PHI in SMS)'],feat:'Visit Management › Wait Time Display; Communication & Notifications'},
+s2:{who:'System (automatic)',what:'The system prepares the case so the physician can approve in one click.',det:['Red or yellow flags attached; red cases get the matching rejection message pre-filled','Pre-filled prescription: drug, dose, directions, quantity, refills, pharmacy','Draft visit note generated from the answers'],feat:'Prescription Management › Pre-populated Prescriptions; Visit Actions › Auto-generated Notes; Rejection › Response library selection'},
+s3:{who:'System (automatic)',what:'The patient\'s state is compared with the physician\'s licensed states, then the case is added to the queue.',det:['Mismatch shows a licensure alert before review','Hard-stopped encounters never reach the queue'],feat:'Chart Review › Licensure eligibility; Patient Queue › Queue View'},
+s4:{who:'System (automatic)',what:'Dr. Perez gets an email or text that a new patient is in the queue, since she will not sit at a computer.',det:['Message contains no patient details'],feat:'Dashboard › Queue Notifications; SendGrid, Twilio'},
+v1:{who:'Physician',what:'The queue lists pending cases, oldest first, with what she needs to prioritise.',det:['Wait time per case; visit type (acute or refill)','Red and yellow highlighting','Status: new, in review, awaiting action, closed','Split by disposition; search any patient by name, DOB, email or phone','Dashboard shows pending and completed counts'],feat:'Patient Queue › Queue View, Wait Time, Urgency indicators, Disposition segregation, Visit status, Patient Search; Dashboard › Key metrics'},
+v2:{who:'Physician',what:'A summary panel at the top of the case gives the key facts before the full intake.',det:['"Patient-reported condition", never "Diagnosis"','"Treatment selected by patient", never "Recommendation"','Resolved constraints shown as resolved; only open items flagged','"Rules cannot assess" row: recurrence patterns, clinical gestalt','Each line jumps to its source in the intake'],feat:'Not in the feature list yet'},
+v3:{who:'Physician',what:'She reviews everything the patient gave and the system flagged.',det:['Demographics, ID photo, current location','Facesheet: allergies, medications, prior visits, messages','Questionnaire answers formatted for quick reading','Uploaded photos','Drug interaction, allergy and contraindication alerts'],feat:'Patient Chart Review (all rows); Clinical Decision Support › Drug Interaction, Allergy Alerts, Contraindication Warnings'},
+v4:{who:'Physician',what:'She ticks the acknowledgment; only then do the decision buttons unlock. Ticking and resetting are both logged.',det:['"I have reviewed this patient\'s responses, allergies, medications, medical history, pregnancy status, state eligibility, and identity verification — and I confirm this visit is appropriate for asynchronous treatment."','On pre-cleared cases items may be pre-checked, but she still reviews and signs'],feat:'Visit Actions › Attestation Checkbox'},
+v5:{who:'Physician',what:'Three outcomes, plus confirming a red-flag rejection.',det:['Treat: approve, editing first if needed','Request clarification: structured question to the patient','Refer for in-person care or release a red-flag rejection: $0'],feat:'Visit Actions › One-Click Approve, Edit and Approve, Decline with Reason, Refer to In-Person Care'},
+cl:{who:'Patient',tags:['$0 unless later approved'],what:'The patient is notified, logs in and answers the physician\'s structured question. The case returns to the queue.',det:['Same structured constraints as messaging; no free text','Expires after 72 hours with no charge'],feat:'Messaging › Clarification & Auto-Response (expiry not in the feature list)'},
+rf:{who:'Patient',tags:['$0 charged'],what:'The patient is told the visit was reviewed and not approved, and sees the referral page on the visit in their portal.',det:['Text from the Rejection Response Library, edited by the physician if needed','Reason and recommended level of care','States that no charge was made; printable','Kept in referral history'],feat:'Rejection › Release to patient; Referral Workflow › Referral delivery, Referral history; Payments › Refund on decline or referral'},
+v6:{who:'Physician',what:'She approves the pre-filled order in one click, or first edits the dose or duration, or substitutes another drug because of an interaction or allergy.',det:['Re-authentication before prescribing','Patient is told if the medication was changed'],feat:'Visit Actions › One-Click Approve, Edit and Approve; Prescription Management › Prescription Editing, Alternative Medication'},
+s5:{who:'System (automatic)',what:'The prescription is transmitted to the patient\'s pharmacy over Surescripts.',det:['Pharmacy note: hard-coded per condition, 210 characters max','Never drug, dose or quantity in the note (triggers a pharmacist callback)','State telemedicine statute added by the patient\'s state','Footer: asynchronous encounter, no phone clarifications, fax and platform contact','States that Ecura does not do prior authorisations'],feat:'Prescription Management › e-Prescribing Integration; Third-party › E-prescriptions'},
+x1:{who:'Pharmacist',what:'The pharmacy receives the electronic prescription the same way as any other e-prescription.',det:['May substitute in class if out of stock, as the note allows','Questions go by fax or the platform, not by phone'],feat:'Delivered through the eRx integration'},
+s6:{who:'System (automatic)',what:'Transmission status is tracked: sent, pending, failed or acknowledged, with timestamps.',det:['One automatic retry on failure','Yes → charge the card; No → physician resends or cancels'],feat:'Prescription Management › Transmission status'},
+v7:{who:'Physician',tags:['Not charged yet'],what:'A failed prescription is resent, or cancelled. The visit is not approved and the card not charged until transmission succeeds.',feat:'Prescription Management › Resend or cancel prescription'},
+s7:{who:'System (automatic)',what:'The saved card is charged only now, after approval and successful transmission.',det:['Flat price for the visit type, from the condition catalogue','Receipt created and shown in the portal'],feat:'Payment Processing › Payment Confirmation; Payments › Visit payment status; Third-party › Credit card processor'},
+x2:{who:'Pharmacist',what:'The pharmacy fills the prescription; the patient is told to allow one to two hours.',feat:'Outside the platform'},
+s8:{who:'Physician and system',what:'The note is digitally signed and locked, and the after-visit summary PDF is generated.',det:['Later changes only as addenda','AVS: condition-specific template, Letter size, generated on approval','Includes care instructions and warning signs'],feat:'Visit Actions › Digital Signature, Note amendment, Visit Summary Generation'},
+s9:{who:'System (automatic)',what:'The patient is told by SMS and email: "Your request has been approved. Please allow the pharmacy 1–2 hours to fill."',det:['Fixed templates, no PHI in SMS','At most 3 SMS per patient per 24 hours'],feat:'Communication & Notifications › SMS, Email, Prescription Status'},
+p16:{who:'Patient',what:'The portal is the patient\'s record of care.',det:['Visit history with condition, date, visit type and plain-language outcome','AVS PDF to view or download; referral pages for referred visits','Prescriptions: drug, dose, date, pharmacy; no refill button','Payments with receipts; declined visits shown at $0'],feat:'Visit Management › Visit History, Visit Summary, After-Visit Instructions'},
+p17:{who:'Patient',what:'The patient cannot type a free message. They choose the visit, a topic and a sub-reason, with an optional detail of up to 300 characters.',det:['Topics such as prescription not received, side effect, not improving, change pharmacy, change medication, allergic reaction'],feat:'Structured Messaging › Scope-Controlled Contact',note:'Solo-practice rule: Dr. Perez cannot absorb hundreds of messages.'},
+p18:{who:'System (automatic)',what:'Each topic and sub-reason maps to one of three routes.',det:['Serious → emergency screen','Routine → automatic answer','In between → physician inbox'],feat:'Messaging › Clarification & Auto-Response, Emergency & Unresolved Handling'},
+em:{who:'System (automatic)',tags:['No message sent'],what:'Trouble breathing, chest pain, swelling or similar: the patient sees an emergency screen with a 911 action (988 for self-harm). Nothing goes to the physician.',feat:'Messaging › Emergency & Unresolved Handling'},
+ar:{who:'System (automatic)',what:'A pre-written answer is shown at once; the physician is notified and accountable; the thread locks.',det:['Example: prescription not yet received soon after sending','Example: orange urine while taking Pyridium','Dr. Perez audits at least 10% or 20 of these threads each month'],feat:'Messaging › Clarification & Auto-Response'},
+ib:{who:'Physician',what:'The message lands in her structured inbox with a tag; she replies from a template or edits one; the thread locks.',det:['Examples: rash, symptoms not improving, prescription still not received','Template example: "Pharmacy has been changed. Expect medication in 1–2 hours."','A pharmacy change means resending the prescription'],feat:'Messaging › Structured Inbox, Response Templates, Thread Locking'},
+p19:{who:'Patient',what:'The patient reads the answer in the portal after an SMS or email nudge. Locked threads offer only two options.',det:['Start a new visit','"This did not answer my question" → reason list → escalates with an ESC- reference'],feat:'Communication & Notifications › In-App Messages'},
+p20:{who:'Patient',what:'Any new need, including a refill, is a new visit through the same journey.',det:['Same condition again: a shorter return questionnaire where configured','Over the condition\'s visit limit: referral to in-person care, no charge','Refills: blood pressure, cholesterol, thyroid; bridge supply only'],feat:'Website Flow › Visit Initiation (return engine and recurrence limits not in the feature list yet)'}
+};
+
+(function(){
+  const X={W:230,P:440,PS:640,S:855,V:1065,R:1270};
+  const Y=r=>112+r*72;
+  const BW=176,BH=54,DH=60;
+  const N={};
+  function n(id,lane,r,type,t,s){N[id]={id,cx:X[lane],cy:Y(r),type,t,s,w:BW,h:type==='dec'?DH:BH};}
+  // Setup
+  n('a0','V',0,'phys','Activate account','invite, password, 2FA');
+  n('a1','V',1,'phys','Configure the practice','conditions, forms, rules, meds');
+  n('a2','S',1,'auto','Connect vendors','Stripe, eRx, Twilio, email');
+  // Website
+  n('w1','W',2,'end','Patient arrives','ecurahealth.com');
+  n('w2','W',3,'step','Home page','flat price, pay if approved');
+  n('w3','W',4,'step','Find condition','search, tiles, browse all');
+  n('w4','W',5,'step','Condition page','symptoms, meds, price');
+  n('w5','W',6,'step','Start visit','condition carried over');
+  // Start + eligibility
+  n('p1','P',7,'step','Sign in or sign up','account, demographics');
+  n('p2','P',8,'step','Select current state','intake step 1');
+  n('p3','P',9,'dec','State allowed?');
+  n('p4','P',10,'step','Confirm age','intake step 2');
+  n('p5','P',11,'dec','Age in range?');
+  // Questionnaire
+  n('p6','P',12,'step','Answer questionnaire','symptoms, history, allergies');
+  n('p7','P',13,'dec','Categorical answer?');
+  // Treatment details
+  n('p8','P',14,'step','Choose medication','unsafe options grayed');
+  n('tr','S',14,'auto','Triage engine','red/yellow flags, graying');
+  n('p9','P',15,'step','Upload photos','only if condition needs');
+  n('p10','P',16,'step','Upload ID','first visit, kept on file');
+  n('p11','P',17,'step','Choose pharmacy','eRx directory, mail order');
+  n('p12','P',18,'step','Consent','terms, accuracy, limits');
+  n('p13','P',19,'step','Enter card','saved, not charged');
+  n('p14','P',20,'step','Submit visit','');
+  // System processing
+  n('s1','S',21,'auto','Create visit','answers, version, state');
+  n('p15','P',21,'step','Under review','expected wait time shown');
+  n('s2','S',22,'auto','Pre-fill order + note','flags, Rx, draft note');
+  n('s3','S',23,'auto','Licensure check','then add to queue');
+  n('s4','S',24,'auto','Alert physician','email or SMS, no PHI');
+  // Physician review
+  n('v1','V',25,'phys','Open queue','oldest first, flag colours');
+  n('v2','V',26,'phys','Physician Brief','reported condition, gaps');
+  n('v3','V',27,'phys','Review chart','intake, photos, ID, alerts');
+  n('v4','V',28,'phys','Tick acknowledgment','unlocks decision buttons');
+  n('v5','V',29,'dec','Decision');
+  // Outcomes
+  n('cl','P',30,'step','Answer clarification','back to queue; 72 h expiry');
+  n('rf','PS',30,'end','Referral page','in portal, $0, printable');
+  n('v6','V',30,'phys','Approve','edit or substitute first');
+  n('s5','S',31,'auto','Send e-prescription','Surescripts + pharmacy note');
+  n('x1','R',31,'step','Pharmacy receives Rx','via Surescripts');
+  n('s6','S',32,'dec','Transmitted?');
+  n('v7','V',32,'phys','Resend or cancel','status: failed, $0 so far');
+  n('s7','S',33,'auto','Charge card','flat visit price, only now');
+  n('x2','R',33,'end','Fill prescription','ready in 1–2 hours');
+  n('s8','S',34,'auto','Sign note, make AVS','note locked, PDF saved');
+  n('s9','S',35,'auto','Notify patient','SMS: prescription sent');
+  // Records + messages
+  n('p16','P',35,'step','View records','AVS, Rx, receipt');
+  n('p17','P',36,'step','Open Messages','visit, topic, sub-reason');
+  n('p18','P',37,'dec','How serious?');
+  n('em','PS',37,'stop','911 / 988 screen','no message sent');
+  n('ar','S',39,'auto','Auto-response','physician notified, locks');
+  n('ib','V',39,'phys','Physician inbox','template reply, locks');
+  n('p19','P',40,'step','Read reply','or escalate, or new visit');
+  n('p20','P',41,'end','Next need','starts a new visit');
+
+  const R=id=>[N[id].cx+N[id].w/2,N[id].cy], L=id=>[N[id].cx-N[id].w/2,N[id].cy],
+        T=id=>[N[id].cx,N[id].cy-N[id].h/2], B=id=>[N[id].cx,N[id].cy+N[id].h/2];
+  const HS={x:X.PS,top:Y(9)-27,bot:Y(13)+27};
+  const E=[];
+  function e(pts,o){E.push(Object.assign({pts},o||{}));}
+  const down=(a,b)=>e([B(a),T(b)]);
+  down('a0','a1');
+  ['w1','w2','w3','w4','w5'].reduce((a,b)=>(down(a,b),b));
+  e([R('w5'),[X.P,Y(6)],T('p1')]);
+  down('p1','p2'); down('p2','p3');
+  e([B('p3'),T('p4')],{lab:'yes',lx:X.P+8,ly:Y(9)+44});
+  e([R('p3'),[HS.x-88,Y(9)]],{lab:'no',lx:X.P+100,ly:Y(9)-34,mid:true});
+  down('p4','p5');
+  e([B('p5'),T('p6')],{lab:'yes',lx:X.P+8,ly:Y(11)+44});
+  e([R('p5'),[HS.x-88,Y(11)]],{lab:'no',lx:X.P+100,ly:Y(11)-34,mid:true});
+  down('p6','p7');
+  e([B('p7'),T('p8')],{lab:'no',lx:X.P+8,ly:Y(13)+44});
+  e([R('p7'),[HS.x-88,Y(13)]],{lab:'yes',lx:X.P+100,ly:Y(13)-34,mid:true});
+  e([R('p8'),L('tr')],{dash:true,both:true,lab:'checks every answer',lx:(X.P+88+X.S-88)/2,ly:Y(14)-8,mid:true});
+  ['p8','p9','p10','p11','p12','p13','p14'].reduce((a,b)=>(down(a,b),b));
+  e([R('p14'),[X.S,Y(20)],T('s1')]);
+  e([L('s1'),R('p15')]);
+  ['s1','s2','s3','s4'].reduce((a,b)=>(down(a,b),b));
+  e([R('s4'),[X.V,Y(24)],T('v1')]);
+  ['v1','v2','v3','v4','v5'].reduce((a,b)=>(down(a,b),b));
+  e([L('v5'),[X.P,Y(29)],T('cl')],{lab:'request clarification',lx:(X.S+X.PS)/2,ly:Y(29)-8,mid:true});
+  e([B('v5'),T('v6')],{lab:'treat',lx:X.V+8,ly:Y(30)-34});
+  e([B('v5'),[X.V,Y(29)+38],[X.PS,Y(29)+38],T('rf')],{lab:'refer or reject (red flag)',lx:X.S,ly:Y(29)+32,mid:true});
+  e([L('v6'),[X.S,Y(30)],T('s5')]);
+  e([R('s5'),L('x1')]);
+  down('s5','s6');
+  e([R('s6'),L('v7')],{lab:'no',lx:X.S+96,ly:Y(32)-8});
+  e([T('v7'),[X.V,Y(31)+14],[X.S+88,Y(31)+14]],{lab:'retry',lx:X.V+8,ly:Y(31)+32});
+  e([B('s6'),T('s7')],{lab:'yes',lx:X.S+8,ly:Y(32)+44});
+  down('x1','x2');
+  down('s7','s8'); down('s8','s9');
+  e([L('s9'),R('p16')]);
+  down('p16','p17'); down('p17','p18');
+  e([R('p18'),L('em')],{lab:'serious',lx:X.P+100,ly:Y(37)-34,mid:true});
+  e([B('p18'),[X.P,Y(37)+44],[X.S,Y(37)+44],T('ar')],{lab:'routine',lx:X.S+8,ly:Y(37)+64});
+  e([B('p18'),[X.P,Y(37)+44],[X.V,Y(37)+44],T('ib')],{lab:'needs physician',lx:X.V+8,ly:Y(37)+64});
+  e([B('ar'),[X.S,Y(40)-8],[X.P+88,Y(40)-8]]);
+  e([B('ib'),[X.V,Y(40)+8],[X.P+88,Y(40)+8]]);
+  down('p19','p20');
+
+  const H=Y(41)+27+36, W=1390;
+  const lanes=[['W','Website',130,330],['P','Patient portal',330,750],['S','System and vendors',750,960],['V','Provider portal',960,1170],['R','Pharmacy',1170,1370]];
+  const stages=[['Setup',0,1],['Website',2,6],['Start and eligibility',7,11],['Questionnaire',12,13],['Treatment details',14,20],['System processing',21,24],['Physician review',25,29],['Outcomes',30,34],['Records and messages',35,41]];
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  let o=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+  o+=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--slate)"/></marker></defs>`;
+  o+=`<rect x="0" y="0" width="${W}" height="${H}" fill="var(--surface)"/>`;
+  stages.forEach((s,i)=>{const y0=Y(s[1])-36,y1=Y(s[2])+36;
+    if(i%2===0) o+=`<rect x="0" y="${y0}" width="${W}" height="${y1-y0}" fill="var(--band)"/>`;
+    o+=`<text x="16" y="${y0+22}" font-size="11" font-weight="600" letter-spacing="0.06em" fill="var(--slate)">${String(i).padStart(2,'0')}</text>`;
+    const words=s[0].split(' ');let line='',ly=y0+40;const out=[];
+    words.forEach(w=>{if((line+' '+w).trim().length>14){out.push(line.trim());line=w;}else line+=' '+w;});out.push(line.trim());
+    out.forEach((t,k)=>{o+=`<text x="16" y="${ly+k*16}" font-size="13" font-weight="600" fill="var(--fg)">${esc(t)}</text>`;});
+  });
+  lanes.forEach(l=>{o+=`<line x1="${l[2]}" y1="22" x2="${l[2]}" y2="${H}" stroke="var(--grid)" stroke-width="1"/>`;});
+  o+=`<line x1="1370" y1="22" x2="1370" y2="${H}" stroke="var(--grid)"/>`;
+  lanes.forEach(l=>{const cx=(l[2]+l[3])/2;
+    o+=`<rect x="${cx-86}" y="18" width="172" height="30" rx="15" fill="var(--navy)"/><text x="${cx}" y="38" text-anchor="middle" font-size="13" font-weight="600" fill="var(--surface)">${l[1]}</text>`;});
+  // hard stop tall box
+  const LANE={W:'Website',P:'Patient portal',PS:'Patient portal',S:'System and vendors',V:'Provider portal',R:'Pharmacy'};
+  o+=`<g class="node" data-id="hs" tabindex="0" role="button" aria-label="Hard stop: details"><rect class="shape" x="${HS.x-88}" y="${HS.top}" width="176" height="${HS.bot-HS.top}" rx="10" fill="var(--critbg)" stroke="var(--crit)" stroke-width="2"/>`;
+  const hsl=[['Hard stop',14,600,'var(--fg)'],['Referral page on screen',12,400,'var(--fg)'],['why, and where to go instead',11,400,'var(--muted)'],['printable; nothing stored',11,400,'var(--muted)'],['no case, no charge',11,600,'var(--crit)']];
+  const hm=(HS.top+HS.bot)/2-40;
+  hsl.forEach((l,k)=>{o+=`<text x="${HS.x}" y="${hm+k*20}" text-anchor="middle" font-size="${l[1]}" font-weight="${l[2]}" fill="${l[3]}">${esc(l[0])}</text>`;});
+  o+='</g>';
+  // edges
+  E.forEach(ed=>{const d='M'+ed.pts.map(p=>p.join(' ')).join(' L');
+    o+=`<path d="${d}" fill="none" stroke="var(--slate)" stroke-width="1.4" ${ed.dash?'stroke-dasharray="5 4"':''} marker-end="url(#ar)" ${ed.both?'marker-start="url(#ar)"':''}/>`;
+    if(ed.lab) o+=`<text x="${ed.lx}" y="${ed.ly}" font-size="11.5" ${ed.mid?'text-anchor="middle"':''} fill="var(--muted)" style="paint-order:stroke" stroke="var(--surface)" stroke-width="4">${esc(ed.lab)}</text>`;});
+  // nodes
+  Object.values(N).forEach(d=>{const x=d.cx-d.w/2,y=d.cy-d.h/2;
+    let fill='var(--surface)',stroke='var(--line)',sw=1.25,dash='',rx=8;
+    if(d.type==='auto'){fill='var(--auto)';dash='stroke-dasharray="4 3"';}
+    if(d.type==='phys'){fill='var(--phys)';stroke='var(--navy)';sw=1.5;}
+    if(d.type==='stop'){fill='var(--critbg)';stroke='var(--crit)';sw=2;}
+    if(d.type==='end'){rx=27;stroke='var(--fg)';sw=1.6;}
+    o+=`<g class="node" data-id="${d.id}" tabindex="0" role="button" aria-label="${esc(d.t)}: details">`;
+    if(d.type==='dec'){
+      const pts=`${d.cx},${y} ${d.cx+d.w/2},${d.cy} ${d.cx},${y+d.h} ${d.cx-d.w/2},${d.cy}`;
+      o+=`<polygon class="shape" points="${pts}" fill="var(--surface)" stroke="var(--slate)" stroke-width="1.5"/>`;
+      o+=`<text x="${d.cx}" y="${d.cy+4}" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--fg)">${esc(d.t)}</text></g>`;
+      return;}
+    o+=`<rect class="shape" x="${x}" y="${y}" width="${d.w}" height="${d.h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${dash}/>`;
+    if(d.s){o+=`<text x="${d.cx}" y="${d.cy-3}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--fg)">${esc(d.t)}</text>`;
+      o+=`<text x="${d.cx}" y="${d.cy+14}" text-anchor="middle" font-size="11" fill="var(--muted)">${esc(d.s)}</text>`;}
+    else o+=`<text x="${d.cx}" y="${d.cy+5}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--fg)">${esc(d.t)}</text>`;
+    o+='</g>';
+  });
+  o+='</svg>';
+  document.getElementById('flow').innerHTML=o;
+
+  // lane per node (N stores cx only)
+  const laneOf={};
+  const LX=Object.entries(X);
+  Object.values(N).forEach(d=>{laneOf[d.id]=LANE[LX.find(([k,v])=>v===d.cx)[0]];});
+  laneOf.hs='Patient portal';
+  N.hs={t:'Hard stop',cy:(HS.top+HS.bot)/2,cx:HS.x};
+
+  const DT=window.ECURA_DETAILS;
+  const order=Object.keys(N).sort((a,b)=>N[a].cy-N[b].cy||N[a].cx-N[b].cx);
+  const $=id=>document.getElementById(id);
+  const dr=$('drawer');let cur=null,lastFocus=null;
+  function show(id){
+    const d=DT[id]||{};cur=id;
+    document.querySelectorAll('.node.sel').forEach(g=>g.classList.remove('sel'));
+    const g=document.querySelector(`.node[data-id="${id}"]`);if(g)g.classList.add('sel');
+    $('dr-lane').textContent=laneOf[id]||'';
+    $('dr-title').textContent=d.title||N[id].t;
+    const chips=$('dr-chips');chips.innerHTML='';
+    (d.who?[['Who: '+d.who,'']]:[]).concat((d.tags||[]).map(t=>[t,t.startsWith('$0')||t.startsWith('No ')?'stop':''])).forEach(([t,c])=>{const s=document.createElement('span');s.className='chip '+c;s.textContent=t;chips.appendChild(s);});
+    $('dr-what').textContent=d.what||'';
+    const ul=$('dr-detail');ul.innerHTML='';(d.det||[]).forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li);});
+    $('dr-detail-wrap').hidden=!(d.det&&d.det.length);
+    $('dr-feat').textContent=d.feat||'Not in the feature list yet';
+    $('dr-note').textContent=d.note||'';$('dr-note-wrap').hidden=!d.note;
+    const i=order.indexOf(id);
+    $('dr-prev').disabled=i<=0;$('dr-next').disabled=i>=order.length-1;
+    $('dr-prev').textContent='← '+(i>0?(N[order[i-1]].t):'Previous');
+    $('dr-next').textContent=(i<order.length-1?(N[order[i+1]].t):'Next')+' →';
+    dr.hidden=false;
+  }
+  function close(){dr.hidden=true;document.querySelectorAll('.node.sel').forEach(g=>g.classList.remove('sel'));
+    if(lastFocus)try{lastFocus.focus({preventScroll:true})}catch(e){} cur=null;}
+  function go(step){const i=order.indexOf(cur)+step;if(i<0||i>=order.length)return;const id=order[i];show(id);
+    const g=document.querySelector(`.node[data-id="${id}"]`);if(g&&g.scrollIntoView)g.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});}
+  const flow=$('flow');
+  flow.addEventListener('click',ev=>{const g=ev.target.closest('.node');if(!g)return;lastFocus=g;show(g.dataset.id);});
+  flow.addEventListener('keydown',ev=>{const g=ev.target.closest('.node');if(!g)return;if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();lastFocus=g;show(g.dataset.id);}});
+  $('dr-close').addEventListener('click',close);
+  $('dr-prev').addEventListener('click',()=>go(-1));
+  $('dr-next').addEventListener('click',()=>go(1));
+  document.addEventListener('keydown',ev=>{if(dr.hidden)return;if(ev.key==='Escape')close();});
+})();
+</script>
+
+</body></html>

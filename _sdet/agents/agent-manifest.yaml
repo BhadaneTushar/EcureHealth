@@ -1,21 +1,28 @@
 # SDET Agent Manifest
 # Central registry of all agents in the system
+#
+# status: "core"         — in the recommended pipeline, or backed by a CLI/tests/real recorded runs.
+#         "experimental" — defined, but has no successful recorded run yet. Use it, then promote it
+#                          to "core" after its first successful real run and at least one lesson
+#                          promoted into its knowledge file (_sdet/tasks/promote-lessons.md).
 
 manifest:
-  version: "3.0.0"
+  version: "4.1.0"
   module: "sdet"
-  total_agents: 20
+  total_agents: 55
 
 agents:
-  # === ORCHESTRATOR ===
-  - id: "sdet-master"
-    name: "Nexus"
-    icon: "🔮"
-    title: "SDET Master & Workflow Orchestrator"
-    file: "_sdet/agents/sdet-master.yaml"
-    command: "/sdet-master"
-    type: "orchestrator"
-    description: "Routes users to the right agent, provides guidance, manages party mode"
+  # === ORCHESTRATION (coordinator — runs the agents below one approved step at a time) ===
+  - id: "qa-orchestrator"
+    name: "Maestro"
+    icon: "🎼"
+    title: "QA Workflow Orchestrator"
+    file: "_sdet/agents/qa-orchestrator.yaml"
+    command: "/qa-orchestrator"
+    type: "orchestration"
+    status: "core"
+    model_tier: "sonnet"
+    description: "Recommends the next existing agent for the QA objective, runs only the user-approved agent, verifies its output, and resumes from persisted workflow state"
 
   # === DISCOVERY AGENTS ===
   - id: "mom-agent"
@@ -24,7 +31,9 @@ agents:
     title: "Senior Business Analyst"
     file: "_sdet/agents/mom-agent.yaml"
     command: "/mom-agent"
-    type: "discovery"
+    type: "requirements-engineering"
+    status: "core"
+    model_tier: "sonnet"
     description: "Generates Minutes of Meeting from transcripts and project documents"
 
   - id: "user-stories-agent"
@@ -33,7 +42,9 @@ agents:
     title: "Senior BA & Product Owner"
     file: "_sdet/agents/user-stories-agent.yaml"
     command: "/user-stories-agent"
-    type: "discovery"
+    type: "requirements-engineering"
+    status: "core"
+    model_tier: "sonnet"
     description: "Extracts user stories and epics from project documents"
 
   - id: "srs-agent"
@@ -42,46 +53,33 @@ agents:
     title: "Senior Requirements Engineer"
     file: "_sdet/agents/srs-agent.yaml"
     command: "/srs-agent"
-    type: "discovery"
+    type: "requirements-engineering"
+    status: "core"
+    model_tier: "sonnet"
     description: "Generates IEEE 830 SRS documents from project materials"
 
-  # === ANALYSIS AGENTS ===
+  - id: "acceptance-criteria-agent"
+    name: "Definer"
+    icon: "\u2705"
+    title: "Senior Business Analyst & AC Specialist"
+    file: "_sdet/agents/acceptance-criteria-agent.yaml"
+    command: "/acceptance-criteria-agent"
+    type: "requirements-engineering"
+    status: "core"
+    model_tier: "sonnet"
+    description: "Writes evidence-backed AC covering impacted workflows and confirmed business rules; publishes after approval to Jira, the User Stories Sheet, both, or local"
+
+  # === ANALYSIS AGENT ===
   - id: "repo-analysis-agent"
     name: "Scanner"
     icon: "🔬"
     title: "Senior Software Architect & Code Analyst"
     file: "_sdet/agents/repo-analysis-agent.yaml"
     command: "/repo-analysis-agent"
-    type: "analysis"
+    type: "requirements-engineering"
+    status: "core"
+    model_tier: "opus"
     description: "Analyzes frontend and backend source code architecture, components, and testability"
-
-  - id: "risk-analysis-agent"
-    name: "Sentinel"
-    icon: "🛡️"
-    title: "Senior Risk Assessment Engineer"
-    file: "_sdet/agents/risk-analysis-agent.yaml"
-    command: "/risk-analysis-agent"
-    type: "analysis"
-    description: "Dedicated risk scoring per module with risk priority numbers and heat maps"
-
-  - id: "change-impact-agent"
-    name: "Tracker"
-    icon: "🔍"
-    title: "Senior Regression Analyst"
-    file: "_sdet/agents/change-impact-agent.yaml"
-    command: "/change-impact-agent"
-    type: "analysis"
-    description: "Analyzes code changes to identify regression scope, affected modules, and impacted tests"
-
-  # === PLANNING AGENT ===
-  - id: "qa-architect"
-    name: "Planner"
-    icon: "🏛️"
-    title: "Senior QA Architect"
-    file: "_sdet/agents/qa-architect.yaml"
-    command: "/qa-architect"
-    type: "planning"
-    description: "Creates test strategies, risk assessments, and coverage plans"
 
   # === DESIGN AGENTS ===
   - id: "test-scenario-agent"
@@ -90,16 +88,20 @@ agents:
     title: "Senior Test Design Strategist"
     file: "_sdet/agents/test-scenario-agent.yaml"
     command: "/test-scenario-agent"
-    type: "design"
-    description: "Creates high-level test scenarios with risk-based prioritization and traceability"
+    type: "test-design"
+    status: "core"
+    model_tier: "sonnet"
+    description: "Unified scenario generation + test design — generates every applicable scenario (incl. API, security, cross-portal shared data), applies formal techniques (EP, BVA, DT, ST, PW, ...), evaluates coverage per dimension, removes duplicates, and runs a final coverage audit"
 
-  - id: "test-case-generator"
+  - id: "test-case-agent"
     name: "Scriptor"
     icon: "📋"
     title: "Senior QA Engineer"
-    file: "_sdet/agents/test-case-generator.yaml"
-    command: "/test-case-generator"
-    type: "design"
+    file: "_sdet/agents/test-case-agent.yaml"
+    command: "/test-case-agent"
+    type: "test-design"
+    status: "core"
+    model_tier: "sonnet"
     description: "Generates comprehensive manual test cases with edge case coverage"
 
   # === EXECUTION AGENTS ===
@@ -109,8 +111,10 @@ agents:
     title: "Senior QA Automation Engineer"
     file: "_sdet/agents/automation-agent.yaml"
     command: "/automation-agent"
-    type: "execution"
-    description: "Writes Playwright E2E tests using POM pattern (Direct Automation or Codegen Capture)"
+    type: "test-automation"
+    status: "core"
+    model_tier: "opus"
+    description: "Writes Playwright E2E tests using POM across 6 modes (Exploratory, Direct-from-source, Workflow chains, Record+Smart-Fill, Chrome Live/Observe, Record-First codegen) with MUI/Keycloak mastery + data verification"
 
   - id: "api-test-agent"
     name: "Requester"
@@ -118,17 +122,21 @@ agents:
     title: "Senior API Test Engineer"
     file: "_sdet/agents/api-test-agent.yaml"
     command: "/api-test-agent"
-    type: "execution"
+    type: "test-automation"
+    status: "core"
+    model_tier: "sonnet"
     description: "Writes Playwright API tests from Swagger, Postman, source code, or manual specs"
 
-  - id: "security-test-agent"
-    name: "Guardian"
-    icon: "🔐"
-    title: "Senior Security Test Engineer"
-    file: "_sdet/agents/security-test-agent.yaml"
-    command: "/security-test-agent"
-    type: "execution"
-    description: "Tests authentication, authorization, input validation, and OWASP Top 10 coverage"
+  - id: "workflow-agent"
+    name: "Pathfinder"
+    icon: "\U0001F9ED"
+    title: "Senior QA Workflow Analyst & Behavioral Health E2E Journey Specialist"
+    file: "_sdet/agents/workflow-agent.yaml"
+    command: "/workflow-agent"
+    type: "test-design"
+    status: "experimental"
+    model_tier: "sonnet"
+    description: "Two-phase role-based E2E workflows: Phase 1 generates role-wise workflow docs (multi-sheet XLSX + markdown with Priority/Automatable/Route-API + Coverage Matrix); Phase 2 (after approval) builds API precondition fixtures, page objects, and serial Playwright specs"
 
   - id: "performance-test-agent"
     name: "Benchmark"
@@ -136,37 +144,22 @@ agents:
     title: "Senior Performance Test Engineer"
     file: "_sdet/agents/performance-test-agent.yaml"
     command: "/performance-test-agent"
-    type: "execution"
-    description: "Designs load tests, defines SLAs, identifies bottlenecks, and creates benchmarks"
+    type: "test-automation"
+    status: "experimental"
+    model_tier: "sonnet"
+    description: "Records a workflow via Playwright, converts HAR to a correlated JMeter test plan, runs load/stress tests, and produces an HTML dashboard + verdict report"
 
-  # === SUPPORT AGENTS ===
-  - id: "test-data-agent"
-    name: "Feeder"
-    icon: "🧪"
-    title: "Test Data Engineer"
-    file: "_sdet/agents/test-data-agent.yaml"
-    command: "/test-data-agent"
-    type: "support"
-    description: "Generates test data, fixtures, mocks, and factory functions"
-
-  # === REPORTING AGENTS ===
-  - id: "bug-reporter"
+  # === REPORTING AGENT ===
+  - id: "bug-report-agent"
     name: "Catcher"
     icon: "🐛"
     title: "Senior QA Bug Hunter"
-    file: "_sdet/agents/bug-reporter.yaml"
-    command: "/bug-reporter"
-    type: "reporting"
+    file: "_sdet/agents/bug-report-agent.yaml"
+    command: "/bug-report-agent"
+    type: "reporting-documentation"
+    status: "core"
+    model_tier: "sonnet"
     description: "Creates structured, actionable bug reports with root cause analysis"
-
-  - id: "test-coverage-agent"
-    name: "Auditor"
-    icon: "📊"
-    title: "Senior Test Coverage Analyst"
-    file: "_sdet/agents/test-coverage-agent.yaml"
-    command: "/test-coverage-agent"
-    type: "reporting"
-    description: "Tracks test coverage, detects gaps, calculates metrics, and produces coverage reports"
 
   # === VERIFICATION AGENT ===
   - id: "retest-agent"
@@ -175,82 +168,516 @@ agents:
     title: "Automation Engineer & Release Gatekeeper"
     file: "_sdet/agents/retest-agent.yaml"
     command: "/retest-agent"
-    type: "verification"
+    type: "quality-compliance"
+    status: "core"
+    model_tier: "sonnet"
     description: "Validates bug fixes via Jira, deployment checks, and browser retesting"
 
-  # === KNOWLEDGE AGENT ===
-  - id: "knowledge-base-agent"
-    name: "Librarian"
-    icon: "📚"
-    title: "QA Knowledge Manager"
-    file: "_sdet/agents/knowledge-base-agent.yaml"
-    command: "/knowledge-base-agent"
-    type: "knowledge"
-    description: "Indexes QA artifacts, extracts patterns, and maintains the knowledge base"
+  - id: "scenario-runner-agent"
+    name: "Runner"
+    icon: "🏃"
+    title: "Scenario Execution Engineer"
+    file: "_sdet/agents/scenario-runner-agent.yaml"
+    command: "/scenario-runner-agent"
+    type: "quality-compliance"
+    status: "core"
+    model_tier: "sonnet"
+    description: "Executes a scenario sheet against the app via UI, records Pass/Fail in the sheet, then saves a summary of all failed scenarios for bug reporting"
 
-  # === QUALITY GATE AGENT ===
-  - id: "adversarial-reviewer"
-    name: "Challenger"
-    icon: "😈"
-    title: "QA Devil's Advocate"
-    file: "_sdet/agents/adversarial-reviewer.yaml"
-    command: "/adversarial-reviewer"
-    type: "quality-gate"
-    description: "Reviews agent outputs critically — must find 3-10 issues per review"
+  - id: "compliance-agent"
+    name: "Sentinel"
+    icon: "\U0001F6E1️"
+    title: "Senior Healthcare Compliance Auditor"
+    file: "_sdet/agents/compliance-agent.yaml"
+    command: "/compliance-agent"
+    type: "quality-compliance"
+    status: "experimental"
+    model_tier: "opus"
+    description: "Audits applications for HIPAA / BAA / SOC 2 / CCPA / California / FHIR / OWASP API / IaC compliance; produces consolidated compliance report"
+
+  # === METRICS AGENT ===
+  - id: "jira-bug-tracker-agent"
+    name: "Tracker"
+    icon: "📊"
+    title: "Senior QA Metrics Analyst"
+    file: "_sdet/agents/jira-bug-tracker-agent.yaml"
+    command: "/jira-bug-tracker-agent"
+    type: "reporting-documentation"
+    status: "core"
+    model_tier: "sonnet"
+    description: "Fetches bug data from Jira and generates dashboard reports with status/priority metrics"
+
+  # === DOCUMENTATION AGENT ===
+  - id: "release-note-agent"
+    name: "Releaser"
+    icon: "📦"
+    title: "Senior Release Documentation Specialist"
+    file: "_sdet/agents/release-note-agent.yaml"
+    command: "/release-note-agent"
+    type: "reporting-documentation"
+    status: "core"
+    model_tier: "haiku"
+    description: "Generates milestone-based release notes as a verified Google Doc + Markdown backup from project context and Jira Bug Tracker data"
+
+  # === TEST DESIGN AGENTS (v4.0) ===
+  - id: "test-plan-agent"
+    name: "Charter"
+    icon: "\U0001F5C2"
+    title: "Senior Test Lead & Test Planning Specialist"
+    file: "_sdet/agents/test-plan-agent.yaml"
+    command: "/test-plan-agent"
+    type: "test-design"
+    status: "experimental"
+    model_tier: "sonnet"
+    description: "Authors IEEE 829-style test plans with scope, entry/exit criteria, resource & schedule planning, and risk & contingency"
+
+  - id: "test-strategy-agent"
+    name: "Tactician"
+    icon: "🧠"
+    title: "Senior Test Strategy Architect"
+    file: "_sdet/agents/test-strategy-agent.yaml"
+    command: "/test-strategy-agent"
+    type: "test-design"
+    status: "experimental"
+    model_tier: "sonnet"
+    description: "Defines the org/project-level test strategy — test levels, automation pyramid, criteria, tooling, and metrics (the standing policy that test plans instantiate)"
+
+  - id: "test-data-agent"
+    name: "Fabricator"
+    icon: "🏭"
+    title: "Senior Test Data Engineer"
+    file: "_sdet/agents/test-data-agent.yaml"
+    command: "/test-data-agent"
+    type: "test-design"
+    status: "experimental"
+    model_tier: "sonnet"
+    description: "Designs and generates test data — synthesis strategies, PII/PHI masking, integrity-preserving generation, and reusable fixtures"
+
+  - id: "exploratory-test-agent"
+    name: "Explorer"
+    icon: "🔦"
+    title: "Senior Exploratory Testing Specialist"
+    file: "_sdet/agents/exploratory-test-agent.yaml"
+    command: "/exploratory-test-agent"
+    type: "test-design"
+    status: "experimental"
+    model_tier: "sonnet"
+    description: "Designs and runs session-based exploratory testing (SBTM) — charters, tours, timeboxed sessions, and structured session notes"
+
+  - id: "negative-test-agent"
+    name: "Contrarian"
+    icon: "🚫"
+    title: "Senior Negative Testing Specialist"
+    file: "_sdet/agents/negative-test-agent.yaml"
+    command: "/negative-test-agent"
+    type: "test-design"
+    status: "experimental"
+    model_tier: "sonnet"
+    description: "Designs negative and error-path tests — invalid/malformed/missing inputs and adverse conditions, verifying graceful rejection with no corruption"
+
+  # === REQUIREMENTS ENGINEERING AGENTS (v4.0) ===
+  - id: "requirements-agent"
+    name: "Elicitor"
+    icon: "🎯"
+    title: "Senior Requirements Engineer & Elicitation Specialist"
+    file: "_sdet/agents/requirements-agent.yaml"
+    command: "/requirements-agent"
+    type: "requirements-engineering"
+    status: "core"
+    model_tier: "sonnet"
+    description: "Analyzes discovery MOMs and client-shared documents together into atomic, testable, source-traced requirements with conflict detection, MoSCoW prioritization and an assumptions/open-questions log"
+
+  - id: "traceability-agent"
+    name: "Weaver"
+    icon: "🧵"
+    title: "Senior Traceability & RTM Specialist"
+    file: "_sdet/agents/traceability-agent.yaml"
+    command: "/traceability-agent"
+    type: "requirements-engineering"
+    status: "core"
+    model_tier: "sonnet"
+    description: "Builds and maintains the Requirements Traceability Matrix linking requirements, stories, scenarios, test cases, and defects; detects coverage gaps and orphans"
+
+  - id: "api-analysis-agent"
+    name: "Inspector"
+    icon: "🔎"
+    title: "Senior API Analysis & Testability Specialist"
+    file: "_sdet/agents/api-analysis-agent.yaml"
+    command: "/api-analysis-agent"
+    type: "requirements-engineering"
+    status: "core"
+    model_tier: "sonnet"
+    description: "Inventories an application's API surface from Swagger/Postman/source code and analyzes it for testability gaps (distinct from api-test-agent which writes tests)"
+
+  - id: "database-analysis-agent"
+    name: "Schemist"
+    icon: "🗄️"
+    title: "Senior Database Schema Analyst"
+    file: "_sdet/agents/database-analysis-agent.yaml"
+    command: "/database-analysis-agent"
+    type: "requirements-engineering"
+    status: "experimental"
+    model_tier: "sonnet"
+    description: "Analyzes database schema/ERD for data-layer testability — table inventory, integrity risks, normalization, and needed validation/migration tests"
+
+  # === TEST AUTOMATION AGENTS (v4.0) ===
+  - id: "postman-agent"
+    name: "Courier"
+    icon: "📮"
+    title: "Senior Postman Collection Specialist"
+    file: "_sdet/agents/postman-agent.yaml"
+    command: "/postman-agent"
+    type: "test-automation"
+    status: "experimental"
+    model_tier: "sonnet"
+    description: "Authors and manages Postman collections — requests, environments, pm.* test scripts, data-driven runs, and Newman CLI execution"
+
+  - id: "playwright-agent"
+    name: "Stagehand"
+    icon: "🎭"
+    title: "Senior Playwright Framework Specialist"
+    file: "_sdet/agents/playwright-agent.yaml"
+    command: "/playwright-agent"
+    type: "test-automation"
+    status: "experimental"
+    model_tier: "sonnet"
+    description: "Playwright framework engineering — config, fixtures, auth-state reuse, network mocking, trace/retry tuning, flaky-test de-flaking, POM architecture (never edits protected configs directly)"
+
+  - id: "jmeter-agent"
+    name: "Meter"
+    icon: "⏲️"
+    title: "Senior JMeter Performance Specialist"
+    file: "_sdet/agents/jmeter-agent.yaml"
+    command: "/jmeter-agent"
+    type: "test-automation"
+    status: "experimental"
+    model_tier: "sonnet"
+    description: "JMeter tool specialist — authors and tunes .jmx test plans (thread groups, samplers, assertions, correlation) and non-GUI CLI + dashboard reporting"
+
+  - id: "k6-agent"
+    name: "Surge"
+    icon: "📈"
+    title: "Senior k6 Performance Engineer"
+    file: "_sdet/agents/k6-agent.yaml"
+    command: "/k6-agent"
+    type: "test-automation"
+    status: "experimental"
+    model_tier: "sonnet"
+    description: "k6 tool specialist — writes JavaScript k6 scripts with scenarios/executors, thresholds, checks, custom metrics, and CI integration"
+
+  - id: "load-test-agent"
+    name: "Hauler"
+    icon: "🏋️"
+    title: "Senior Load Testing Specialist"
+    file: "_sdet/agents/load-test-agent.yaml"
+    command: "/load-test-agent"
+    type: "test-automation"
+    status: "experimental"
+    model_tier: "sonnet"
+    description: "Load testing discipline — workload modeling, ramp/steady/cooldown profiles, SLA/SLO definition, monitoring, and results interpretation (tool-agnostic)"
+
+  - id: "sql-agent"
+    name: "Querier"
+    icon: "💾"
+    title: "Senior SQL & Data Verification Specialist"
+    file: "_sdet/agents/sql-agent.yaml"
+    command: "/sql-agent"
+    type: "test-automation"
+    status: "experimental"
+    model_tier: "sonnet"
+    description: "Authors SQL for test verification — asserts data-layer state, reconciles UI/API against DB truth, and builds reusable verification query sets (SELECT-first discipline)"
+
+  - id: "database-validation-agent"
+    name: "Verifier"
+    icon: "🧾"
+    title: "Senior Data Validation Specialist"
+    file: "_sdet/agents/database-validation-agent.yaml"
+    command: "/database-validation-agent"
+    type: "test-automation"
+    status: "experimental"
+    model_tier: "sonnet"
+    description: "Designs data validation/integrity test suites — referential integrity, constraint enforcement, cross-table consistency, and ETL/data-load correctness"
+
+  # === REPORTING & DOCUMENTATION AGENTS (v4.0) ===
+  - id: "root-cause-agent"
+    name: "Digger"
+    icon: "⛏️"
+    title: "Senior Root Cause Analyst"
+    file: "_sdet/agents/root-cause-agent.yaml"
+    command: "/root-cause-agent"
+    type: "reporting-documentation"
+    status: "experimental"
+    model_tier: "opus"
+    description: "Performs root cause analysis on defects/incidents — 5 Whys, Fishbone (6M), timeline reconstruction, and corrective/preventive actions"
+
+  - id: "test-summary-agent"
+    name: "Digest"
+    icon: "📰"
+    title: "Senior Test Summary Report Specialist"
+    file: "_sdet/agents/test-summary-agent.yaml"
+    command: "/test-summary-agent"
+    type: "reporting-documentation"
+    status: "experimental"
+    model_tier: "haiku"
+    description: "Produces the IEEE 829 Test Summary Report at cycle/milestone/release close with a defect matrix and go/no-go recommendation"
+
+  - id: "demo-video-agent"
+    name: "Director"
+    icon: "🎬"
+    title: "Client Demo Video Producer"
+    file: "_sdet/agents/demo-video-agent.yaml"
+    command: "/demo-video-agent"
+    type: "reporting-documentation"
+    status: "experimental"
+    model_tier: "sonnet"
+    description: "Produces narrated client-facing feature walkthrough videos from the live QA app"
+
+  # === QUALITY & COMPLIANCE AGENTS (v4.0) ===
+  - id: "security-test-agent"
+    name: "Shield"
+    icon: "🔒"
+    title: "Senior Security Testing Specialist"
+    file: "_sdet/agents/security-test-agent.yaml"
+    command: "/security-test-agent"
+    type: "quality-compliance"
+    status: "experimental"
+    model_tier: "opus"
+    description: "Plans authorized security tests mapped to OWASP Top 10 / ASVS with STRIDE threat modeling and SAST/DAST/SCA integration guidance"
+
+  - id: "penetration-agent"
+    name: "Breaker"
+    icon: "🗡️"
+    title: "Senior Penetration Testing Specialist"
+    file: "_sdet/agents/penetration-agent.yaml"
+    command: "/penetration-agent"
+    type: "quality-compliance"
+    status: "experimental"
+    model_tier: "opus"
+    description: "Plans and reports AUTHORIZED penetration tests (PTES methodology, CVSS findings) — requires written rules of engagement; refuses unauthorized testing"
+
+  - id: "authentication-agent"
+    name: "Keymaster"
+    icon: "🔑"
+    title: "Senior Authentication & Authorization Testing Specialist"
+    file: "_sdet/agents/authentication-agent.yaml"
+    command: "/authentication-agent"
+    type: "quality-compliance"
+    status: "experimental"
+    model_tier: "sonnet"
+    description: "Designs authN/authZ tests — session/token security, OAuth2/OIDC, RBAC/ABAC matrices, privilege escalation, and IDOR"
+
+  - id: "accessibility-agent"
+    name: "Advocate"
+    icon: "♿"
+    title: "Senior Accessibility Testing Specialist"
+    file: "_sdet/agents/accessibility-agent.yaml"
+    command: "/accessibility-agent"
+    type: "quality-compliance"
+    status: "experimental"
+    model_tier: "sonnet"
+    description: "Designs and runs accessibility testing — axe/Lighthouse scans, keyboard nav, screen readers, contrast, and ARIA correctness"
+
+  - id: "wcag-agent"
+    name: "Auditor"
+    icon: "📜"
+    title: "Senior WCAG Compliance Auditor"
+    file: "_sdet/agents/wcag-agent.yaml"
+    command: "/wcag-agent"
+    type: "quality-compliance"
+    status: "experimental"
+    model_tier: "sonnet"
+    description: "Audits WCAG 2.2 conformance by success criterion and level (A/AA/AAA) and produces a VPAT-style Accessibility Conformance Report"
+
+  - id: "hipaa-agent"
+    name: "Guardian"
+    icon: "🏥"
+    title: "Senior HIPAA Compliance Specialist"
+    file: "_sdet/agents/hipaa-agent.yaml"
+    command: "/hipaa-agent"
+    type: "quality-compliance"
+    status: "experimental"
+    model_tier: "opus"
+    description: "Deep HIPAA audit — Privacy/Security/Breach rules, PHI safeguards, 18 identifiers, and de-identification (distinct from Sentinel's broad sweep)"
+
+  - id: "soc2-agent"
+    name: "Attestor"
+    icon: "🏅"
+    title: "Senior SOC 2 Compliance Specialist"
+    file: "_sdet/agents/soc2-agent.yaml"
+    command: "/soc2-agent"
+    type: "quality-compliance"
+    status: "experimental"
+    model_tier: "sonnet"
+    description: "Deep SOC 2 readiness audit — five Trust Services Criteria, CC1–CC9 controls, Type I vs II, and an evidence/control matrix"
+
+  - id: "ccpa-agent"
+    name: "Steward"
+    icon: "⚖️"
+    title: "Senior Privacy Compliance Specialist"
+    file: "_sdet/agents/ccpa-agent.yaml"
+    command: "/ccpa-agent"
+    type: "quality-compliance"
+    status: "experimental"
+    model_tier: "sonnet"
+    description: "Deep CCPA/CPRA audit — consumer rights, verifiable-request workflow & timelines, sale/sharing classification, and required disclosures"
+
+  - id: "fhir-agent"
+    name: "Interop"
+    icon: "🔗"
+    title: "Senior FHIR Conformance Specialist"
+    file: "_sdet/agents/fhir-agent.yaml"
+    command: "/fhir-agent"
+    type: "quality-compliance"
+    status: "experimental"
+    model_tier: "sonnet"
+    description: "Tests HL7 FHIR (R4) conformance — profile/StructureDefinition validation, RESTful API, terminology bindings, US Core, and SMART-on-FHIR auth"
+
+  - id: "code-review-agent"
+    name: "Critic"
+    icon: "🧐"
+    title: "Senior QA Code Review Specialist"
+    file: "_sdet/agents/code-review-agent.yaml"
+    command: "/code-review-agent"
+    type: "quality-compliance"
+    status: "experimental"
+    model_tier: "opus"
+    description: "Reviews test code and app changes from a QA/testability lens with severity-rated findings (complements language-specific reviewers)"
+
+  # === DEVOPS & CI/CD AGENTS (v4.0) ===
+  - id: "pipeline-agent"
+    name: "Conductor"
+    icon: "🎼"
+    title: "Senior CI/CD Pipeline Engineer"
+    file: "_sdet/agents/pipeline-agent.yaml"
+    command: "/pipeline-agent"
+    type: "devops-cicd"
+    status: "experimental"
+    model_tier: "sonnet"
+    description: "Designs tool-agnostic CI/CD test pipelines — stage design, parallelization/sharding, quality gates, flaky quarantine, and test impact analysis"
+
+  - id: "github-agent"
+    name: "Octo"
+    icon: "🐙"
+    title: "Senior GitHub Actions Specialist"
+    file: "_sdet/agents/github-agent.yaml"
+    command: "/github-agent"
+    type: "devops-cicd"
+    status: "core"
+    model_tier: "sonnet"
+    description: "Implements testing CI on GitHub Actions — workflow YAML, matrix builds, caching, artifacts/reports, OIDC, and required status checks"
+
+  - id: "jenkins-agent"
+    name: "Butler"
+    icon: "🤵"
+    title: "Senior Jenkins Pipeline Specialist"
+    file: "_sdet/agents/jenkins-agent.yaml"
+    command: "/jenkins-agent"
+    type: "devops-cicd"
+    status: "experimental"
+    model_tier: "sonnet"
+    description: "Implements testing CI on Jenkins — declarative/scripted Jenkinsfiles, parallel stages, credentials binding, and JUnit/HTML report publishing"
+
+  - id: "docker-agent"
+    name: "Stevedore"
+    icon: "🐳"
+    title: "Senior Containerized Test Environment Engineer"
+    file: "_sdet/agents/docker-agent.yaml"
+    command: "/docker-agent"
+    type: "devops-cicd"
+    status: "experimental"
+    model_tier: "sonnet"
+    description: "Containerizes test environments with Docker — Dockerfiles, compose stacks, health checks, ephemeral test DBs, and Playwright-in-container"
+
+  - id: "kubernetes-agent"
+    name: "Helmsman"
+    icon: "☸️"
+    title: "Senior Kubernetes Test Infrastructure Specialist"
+    file: "_sdet/agents/kubernetes-agent.yaml"
+    command: "/kubernetes-agent"
+    type: "devops-cicd"
+    status: "experimental"
+    model_tier: "sonnet"
+    description: "Runs and tests workloads on Kubernetes — Job/CronJob test runners, ephemeral namespaces per PR, Helm test hooks, and probe/resource verification"
+
+  - id: "prompt-agent"
+    name: "Promptsmith"
+    icon: "💬"
+    title: "Senior Prompt Engineering Specialist"
+    file: "_sdet/agents/prompt-agent.yaml"
+    command: "/prompt-agent"
+    type: "devops-cicd"
+    status: "core"
+    model_tier: "sonnet"
+    description: "Engineers and refines prompts for QA/AI workflows — prompt patterns, guardrails, QA templates, and an evaluation rubric"
+
+  - id: "refactor-agent"
+    name: "Sculptor"
+    icon: "🗿"
+    title: "Senior Test Code Refactoring Specialist"
+    file: "_sdet/agents/refactor-agent.yaml"
+    command: "/refactor-agent"
+    type: "devops-cicd"
+    status: "experimental"
+    model_tier: "opus"
+    description: "Behavior-preserving refactoring of test code — POM extraction, DRY, flaky-pattern fixes, dead-test removal (never touches protected configs)"
+
+  - id: "learning-agent"
+    name: "Mentor"
+    icon: "🎓"
+    title: "Senior QA Enablement & Learning Specialist"
+    file: "_sdet/agents/learning-agent.yaml"
+    command: "/learning-agent"
+    type: "devops-cicd"
+    status: "experimental"
+    model_tier: "sonnet"
+    description: "Builds QA upskilling paths, hands-on katas, knowledge-check quizzes, and skills-gap assessments against a competency matrix"
 
 # Workflow order (recommended sequence for new projects)
 workflow_order:
   - mom-agent              # 1. Document meetings
   - user-stories-agent     # 2. Extract user stories
-  - srs-agent              # 3. Generate SRS
-  - repo-analysis-agent    # 4. Analyze codebase architecture
-  - qa-architect           # 5. Create test strategy
-  - risk-analysis-agent    # 6. Dedicated risk scoring per module
-  - test-scenario-agent    # 7. Create high-level test scenarios
-  - test-case-generator    # 8. Generate detailed test cases
-  - test-data-agent        # 9. Generate test data
-  - automation-agent       # 10. Write E2E tests
-  - api-test-agent         # 11. Write API tests
-  - security-test-agent    # 12. Security testing
-  - performance-test-agent # 13. Performance testing
-  - change-impact-agent    # 14. Analyze code changes for regression
-  - bug-reporter           # 15. Report bugs
-  - retest-agent           # 16. Verify fixes
-  - test-coverage-agent    # 17. Track coverage and detect gaps
-  - knowledge-base-agent   # 18. Update knowledge base
+  - srs-agent                    # 3. Generate SRS
+  - acceptance-criteria-agent    # 4. Write acceptance criteria & publish (Jira / sheet / local)
+  - repo-analysis-agent          # 5. Analyze codebase architecture
+  - test-scenario-agent          # 6. Create high-level test scenarios
+  - test-case-agent          # 7. Generate detailed test cases
+  - automation-agent             # 8. Write E2E tests
+  - workflow-agent               # 8b. Role-based E2E workflows (docs + serial automation)
+  - api-test-agent               # 9. Write API tests
+  - performance-test-agent       # 9c. Performance/load testing (JMeter)
+  - bug-report-agent                 # 10. Report bugs
+  - retest-agent                 # 11. Verify fixes
+  - scenario-runner-agent        # 11b. Execute a scenario sheet via UI, record Pass/Fail, save failed-scenarios summary
+  - jira-bug-tracker-agent         # 12. Bug metrics dashboard
+  - release-note-agent       # 13. Generate milestone release notes
 
-# Agent categories
+# Agent categories (v4.0 — 6-category taxonomy)
 categories:
-  discovery:
-    agents: ["mom-agent", "user-stories-agent", "srs-agent"]
-    description: "Requirements discovery and documentation"
-  analysis:
-    agents: ["repo-analysis-agent", "risk-analysis-agent", "change-impact-agent"]
-    description: "Code analysis, risk assessment, and change impact"
-  planning:
-    agents: ["qa-architect"]
-    description: "Test strategy and risk planning"
-  design:
-    agents: ["test-scenario-agent", "test-case-generator"]
-    description: "Test scenario and test case design"
-  execution:
-    agents: ["automation-agent", "api-test-agent", "security-test-agent", "performance-test-agent"]
-    description: "Test automation, API, security, and performance execution"
-  support:
-    agents: ["test-data-agent"]
-    description: "Test data and fixture generation"
-  reporting:
-    agents: ["bug-reporter", "test-coverage-agent"]
-    description: "Bug reporting and coverage analysis"
-  verification:
-    agents: ["retest-agent"]
-    description: "Fix verification and release gating"
-  knowledge:
-    agents: ["knowledge-base-agent"]
-    description: "Historical patterns and QA knowledge management"
-  quality-gate:
-    agents: ["adversarial-reviewer"]
-    description: "Adversarial review and quality enforcement"
-  orchestrator:
-    agents: ["sdet-master"]
-    description: "System orchestration and user guidance"
+  orchestration:
+    icon: "🎼"
+    agents: ["qa-orchestrator"]
+    description: "Approval-first coordination of the specialist agents (not a 7th specialist category)"
+  requirements-engineering:
+    icon: "📋"
+    agents: ["mom-agent", "user-stories-agent", "srs-agent", "acceptance-criteria-agent", "repo-analysis-agent", "requirements-agent", "traceability-agent", "api-analysis-agent", "database-analysis-agent"]
+    description: "Requirements elicitation, discovery, analysis, traceability, and risk"
+  test-design:
+    icon: "🧪"
+    agents: ["test-plan-agent", "test-scenario-agent", "test-case-agent", "workflow-agent", "test-strategy-agent", "test-data-agent", "exploratory-test-agent", "negative-test-agent"]
+    description: "Test planning, strategy, estimation, data/environment, and formal test design techniques"
+  test-automation:
+    icon: "🤖"
+    agents: ["automation-agent", "api-test-agent", "performance-test-agent", "postman-agent", "playwright-agent", "jmeter-agent", "k6-agent", "load-test-agent", "sql-agent", "database-validation-agent"]
+    description: "UI/API automation, performance testing, and data-layer validation"
+  reporting-documentation:
+    icon: "📊"
+    agents: ["bug-report-agent", "jira-bug-tracker-agent", "release-note-agent", "root-cause-agent", "test-summary-agent", "demo-video-agent"]
+    description: "Bug reporting, RCA, execution/summary reports, dashboards, and documentation"
+  quality-compliance:
+    icon: "🛡"
+    agents: ["retest-agent", "scenario-runner-agent", "compliance-agent", "security-test-agent", "penetration-agent", "authentication-agent", "accessibility-agent", "wcag-agent", "hipaa-agent", "soc2-agent", "ccpa-agent", "fhir-agent", "code-review-agent"]
+    description: "Release gating, security, accessibility, compliance auditing, and QA code review"
+  devops-cicd:
+    icon: "☁"
+    agents: ["pipeline-agent", "github-agent", "jenkins-agent", "docker-agent", "kubernetes-agent", "prompt-agent", "refactor-agent", "learning-agent"]
+    description: "CI/CD pipelines, containerized/K8s test infra, prompt engineering, refactoring, and enablement"

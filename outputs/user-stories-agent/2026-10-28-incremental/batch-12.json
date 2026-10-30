@@ -1,0 +1,152 @@
+{
+ "changes": [
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 55
+   },
+   "expect": {
+    "capability": "Raise an issue in a defined way",
+    "userStory": "As a Patient, I should be able to raise an issue about a specific visit only by choosing a topic and sub-option, with an optional short detail, so that routine questions resolve automatically, urgent ones route to emergency care, and only genuine clinical issues reach the Physician."
+   },
+   "set": {
+    "notes": "Adds visit-specific scope. 7-day window from approval (O10) — for AC once confirmed; Design does not enforce the window (K7). 24-hour reply notice after a free-text message open (Q8)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 56
+   },
+   "expect": {
+    "capability": "Manage patient contact efficiently",
+    "userStory": "As a provider, I should be able to work a structured message inbox with templated responses and locked threads so that a solo practice can absorb patient communication"
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Duplicate: Physician story on the Patient Portal tab, same capability as EPIC-MSG-US-002/003/004 (Provider Portal). Needs separate approval"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 57
+   },
+   "expect": {
+    "capability": "Follow up on a closed thread",
+    "userStory": "As a Patient, I should be able to choose \"Start a new visit\" or \"This didn't answer my question\" on a closed thread, so that I can still get help in a structured way."
+   },
+   "set": {
+    "notes": "Thread lock vs 7-day window vs \"you may reply\" open (digest conflict #1, O10, O11); Design offers \"Reopen\" and \"Start a new visit\" (K6)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 60
+   },
+   "expect": {
+    "capability": "Confirmation",
+    "userStory": "As a patient, I should receive confirmation of successful payment with a receipt"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to receive a receipt when my card is charged, so that I have a record of the payment.",
+    "sourceRef": "live design erica-khaki.vercel.app /portal/payments",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 64
+   },
+   "expect": {
+    "capability": "Estimated wait time",
+    "userStory": "As a patient, I should see estimated wait time for provider review to set expectations"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to see the expected review time for my visit, so that I know when to expect a decision.",
+    "notes": "Wait-time logic outside working hours open (DP 15); Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 65
+   },
+   "expect": {
+    "capability": "My past visits",
+    "userStory": "As a Patient, I should be able to view my past visits with the condition, date, visit type, and a plain-language outcome, along with my prescriptions, so that I can refer back to the care I received."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to view my past visits with the condition, date, visit type and outcome, so that I can refer back to the care I received.",
+    "sourceRef": "Requirements Summary §4 (Visit history, Prescriptions); live design erica-khaki.vercel.app /portal/visits",
+    "notes": "Adds visit type and plain-language outcome; Split: prescriptions move to EPIC-PORTAL-US-007"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 66
+   },
+   "expect": {
+    "capability": "Receive a summary",
+    "userStory": "As a Patient, I should be able to view and download a condition-specific after-visit summary for each approved visit, so that I understand my treatment plan."
+   },
+   "set": {
+    "notes": "Removes \"diagnosis\" wording (DP 10); Design shows no download or print control"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 67
+   },
+   "expect": {
+    "capability": "Care instructions",
+    "userStory": "As a patient, I should receive care instructions and warning signs to watch for"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to read care instructions and warning signs for my treatment, so that I know when to seek more help.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 68
+   },
+   "expect": {
+    "capability": "Answer a clarification",
+    "userStory": "As a Patient, I should be able to answer the Physician's clarification request in my portal, so that my visit can continue to a decision."
+   },
+   "set": {
+    "notes": "Expires after 72 h with no charge (DP 19); Patient screen not in the design"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 72
+   },
+   "expect": {
+    "capability": "SMS Notifications",
+    "userStory": "As a patient, I should receive text updates about my visit status to stay informed"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to receive text updates about my visit status, so that I know when to check my portal.",
+    "notes": "No PHI; max 3 SMS per 24 h (PRD §11.1) — for AC; Rewritten to the story format (actual role + benefit); scope unchanged"
+   }
+  }
+ ]
+}

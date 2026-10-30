@@ -31,7 +31,7 @@ workflow:
       description: "API auth credentials — email and password, or API key. Stored in .env (never hardcoded)."
       required: false
     - name: "test_cases"
-      description: "Path to test cases file, pasted in chat, OR Jira ticket number. If API-tagged test cases exist in outputs/test-case-generator/, Requester reads those first."
+      description: "Path to test cases file, pasted in chat, OR Jira ticket number. If API-tagged test cases exist in outputs/test-case-agent/, Requester reads those first."
       required: false
     - name: "scale"
       description: "Depth level — quick (3-5 endpoints), standard (8-15 endpoints), or enterprise (full API coverage). If not provided, Requester asks the user."
@@ -56,10 +56,7 @@ workflow:
   handoff:
     suggest:
       - workflow: "report-bugs"
-        agent: "bug-reporter"
+        agent: "bug-report-agent"
         message: "API test execution complete. Recommend activating Catcher (Bug Reporter) to create structured bug reports for any failing API tests."
-      - workflow: "generate-test-data"
-        agent: "test-data-agent"
-        message: "API tests require specialized test data. Recommend activating Feeder (Test Data Agent) to generate API-specific fixtures and mock data."
 
   scale_aware: true

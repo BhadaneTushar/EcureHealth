@@ -1,0 +1,276 @@
+{
+  "_comment": "Routing config for qa-orchestrator (Maestro). Consumed by automation/scripts/qa-orchestrator/. Agent ids, commands and writes_to come from agent-manifest.yaml, skill-manifest.yaml and governance.json at runtime — this file only declares artifacts, step prerequisites and intent pipelines. Keep project-agnostic.",
+  "version": "1.0",
+  "state_file": "outputs/_system/qa-orchestrator-state.json",
+  "archive_dir": "outputs/_system/qa-orchestrator-archive",
+  "max_failed_attempts_per_step": 2,
+
+  "artifacts": {
+    "source-docs": {
+      "label": "Client source documents (transcripts, client documents, BA workflows, existing MOMs, recordings)",
+      "paths": [
+        "project-docs/transcripts/",
+        "project-docs/client-documents/",
+        "project-docs/ba-workflows/",
+        "project-docs/Existing-MoM/",
+        "project-docs/recordings/"
+      ],
+      "user_provided": true,
+      "ask": "No client source documents found. Add transcripts or client documents under project-docs/ (or give me a path) — I will not generate requirements without a source."
+    },
+    "design-docs": {
+      "label": "Design references (screenshots, wireframes, Figma links)",
+      "paths": ["project-docs/screenshots/"],
+      "user_provided": true,
+      "ask": "No design references found. Share a Figma link or add screenshots under project-docs/screenshots/, or confirm design analysis is out of scope."
+    },
+    "mom": { "label": "Minutes of Meeting", "paths": ["outputs/mom-agent/"], "producer": "mom-agent" },
+    "requirements": { "label": "Requirements specification", "paths": ["outputs/requirements-agent/"], "producer": "requirements-agent" },
+    "srs": { "label": "SRS document", "paths": ["outputs/srs-agent/"], "producer": "srs-agent" },
+    "user-stories": {
+      "label": "User stories",
+      "paths": ["outputs/user-stories-agent/", "project-docs/Userstories/"],
+      "producer": "user-stories-agent"
+    },
+    "acceptance-criteria": { "label": "Acceptance criteria", "paths": ["outputs/acceptance-criteria-agent/"], "producer": "acceptance-criteria-agent" },
+    "test-scenarios": { "label": "Test scenarios", "paths": ["outputs/test-scenario-agent/"], "match": "scenarios.*\\.(md|json)$", "producer": "test-scenario-agent" },
+    "test-cases": { "label": "Detailed test cases", "paths": ["outputs/test-case-agent/"], "match": "^(testcases-.*\\.json|TestCases-.*\\.md)$", "producer": "test-case-agent" },
+    "exploratory-sessions": { "label": "Exploratory session notes and debriefs", "paths": ["outputs/exploratory-test-agent/"], "match": "^(session-notes|debrief)-.*\\.md$", "producer": "exploratory-test-agent" },
+    "e2e-suite": { "label": "Playwright E2E specs", "paths": ["automation/tests/e2e/"], "match": "\\.spec\\.js$", "producer": "automation-agent" },
+    "api-suite": { "label": "Playwright API specs", "paths": ["automation/tests/api/"], "match": "\\.spec\\.js$", "producer": "api-test-agent" },
+    "execution-results": {
+      "label": "Test execution results / evidence",
+      "paths": ["outputs/scenario-runner-agent/", "automation/test-results/"],
+      "producer": "scenario-runner-agent"
+    },
+    "bug-reports": { "label": "Bug reports", "paths": ["outputs/bug-report-agent/"], "producer": "bug-report-agent" },
+    "retest-config": {
+      "label": "Retest (Gatekeeper) config",
+      "paths": ["automation/config/qa-retest-config.json"],
+      "user_provided": true,
+      "ask": "automation/config/qa-retest-config.json is missing. It is a protected file — please create/configure it (Jira project, statuses, app URL) before retesting."
+    },
+    "retest-results": { "label": "Retest results", "paths": ["outputs/retest-agent/"], "producer": "retest-agent" },
+    "rtm": { "label": "Requirements traceability matrix / impact analysis", "paths": ["outputs/traceability-agent/"], "producer": "traceability-agent" },
+    "test-summary": { "label": "Test summary report / release verdict", "paths": ["outputs/test-summary-agent/"], "producer": "test-summary-agent" },
+    "bug-dashboard": { "label": "Jira bug dashboard", "paths": ["outputs/jira-bug-tracker-agent/"], "match": "^bug-(snapshot|dashboard)-.*\\.(json|md)$", "producer": "jira-bug-tracker-agent" },
+    "release-notes": { "label": "Release notes", "paths": ["outputs/release-note-agent/"], "producer": "release-note-agent" }
+  },
+
+  "facts": {
+    "build_available": {
+      "question": "Is a build deployed to the project's TEST environment and reachable? (name the build/version)",
+      "discover": "Ask the user; never assume. Never target stage/UAT/prod without explicit confirmation."
+    },
+    "scenario_sheet": {
+      "question": "Which scenario sheet URL/tab should be executed?",
+      "discover": "Ask the user, or read the Scenario Runner section of project-context.md."
+    },
+    "failures_found": {
+      "question": "Did the last execution produce failures that need defect reports?",
+      "discover": "Read outputs/scenario-runner-agent/**/failed-scenarios.md or the execution results; true only if confirmed failures exist."
+    },
+    "jira_ready_for_qa": {
+      "question": "Which Jira issues are currently in the 'ready for testing' status?",
+      "discover": "Read-only Jira query (GET/JQL) using the project key and bug workflow from project-context.md. Record the issue keys (comma list), or an empty list."
+    },
+    "reopen_pending": {
+      "question": "Which retested issues FAILED and have not yet been reopened?",
+      "discover": "Read the latest outputs/retest-agent/ results and the user's transition decisions. Record keys, or an empty list."
+    },
+    "retest_passed": {
+      "question": "Which retested issues PASSED (fix verified)?",
+      "discover": "Read the latest outputs/retest-agent/ results. Record keys, or an empty list."
+    },
+    "regression_failures": {
+      "question": "Did the regression run produce NEW failures (not the issues already being retested)?",
+      "discover": "Read the regression run results; record the failed scenario ids, or an empty list. Check existing Jira issues before treating a failure as new."
+    },
+    "jira_configured": {
+      "question": "Is Jira access configured (Jira MCP or JIRA_EMAIL/JIRA_API_TOKEN in .env)?",
+      "discover": "Check that the Jira MCP server responds or that the .env keys exist — never print their values."
+    }
+  },
+
+  "steps": {
+    "mom-agent": {
+      "stage": "discovery", "kind": "document", "produces": "mom", "default_mode": "DM",
+      "requires": ["source-docs"],
+      "external_writes": ["google-docs"],
+      "expects": "Date-wise MOM(s) with decisions, action items and feature change tracking"
+    },
+    "requirements-agent": {
+      "stage": "discovery", "kind": "document", "produces": "requirements", "default_mode": "FE",
+      "requires_any": [["mom"], ["source-docs"]],
+      "external_writes": ["google-sheets"],
+      "expects": "requirements-spec.md + open-questions-log.md (+ optional verified Google Sheet)"
+    },
+    "srs-agent": {
+      "stage": "discovery", "kind": "document", "produces": "srs", "default_mode": "GS",
+      "requires_any": [["mom"], ["source-docs"]],
+      "expects": "IEEE 830 SRS with FR-/NFR-/UC- ids"
+    },
+    "user-stories-agent": {
+      "stage": "discovery", "kind": "document", "produces": "user-stories", "default_mode": "GS",
+      "requires_any": [["mom"], ["source-docs"]],
+      "recommended": ["mom"],
+      "expects": "Coverage analysis + approved capability-level stories applied to the supplied user-story Google Sheet (verified)"
+    },
+    "acceptance-criteria-agent": {
+      "stage": "discovery", "kind": "document", "produces": "acceptance-criteria", "default_mode": "WAC",
+      "recommended": ["user-stories"],
+      "external_writes": ["jira-create", "jira-update", "google-sheets"],
+      "expects": "Acceptance criteria per story covering impacted workflow + confirmed business rules, saved locally; optionally published to Jira and/or the User Stories Sheet (separate approval inside the agent)"
+    },
+    "test-scenario-agent": {
+      "stage": "test-design", "kind": "document", "produces": "test-scenarios", "default_mode": "FS",
+      "requires": ["user-stories"],
+      "recommended": ["acceptance-criteria"],
+      "external_writes": ["google-sheets"],
+      "expects": "Test scenarios by category with priority and AC/story traceability, technique-derived (Phase B), with per-dimension coverage evaluation and a final coverage audit"
+    },
+    "test-case-agent": {
+      "stage": "test-design", "kind": "document", "produces": "test-cases", "default_mode": "GT",
+      "requires": ["test-scenarios"],
+      "recommended": ["acceptance-criteria"],
+      "expects": "Detailed test cases (TC-MODULE-NNN) with steps, synthetic data and expected results, traced to TS scenarios and US/AC, plus a scenario coverage report and per-portal Google Sheets"
+    },
+    "automation-agent": {
+      "stage": "build-testing", "kind": "document", "produces": "e2e-suite", "default_mode": "WA",
+      "requires": ["test-cases"],
+      "facts": { "build_available": true },
+      "expects": "Page objects + Playwright E2E specs"
+    },
+    "api-test-agent": {
+      "stage": "build-testing", "kind": "document", "produces": "api-suite", "default_mode": "SA",
+      "requires": ["test-cases"],
+      "expects": "Playwright API specs"
+    },
+    "scenario-runner-agent": {
+      "stage": "build-testing", "kind": "activity", "produces": "execution-results", "default_mode": "RS",
+      "requires": ["test-scenarios"],
+      "facts": { "build_available": true, "scenario_sheet": "known" },
+      "external_writes": ["google-sheets"],
+      "expects": "Pass/Fail per scenario in the sheet, results.json and failed-scenarios.md with evidence"
+    },
+    "bug-report-agent": {
+      "stage": "defects-retest", "kind": "activity", "produces": "bug-reports", "default_mode": "RB",
+      "requires_any": [["execution-results"], ["exploratory-sessions"]],
+      "external_writes": ["jira-create"],
+      "expects": "Bug reports (steps, expected, actual, evidence); Jira filing only after a separate approval and a duplicate check"
+    },
+    "retest-agent": {
+      "stage": "defects-retest", "kind": "activity", "produces": "retest-results", "default_mode": "RS",
+      "requires": ["retest-config"],
+      "facts": { "jira_ready_for_qa": "nonempty" },
+      "external_writes": ["jira-transition", "jira-comment", "google-chat"],
+      "expects": "PASS/FAIL/REGRESSION verdict per issue with screenshots; transitions only on the user's per-ticket decision"
+    },
+    "traceability-agent": {
+      "stage": "reporting", "kind": "activity", "produces": "rtm", "default_mode": "FR",
+      "requires": ["user-stories"],
+      "recommended": ["test-scenarios", "test-cases"],
+      "subagent_ok": true,
+      "expects": "RTM or impact analysis with coverage gaps"
+    },
+    "test-summary-agent": {
+      "stage": "reporting", "kind": "activity", "produces": "test-summary", "default_mode": "FR",
+      "requires": ["execution-results"],
+      "recommended": ["bug-reports", "retest-results"],
+      "subagent_ok": true,
+      "expects": "Test summary report with Go / Conditional-Go / No-Go recommendation (advisory — release needs human sign-off)"
+    },
+    "jira-bug-tracker-agent": {
+      "stage": "reporting", "kind": "activity", "produces": "bug-dashboard", "default_mode": "BD",
+      "facts": { "jira_configured": true },
+      "expects": "Bug metrics dashboard from Jira (read-only)"
+    },
+    "release-note-agent": {
+      "stage": "reporting", "kind": "activity", "produces": "release-notes", "default_mode": "RN",
+      "requires": ["bug-dashboard"],
+      "external_writes": ["google-docs"],
+      "expects": "Milestone release notes (verified Google Doc + Markdown backup) built from the latest Tracker snapshot; Jira bug metrics kept separate from test execution metrics"
+    }
+  },
+
+  "intents": {
+    "discovery": {
+      "label": "Start a new QA project from client discovery documents",
+      "examples": ["new project", "we got the client transcripts", "start from discovery"],
+      "pipeline": [
+        { "id": "mom", "step": "mom-agent" },
+        { "id": "stories", "step": "user-stories-agent" },
+        { "id": "ac", "step": "acceptance-criteria-agent" }
+      ],
+      "optional": ["requirements-agent", "srs-agent"]
+    },
+    "mom": {
+      "label": "Analyze a MOM or meeting transcript",
+      "pipeline": [{ "id": "mom", "step": "mom-agent" }]
+    },
+    "requirements": {
+      "label": "Create user stories and acceptance criteria",
+      "pipeline": [
+        { "id": "stories", "step": "user-stories-agent" },
+        { "id": "ac", "step": "acceptance-criteria-agent" }
+      ],
+      "optional": ["requirements-agent", "srs-agent"]
+    },
+    "test-design": {
+      "label": "Generate test scenarios and test cases from approved stories",
+      "pipeline": [
+        { "id": "stories", "step": "user-stories-agent" },
+        { "id": "scenarios", "step": "test-scenario-agent" },
+        { "id": "cases", "step": "test-case-agent" }
+      ],
+      "optional": ["acceptance-criteria-agent", "traceability-agent", "negative-test-agent", "api-test-agent"]
+    },
+    "build-testing": {
+      "label": "Execute tests against an available build and route failures to defects",
+      "pipeline": [
+        { "id": "run", "step": "scenario-runner-agent" },
+        { "id": "defects", "step": "bug-report-agent", "when": { "failures_found": true } }
+      ],
+      "optional": ["automation-agent", "api-test-agent"]
+    },
+    "log-defects": {
+      "label": "Log defects for confirmed failures",
+      "pipeline": [{ "id": "defects", "step": "bug-report-agent" }]
+    },
+    "retest": {
+      "label": "Retest bugs moved back to QA, reopen failures, then regression",
+      "pipeline": [
+        { "id": "retest", "step": "retest-agent" },
+        { "id": "reopen", "step": "retest-agent", "when": { "reopen_pending": "nonempty" }, "scope": "Reopen only (Step 6 transition with comment + evidence) for: {reopen_pending}" },
+        { "id": "regression-scope", "step": "traceability-agent", "mode": "IA", "when": { "retest_passed": "nonempty" }, "scope": "Impact analysis — regression scope for verified fixes: {retest_passed} (rtm.js impact --scope → regression-scope-*.json)" },
+        { "id": "regression-run", "step": "scenario-runner-agent", "when": { "retest_passed": "nonempty" }, "scope": "Run only the scenarios in the latest traceability regression-scope-*.json (sheet.js read ... --scope <file>)" },
+        { "id": "regression-defects", "step": "bug-report-agent", "when": { "regression_failures": "nonempty" }, "scope": "New regression failures: {regression_failures} (check existing Jira issues first — no duplicates)" }
+      ]
+    },
+    "regression": {
+      "label": "Run regression testing for a verified fix or release",
+      "pipeline": [
+        { "id": "regression-scope", "step": "traceability-agent", "mode": "IA", "scope": "Impact analysis with --scope → regression-scope-*.json for the Scenario Runner" },
+        { "id": "regression-run", "step": "scenario-runner-agent", "scope": "Run only the scenarios in the latest traceability regression-scope-*.json (sheet.js read ... --scope <file>)" },
+        { "id": "regression-defects", "step": "bug-report-agent", "when": { "regression_failures": "nonempty" }, "scope": "New regression failures: {regression_failures} (check existing Jira issues first — no duplicates)" }
+      ]
+    },
+    "reporting": {
+      "label": "Generate a QA status report",
+      "pipeline": [
+        { "id": "rtm", "step": "traceability-agent" },
+        { "id": "summary", "step": "test-summary-agent" }
+      ],
+      "optional": ["jira-bug-tracker-agent"]
+    },
+    "release-readiness": {
+      "label": "Evidence-based release-readiness recommendation",
+      "pipeline": [
+        { "id": "rtm", "step": "traceability-agent", "mode": "CG" },
+        { "id": "summary", "step": "test-summary-agent", "mode": "QV" }
+      ],
+      "optional": ["jira-bug-tracker-agent", "release-note-agent"],
+      "final_note": "The agent verdict is advisory. Release readiness needs the configured exit criteria, open S0/S1 defects and an explicit human sign-off."
+    }
+  }
+}

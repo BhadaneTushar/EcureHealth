@@ -17,11 +17,16 @@
 
 ## Checkpoint 1: Test Cases, Mode & Scale Selection
 
-- [ ] Test cases obtained (from files, pasted in chat, fetched from Jira via MCP)
-- [ ] Mode selected (A: Direct Automation or B: Codegen Capture)
-- [ ] Scale selected (quick / standard / enterprise)
+- [ ] `automator.js scan --save` run — profile warnings shown to the user, baseline saved
+- [ ] Test cases obtained from the given path or `outputs/test-case-agent/` (none → STOP, recommend `/test-case-agent`)
+- [ ] Validation gate run (`automator.js gate`) — verdict PASS/PARTIAL, every ambiguity shown, nothing invented
+- [ ] Mode selected at agent CHECKPOINT 2 (A–F; this workflow = agent Mode B, Direct Automation)
+- [ ] Scale = standard unless the user explicitly requested quick / enterprise
 
-## Mode A Checkpoints
+> For agent modes other than B, apply the sections below that match the work done (foundation files,
+> page objects, specs, best practices, session summary) as the quality gate.
+
+## Direct Automation (agent Mode B) Checkpoints
 
 ### Checkpoint A1: Source Code Analysis & Test Case Mapping
 
@@ -36,7 +41,8 @@
 ### Checkpoint A2: Foundation Files
 
 - [ ] `BasePage.js` exists with common methods (goto, waitForPageLoad, takeScreenshot)
-- [ ] `test-data.js` exists with TestDataFactory using Faker.js
+- [ ] `test-data.js` (`TestData`, Faker.js) extended, not recreated
+- [ ] `plan-check` passed for every new file (no overwrite of existing/protected files)
 - [ ] `auth.setup.js` exists with credential handling from process.env
 - [ ] `helpers.js` exists with general utilities
 - [ ] No credentials hardcoded — all from `process.env`
@@ -62,7 +68,8 @@
 - [ ] Test names follow `should [expected] when [condition]` pattern
 - [ ] Each test is independent (no inter-test dependencies or shared mutable state)
 - [ ] Tests tagged with `@smoke`, `@regression`, `@critical`
-- [ ] All code uses CommonJS (`require`/`module.exports`)
+- [ ] Every test cites its source TC ID (title or annotation)
+- [ ] Code uses the framework's module system from the profile (currently CommonJS), named page exports
 - [ ] No inline page interactions — all actions through page object methods
 - [ ] No duplicated test data — all imported from fixtures
 - [ ] No repeated login/auth logic — uses fixture or beforeEach
@@ -81,8 +88,16 @@
 - [ ] No copy-paste code across specs — shared logic extracted to helpers/fixtures
 - [ ] BasePage contains all common methods used by 2+ page objects
 - [ ] utils/helpers.js contains all shared assertion/utility functions
+- [ ] `automator.js check` passed: syntax, Playwright discovery, conventions (no FAIL lines)
 
-## Mode B Checkpoints
+### Checkpoint A5b: Controlled Execution (only with explicit user approval)
+
+- [ ] Exact `automator.js run` command shown and approved — or execution reported as NOT performed with the reason
+- [ ] Every failure classified (APPLICATION_DEFECT / AUTOMATION_DEFECT / ENVIRONMENT_OR_AUTH / TEST_DATA_OR_DEPENDENCY / FLAKY_OR_INCONCLUSIVE) with evidence paths
+- [ ] Reruns only within the bounded policy (≤3 attempts, `--repair` after a fix, one confirmation rerun for an app mismatch)
+- [ ] No test reported as passing because it was generated or compiled
+
+## Legacy Codegen Capture Checkpoints (superseded by agent Mode F — only if this legacy path was used)
 
 ### Checkpoint B1: Inputs Gathered
 
@@ -130,13 +145,14 @@
 
 ## Session Summary (A6 / B6)
 
-- [ ] Session summary printed with coverage metrics
-- [ ] Summary saved to `outputs/automation-agent/session-summary.md`
-- [ ] Coverage gaps identified for potential follow-up
-- [ ] Bugs discovered during testing noted for Catcher (Bug Reporter)
+- [ ] `automator.js finalize` succeeded — handoff + `automation-coverage-report.md` written, totals reconcile
+- [ ] Session summary printed from the finalize numbers and saved to `outputs/automation-agent/session-summary.md`
+- [ ] Coverage gaps identified (not-automated items with reasons) for follow-up
+- [ ] Only confirmed `defects[]` recommended to Catcher (Bug Reporter); Jira filing left to its approval gate
+- [ ] Regression suites built from real tags (`automator.js suites --verify`) if requested
 - [ ] Test data dependencies noted for Feeder (Test Data Agent)
 - [ ] Recommended next agent identified (if applicable)
 
 ---
 
-**Gate Rule:** All checkpoint items must be checked before automation tests are considered complete. If any test fails, investigate and fix before marking the checkpoint as done. Document any known issues or limitations.
+**Gate Rule:** All checkpoint items must be checked before automation tests are considered complete. Fix automation and data failures within the retry policy; never "fix" a test to hide a confirmed application defect — report it. Document any known issues or limitations in the handoff.

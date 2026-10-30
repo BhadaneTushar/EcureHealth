@@ -1,44 +1,60 @@
 # Generate Test Cases Workflow
 # Agent: Scriptor (Test Case Generator)
-# Purpose: Analyze code and requirements to generate comprehensive test cases
+# Purpose: Expand the finalized scenario set (or approved stories as fallback) into detailed, traceable test cases
 
 workflow:
   metadata:
     id: "generate-test-cases"
     name: "Generate Test Cases"
     trigger: "generate test cases, create test cases, write tests"
-    agent: "test-case-generator"
+    agent: "test-case-agent"
 
   config:
     loads:
       - "{project-root}/project-context.md"
+    loads_on_demand:
+      - "{project-root}/_sdet/knowledge/test-case-agent/case-design.md"
+      - "{project-root}/_sdet/knowledge/test-case-agent/review.md"
     scale_aware: true
 
   inputs:
-    - name: "feature_name"
-      description: "Name of the feature or module to generate test cases for"
+    - name: "milestone"
+      description: "Milestone to generate test cases for (Milestone 1, Milestone 2, ...) — or a feature folder name"
+      required: true
+    - name: "portals"
+      description: "Portal(s) to cover — names from ## Portals in project-context.md"
+      required: true
+    - name: "scenarios"
+      description: "Finalized scenario set from test-scenario-agent: outputs/test-scenario-agent/milestone-N/ (scenarios-milestone-N.json + test-scenarios-milestone-N.md + the scenario Google Sheet). Primary source of truth."
       required: true
     - name: "user_stories"
-      description: "Path to user stories file, user stories pasted in chat, OR a Jira ticket/epic number (fetched via Jira MCP). If not provided, Scriptor checks outputs/user-stories-agent/ first, then asks the user."
+      description: "Approved user stories / AC (outputs/user-stories-agent/, outputs/acceptance-criteria-agent/, a pasted list, or a Jira epic via the Jira MCP). Supporting context; the source only in story-driven fallback, which the user must choose explicitly."
       required: false
     - name: "srs_document"
-      description: "Path to SRS document for detailed requirements (outputs/srs-agent/)"
+      description: "SRS / requirements for detailed rules (outputs/srs-agent/, outputs/requirements-agent/)"
       required: false
-    - name: "test_strategy"
-      description: "Path to existing test strategy document from QA Architect (outputs/qa-architect/)"
+    - name: "existing_test_cases"
+      description: "Existing testcases JSON / Google Sheet for the milestone — reused for stable IDs and kept execution results"
       required: false
-
   instructions: "instructions.md"
   checklist: "checklist.md"
 
   outputs:
-    - path: "outputs/test-case-generator/"
+    - path: "outputs/test-case-agent/milestone-N/"
       files:
-        - "TestCases-{feature}-{date}.xlsx"
-        - "TestCases-{feature}-{date}.md"
+        - "testcases-{portal}-milestone-N.json"
+        - "TestCases-{portal}-Milestone-N.md"
+        - "scenario-coverage-milestone-N.md"
+    - google_sheet: "{Portal}_TestCases - Milestone N (Dashboard + one tab per module + Scenario Coverage) via automation/scripts/test-case/gsheet.js"
 
   handoff:
     suggest:
       - workflow: "write-automation-tests"
         agent: "automation-agent"
-        message: "Test cases are ready. Recommend activating Automator (Automation Agent) to automate the test cases marked as automation-suitable."
+        message: "Test cases are ready. Recommend activating Automator (Automation Agent) to automate the cases marked Automatable."
+      - workflow: "run-scenario-sheet"
+        agent: "scenario-runner-agent"
+        message: "The test case sheet can be executed tab by tab with the Scenario Runner (STATUS / Jira Link / Comments columns are compatible)."
+      - workflow: "generate-test-scenarios"
+        agent: "test-scenario-agent"
+        message: "Scenario gaps were recorded in the coverage report — re-run Strategist to add or revise those scenarios."

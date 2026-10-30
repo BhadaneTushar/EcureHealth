@@ -4,6 +4,11 @@
 **Agent:** Automator (Automation Agent)
 **Purpose:** Create Playwright E2E automation tests using the Page Object Model (POM) design pattern.
 
+> **Scope (v4.1):** The agent YAML (`_sdet/agents/automation-agent.yaml`) defines modes **A–F** and is the
+> source of truth. This workflow is loaded only for **agent Mode B — Direct Automation ([WA])**.
+> Step IDs A1–A6 below are kept for checklist compatibility. The "Legacy Codegen Capture" section (B1–B6)
+> is superseded by agent **Mode F** and kept for reference only. Scale is always **standard** (agent YAML).
+
 ---
 
 ## Step 0: Read the Framework [CHECKPOINT 0]
@@ -24,8 +29,8 @@ automation/
 │   ├── BasePage.js           # Base page with common methods (create if missing)
 │   └── [PageName].js         # One file per page (PascalCase)
 ├── fixtures/                 # Test data and auth setup — YOU WRITE HERE
-│   ├── test-data.js          # TestDataFactory using Faker.js (create if missing)
-│   └── auth.setup.js         # Auth setup fixture (create if missing)
+│   ├── test-data.js          # TestData object (Faker.js) — extend, never recreate
+│   └── auth.setup.js         # storageState auth setup — NOTE: outside testDir, so the setup project never runs it (see 0.4)
 ├── utils/                    # Helper utilities — YOU WRITE HERE
 │   └── helpers.js            # General helpers (create if missing)
 ├── tests/
@@ -48,6 +53,17 @@ automation/
 ### 0.3 Initialize Session Memory
 Record everything found into session memory. This prevents overwriting or duplicating existing work.
 
+### 0.4 Framework Profile + Baseline
+```bash
+node automation/scripts/automation-agent/automator.js scan --save
+```
+Use the profile, not assumptions: installed Playwright version, module system (generate in it — do not
+force CommonJS on an ESM framework), BasePage methods and missing FS-2 wrappers, `TestData` / `Helpers`
+exports, `.env` key names, and setup-file discoverability. The saved baseline
+(`outputs/automation-agent/framework-baseline.json`) lets `finalize` separate created from reused files.
+Report every profile warning — e.g. `fixtures/auth.setup.js` sits outside `testDir`, so no storageState is
+written: do not generate specs that depend on it; moving it is the user's decision.
+
 **Announce:** **CHECKPOINT 0 COMPLETE** — Framework scanned, N existing files found.
 
 ---
@@ -56,37 +72,39 @@ Record everything found into session memory. This prevents overwriting or duplic
 
 ### 1.1 Obtain Test Cases (primary input for automation)
 
-**Use this priority order to get test cases:**
+Follow the agent YAML (CHECKPOINT 1, source of truth):
 
-1. **If a file path was provided:** Read test cases from the specified path.
-2. **If no path provided, check default location:** Look for test cases in `outputs/test-case-generator/` for the target feature.
-3. **If no files found:** Ask the user — "Would you like to provide the file path, paste the test cases directly in chat, or provide a Jira ticket number?"
-4. **If user pastes test cases in chat:** Use them directly as input.
-5. **If user provides a Jira ticket/epic number** (e.g., PROJ-123): Use the Jira MCP tool to fetch the ticket details. Extract test cases and acceptance criteria from the Jira issue.
+1. **If a file path was provided:** use it (`testcases-[Portal]-milestone-N.json` canonical, or `TestCases-*.md`).
+2. **Otherwise scan** `outputs/test-case-agent/` (including `milestone-N/`) and `outputs/test-scenario-agent/`
+   for the parent `scenarios-milestone-N.json`.
+3. **If no test cases exist:** STOP and recommend `/test-case-agent` (and `/test-scenario-agent` if scenarios
+   are missing). Never generate test cases or scenarios here, and never write into those agents' folders.
 
-### 1.2 Choose Automation Mode
+### 1.4 Validation Gate (agent CHECKPOINT 2b — before any code)
+```bash
+node automation/scripts/automation-agent/automator.js gate --mode B --test-cases <testcases.json> --scenarios <scenarios.json>
+```
+Show the user every ambiguity in `validation-gate-B-<date>.md` (missing/unverifiable expected results,
+missing preconditions or test data, duplicates, broken TS/US traceability). Never invent the missing
+behavior — route it back to `/test-case-agent`. BLOCKED → STOP. PARTIAL → automate only `ready` cases.
 
-Present this choice to the user:
+### 1.2 Automation Mode
 
-> **Which mode would you like to use?**
->
-> **Mode A: Direct Automation** — I will analyze your application source code, map test cases to pages and user flows, and write page objects + test scripts.
-> *Best when: You have source code available and test cases ready.*
->
-> **Mode B: Codegen Capture** — I will launch Playwright codegen so you can interact with your app in a live browser. I will capture the recorded selectors and actions, then convert them into proper POM page objects + test scripts.
-> *Best when: You want to record real interactions and convert them to robust tests.*
+The mode was already chosen at agent CHECKPOINT 2 (A–F menu in the agent YAML). This workflow runs for
+**agent Mode B — Direct Automation**: analyze the application source code (plus repo-analysis-agent outputs
+if available), map test cases to pages and user flows, and write page objects + test scripts
+(steps A1–A6 below).
 
-### 1.3 Choose Scale Depth
+### 1.3 Scale Depth
 
-Ask: **Quick, Standard, or Enterprise depth?**
+Scale is always **standard** (agent YAML) — do not ask. Use Quick/Enterprise only if the user explicitly
+requests it in their command arguments.
 
-Wait for the user to choose before proceeding.
-
-**Announce:** **CHECKPOINT 1 COMPLETE** — N test cases loaded, Mode [X] selected, [scale] depth.
+**Announce:** **CHECKPOINT 1 COMPLETE** — N test cases loaded, Mode B (Direct) selected, [scale] depth.
 
 ---
 
-## Mode A: Direct Automation
+## Direct Automation (agent Mode B) — steps A1–A6
 
 ### Step A1: Analyze Source Code & Map Test Cases [CHECKPOINT A1]
 
@@ -131,29 +149,25 @@ Identify reusable scenarios (common flows, shared setup patterns).
 
 ### Step A2: Write Foundation Files [CHECKPOINT A2]
 
-Check if these exist and create them if not:
+The four foundation files already exist — **extend, never recreate** (`plan-check` refuses an overwrite).
+Use the CHECKPOINT 0 profile and the method catalog in `_sdet/knowledge/automation-agent.md`:
 
-1. **automation/pages/BasePage.js** — Base class with common methods:
-   - `goto(path)`, `getUrl()`, `getTitle()`, `waitForNavigation()`
-   - `takeScreenshot(name)`, `isVisible(locator)`, `getText(locator)`
-   - `clickAndWait(locator)`
+1. **automation/pages/BasePage.js** — `class BasePage`, exported as `module.exports = { BasePage }`.
+   Add a missing FS-2 wrapper (`click`, `fill`, `captureDOM`, …, listed by `scan`) only when a page object
+   you are writing needs it, using `_sdet/knowledge/automation-agent/basepage-implementations.md`.
+2. **automation/fixtures/test-data.js** — `const { TestData } = require('../../fixtures/test-data')`;
+   generators such as `TestData.user()`, `TestData.address()`, `TestData.uniqueEmail()`. Add new generators
+   as methods on `TestData`. Synthetic, domain-realistic values only.
+3. **automation/fixtures/auth.setup.js** — storageState setup reading `process.env` credentials (no token
+   variable). It is not discovered while it sits outside `testDir` — do not rely on storageState until the
+   user decides to move it; log in through the page object in `beforeEach` meanwhile.
+4. **automation/utils/helpers.js** — `const { Helpers } = require('../../utils/helpers')`; e.g.
+   `Helpers.waitForApiResponse(page, url, options)`, `Helpers.uniqueId(prefix)`, `Helpers.retry(fn, options)`.
 
-2. **automation/fixtures/test-data.js** — TestDataFactory class:
-   - `createUser(overrides)`, `createUsers(count, overrides)`
-   - `invalidUsers` getter (missing fields, invalid formats, XSS, SQL injection)
-   - `credentials` getter (reads from `process.env` — NEVER hardcode)
-   - `validateEnv()` — throws if required env vars are missing
+Before writing any new file run
+`node automation/scripts/automation-agent/automator.js plan-check --files pages/NewPage.js,tests/e2e/new-feature.spec.js`.
 
-3. **automation/fixtures/auth.setup.js** — Auth setup:
-   - Reads credentials from `process.env`
-   - Throws if env vars not set
-   - Stores AUTH_TOKEN for reuse
-
-4. **automation/utils/helpers.js** — General helpers:
-   - `waitForApiResponse(page, urlPattern, action)`
-   - `uniqueId(prefix)`, `retry(fn, retries, delay)`
-
-Update session memory: list foundation files created.
+Update session memory: list foundation files extended (not created).
 
 **Announce:** **CHECKPOINT A2 COMPLETE** — Foundation files ready.
 
@@ -170,7 +184,7 @@ For each page being tested, create a Page Object in `automation/pages/`:
 - Locator priority: `data-testid` > `getByRole` > `getByText` > CSS
 - One action method per user interaction
 - JSDoc comments for each method
-- Export with `module.exports`
+- Named export: `module.exports = { PageName }` (same as `BasePage`)
 
 **Locator priority examples:**
 1. `page.getByTestId('...')` — data-testid attributes (most stable)
@@ -206,7 +220,8 @@ Write test files in `automation/tests/e2e/`:
 - Each test is independent — runnable in any order
 - Use Playwright `expect` with auto-waiting — **NEVER** `page.waitForTimeout()`
 - Tag tests with `@smoke`, `@regression`, `@critical` for suite building
-- All code uses CommonJS (`require`/`module.exports`)
+- Cite the source TC ID (and TS ID) in the title or `{ annotation: { type: 'TC', description: 'TC-…' } }`
+- Use the framework's module system from the CHECKPOINT 0 profile (currently CommonJS `require`/`module.exports`)
 
 **Reuse Rules:**
 - **NEVER** write inline page interactions in test specs — always call page object methods
@@ -218,14 +233,15 @@ Write test files in `automation/tests/e2e/`:
 **Test structure:**
 ```javascript
 const { test, expect } = require('@playwright/test');
-const PageName = require('../../pages/PageName');
+const { PageName } = require('../../pages/PageName');
+const { TestData } = require('../../fixtures/test-data');
 
 test.describe('Feature Name', () => {
   test.beforeEach(async ({ page }) => {
     // Common setup
   });
 
-  test('should [expected behavior] when [condition] @smoke', async ({ page }) => {
+  test('should [expected behavior] when [condition] @smoke', { annotation: { type: 'TC', description: 'TC-MODULE-001' } }, async ({ page }) => {
     // Arrange: set up page objects and test data
     // Act: perform user actions
     // Assert: verify expected outcomes
@@ -259,8 +275,8 @@ Before finishing, verify:
 - [ ] Each test is independent
 - [ ] Page objects extend BasePage
 - [ ] Test data uses Faker.js
-- [ ] All code uses CommonJS (`require`/`module.exports`)
-- [ ] Tests can run with: `npm test` (from automation/)
+- [ ] Code matches the framework's module system (currently CommonJS) and named page exports
+- [ ] Every test cites its TC ID (title or annotation)
 - [ ] Tests are tagged for regression suites (`@smoke`, `@regression`, `@critical`)
 - [ ] Reusable scenarios are documented in session summary
 - [ ] No duplicated methods across page objects — common methods live in BasePage
@@ -269,16 +285,46 @@ Before finishing, verify:
 - [ ] No repeated login/setup logic — extracted to fixtures or beforeEach
 - [ ] Shared helpers extracted to utils/helpers.js (no copy-paste across specs)
 
-**Announce:** **CHECKPOINT A5 COMPLETE** — All checks passed.
+Then run the automated check (syntax, real Playwright discovery, conventions) and fix every FAIL:
+```bash
+node automation/scripts/automation-agent/automator.js check
+```
+
+**Announce:** **CHECKPOINT A5 COMPLETE** — All checks passed (`check-<date>.json`).
 
 ---
 
-### Step A6: Session Summary [CHECKPOINT A6]
+### Step A5b: Controlled Execution [CHECKPOINT A5b] (only with explicit user approval)
 
-Print final session summary:
+Show the exact command and wait for the user's go-ahead; without it (or without a configured test
+environment) skip this step and report execution as **not performed**.
+```bash
+node automation/scripts/automation-agent/automator.js run --specs automation/tests/e2e/<feature>.spec.js --run-id <feature>-<date> --approved
+```
+Every failure is classified (APPLICATION_DEFECT / AUTOMATION_DEFECT / ENVIRONMENT_OR_AUTH /
+TEST_DATA_OR_DEPENDENCY / FLAKY_OR_INCONCLUSIVE) with screenshot/trace/video paths. Repair confirmed
+automation or data defects, then rerun only the affected spec with `--repair "<what changed>"`. Max 3
+attempts per test; an app mismatch gets one confirmation rerun without code changes; env/auth failure =
+STOP. Never rerun to manufacture a pass — the CLI refuses reruns outside this policy.
+
+**Announce:** **CHECKPOINT A5b COMPLETE** — N passed / N failed / N blocked / N flaky (or: execution not performed — reason).
+
+---
+
+### Step A6: Session Summary + Handoff [CHECKPOINT A6]
+
+Build the handoff and coverage report from the real artifacts (refused if the contract does not hold):
+```bash
+node automation/scripts/automation-agent/automator.js finalize --gate outputs/automation-agent/validation-gate-B-<date>.json --module "<Module>" --check outputs/automation-agent/check-<date>.json [--run-id <id>] --extra <extra.json>
+```
+`extra.json` (Mode B): `{ "modeDetails": { "sourceRefs": ["<frontend files / repo-analysis outputs read>"] }, "limitations": [...] }`.
+Then offer the Regression Suite Builder, and recommend `/bug-report-agent` only if the handoff lists
+`defects[]` (Jira filing needs the user's explicit approval).
+
+Print the final session summary using the finalize numbers (never hand-counted):
 ```
 ╔══════════════════════════════════════════╗
-║  SESSION COMPLETE — Mode A              ║
+║  SESSION COMPLETE — Mode B (Direct)     ║
 ╠══════════════════════════════════════════╣
 ║  Features automated: N                  ║
 ║  Page objects created: N                ║
@@ -295,13 +341,13 @@ Save session summary to `outputs/automation-agent/session-summary.md`.
 
 ---
 
-## Mode B: Codegen Capture (User Stories + Live Recording)
+## Legacy Codegen Capture (User Stories + Live Recording) — superseded by agent Mode F, reference only
 
 ### Step B1: Gather Inputs [CHECKPOINT B1]
 
 Collect the following from the user:
 
-**1. User stories (required for Mode B):**
+**1. User stories (required for the legacy codegen path):**
 - Check `outputs/user-stories-agent/` for existing user stories
 - If not found, ask the user to either:
   - Provide the file path to user stories
@@ -391,7 +437,7 @@ Update session memory with identified pages and flows.
 
 Convert the recorded interactions into proper framework code:
 
-**1. Foundation files** — Create BasePage.js, test-data.js, auth.setup.js, helpers.js if they don't exist (same as Mode A, Step A2)
+**1. Foundation files** — Create BasePage.js, test-data.js, auth.setup.js, helpers.js if they don't exist (same as Direct Automation, Step A2)
 
 **2. Page Objects** — Create one per page visited during recording:
 - Extract selectors from the codegen output
@@ -446,39 +492,30 @@ Save session summary to `outputs/automation-agent/session-summary.md`.
 
 After tests are written (in any mode), offer to build regression suites.
 
+```bash
+node automation/scripts/automation-agent/automator.js suites --verify [--run-id <id>]
+```
+
 ### How It Works
-1. Scan all existing test specs in `automation/tests/e2e/`
-2. Read test tags: `@smoke`, `@regression`, `@critical`, `@feature-name`
-3. Build suite configurations:
-
-**Smoke Suite** — Critical path tests only (~5 min):
-```bash
-npx playwright test --grep @smoke
-```
-
-**Regression Suite** — All regression-tagged tests (~30 min):
-```bash
-npx playwright test --grep @regression
-```
-
-**Critical Suite** — Must-pass tests for release gate (~10 min):
-```bash
-npx playwright test --grep @critical
-```
-
-**Feature Suite** — Tests for a specific feature:
-```bash
-npx playwright test --grep @feature-name
-```
+1. Statically scans every spec in `automation/tests/e2e/` for the tags tests REALLY carry (title, describe
+   title or `{ tag }` option).
+2. **Smoke / Regression / Critical** → `npx playwright test --grep @smoke|@regression|@critical` (run from
+   `automation/`). A tag no test carries gets no command — it would run 0 tests.
+3. **Feature suites** → one per spec file: `npx playwright test tests/e2e/<feature>.spec.js` (the framework has
+   no per-feature tag convention).
+4. `--verify` compares each static count with `npx playwright test --list --project=chromium`. Without
+   `--project`, a test runs once per configured browser project.
 
 ### Suite Manifest
-Save a suite manifest to `outputs/automation-agent/regression-suites.md` with counts and estimated durations.
+`outputs/automation-agent/regression-suites.md` — Suite | Selector | Tests | Files | Command | Execution |
+Duration, plus untagged and skipped tests. Execution and duration come only from a run ledger
+(`--run-id`); otherwise they read "not executed" / "not measured" — never estimated.
 
 ---
 
 ## Scale-Aware Behavior
 
-Adjust depth based on the active scale profile:
+Default is **Standard** (agent YAML). Use another level only when the user explicitly asks for it:
 
 - **Quick:** Critical path only. 3-5 test specs. Happy path + login. Chromium only. `@smoke` suite only. Skip scenario repository. Announce start and end only.
 - **Standard:** All user flows. Full POM coverage. Error paths included. Chromium + Firefox. `@smoke` + `@regression` suites. Build scenario repository. Announce each checkpoint.

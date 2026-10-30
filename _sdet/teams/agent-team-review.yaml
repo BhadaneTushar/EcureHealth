@@ -1,0 +1,53 @@
+# Agent Team — Parallel Review (Claude Code agent teams, opt-in)
+# Use for: reviewing a PR / branch / diff from three lenses at once
+# Requires: CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 (see docs/agent-teams.md)
+# Recommended first team — review-only, no file conflicts.
+
+team:
+  name: "Parallel Review Team"
+  icon: "🔎"
+  type: "agent-team"          # real Claude Code agent team — NOT party mode
+  description: "Three teammates review the same change in parallel, challenge each other's findings, lead merges one report"
+  model: "sonnet"
+  teammates:
+    - name: "code-critic"
+      agent: code-review-agent      # Critic — correctness and maintainability lens
+      owns: "outputs/code-review-agent/"
+      produces: "outputs/code-review-agent/<target>-review.md"
+      messages: ["security-reviewer", "automation-critic"]
+    - name: "security-reviewer"
+      agent: security-test-agent    # Shield — security lens (auth, input validation, secrets, PHI exposure)
+      owns: "outputs/security-test-agent/"
+      produces: "outputs/security-test-agent/<target>-security-review.md"
+      messages: ["code-critic"]
+    - name: "automation-critic"
+      agent: automation-reviewer    # .claude/agents subagent type — read-only, test-code lens
+      owns: "none (read-only — reports via message)"
+      produces: "message to lead"
+      messages: ["code-critic"]
+
+  final_deliverables:
+    - "One merged findings list, de-duplicated, ranked by severity, each with file:line and evidence"
+    - "Items the teammates disagreed on, with each side's argument"
+
+  spawn_prompt: |
+    GOAL: Review <PR # / branch / path> from three independent lenses so nothing is missed.
+    END STATE: one merged, severity-ranked findings report.
+
+    Create an agent team of 3 teammates using Sonnet.
+    1. Name "code-critic" — follow _sdet/agents/code-review-agent.yaml. Review correctness and maintainability.
+       OWNS outputs/code-review-agent/ only. When done, message "security-reviewer" and "automation-critic"
+       with your top findings and ask them to challenge any they think are wrong.
+    2. Name "security-reviewer" — follow _sdet/agents/security-test-agent.yaml in review mode (read code, run nothing
+       against any environment). OWNS outputs/security-test-agent/ only. Message "code-critic" with overlaps or disputes.
+    3. Name "automation-critic" — spawn from the automation-reviewer agent type. Review only test/page-object code.
+       Read-only. Message "code-critic" with findings.
+    Read project specifics from project-context.md. No Jira, Chat, or any external writes.
+    FINAL DELIVERABLES (lead): the merged report described above.
+    When all tasks are complete, ask each teammate to shut down and confirm its work is saved.
+
+  team_rules:
+    - "Each teammate writes only inside its own 'owns' path"
+    - "Teammates may challenge each other's findings by message; the lead resolves disputes"
+    - "No external writes (Jira/Chat/Drive) — floors in CLAUDE.md still apply"
+    - "Shut down gracefully: every teammate confirms before the session closes"
