@@ -1,0 +1,55 @@
+{
+ "changes": [
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-INTAKE-US-009"
+   },
+   "expect": {
+    "userStory": "As a Patient, I should be able to request a work or school note for an absence caused by illness, through a separate $39.99 visit, so that I can document the absence.",
+    "sourceRef": "PRD §6.7 (WORK NOTE); ecura-work-note.html; MOM 2026-10-29 (Integrations and design flow review) §11 [00:35:00 – 00:40:00]; SRS Phase 1 (30-Oct-2026) US-7.2",
+    "notes": "Illness, 2 or more symptoms, dates and format required; replaces \"without proof of illness\". SRS Open Issue 13: in scope. To confirm"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to request a work or school note for an absence caused by illness, through a separate $39.99 visit, choosing a general note with dates only or a clinical note that shows my condition and symptoms, so that I can document the absence while sharing only what my employer or school needs.",
+    "sourceRef": "PRD §6.7 (WORK NOTE); ecura-work-note.html; MOM 2026-10-29 (Integrations and design flow review) §11 [00:35:00 – 00:40:00]; SRS Phase 1 (30-Oct-2026) US-7.2; Ecura-Work-School-Note-Template-Fields.pdf; Ecura sample work and school notes, General and Clinical (2-Nov-2026)",
+    "notes": "Illness, 2 or more symptoms, dates and format required; replaces \"without proof of illness\". SRS Open Issue 13: in scope. To confirm; Note format per client template: Clinical adds condition, min. 2 symptoms and status Improving/Resolved; General omits them. Employer/school and supervisor optional, hidden when blank. Backdating up to 3 days applies to standalone notes too (Tushar, 3-Nov-2026, per MOM 29-Oct KD 14); prototype and design \"No backdating\" are out of date"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-DEC-US-019"
+   },
+   "expect": {
+    "userStory": "As a Physician, I should be able to review a work or school note request and issue a signed, locked PDF note to the patient's portal, so that the patient has valid documentation.",
+    "sourceRef": "PRD §6.7 (WORK NOTE); ecura-work-note.html; SRS Phase 1 (30-Oct-2026) US-7.3",
+    "notes": "No physician UI in any prototype; no CIF (PRD §12.2-6); Design /visit/worknote shows limits (max 5 days, no backdating, 1/month, 3 per 6 months, 6/year); SRS Open Issue 13: in Phase 1 scope, note PDF allowed"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to review a work or school note request and issue a signed, locked PDF note built from the standard Ecura note template to the patient's portal, so that the patient has valid documentation.",
+    "sourceRef": "PRD §6.7 (WORK NOTE); ecura-work-note.html; SRS Phase 1 (30-Oct-2026) US-7.3; Ecura-Work-School-Note-Template-Fields.pdf",
+    "notes": "No physician UI in any prototype; no CIF (PRD §12.2-6); Design /visit/worknote shows limits (max 5 days, no backdating, 1/month, 3 per 6 months, 6/year); SRS Open Issue 13: in Phase 1 scope, note PDF allowed; For AC: template fields (Note ID, issued date = approval date, licence for the patient's state, NPI, signature image); disclosure, scope limitation and footer are fixed text"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-USR-US-001"
+   },
+   "expect": {
+    "userStory": "As a Physician, I should be able to view and edit my profile details, including NPI and credentials, so that prescriptions use my current credentials.",
+    "sourceRef": "PRD §9.6; EMR Dev Spec §2 (PHYSICIANS); SRS Phase 1 (30-Oct-2026) US-14.8, US-14.9",
+    "notes": "Licences move to EPIC-CFG-US-018"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to view and edit my profile details, including NPI, credentials and the signature image used on notes, so that prescriptions and notes use my current credentials.",
+    "sourceRef": "PRD §9.6; EMR Dev Spec §2 (PHYSICIANS); SRS Phase 1 (30-Oct-2026) US-14.8, US-14.9; Ecura-Work-School-Note-Template-Fields.pdf ([Physician Signature Image])",
+    "notes": "Licences move to EPIC-CFG-US-018; Adds the signature image the note template needs. Design profile shows \"Upload photo\" only"
+   }
+  }
+ ]
+}

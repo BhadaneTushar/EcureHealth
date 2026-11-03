@@ -1,0 +1,192 @@
+{
+ "changes": [
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-ELIG-US-002"
+   },
+   "expect": {
+    "capability": "Eligibility hard stops",
+    "userStory": "As a Visitor, I should be able to be stopped when I am physically in a restricted, blocked or unlicensed state, am under 18, or my sex at birth does not fit a sex-specific condition, so that I am only offered care that applies to me and is legal where I am."
+   },
+   "set": {
+    "status": "Modified",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-2.2, US-2.3, US-2.4, US-2.7; MOM 2026-10-29 (Integrations and design flow review) §10 [00:30:00]; SRS Phase 1 (30-Oct-2026) US-2.3; SRS Phase 1 (30-Oct-2026) US-2.4",
+    "notes": "State check order: restricted list, condition block, active licence. Under 18: direct to a pediatrician or primary care physician; DOB at account creation must also give 18+. Sex-specific conditions: UTI, yeast, BV: female. ED: male. Configurable per condition. Closes the age question: on return, age and sex come from the profile; only state is asked. To confirm; Combined EPIC-ELIG-US-004, EPIC-ELIG-US-005 (Duplicate: ELIG-002 now covers age and sex stops)."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-CASE-US-007"
+   },
+   "expect": {
+    "capability": "View uploaded photos",
+    "userStory": "As a Physician, I should be able to view and zoom the photos the patient uploaded during intake, so that I can assess visible conditions such as rashes."
+   },
+   "set": {
+    "status": "Modified",
+    "sourceRef": "live design erica-khaki.vercel.app case tab \"Photos\"",
+    "capability": "View uploaded photos and files",
+    "userStory": "As a Physician, I should be able to view and zoom every photo and document the patient uploaded for a visit, so that I can assess visible conditions and all clinical media sits with the chart.",
+    "frontend": "8",
+    "backend": "8",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Combined EPIC-CASE-US-008 (Duplicate). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-WEB-US-001"
+   },
+   "expect": {
+    "capability": "Find my condition",
+    "userStory": "As a Visitor, I should be able to find my condition by search, category tiles or an A–Z list, so that I reach the right care path quickly."
+   },
+   "set": {
+    "status": "Modified",
+    "sourceRef": "live design erica-khaki.vercel.app /conditions",
+    "capability": "Find my condition",
+    "userStory": "As a Visitor, I should be able to find my condition by search, category tiles or browsing all conditions with short descriptions, so that I reach the right care path quickly.",
+    "frontend": "12",
+    "backend": "12",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Combined EPIC-WEB-US-005 (Duplicate). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-MSG-US-002"
+   },
+   "expect": {
+    "capability": "Structured Inbox",
+    "userStory": "As a Physician, I should be able to work physician-review and reopened threads in a structured inbox with the visit context beside them, so that no patient concern is missed."
+   },
+   "set": {
+    "status": "Modified",
+    "sourceRef": "live design erica-khaki.vercel.app /physician/messages; SRS Phase 1 (30-Oct-2026) US-13.1; Messaging System Reference §1; MOM 2026-08-26 (Phase 1 scoping) §9 [00:14:52 – 00:15:16]",
+    "frontend": "4",
+    "backend": "8",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Only escalated and reopened threads reach this inbox; Combined EPIC-MSG-US-006 (Duplicate: reopened threads already reach this inbox). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-ERX-US-002"
+   },
+   "expect": {
+    "capability": "Prescription Editing",
+    "userStory": "As a Physician, I should be able to change the medication, strength, directions, quantity or duration before approval, so that the prescription fits the patient."
+   },
+   "set": {
+    "status": "Modified",
+    "sourceRef": "live design erica-khaki.vercel.app \"Order · Edit\"",
+    "frontend": "8",
+    "backend": "8",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. 2025-08-28: dose is a standard guideline and edit = remove a medication (OI 4) — Q6; Combined EPIC-DEC-US-010 (Duplicate: same edit before approval). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-WEB-US-006"
+   },
+   "expect": {
+    "capability": "Details",
+    "userStory": "As a Visitor, I should be able to read a condition's details, including who it is for and which treatments are available, so that I know whether it fits my need before I start."
+   },
+   "set": {
+    "status": "Modified",
+    "sourceRef": "live design erica-khaki.vercel.app /conditions/uti",
+    "capability": "View a condition page",
+    "userStory": "As a Visitor, I should be able to view a condition page with who it is for, the price and the medications offered, without an account, intake or payment, so that I know what Ecura can prescribe before I commit.",
+    "frontend": "12",
+    "backend": "12",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Combined EPIC-WEB-US-002 (SRS US-1.4). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-FUL-US-001"
+   },
+   "expect": {
+    "capability": "Search for a pharmacy",
+    "userStory": "As a Patient, I should be able to search for a pharmacy by name, ZIP or address, so that I can use the pharmacy I want."
+   },
+   "set": {
+    "status": "Modified",
+    "sourceRef": "MOM 2026-10-29 (Integrations and design flow review) §12 [01:00:00 – 01:05:00]; SRS Phase 1 (30-Oct-2026) US-5.3; live design erica-khaki.vercel.app \"Where should we send your prescription?\"; MOM 2026-10-29 (Integrations and design flow review) §12 [01:05:00]",
+    "capability": "Find a pharmacy",
+    "userStory": "As a Patient, I should be able to see a list and map of pharmacies near my home address and search by name, ZIP or address, so that I can use the pharmacy I want.",
+    "frontend": "6",
+    "backend": "6",
+    "notes": "Name and address search restored. To confirm; Combined EPIC-FUL-US-002 (SRS US-5.3). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-INTAKE-US-001"
+   },
+   "expect": {
+    "capability": "Condition-specific questionnaire",
+    "userStory": "As a Patient, I should be able to complete a condition-specific questionnaire that adapts to my answers, so that the Physician gets the information my condition needs."
+   },
+   "set": {
+    "status": "Modified",
+    "sourceRef": "live design erica-khaki.vercel.app /portal/visit",
+    "userStory": "As a Patient, I should be able to complete a condition-specific questionnaire covering my symptoms, how long I have had them and my relevant medical history, so that the Physician gets the information my condition needs.",
+    "frontend": "32",
+    "backend": "32",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Combined EPIC-INTAKE-US-002, EPIC-INTAKE-US-004, EPIC-INTAKE-US-005 (SRS US-4.1). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-MED-US-004"
+   },
+   "expect": {
+    "capability": "Medication allergies",
+    "userStory": "As a Patient, I should be able to declare my drug allergies before treatment is chosen or, as a returning patient, review and update the allergies I gave before, so that unsafe options are ruled out."
+   },
+   "set": {
+    "status": "Modified",
+    "sourceRef": "live design erica-khaki.vercel.app health question \"Drug allergies\"; CIF Library Common elements (Allergies, returning-patient wording)",
+    "capability": "Record allergies and medications",
+    "userStory": "As a Patient, I should be able to declare my drug allergies and current medications or, as a returning patient, confirm or update them, so that unsafe options are ruled out.",
+    "frontend": "8",
+    "backend": "8",
+    "notes": "Adds the returning-patient review (CIF Common elements: \"For returning patients: Please review and update your previously provided allergy information as needed.\"); Combined EPIC-MED-US-001 (SRS US-4.3). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-MED-US-002"
+   },
+   "expect": {
+    "capability": "Choose my medication",
+    "userStory": "As a Patient, I should be able to choose exactly one medication option, including its form, from my condition's curated list, so that I get the treatment I prefer."
+   },
+   "set": {
+    "status": "Modified",
+    "sourceRef": "MOM 2026-08-26 (Phase 1 scoping) §7 [00:11:08 – 00:11:24]; CIF Library Angular cheilitis pp. 7–8 (\"one treatment or a combination\"), Facial Acne p94 (\"maximum of 2 treatments from different categories\"); live design erica-khaki.vercel.app health question \"Treatment preference\"; SRS Phase 1 (30-Oct-2026) US-4.4; PRD §6.5; CIF Library (treatment-selection routing); ecura-melasma-questionnaire.html",
+    "userStory": "As a Patient, I should be able to choose exactly one medication option, including its form, from my condition's curated list, or let the Physician choose, so that my preference is known.",
+    "notes": "Replaces per-condition selection rules. Conflicts with the CIF combination rule. To confirm; Combined EPIC-MED-US-006 (SRS US-4.4)."
+   }
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "changes": [
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 42
+   },
+   "expect": {
+    "capability": "Upload proof of current use",
+    "userStory": "As a Patient, I should be able to upload photos of my prescription bottle or label, so that the Physician can confirm I already take the medication."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to upload three guided photos of my prescription label, so that the Physician can confirm I already take the medication.",
+    "status": "Modified",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §6 (KD 9); 2026-10-29 Discovery Call transcript [00:45:00]; SRS Phase 1 (30-Oct-2026) US-6.4",
+    "notes": "Slots: patient name, dose and directions, last refill date. SRS Open Issue 7: same labels for HLD and thyroid"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 43
+   },
+   "expect": {
+    "capability": "Provide recent lab results",
+    "userStory": "As a Patient, I should be able to upload or enter my recent lab results with their dates during a refill visit, so that the Physician can check they are current."
+   },
+   "set": {
+    "capability": "Enter readings and labs",
+    "userStory": "As a Patient, I should be able to give my recent readings and lab results during a refill visit, so that the Physician can judge whether a bridge is safe.",
+    "status": "Modified",
+    "sourceRef": "PRD §6.7 (REFILL); EMR Dev Spec §4.5, §6.4; SRS Phase 1 (30-Oct-2026) US-6.5",
+    "notes": "Adds BP readings. BMP unlocks 90 days. SRS Open Issue 6: 30 days without a lab; HTN rule only"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 44
+   },
+   "expect": {
+    "capability": "Refill limit per year",
+    "userStory": "As a Patient, I should be able to see how many of my two bridge refills a year remain and be directed to my own doctor when the limit is reached, so that I understand the bridging limit."
+   },
+   "set": {
+    "capability": "Refill limit",
+    "userStory": "As a Patient, I should be able to see when I have reached two approved bridge refills for a condition in 12 months and be directed to my own doctor, so that I understand the bridging limit and am not charged.",
+    "status": "Modified",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §7; ecura-htn-questionnaire.html, ecura-hld-questionnaire.html, ecura-thyroid-questionnaire.html (refill policy); MOM 2026-10-29 (Integrations and design flow review) §9 [00:25:00]; SRS Phase 1 (30-Oct-2026) US-6.1",
+    "notes": "Per condition; only approved refills count; no visit created. SRS Open Issue 5: rolling 12 months"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 47
+   },
+   "expect": {
+    "capability": "Upload condition photos",
+    "userStory": "As a Patient, I should be able to upload photos of my condition when the questionnaire asks for them, so that the Physician can assess it visually."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to upload photos of my condition after my questionnaire passes screening, so that the Physician can assess it visually.",
+    "status": "Modified",
+    "sourceRef": "MOM 2026-08-22 (Pre-discovery) §5 [00:04:40 – 00:04:52]; PRD §6.6; ecura-acne-questionnaire.html, ecura-melasma-questionnaire.html; SRS Phase 1 (30-Oct-2026) US-5.1",
+    "notes": "Closes PRD §12.2-13: about 20 conditions, set per condition"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 48
+   },
+   "expect": {
+    "capability": "Request a work or school note",
+    "userStory": "As a Patient, I should be able to request a work or school note through a separate visit without proof of illness, after verifying my identity and age, so that I can document an absence when I received no treatment from Ecura."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to request a work or school note for an absence caused by illness, through a separate $39.99 visit, so that I can document the absence.",
+    "status": "Modified",
+    "sourceRef": "PRD §6.7 (WORK NOTE); ecura-work-note.html; MOM 2026-10-29 (Integrations and design flow review) §11 [00:35:00 – 00:40:00]; SRS Phase 1 (30-Oct-2026) US-7.2",
+    "notes": "Illness, 2 or more symptoms, dates and format required; replaces \"without proof of illness\". SRS Open Issue 13: in scope. To confirm"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 50
+   },
+   "expect": {
+    "capability": "Two conditions in one visit",
+    "userStory": "As a Patient, I should be able to include up to two conditions in one visit, so that I can get related care together at a reduced price."
+   },
+   "set": {
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §8; SRS Phase 1 (30-Oct-2026) Open Issue 19",
+    "notes": "Feasibility and price pending (A4, O7, O8). Requirements Summary §1: no discounted pricing. DP 26, DP 48; SRS Open Issue 19: not in the SRS; Thinkitive to propose. Stays TBD"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 51
+   },
+   "expect": {
+    "capability": "Referral at submit",
+    "userStory": "As a Patient, I should be able to see an in-person referral with primary care and at least two urgent cares near my current location when I submit a visit that my answers flag red, without being asked for ID or payment, so that I know where to go and am not charged."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to see a general in-person referral with urgent care near me and my primary care physician when I submit a questionnaire my answers flag red, without being asked for ID, pharmacy or payment, so that I know where to go and am not charged.",
+    "status": "Modified",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §4 (KD 5); MOM 2026-08-26 (Phase 1 scoping) §5 [00:24:44 – 00:25:08]; Requirements Summary §2 (RED FLAG); live design erica-khaki.vercel.app \"In-person care recommended\"; MOM 2026-10-29 (Integrations and design flow review) §12 [00:40:00]; SRS Phase 1 (30-Oct-2026) US-4.6, US-4.7",
+    "notes": "Trigger is Submit questionnaire. \"At least two urgent cares\" dropped. To confirm"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 84
+   },
+   "expect": {
+    "capability": "View my referral",
+    "userStory": "As a Patient, I should be able to view a referral page for a visit that was not approved or was referred, showing primary care and at least two urgent cares near my current location, so that I know where to get in-person care."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to view a referral page for a visit that was not approved or was referred, with the next step, the Physician's note and $0 charged, so that I know where to get in-person care.",
+    "status": "Modified",
+    "sourceRef": "Requirements Summary §2, §4 (Referral page); MOM 2026-10-26 (Discovery / workflow confirmation) §4; MOM 2026-10-29 (Integrations and design flow review) §12 [00:40:00]; SRS Phase 1 (30-Oct-2026) US-8.5",
+    "notes": "Details visible only after sign-in"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 54
+   },
+   "expect": {
+    "capability": "Choose my medication",
+    "userStory": "As a Patient, I should be able to choose my medication from my condition's curated list, following that condition's selection rule (one option, a combination, or at most one from each of two categories) and including a liquid form where offered, so that I get the treatment I prefer."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to choose exactly one medication option, including its form, from my condition's curated list, so that I get the treatment I prefer.",
+    "status": "Modified",
+    "sourceRef": "MOM 2026-08-26 (Phase 1 scoping) §7 [00:11:08 – 00:11:24]; CIF Library Angular cheilitis pp. 7–8 (\"one treatment or a combination\"), Facial Acne p94 (\"maximum of 2 treatments from different categories\"); live design erica-khaki.vercel.app health question \"Treatment preference\"; SRS Phase 1 (30-Oct-2026) US-4.4",
+    "notes": "Replaces per-condition selection rules. Conflicts with the CIF combination rule. To confirm"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 59
+   },
+   "expect": {
+    "capability": "Add symptom relief",
+    "userStory": "As a Patient, I should be able to add one optional symptom-relief add-on to my treatment, so that I can manage symptoms while the main medication works."
+   },
+   "set": {
+    "status": "Modified",
+    "userStory": "As a Patient, I should be able to add optional additional therapy where configured during treatment selection, so that I can manage symptoms while the main medication works.",
+    "sourceRef": "Overview row 7; MOM 2026-08-26 (Phase 1 scoping) §7 [00:11:24 – 00:11:40]; Requirements Summary §7 (Bundles); SRS Phase 1 (30-Oct-2026) US-4.4",
+    "notes": "SRS Open Issue 14: optional extras in the treatment step. Replaces post-approval only"
+   }
+  }
+ ]
+}

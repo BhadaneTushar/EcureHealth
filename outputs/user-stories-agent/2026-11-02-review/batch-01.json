@@ -1,0 +1,132 @@
+{
+ "changes": [
+  {
+   "op": "addColumn",
+   "tab": "Third party Integrations",
+   "key": "sourceRef"
+  },
+  {
+   "op": "addColumn",
+   "tab": "Third party Integrations",
+   "key": "notes"
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-PAY-US-002"
+   },
+   "expect": {
+    "status": "Modified"
+   },
+   "set": {
+    "userStory": "As an authorized Ecura administrator, I should be able to approve and issue a refund with a reason on a charged visit, such as a duplicate charge, an unresolved prescription transmission failure or another error that stopped Ecura delivering the approved service, so that the patient does not pay for a service they did not receive.",
+    "notes": "Was dissatisfied patients; Generally the full $39.99. Never automatic. Declined and referred visits are never charged, so have nothing to refund. Role conflicts with SRS §1.4 and US-12.5 (DP 52). Partial refund rules open (DP 53)",
+    "sourceRef": "Requirements Summary §5 (\"Refund capability … for denied or referred cases\") vs §6 Payment; MOM 2026-08-26 (Phase 1 scoping) §20 (KD 9) [00:43:04 – 00:43:36], §13 [00:21:08 – 00:21:48]; SRS Phase 1 (30-Oct-2026) US-12.5; Questions Sheet (Dr. Perez answers) §1 Refund Q1, Q2"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-PAY-US-007"
+   },
+   "expect": {
+    "status": "Modified"
+   },
+   "set": {
+    "status": "New",
+    "userStory": "As a Patient, I should be able to view my payments and download a standard Ecura Health receipt for each one, including $0 visits and refunds, so that I can see I was charged only for approved care.",
+    "notes": "Combined EPIC-PAY-US-006 (SRS US-8.8). Estimates added together; re-estimate; For AC: receipt shows business name, transaction ID, date, patient name, service description, itemized charges, total paid, payment status and refund information when applicable. Service description is always \"Telemedicine Consultation\", never the condition or diagnosis. No client sample needed. Payments list wording vs this rule: DP 60",
+    "sourceRef": "Requirements Summary §4 (Payments); live design erica-khaki.vercel.app /portal/payments; Questions Sheet (Dr. Perez answers) §4 Invoice / receipt Q1, Q2"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-CFG-US-009"
+   },
+   "expect": {
+    "status": "Modified"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to define red and yellow flag rules for a condition, with the physician note, linked rejection message and, for each red flag, an urgency of Urgent Care or Emergency, without a release, so that clinical logic evolves with real cases.",
+    "notes": "Closes the deployment conflict for flags; Combined EPIC-CFG-US-010 (SRS US-14.3). Estimates added together; re-estimate; Flags are optional: some minor conditions have none. Highest urgency decides when several flags fire. Client urgency table is starter data, not complete (DP 58)",
+    "sourceRef": "Requirements Summary §5, §6; MOM 2026-10-26 (Discovery / workflow confirmation) §14 (KD 17); SRS Phase 1 (30-Oct-2026) US-14.3; CIF Library Legend p3 (YELLOW FLAG); SRS Phase 1 (30-Oct-2026) §1.4; Questions Sheet (Dr. Perez answers) §2 Red-flag logic Q1; Questions Sheet (Dr. Perez answers) Note: Referral Flow Clarification"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-CFG-US-004"
+   },
+   "expect": {
+    "status": "Modified"
+   },
+   "set": {
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. Design statuses Live / Coming soon / Archived; Deactivate becomes archive; history kept; A condition with no red or yellow flags can go Live; missing flags never mean Coming soon",
+    "sourceRef": "live design erica-khaki.vercel.app /admin Conditions; SRS Phase 1 (30-Oct-2026) US-14.1; Questions Sheet (Dr. Perez answers) §2 Red-flag logic Q2"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-WEB-US-007"
+   },
+   "expect": {
+    "status": "New"
+   },
+   "set": {
+    "notes": "Consent and storage of the captured email to confirm; Not used for conditions just because they have no flag rules",
+    "sourceRef": "PRD §5.4; ecura-intake-placeholder.html; live design (erica-khaki.vercel.app, \"Soon\" conditions); Questions Sheet (Dr. Perez answers) §2 Red-flag logic Q2; SRS Phase 1 (30-Oct-2026) US-1.6"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-MSG-US-005"
+   },
+   "expect": {
+    "status": "Modified"
+   },
+   "set": {
+    "notes": "Split: automatic responses move to EPIC-MSG-US-011. Channel SMS vs portal open (Q9); 72 h timer starts when the request is sent. Clarification rounds per visit still open (DP 19)",
+    "sourceRef": "Requirements Summary §5 (Clinical decision); EMR Dev Spec §3.3; live design erica-khaki.vercel.app \"Request clarification\" dialog; Questions Sheet (Dr. Perez answers) §6 Clarification wait Q1; SRS Phase 1 (30-Oct-2026) US-11.7"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-CLAR-US-001"
+   },
+   "expect": {
+    "status": "New"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to answer the Physician's clarification request in my portal and be reminded before it closes, so that my visit can continue to a decision.",
+    "notes": "Patient screen not in the design; Reminders at 24 h and 48 h, the last saying the visit closes at 72 h. No reply: automatic close as \"Closed – No Patient Response\", no prescription, $0. SRS has one reminder and status Expired (DP 55)",
+    "sourceRef": "Requirements Summary §5 (Clinical decision); PRD §8.7; EMR Dev Spec §3.3; Questions Sheet (Dr. Perez answers) §6 Clarification wait Q1, Q2; SRS Phase 1 (30-Oct-2026) US-8.6"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-PORTAL-US-001"
+   },
+   "expect": {
+    "status": "Modified"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to see my visit status (submitted, under review, clarification requested, approved, referred, not approved, closed – no patient response) and expected review time in real time, so that I know where my visit stands.",
+    "notes": "Adds clarification requested and referred (DP 16); Combined EPIC-PORTAL-US-002 (SRS US-8.1). Estimates added together; re-estimate; \"Expired\" replaced by Dr. Perez's status name (DP 55)",
+    "sourceRef": "PRD §7.1; EMR Dev Spec §2 (VISITS status); Corrections to the Auto-Response Template Library (Dr. Perez, 27-Oct-2026) p1 #5 ({review_eta}); New Auto-Response Templates (Dr. Perez, 27-Oct-2026) p1 (A1, A2); Questions Sheet (Dr. Perez answers) §6 Clarification wait Q1"
+   }
+  }
+ ]
+}

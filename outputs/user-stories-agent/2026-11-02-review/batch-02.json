@@ -1,0 +1,151 @@
+{
+ "changes": [
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-ERX-US-002"
+   },
+   "expect": {
+    "status": "Modified"
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to change the medication, strength, directions, quantity or duration before the prescription is transmitted, so that the prescription fits the patient.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. 2025-08-28: dose is a standard guideline and edit = remove a medication (OI 4) — Q6; Combined EPIC-DEC-US-010 (Duplicate: same edit before approval). Estimates added together; re-estimate; Was \"before approval\". Correction after transmission is EPIC-ERX-US-010",
+    "sourceRef": "live design erica-khaki.vercel.app \"Order · Edit\"; Questions Sheet (Dr. Perez answers) §7 Edit Rx Q1"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-ERX-US-003"
+   },
+   "expect": {
+    "status": "Retained"
+   },
+   "set": {
+    "status": "Modified",
+    "userStory": "As a Physician, I should be able to change the patient's selected medication during review without their confirmation, or request clarification first when the change differs materially from their preference or needs further consent, so that I keep final clinical authority without delaying the visit.",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Was same-class substitution when contraindicated. The patient's selection is a preference, not a guarantee. Closes the consent part of DP 18; off-list substitutes still open",
+    "sourceRef": "live design erica-khaki.vercel.app \"Substitute in class\"; Questions Sheet (Dr. Perez answers) §7 Edit Rx Q2"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-NOTIF-US-005"
+   },
+   "expect": {
+    "status": "Modified"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to be notified once my prescription is sent to the pharmacy and see the final medication, dosage, instructions and precautions, so that I know what was prescribed even if it differs from what I chose.",
+    "notes": "Client comment \"Also notified if medication was changed\" folded into the story; Citation fixed: the old transcript line was the Edit step, not the notice; Details assumed to sit in the portal, with SMS and email carrying no PHI (DP 59)",
+    "sourceRef": "Patient Portal row 53 client comment; MOM 2025-08-28 (Pre-discovery) §6 [00:08:49 – 00:09:42]; MOM 2026-08-26 (Phase 1 scoping) §12 [00:22:12 – 00:22:36]; PRD §7.5; Questions Sheet (Dr. Perez answers) §7 Edit Rx Q2"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-ERX-US-007"
+   },
+   "expect": {
+    "status": "Modified"
+   },
+   "set": {
+    "notes": "Adds change pharmacy; cancelling closes the visit with no charge. Was \"left unapproved\". To confirm; Unresolved failure on a charged visit gets a full refund (EPIC-PAY-US-002). \"No charge\" on cancel applies only if the charge happens after transmission (SRS Open Issue 2)",
+    "sourceRef": "EMR Dev Spec §6.1 (transmission failure); SRS Phase 1 (30-Oct-2026) US-12.2; Questions Sheet (Dr. Perez answers) §1 Refund Q1"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-REF-US-003"
+   },
+   "expect": {
+    "status": "Modified"
+   },
+   "set": {
+    "status": "New",
+    "userStory": "As a Patient, I should be able to see a standard In-Person Care Recommendation immediately after I submit a questionnaire my answers flag red, with the recommended level of care and without naming the answer that caused it or asking for ID, pharmacy or payment, so that I know where to go and am not charged.",
+    "notes": "Trigger is Submit questionnaire. \"At least two urgent cares\" dropped; One document for all conditions; only condition and level vary. Closes SRS Open Issue 1 and DP 6: instant, no Physician release. Urgent-care search and primary care physician are not in the client field list; kept until DP 57 is answered",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §4 (KD 5); MOM 2026-08-26 (Phase 1 scoping) §5 [00:24:44 – 00:25:08]; Requirements Summary §2 (RED FLAG); live design erica-khaki.vercel.app \"In-person care recommended\"; MOM 2026-10-29 (Integrations and design flow review) §12 [00:40:00]; SRS Phase 1 (30-Oct-2026) US-4.6, US-4.7; Questions Sheet (Dr. Perez answers) Note: Referral Flow Clarification"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-REF-US-002"
+   },
+   "expect": {
+    "status": "Modified"
+   },
+   "set": {
+    "status": "New",
+    "notes": "Details visible only after sign-in; Whether physician-issued referrals use the In-Person Care Recommendation is open; a Physician note could reveal the trigger (DP 57)",
+    "sourceRef": "Requirements Summary §2, §4 (Referral page); MOM 2026-10-26 (Discovery / workflow confirmation) §4; MOM 2026-10-29 (Integrations and design flow review) §12 [00:40:00]; SRS Phase 1 (30-Oct-2026) US-8.5; Questions Sheet (Dr. Perez answers) Note: Referral Flow Clarification"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-REF-US-001"
+   },
+   "expect": {
+    "status": "New"
+   },
+   "set": {
+    "notes": "Printable; nothing stored or emailed; no charge; Design dialog has no \"what care to seek\" and offers \"Change my answer\" (K11); Non-urgent eligibility exclusions are separate and must not automatically produce an urgent-care referral; SRS US-2.5 lists urgent care and needs updating",
+    "sourceRef": "Requirements Summary §2 (HARD STOP, The referral page); MOM 2026-10-26 (Discovery / workflow confirmation) §3 (KD 4); Questions Sheet (Dr. Perez answers) Note: Referral Flow Clarification; SRS Phase 1 (30-Oct-2026) US-2.5"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-DEC-US-004"
+   },
+   "expect": {
+    "status": "Modified"
+   },
+   "set": {
+    "notes": "Was \"review before release to the patient\"; Original answers, triggered red flags and disposition retained internally. Closes SRS Open Issue 1",
+    "sourceRef": "Requirements Summary §2 (RED FLAG); MOM 2026-10-26 (Discovery / workflow confirmation) §4 (KD 5); CIF Library legend p3; SRS Phase 1 (30-Oct-2026) US-4.6, US-11.1; Questions Sheet (Dr. Perez answers) Note: Referral Flow Clarification"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-DEC-US-012"
+   },
+   "expect": {
+    "status": "Modified"
+   },
+   "set": {
+    "notes": "Client comment (stop at hard stops) is met by the website hard stops (EPIC-ELIG-US-001); Rewritten to the story format (actual role + benefit); scope unchanged; Combined EPIC-DEC-US-005, EPIC-DEC-US-006, EPIC-DEC-US-007 (SRS US-11.8). Estimates added together; re-estimate; Applies to Physician decisions only; red flags at submit are EPIC-REF-US-003. Same-document question is DP 57. Level list conflicts with DP 58",
+    "sourceRef": "Requirements Summary §2 (The referral page); PRD §6.7; live design erica-khaki.vercel.app \"Refer for in-person care\" dialog; Requirements Summary §2; EMR Dev Spec §3.4; PRD §7.5; Questions Sheet (Dr. Perez answers) Note: Referral Flow Clarification"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-INTAKE-US-003"
+   },
+   "expect": {
+    "status": "Modified"
+   },
+   "set": {
+    "notes": "Red-flag answers stay hidden from the patient; only emergency answers show a screen (DP 4); Emergency-level red flags at submit use EPIC-REF-US-003; this screen stays for true emergencies (SRS Open Issue 9)",
+    "sourceRef": "Requirements Summary §2; MOM 2026-10-26 (Discovery / workflow confirmation) §4 (KD 5); PRD §6.4; Questions Sheet (Dr. Perez answers) Note: Referral Flow Clarification"
+   }
+  }
+ ]
+}

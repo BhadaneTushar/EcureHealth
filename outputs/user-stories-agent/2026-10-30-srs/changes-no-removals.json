@@ -1,0 +1,1919 @@
+{
+ "changes": [
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 6
+   },
+   "expect": {
+    "capability": "All pending cases",
+    "userStory": "As a Physician, I should be able to see all pending cases ordered by submission time, with the visit type (acute or refill) shown on each case, so that I review cases in order and know which flow each one followed."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to see all pending cases ordered oldest first by submission time, with the visit type (acute, refill or note) shown on each case, so that I review cases in order and know which flow each one followed.",
+    "status": "Modified",
+    "sourceRef": "Requirements Summary §5 (Queue and case list); MOM 2026-10-26 (Discovery / workflow confirmation) §9 (KD 11); SRS Phase 1 (30-Oct-2026) US-11.1",
+    "notes": "Was \"sorted by wait time\"; refill is now a Phase 1 visit type; Design: no acute/refill column and rows not in strict submission order (/physician); Adds the note visit type; oldest first stated"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 7
+   },
+   "expect": {
+    "capability": "Search patients",
+    "userStory": "As a Physician, I should be able to search for any patient by name, date of birth, email or phone, so that I can open records outside the active queue."
+   },
+   "set": {
+    "userStory": "As a Physician or Staff, I should be able to search for any patient by name, date of birth, email or phone, so that I can open records outside the active queue.",
+    "status": "Modified",
+    "sourceRef": "live design erica-khaki.vercel.app \"Search patients\"; /physician/patients; SRS Phase 1 (30-Oct-2026) US-13.3",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Adds Staff"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 10
+   },
+   "expect": {
+    "capability": "Disposition segregation",
+    "userStory": "As a Physician, I should be able to view the queue separated by disposition, including a Rejected queue, so that I can work each type of case efficiently."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to view the queue in tabs for pending review, awaiting clarification, referred, declined and completed visits, so that I can work each type of case efficiently.",
+    "status": "Modified",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §16 (KD 20); SRS Phase 1 (30-Oct-2026) US-11.1",
+    "notes": "Was \"Rejected queue\"; SRS tab is Declined. Triage-referred visits appear only under Referred"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 12
+   },
+   "expect": {
+    "capability": "Notifications",
+    "userStory": "As a Physician, I should be able to receive an alert with no patient details when a new visit enters my queue, so that I can review it promptly."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to receive an alert with no patient details during review hours when a visit or escalated message is waiting or a visit nears the review target, and a summary of after-hours items at opening time, so that I do not need to watch the screen.",
+    "status": "Modified",
+    "sourceRef": "MOM 2025-08-28 (Pre-discovery) §6 [00:08:07]; SRS Phase 1 (30-Oct-2026) US-10.2",
+    "notes": "Adds escalated messages, SLA warning, after-hours summary, quiet outside review hours. Channel is an alert setting (SMS, email)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 15
+   },
+   "expect": {
+    "capability": "Facesheet",
+    "userStory": "As a Physician, I should be able to see an overview of the patient's clinical data (patient-reported conditions, allergies, medications, open and past visits, questionnaire results, messages), so that I have the clinical context in one place."
+   },
+   "set": {
+    "userStory": "As a Physician or Staff, I should be able to see a patient's facesheet with their overview, visits, prescriptions, messages and payments, so that I have the patient's context in one place.",
+    "status": "Modified",
+    "sourceRef": "Requirements Summary §5 (Physician Brief labels); PRD §8.2; SRS Phase 1 (30-Oct-2026) US-13.3",
+    "notes": "Adds Staff; tabs per SRS. Clinical data visible to Staff to confirm"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 22
+   },
+   "expect": {
+    "capability": "Licensure eligibility",
+    "userStory": "As a Physician, I should be able to see a licensure alert before review when the patient's current location does not match one of my licensed states, so that I only treat patients I am permitted to treat."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to see a licensure alert, with approval disabled, when I hold no active licence for the patient's state, so that I only treat patients I am permitted to treat.",
+    "status": "Modified",
+    "sourceRef": "Requirements Summary §5 (Licensure verification alert); MOM 2026-10-26 (Discovery / workflow confirmation) §2 (KD 3); SRS Phase 1 (30-Oct-2026) US-11.1, US-11.6",
+    "notes": "\"State of residence\" → current physical location (DP 11); Design disables approval and offers Refer or Reject; Adds approval disabled; Refer or Reject remain available"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 24
+   },
+   "expect": {
+    "capability": "Verify patient identity",
+    "userStory": "As a Physician, I should be able to compare the patient's ID photos and headshot with their details and mark the identity verified or not matching, so that I only prescribe for the right person."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to compare the patient's ID and selfie with their name and date of birth and mark the identity verified or not matching, so that I only prescribe for the right person.",
+    "status": "Modified",
+    "sourceRef": "EMR Dev Spec §6.5; MOM 2026-10-26 (Discovery / workflow confirmation) §5 (KD 8); live design erica-khaki.vercel.app case tab \"Photos\" (Verify identity / Doesn't match); SRS Phase 1 (30-Oct-2026) US-11.4",
+    "notes": "Approve stays disabled until Verified. Doesn't match asks for new photos through clarification. SRS Open Issue 22: re-verify after 12 months, replacing 2 years"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 29
+   },
+   "expect": {
+    "capability": "Referral disposition review",
+    "userStory": "As a Physician, I should be able to review a red-flagged visit before its referral is released to the patient, so that every case keeps my clinical oversight."
+   },
+   "set": {
+    "status": "Modified",
+    "capability": "Triage-referred visits",
+    "userStory": "As a Physician, I should be able to see visits referred at triage in my Referred list with all their answers, so that I keep clinical oversight without delaying the patient's referral.",
+    "sourceRef": "Requirements Summary §2 (RED FLAG); MOM 2026-10-26 (Discovery / workflow confirmation) §4 (KD 5); CIF Library legend p3; SRS Phase 1 (30-Oct-2026) US-4.6, US-11.1",
+    "notes": "Was \"review before release to the patient\". SRS Open Issue 1: instant referral assumed"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 37
+   },
+   "expect": {
+    "capability": "Decline a visit and select/enter a reason for the patient",
+    "userStory": "As a Physician, I should be able to reject a visit and record the reason in the chart, so that the visit moves to the Rejected queue and the patient is told clearly that the visit was not approved."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to reject a visit with one or more reasons and record them in the chart, so that the visit moves to Declined, the patient is not charged and they are told in the portal that it was not approved.",
+    "status": "Modified",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §16 (KD 20); SRS Phase 1 (30-Oct-2026) US-11.9",
+    "notes": "Adds chart reason, Rejected queue, no charge. Rejection SMS wording open (O4); Design: 11 reject reasons, multi-select, \"No charge\"; Rejected queue is now the Declined tab"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 44
+   },
+   "expect": {
+    "capability": "Cover during absence",
+    "userStory": "As a Coverage Physician, I should be able to review and decide the cases routed to me while the primary Physician is away, so that patients still get a timely review."
+   },
+   "set": {
+    "userStory": "As a Covering Physician, I should be able to review and decide the cases assigned to me while the primary Physician is away, so that patients still get a timely review.",
+    "sourceRef": "Requirements Summary §7 (Coverage physician); PRD §12.1-6; ecura-physician-dashboard.html (Escalate); SRS Phase 1 (30-Oct-2026) US-11.10, US-14.9",
+    "notes": "Multi-physician routing at launch or deferred — client decision (DP 40); SRS Open Issue 20: role exists, routing deferred. Stays TBD"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 45
+   },
+   "expect": {
+    "capability": "Issue a work or school note",
+    "userStory": "As a Physician, I should be able to review a work-note request and issue a signed note to the patient's portal, so that the patient has valid documentation."
+   },
+   "set": {
+    "status": "Modified",
+    "userStory": "As a Physician, I should be able to review a work or school note request and issue a signed, locked PDF note to the patient's portal, so that the patient has valid documentation.",
+    "sourceRef": "PRD §6.7 (WORK NOTE); ecura-work-note.html; SRS Phase 1 (30-Oct-2026) US-7.3",
+    "notes": "No physician UI in any prototype; no CIF (PRD §12.2-6); Design /visit/worknote shows limits (max 5 days, no backdating, 1/month, 3 per 6 months, 6/year); SRS Open Issue 13: in Phase 1 scope, note PDF allowed"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 58
+   },
+   "expect": {
+    "capability": "e-Prescribing",
+    "userStory": "As a Physician, I should be able to send the prescription electronically to the selected pharmacy when I approve, so that the patient can collect it without delay."
+   },
+   "set": {
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-12.1, US-12.3",
+    "notes": "Charge is on approval, not after transmission. SRS Open Issue 2: moment of charge unconfirmed"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 60
+   },
+   "expect": {
+    "capability": "Resend or cancel prescription",
+    "userStory": "As a Physician, I should be able to see a failed transmission retried once automatically and then resend or cancel it, with the visit left unapproved and the patient uncharged until it succeeds, so that the patient still gets the medication."
+   },
+   "set": {
+    "capability": "Handle a failed transmission",
+    "userStory": "As a Physician, I should be able to see a failed transmission retried once automatically and then resend it, change the pharmacy or cancel the prescription, so that the patient still gets the medication or the visit closes cleanly.",
+    "status": "Modified",
+    "sourceRef": "EMR Dev Spec §6.1 (transmission failure); SRS Phase 1 (30-Oct-2026) US-12.2",
+    "notes": "Adds change pharmacy; cancelling closes the visit with no charge. Was \"left unapproved\". To confirm"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 62
+   },
+   "expect": {
+    "capability": "Cross-state pharmacy warning",
+    "userStory": "As a Physician, I should be able to see a warning when the patient's pharmacy is in a different state from the one they declared, so that I only send prescriptions where I can prescribe."
+   },
+   "set": {
+    "status": "Modified",
+    "userStory": "As a Physician, I should be able to see a flag when the patient's pharmacy is in a different state from the one they declared, so that I only send prescriptions where I can prescribe.",
+    "sourceRef": "MOM 2026-08-26 (Phase 1 scoping) §4 [00:29:52 – 00:30:48]; MOM 2026-10-26 (Discovery / workflow confirmation) §2; live design erica-khaki.vercel.app \"Pharmacy is in Connecticut; patient declared Ohio\"; SRS Phase 1 (30-Oct-2026) US-5.3, US-11.3",
+    "notes": "Phase 1 confirmed by the SRS. Was \"added later\" (Q10)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 64
+   },
+   "expect": {
+    "capability": "Structured Inbox",
+    "userStory": "As a Physician, I should be able to work patient messages in a structured inbox with unread and needs-reply indicators, so that no patient message is missed."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to work physician-review and reopened threads in a structured inbox with the visit context beside them, so that no patient concern is missed.",
+    "status": "Modified",
+    "sourceRef": "live design erica-khaki.vercel.app /physician/messages; SRS Phase 1 (30-Oct-2026) US-13.1",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Only escalated and reopened threads reach this inbox"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 65
+   },
+   "expect": {
+    "capability": "Response Templates",
+    "userStory": "As a Physician, I should be able to reply from response templates and create, edit and delete my templates, so that I answer common questions consistently."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to reply to a thread from a template or with my own text, so that I answer common questions consistently.",
+    "status": "Modified",
+    "sourceRef": "live design erica-khaki.vercel.app \"Reply from template\", \"Templates\"; SRS Phase 1 (30-Oct-2026) US-13.1",
+    "notes": "Template maintenance moves to EPIC-CFG-US-019"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 66
+   },
+   "expect": {
+    "capability": "Thread Locking",
+    "userStory": "As a Physician, I should be able to have a thread close after I respond, so that patient messaging stays within its defined scope."
+   },
+   "set": {
+    "status": "Modified",
+    "capability": "Resolve a thread",
+    "userStory": "As a Physician, I should be able to resolve a thread once it is dealt with, so that my inbox shows only open concerns while the patient can still reopen it within the messaging window.",
+    "sourceRef": "Messaging System Reference §1; MOM 2026-10-26 (Discovery / workflow confirmation) §15 (KD 19); Corrections to the Auto-Response Template Library (Dr. Perez, 27-Oct-2026) p1 #4; SRS Phase 1 (30-Oct-2026) US-13.1, US-9.4",
+    "notes": "Was thread locking. Resolving without a reply needs a reason"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 69
+   },
+   "expect": {
+    "capability": "Automatic reply rules",
+    "userStory": "As a Physician or Administrator, I should be able to set which message reasons get an automatic reply, so that routine questions resolve without my time."
+   },
+   "set": {
+    "capability": "Message routing",
+    "userStory": "As a Physician, I should be able to have common questions answered automatically and only real concerns routed to me, so that I can manage message volume as a solo physician.",
+    "status": "Modified",
+    "sourceRef": "Messaging System Reference §1; MOM 2026-10-26 (Discovery / workflow confirmation) §15 (KD 18); live design erica-khaki.vercel.app Content libraries (Auto-send / Physician review / Emergency); SRS Phase 1 (30-Oct-2026) US-9.2",
+    "notes": "Routing order: emergency, physician review, auto-send. Topic routing is held in configuration"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 71
+   },
+   "expect": {
+    "capability": "Emergency stops flagged",
+    "userStory": "As a Physician, I should be able to see every emergency stop a patient reaches in messaging recorded in the visit record and flagged on my dashboard, so that I can follow up at my next review."
+   },
+   "set": {
+    "capability": "Emergency events flagged",
+    "userStory": "As a Physician, I should be able to see every emergency event a patient reaches in intake or messaging recorded on the visit and flagged at the top of my queue, so that I can follow up at my next review.",
+    "status": "Modified",
+    "sourceRef": "Corrections to the Auto-Response Template Library (Dr. Perez, 27-Oct-2026) p1 #2; SRS Phase 1 (30-Oct-2026) US-4.8, US-9.3",
+    "notes": "\"This is a flag, not an overnight page.\" The patient's immediate 911 alert is unchanged. Whether the 988 self-harm stop is also logged is open; Adds intake emergency events"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 73
+   },
+   "expect": {
+    "capability": "Profile",
+    "userStory": "As a Physician, I should be able to view and edit my profile details, including NPI and licensed states, so that licensure checks and prescriptions use my current credentials."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to view and edit my profile details, including NPI and credentials, so that prescriptions use my current credentials.",
+    "status": "Modified",
+    "sourceRef": "PRD §9.6; EMR Dev Spec §2 (PHYSICIANS); SRS Phase 1 (30-Oct-2026) US-14.8, US-14.9",
+    "notes": "Licences move to EPIC-CFG-US-018"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 75
+   },
+   "expect": {
+    "capability": "Manage users",
+    "userStory": "As an Administrator, I should be able to add, edit, and disable Physician and Administrator users, so that access matches the practice team."
+   },
+   "set": {
+    "status": "Modified",
+    "capability": "Manage team and access",
+    "userStory": "As a Physician (Owner), I should be able to invite, edit and disable Physician and Staff users and their roles, so that access matches the practice team.",
+    "sourceRef": "Requirements Summary §6 (Administrative backend); MOM 2025-09-04 (Feature list & costing) §3 [00:03:03 – 00:03:15]; MOM 2026-08-26 (Phase 1 scoping) §17 (KD 7) [00:28:12 – 00:28:20]; SRS Phase 1 (30-Oct-2026) US-14.9",
+    "notes": "Only the owner changes roles. Was TBD (Should Have, 2025)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 76
+   },
+   "expect": {
+    "capability": "Review hours and closed days",
+    "userStory": "As a Physician, I should be able to set my review hours and mark days as closed, so that patients are told when their visit or message will be reviewed."
+   },
+   "set": {
+    "sourceRef": "New Auto-Response Templates (Dr. Perez, 27-Oct-2026) p1–3 ({review_hours}, {reopen_time}, A1, A3); Corrections to the Auto-Response Template Library (Dr. Perez, 27-Oct-2026) p1 #5; SRS Phase 1 (30-Oct-2026) US-14.6",
+    "notes": "SRS Open Issue 16: 7 days; holidays through closures. Replaces the open item on days"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 78
+   },
+   "expect": {
+    "capability": "Build a questionnaire",
+    "userStory": "As a Physician or Administrator, I should be able to build a condition's questionnaire by adding, reordering and removing questions and setting each answer's outcome, so that intake changes need no developer."
+   },
+   "set": {
+    "status": "Modified",
+    "userStory": "As a Physician, I should be able to edit a condition's questionnaire, including its questions, show-if rules, flag rules and photo requirements, so that intake changes need no developer.",
+    "sourceRef": "PRD §12.1-1, §12.2-14; MOM 2026-10-26 (Discovery / workflow confirmation) §14 (KD 17); EMR Dev Spec §8.2; live design erica-khaki.vercel.app /admin#questionnaires; SRS Phase 1 (30-Oct-2026) US-14.3",
+    "notes": "CIF-driven builder per SRS, not drag-and-drop"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 80
+   },
+   "expect": {
+    "capability": "Update and delete intake form",
+    "userStory": "As a Physician or Administrator, I should be able to update or archive any intake form, so that changes never alter questionnaires that patients have already answered."
+   },
+   "set": {
+    "capability": "Publish questionnaire versions",
+    "userStory": "As a Physician, I should be able to publish a new version of a questionnaire and see its version history, so that in-progress visits finish on the version they started.",
+    "status": "Modified",
+    "sourceRef": "Requirements Summary §6 (Administrative backend: add, edit, archive); PRD §6.4; SRS Phase 1 (30-Oct-2026) US-14.3",
+    "notes": "Delete → archive; answers keep their form version; Design versions all configuration (Save draft / Publish); Was update or archive"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 83
+   },
+   "expect": {
+    "capability": "Manage conditions",
+    "userStory": "As a Physician or Administrator, I should be able to add, edit and deactivate the conditions offered on the website, so that I control my service lines."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to add, edit and archive the conditions offered on the website, so that I control my service lines without a release.",
+    "status": "Modified",
+    "sourceRef": "live design erica-khaki.vercel.app /admin Conditions; SRS Phase 1 (30-Oct-2026) US-14.1",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. Design statuses Live / Coming soon / Archived; Deactivate becomes archive; history kept"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 84
+   },
+   "expect": {
+    "capability": "Set condition pricing",
+    "userStory": "As a Physician or Administrator, I should be able to set the price for each condition, so that patients see the right price before they start."
+   },
+   "set": {
+    "status": "Modified",
+    "userStory": "As a Physician, I should be able to set the price for each condition, so that patients see the right price before they start.",
+    "sourceRef": "Requirements Summary §1 (Pricing); EMR Dev Spec §2; SRS Phase 1 (30-Oct-2026) US-14.1",
+    "notes": "Stays per condition. Overlap with visit prices to confirm"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 95
+   },
+   "expect": {
+    "capability": "Hard stop criteria",
+    "userStory": "As a Physician or Administrator, I should be able to define which answers are a hard stop for each condition and the message the patient sees for each, so that categorical ineligibility ends the visit immediately."
+   },
+   "set": {
+    "status": "Modified",
+    "userStory": "As a Physician, I should be able to set the state, age and sex hard-stop rules for each condition and the message shown for each, so that ineligible visitors stop on the website.",
+    "sourceRef": "Requirements Summary §6 (Configuration without deployment); MOM 2026-10-26 (Discovery / workflow confirmation) §14 (KD 17); CIF Library Legend p3 (HARD STOP) and per-condition warning text; SRS Phase 1 (30-Oct-2026) US-2.1 to US-2.4, US-14.3",
+    "notes": "SRS Open Issue 15: new hard-stop types need a release"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 96
+   },
+   "expect": {
+    "capability": "Red flag criteria",
+    "userStory": "As a Physician or Administrator, I should be able to define red-flag criteria for each condition, with the pre-written internal note for each red-flag answer, so that clinical logic evolves with real cases."
+   },
+   "set": {
+    "status": "Modified",
+    "userStory": "As a Physician, I should be able to define red-flag rules for each condition, with the physician note and linked rejection message, without a release, so that clinical logic evolves with real cases.",
+    "sourceRef": "Requirements Summary §5, §6; MOM 2026-10-26 (Discovery / workflow confirmation) §14 (KD 17); SRS Phase 1 (30-Oct-2026) US-14.3",
+    "notes": "Closes the deployment conflict for flags"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 90
+   },
+   "expect": {
+    "capability": "Refund on decline or referral",
+    "userStory": "As a Physician or Administrator, I should be able to issue a full or partial refund for a charged visit, so that a dissatisfied patient can get their money back."
+   },
+   "set": {
+    "status": "Modified",
+    "capability": "Issue a refund",
+    "userStory": "As a Physician, I should be able to issue a full or partial refund with a reason, so that a charge made in error or for a prescription the pharmacy cannot fill is returned.",
+    "sourceRef": "Requirements Summary §5 (\"Refund capability … for denied or referred cases\") vs §6 Payment; MOM 2026-08-26 (Phase 1 scoping) §20 (KD 9) [00:43:04 – 00:43:36], §13 [00:21:08 – 00:21:48]; SRS Phase 1 (30-Oct-2026) US-12.5",
+    "notes": "Was dissatisfied patients. Staff refund permission to confirm"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 92
+   },
+   "expect": {
+    "capability": "Price configuration",
+    "userStory": "As an Administrator, I should be able to set the price for each visit type, so that acute and refill prices change without a release."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to set the price for each visit type, so that visit prices change without a release.",
+    "status": "Modified",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-14.10, §1.3",
+    "notes": "$39.99 for acute, bridge refill and work or school note; replaces $49.99 refill"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 93
+   },
+   "expect": {
+    "capability": "Enter card for a patient",
+    "userStory": "As Clinic staff or a Physician, I should be able to enter a patient's card details in the Provider Portal when the patient calls the clinic, so that the patient can complete the visit."
+   },
+   "set": {
+    "userStory": "As Staff or a Physician, I should be able to enter a patient's card in secure fields in the Provider Portal when the patient calls the clinic, so that the patient can complete the visit.",
+    "status": "Modified",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §11 (KD 14); SRS Phase 1 (30-Oct-2026) US-5.4, US-13.3",
+    "notes": "Staff is a separate role (closes DP 12, DP 35); entry is logged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 110
+   },
+   "expect": {
+    "capability": "Second-factor sign-in",
+    "userStory": "As a Physician, I should be able to confirm my sign-in with a second factor, so that a stolen password alone cannot open patient records."
+   },
+   "set": {
+    "userStory": "As a Physician or Staff, I should be able to confirm my sign-in with a second factor, so that a stolen password alone cannot open patient records.",
+    "status": "Modified",
+    "sourceRef": "PRD §11.2 (Security); SRS Phase 1 (30-Oct-2026) US-3.6",
+    "notes": "Mandatory for all provider users"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 107
+   },
+   "expect": {
+    "capability": "Sign out after inactivity",
+    "userStory": "As a Physician, I should be able to be signed out automatically after a period of inactivity, so that an unattended session cannot expose patient records."
+   },
+   "set": {
+    "userStory": "As a Physician or Staff, I should be able to be signed out automatically after a period of inactivity, so that an unattended session cannot expose patient records.",
+    "status": "Modified",
+    "sourceRef": "EMR Dev Spec (Session timeouts: physician 4 hours of inactivity); SRS Phase 1 (30-Oct-2026) US-3.6",
+    "notes": "Split by role from EPIC-AUTH-US-010; 30 minutes idle; replaces 4 hours"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 115
+   },
+   "expect": {
+    "capability": "Review non-approved answers",
+    "userStory": "As a Physician, I should be able to review the answers of patients who were not approved and see when a returning patient changes an earlier answer, so that I can tune my questionnaires and spot repeat attempts."
+   },
+   "set": {
+    "status": "Modified",
+    "userStory": "As a Physician, I should be able to review the answers of patients referred at triage and see repeat attempts with changed answers, so that I can tune my questionnaires and spot repeat attempts.",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §4 (KD 26); ecura-physician-dashboard.html (Triage Log); MOM 2026-08-26 (Phase 1 scoping) §14 (KD 6) [00:25:56 – 00:26:28]; SRS Phase 1 (30-Oct-2026) US-4.2, US-11.3, US-15.1",
+    "notes": "Confirmed in Phase 1 by the SRS"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 113
+   },
+   "expect": {
+    "capability": "Visit and revenue reports",
+    "userStory": "As an Administrator, I should be able to view visit volume by condition, visit type, and date range, and revenue by date range, so that I can track how the practice is performing."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to view visit volume, revenue and screening statistics by condition, visit type and date range, so that I can track the practice and tune my questionnaires.",
+    "status": "Modified",
+    "sourceRef": "Requirements Summary §6 (Administrative backend); SRS Phase 1 (30-Oct-2026) US-15.1",
+    "notes": "DP 38; Adds screening statistics; hard-stop counts stay anonymous"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 114
+   },
+   "expect": {
+    "capability": "QA case review",
+    "userStory": "As a Physician, I should be able to review a sample of completed cases and auto-routed message threads in a QA interface, so that I can check quality over time."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to review a sample of decided cases in a QA interface and record the result, so that I can check quality over time.",
+    "status": "Modified",
+    "sourceRef": "Requirements Summary §6; Messaging System Reference §5 (Physician audit); SRS Phase 1 (30-Oct-2026) US-15.2",
+    "notes": "Split: auto-sent message QA moves to EPIC-RPT-US-005"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 124
+   },
+   "expect": {
+    "capability": "Protect audit log",
+    "userStory": "As a System, I should keep audit entries append-only and permanently, block every user (Administrators included) from editing or deleting them, and limit audit log access to permitted roles, so that the audit trail can be trusted."
+   },
+   "set": {
+    "userStory": "As a System, I should keep audit entries append-only for at least 6 years, block every user from editing or deleting them, and limit audit log access to permitted roles, so that the audit trail can be trusted.",
+    "status": "Modified",
+    "sourceRef": "PRD Audit requirement; Requirements Summary §6; SRS Phase 1 (30-Oct-2026) US-15.3",
+    "notes": "Was \"permanently\"; minimum 6 years"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 6
+   },
+   "expect": {
+    "capability": "Know the cost upfront",
+    "userStory": "As a Visitor, I should be able to see the visit fee, that it does not include the medication, and that I pay only if approved, so that the cost holds no surprises."
+   },
+   "set": {
+    "sourceRef": "Requirements Summary §1 (Pricing); MOM 2026-08-26 (Phase 1 scoping) §15 (KD 11) [00:26:36 – 00:27:00]; live design erica-khaki.vercel.app / and /conditions/uti; live design 2026-10-30; SRS Phase 1 (30-Oct-2026) US-1.1, §1.3",
+    "notes": "$39.99 for every visit type; replaces $49.99 refill"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 7
+   },
+   "expect": {
+    "capability": "Be screened before I start",
+    "userStory": "As a Visitor, I should be able to have my current state, age, and sex (for sex-specific conditions) checked on the website before I create an account, so that I am not led through a visit I cannot complete and none of my data is stored if I am stopped."
+   },
+   "set": {
+    "capability": "Complete the eligibility check",
+    "userStory": "As a Visitor, I should be able to complete a short eligibility check with my contact details, current state, age and sex (for sex-specific conditions) before I create an account, so that I know whether I can be treated online and nothing is stored if I am stopped.",
+    "status": "Modified",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §2–3 (KD 2–4); MOM 2026-10-29 (Integrations and design flow review) §4; SRS Phase 1 (30-Oct-2026) US-2.1",
+    "notes": "Adds contact details held in the browser session only; split into EPIC-ELIG-US-002, -004 and -005"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 8
+   },
+   "expect": {
+    "capability": "select my current state",
+    "userStory": "As a Visitor, I should be able to select the state I am in right now, so that I am only offered care that is legal where I am."
+   },
+   "set": {
+    "capability": "Current-state hard stop",
+    "userStory": "As a Visitor, I should be able to be stopped when I am physically in a restricted, blocked or unlicensed state, so that I am only offered care that is legal where I am.",
+    "status": "Modified",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-2.2",
+    "notes": "Check order: restricted list, condition block, active licence"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 9
+   },
+   "expect": {
+    "capability": "Confirm state on return",
+    "userStory": "As a returning Patient, I should be able to confirm my current state each time I start a visit, without repeating my sex or age, so that I only re-answer what can change."
+   },
+   "set": {
+    "sourceRef": "MOM 2026-10-29 (Integrations and design flow review) §10 [00:30:00]; SRS Phase 1 (30-Oct-2026) US-2.7",
+    "notes": "Closes the age question: age and sex come from the profile; only state is asked. To confirm"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 11
+   },
+   "expect": {
+    "capability": "Read privacy and terms",
+    "userStory": "As a Visitor, I should be able to read the privacy policy, terms and conditions, and HIPAA notice on the website, so that I understand how my information is used before I start."
+   },
+   "set": {
+    "capability": "Open footer and legal pages",
+    "userStory": "As a Visitor, I should be able to open the Privacy, Terms, HIPAA Notice, Physician Credentials and Contact pages from the footer, so that I understand how my information is used before I start.",
+    "status": "Modified",
+    "sourceRef": "Requirements from Dr Erica (Sheet) #2; live design footer; SRS Phase 1 (30-Oct-2026) US-1.9",
+    "notes": "Content to come from the client; Design footer links are placeholders; Adds Physician Credentials and Contact; footer shared with the portals"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 21
+   },
+   "expect": {
+    "capability": "Update my contact details",
+    "userStory": "As a Patient, I should be able to update my address, phone and email, so that my records stay current."
+   },
+   "set": {
+    "capability": "Manage my profile",
+    "userStory": "As a Patient, I should be able to update my address, mobile and email, and change my legal name or date of birth with ID re-verification, so that my records stay current.",
+    "status": "Modified",
+    "sourceRef": "live design erica-khaki.vercel.app /portal/account; SRS Phase 1 (30-Oct-2026) US-8.9",
+    "notes": "Adds name and DOB changes; email change verified by code"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 22
+   },
+   "expect": {
+    "capability": "Required two-factor login",
+    "userStory": "As a Patient, I should be able to sign in only with two-factor authentication, which is always on for my account, so that my account is protected."
+   },
+   "set": {
+    "capability": "Optional two-factor login",
+    "userStory": "As a Patient, I should be able to turn on two-factor sign-in by SMS code, so that my health records are better protected.",
+    "status": "Modified",
+    "sourceRef": "Requirements Summary §4 (Account & access); MOM 2026-10-29 (Integrations and design flow review) §10 [00:30:00]; Tushar Bhadane confirmation 2026-10-30; SRS Phase 1 (30-Oct-2026) US-3.5, §NFR Access control",
+    "notes": "Back to optional per SRS. Reverses the 30-Oct \"required, always on\" decision. To confirm"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 25
+   },
+   "expect": {
+    "capability": "Activate my account",
+    "userStory": "As a Visitor, I should be able to activate my patient account from an email invite with a code and a new password after I pass the eligibility check, so that I can complete my visit in the Patient Portal."
+   },
+   "set": {
+    "userStory": "As a new Patient, I should be able to enter the code emailed to me and set a password, so that I can access my portal and go straight to my questionnaire.",
+    "status": "Modified",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §12 (KD 15); live design erica-khaki.vercel.app /sign-in \"Activate your account\"; MOM 2026-10-29 (Integrations and design flow review) §5 [00:10:00]; SRS Phase 1 (30-Oct-2026) US-3.2",
+    "notes": "Account creation is now EPIC-AUTH-US-015"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 27
+   },
+   "expect": {
+    "capability": "Verify my identity",
+    "userStory": "As a Patient, I should be able to upload photos of my government-issued ID and a headshot, so that the Physician can verify who I am before prescribing."
+   },
+   "set": {
+    "status": "Modified",
+    "userStory": "As a Patient, I should be able to upload the front and back of my government ID and a selfie, so that the Physician can verify who I am before prescribing.",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §5 (KD 8); EMR Dev Spec §6.5; Overview row 4 client comment; live design erica-khaki.vercel.app /portal/visit?step=identity; SRS Phase 1 (30-Oct-2026) US-5.2",
+    "notes": "Both mandatory on the first visit, after screening passes. SRS Open Issue 22: re-verify after 12 months"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 29
+   },
+   "expect": {
+    "capability": "Search another area",
+    "userStory": "As a Patient, I should be able to search for pharmacies in a different area, so that I can use a pharmacy away from my current location."
+   },
+   "set": {
+    "capability": "Search for a pharmacy",
+    "userStory": "As a Patient, I should be able to search for a pharmacy by name, ZIP or address, so that I can use the pharmacy I want.",
+    "status": "Modified",
+    "sourceRef": "MOM 2026-10-29 (Integrations and design flow review) §12 [01:00:00 – 01:05:00]; SRS Phase 1 (30-Oct-2026) US-5.3",
+    "notes": "Name and address search restored. To confirm"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 30
+   },
+   "expect": {
+    "capability": "List of nearby pharmacies",
+    "userStory": "As a Patient, I should be able to see an unfiltered list of pharmacies near my current location by default, so that I can choose a convenient one."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to see a list and map of pharmacies near my home address, so that I can choose a convenient one.",
+    "status": "Modified",
+    "sourceRef": "live design erica-khaki.vercel.app \"Where should we send your prescription?\"; MOM 2026-10-29 (Integrations and design flow review) §12 [01:05:00]; SRS Phase 1 (30-Oct-2026) US-5.3",
+    "notes": "Was near current device location (29-Oct). To confirm"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 32
+   },
+   "expect": {
+    "capability": "Change my selected pharmacy",
+    "userStory": "As a Patient, I should be able to change my pharmacy until the Physician approves my visit, so that my prescription goes to the right place."
+   },
+   "set": {
+    "sourceRef": "2026-10-29 Discovery Call transcript [00:15:00]; live design 2026-10-30; SRS Phase 1 (30-Oct-2026) US-5.6",
+    "notes": "Self-service until approval confirmed; after that the \"Change pharmacy\" message topic applies"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 41
+   },
+   "expect": {
+    "capability": "Request a bridging refill",
+    "userStory": "As a Patient, I should be able to request a bridging refill visit for my hypertension, hyperlipidemia or hypothyroidism medication, so that I can bridge my existing prescription until I see my own doctor."
+   },
+   "set": {
+    "capability": "Select my refill medication",
+    "userStory": "As a Patient, I should be able to confirm my diagnosis and pick my current medication, dose and frequency from lists during a bridge refill visit for hypertension, hyperlipidemia or hypothyroidism, so that I do not have to type them.",
+    "status": "Modified",
+    "sourceRef": "Requirements Summary §1; MOM 2026-10-26 (Discovery / workflow confirmation) §6 (KD 9); ecura-htn-questionnaire.html, ecura-hld-questionnaire.html, ecura-thyroid-questionnaire.html; EMR Dev Spec §4; MOM 2026-10-29 (Integrations and design flow review) §9; SRS Phase 1 (30-Oct-2026) US-6.2",
+    "notes": "$39.99. Clonidine, PCSK9 inhibitors and methimazole/PTU excluded. SRS Open Issue 8: silent red flag assumed"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 42
+   },
+   "expect": {
+    "capability": "Upload proof of current use",
+    "userStory": "As a Patient, I should be able to upload photos of my prescription bottle or label, so that the Physician can confirm I already take the medication."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to upload three guided photos of my prescription label, so that the Physician can confirm I already take the medication.",
+    "status": "Modified",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §6 (KD 9); 2026-10-29 Discovery Call transcript [00:45:00]; SRS Phase 1 (30-Oct-2026) US-6.4",
+    "notes": "Slots: patient name, dose and directions, last refill date. SRS Open Issue 7: same labels for HLD and thyroid"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 43
+   },
+   "expect": {
+    "capability": "Provide recent lab results",
+    "userStory": "As a Patient, I should be able to upload or enter my recent lab results with their dates during a refill visit, so that the Physician can check they are current."
+   },
+   "set": {
+    "capability": "Enter readings and labs",
+    "userStory": "As a Patient, I should be able to give my recent readings and lab results during a refill visit, so that the Physician can judge whether a bridge is safe.",
+    "status": "Modified",
+    "sourceRef": "PRD §6.7 (REFILL); EMR Dev Spec §4.5, §6.4; SRS Phase 1 (30-Oct-2026) US-6.5",
+    "notes": "Adds BP readings. BMP unlocks 90 days. SRS Open Issue 6: 30 days without a lab; HTN rule only"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 44
+   },
+   "expect": {
+    "capability": "Refill limit per year",
+    "userStory": "As a Patient, I should be able to see how many of my two bridge refills a year remain and be directed to my own doctor when the limit is reached, so that I understand the bridging limit."
+   },
+   "set": {
+    "capability": "Refill limit",
+    "userStory": "As a Patient, I should be able to see when I have reached two approved bridge refills for a condition in 12 months and be directed to my own doctor, so that I understand the bridging limit and am not charged.",
+    "status": "Modified",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §7; ecura-htn-questionnaire.html, ecura-hld-questionnaire.html, ecura-thyroid-questionnaire.html (refill policy); MOM 2026-10-29 (Integrations and design flow review) §9 [00:25:00]; SRS Phase 1 (30-Oct-2026) US-6.1",
+    "notes": "Per condition; only approved refills count; no visit created. SRS Open Issue 5: rolling 12 months"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 47
+   },
+   "expect": {
+    "capability": "Upload condition photos",
+    "userStory": "As a Patient, I should be able to upload photos of my condition when the questionnaire asks for them, so that the Physician can assess it visually."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to upload photos of my condition after my questionnaire passes screening, so that the Physician can assess it visually.",
+    "status": "Modified",
+    "sourceRef": "MOM 2026-08-22 (Pre-discovery) §5 [00:04:40 – 00:04:52]; PRD §6.6; ecura-acne-questionnaire.html, ecura-melasma-questionnaire.html; SRS Phase 1 (30-Oct-2026) US-5.1",
+    "notes": "Closes PRD §12.2-13: about 20 conditions, set per condition"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 48
+   },
+   "expect": {
+    "capability": "Request a work or school note",
+    "userStory": "As a Patient, I should be able to request a work or school note through a separate visit without proof of illness, after verifying my identity and age, so that I can document an absence when I received no treatment from Ecura."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to request a work or school note for an absence caused by illness, through a separate $39.99 visit, so that I can document the absence.",
+    "status": "Modified",
+    "sourceRef": "PRD §6.7 (WORK NOTE); ecura-work-note.html; MOM 2026-10-29 (Integrations and design flow review) §11 [00:35:00 – 00:40:00]; SRS Phase 1 (30-Oct-2026) US-7.2",
+    "notes": "Illness, 2 or more symptoms, dates and format required; replaces \"without proof of illness\". SRS Open Issue 13: in scope. To confirm"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 50
+   },
+   "expect": {
+    "capability": "Two conditions in one visit",
+    "userStory": "As a Patient, I should be able to include up to two conditions in one visit, so that I can get related care together at a reduced price."
+   },
+   "set": {
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §8; SRS Phase 1 (30-Oct-2026) Open Issue 19",
+    "notes": "Feasibility and price pending (A4, O7, O8). Requirements Summary §1: no discounted pricing. DP 26, DP 48; SRS Open Issue 19: not in the SRS; Thinkitive to propose. Stays TBD"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 51
+   },
+   "expect": {
+    "capability": "Referral at submit",
+    "userStory": "As a Patient, I should be able to see an in-person referral with primary care and at least two urgent cares near my current location when I submit a visit that my answers flag red, without being asked for ID or payment, so that I know where to go and am not charged."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to see a general in-person referral with urgent care near me and my primary care physician when I submit a questionnaire my answers flag red, without being asked for ID, pharmacy or payment, so that I know where to go and am not charged.",
+    "status": "Modified",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §4 (KD 5); MOM 2026-08-26 (Phase 1 scoping) §5 [00:24:44 – 00:25:08]; Requirements Summary §2 (RED FLAG); live design erica-khaki.vercel.app \"In-person care recommended\"; MOM 2026-10-29 (Integrations and design flow review) §12 [00:40:00]; SRS Phase 1 (30-Oct-2026) US-4.6, US-4.7",
+    "notes": "Trigger is Submit questionnaire. \"At least two urgent cares\" dropped. To confirm"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 84
+   },
+   "expect": {
+    "capability": "View my referral",
+    "userStory": "As a Patient, I should be able to view a referral page for a visit that was not approved or was referred, showing primary care and at least two urgent cares near my current location, so that I know where to get in-person care."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to view a referral page for a visit that was not approved or was referred, with the next step, the Physician's note and $0 charged, so that I know where to get in-person care.",
+    "status": "Modified",
+    "sourceRef": "Requirements Summary §2, §4 (Referral page); MOM 2026-10-26 (Discovery / workflow confirmation) §4; MOM 2026-10-29 (Integrations and design flow review) §12 [00:40:00]; SRS Phase 1 (30-Oct-2026) US-8.5",
+    "notes": "Details visible only after sign-in"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 54
+   },
+   "expect": {
+    "capability": "Choose my medication",
+    "userStory": "As a Patient, I should be able to choose my medication from my condition's curated list, following that condition's selection rule (one option, a combination, or at most one from each of two categories) and including a liquid form where offered, so that I get the treatment I prefer."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to choose exactly one medication option, including its form, from my condition's curated list, so that I get the treatment I prefer.",
+    "status": "Modified",
+    "sourceRef": "MOM 2026-08-26 (Phase 1 scoping) §7 [00:11:08 – 00:11:24]; CIF Library Angular cheilitis pp. 7–8 (\"one treatment or a combination\"), Facial Acne p94 (\"maximum of 2 treatments from different categories\"); live design erica-khaki.vercel.app health question \"Treatment preference\"; SRS Phase 1 (30-Oct-2026) US-4.4",
+    "notes": "Replaces per-condition selection rules. Conflicts with the CIF combination rule. To confirm"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 59
+   },
+   "expect": {
+    "capability": "Add symptom relief",
+    "userStory": "As a Patient, I should be able to add one optional symptom-relief add-on to my treatment, so that I can manage symptoms while the main medication works."
+   },
+   "set": {
+    "status": "Modified",
+    "userStory": "As a Patient, I should be able to add optional additional therapy where configured during treatment selection, so that I can manage symptoms while the main medication works.",
+    "sourceRef": "Overview row 7; MOM 2026-08-26 (Phase 1 scoping) §7 [00:11:24 – 00:11:40]; Requirements Summary §7 (Bundles); SRS Phase 1 (30-Oct-2026) US-4.4",
+    "notes": "SRS Open Issue 14: optional extras in the treatment step. Replaces post-approval only"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 61
+   },
+   "expect": {
+    "capability": "Review and consent to telemedicine treatment",
+    "userStory": "As a Patient, I should be able to read each consent form from a link and accept the visit confirmations and telemedicine consents before I save my card, so that I understand the terms of asynchronous care."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to read and accept the required consents before I submit my questionnaire, so that I understand the terms of asynchronous care.",
+    "status": "Modified",
+    "sourceRef": "live design erica-khaki.vercel.app \"Review & confirm\"; CIF Library Common elements (Confirmation); MOM 2026-10-29 (Integrations and design flow review) §8 [00:20:00]; SRS Phase 1 (30-Oct-2026) US-4.5",
+    "notes": "Moved from before card to before Submit questionnaire (28-Oct email per SRS)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 62
+   },
+   "expect": {
+    "capability": "Review and submit",
+    "userStory": "As a Patient, I should be able to review all my answers, edit them and confirm they are accurate before I submit, so that the Physician decides on correct information."
+   },
+   "set": {
+    "capability": "Review and submit my visit",
+    "userStory": "As a Patient, I should be able to review my condition, treatment preference, pharmacy, card and price and submit my visit, so that it reaches the Physician.",
+    "status": "Modified",
+    "sourceRef": "live design erica-khaki.vercel.app \"Review and submit\"; SRS Phase 1 (30-Oct-2026) US-5.5, US-4.6",
+    "notes": "Was edit answers; answers lock at Submit questionnaire"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 64
+   },
+   "expect": {
+    "capability": "Raise an issue in a defined way",
+    "userStory": "As a Patient, I should be able to raise an issue about a specific visit, including while it is under review, only by choosing a topic and sub-option, with an optional short detail, so that routine questions resolve automatically, urgent ones route to emergency care, and only genuine clinical issues reach the Physician."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to send a message about a visit within its messaging window by choosing a topic and reason, with an optional short detail, so that I get the right help quickly.",
+    "status": "Modified",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §15 (KD 18); Messaging System Reference §1; MOM 2026-10-29 (Integrations and design flow review) §7 [00:15:00, 00:30:00]; SRS Phase 1 (30-Oct-2026) US-9.1",
+    "notes": "Removes messaging while under review; opens on approval. To confirm"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 66
+   },
+   "expect": {
+    "capability": "Reopen or follow up on a closed thread",
+    "userStory": "As a Patient, I should be able to reopen an unresolved concern or start a new visit from a closed thread, so that I can still get help in a structured way."
+   },
+   "set": {
+    "status": "Modified",
+    "capability": "Resolve or reopen a thread",
+    "userStory": "As a Patient, I should be able to read replies, mark a thread resolved and reopen a concern that was not solved within the messaging window, so that I can still get help in a structured way.",
+    "sourceRef": "Requirements Summary §4 (No open chat box); Messaging System Reference §1; Corrections to the Auto-Response Template Library (Dr. Perez, 27-Oct-2026) p1 #4; MOM 2026-10-29 (Integrations and design flow review) §7; SRS Phase 1 (30-Oct-2026) US-9.4",
+    "notes": "Replaces the permanent lock"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 69
+   },
+   "expect": {
+    "capability": "See messaging window closed",
+    "userStory": "As a Patient, I should be able to see that new messages are closed one week after my visit, with advice to see someone in person if I still need help, so that I know where to go for further care."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to see that messaging for a visit has closed 7 days after approval, with advice to start a new visit or see someone in person, so that I know where to go for further care.",
+    "status": "Modified",
+    "sourceRef": "MOM 2026-10-29 (Integrations and design flow review) §7 [00:15:00 – 00:20:00]; SRS Phase 1 (30-Oct-2026) US-9.1",
+    "notes": "SRS Open Issue 10: 7 days from approval"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 71
+   },
+   "expect": {
+    "capability": "Pay via credit/debit card",
+    "userStory": "As a Patient, I should be able to save my credit or debit card during the visit without being charged, so that I am charged only if the Physician approves my visit."
+   },
+   "set": {
+    "sourceRef": "Requirements Summary constraints, §6 (Payment); MOM 2026-10-29 (Integrations and design flow review) §14 [01:05:00]; SRS Phase 1 (30-Oct-2026) US-5.4, US-12.3",
+    "notes": "Charged on approval, no hold. SRS Open Issue 3: hold or send on failed charge"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 75
+   },
+   "expect": {
+    "capability": "Know my card was declined",
+    "userStory": "As a Patient, I should be able to see that my card was declined when my visit is approved, so that I know my prescription has not been sent."
+   },
+   "set": {
+    "status": "Modified",
+    "capability": "Update a failed card",
+    "userStory": "As a Patient, I should be able to be told when my payment fails and update my card to complete my visit, so that my care is not blocked by a card problem.",
+    "sourceRef": "MOM 2026-10-29 (Integrations and design flow review) §14 [01:05:00]; SRS Phase 1 (30-Oct-2026) US-12.4, US-8.8",
+    "notes": "SRS Open Issue 3: one retry, then ask the patient to update the card"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 88
+   },
+   "expect": {
+    "capability": "Cancel a waiting visit",
+    "userStory": "As a Patient, I should be able to cancel my visit before the Physician decides, so that I am not charged for care I no longer need."
+   },
+   "set": {
+    "status": "Modified",
+    "sourceRef": "New Auto-Response Templates (Dr. Perez, 27-Oct-2026) D2 p9 (\"Cancel my visit\"); SRS Phase 1 (30-Oct-2026) US-5.7",
+    "notes": "SRS Open Issue 12: allowed before decision; template D2; $0"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Third party Integrations",
+   "match": {
+    "row": 4
+   },
+   "expect": {
+    "capability": "E-prescriptions",
+    "userStory": "As a Physician, I should be able to send prescriptions through a Surescripts-certified e-prescribing partner, so that pharmacies receive them electronically."
+   },
+   "set": {
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-12.1",
+    "notes": "SRS Open Issue 4: vendor-neutral integration; DrFirst Rcopia or DoseSpot"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Third party Integrations",
+   "match": {
+    "row": 7
+   },
+   "expect": {
+    "capability": "Location service",
+    "userStory": "As a Patient, I should be able to see nearby pharmacies and urgent-care centres based on my location, so that I can choose where to go."
+   },
+   "set": {
+    "status": "Modified",
+    "capability": "Maps and pharmacy directory",
+    "userStory": "As a Patient, I should be able to see pharmacies from the e-prescribing network on a map and urgent-care centres by location or ZIP, so that I can choose where to go.",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §2, §4; SRS Phase 1 (30-Oct-2026) US-5.3, US-4.7",
+    "notes": "Phase 1 scope confirmed; vendor open"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 61
+   },
+   "expect": {
+    "capability": "Per-condition pharmacy notes",
+    "userStory": "As a Physician or Administrator, I should be able to maintain the pharmacy note for each condition, with the state telemedicine statute and universal footer added automatically, so that every prescription carries compliant pharmacy text."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to maintain the pharmacy note for each condition, with the state telemedicine statute and universal footer added automatically, so that every prescription carries compliant pharmacy text.",
+    "sourceRef": "Requirements Summary §5 (e-Prescribing), §6 (Configuration); SRS Phase 1 (30-Oct-2026) §1.4",
+    "notes": "210 characters; never drug, dose or quantity; no prior authorization. Content not supplied (PRD §12.2-8). DP 37; Role per SRS §1.4: no Administrator role",
+    "status": "Modified"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 74
+   },
+   "expect": {
+    "capability": "Practice",
+    "userStory": "As an Administrator, I should be able to view and edit the practice profile, so that practice details on prescriptions and documents stay current."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to view and edit the practice profile, so that practice details on prescriptions and documents stay current.",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) §1.4",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. Was \"provider Admin\"; Role per SRS §1.4: no Administrator role",
+    "status": "Modified"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 79
+   },
+   "expect": {
+    "capability": "Preview form",
+    "userStory": "As a Physician or Administrator, I should be able to preview a questionnaire as patients will see it, so that I can check it before publishing."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to preview a questionnaire as patients will see it, so that I can check it before publishing.",
+    "sourceRef": "live design erica-khaki.vercel.app \"Patient preview\"; SRS Phase 1 (30-Oct-2026) §1.4",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Role per SRS §1.4: no Administrator role",
+    "status": "Modified"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 85
+   },
+   "expect": {
+    "capability": "Map condition to form",
+    "userStory": "As a Physician or Administrator, I should be able to map each condition to its questionnaire and medication list, so that the correct workflow runs for each condition."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to map each condition to its questionnaire and medication list, so that the correct workflow runs for each condition.",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) §1.4",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Role per SRS §1.4: no Administrator role",
+    "status": "Modified"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 86
+   },
+   "expect": {
+    "capability": "Manage patient-facing content",
+    "userStory": "As a Physician or Administrator, I should be able to edit a condition's patient-facing description and medication list, so that patients know what to expect before they start."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to edit a condition's patient-facing description and medication list, so that patients know what to expect before they start.",
+    "sourceRef": "live design erica-khaki.vercel.app Edit condition dialog; SRS Phase 1 (30-Oct-2026) §1.4",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. Design routes clinical wording changes to Dr. Perez; Role per SRS §1.4: no Administrator role",
+    "status": "Modified"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 87
+   },
+   "expect": {
+    "capability": "Manage categories",
+    "userStory": "As an Administrator, I should be able to add, rename, and re-categorize condition categories and subcategories without a release, so that website navigation stays current."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to add, rename, and re-categorize condition categories and subcategories without a release, so that website navigation stays current.",
+    "sourceRef": "Requirements Summary §3 (Conditions navigation); SRS Phase 1 (30-Oct-2026) §1.4",
+    "notes": "Role per SRS §1.4: no Administrator role",
+    "status": "Modified"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 89
+   },
+   "expect": {
+    "capability": "Visit payment status",
+    "userStory": "As a Physician or Administrator, I should be able to see the payment status of each visit, so that I know which visits have been charged."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to see the payment status of each visit, so that I know which visits have been charged.",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) §1.4",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Role per SRS §1.4: no Administrator role",
+    "status": "Modified"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 91
+   },
+   "expect": {
+    "capability": "Transaction history",
+    "userStory": "As an Administrator, I should be able to view all transactions and refunds, so that I can reconcile revenue."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to view all transactions and refunds, so that I can reconcile revenue.",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) §1.4",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Role per SRS §1.4: no Administrator role",
+    "status": "Modified"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 97
+   },
+   "expect": {
+    "capability": "Yellow flag criteria",
+    "userStory": "As a Physician or Administrator, I should be able to define the yellow-flag answers for each condition and the clinician note shown with each, so that judgement calls reach me without stopping the visit."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to define the yellow-flag answers for each condition and the clinician note shown with each, so that judgement calls reach me without stopping the visit.",
+    "sourceRef": "CIF Library Legend p3 (YELLOW FLAG); SRS Phase 1 (30-Oct-2026) §1.4",
+    "notes": "Adds the clinician note shown in EPIC-CASE-US-006 (CIF Legend p3); Role per SRS §1.4: no Administrator role",
+    "status": "Modified"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 98
+   },
+   "expect": {
+    "capability": "Medication exclusion mapping",
+    "userStory": "As a Physician or Administrator, I should be able to maintain which allergies, pregnancy/lactation status and intake answers rule out each medication, so that unsafe options gray out for the patient with a reason."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to maintain which allergies, pregnancy/lactation status and intake answers rule out each medication, so that unsafe options gray out for the patient with a reason.",
+    "sourceRef": "Requirements Summary §2 (Medication availability); CIF Library Flight Anxiety pp. 116–117, Vaginal Dryness p338; SRS Phase 1 (30-Oct-2026) §1.4",
+    "notes": "Adds pregnancy/lactation mapping and answer-driven exclusions (CIF). Pregnancy relaxed for some conditions — awaiting client sheet (A7); Breastfeeding: grayed out vs red flag vs Physician edit (Q5). No mapping screen in the design; Role per SRS §1.4: no Administrator role",
+    "status": "Modified"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 99
+   },
+   "expect": {
+    "capability": "Per-condition state blocks",
+    "userStory": "As an Administrator, I should be able to block additional states for an individual condition, so that condition-specific state rules are enforced."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to block additional states for an individual condition, so that condition-specific state rules are enforced.",
+    "sourceRef": "live design erica-khaki.vercel.app /admin Eligibility; SRS Phase 1 (30-Oct-2026) §1.4",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Role per SRS §1.4: no Administrator role",
+    "status": "Modified"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 100
+   },
+   "expect": {
+    "capability": "Maintain state lists",
+    "userStory": "As an Administrator, I should be able to maintain the async-restricted state list and the launch-state list as separate configurations, so that hard stops and marketing reach are managed independently."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to maintain the async-restricted state list and the launch-state list as separate configurations, so that hard stops and marketing reach are managed independently.",
+    "sourceRef": "Requirements Summary §7 (Launch state list); MOM 2026-10-26 (Discovery / workflow confirmation) §13 (A7); SRS Phase 1 (30-Oct-2026) §1.4",
+    "notes": "Updated state list pending from the client. DP 27; Design launch list (CA, CT, FL, IA, IL, ME, MI, NC, PA, WI) differs from the PRD list (K8); Role per SRS §1.4: no Administrator role",
+    "status": "Modified"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 101
+   },
+   "expect": {
+    "capability": "Maintain rejection library",
+    "userStory": "As a Physician or Administrator, I should be able to maintain the Rejection Response Library messages by condition and reason, so that pre-filled rejection text stays accurate."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to maintain the Rejection Response Library messages by condition and reason, so that pre-filled rejection text stays accurate.",
+    "sourceRef": "Requirements Summary §5 (Flag rendering); PRD §9.5; SRS Phase 1 (30-Oct-2026) §1.4",
+    "notes": "Design: wording read-only; changes proposed to Dr. Perez and published as a version; Role per SRS §1.4: no Administrator role",
+    "status": "Modified"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 102
+   },
+   "expect": {
+    "capability": "Non-controlled medications only",
+    "userStory": "As an Administrator, I should be able to add only non-controlled medications to a condition's medication list, so that no controlled substance is ever offered or prescribed."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to add only non-controlled medications to a condition's medication list, so that no controlled substance is ever offered or prescribed.",
+    "sourceRef": "EMR Dev Spec §7.4 (Ryan Haight Act: non-controlled substances only); Requirements Summary; SRS Phase 1 (30-Oct-2026) §1.4",
+    "notes": "Pharmacy Toolkit lists lorazepam for Flight Anxiety and the Rejection Library mentions benzodiazepines — conflict C8; Role per SRS §1.4: no Administrator role",
+    "status": "Modified"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 104
+   },
+   "expect": {
+    "capability": "Sign in",
+    "userStory": "As a Physician or Administrator, I should be able to sign in to the Provider Portal with my email and password, so that I can reach my work securely."
+   },
+   "set": {
+    "userStory": "As a Physician or Staff, I should be able to sign in to the Provider Portal with my email and password, so that I can reach my work securely.",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) §1.4",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. Leading \"- \" removed; Role per SRS §1.4: no Administrator role",
+    "status": "Modified"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 105
+   },
+   "expect": {
+    "capability": "Forgot Password",
+    "userStory": "As a Physician or Administrator, I should be able to reset my password by email when I forget it, so that I can regain access without support."
+   },
+   "set": {
+    "userStory": "As a Physician or Staff, I should be able to reset my password by email when I forget it, so that I can regain access without support.",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) §1.4",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Role per SRS §1.4: no Administrator role",
+    "status": "Modified"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 106
+   },
+   "expect": {
+    "capability": "Set Password",
+    "userStory": "As a Physician or Administrator, I should be able to set my password from my invitation, so that I can activate my account."
+   },
+   "set": {
+    "userStory": "As a Physician or Staff, I should be able to set my password from my invitation, so that I can activate my account.",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) §1.4",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Role per SRS §1.4: no Administrator role",
+    "status": "Modified"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 109
+   },
+   "expect": {
+    "capability": "Log Out",
+    "userStory": "As a Physician or Administrator, I should be able to log out of the Provider Portal, so that no one can use my session after I finish."
+   },
+   "set": {
+    "userStory": "As a Physician or Staff, I should be able to log out of the Provider Portal, so that no one can use my session after I finish.",
+    "sourceRef": "QA auth story set (2026-10-29); SRS Phase 1 (30-Oct-2026) §1.4",
+    "notes": "Automatic sign-out after inactivity is EPIC-AUTH-US-011; Role per SRS §1.4: no Administrator role",
+    "status": "Modified"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 120
+   },
+   "expect": {
+    "capability": "View and filter audit log",
+    "userStory": "As an Administrator, I should be able to view the audit log and filter it by date range, action type, user, patient and module, so that I can trace who did what and when."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to view the audit log and filter it by date range, action type, user, patient and module, so that I can trace who did what and when.",
+    "sourceRef": "PRD §9.7 (Reporting, QA & Audit); MOM 2026-08-26 (Phase 1 scoping) §20 [00:42:40 – 00:43:04]; SRS Phase 1 (30-Oct-2026) §1.4",
+    "notes": "DP 39; Replaces EPIC-RPT-US-004; Physician access to full log open; Role per SRS §1.4: no Administrator role",
+    "status": "Modified"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 121
+   },
+   "expect": {
+    "capability": "View change details",
+    "userStory": "As an Administrator, I should be able to open an audit entry and see the previous and new value of each changed field, so that I can see exactly what changed."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to open an audit entry and see the previous and new value of each changed field, so that I can see exactly what changed.",
+    "sourceRef": "QA audit story set (2026-10-29); SRS Phase 1 (30-Oct-2026) §1.4",
+    "notes": "Not in client documents; Role per SRS §1.4: no Administrator role",
+    "status": "Modified"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 123
+   },
+   "expect": {
+    "capability": "Export audit log",
+    "userStory": "As an Administrator, I should be able to export the filtered audit log to CSV, so that I can share it for compliance review."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to export the filtered audit log to CSV, so that I can share it for compliance review.",
+    "sourceRef": "PRD §9.7 (Reports export to CSV); SRS Phase 1 (30-Oct-2026) §1.4",
+    "notes": "Role per SRS §1.4: no Administrator role",
+    "status": "Modified"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Patient Portal",
+   "section": "Website Flow",
+   "values": {
+    "storyId": "EPIC-WEB-US-012",
+    "capability": "View a category page",
+    "userStory": "As a Visitor, I should be able to open a category and see its sub-categories and conditions, so that I can narrow down to the right condition.",
+    "status": "New",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-1.3",
+    "notes": "",
+    "category": "Condition Discovery"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Patient Portal",
+   "section": "Website Flow",
+   "values": {
+    "storyId": "EPIC-WEB-US-013",
+    "capability": "Find bridge refills",
+    "userStory": "As a Visitor already on a chronic medication, I should be able to find the bridge refill section, so that I can request a short supply.",
+    "status": "New",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-1.5",
+    "notes": "SRS Open Issue 17: name is a placeholder: \"Prescription refills\"",
+    "category": "Visit Type"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Patient Portal",
+   "section": "Website Flow",
+   "values": {
+    "storyId": "EPIC-ELIG-US-004",
+    "capability": "Age hard stop",
+    "userStory": "As a Visitor, I should be able to be stopped when I am under 18, so that I am directed to a pediatrician or primary care physician.",
+    "status": "New",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-2.3",
+    "notes": "DOB at account creation must also give 18+",
+    "category": "Eligibility Gating"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Patient Portal",
+   "section": "Website Flow",
+   "values": {
+    "storyId": "EPIC-ELIG-US-005",
+    "capability": "Sex-at-birth hard stop",
+    "userStory": "As a Visitor, I should be able to be stopped when a sex-specific condition does not apply to my sex at birth, so that I am told to seek in-person care.",
+    "status": "New",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-2.4",
+    "notes": "UTI, yeast, BV: female. ED: male. Configurable per condition",
+    "category": "Eligibility Gating"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Patient Portal",
+   "section": "Website Flow",
+   "values": {
+    "storyId": "EPIC-ELIG-US-006",
+    "capability": "See I am eligible",
+    "userStory": "As an eligible Visitor, I should be able to see what happens next, with my review ETA and payment note, so that I know to activate my account and finish my assessment.",
+    "status": "New",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-2.6",
+    "notes": "",
+    "category": "Eligibility Gating"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Patient Portal",
+   "section": "Account Management",
+   "values": {
+    "storyId": "EPIC-AUTH-US-015",
+    "capability": "Create my account",
+    "userStory": "As an eligible Visitor, I should be able to create my patient account with my date of birth and home address, so that I can continue my visit in the Patient Portal.",
+    "status": "New",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-3.1",
+    "notes": "Replaces EPIC-FUL-US-008 and reverses the 29-Oct move. To confirm",
+    "category": "Visit Initiation"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Provider Portal",
+   "section": "Patient Chart Review",
+   "values": {
+    "storyId": "EPIC-INTAKE-US-012",
+    "capability": "Silent flag capture",
+    "userStory": "As a Physician, I should be able to have red and yellow flags recorded silently on every answer change, with earlier answers kept, so that patients cannot change answers to get through.",
+    "status": "New",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-4.2",
+    "notes": "",
+    "category": "Red Flag Detection"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Patient Portal",
+   "section": "Condition Selection & Assessment",
+   "values": {
+    "storyId": "EPIC-INTAKE-US-013",
+    "capability": "Submit my questionnaire",
+    "userStory": "As a Patient, I should be able to submit my questionnaire and immediately learn whether I can continue online, so that I do not give ID or a card for a visit I cannot complete.",
+    "status": "New",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-4.6",
+    "notes": "Locks answers. Yellow flags do not stop the patient",
+    "category": "Screening Outcome"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Patient Portal",
+   "section": "Condition Selection & Assessment",
+   "values": {
+    "storyId": "EPIC-INTAKE-US-014",
+    "capability": "Confirm continuous use",
+    "userStory": "As a Patient, I should be able to confirm that I still take my medication, when it was last prescribed and how much I have left, so that the Physician never restarts a stopped medication.",
+    "status": "New",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-6.3",
+    "notes": "",
+    "category": "Refill Visit"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Patient Portal",
+   "section": "Condition Selection & Assessment",
+   "values": {
+    "storyId": "EPIC-INTAKE-US-015",
+    "capability": "Report refill symptoms",
+    "userStory": "As a Patient, I should be able to report symptoms and side effects during a refill visit, so that dangerous situations are caught.",
+    "status": "New",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-6.6",
+    "notes": "SRS Open Issue 9: emergency screen kept for true emergencies",
+    "category": "Refill Visit"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Patient Portal",
+   "section": "Condition Selection & Assessment",
+   "values": {
+    "storyId": "EPIC-INTAKE-US-016",
+    "capability": "Confirm bridge terms",
+    "userStory": "As a Patient, I should be able to confirm how I take my medication, choose my supply and accept that this is a short bridge, so that I understand it is not a transfer of care.",
+    "status": "New",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-6.7",
+    "notes": "SRS Open Issue 6: 90 days only with a BMP",
+    "category": "Refill Visit"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Patient Portal",
+   "section": "Condition Selection & Assessment",
+   "values": {
+    "storyId": "EPIC-INTAKE-US-017",
+    "capability": "See note limits",
+    "userStory": "As a Patient, I should be able to see my note limits and what notes cannot be used for before I start, so that I do not begin a visit I cannot complete.",
+    "status": "New",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-7.1",
+    "notes": "Limits for AC: 1 a month, 3 in 6 months, 6 a year",
+    "category": "Work Note"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Patient Portal",
+   "section": "Visit Management",
+   "values": {
+    "storyId": "EPIC-INTAKE-US-018",
+    "capability": "Download my note",
+    "userStory": "As a Patient, I should be able to download my approved note from the portal, so that I can give it to my employer or school.",
+    "status": "New",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-7.3",
+    "notes": "Card charged when the note is issued; note cannot be changed",
+    "category": "Work Note"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Patient Portal",
+   "section": "Visit Management",
+   "values": {
+    "storyId": "EPIC-PORTAL-US-012",
+    "capability": "View portal home",
+    "userStory": "As a Patient, I should be able to see my active or unfinished visit and recent records when I sign in, so that I see what needs my attention first.",
+    "status": "New",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-8.1",
+    "notes": "",
+    "category": "Portal Home"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Patient Portal",
+   "section": "Visit Management",
+   "values": {
+    "storyId": "EPIC-PORTAL-US-013",
+    "capability": "Resume an unfinished visit",
+    "userStory": "As a Patient, I should be able to leave an unfinished visit and return to the exact step later, so that I do not lose my progress.",
+    "status": "New",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-4.9",
+    "notes": "SRS Open Issue 11: drafts expire after 14 days, configurable",
+    "category": "Unfinished Visit"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Patient Portal",
+   "section": "Structured Messaging",
+   "values": {
+    "storyId": "EPIC-MSG-US-015",
+    "capability": "Emergency alert from a message",
+    "userStory": "As a Patient, I should be able to see a full-screen 911 alert when I select a serious symptom in a message, so that I get emergency care without waiting for a reply.",
+    "status": "New",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-9.3",
+    "notes": "No message is sent; the event is logged. 988 is EPIC-MSG-US-010",
+    "category": "Emergency Routing"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Provider Portal",
+   "section": "Visit Actions",
+   "values": {
+    "storyId": "EPIC-DEC-US-020",
+    "capability": "Escalate or flag a case",
+    "userStory": "As a Physician, I should be able to flag a case for follow-up with an internal note, so that it is badged and appears in QA review.",
+    "status": "New",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-11.10",
+    "notes": "Hand-off to a covering physician is EPIC-DEC-US-018",
+    "category": "Escalation"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Provider Portal",
+   "section": "Settings",
+   "values": {
+    "storyId": "EPIC-USR-US-004",
+    "capability": "Update patient details",
+    "userStory": "As Staff, I should be able to update a patient's contact details and pharmacy and resend their activation, so that I can help patients who call the clinic.",
+    "status": "New",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-13.3",
+    "notes": "Every change is audit-logged. Card entry is EPIC-PAY-US-008",
+    "category": "Patients"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Provider Portal",
+   "section": "Settings",
+   "values": {
+    "storyId": "EPIC-CFG-US-018",
+    "capability": "Manage physician licences",
+    "userStory": "As a Physician, I should be able to keep my licences up to date, so that eligibility, approvals and my credentials page stay correct.",
+    "status": "New",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-14.5",
+    "notes": "One record feeds all three",
+    "category": "Licences"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Provider Portal",
+   "section": "Settings",
+   "values": {
+    "storyId": "EPIC-CFG-US-019",
+    "capability": "Manage content libraries",
+    "userStory": "As a Physician, I should be able to edit auto-response templates, FAQs, legal pages, consents and AVS templates with version history, so that patient-facing text changes without a release.",
+    "status": "New",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-14.7",
+    "notes": "Rejection messages are EPIC-CFG-US-015; pharmacy notes are EPIC-ERX-US-008",
+    "category": "Content Libraries"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Provider Portal",
+   "section": "Settings",
+   "values": {
+    "storyId": "EPIC-CFG-US-020",
+    "capability": "Manage my public profile",
+    "userStory": "As a Physician, I should be able to update my public profile, so that the credentials page stays current.",
+    "status": "New",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-14.8",
+    "notes": "",
+    "category": "Physician Profile"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Provider Portal",
+   "section": "Settings",
+   "values": {
+    "storyId": "EPIC-CFG-US-021",
+    "capability": "Configure limits and timers",
+    "userStory": "As a Physician, I should be able to set the limits and timers that control visits and accounts, so that policy changes need no release.",
+    "status": "New",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-14.10",
+    "notes": "",
+    "category": "Practice Settings"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Provider Portal",
+   "section": "Payments",
+   "values": {
+    "storyId": "EPIC-PAY-US-011",
+    "capability": "Charge on approval",
+    "userStory": "As a System, I should charge the saved card once when a visit is approved, so that the patient pays only for approved care.",
+    "status": "New",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-12.3",
+    "notes": "SRS Open Issue 2: on approval assumed",
+    "category": "Charging"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Provider Portal",
+   "section": "Payments",
+   "values": {
+    "storyId": "EPIC-PAY-US-012",
+    "capability": "View failed payments",
+    "userStory": "As Staff, I should be able to view failed payments, so that I can help patients complete payment.",
+    "status": "New",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-12.4",
+    "notes": "",
+    "category": "Failed Payments"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Provider Portal",
+   "section": "Reports",
+   "values": {
+    "storyId": "EPIC-RPT-US-005",
+    "capability": "QA of auto-sent messages",
+    "userStory": "As a Physician, I should be able to review a monthly sample of auto-sent replies and mark each as appropriate or not, so that I know they were appropriate.",
+    "status": "New",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-13.2",
+    "notes": "Greater of 10% or 20 threads. Split from EPIC-RPT-US-003",
+    "category": "QA Review"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Third party Integrations",
+   "after": {
+    "storyId": "EPIC-INT-US-005"
+   },
+   "values": {
+    "storyId": "EPIC-INT-US-007",
+    "capability": "File storage",
+    "userStory": "As a System, I should store patient files in encrypted private storage, so that photos, IDs and documents are protected.",
+    "status": "New",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) §Surface table, NFR Encryption",
+    "notes": "Vendor open"
+   }
+  }
+ ]
+}

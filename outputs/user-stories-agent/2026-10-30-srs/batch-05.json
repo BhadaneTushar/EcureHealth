@@ -1,0 +1,175 @@
+{
+ "changes": [
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 9
+   },
+   "expect": {
+    "capability": "Confirm state on return",
+    "userStory": "As a returning Patient, I should be able to confirm my current state each time I start a visit, without repeating my sex or age, so that I only re-answer what can change."
+   },
+   "set": {
+    "sourceRef": "MOM 2026-10-29 (Integrations and design flow review) §10 [00:30:00]; SRS Phase 1 (30-Oct-2026) US-2.7",
+    "notes": "Closes the age question: age and sex come from the profile; only state is asked. To confirm"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 11
+   },
+   "expect": {
+    "capability": "Read privacy and terms",
+    "userStory": "As a Visitor, I should be able to read the privacy policy, terms and conditions, and HIPAA notice on the website, so that I understand how my information is used before I start."
+   },
+   "set": {
+    "capability": "Open footer and legal pages",
+    "userStory": "As a Visitor, I should be able to open the Privacy, Terms, HIPAA Notice, Physician Credentials and Contact pages from the footer, so that I understand how my information is used before I start.",
+    "status": "Modified",
+    "sourceRef": "Requirements from Dr Erica (Sheet) #2; live design footer; SRS Phase 1 (30-Oct-2026) US-1.9",
+    "notes": "Content to come from the client; Design footer links are placeholders; Adds Physician Credentials and Contact; footer shared with the portals"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 21
+   },
+   "expect": {
+    "capability": "Update my contact details",
+    "userStory": "As a Patient, I should be able to update my address, phone and email, so that my records stay current."
+   },
+   "set": {
+    "capability": "Manage my profile",
+    "userStory": "As a Patient, I should be able to update my address, mobile and email, and change my legal name or date of birth with ID re-verification, so that my records stay current.",
+    "status": "Modified",
+    "sourceRef": "live design erica-khaki.vercel.app /portal/account; SRS Phase 1 (30-Oct-2026) US-8.9",
+    "notes": "Adds name and DOB changes; email change verified by code"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 22
+   },
+   "expect": {
+    "capability": "Required two-factor login",
+    "userStory": "As a Patient, I should be able to sign in only with two-factor authentication, which is always on for my account, so that my account is protected."
+   },
+   "set": {
+    "capability": "Optional two-factor login",
+    "userStory": "As a Patient, I should be able to turn on two-factor sign-in by SMS code, so that my health records are better protected.",
+    "status": "Modified",
+    "sourceRef": "Requirements Summary §4 (Account & access); MOM 2026-10-29 (Integrations and design flow review) §10 [00:30:00]; Tushar Bhadane confirmation 2026-10-30; SRS Phase 1 (30-Oct-2026) US-3.5, §NFR Access control",
+    "notes": "Back to optional per SRS. Reverses the 30-Oct \"required, always on\" decision. To confirm"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 25
+   },
+   "expect": {
+    "capability": "Activate my account",
+    "userStory": "As a Visitor, I should be able to activate my patient account from an email invite with a code and a new password after I pass the eligibility check, so that I can complete my visit in the Patient Portal."
+   },
+   "set": {
+    "userStory": "As a new Patient, I should be able to enter the code emailed to me and set a password, so that I can access my portal and go straight to my questionnaire.",
+    "status": "Modified",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §12 (KD 15); live design erica-khaki.vercel.app /sign-in \"Activate your account\"; MOM 2026-10-29 (Integrations and design flow review) §5 [00:10:00]; SRS Phase 1 (30-Oct-2026) US-3.2",
+    "notes": "Account creation is now EPIC-AUTH-US-015"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 27
+   },
+   "expect": {
+    "capability": "Verify my identity",
+    "userStory": "As a Patient, I should be able to upload photos of my government-issued ID and a headshot, so that the Physician can verify who I am before prescribing."
+   },
+   "set": {
+    "status": "Modified",
+    "userStory": "As a Patient, I should be able to upload the front and back of my government ID and a selfie, so that the Physician can verify who I am before prescribing.",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §5 (KD 8); EMR Dev Spec §6.5; Overview row 4 client comment; live design erica-khaki.vercel.app /portal/visit?step=identity; SRS Phase 1 (30-Oct-2026) US-5.2",
+    "notes": "Both mandatory on the first visit, after screening passes. SRS Open Issue 22: re-verify after 12 months"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 29
+   },
+   "expect": {
+    "capability": "Search another area",
+    "userStory": "As a Patient, I should be able to search for pharmacies in a different area, so that I can use a pharmacy away from my current location."
+   },
+   "set": {
+    "capability": "Search for a pharmacy",
+    "userStory": "As a Patient, I should be able to search for a pharmacy by name, ZIP or address, so that I can use the pharmacy I want.",
+    "status": "Modified",
+    "sourceRef": "MOM 2026-10-29 (Integrations and design flow review) §12 [01:00:00 – 01:05:00]; SRS Phase 1 (30-Oct-2026) US-5.3",
+    "notes": "Name and address search restored. To confirm"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 30
+   },
+   "expect": {
+    "capability": "List of nearby pharmacies",
+    "userStory": "As a Patient, I should be able to see an unfiltered list of pharmacies near my current location by default, so that I can choose a convenient one."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to see a list and map of pharmacies near my home address, so that I can choose a convenient one.",
+    "status": "Modified",
+    "sourceRef": "live design erica-khaki.vercel.app \"Where should we send your prescription?\"; MOM 2026-10-29 (Integrations and design flow review) §12 [01:05:00]; SRS Phase 1 (30-Oct-2026) US-5.3",
+    "notes": "Was near current device location (29-Oct). To confirm"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 32
+   },
+   "expect": {
+    "capability": "Change my selected pharmacy",
+    "userStory": "As a Patient, I should be able to change my pharmacy until the Physician approves my visit, so that my prescription goes to the right place."
+   },
+   "set": {
+    "sourceRef": "2026-10-29 Discovery Call transcript [00:15:00]; live design 2026-10-30; SRS Phase 1 (30-Oct-2026) US-5.6",
+    "notes": "Self-service until approval confirmed; after that the \"Change pharmacy\" message topic applies"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 41
+   },
+   "expect": {
+    "capability": "Request a bridging refill",
+    "userStory": "As a Patient, I should be able to request a bridging refill visit for my hypertension, hyperlipidemia or hypothyroidism medication, so that I can bridge my existing prescription until I see my own doctor."
+   },
+   "set": {
+    "capability": "Select my refill medication",
+    "userStory": "As a Patient, I should be able to confirm my diagnosis and pick my current medication, dose and frequency from lists during a bridge refill visit for hypertension, hyperlipidemia or hypothyroidism, so that I do not have to type them.",
+    "status": "Modified",
+    "sourceRef": "Requirements Summary §1; MOM 2026-10-26 (Discovery / workflow confirmation) §6 (KD 9); ecura-htn-questionnaire.html, ecura-hld-questionnaire.html, ecura-thyroid-questionnaire.html; EMR Dev Spec §4; MOM 2026-10-29 (Integrations and design flow review) §9; SRS Phase 1 (30-Oct-2026) US-6.2",
+    "notes": "$39.99. Clonidine, PCSK9 inhibitors and methimazole/PTU excluded. SRS Open Issue 8: silent red flag assumed"
+   }
+  }
+ ]
+}

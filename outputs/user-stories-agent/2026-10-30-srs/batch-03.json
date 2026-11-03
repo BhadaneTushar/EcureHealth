@@ -1,0 +1,175 @@
+{
+ "changes": [
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 75
+   },
+   "expect": {
+    "capability": "Manage users",
+    "userStory": "As an Administrator, I should be able to add, edit, and disable Physician and Administrator users, so that access matches the practice team."
+   },
+   "set": {
+    "status": "Modified",
+    "capability": "Manage team and access",
+    "userStory": "As a Physician (Owner), I should be able to invite, edit and disable Physician and Staff users and their roles, so that access matches the practice team.",
+    "sourceRef": "Requirements Summary §6 (Administrative backend); MOM 2025-09-04 (Feature list & costing) §3 [00:03:03 – 00:03:15]; MOM 2026-08-26 (Phase 1 scoping) §17 (KD 7) [00:28:12 – 00:28:20]; SRS Phase 1 (30-Oct-2026) US-14.9",
+    "notes": "Only the owner changes roles. Was TBD (Should Have, 2025)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 76
+   },
+   "expect": {
+    "capability": "Review hours and closed days",
+    "userStory": "As a Physician, I should be able to set my review hours and mark days as closed, so that patients are told when their visit or message will be reviewed."
+   },
+   "set": {
+    "sourceRef": "New Auto-Response Templates (Dr. Perez, 27-Oct-2026) p1–3 ({review_hours}, {reopen_time}, A1, A3); Corrections to the Auto-Response Template Library (Dr. Perez, 27-Oct-2026) p1 #5; SRS Phase 1 (30-Oct-2026) US-14.6",
+    "notes": "SRS Open Issue 16: 7 days; holidays through closures. Replaces the open item on days"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 78
+   },
+   "expect": {
+    "capability": "Build a questionnaire",
+    "userStory": "As a Physician or Administrator, I should be able to build a condition's questionnaire by adding, reordering and removing questions and setting each answer's outcome, so that intake changes need no developer."
+   },
+   "set": {
+    "status": "Modified",
+    "userStory": "As a Physician, I should be able to edit a condition's questionnaire, including its questions, show-if rules, flag rules and photo requirements, so that intake changes need no developer.",
+    "sourceRef": "PRD §12.1-1, §12.2-14; MOM 2026-10-26 (Discovery / workflow confirmation) §14 (KD 17); EMR Dev Spec §8.2; live design erica-khaki.vercel.app /admin#questionnaires; SRS Phase 1 (30-Oct-2026) US-14.3",
+    "notes": "CIF-driven builder per SRS, not drag-and-drop"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 80
+   },
+   "expect": {
+    "capability": "Update and delete intake form",
+    "userStory": "As a Physician or Administrator, I should be able to update or archive any intake form, so that changes never alter questionnaires that patients have already answered."
+   },
+   "set": {
+    "capability": "Publish questionnaire versions",
+    "userStory": "As a Physician, I should be able to publish a new version of a questionnaire and see its version history, so that in-progress visits finish on the version they started.",
+    "status": "Modified",
+    "sourceRef": "Requirements Summary §6 (Administrative backend: add, edit, archive); PRD §6.4; SRS Phase 1 (30-Oct-2026) US-14.3",
+    "notes": "Delete → archive; answers keep their form version; Design versions all configuration (Save draft / Publish); Was update or archive"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 83
+   },
+   "expect": {
+    "capability": "Manage conditions",
+    "userStory": "As a Physician or Administrator, I should be able to add, edit and deactivate the conditions offered on the website, so that I control my service lines."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to add, edit and archive the conditions offered on the website, so that I control my service lines without a release.",
+    "status": "Modified",
+    "sourceRef": "live design erica-khaki.vercel.app /admin Conditions; SRS Phase 1 (30-Oct-2026) US-14.1",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. Design statuses Live / Coming soon / Archived; Deactivate becomes archive; history kept"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 84
+   },
+   "expect": {
+    "capability": "Set condition pricing",
+    "userStory": "As a Physician or Administrator, I should be able to set the price for each condition, so that patients see the right price before they start."
+   },
+   "set": {
+    "status": "Modified",
+    "userStory": "As a Physician, I should be able to set the price for each condition, so that patients see the right price before they start.",
+    "sourceRef": "Requirements Summary §1 (Pricing); EMR Dev Spec §2; SRS Phase 1 (30-Oct-2026) US-14.1",
+    "notes": "Stays per condition. Overlap with visit prices to confirm"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 95
+   },
+   "expect": {
+    "capability": "Hard stop criteria",
+    "userStory": "As a Physician or Administrator, I should be able to define which answers are a hard stop for each condition and the message the patient sees for each, so that categorical ineligibility ends the visit immediately."
+   },
+   "set": {
+    "status": "Modified",
+    "userStory": "As a Physician, I should be able to set the state, age and sex hard-stop rules for each condition and the message shown for each, so that ineligible visitors stop on the website.",
+    "sourceRef": "Requirements Summary §6 (Configuration without deployment); MOM 2026-10-26 (Discovery / workflow confirmation) §14 (KD 17); CIF Library Legend p3 (HARD STOP) and per-condition warning text; SRS Phase 1 (30-Oct-2026) US-2.1 to US-2.4, US-14.3",
+    "notes": "SRS Open Issue 15: new hard-stop types need a release"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 96
+   },
+   "expect": {
+    "capability": "Red flag criteria",
+    "userStory": "As a Physician or Administrator, I should be able to define red-flag criteria for each condition, with the pre-written internal note for each red-flag answer, so that clinical logic evolves with real cases."
+   },
+   "set": {
+    "status": "Modified",
+    "userStory": "As a Physician, I should be able to define red-flag rules for each condition, with the physician note and linked rejection message, without a release, so that clinical logic evolves with real cases.",
+    "sourceRef": "Requirements Summary §5, §6; MOM 2026-10-26 (Discovery / workflow confirmation) §14 (KD 17); SRS Phase 1 (30-Oct-2026) US-14.3",
+    "notes": "Closes the deployment conflict for flags"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 90
+   },
+   "expect": {
+    "capability": "Refund on decline or referral",
+    "userStory": "As a Physician or Administrator, I should be able to issue a full or partial refund for a charged visit, so that a dissatisfied patient can get their money back."
+   },
+   "set": {
+    "status": "Modified",
+    "capability": "Issue a refund",
+    "userStory": "As a Physician, I should be able to issue a full or partial refund with a reason, so that a charge made in error or for a prescription the pharmacy cannot fill is returned.",
+    "sourceRef": "Requirements Summary §5 (\"Refund capability … for denied or referred cases\") vs §6 Payment; MOM 2026-08-26 (Phase 1 scoping) §20 (KD 9) [00:43:04 – 00:43:36], §13 [00:21:08 – 00:21:48]; SRS Phase 1 (30-Oct-2026) US-12.5",
+    "notes": "Was dissatisfied patients. Staff refund permission to confirm"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 92
+   },
+   "expect": {
+    "capability": "Price configuration",
+    "userStory": "As an Administrator, I should be able to set the price for each visit type, so that acute and refill prices change without a release."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to set the price for each visit type, so that visit prices change without a release.",
+    "status": "Modified",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-14.10, §1.3",
+    "notes": "$39.99 for acute, bridge refill and work or school note; replaces $49.99 refill"
+   }
+  }
+ ]
+}
