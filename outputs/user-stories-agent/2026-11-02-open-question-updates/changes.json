@@ -1,0 +1,314 @@
+{
+ "changes": [
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-AUTH-US-015"
+   },
+   "expect": {
+    "status": "New",
+    "userStory": "As an eligible Visitor, I should be able to create my patient account with my date of birth and home address, so that I can continue my visit in the Patient Portal."
+   },
+   "set": {
+    "notes": "Home address removed: it is taken later, see EPIC-FUL-US-008 (29-Oct call)",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-3.1; Ecura Health Open Questions (2-Nov-2026) Q52",
+    "userStory": "As an eligible Visitor, I should be able to create my patient account with my date of birth, so that I can continue my visit in the Patient Portal."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-FUL-US-008"
+   },
+   "expect": {
+    "status": "New",
+    "userStory": "As a Patient, I should be able to enter my home address before I save my card, so that my record is complete without slowing the start of my visit."
+   },
+   "set": {
+    "notes": "Confirmed on the 29-Oct call: taken after the visit is verified and before payment, not at account creation. Exact screen order is open (DP 3)",
+    "sourceRef": "MOM 2026-10-29 (Integrations and design flow review) §4 [00:05:00 – 00:10:00], §10 [00:30:00]; Ecura Health Open Questions (2-Nov-2026) Q52"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-FUL-US-001"
+   },
+   "expect": {
+    "status": "Modified",
+    "userStory": "As a Patient, I should be able to see a list and map of pharmacies near my home address and search by name, ZIP or address, so that I can use the pharmacy I want."
+   },
+   "set": {
+    "notes": "Name and address search restored. Uses current location because home address is not yet collected; patient can search another area; Combined EPIC-FUL-US-002 (SRS US-5.3). Estimates added together; re-estimate",
+    "sourceRef": "MOM 2026-10-29 (Integrations and design flow review) §12 [01:00:00 – 01:05:00]; SRS Phase 1 (30-Oct-2026) US-5.3; live design erica-khaki.vercel.app \"Where should we send your prescription?\"; MOM 2026-10-29 (Integrations and design flow review) §12 [01:05:00]; Ecura Health Open Questions (2-Nov-2026) Q52",
+    "userStory": "As a Patient, I should be able to see a list and map of pharmacies near my current location and search by name, ZIP or address, so that I can use the pharmacy I want."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-MSG-US-007"
+   },
+   "expect": {
+    "status": "Modified",
+    "userStory": "As a Patient, I should be able to send a message about a visit within its 7-day messaging window by choosing a topic and reason, such as a records request, with an optional short detail, and be told when the window has closed, so that I get the right help quickly."
+   },
+   "set": {
+    "notes": "Opens on submission, including during review (29-Oct call). Whether the week is counted from approval is not confirmed; Combined EPIC-MSG-US-013, EPIC-MSG-US-014 (SRS US-9.1).",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §15 (KD 18); Messaging System Reference §1; MOM 2026-10-29 (Integrations and design flow review) §7 [00:15:00, 00:30:00]; SRS Phase 1 (30-Oct-2026) US-9.1; New Auto-Response Templates (Dr. Perez, 27-Oct-2026) D7 p11–12 (\"Send my records\"); MOM 2026-10-29 (Integrations and design flow review) §7 [00:15:00 – 00:20:00]; Ecura Health Open Questions (2-Nov-2026) Q53",
+    "userStory": "As a Patient, I should be able to send a message about a visit once I have submitted my questionnaire and payment, including while it is under review, and for up to one week, by choosing a topic and reason, such as a records request, with an optional short detail, and be told when the window has closed and to see someone in person if I still need help, so that I get the right help quickly."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-MED-US-002"
+   },
+   "expect": {
+    "status": "Modified",
+    "userStory": "As a Patient, I should be able to choose exactly one medication option, including its form, from my condition's curated list, or let the Physician choose, so that my preference is known."
+   },
+   "set": {
+    "notes": "One option by default; combination only where the CIF marks the question Multi-select. SRS US-4.4 needs updating; Combined EPIC-MED-US-006 (SRS US-4.4).",
+    "sourceRef": "MOM 2026-08-26 (Phase 1 scoping) §7 [00:11:08 – 00:11:24]; CIF Library Angular cheilitis pp. 7–8 (\"one treatment or a combination\"), Facial Acne p94 (\"maximum of 2 treatments from different categories\"); live design erica-khaki.vercel.app health question \"Treatment preference\"; SRS Phase 1 (30-Oct-2026) US-4.4; PRD §6.5; CIF Library (treatment-selection routing); ecura-melasma-questionnaire.html; Ecura Health Open Questions (2-Nov-2026) Q25",
+    "userStory": "As a Patient, I should be able to choose one medication option, including its form, or a combination where the condition's CIF allows it, from my condition's curated list, or let the Physician choose, so that my preference is known."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-ERX-US-003"
+   },
+   "expect": {
+    "status": "Modified",
+    "userStory": "As a Physician, I should be able to change the patient's selected medication during review without their confirmation, or request clarification first when the change differs materially from their preference or needs further consent, so that I keep final clinical authority without delaying the visit."
+   },
+   "set": {
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Was same-class substitution when contraindicated. The patient's selection is a preference, not a guarantee. Closes the consent part of DP 18. Dose is editable (written answer overrides the 18-Aug \"standard guideline\" comment); off-list substitutes still open",
+    "sourceRef": "live design erica-khaki.vercel.app \"Substitute in class\"; Questions Sheet (Dr. Perez answers) §7 Edit Rx Q2; Ecura Health Open Questions (2-Nov-2026) Q15",
+    "userStory": "As a Physician, I should be able to change the patient's selected medication, dosage or treatment duration during review without their confirmation, or request clarification first when the change differs materially from their preference or needs further consent, so that I keep final clinical authority without delaying the visit."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-DEC-US-009"
+   },
+   "expect": {
+    "status": "Retained",
+    "userStory": "As a Physician, I should be able to approve a visit and send its prescription in one action, so that straightforward cases close quickly."
+   },
+   "set": {
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. Design enables Approve with no checklist and with identity unverified (K12) — see EPIC-DEC-US-013; Charge runs first; prescription goes out only if it succeeds (29-Oct call)",
+    "sourceRef": "live design erica-khaki.vercel.app \"Approve & send prescription\"; Ecura Health Open Questions (2-Nov-2026) Q21",
+    "userStory": "As a Physician, I should be able to approve a visit in one action, with the card charged first and the prescription sent once the charge succeeds, so that straightforward cases close quickly.",
+    "status": "Modified"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-PAY-US-010"
+   },
+   "expect": {
+    "status": "New",
+    "userStory": "As a Patient, I should be able to be told when my payment fails and update my card to complete my visit, so that my care is not blocked by a card problem."
+   },
+   "set": {
+    "notes": "Prescription cannot go out on a failed charge (29-Oct call). One retry is an SRS assumption",
+    "sourceRef": "MOM 2026-10-29 (Integrations and design flow review) §14 [01:05:00]; SRS Phase 1 (30-Oct-2026) US-12.4, US-8.8; Ecura Health Open Questions (2-Nov-2026) Q22",
+    "userStory": "As a Patient, I should be able to be told when my payment fails and update my card, with my prescription held until the charge succeeds, so that I can complete my visit."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-REF-US-003"
+   },
+   "expect": {
+    "status": "New",
+    "userStory": "As a Patient, I should be able to see a standard In-Person Care Recommendation immediately after I submit a questionnaire my answers flag red, with the recommended level of care and without naming the answer that caused it or asking for ID, pharmacy or payment, so that I know where to go and am not charged."
+   },
+   "set": {
+    "notes": "Trigger is Submit questionnaire. One document for all conditions; only condition and level vary. Closes SRS Open Issue 1 and DP 6: instant, no Physician release. Primary care and at least two nearby urgent cares confirmed on the 29-Oct call; location is current device location, not home address",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §4 (KD 5); MOM 2026-08-26 (Phase 1 scoping) §5 [00:24:44 – 00:25:08]; Requirements Summary §2 (RED FLAG); live design erica-khaki.vercel.app \"In-person care recommended\"; MOM 2026-10-29 (Integrations and design flow review) §12 [00:40:00]; SRS Phase 1 (30-Oct-2026) US-4.6, US-4.7; Questions Sheet (Dr. Perez answers) Note: Referral Flow Clarification; Ecura Health Open Questions (2-Nov-2026) Q5",
+    "userStory": "As a Patient, I should be able to see a standard In-Person Care Recommendation immediately after I submit a questionnaire my answers flag red, with the recommended level of care, advice to see my primary care physician and at least two urgent cares near my current location, without naming the answer that caused it or asking for ID, pharmacy or payment, so that I know where to go and am not charged."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Third party Integrations",
+   "match": {
+    "storyId": "EPIC-INT-US-006"
+   },
+   "expect": {
+    "status": "New",
+    "userStory": "As a Patient, I should be able to see pharmacies from the e-prescribing network on a map and urgent-care centres by location or ZIP, so that I can choose where to go."
+   },
+   "set": {
+    "notes": "Urgent-care list confirmed on the 29-Oct call; maps vendor still open",
+    "sourceRef": "Discussion Points DP 42; SRS Phase 1 (30-Oct-2026) US-4.7, US-5.3; Ecura Health Open Questions (2-Nov-2026) Q5",
+    "userStory": "As a Patient, I should be able to see pharmacies from the e-prescribing network on a map and urgent-care centres near my current location, so that I can choose where to go."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-PAY-US-005"
+   },
+   "expect": {
+    "status": "Modified",
+    "userStory": "As a Patient, I should be able to save my credit or debit card during the visit without being charged, so that I am charged only if the Physician approves my visit."
+   },
+   "set": {
+    "notes": "Charged on approval, no hold. Failed charge: prescription held (29-Oct call)",
+    "sourceRef": "Requirements Summary constraints, §6 (Payment); MOM 2026-10-29 (Integrations and design flow review) §14 [01:05:00]; SRS Phase 1 (30-Oct-2026) US-5.4, US-12.3; Ecura Health Open Questions (2-Nov-2026) Q21, Q22"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-PAY-US-002"
+   },
+   "expect": {
+    "status": "Modified",
+    "userStory": "As an authorized Ecura administrator, I should be able to approve and issue a refund with a reason on a charged visit, such as a duplicate charge, an unresolved prescription transmission failure or another error that stopped Ecura delivering the approved service, so that the patient does not pay for a service they did not receive."
+   },
+   "set": {
+    "notes": "Was dissatisfied patients; Generally the full $39.99. Never automatic. Declined and referred visits are never charged, so have nothing to refund. Role conflicts with SRS §1.4 and US-12.5 (DP 52). No partial refund",
+    "sourceRef": "Requirements Summary §5 (\"Refund capability … for denied or referred cases\") vs §6 Payment; MOM 2026-08-26 (Phase 1 scoping) §20 (KD 9) [00:43:04 – 00:43:36], §13 [00:21:08 – 00:21:48]; SRS Phase 1 (30-Oct-2026) US-12.5; Questions Sheet (Dr. Perez answers) §1 Refund Q1, Q2; Ecura Health Open Questions (2-Nov-2026) Q2"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-MSG-US-005"
+   },
+   "expect": {
+    "status": "Modified",
+    "userStory": "As a Physician, I should be able to send the patient a structured clarification request, so that I get the missing information before I decide."
+   },
+   "set": {
+    "notes": "Split: automatic responses move to EPIC-MSG-US-011. Email and SMS with no clinical detail; patient replies in the portal; 72 h timer starts when the request is sent. Clarification rounds per visit still open (DP 19)",
+    "sourceRef": "Requirements Summary §5 (Clinical decision); EMR Dev Spec §3.3; live design erica-khaki.vercel.app \"Request clarification\" dialog; Questions Sheet (Dr. Perez answers) §6 Clarification wait Q1; SRS Phase 1 (30-Oct-2026) US-11.7; Ecura Health Open Questions (2-Nov-2026) Q11"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-NOTIF-US-005"
+   },
+   "expect": {
+    "status": "Modified",
+    "userStory": "As a Patient, I should be able to be notified once my prescription is sent to the pharmacy and see the final medication, dosage, instructions and precautions, so that I know what was prescribed even if it differs from what I chose."
+   },
+   "set": {
+    "notes": "Client comment \"Also notified if medication was changed\" folded into the story; Citation fixed: the old transcript line was the Edit step, not the notice; SMS says log in only; email follows template B2, which names condition, medication and pharmacy; dosing and precautions are in the portal",
+    "sourceRef": "Patient Portal row 53 client comment; MOM 2025-08-28 (Pre-discovery) §6 [00:08:49 – 00:09:42]; MOM 2026-08-26 (Phase 1 scoping) §12 [00:22:12 – 00:22:36]; PRD §7.5; Questions Sheet (Dr. Perez answers) §7 Edit Rx Q2; Ecura Health Open Questions (2-Nov-2026) Q20"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-DEC-US-011"
+   },
+   "expect": {
+    "status": "Modified",
+    "userStory": "As a Physician, I should be able to reject a visit with one or more reasons, using a pre-filled Rejection Response Library message I can edit, so that the visit moves to Declined, the patient is not charged and they are told in the portal that it was not approved."
+   },
+   "set": {
+    "notes": "Adds chart reason, Rejected queue, no charge. SMS wording from the dashboard prototype: \"Your Ecura Health visit has been reviewed. We were unable to approve your request at this time. Please log in to your portal for details and next steps.\"; Design: 11 reject reasons, multi-select, \"No charge\"; Rejected queue is now the Declined tab; Combined EPIC-DEC-US-001, EPIC-DEC-US-002, EPIC-DEC-US-003 (SRS US-11.9). Estimates added together; re-estimate",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §16 (KD 20); SRS Phase 1 (30-Oct-2026) US-11.9; live design erica-khaki.vercel.app \"Confirm and release\"; Ecura Health Open Questions (2-Nov-2026) Q36"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-CDS-US-004"
+   },
+   "expect": {
+    "status": "Retained",
+    "userStory": "As a Physician, I should be able to see the recommended dose for the patient's age or weight when it applies, so that I prescribe the right amount."
+   },
+   "set": {
+    "notes": "Weight-based dosing kept where the CIF sets it, e.g. Influenza Exposure: Xofluza 40 mg or 80 mg by weight. Doses are editable; Citation re-dated (was Transcript 2026-08-18); Status was TBD. Kept: no source validates removing it",
+    "sourceRef": "MOM 2025-08-28 (Pre-discovery) §6 [00:09:09 – 00:09:22]; Visit Flow [p8]; PRD §6.5; Ecura Health Open Questions (2-Nov-2026) Q15, Q16"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-ERX-US-010"
+   },
+   "expect": {
+    "status": "New",
+    "userStory": "As a Physician, I should be able to correct a transmitted prescription by cancelling it and issuing a replacement, with the pharmacy notified and the change documented, so that a sent prescription is never locked against correction."
+   },
+   "set": {
+    "notes": "Original prescription preserved; every change in the audit trail. Correction is recorded as a chart addendum. Vendor cancel support and any second charge still open (DP 56)",
+    "sourceRef": "Questions Sheet (Dr. Perez answers) §7 Edit Rx Q1; Ecura Health Open Questions (2-Nov-2026) Q66"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-INTAKE-US-009"
+   },
+   "expect": {
+    "status": "New",
+    "userStory": "As a Patient, I should be able to request a work or school note for an absence caused by illness, through a separate $39.99 visit, so that I can document the absence."
+   },
+   "set": {
+    "notes": "Illness, 2 or more symptoms, dates and format required; replaces \"without proof of illness\". Phase 1 confirmed on the 29-Oct call; no proof of illness document, identity still required",
+    "sourceRef": "PRD §6.7 (WORK NOTE); ecura-work-note.html; MOM 2026-10-29 (Integrations and design flow review) §11 [00:35:00 – 00:40:00]; SRS Phase 1 (30-Oct-2026) US-7.2; Ecura Health Open Questions (2-Nov-2026) Q45"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-DEC-US-019"
+   },
+   "expect": {
+    "status": "New",
+    "userStory": "As a Physician, I should be able to review a work or school note request and issue a signed, locked PDF note to the patient's portal, so that the patient has valid documentation."
+   },
+   "set": {
+    "notes": "No physician UI in any prototype; no CIF (PRD §12.2-6); Design /visit/worknote shows limits (max 5 days, no backdating, 1/month, 3 per 6 months, 6/year); Phase 1 confirmed on the 29-Oct call; backdating now up to 3 days, so the design needs updating",
+    "sourceRef": "PRD §6.7 (WORK NOTE); ecura-work-note.html; SRS Phase 1 (30-Oct-2026) US-7.3; Ecura Health Open Questions (2-Nov-2026) Q45"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-MED-US-007"
+   },
+   "expect": {
+    "status": "New",
+    "userStory": "As a Patient, I should be able to add optional additional therapy where configured during treatment selection, so that I can manage symptoms while the main medication works."
+   },
+   "set": {
+    "notes": "Optional extras in the treatment step, confirmed by the 23-Aug call. Replaces post-approval only",
+    "sourceRef": "Overview row 7; MOM 2026-08-26 (Phase 1 scoping) §7 [00:11:24 – 00:11:40]; Requirements Summary §7 (Bundles); SRS Phase 1 (30-Oct-2026) US-4.4; Ecura Health Open Questions (2-Nov-2026) Q46"
+   }
+  }
+ ]
+}

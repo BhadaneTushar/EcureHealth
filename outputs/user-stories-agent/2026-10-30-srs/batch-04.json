@@ -1,0 +1,174 @@
+{
+ "changes": [
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 93
+   },
+   "expect": {
+    "capability": "Enter card for a patient",
+    "userStory": "As Clinic staff or a Physician, I should be able to enter a patient's card details in the Provider Portal when the patient calls the clinic, so that the patient can complete the visit."
+   },
+   "set": {
+    "userStory": "As Staff or a Physician, I should be able to enter a patient's card in secure fields in the Provider Portal when the patient calls the clinic, so that the patient can complete the visit.",
+    "status": "Modified",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §11 (KD 14); SRS Phase 1 (30-Oct-2026) US-5.4, US-13.3",
+    "notes": "Staff is a separate role (closes DP 12, DP 35); entry is logged"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 110
+   },
+   "expect": {
+    "capability": "Second-factor sign-in",
+    "userStory": "As a Physician, I should be able to confirm my sign-in with a second factor, so that a stolen password alone cannot open patient records."
+   },
+   "set": {
+    "userStory": "As a Physician or Staff, I should be able to confirm my sign-in with a second factor, so that a stolen password alone cannot open patient records.",
+    "status": "Modified",
+    "sourceRef": "PRD §11.2 (Security); SRS Phase 1 (30-Oct-2026) US-3.6",
+    "notes": "Mandatory for all provider users"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 107
+   },
+   "expect": {
+    "capability": "Sign out after inactivity",
+    "userStory": "As a Physician, I should be able to be signed out automatically after a period of inactivity, so that an unattended session cannot expose patient records."
+   },
+   "set": {
+    "userStory": "As a Physician or Staff, I should be able to be signed out automatically after a period of inactivity, so that an unattended session cannot expose patient records.",
+    "status": "Modified",
+    "sourceRef": "EMR Dev Spec (Session timeouts: physician 4 hours of inactivity); SRS Phase 1 (30-Oct-2026) US-3.6",
+    "notes": "Split by role from EPIC-AUTH-US-010; 30 minutes idle; replaces 4 hours"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 115
+   },
+   "expect": {
+    "capability": "Review non-approved answers",
+    "userStory": "As a Physician, I should be able to review the answers of patients who were not approved and see when a returning patient changes an earlier answer, so that I can tune my questionnaires and spot repeat attempts."
+   },
+   "set": {
+    "status": "Modified",
+    "userStory": "As a Physician, I should be able to review the answers of patients referred at triage and see repeat attempts with changed answers, so that I can tune my questionnaires and spot repeat attempts.",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §4 (KD 26); ecura-physician-dashboard.html (Triage Log); MOM 2026-08-26 (Phase 1 scoping) §14 (KD 6) [00:25:56 – 00:26:28]; SRS Phase 1 (30-Oct-2026) US-4.2, US-11.3, US-15.1",
+    "notes": "Confirmed in Phase 1 by the SRS"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 113
+   },
+   "expect": {
+    "capability": "Visit and revenue reports",
+    "userStory": "As an Administrator, I should be able to view visit volume by condition, visit type, and date range, and revenue by date range, so that I can track how the practice is performing."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to view visit volume, revenue and screening statistics by condition, visit type and date range, so that I can track the practice and tune my questionnaires.",
+    "status": "Modified",
+    "sourceRef": "Requirements Summary §6 (Administrative backend); SRS Phase 1 (30-Oct-2026) US-15.1",
+    "notes": "DP 38; Adds screening statistics; hard-stop counts stay anonymous"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 114
+   },
+   "expect": {
+    "capability": "QA case review",
+    "userStory": "As a Physician, I should be able to review a sample of completed cases and auto-routed message threads in a QA interface, so that I can check quality over time."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to review a sample of decided cases in a QA interface and record the result, so that I can check quality over time.",
+    "status": "Modified",
+    "sourceRef": "Requirements Summary §6; Messaging System Reference §5 (Physician audit); SRS Phase 1 (30-Oct-2026) US-15.2",
+    "notes": "Split: auto-sent message QA moves to EPIC-RPT-US-005"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 124
+   },
+   "expect": {
+    "capability": "Protect audit log",
+    "userStory": "As a System, I should keep audit entries append-only and permanently, block every user (Administrators included) from editing or deleting them, and limit audit log access to permitted roles, so that the audit trail can be trusted."
+   },
+   "set": {
+    "userStory": "As a System, I should keep audit entries append-only for at least 6 years, block every user from editing or deleting them, and limit audit log access to permitted roles, so that the audit trail can be trusted.",
+    "status": "Modified",
+    "sourceRef": "PRD Audit requirement; Requirements Summary §6; SRS Phase 1 (30-Oct-2026) US-15.3",
+    "notes": "Was \"permanently\"; minimum 6 years"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 6
+   },
+   "expect": {
+    "capability": "Know the cost upfront",
+    "userStory": "As a Visitor, I should be able to see the visit fee, that it does not include the medication, and that I pay only if approved, so that the cost holds no surprises."
+   },
+   "set": {
+    "sourceRef": "Requirements Summary §1 (Pricing); MOM 2026-08-26 (Phase 1 scoping) §15 (KD 11) [00:26:36 – 00:27:00]; live design erica-khaki.vercel.app / and /conditions/uti; live design 2026-10-30; SRS Phase 1 (30-Oct-2026) US-1.1, §1.3",
+    "notes": "$39.99 for every visit type; replaces $49.99 refill"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 7
+   },
+   "expect": {
+    "capability": "Be screened before I start",
+    "userStory": "As a Visitor, I should be able to have my current state, age, and sex (for sex-specific conditions) checked on the website before I create an account, so that I am not led through a visit I cannot complete and none of my data is stored if I am stopped."
+   },
+   "set": {
+    "capability": "Complete the eligibility check",
+    "userStory": "As a Visitor, I should be able to complete a short eligibility check with my contact details, current state, age and sex (for sex-specific conditions) before I create an account, so that I know whether I can be treated online and nothing is stored if I am stopped.",
+    "status": "Modified",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §2–3 (KD 2–4); MOM 2026-10-29 (Integrations and design flow review) §4; SRS Phase 1 (30-Oct-2026) US-2.1",
+    "notes": "Adds contact details held in the browser session only; split into EPIC-ELIG-US-002, -004 and -005"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 8
+   },
+   "expect": {
+    "capability": "select my current state",
+    "userStory": "As a Visitor, I should be able to select the state I am in right now, so that I am only offered care that is legal where I am."
+   },
+   "set": {
+    "capability": "Current-state hard stop",
+    "userStory": "As a Visitor, I should be able to be stopped when I am physically in a restricted, blocked or unlicensed state, so that I am only offered care that is legal where I am.",
+    "status": "Modified",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-2.2",
+    "notes": "Check order: restricted list, condition block, active licence"
+   }
+  }
+ ]
+}

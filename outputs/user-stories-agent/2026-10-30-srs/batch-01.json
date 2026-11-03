@@ -1,0 +1,174 @@
+{
+ "changes": [
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 6
+   },
+   "expect": {
+    "capability": "All pending cases",
+    "userStory": "As a Physician, I should be able to see all pending cases ordered by submission time, with the visit type (acute or refill) shown on each case, so that I review cases in order and know which flow each one followed."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to see all pending cases ordered oldest first by submission time, with the visit type (acute, refill or note) shown on each case, so that I review cases in order and know which flow each one followed.",
+    "status": "Modified",
+    "sourceRef": "Requirements Summary §5 (Queue and case list); MOM 2026-10-26 (Discovery / workflow confirmation) §9 (KD 11); SRS Phase 1 (30-Oct-2026) US-11.1",
+    "notes": "Was \"sorted by wait time\"; refill is now a Phase 1 visit type; Design: no acute/refill column and rows not in strict submission order (/physician); Adds the note visit type; oldest first stated"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 7
+   },
+   "expect": {
+    "capability": "Search patients",
+    "userStory": "As a Physician, I should be able to search for any patient by name, date of birth, email or phone, so that I can open records outside the active queue."
+   },
+   "set": {
+    "userStory": "As a Physician or Staff, I should be able to search for any patient by name, date of birth, email or phone, so that I can open records outside the active queue.",
+    "status": "Modified",
+    "sourceRef": "live design erica-khaki.vercel.app \"Search patients\"; /physician/patients; SRS Phase 1 (30-Oct-2026) US-13.3",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Adds Staff"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 10
+   },
+   "expect": {
+    "capability": "Disposition segregation",
+    "userStory": "As a Physician, I should be able to view the queue separated by disposition, including a Rejected queue, so that I can work each type of case efficiently."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to view the queue in tabs for pending review, awaiting clarification, referred, declined and completed visits, so that I can work each type of case efficiently.",
+    "status": "Modified",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §16 (KD 20); SRS Phase 1 (30-Oct-2026) US-11.1",
+    "notes": "Was \"Rejected queue\"; SRS tab is Declined. Triage-referred visits appear only under Referred"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 12
+   },
+   "expect": {
+    "capability": "Notifications",
+    "userStory": "As a Physician, I should be able to receive an alert with no patient details when a new visit enters my queue, so that I can review it promptly."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to receive an alert with no patient details during review hours when a visit or escalated message is waiting or a visit nears the review target, and a summary of after-hours items at opening time, so that I do not need to watch the screen.",
+    "status": "Modified",
+    "sourceRef": "MOM 2025-08-28 (Pre-discovery) §6 [00:08:07]; SRS Phase 1 (30-Oct-2026) US-10.2",
+    "notes": "Adds escalated messages, SLA warning, after-hours summary, quiet outside review hours. Channel is an alert setting (SMS, email)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 15
+   },
+   "expect": {
+    "capability": "Facesheet",
+    "userStory": "As a Physician, I should be able to see an overview of the patient's clinical data (patient-reported conditions, allergies, medications, open and past visits, questionnaire results, messages), so that I have the clinical context in one place."
+   },
+   "set": {
+    "userStory": "As a Physician or Staff, I should be able to see a patient's facesheet with their overview, visits, prescriptions, messages and payments, so that I have the patient's context in one place.",
+    "status": "Modified",
+    "sourceRef": "Requirements Summary §5 (Physician Brief labels); PRD §8.2; SRS Phase 1 (30-Oct-2026) US-13.3",
+    "notes": "Adds Staff; tabs per SRS. Clinical data visible to Staff to confirm"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 22
+   },
+   "expect": {
+    "capability": "Licensure eligibility",
+    "userStory": "As a Physician, I should be able to see a licensure alert before review when the patient's current location does not match one of my licensed states, so that I only treat patients I am permitted to treat."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to see a licensure alert, with approval disabled, when I hold no active licence for the patient's state, so that I only treat patients I am permitted to treat.",
+    "status": "Modified",
+    "sourceRef": "Requirements Summary §5 (Licensure verification alert); MOM 2026-10-26 (Discovery / workflow confirmation) §2 (KD 3); SRS Phase 1 (30-Oct-2026) US-11.1, US-11.6",
+    "notes": "\"State of residence\" → current physical location (DP 11); Design disables approval and offers Refer or Reject; Adds approval disabled; Refer or Reject remain available"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 24
+   },
+   "expect": {
+    "capability": "Verify patient identity",
+    "userStory": "As a Physician, I should be able to compare the patient's ID photos and headshot with their details and mark the identity verified or not matching, so that I only prescribe for the right person."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to compare the patient's ID and selfie with their name and date of birth and mark the identity verified or not matching, so that I only prescribe for the right person.",
+    "status": "Modified",
+    "sourceRef": "EMR Dev Spec §6.5; MOM 2026-10-26 (Discovery / workflow confirmation) §5 (KD 8); live design erica-khaki.vercel.app case tab \"Photos\" (Verify identity / Doesn't match); SRS Phase 1 (30-Oct-2026) US-11.4",
+    "notes": "Approve stays disabled until Verified. Doesn't match asks for new photos through clarification. SRS Open Issue 22: re-verify after 12 months, replacing 2 years"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 29
+   },
+   "expect": {
+    "capability": "Referral disposition review",
+    "userStory": "As a Physician, I should be able to review a red-flagged visit before its referral is released to the patient, so that every case keeps my clinical oversight."
+   },
+   "set": {
+    "status": "Modified",
+    "capability": "Triage-referred visits",
+    "userStory": "As a Physician, I should be able to see visits referred at triage in my Referred list with all their answers, so that I keep clinical oversight without delaying the patient's referral.",
+    "sourceRef": "Requirements Summary §2 (RED FLAG); MOM 2026-10-26 (Discovery / workflow confirmation) §4 (KD 5); CIF Library legend p3; SRS Phase 1 (30-Oct-2026) US-4.6, US-11.1",
+    "notes": "Was \"review before release to the patient\". SRS Open Issue 1: instant referral assumed"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 37
+   },
+   "expect": {
+    "capability": "Decline a visit and select/enter a reason for the patient",
+    "userStory": "As a Physician, I should be able to reject a visit and record the reason in the chart, so that the visit moves to the Rejected queue and the patient is told clearly that the visit was not approved."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to reject a visit with one or more reasons and record them in the chart, so that the visit moves to Declined, the patient is not charged and they are told in the portal that it was not approved.",
+    "status": "Modified",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §16 (KD 20); SRS Phase 1 (30-Oct-2026) US-11.9",
+    "notes": "Adds chart reason, Rejected queue, no charge. Rejection SMS wording open (O4); Design: 11 reject reasons, multi-select, \"No charge\"; Rejected queue is now the Declined tab"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 44
+   },
+   "expect": {
+    "capability": "Cover during absence",
+    "userStory": "As a Coverage Physician, I should be able to review and decide the cases routed to me while the primary Physician is away, so that patients still get a timely review."
+   },
+   "set": {
+    "userStory": "As a Covering Physician, I should be able to review and decide the cases assigned to me while the primary Physician is away, so that patients still get a timely review.",
+    "sourceRef": "Requirements Summary §7 (Coverage physician); PRD §12.1-6; ecura-physician-dashboard.html (Escalate); SRS Phase 1 (30-Oct-2026) US-11.10, US-14.9",
+    "notes": "Multi-physician routing at launch or deferred — client decision (DP 40); SRS Open Issue 20: role exists, routing deferred. Stays TBD"
+   }
+  }
+ ]
+}

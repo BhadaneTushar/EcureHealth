@@ -1,0 +1,1201 @@
+{
+ "changes": [
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 7
+   },
+   "expect": {
+    "capability": "Eligibility hard stops",
+    "userStory": "As a Visitor, I should be able to be stopped when I am physically in a restricted, blocked or unlicensed state, am under 18, or my sex at birth does not fit a sex-specific condition, so that I am only offered care that applies to me and is legal where I am."
+   },
+   "set": {
+    "status": "Modified",
+    "notes": "State check order: restricted list, condition block, active licence. Under 18: direct to a pediatrician or primary care physician; DOB at account creation must also give 18+. Sex-specific conditions: UTI, yeast, BV: female. ED: male. Configurable per condition. Closes the age question: on return, age and sex come from the profile; only state is asked. To confirm; Merged EPIC-ELIG-US-004, EPIC-ELIG-US-005 (Duplicate: ELIG-002 now covers age and sex stops). Estimates added together; re-estimate; ID was EPIC-ELIG-US-002",
+    "storyId": "EPIC-WEB-US-014"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 19
+   },
+   "expect": {
+    "capability": "Age hard stop",
+    "userStory": "As a Visitor, I should be able to be stopped when I am under 18, so that I am directed to a pediatrician or primary care physician."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "DOB at account creation must also give 18+; Merged into EPIC-WEB-US-014"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 20
+   },
+   "expect": {
+    "capability": "Sex-at-birth hard stop",
+    "userStory": "As a Visitor, I should be able to be stopped when a sex-specific condition does not apply to my sex at birth, so that I am told to seek in-person care."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "UTI, yeast, BV: female. ED: male. Configurable per condition; Merged into EPIC-WEB-US-014"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 20
+   },
+   "expect": {
+    "capability": "View uploaded photos",
+    "userStory": "As a Physician, I should be able to view and zoom the photos the patient uploaded during intake, so that I can assess visible conditions such as rashes."
+   },
+   "set": {
+    "capability": "View uploaded photos and files",
+    "userStory": "As a Physician, I should be able to view and zoom every photo and document the patient uploaded for a visit, so that I can assess visible conditions and all clinical media sits with the chart.",
+    "status": "Modified",
+    "frontend": "8",
+    "backend": "8",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Merged EPIC-CASE-US-008 (Duplicate). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 21
+   },
+   "expect": {
+    "capability": "Attachments on facesheet",
+    "userStory": "As a Physician, I should be able to see every image and document the patient uploaded for a visit, so that all clinical media sits with the chart."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Overlaps row 22 (photos) — keep both unless the client merges them; Rewritten to the story format (actual role + benefit); scope unchanged; Merged into EPIC-CASE-US-007"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 4
+   },
+   "expect": {
+    "capability": "Find my condition",
+    "userStory": "As a Visitor, I should be able to find my condition by search, category tiles or an A–Z list, so that I reach the right care path quickly."
+   },
+   "set": {
+    "capability": "Find my condition",
+    "userStory": "As a Visitor, I should be able to find my condition by search, category tiles or browsing all conditions with short descriptions, so that I reach the right care path quickly.",
+    "status": "Modified",
+    "frontend": "12",
+    "backend": "12",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Merged EPIC-WEB-US-005 (Duplicate). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 15
+   },
+   "expect": {
+    "capability": "View all available conditions",
+    "userStory": "As a Visitor, I should be able to view all available conditions with short descriptions, so that I can choose the right care."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Overlaps row 4 (browse-all); Rewritten to the story format (actual role + benefit); scope unchanged; Merged into EPIC-WEB-US-001"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 66
+   },
+   "expect": {
+    "capability": "Structured Inbox",
+    "userStory": "As a Physician, I should be able to work physician-review and reopened threads in a structured inbox with the visit context beside them, so that no patient concern is missed."
+   },
+   "set": {
+    "status": "Modified",
+    "frontend": "4",
+    "backend": "8",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Only escalated and reopened threads reach this inbox; Merged EPIC-MSG-US-006 (Duplicate: reopened threads already reach this inbox). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 70
+   },
+   "expect": {
+    "capability": "Unresolved messages",
+    "userStory": "As a Physician, I should be able to receive a patient message when an automatic reply did not resolve the issue, so that unresolved problems still reach me."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Split: the 911 route is the patient story EPIC-MSG-US-007; reply configuration moves to EPIC-MSG-US-011. Whether emergency messages are also copied to Erica is open (Q8); Merged into EPIC-MSG-US-002"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 57
+   },
+   "expect": {
+    "capability": "Prescription Editing",
+    "userStory": "As a Physician, I should be able to change the medication, strength, directions, quantity or duration before approval, so that the prescription fits the patient."
+   },
+   "set": {
+    "status": "Modified",
+    "frontend": "8",
+    "backend": "8",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. 2025-08-28: dose is a standard guideline and edit = remove a medication (OI 4) — Q6; Merged EPIC-DEC-US-010 (Duplicate: same edit before approval). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 37
+   },
+   "expect": {
+    "capability": "Make changes and then approve",
+    "userStory": "As a Physician, I should be able to change the order and then approve in the same review, so that adjusting a case does not slow me down."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. Overlaps EPIC-ERX-US-002; Merged into EPIC-ERX-US-002"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 16
+   },
+   "expect": {
+    "capability": "Details",
+    "userStory": "As a Visitor, I should be able to read a condition's details, including who it is for and which treatments are available, so that I know whether it fits my need before I start."
+   },
+   "set": {
+    "capability": "View a condition page",
+    "userStory": "As a Visitor, I should be able to view a condition page with who it is for, the price and the medications offered, without an account, intake or payment, so that I know what Ecura can prescribe before I commit.",
+    "status": "Modified",
+    "frontend": "12",
+    "backend": "12",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Merged EPIC-WEB-US-002 (SRS US-1.4). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 5
+   },
+   "expect": {
+    "capability": "See medications before committing",
+    "userStory": "As a Visitor, I should be able to see the medications available for a condition without an account, intake or payment, so that I know what Ecura can prescribe before I commit."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Merged into EPIC-WEB-US-006"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 34
+   },
+   "expect": {
+    "capability": "Search for a pharmacy",
+    "userStory": "As a Patient, I should be able to search for a pharmacy by name, ZIP or address, so that I can use the pharmacy I want."
+   },
+   "set": {
+    "capability": "Find a pharmacy",
+    "userStory": "As a Patient, I should be able to see a list and map of pharmacies near my home address and search by name, ZIP or address, so that I can use the pharmacy I want.",
+    "status": "Modified",
+    "frontend": "6",
+    "backend": "6",
+    "notes": "Name and address search restored. To confirm; Merged EPIC-FUL-US-002 (SRS US-5.3). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 35
+   },
+   "expect": {
+    "capability": "List of nearby pharmacies",
+    "userStory": "As a Patient, I should be able to see a list and map of pharmacies near my home address, so that I can choose a convenient one."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Was near current device location (29-Oct). To confirm; Merged into EPIC-FUL-US-001"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 41
+   },
+   "expect": {
+    "capability": "Condition-specific questionnaire",
+    "userStory": "As a Patient, I should be able to complete a condition-specific questionnaire that adapts to my answers, so that the Physician gets the information my condition needs."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to complete a condition-specific questionnaire covering my symptoms, how long I have had them and my relevant medical history, so that the Physician gets the information my condition needs.",
+    "status": "Modified",
+    "frontend": "32",
+    "backend": "32",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Merged EPIC-INTAKE-US-002, EPIC-INTAKE-US-004, EPIC-INTAKE-US-005 (SRS US-4.1). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 42
+   },
+   "expect": {
+    "capability": "Select symptoms",
+    "userStory": "As a Patient, I should be able to select my symptoms from a checklist, so that I can report them quickly and accurately."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Merged into EPIC-INTAKE-US-001"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 44
+   },
+   "expect": {
+    "capability": "Symptoms",
+    "userStory": "As a Patient, I should be able to say how long I have had my symptoms, so that the Physician can judge urgency."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Merged into EPIC-INTAKE-US-001"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 45
+   },
+   "expect": {
+    "capability": "Medical History",
+    "userStory": "As a Patient, I should be able to answer questions about my relevant medical history, such as pregnancy status and chronic conditions, so that I am treated safely."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged (allergies are EPIC-MED-US-004); Merged into EPIC-INTAKE-US-001"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 66
+   },
+   "expect": {
+    "capability": "Medication allergies",
+    "userStory": "As a Patient, I should be able to declare my drug allergies before treatment is chosen or, as a returning patient, review and update the allergies I gave before, so that unsafe options are ruled out."
+   },
+   "set": {
+    "capability": "Record allergies and medications",
+    "userStory": "As a Patient, I should be able to declare my drug allergies and current medications or, as a returning patient, confirm or update them, so that unsafe options are ruled out.",
+    "status": "Modified",
+    "frontend": "8",
+    "backend": "8",
+    "notes": "Adds the returning-patient review (CIF Common elements: \"For returning patients: Please review and update your previously provided allergy information as needed.\"); Merged EPIC-MED-US-001 (SRS US-4.3). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 63
+   },
+   "expect": {
+    "capability": "Confirm or update my current medications",
+    "userStory": "As a Patient, I should be able to confirm or update my current medications, so that the Physician can check for interactions."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Merged into EPIC-MED-US-004"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 64
+   },
+   "expect": {
+    "capability": "Choose my medication",
+    "userStory": "As a Patient, I should be able to choose exactly one medication option, including its form, from my condition's curated list, so that I get the treatment I prefer."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to choose exactly one medication option, including its form, from my condition's curated list, or let the Physician choose, so that my preference is known.",
+    "status": "Modified",
+    "notes": "Replaces per-condition selection rules. Conflicts with the CIF combination rule. To confirm; Merged EPIC-MED-US-006 (SRS US-4.4). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 68
+   },
+   "expect": {
+    "capability": "Let the Physician choose",
+    "userStory": "As a Patient, I should be able to let the Physician choose my medication instead of picking one, so that I can get treated when I am unsure which option fits."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Merged into EPIC-MED-US-002"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 74
+   },
+   "expect": {
+    "capability": "Raise an issue in a defined way",
+    "userStory": "As a Patient, I should be able to send a message about a visit within its messaging window by choosing a topic and reason, with an optional short detail, so that I get the right help quickly."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to send a message about a visit within its 7-day messaging window by choosing a topic and reason, such as a records request, with an optional short detail, and be told when the window has closed, so that I get the right help quickly.",
+    "status": "Modified",
+    "notes": "Removes messaging while under review; opens on approval. To confirm; Merged EPIC-MSG-US-013, EPIC-MSG-US-014 (SRS US-9.1). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 78
+   },
+   "expect": {
+    "capability": "Send my records",
+    "userStory": "As a Patient, I should be able to ask for my records to be sent to another clinician, so that my other providers have a record of my Ecura care."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Who fulfils the request is not stated; Merged into EPIC-MSG-US-007"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 79
+   },
+   "expect": {
+    "capability": "See messaging window closed",
+    "userStory": "As a Patient, I should be able to see that messaging for a visit has closed 7 days after approval, with advice to start a new visit or see someone in person, so that I know where to go for further care."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "SRS Open Issue 10: 7 days from approval; Merged into EPIC-MSG-US-007"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 77
+   },
+   "expect": {
+    "capability": "Crisis line for self-harm",
+    "userStory": "As a Patient, I should be able to reach the 988 crisis line immediately when I say I am having thoughts of harming myself, so that I get help right away instead of waiting for a reply."
+   },
+   "set": {
+    "capability": "Emergency and crisis alerts",
+    "userStory": "As a Patient, I should be able to see a full-screen 911 alert, or the 988 line for thoughts of self-harm, when I select a serious symptom in a message, so that I get help right away instead of waiting for a reply.",
+    "status": "Modified",
+    "notes": "Wording verbatim from the Messaging System Reference; Merged EPIC-MSG-US-015 (SRS US-9.3). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 80
+   },
+   "expect": {
+    "capability": "Emergency alert from a message",
+    "userStory": "As a Patient, I should be able to see a full-screen 911 alert when I select a serious symptom in a message, so that I get emergency care without waiting for a reply."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "No message is sent; the event is logged. 988 is EPIC-MSG-US-010; Merged into EPIC-MSG-US-010"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 84
+   },
+   "expect": {
+    "capability": "See $0 visits",
+    "userStory": "As a Patient, I should be able to view my payment history with receipts, including declined and referred visits shown at $0, so that I can see I was charged only for approved care."
+   },
+   "set": {
+    "capability": "Payments and receipts",
+    "userStory": "As a Patient, I should be able to view my payments and receipts, including $0 visits, so that I can see I was charged only for approved care.",
+    "status": "Modified",
+    "frontend": "4",
+    "backend": "4",
+    "notes": "Merged EPIC-PAY-US-006 (SRS US-8.8). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 83
+   },
+   "expect": {
+    "capability": "Confirmation",
+    "userStory": "As a Patient, I should be able to receive a receipt when my card is charged, so that I have a record of the payment."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Merged into EPIC-PAY-US-007"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 92
+   },
+   "expect": {
+    "capability": "Receive a summary",
+    "userStory": "As a Patient, I should be able to view and download a condition-specific after-visit summary for each approved visit, so that I understand my treatment plan."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to view and download a condition-specific after-visit summary and read my care instructions and warning signs for each approved visit, so that I understand my treatment plan.",
+    "status": "Modified",
+    "frontend": "6",
+    "backend": "6",
+    "notes": "Removes \"diagnosis\" wording (DP 10). Design now has an After-visit summary button; print confirmed on the call. Printing not tested; Merged EPIC-PORTAL-US-005 (SRS US-8.4). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 93
+   },
+   "expect": {
+    "capability": "Care instructions",
+    "userStory": "As a Patient, I should be able to read care instructions and warning signs for my treatment, so that I know when to seek more help."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Merged into EPIC-PORTAL-US-004"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 88
+   },
+   "expect": {
+    "capability": "My visit status (pending review, approved, declined)",
+    "userStory": "As a Patient, I should be able to see my visit status (submitted, under review, clarification requested, approved, referred, not approved, expired) in real time, so that I know where my visit stands."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to see my visit status (submitted, under review, clarification requested, approved, referred, not approved, expired) and expected review time in real time, so that I know where my visit stands.",
+    "status": "Modified",
+    "frontend": "10",
+    "backend": "10",
+    "notes": "Adds clarification requested and referred (DP 16); Adds expired: no reply to a clarification within 72 h (EMR Dev Spec §2, §3.3); Merged EPIC-PORTAL-US-002 (SRS US-8.1). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 89
+   },
+   "expect": {
+    "capability": "Estimated wait time",
+    "userStory": "As a Patient, I should be able to see the expected review time for my visit, so that I know when to expect a decision."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Expected time shown as {review_eta}, e.g. \"by about 9:00am ET\", from review hours 7am–1am ET; new visits 2-hour target (Q3, DP 15); Merged into EPIC-PORTAL-US-001"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 38
+   },
+   "expect": {
+    "capability": "Decline a visit and select/enter a reason for the patient",
+    "userStory": "As a Physician, I should be able to reject a visit with one or more reasons and record them in the chart, so that the visit moves to Declined, the patient is not charged and they are told in the portal that it was not approved."
+   },
+   "set": {
+    "capability": "Reject a visit",
+    "userStory": "As a Physician, I should be able to reject a visit with one or more reasons, using a pre-filled Rejection Response Library message I can edit, so that the visit moves to Declined, the patient is not charged and they are told in the portal that it was not approved.",
+    "status": "Modified",
+    "frontend": "14",
+    "backend": "14",
+    "notes": "Adds chart reason, Rejected queue, no charge. Rejection SMS wording open (O4); Design: 11 reject reasons, multi-select, \"No charge\"; Rejected queue is now the Declined tab; Merged EPIC-DEC-US-001, EPIC-DEC-US-002, EPIC-DEC-US-003 (SRS US-11.9). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 27
+   },
+   "expect": {
+    "capability": "Response library selection",
+    "userStory": "As a Physician, I should be able to have the matching Rejection Response Library message pre-filled by condition and reason, so that I confirm rather than compose the rejection."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Merged into EPIC-DEC-US-011"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 28
+   },
+   "expect": {
+    "capability": "Edit before release",
+    "userStory": "As a Physician, I should be able to edit the pre-filled rejection message before releasing it, so that the wording fits the case."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Merged into EPIC-DEC-US-011"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 29
+   },
+   "expect": {
+    "capability": "Release to patient",
+    "userStory": "As a Physician, I should be able to release the rejection to the patient, so that the patient learns the visit was reviewed and not approved."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Merged into EPIC-DEC-US-011"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 39
+   },
+   "expect": {
+    "capability": "Refer",
+    "userStory": "As a Physician, I should be able to refer a patient to in-person care at a chosen level of care, so that needs beyond asynchronous care get the right next step."
+   },
+   "set": {
+    "capability": "Refer to in-person care",
+    "userStory": "As a Physician, I should be able to refer a patient to in-person care at a chosen level, using a pre-filled message and note I can edit, and release it to the portal with an SMS and email that only say to log in, so that the patient gets the right next step securely.",
+    "status": "Modified",
+    "frontend": "16",
+    "backend": "20",
+    "notes": "Client comment (stop at hard stops) is now met by the website hard stops — PtP row 7; Client comment (stop at hard stops) is met by the website hard stops (EPIC-ELIG-US-001); Rewritten to the story format (actual role + benefit); scope unchanged; Merged EPIC-DEC-US-005, EPIC-DEC-US-006, EPIC-DEC-US-007 (SRS US-11.8). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 31
+   },
+   "expect": {
+    "capability": "Auto-generated referral document",
+    "userStory": "As a Physician, I should be able to have the in-person referral page pre-filled with the clinical reason and recommended level of care from the Rejection Response Library, so that I do not write referrals from scratch."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Was an auto-generated document; referrals are pages, not files; Merged into EPIC-DEC-US-012"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 32
+   },
+   "expect": {
+    "capability": "Edit referral before release",
+    "userStory": "As a Physician, I should be able to edit the referral and add a clinical note before releasing it, so that the in-person guidance is accurate."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Merged into EPIC-DEC-US-012"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 33
+   },
+   "expect": {
+    "capability": "Referral delivery",
+    "userStory": "As a Physician, I should be able to release the referral to the patient's portal, with an SMS and email that only tell the patient to log in, so that the patient receives the in-person care instruction securely."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Was \"by email/SMS\"; SMS and email carry no PHI; Merged into EPIC-DEC-US-012"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 41
+   },
+   "expect": {
+    "capability": "Auto-drafted chart note",
+    "userStory": "As a Physician, I should be able to have the chart note drafted from the intake answers and my decision, with the CIF's pre-written internal note added for each red-flag answer, so that I do not write notes from scratch and every rejection reason is documented."
+   },
+   "set": {
+    "capability": "Complete the chart note",
+    "userStory": "As a Physician, I should be able to have the chart note drafted from the intake answers and my decision, with the CIF internal note for each red-flag answer, and sign it when I decide, so that the visit record is complete and locked.",
+    "status": "Modified",
+    "frontend": "8",
+    "backend": "8",
+    "notes": "Adds the red-flag internal note from the CIF. Red-flag handling itself open (digest conflict #2, DP 6); Merged EPIC-DEC-US-015 (SRS US-11.5). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 42
+   },
+   "expect": {
+    "capability": "Digitally sign visit documentation",
+    "userStory": "As a Physician, I should be able to sign the chart note when I decide, so that the visit record is legally complete and locked."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Merged into EPIC-DEC-US-014"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 100
+   },
+   "expect": {
+    "capability": "Red flag criteria",
+    "userStory": "As a Physician, I should be able to define red-flag rules for each condition, with the physician note and linked rejection message, without a release, so that clinical logic evolves with real cases."
+   },
+   "set": {
+    "capability": "Red and yellow flag rules",
+    "userStory": "As a Physician, I should be able to define red and yellow flag rules for each condition, with the physician note and linked rejection message, without a release, so that clinical logic evolves with real cases.",
+    "status": "Modified",
+    "frontend": "8",
+    "backend": "8",
+    "notes": "Closes the deployment conflict for flags; Merged EPIC-CFG-US-010 (SRS US-14.3). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 101
+   },
+   "expect": {
+    "capability": "Yellow flag criteria",
+    "userStory": "As a Physician, I should be able to define the yellow-flag answers for each condition and the clinician note shown with each, so that judgement calls reach me without stopping the visit."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Adds the clinician note shown in EPIC-CASE-US-006 (CIF Legend p3); Role per SRS §1.4: no Administrator role; Merged into EPIC-CFG-US-009"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 104
+   },
+   "expect": {
+    "capability": "Maintain state lists",
+    "userStory": "As a Physician, I should be able to maintain the async-restricted state list and the launch-state list as separate configurations, so that hard stops and marketing reach are managed independently."
+   },
+   "set": {
+    "capability": "Manage state lists",
+    "userStory": "As a Physician, I should be able to maintain the restricted-state list, per-condition blocks and launch-state list, so that hard stops and marketing reach are managed independently.",
+    "status": "Modified",
+    "frontend": "4",
+    "backend": "4",
+    "notes": "Updated state list pending from the client. DP 27; Design launch list (CA, CT, FL, IA, IL, ME, MI, NC, PA, WI) differs from the PRD list (K8); Role per SRS §1.4: no Administrator role; Merged EPIC-CFG-US-012 (SRS US-14.4). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 103
+   },
+   "expect": {
+    "capability": "Per-condition state blocks",
+    "userStory": "As a Physician, I should be able to block additional states for an individual condition, so that condition-specific state rules are enforced."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Role per SRS §1.4: no Administrator role; Merged into EPIC-CFG-US-013"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 84
+   },
+   "expect": {
+    "capability": "Publish questionnaire versions",
+    "userStory": "As a Physician, I should be able to publish a new version of a questionnaire and see its version history, so that in-progress visits finish on the version they started."
+   },
+   "set": {
+    "capability": "Preview and publish questionnaires",
+    "userStory": "As a Physician, I should be able to preview a questionnaire, publish a new version and see its version history, so that in-progress visits finish on the version they started.",
+    "status": "Modified",
+    "frontend": "16",
+    "backend": "12",
+    "notes": "Delete → archive; answers keep their form version; Design versions all configuration (Save draft / Publish); Was update or archive; Merged EPIC-CFG-US-002 (SRS US-14.3). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 83
+   },
+   "expect": {
+    "capability": "Preview form",
+    "userStory": "As a Physician, I should be able to preview a questionnaire as patients will see it, so that I can check it before publishing."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Role per SRS §1.4: no Administrator role; Merged into EPIC-CFG-US-003"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 108
+   },
+   "expect": {
+    "capability": "Sign in",
+    "userStory": "As a Physician or Staff, I should be able to sign in to the Provider Portal with my email and password, so that I can reach my work securely."
+   },
+   "set": {
+    "capability": "Sign in and sign out",
+    "userStory": "As a Physician or Staff, I should be able to sign in to the Provider Portal with my email and password and log out when I finish, so that I can reach my work securely.",
+    "status": "Modified",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged. Leading \"- \" removed; Role per SRS §1.4: no Administrator role; Merged EPIC-AUTH-US-013 (Matches patient story EPIC-AUTH-US-005). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 113
+   },
+   "expect": {
+    "capability": "Log Out",
+    "userStory": "As a Physician or Staff, I should be able to log out of the Provider Portal, so that no one can use my session after I finish."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Automatic sign-out after inactivity is EPIC-AUTH-US-011; Role per SRS §1.4: no Administrator role; Merged into EPIC-AUTH-US-002"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 121
+   },
+   "expect": {
+    "capability": "Record PHI access",
+    "userStory": "As a System, I should record an audit entry every time a user views, creates, updates or deletes patient information, with the user, role, action, date and time, patient, affected record and outcome, so that all PHI access can be traced."
+   },
+   "set": {
+    "capability": "Record all audit events",
+    "userStory": "As a System, I should record an audit entry for every view or change of patient data, clinical decision, prescription, charge, refund, sign-in and configuration change, so that all activity can be traced.",
+    "status": "Modified",
+    "notes": "Merged EPIC-AUDIT-US-002, EPIC-AUDIT-US-003 (SRS US-15.3). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 122
+   },
+   "expect": {
+    "capability": "Record clinical and admin actions",
+    "userStory": "As a System, I should record an audit entry for every acknowledgment tick and reset, visit decision, prescription, refund and configuration change, with the previous and new values, so that every clinical and business decision can be traced."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Merged into EPIC-AUDIT-US-001"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 123
+   },
+   "expect": {
+    "capability": "Record access events",
+    "userStory": "As a System, I should record sign-in, failed sign-in, sign-out, MFA and role or permission changes, so that account access can be traced."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Not in client documents; HIPAA audit controls; Merged into EPIC-AUDIT-US-001"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 124
+   },
+   "expect": {
+    "capability": "View and filter audit log",
+    "userStory": "As a Physician, I should be able to view the audit log and filter it by date range, action type, user, patient and module, so that I can trace who did what and when."
+   },
+   "set": {
+    "capability": "View and export audit log",
+    "userStory": "As a Physician, I should be able to view, filter and export the audit log and see the previous and new value of each change, so that I can trace who did what and share it for compliance review.",
+    "status": "Modified",
+    "notes": "DP 39; Replaces EPIC-RPT-US-004; Physician access to full log open; Role per SRS §1.4: no Administrator role; Merged EPIC-AUDIT-US-005, EPIC-AUDIT-US-007 (SRS US-15.3). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 125
+   },
+   "expect": {
+    "capability": "View change details",
+    "userStory": "As a Physician, I should be able to open an audit entry and see the previous and new value of each changed field, so that I can see exactly what changed."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Not in client documents; Role per SRS §1.4: no Administrator role; Merged into EPIC-AUDIT-US-004"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 127
+   },
+   "expect": {
+    "capability": "Export audit log",
+    "userStory": "As a Physician, I should be able to export the filtered audit log to CSV, so that I can share it for compliance review."
+   },
+   "set": {
+    "status": "Removed",
+    "notes": "Role per SRS §1.4: no Administrator role; Merged into EPIC-AUDIT-US-004"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 12
+   },
+   "expect": {
+    "capability": "Notifications",
+    "userStory": "As a Physician, I should be able to receive an alert with no patient details during review hours when a visit or escalated message is waiting or a visit nears the review target, and a summary of after-hours items at opening time, so that I do not need to watch the screen."
+   },
+   "set": {
+    "storyId": "EPIC-QUEUE-US-008",
+    "notes": "Adds escalated messages, SLA warning, after-hours summary, quiet outside review hours. Channel is an alert setting (SMS, email); ID was EPIC-NOTIF-US-001"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 24
+   },
+   "expect": {
+    "capability": "Verify patient identity",
+    "userStory": "As a Physician, I should be able to compare the patient's ID and selfie with their name and date of birth and mark the identity verified or not matching, so that I only prescribe for the right person."
+   },
+   "set": {
+    "storyId": "EPIC-CASE-US-011",
+    "notes": "Approve stays disabled until Verified. Doesn't match asks for new photos through clarification. SRS Open Issue 22: re-verify after 12 months, replacing 2 years; ID was EPIC-IDV-US-002"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 25
+   },
+   "expect": {
+    "capability": "Silent flag capture",
+    "userStory": "As a Physician, I should be able to have red and yellow flags recorded silently on every answer change, with earlier answers kept, so that patients cannot change answers to get through."
+   },
+   "set": {
+    "storyId": "EPIC-CASE-US-012",
+    "notes": "ID was EPIC-INTAKE-US-012"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 78
+   },
+   "expect": {
+    "capability": "Review hours and closed days",
+    "userStory": "As a Physician, I should be able to set my review hours and mark days as closed, so that patients are told when their visit or message will be reviewed."
+   },
+   "set": {
+    "storyId": "EPIC-USR-US-005",
+    "notes": "SRS Open Issue 16: 7 days; holidays through closures. Replaces the open item on days; ID was EPIC-CFG-US-016"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 80
+   },
+   "expect": {
+    "capability": "Manage physician licences",
+    "userStory": "As a Physician, I should be able to keep my licences up to date, so that eligibility, approvals and my credentials page stay correct."
+   },
+   "set": {
+    "storyId": "EPIC-USR-US-006",
+    "notes": "One record feeds all three; ID was EPIC-CFG-US-018"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 8
+   },
+   "expect": {
+    "capability": "Confirm state on return",
+    "userStory": "As a returning Patient, I should be able to confirm my current state each time I start a visit, without repeating my sex or age, so that I only re-answer what can change."
+   },
+   "set": {
+    "storyId": "EPIC-WEB-US-015",
+    "notes": "Closes the age question: age and sex come from the profile; only state is asked. To confirm; ID was EPIC-ELIG-US-003"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 21
+   },
+   "expect": {
+    "capability": "See I am eligible",
+    "userStory": "As an eligible Visitor, I should be able to see what happens next, with my review ETA and payment note, so that I know to activate my account and finish my assessment."
+   },
+   "set": {
+    "storyId": "EPIC-WEB-US-016",
+    "notes": "ID was EPIC-ELIG-US-006"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 12
+   },
+   "expect": {
+    "capability": "See why I cannot be treated",
+    "userStory": "As a Visitor, I should be able to see an on-screen referral page when a hard stop ends my visit, explaining why Ecura cannot help and what care to seek, so that I know where to go next."
+   },
+   "set": {
+    "storyId": "EPIC-WEB-US-017",
+    "notes": "Printable; nothing stored or emailed; no charge; Design dialog has no \"what care to seek\" and offers \"Change my answer\" (K11); ID was EPIC-REF-US-001"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 29
+   },
+   "expect": {
+    "capability": "Activate my account",
+    "userStory": "As a new Patient, I should be able to enter the code emailed to me and set a password, so that I can access my portal and go straight to my questionnaire."
+   },
+   "set": {
+    "storyId": "EPIC-AUTH-US-016",
+    "notes": "Account creation is now EPIC-AUTH-US-015; ID was EPIC-WEB-US-004"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 49
+   },
+   "expect": {
+    "capability": "Refill limit",
+    "userStory": "As a Patient, I should be able to see when I have reached two approved bridge refills for a condition in 12 months and be directed to my own doctor, so that I understand the bridging limit and am not charged."
+   },
+   "set": {
+    "storyId": "EPIC-INTAKE-US-019",
+    "notes": "Per condition; only approved refills count; no visit created. SRS Open Issue 5: rolling 12 months; ID was EPIC-RET-US-001"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 50
+   },
+   "expect": {
+    "capability": "Shorter return questionnaire",
+    "userStory": "As a Patient, I should be able to complete a shorter return questionnaire when I come back for a condition I was treated for, so that I do not repeat the full intake."
+   },
+   "set": {
+    "storyId": "EPIC-INTAKE-US-020",
+    "notes": "Follow-up questions not yet drafted by the client (A14). DP 29; ID was EPIC-RET-US-002"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 51
+   },
+   "expect": {
+    "capability": "Recurrence redirect",
+    "userStory": "As a Patient, I should be able to see a clinical explanation and a referral when I reach a condition's recurrence limit, so that I know to seek in-person care and am not charged."
+   },
+   "set": {
+    "storyId": "EPIC-INTAKE-US-021",
+    "notes": "Thresholds per condition from the CIF. DP 29; ID was EPIC-RET-US-003"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 52
+   },
+   "expect": {
+    "capability": "Upload condition photos",
+    "userStory": "As a Patient, I should be able to upload photos of my condition after my questionnaire passes screening, so that the Physician can assess it visually."
+   },
+   "set": {
+    "storyId": "EPIC-INTAKE-US-022",
+    "notes": "Closes PRD §12.2-13: about 20 conditions, set per condition; ID was EPIC-FUL-US-007"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 56
+   },
+   "expect": {
+    "capability": "Referral at submit",
+    "userStory": "As a Patient, I should be able to see a general in-person referral with urgent care near me and my primary care physician when I submit a questionnaire my answers flag red, without being asked for ID, pharmacy or payment, so that I know where to go and am not charged."
+   },
+   "set": {
+    "storyId": "EPIC-INTAKE-US-023",
+    "notes": "Trigger is Submit questionnaire. \"At least two urgent cares\" dropped. To confirm; ID was EPIC-REF-US-003"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 94
+   },
+   "expect": {
+    "capability": "Answer a clarification",
+    "userStory": "As a Patient, I should be able to answer the Physician's clarification request in my portal, so that my visit can continue to a decision."
+   },
+   "set": {
+    "storyId": "EPIC-PORTAL-US-014",
+    "notes": "Expires after 72 h with no charge (DP 19); Patient screen not in the design; ID was EPIC-CLAR-US-001"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 95
+   },
+   "expect": {
+    "capability": "View my referral",
+    "userStory": "As a Patient, I should be able to view a referral page for a visit that was not approved or was referred, with the next step, the Physician's note and $0 charged, so that I know where to get in-person care."
+   },
+   "set": {
+    "storyId": "EPIC-PORTAL-US-015",
+    "notes": "Details visible only after sign-in; ID was EPIC-REF-US-002"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 101
+   },
+   "expect": {
+    "capability": "Download my note",
+    "userStory": "As a Patient, I should be able to download my approved note from the portal, so that I can give it to my employer or school."
+   },
+   "set": {
+    "storyId": "EPIC-PORTAL-US-016",
+    "notes": "Card charged when the note is issued; note cannot be changed; ID was EPIC-INTAKE-US-018"
+   }
+  }
+ ]
+}

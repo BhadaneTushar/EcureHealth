@@ -1,0 +1,176 @@
+{
+ "changes": [
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 45
+   },
+   "expect": {
+    "capability": "Issue a work or school note",
+    "userStory": "As a Physician, I should be able to review a work-note request and issue a signed note to the patient's portal, so that the patient has valid documentation."
+   },
+   "set": {
+    "status": "Modified",
+    "userStory": "As a Physician, I should be able to review a work or school note request and issue a signed, locked PDF note to the patient's portal, so that the patient has valid documentation.",
+    "sourceRef": "PRD §6.7 (WORK NOTE); ecura-work-note.html; SRS Phase 1 (30-Oct-2026) US-7.3",
+    "notes": "No physician UI in any prototype; no CIF (PRD §12.2-6); Design /visit/worknote shows limits (max 5 days, no backdating, 1/month, 3 per 6 months, 6/year); SRS Open Issue 13: in Phase 1 scope, note PDF allowed"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 58
+   },
+   "expect": {
+    "capability": "e-Prescribing",
+    "userStory": "As a Physician, I should be able to send the prescription electronically to the selected pharmacy when I approve, so that the patient can collect it without delay."
+   },
+   "set": {
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-12.1, US-12.3",
+    "notes": "Charge is on approval, not after transmission. SRS Open Issue 2: moment of charge unconfirmed"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 60
+   },
+   "expect": {
+    "capability": "Resend or cancel prescription",
+    "userStory": "As a Physician, I should be able to see a failed transmission retried once automatically and then resend or cancel it, with the visit left unapproved and the patient uncharged until it succeeds, so that the patient still gets the medication."
+   },
+   "set": {
+    "capability": "Handle a failed transmission",
+    "userStory": "As a Physician, I should be able to see a failed transmission retried once automatically and then resend it, change the pharmacy or cancel the prescription, so that the patient still gets the medication or the visit closes cleanly.",
+    "status": "Modified",
+    "sourceRef": "EMR Dev Spec §6.1 (transmission failure); SRS Phase 1 (30-Oct-2026) US-12.2",
+    "notes": "Adds change pharmacy; cancelling closes the visit with no charge. Was \"left unapproved\". To confirm"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 62
+   },
+   "expect": {
+    "capability": "Cross-state pharmacy warning",
+    "userStory": "As a Physician, I should be able to see a warning when the patient's pharmacy is in a different state from the one they declared, so that I only send prescriptions where I can prescribe."
+   },
+   "set": {
+    "status": "Modified",
+    "userStory": "As a Physician, I should be able to see a flag when the patient's pharmacy is in a different state from the one they declared, so that I only send prescriptions where I can prescribe.",
+    "sourceRef": "MOM 2026-08-26 (Phase 1 scoping) §4 [00:29:52 – 00:30:48]; MOM 2026-10-26 (Discovery / workflow confirmation) §2; live design erica-khaki.vercel.app \"Pharmacy is in Connecticut; patient declared Ohio\"; SRS Phase 1 (30-Oct-2026) US-5.3, US-11.3",
+    "notes": "Phase 1 confirmed by the SRS. Was \"added later\" (Q10)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 64
+   },
+   "expect": {
+    "capability": "Structured Inbox",
+    "userStory": "As a Physician, I should be able to work patient messages in a structured inbox with unread and needs-reply indicators, so that no patient message is missed."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to work physician-review and reopened threads in a structured inbox with the visit context beside them, so that no patient concern is missed.",
+    "status": "Modified",
+    "sourceRef": "live design erica-khaki.vercel.app /physician/messages; SRS Phase 1 (30-Oct-2026) US-13.1",
+    "notes": "Rewritten to the story format (actual role + benefit); scope unchanged; Only escalated and reopened threads reach this inbox"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 65
+   },
+   "expect": {
+    "capability": "Response Templates",
+    "userStory": "As a Physician, I should be able to reply from response templates and create, edit and delete my templates, so that I answer common questions consistently."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to reply to a thread from a template or with my own text, so that I answer common questions consistently.",
+    "status": "Modified",
+    "sourceRef": "live design erica-khaki.vercel.app \"Reply from template\", \"Templates\"; SRS Phase 1 (30-Oct-2026) US-13.1",
+    "notes": "Template maintenance moves to EPIC-CFG-US-019"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 66
+   },
+   "expect": {
+    "capability": "Thread Locking",
+    "userStory": "As a Physician, I should be able to have a thread close after I respond, so that patient messaging stays within its defined scope."
+   },
+   "set": {
+    "status": "Modified",
+    "capability": "Resolve a thread",
+    "userStory": "As a Physician, I should be able to resolve a thread once it is dealt with, so that my inbox shows only open concerns while the patient can still reopen it within the messaging window.",
+    "sourceRef": "Messaging System Reference §1; MOM 2026-10-26 (Discovery / workflow confirmation) §15 (KD 19); Corrections to the Auto-Response Template Library (Dr. Perez, 27-Oct-2026) p1 #4; SRS Phase 1 (30-Oct-2026) US-13.1, US-9.4",
+    "notes": "Was thread locking. Resolving without a reply needs a reason"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 69
+   },
+   "expect": {
+    "capability": "Automatic reply rules",
+    "userStory": "As a Physician or Administrator, I should be able to set which message reasons get an automatic reply, so that routine questions resolve without my time."
+   },
+   "set": {
+    "capability": "Message routing",
+    "userStory": "As a Physician, I should be able to have common questions answered automatically and only real concerns routed to me, so that I can manage message volume as a solo physician.",
+    "status": "Modified",
+    "sourceRef": "Messaging System Reference §1; MOM 2026-10-26 (Discovery / workflow confirmation) §15 (KD 18); live design erica-khaki.vercel.app Content libraries (Auto-send / Physician review / Emergency); SRS Phase 1 (30-Oct-2026) US-9.2",
+    "notes": "Routing order: emergency, physician review, auto-send. Topic routing is held in configuration"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 71
+   },
+   "expect": {
+    "capability": "Emergency stops flagged",
+    "userStory": "As a Physician, I should be able to see every emergency stop a patient reaches in messaging recorded in the visit record and flagged on my dashboard, so that I can follow up at my next review."
+   },
+   "set": {
+    "capability": "Emergency events flagged",
+    "userStory": "As a Physician, I should be able to see every emergency event a patient reaches in intake or messaging recorded on the visit and flagged at the top of my queue, so that I can follow up at my next review.",
+    "status": "Modified",
+    "sourceRef": "Corrections to the Auto-Response Template Library (Dr. Perez, 27-Oct-2026) p1 #2; SRS Phase 1 (30-Oct-2026) US-4.8, US-9.3",
+    "notes": "\"This is a flag, not an overnight page.\" The patient's immediate 911 alert is unchanged. Whether the 988 self-harm stop is also logged is open; Adds intake emergency events"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "row": 73
+   },
+   "expect": {
+    "capability": "Profile",
+    "userStory": "As a Physician, I should be able to view and edit my profile details, including NPI and licensed states, so that licensure checks and prescriptions use my current credentials."
+   },
+   "set": {
+    "userStory": "As a Physician, I should be able to view and edit my profile details, including NPI and credentials, so that prescriptions use my current credentials.",
+    "status": "Modified",
+    "sourceRef": "PRD §9.6; EMR Dev Spec §2 (PHYSICIANS); SRS Phase 1 (30-Oct-2026) US-14.8, US-14.9",
+    "notes": "Licences move to EPIC-CFG-US-018"
+   }
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "changes": [
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 61
+   },
+   "expect": {
+    "capability": "Review and consent to telemedicine treatment",
+    "userStory": "As a Patient, I should be able to read each consent form from a link and accept the visit confirmations and telemedicine consents before I save my card, so that I understand the terms of asynchronous care."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to read and accept the required consents before I submit my questionnaire, so that I understand the terms of asynchronous care.",
+    "status": "Modified",
+    "sourceRef": "live design erica-khaki.vercel.app \"Review & confirm\"; CIF Library Common elements (Confirmation); MOM 2026-10-29 (Integrations and design flow review) §8 [00:20:00]; SRS Phase 1 (30-Oct-2026) US-4.5",
+    "notes": "Moved from before card to before Submit questionnaire (28-Oct email per SRS)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 62
+   },
+   "expect": {
+    "capability": "Review and submit",
+    "userStory": "As a Patient, I should be able to review all my answers, edit them and confirm they are accurate before I submit, so that the Physician decides on correct information."
+   },
+   "set": {
+    "capability": "Review and submit my visit",
+    "userStory": "As a Patient, I should be able to review my condition, treatment preference, pharmacy, card and price and submit my visit, so that it reaches the Physician.",
+    "status": "Modified",
+    "sourceRef": "live design erica-khaki.vercel.app \"Review and submit\"; SRS Phase 1 (30-Oct-2026) US-5.5, US-4.6",
+    "notes": "Was edit answers; answers lock at Submit questionnaire"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 64
+   },
+   "expect": {
+    "capability": "Raise an issue in a defined way",
+    "userStory": "As a Patient, I should be able to raise an issue about a specific visit, including while it is under review, only by choosing a topic and sub-option, with an optional short detail, so that routine questions resolve automatically, urgent ones route to emergency care, and only genuine clinical issues reach the Physician."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to send a message about a visit within its messaging window by choosing a topic and reason, with an optional short detail, so that I get the right help quickly.",
+    "status": "Modified",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §15 (KD 18); Messaging System Reference §1; MOM 2026-10-29 (Integrations and design flow review) §7 [00:15:00, 00:30:00]; SRS Phase 1 (30-Oct-2026) US-9.1",
+    "notes": "Removes messaging while under review; opens on approval. To confirm"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 66
+   },
+   "expect": {
+    "capability": "Reopen or follow up on a closed thread",
+    "userStory": "As a Patient, I should be able to reopen an unresolved concern or start a new visit from a closed thread, so that I can still get help in a structured way."
+   },
+   "set": {
+    "status": "Modified",
+    "capability": "Resolve or reopen a thread",
+    "userStory": "As a Patient, I should be able to read replies, mark a thread resolved and reopen a concern that was not solved within the messaging window, so that I can still get help in a structured way.",
+    "sourceRef": "Requirements Summary §4 (No open chat box); Messaging System Reference §1; Corrections to the Auto-Response Template Library (Dr. Perez, 27-Oct-2026) p1 #4; MOM 2026-10-29 (Integrations and design flow review) §7; SRS Phase 1 (30-Oct-2026) US-9.4",
+    "notes": "Replaces the permanent lock"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 69
+   },
+   "expect": {
+    "capability": "See messaging window closed",
+    "userStory": "As a Patient, I should be able to see that new messages are closed one week after my visit, with advice to see someone in person if I still need help, so that I know where to go for further care."
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to see that messaging for a visit has closed 7 days after approval, with advice to start a new visit or see someone in person, so that I know where to go for further care.",
+    "status": "Modified",
+    "sourceRef": "MOM 2026-10-29 (Integrations and design flow review) §7 [00:15:00 – 00:20:00]; SRS Phase 1 (30-Oct-2026) US-9.1",
+    "notes": "SRS Open Issue 10: 7 days from approval"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 71
+   },
+   "expect": {
+    "capability": "Pay via credit/debit card",
+    "userStory": "As a Patient, I should be able to save my credit or debit card during the visit without being charged, so that I am charged only if the Physician approves my visit."
+   },
+   "set": {
+    "sourceRef": "Requirements Summary constraints, §6 (Payment); MOM 2026-10-29 (Integrations and design flow review) §14 [01:05:00]; SRS Phase 1 (30-Oct-2026) US-5.4, US-12.3",
+    "notes": "Charged on approval, no hold. SRS Open Issue 3: hold or send on failed charge"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 75
+   },
+   "expect": {
+    "capability": "Know my card was declined",
+    "userStory": "As a Patient, I should be able to see that my card was declined when my visit is approved, so that I know my prescription has not been sent."
+   },
+   "set": {
+    "status": "Modified",
+    "capability": "Update a failed card",
+    "userStory": "As a Patient, I should be able to be told when my payment fails and update my card to complete my visit, so that my care is not blocked by a card problem.",
+    "sourceRef": "MOM 2026-10-29 (Integrations and design flow review) §14 [01:05:00]; SRS Phase 1 (30-Oct-2026) US-12.4, US-8.8",
+    "notes": "SRS Open Issue 3: one retry, then ask the patient to update the card"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "row": 88
+   },
+   "expect": {
+    "capability": "Cancel a waiting visit",
+    "userStory": "As a Patient, I should be able to cancel my visit before the Physician decides, so that I am not charged for care I no longer need."
+   },
+   "set": {
+    "status": "Modified",
+    "sourceRef": "New Auto-Response Templates (Dr. Perez, 27-Oct-2026) D2 p9 (\"Cancel my visit\"); SRS Phase 1 (30-Oct-2026) US-5.7",
+    "notes": "SRS Open Issue 12: allowed before decision; template D2; $0"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Third party Integrations",
+   "match": {
+    "row": 4
+   },
+   "expect": {
+    "capability": "E-prescriptions",
+    "userStory": "As a Physician, I should be able to send prescriptions through a Surescripts-certified e-prescribing partner, so that pharmacies receive them electronically."
+   },
+   "set": {
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-12.1",
+    "notes": "SRS Open Issue 4: vendor-neutral integration; DrFirst Rcopia or DoseSpot"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Third party Integrations",
+   "match": {
+    "row": 7
+   },
+   "expect": {
+    "capability": "Location service",
+    "userStory": "As a Patient, I should be able to see nearby pharmacies and urgent-care centres based on my location, so that I can choose where to go."
+   },
+   "set": {
+    "status": "Modified",
+    "capability": "Maps and pharmacy directory",
+    "userStory": "As a Patient, I should be able to see pharmacies from the e-prescribing network on a map and urgent-care centres by location or ZIP, so that I can choose where to go.",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §2, §4; SRS Phase 1 (30-Oct-2026) US-5.3, US-4.7",
+    "notes": "Phase 1 scope confirmed; vendor open"
+   }
+  }
+ ]
+}

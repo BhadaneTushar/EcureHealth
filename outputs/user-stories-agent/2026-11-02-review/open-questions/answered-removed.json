@@ -1,0 +1,643 @@
+{
+ "header": [
+  "Sr. No",
+  "Area",
+  "Status",
+  "Question",
+  "Answer / Decision"
+ ],
+ "snapshot": [
+  [
+   "Sr. No",
+   "Area",
+   "Status",
+   "Question",
+   "Answer / Decision"
+  ],
+  [
+   "1",
+   "Refunds",
+   "Open",
+   "Who is the \"authorized Ecura administrator\" who approves refunds? The SRS has no Administrator role and gives refunds to the Physician. Is it Dr. Perez, an owner role or named Staff?",
+   "\nPartly resolved: On the 29 Oct call Dr. Perez described refunds as something she does herself (\"I could just click a button\"). She is the only provider user at launch, and Shubham said Roles and Permissions is being removed from this version. Conflict: the existing answer includes that feature. Decide whether Roles and Permissions stays in Phase 1.\nSource: Discovery Call 29 Oct"
+  ],
+  [
+   "2",
+   "Refunds",
+   "Answered",
+   "Is a partial refund ever allowed, and when?",
+   "No partial refund\n\nDr. Perez's written answer also only describes a full $39.99 refund. Note: on 29 Oct she said she will \"look more into how I would like the refund to occur\", so the wider process may still change.\nSource: Questions Sheet, Refund Q1; Discovery Call 29 Oct"
+  ],
+  [
+   "3",
+   "Refunds",
+   "Open",
+   "What is the \"customer support\" channel for refund requests: phone, a message topic or email?",
+   "Partly resolved: No named channel. The only route in the documents is a portal message: template D1 tells patients to reply and select \"Billing problem\". No phone number or support email is given. Still needed: the channel, and how a patient asks for a refund after the 7-day messaging window.\nSource: New Auto-Response Templates D1; Questions Sheet, Refund Q2"
+  ],
+  [
+   "4",
+   "Referral",
+   "Open",
+   "Do physician-issued referrals use the same In-Person Care Recommendation? If so, is the Physician note left off so the trigger stays hidden?",
+   "Partly resolved: Same portal referral page: \"the same portal page, with the physician's own clarifying note where they choose to add one\". Template B5 also points to the physician's note. Dr. Perez's referral document covers automatic red-flag referrals only, so these are unconfirmed: whether a physician-issued referral uses the \"In-Person Care Recommendation\" title, and how a note avoids showing the trigger.\nSource: Requirements Summary s2; Templates B5"
+  ],
+  [
+   "5",
+   "Referral",
+   "Answered",
+   "Do the urgent-care search and \"your primary care physician\" stay on the referral page? They are not in the field list.",
+   "Yes, both stay. By default the page says to see primary care, and it lists at least two urgent cares near the patient's current location (from the device, not the home address). It is for the patient's information and is not handed to another doctor.\nSource: Discovery Call 29 Oct"
+  ],
+  [
+   "6",
+   "Referral",
+   "Open",
+   "Which urgency levels are final? The written answer gives two (Urgent Care, Emergency), the example table adds \"OB/GYN or appropriate in-person provider\" and \"often emergency/ophthalmology\", and the SRS has four (Urgent care, Emergency, Primary care, Specialist).",
+   "Partly resolved: Dr. Perez's written rule gives two levels, \"Urgent Care or Emergency\", and template B5 also gives two. Treat those as final; the four levels come from the older Requirements Summary. Still needed: whether \"OB/GYN or appropriate in-person provider\" and \"often emergency/ophthalmology\" in the example table are extra levels or just examples.\nSource: Questions Sheet, Referral clarification; Templates B5; Requirements Summary s2"
+  ],
+  [
+   "7",
+   "Referral",
+   "Open",
+   "What is the urgency for each red flag that is not in the example table?",
+   "Not found. Only the 17 example rows have an urgency. The CIF has no urgency per red flag.\nSource: Questions Sheet examples; CIF Library"
+  ],
+  [
+   "8",
+   "Clarification",
+   "Open",
+   "Who supplies the second reminder template? The SRS has only one reminder (B6) and one closure template (B7).",
+   "Not found. Two reminders are confirmed (24 h and 48 h), but only one template exists (B6). B6 could be sent twice since it uses {expiry_time}, but that needs Dr. Perez's agreement.\nSource: Questions Sheet, Clarification Q2; Templates B6, B7"
+  ],
+  [
+   "9",
+   "Clarification",
+   "Open",
+   "Does \"Closed – No Patient Response\" replace \"Expired\" everywhere, including unreviewed visits? Which queue tab holds these visits?",
+   "Partly resolved: For an unanswered clarification, yes: her written status is \"Closed – No Patient Response\". Not stated for unreviewed visits or unfinished steps; B7 is still titled \"Visit expired\" and covers those too. The queue tab is not stated.\nSource: Questions Sheet, Clarification Q1; Templates B7"
+  ],
+  [
+   "10",
+   "Clarification",
+   "Open",
+   "How many clarification rounds are allowed per visit?",
+   "Not found. No limit in any document. The physician dashboard prototype only says \"Use sparingly\".\nSource: Physician dashboard prototype; Dev Spec"
+  ],
+  [
+   "11",
+   "Clarification",
+   "Answered",
+   "Is a clarification request sent by SMS or through the portal?",
+   "Both. The patient gets an email and an SMS with no clinical detail, and replies in the portal only.\nSource: Templates B3; SRS notification table; Dev Spec; dashboard prototype"
+  ],
+  [
+   "12",
+   "Clarification",
+   "Open",
+   "When does an unreviewed visit expire?",
+   "Not found. Dr. Perez's own templates document lists it as open (\"How long an unreviewed visit waits before it expires\"). The SRS has it as TBD.\nSource: New Auto-Response Templates, open items; SRS open item 11"
+  ],
+  [
+   "13",
+   "Prescriptions",
+   "Open",
+   "After a sent prescription is corrected, is there any second charge, and is the patient notified again?",
+   "Partly resolved: Patient notified again: yes. The prototype sends \"Your Ecura Health prescription has been updated. A new prescription has been sent to your pharmacy. Log in to your portal for details.\" Second charge: not stated. The SRS has one charge per visit, so no second charge is the working assumption until she confirms.\nSource: Dashboard prototype, Edit Rx; Call 23 Aug; SRS US-12.3"
+  ],
+  [
+   "14",
+   "Prescriptions",
+   "Open",
+   "Are off-list medication substitutes allowed?",
+   "Partly resolved: Not directly answered. The clinician has \"final authority to determine the appropriate medication, dosage, and treatment duration\", but the prototype's Edit Rx list shows only CIF options and the PRD says in-class alternatives. She can add medications in Configuration. Still needed: can she prescribe one that is not listed?\nSource: Questions Sheet, Edit Rx Q2; Dashboard prototype; PRD; Discovery Call 29 Oct"
+  ],
+  [
+   "15",
+   "Prescriptions",
+   "Answered",
+   "Can the dose be edited, or is it a standard guideline where \"edit\" means removing a medication?",
+   "The dose can be edited. Her written answer gives the clinician final authority over medication, dosage and duration. This replaces the 18 Aug comment that the dose is \"a standard guideline\" and that edit means removing the medication.\nSource: Questions Sheet, Edit Rx Q2; Call 18 Aug"
+  ],
+  [
+   "16",
+   "Prescriptions",
+   "Answered",
+   "Is weight-based dosing kept?",
+   "Yes, where the CIF has it. Influenza Exposure (Prophylaxis) asks the patient's weight and auto-selects Xofluza 40 mg or 80 mg; with no weight given, Xofluza cannot be selected. The CIF governs clinical rules.\nSource: CIF Library, Influenza Exposure; PRD; Pharmacy Toolkit"
+  ],
+  [
+   "17",
+   "Prescriptions",
+   "Open",
+   "How long is \"too soon\" for a duplicate prescription: per condition, global or physician judgement?",
+   "Not found. The SRS only links repeat attempts for the same condition \"within a set period\", with no value.\nSource: SRS Epic 4; all documents searched"
+  ],
+  [
+   "18",
+   "Prescriptions",
+   "Answered",
+   "How is breastfeeding handled: grayed out, red flag or Physician edit?",
+   "Grayed out with a reason, while safe options stay available. If every option is unsafe, the patient cannot be treated: the Requirements Summary calls that a hard stop, but since 26 Oct no hard stops happen in the portal, so it should be a red flag.\nSource: Requirements Summary s2; Call 22 Aug; Discovery Call 26 Oct"
+  ],
+  [
+   "19",
+   "Prescriptions",
+   "Answered",
+   "Should a contraindicated option be grayed out with a reason, or not appear at all? The CIF and Requirements Summary differ.",
+   "Grayed out with a short reason, never removed: \"Grayed options must remain visible with a short reason attached.\" One exception to check: the CIF says propranolol \"should not appear\" for Flight Anxiety.\nSource: Requirements Summary s2; SRS US-4.4; CIF Library"
+  ],
+  [
+   "20",
+   "Notifications",
+   "Answered",
+   "The patient is to be told the final medication, dosage, instructions and precautions, but SMS and email carry no PHI. Is it right that the message only says to log in and the details are in the portal?",
+   "Partly right. SMS: log-in message only, no clinical detail. Email: Dr. Perez's template B2 does name the condition, medication and pharmacy in the body; dosing and precautions are in the visit summary in the portal. Fix needed: the SRS says health details appear only after sign-in.\nSource: Templates B2; Dashboard prototype; SRS notifications and security sections"
+  ],
+  [
+   "21",
+   "Payment",
+   "Answered",
+   "Is the card charged on approval, or after the pharmacy confirms receipt?",
+   "On approval. When she clicks approve, the card is charged first, and the prescription is sent only after the charge succeeds. It does not wait for pharmacy confirmation.\nSource: Discovery Call 29 Oct"
+  ],
+  [
+   "22",
+   "Payment",
+   "Answered",
+   "If a charge fails, is the prescription held, or sent and collected later?",
+   "Held. \"If the payment is declined in that process, then the prescription cannot go through.\" The SRS retry and update-card steps do not contradict this, but they are a Thinkitive assumption.\nSource: Discovery Call 29 Oct; SRS US-12.4"
+  ],
+  [
+   "23",
+   "Payment",
+   "Open",
+   "Should the portal Payments list hide the condition, as the receipt does?",
+   "Partly resolved: Stated for the receipt only: use \"Telemedicine Consultation\", not the condition. The portal Payments list is not addressed. Note: Visit history in the same portal does show the condition.\nSource: Questions Sheet, Invoice Q2; Requirements Summary s4"
+  ],
+  [
+   "24",
+   "Payment",
+   "Answered",
+   "Is the price per condition, flat per visit type, or both?",
+   "Flat $39.99 per visit for acute, bridge refill and work/school note; this replaces the older $49.99 refill price. The price is held per condition in Configuration, so it can be changed. Not yet set: the work-note add-on (about $15 was mentioned) and any two-condition price.\nSource: Templates D1, B2; SRS 1.3; Discovery Call 29 Oct"
+  ],
+  [
+   "25",
+   "Scope",
+   "Answered",
+   "Can patients choose only one medication, or combinations? The CIF allows combinations.",
+   "It depends on the condition. The default is one treatment choice (UTI: \"they can't select two medications\"), plus optional additional therapy. Where the CIF marks a question Multi-select, a combination is allowed, e.g. \"You may choose one treatment or a combination.\" SRS US-4.4 says exactly one, so it needs updating.\nSource: Call 23 Aug; CIF Library; START-HERE"
+  ],
+  [
+   "26",
+   "Scope",
+   "Open",
+   "Are two conditions in one visit included, at what price, and at January launch or later?",
+   "Undecided. Today each condition is a separate $39.99 visit. She asked Thinkitive to propose a maximum of two conditions, a combined questionnaire and a reduced price, with a red flag affecting only that condition. No proposal or January decision was found.\nSource: Discovery Calls 26 Oct, 29 Oct"
+  ],
+  [
+   "27",
+   "Scope",
+   "Open",
+   "Is backup or covering physician routing needed at launch? What does \"escalate\" mean with one physician, and what are the eight reasons?",
+   "Partly resolved: Routing is not needed at launch: she confirmed she is the only provider user, \"not at this time\". The eight reasons are in the dashboard prototype: Refer to covering physician, Flag for quality review, Complex clinical picture, Specialist review needed, Flag for follow-up in 7 days, Potential safety concern, Unusual drug interaction, Protocol edge case. Still open: what Escalate does with one physician (Shubham is reviewing it); the Requirements Summary also still calls a backup physician a pre-launch requirement.\nSource: Discovery Call 29 Oct; Dashboard prototype; Requirements Summary s7"
+  ],
+  [
+   "28",
+   "Scope",
+   "Open",
+   "Can the Physician start a message to a patient, or only reply and request clarification?",
+   "Partly resolved: Not stated. On 29 Oct she said that when a pharmacy faxes her she may \"contact the patient\" for a second choice, which suggests she needs a way to start contact. The Messaging Reference is silent on who may start a message.\nSource: Discovery Call 29 Oct; Messaging System Reference"
+  ],
+  [
+   "29",
+   "Content to supply",
+   "Open",
+   "Please share the updated CIF Library, including conditions with no content: Birth Control, Emergency Contraception, ED, Premature Ejaculation, Performance Anxiety, Tickbite Prophylaxis, Work Note and Shingles.",
+   "Not received. On 29 Oct she said she will update the data \"this weekend\". The listed conditions still have no content in the CIF Thinkitive holds; ED and Work Note have prototypes only.\nSource: Discovery Call 29 Oct; CIF Library"
+  ],
+  [
+   "30",
+   "Content to supply",
+   "Open",
+   "What do \"flag for physician review\", \"Soft flag\" and \"Soft redirect\" mean in the CIF?",
+   "Not found. The CIF legend does not define these terms.\nSource: CIF Library legend"
+  ],
+  [
+   "31",
+   "Content to supply",
+   "Open",
+   "Please share the after-visit summary template.",
+   "Not received. START-HERE says it was supplied as ecura-avs-template-generic.html, but that file is not in the documents Thinkitive holds.\nSource: START-HERE; Requirements Summary s4"
+  ],
+  [
+   "32",
+   "Content to supply",
+   "Open",
+   "Please share the pharmacy notes per condition.",
+   "Partly resolved: Pharmacy Toolkit Doc 3 has a pharmacy note per condition plus a template. Still needed: confirmation that these are the final 210-character notes, the state statute text and the universal footer. Doc 3 also lists lorazepam for Flight Anxiety, which conflicts with the no-controlled-substances rule.\nSource: Pharmacy Toolkit Doc 3; PRD open items"
+  ],
+  [
+   "33",
+   "Content to supply",
+   "Open",
+   "Please share the updated state list.",
+   "Not received. She said on 26 Oct she will send it. The SRS uses CA, CT, FL, PA, IL, IA, ME, MI, NC, WI, but the source of that list could not be checked.\nSource: Discovery Call 26 Oct; SRS 1.3"
+  ],
+  [
+   "34",
+   "Content to supply",
+   "Open",
+   "Please share the return-visit questions and recurrence limits.",
+   "Not received. The return questions are on her action list, and recurrence limits are mostly \"not stated\" in the CIF. For acute repeat visits she said patients \"could come back as many time as they want\".\nSource: Discovery Call 26 Oct; CIF Library"
+  ],
+  [
+   "35",
+   "Content to supply",
+   "Open",
+   "What is the patient-facing name for \"refill\"?",
+   "Not decided. On 29 Oct: \"we're still trying to fix the nomenclature\". She has mentioned \"bridging\" and \"chronic condition refills\".\nSource: Discovery Calls 26 Oct, 29 Oct; Requirements from Dr Erica, row 1"
+  ],
+  [
+   "36",
+   "Content to supply",
+   "Answered",
+   "What is the rejection SMS wording?",
+   "Use the wording in her dashboard prototype: \"Your Ecura Health visit has been reviewed. We were unable to approve your request at this time. Please log in to your portal for details and next steps.\"\nSource: Physician dashboard prototype; Discovery Call 26 Oct"
+  ],
+  [
+   "37",
+   "Content to supply",
+   "Open",
+   "What is the review time for follow-up messages?",
+   "Not decided. Her corrections document says follow-up message timing is \"[to be decided]\". The 2-hour target is for new visits only.\nSource: Corrections to the Auto-Response Template Library, item 5"
+  ],
+  [
+   "38",
+   "Please confirm",
+   "Open",
+   "Refill limit: rolling 12 months, not calendar year?",
+   "Partly resolved: The limit is confirmed: bridge refills \"no more than twice a year\", with a hard stop on a third attempt. Rolling versus calendar year is not stated anywhere.\nSource: Discovery Calls 26 Oct, 29 Oct"
+  ],
+  [
+   "39",
+   "Please confirm",
+   "Open",
+   "Bridge supply: 30 days without a lab and 90 days with a BMP? Does this apply to lipid panel and TSH?",
+   "Partly resolved: The SRS cites her 29 Oct email for the 90-day option with a BMP; that email was not available to check. The 30-day length, and whether this applies to lipid panel and TSH, are SRS assumptions only.\nSource: SRS US-6.5"
+  ],
+  [
+   "40",
+   "Please confirm",
+   "Open",
+   "Bottle-photo labels for HLD and thyroid: same three as HTN?",
+   "Partly resolved: She approved the bottle-label step shown on 29 Oct (\"that's exactly what I envision\"), based on \"image one\" from her email. HLD and thyroid were not called out separately.\nSource: Discovery Calls 26 Oct, 29 Oct"
+  ],
+  [
+   "41",
+   "Please confirm",
+   "Open",
+   "Refills with \"No diagnosis\" or \"Other medication\": silent red flag, not an immediate stop?",
+   "Partly resolved: Conflict. For a medication not in the dropdown she said \"the patient will probably not continue\", which points to a stop, not a silent red flag. Her wider rule is no stops in the portal. The HTN prototype has \"Other (not listed)\"; the HLD prototype sends \"not diagnosed\" to primary care.\nSource: Discovery Call 26 Oct; HTN and HLD prototypes"
+  ],
+  [
+   "42",
+   "Please confirm",
+   "Open",
+   "Emergency screen mid-questionnaire: kept for true emergencies only?",
+   "Not confirmed. Her rule is no stops in the portal, and the referral document has an Emergency level shown at submission. The SRS keeps the mid-questionnaire screen as an assumption. The Call notes list this as a question for her.\nSource: Questions Sheet, Referral; Call notes; SRS open item 9"
+  ],
+  [
+   "43",
+   "Please confirm",
+   "Open",
+   "Unfinished visit drafts expire after 14 days?",
+   "Not confirmed. 14 days appears only as an SRS default.\nSource: SRS US-4.9, open item 11"
+  ],
+  [
+   "44",
+   "Please confirm",
+   "Open",
+   "Patients can cancel a waiting visit before the Physician decides?",
+   "Not confirmed. Her own templates list it as open, and D2 is marked \"[only if cancellation is allowed]\".\nSource: New Auto-Response Templates, open items and D2"
+  ],
+  [
+   "45",
+   "Please confirm",
+   "Answered",
+   "Work and school notes are in Phase 1, with a note PDF allowed?",
+   "Yes, in Phase 1. Standalone note: same flow as her HTML, no proof needed apart from identity. She also asked for an add-on to an existing visit, within 5 days of the visit, with backdating up to 3 days (this replaces \"No backdating\"). Note PDF: the prototype makes it downloadable from the portal. Add-on price still to come.\nSource: Discovery Call 29 Oct; Work note prototype"
+  ],
+  [
+   "46",
+   "Please confirm",
+   "Answered",
+   "Add-ons such as Pyridium and Fluconazole are offered as optional extras in the treatment step?",
+   "Yes, at the treatment step: \"this is like the additional therapy which is optional.\" Separate item: post-approval checkout bundles are still unconfirmed.\nSource: Call 23 Aug; Requirements Summary s7"
+  ],
+  [
+   "47",
+   "Please confirm",
+   "Open",
+   "New hard-stop types need a release, while state, age and sex rules are configurable?",
+   "Partly resolved: Conflict. On 26 Oct she accepted that new-condition logic needs a release. On 29 Oct the design let her set hard stop, red, yellow or green per answer, plus state rules per condition, and she said it \"looks pretty good\". Her Requirements Summary says no deployment. Technical decision needed.\nSource: Questions asked in the call Q18; Discovery Call 29 Oct; Requirements Summary s6"
+  ],
+  [
+   "48",
+   "Please confirm",
+   "Open",
+   "Review hours apply 7 days a week, with holidays set as closures?",
+   "Not confirmed. Hours are 7am to 1am ET; the days are an open item in her templates document. Closed days are supported (template A3), but holidays are not mentioned.\nSource: New Auto-Response Templates; Corrections item 5"
+  ],
+  [
+   "49",
+   "Please confirm",
+   "Open",
+   "Physician Brief appears on all cases, above the tabs?",
+   "Partly resolved: The Requirements Summary leaves this to Thinkitive to recommend. The SRS recommends all cases, above the tabs. Dr. Perez has not confirmed.\nSource: Requirements Summary s5; SRS open item 21"
+  ],
+  [
+   "50",
+   "Please confirm",
+   "Open",
+   "ID is re-verified every 12 months, with ID front, back and selfie?",
+   "Partly resolved: ID plus selfie: confirmed, though she may revisit it. 12 months: not supported, as the Dev Spec says re-verify after more than 2 years. ID back: not stated; the design showed ID front.\nSource: Discovery Calls 26 Oct, 29 Oct; Dev Spec 6.5"
+  ],
+  [
+   "51",
+   "Please confirm",
+   "Open",
+   "Two-factor sign-in is optional for patients?",
+   "Partly resolved: Conflict. The Requirements Summary and SRS say optional. On 29 Oct Shubham said it \"will not be optional\" and will always be on. Dr. Perez did not comment directly.\nSource: Requirements Summary s4; SRS Epic 3; Discovery Call 29 Oct"
+  ],
+  [
+   "52",
+   "Please confirm",
+   "Answered",
+   "Home address is collected at account creation?",
+   "No. This changed on 29 Oct: home address is taken after the visit is verified and before payment (\"Yes, that would work\"). The 26 Oct account field list is replaced.\nSource: Discovery Call 29 Oct"
+  ],
+  [
+   "53",
+   "Please confirm",
+   "Answered",
+   "Messaging opens only on approval, not while the visit is under review?",
+   "No. This changed on 29 Oct: patients can message once questionnaire and payment are submitted, including during review (\"that is preferred\"), for up to one week. It then locks with an in-person-care disclaimer, and portal access stays. To check: 26 Oct counted the 7 days from approval, and the end point was not restated.\nSource: Discovery Calls 26 Oct, 29 Oct"
+  ],
+  [
+   "54",
+   "Please confirm",
+   "Answered",
+   "Is the 988 self-harm stop logged on the visit like an emergency event?",
+   "Yes. The emergency hard stop must be recorded in the visit record and flagged for next review, not an overnight page. The Messaging Reference classes self-harm as an urgent hard stop, so the same rule applies.\nSource: Corrections to the Template Library, item 2; Messaging System Reference"
+  ],
+  [
+   "55",
+   "Design",
+   "Open",
+   "Approve works with no checklist and with identity unverified. How is this raised with the design team?",
+   "Partly resolved: The requirement is clear: decision buttons are gated behind an acknowledgment checklist, and the SRS also requires verified identity. On 29 Oct Shubham said the confirmation popup is still being added. Who logs this with the design team is not stated.\nSource: Requirements Summary s5; SRS US-11.6; Discovery Call 29 Oct"
+  ],
+  [
+   "56",
+   "Design",
+   "Open",
+   "The hard-stop dialog offers \"Change my answer\" and has no care advice. How is this corrected?",
+   "Partly resolved: The requirement says a hard stop shows why and what care to seek. Nothing supports \"Change my answer\", and she does not want patients changing answers. However, Shubham showed this on 29 Oct and she did not object, so confirm with her.\nSource: Requirements Summary s2; Discovery Calls 26 Oct, 29 Oct"
+  ],
+  [
+   "57",
+   "Design",
+   "Answered",
+   "Physician Brief labels differ from the requirements: header \"Condition\", decision \"Patient requested\", no \"Rules cannot assess\".",
+   "The requirements win, so the design must change: \"Patient-reported condition\" (never \"Diagnosis\"), \"Treatment selected by patient\" (never \"Recommendation\"), and a \"Rules cannot assess\" row.\nSource: Requirements Summary s5"
+  ],
+  [
+   "58",
+   "Design",
+   "Open",
+   "Design launch states (CA, CT, FL, IA, IL, ME, MI, NC, PA, WI) differ from the PRD list.",
+   "Partly resolved: The design list matches the SRS (30 Oct). The Requirements Summary list is older (CT, FL, GA, NC, OH, PA, IL, MI, CO, WA). Her updated state list is still awaited, and the source of the SRS list could not be checked.\nSource: SRS 1.3; Requirements Summary s3; Discovery Call 26 Oct"
+  ],
+  [
+   "59",
+   "Design",
+   "Open",
+   "Which of the 311 failed design findings go to the design team, and who owns them?",
+   "Internal decision, not in any document. The count is correct: 311 Fail of 611 findings. No owner is named.\nSource: outputs/design-review/ALL-FINDINGS.md"
+  ],
+  [
+   "60",
+   "Documents",
+   "Open",
+   "Update the SRS to match Dr. Perez's answers: refund role, \"Closed – No Patient Response\", two reminders, referral fields, prescription correction, and US-2.5 urgent care. Who owns this?",
+   "Internal decision. Anita is the SRS author, but no one is named as owner of this update.\nSource: SRS title page"
+  ],
+  [
+   "61",
+   "Documents",
+   "Open",
+   "Update the Dev Spec and Visit Flow for the same decisions. Who owns this?",
+   "Internal decision. No owner named. The Dev Spec is a client document.\nSource: All documents searched"
+  ],
+  [
+   "62",
+   "Vendors",
+   "Open",
+   "E-prescribing vendor: DrFirst Rcopia or DoseSpot, and who holds the contract?",
+   "Partly resolved: Neither. Thinkitive recommended ScriptSure, and Dr. Perez agreed \"if it works with the workflow\". Pranali is to show a demo. Who holds the contract is not stated.\nSource: Discovery Call 29 Oct; EcuraHealth_MOM"
+  ],
+  [
+   "63",
+   "Vendors",
+   "Open",
+   "Does the chosen vendor support prescription cancellation, pickup status, and allergy and interaction data?",
+   "Not known yet. It depends on Pranali's ScriptSure research and demo.\nSource: EcuraHealth_MOM action items"
+  ],
+  [
+   "64",
+   "Vendors",
+   "Open",
+   "Which maps and urgent-care location service will we use?",
+   "Partly resolved: Behaviour is confirmed: lists come live from a map source using the current device location, not hardcoded, and the patient can change the area. The vendor is not named.\nSource: Discovery Call 29 Oct"
+  ],
+  [
+   "65",
+   "Vendors",
+   "Open",
+   "Are BAAs in place with every vendor?",
+   "Not confirmed. A BAA is required before launch, but no document shows any are in place. Stripe itself is under review after her concern about telemedicine.\nSource: Requirements Summary s6; Discovery Call 29 Oct"
+  ],
+  [
+   "66",
+   "Prescriptions",
+   "Answered",
+   "Does correcting a sent prescription need a chart addendum after the note is signed?",
+   "Yes. Signed notes do not change; corrections go in as a time-stamped addendum. She also requires the original prescription to be kept with an audit trail. The Dev Spec lists amendments as a future feature, so this needs to be in Phase 1 scope.\nSource: Questions Sheet, Edit Rx Q1; PRD; SRS US-11.5; Dev Spec"
+  ],
+  [
+   "67",
+   "Permissions and data",
+   "Open",
+   "How much clinical data can Staff see, and can Staff issue refunds?",
+   "Partly resolved: No Staff users at launch (29 Oct), so this does not apply yet. But on 26 Oct she wanted staff to enter cards, and the existing answer to Q1 includes roles. Depends on the Q1 decision.\nSource: Discovery Calls 26 Oct, 29 Oct"
+  ],
+  [
+   "68",
+   "Permissions and data",
+   "Open",
+   "Who can view the full audit log?",
+   "Partly resolved: With one user at launch, Dr. Perez. Beyond that it is not stated. The logs cannot be edited or deleted by anyone.\nSource: Discovery Call 29 Oct; SRS US-15.3; Dev Spec"
+  ],
+  [
+   "69",
+   "Permissions and data",
+   "Open",
+   "What are the consent and storage rules for emails captured on Coming soon pages?",
+   "Not found. The SRS has only an email field and a consent checkbox. Note: she said conditions without flags should not be labelled Coming soon.\nSource: SRS US-1.6; Questions Sheet, Red-flag Q2"
+  ]
+ ],
+ "removed": [
+  [
+   "2",
+   "Refunds",
+   "Answered",
+   "Is a partial refund ever allowed, and when?",
+   "No partial refund\n\nDr. Perez's written answer also only describes a full $39.99 refund. Note: on 29 Oct she said she will \"look more into how I would like the refund to occur\", so the wider process may still change.\nSource: Questions Sheet, Refund Q1; Discovery Call 29 Oct"
+  ],
+  [
+   "5",
+   "Referral",
+   "Answered",
+   "Do the urgent-care search and \"your primary care physician\" stay on the referral page? They are not in the field list.",
+   "Yes, both stay. By default the page says to see primary care, and it lists at least two urgent cares near the patient's current location (from the device, not the home address). It is for the patient's information and is not handed to another doctor.\nSource: Discovery Call 29 Oct"
+  ],
+  [
+   "11",
+   "Clarification",
+   "Answered",
+   "Is a clarification request sent by SMS or through the portal?",
+   "Both. The patient gets an email and an SMS with no clinical detail, and replies in the portal only.\nSource: Templates B3; SRS notification table; Dev Spec; dashboard prototype"
+  ],
+  [
+   "15",
+   "Prescriptions",
+   "Answered",
+   "Can the dose be edited, or is it a standard guideline where \"edit\" means removing a medication?",
+   "The dose can be edited. Her written answer gives the clinician final authority over medication, dosage and duration. This replaces the 18 Aug comment that the dose is \"a standard guideline\" and that edit means removing the medication.\nSource: Questions Sheet, Edit Rx Q2; Call 18 Aug"
+  ],
+  [
+   "16",
+   "Prescriptions",
+   "Answered",
+   "Is weight-based dosing kept?",
+   "Yes, where the CIF has it. Influenza Exposure (Prophylaxis) asks the patient's weight and auto-selects Xofluza 40 mg or 80 mg; with no weight given, Xofluza cannot be selected. The CIF governs clinical rules.\nSource: CIF Library, Influenza Exposure; PRD; Pharmacy Toolkit"
+  ],
+  [
+   "18",
+   "Prescriptions",
+   "Answered",
+   "How is breastfeeding handled: grayed out, red flag or Physician edit?",
+   "Grayed out with a reason, while safe options stay available. If every option is unsafe, the patient cannot be treated: the Requirements Summary calls that a hard stop, but since 26 Oct no hard stops happen in the portal, so it should be a red flag.\nSource: Requirements Summary s2; Call 22 Aug; Discovery Call 26 Oct"
+  ],
+  [
+   "19",
+   "Prescriptions",
+   "Answered",
+   "Should a contraindicated option be grayed out with a reason, or not appear at all? The CIF and Requirements Summary differ.",
+   "Grayed out with a short reason, never removed: \"Grayed options must remain visible with a short reason attached.\" One exception to check: the CIF says propranolol \"should not appear\" for Flight Anxiety.\nSource: Requirements Summary s2; SRS US-4.4; CIF Library"
+  ],
+  [
+   "20",
+   "Notifications",
+   "Answered",
+   "The patient is to be told the final medication, dosage, instructions and precautions, but SMS and email carry no PHI. Is it right that the message only says to log in and the details are in the portal?",
+   "Partly right. SMS: log-in message only, no clinical detail. Email: Dr. Perez's template B2 does name the condition, medication and pharmacy in the body; dosing and precautions are in the visit summary in the portal. Fix needed: the SRS says health details appear only after sign-in.\nSource: Templates B2; Dashboard prototype; SRS notifications and security sections"
+  ],
+  [
+   "21",
+   "Payment",
+   "Answered",
+   "Is the card charged on approval, or after the pharmacy confirms receipt?",
+   "On approval. When she clicks approve, the card is charged first, and the prescription is sent only after the charge succeeds. It does not wait for pharmacy confirmation.\nSource: Discovery Call 29 Oct"
+  ],
+  [
+   "22",
+   "Payment",
+   "Answered",
+   "If a charge fails, is the prescription held, or sent and collected later?",
+   "Held. \"If the payment is declined in that process, then the prescription cannot go through.\" The SRS retry and update-card steps do not contradict this, but they are a Thinkitive assumption.\nSource: Discovery Call 29 Oct; SRS US-12.4"
+  ],
+  [
+   "24",
+   "Payment",
+   "Answered",
+   "Is the price per condition, flat per visit type, or both?",
+   "Flat $39.99 per visit for acute, bridge refill and work/school note; this replaces the older $49.99 refill price. The price is held per condition in Configuration, so it can be changed. Not yet set: the work-note add-on (about $15 was mentioned) and any two-condition price.\nSource: Templates D1, B2; SRS 1.3; Discovery Call 29 Oct"
+  ],
+  [
+   "25",
+   "Scope",
+   "Answered",
+   "Can patients choose only one medication, or combinations? The CIF allows combinations.",
+   "It depends on the condition. The default is one treatment choice (UTI: \"they can't select two medications\"), plus optional additional therapy. Where the CIF marks a question Multi-select, a combination is allowed, e.g. \"You may choose one treatment or a combination.\" SRS US-4.4 says exactly one, so it needs updating.\nSource: Call 23 Aug; CIF Library; START-HERE"
+  ],
+  [
+   "36",
+   "Content to supply",
+   "Answered",
+   "What is the rejection SMS wording?",
+   "Use the wording in her dashboard prototype: \"Your Ecura Health visit has been reviewed. We were unable to approve your request at this time. Please log in to your portal for details and next steps.\"\nSource: Physician dashboard prototype; Discovery Call 26 Oct"
+  ],
+  [
+   "45",
+   "Please confirm",
+   "Answered",
+   "Work and school notes are in Phase 1, with a note PDF allowed?",
+   "Yes, in Phase 1. Standalone note: same flow as her HTML, no proof needed apart from identity. She also asked for an add-on to an existing visit, within 5 days of the visit, with backdating up to 3 days (this replaces \"No backdating\"). Note PDF: the prototype makes it downloadable from the portal. Add-on price still to come.\nSource: Discovery Call 29 Oct; Work note prototype"
+  ],
+  [
+   "46",
+   "Please confirm",
+   "Answered",
+   "Add-ons such as Pyridium and Fluconazole are offered as optional extras in the treatment step?",
+   "Yes, at the treatment step: \"this is like the additional therapy which is optional.\" Separate item: post-approval checkout bundles are still unconfirmed.\nSource: Call 23 Aug; Requirements Summary s7"
+  ],
+  [
+   "52",
+   "Please confirm",
+   "Answered",
+   "Home address is collected at account creation?",
+   "No. This changed on 29 Oct: home address is taken after the visit is verified and before payment (\"Yes, that would work\"). The 26 Oct account field list is replaced.\nSource: Discovery Call 29 Oct"
+  ],
+  [
+   "53",
+   "Please confirm",
+   "Answered",
+   "Messaging opens only on approval, not while the visit is under review?",
+   "No. This changed on 29 Oct: patients can message once questionnaire and payment are submitted, including during review (\"that is preferred\"), for up to one week. It then locks with an in-person-care disclaimer, and portal access stays. To check: 26 Oct counted the 7 days from approval, and the end point was not restated.\nSource: Discovery Calls 26 Oct, 29 Oct"
+  ],
+  [
+   "54",
+   "Please confirm",
+   "Answered",
+   "Is the 988 self-harm stop logged on the visit like an emergency event?",
+   "Yes. The emergency hard stop must be recorded in the visit record and flagged for next review, not an overnight page. The Messaging Reference classes self-harm as an urgent hard stop, so the same rule applies.\nSource: Corrections to the Template Library, item 2; Messaging System Reference"
+  ],
+  [
+   "57",
+   "Design",
+   "Answered",
+   "Physician Brief labels differ from the requirements: header \"Condition\", decision \"Patient requested\", no \"Rules cannot assess\".",
+   "The requirements win, so the design must change: \"Patient-reported condition\" (never \"Diagnosis\"), \"Treatment selected by patient\" (never \"Recommendation\"), and a \"Rules cannot assess\" row.\nSource: Requirements Summary s5"
+  ],
+  [
+   "66",
+   "Prescriptions",
+   "Answered",
+   "Does correcting a sent prescription need a chart addendum after the note is signed?",
+   "Yes. Signed notes do not change; corrections go in as a time-stamped addendum. She also requires the original prescription to be kept with an audit trail. The Dev Spec lists amendments as a future feature, so this needs to be in Phase 1 scope.\nSource: Questions Sheet, Edit Rx Q1; PRD; SRS US-11.5; Dev Spec"
+  ]
+ ]
+}

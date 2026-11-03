@@ -1,0 +1,197 @@
+{
+ "changes": [
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-MSG-US-007"
+   },
+   "expect": {
+    "capability": "Raise an issue in a defined way",
+    "userStory": "As a Patient, I should be able to send a message about a visit within its messaging window by choosing a topic and reason, with an optional short detail, so that I get the right help quickly."
+   },
+   "set": {
+    "status": "Modified",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §15 (KD 18); Messaging System Reference §1; MOM 2026-10-29 (Integrations and design flow review) §7 [00:15:00, 00:30:00]; SRS Phase 1 (30-Oct-2026) US-9.1; New Auto-Response Templates (Dr. Perez, 27-Oct-2026) D7 p11–12 (\"Send my records\"); MOM 2026-10-29 (Integrations and design flow review) §7 [00:15:00 – 00:20:00]",
+    "userStory": "As a Patient, I should be able to send a message about a visit within its 7-day messaging window by choosing a topic and reason, such as a records request, with an optional short detail, and be told when the window has closed, so that I get the right help quickly.",
+    "notes": "Removes messaging while under review; opens on approval. To confirm; Combined EPIC-MSG-US-013, EPIC-MSG-US-014 (SRS US-9.1)."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-MSG-US-010"
+   },
+   "expect": {
+    "capability": "Crisis line for self-harm",
+    "userStory": "As a Patient, I should be able to reach the 988 crisis line immediately when I say I am having thoughts of harming myself, so that I get help right away instead of waiting for a reply."
+   },
+   "set": {
+    "status": "Modified",
+    "sourceRef": "Messaging System Reference (Thoughts of self-harm: URGENT HARD STOP, 988 crisis line); live design erica-khaki.vercel.app message reason \"I'm having thoughts of harming myself\"; SRS Phase 1 (30-Oct-2026) US-9.3",
+    "capability": "Emergency and crisis alerts",
+    "userStory": "As a Patient, I should be able to see a full-screen 911 alert, or the 988 line for thoughts of self-harm, when I select a serious symptom in a message, so that I get help right away instead of waiting for a reply.",
+    "notes": "Wording verbatim from the Messaging System Reference; Combined EPIC-MSG-US-015 (SRS US-9.3)."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-PAY-US-007"
+   },
+   "expect": {
+    "capability": "See $0 visits",
+    "userStory": "As a Patient, I should be able to view my payment history with receipts, including declined and referred visits shown at $0, so that I can see I was charged only for approved care."
+   },
+   "set": {
+    "status": "Modified",
+    "sourceRef": "Requirements Summary §4 (Payments); live design erica-khaki.vercel.app /portal/payments",
+    "capability": "Payments and receipts",
+    "userStory": "As a Patient, I should be able to view my payments and receipts, including $0 visits, so that I can see I was charged only for approved care.",
+    "frontend": "4",
+    "backend": "4",
+    "notes": "Combined EPIC-PAY-US-006 (SRS US-8.8). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-PORTAL-US-004"
+   },
+   "expect": {
+    "capability": "Receive a summary",
+    "userStory": "As a Patient, I should be able to view and download a condition-specific after-visit summary for each approved visit, so that I understand my treatment plan."
+   },
+   "set": {
+    "status": "Modified",
+    "sourceRef": "Requirements Summary §4 (After-visit summary); MOM 2026-10-29 (Integrations and design flow review) §6; live design 2026-10-30",
+    "userStory": "As a Patient, I should be able to view and download a condition-specific after-visit summary and read my care instructions and warning signs for each approved visit, so that I understand my treatment plan.",
+    "frontend": "6",
+    "backend": "6",
+    "notes": "Removes \"diagnosis\" wording (DP 10). Design now has an After-visit summary button; print confirmed on the call. Printing not tested; Combined EPIC-PORTAL-US-005 (SRS US-8.4). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-PORTAL-US-001"
+   },
+   "expect": {
+    "capability": "My visit status (pending review, approved, declined)",
+    "userStory": "As a Patient, I should be able to see my visit status (submitted, under review, clarification requested, approved, referred, not approved, expired) in real time, so that I know where my visit stands."
+   },
+   "set": {
+    "status": "Modified",
+    "sourceRef": "PRD §7.1; EMR Dev Spec §2 (VISITS status); Corrections to the Auto-Response Template Library (Dr. Perez, 27-Oct-2026) p1 #5 ({review_eta}); New Auto-Response Templates (Dr. Perez, 27-Oct-2026) p1 (A1, A2)",
+    "userStory": "As a Patient, I should be able to see my visit status (submitted, under review, clarification requested, approved, referred, not approved, expired) and expected review time in real time, so that I know where my visit stands.",
+    "frontend": "10",
+    "backend": "10",
+    "notes": "Adds clarification requested and referred (DP 16); Adds expired: no reply to a clarification within 72 h (EMR Dev Spec §2, §3.3); Combined EPIC-PORTAL-US-002 (SRS US-8.1). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-DEC-US-011"
+   },
+   "expect": {
+    "capability": "Decline a visit and select/enter a reason for the patient",
+    "userStory": "As a Physician, I should be able to reject a visit with one or more reasons and record them in the chart, so that the visit moves to Declined, the patient is not charged and they are told in the portal that it was not approved."
+   },
+   "set": {
+    "status": "Modified",
+    "sourceRef": "MOM 2026-10-26 (Discovery / workflow confirmation) §16 (KD 20); SRS Phase 1 (30-Oct-2026) US-11.9; live design erica-khaki.vercel.app \"Confirm and release\"",
+    "capability": "Reject a visit",
+    "userStory": "As a Physician, I should be able to reject a visit with one or more reasons, using a pre-filled Rejection Response Library message I can edit, so that the visit moves to Declined, the patient is not charged and they are told in the portal that it was not approved.",
+    "frontend": "14",
+    "backend": "14",
+    "notes": "Adds chart reason, Rejected queue, no charge. Rejection SMS wording open (O4); Design: 11 reject reasons, multi-select, \"No charge\"; Rejected queue is now the Declined tab; Combined EPIC-DEC-US-001, EPIC-DEC-US-002, EPIC-DEC-US-003 (SRS US-11.9). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-DEC-US-012"
+   },
+   "expect": {
+    "capability": "Refer",
+    "userStory": "As a Physician, I should be able to refer a patient to in-person care at a chosen level of care, so that needs beyond asynchronous care get the right next step."
+   },
+   "set": {
+    "status": "Modified",
+    "sourceRef": "Requirements Summary §2 (The referral page); PRD §6.7; live design erica-khaki.vercel.app \"Refer for in-person care\" dialog; Requirements Summary §2; EMR Dev Spec §3.4; PRD §7.5",
+    "capability": "Refer to in-person care",
+    "userStory": "As a Physician, I should be able to refer a patient to in-person care at a chosen level, using a pre-filled message and note I can edit, and release it to the portal with an SMS and email that only say to log in, so that the patient gets the right next step securely.",
+    "frontend": "16",
+    "backend": "20",
+    "notes": "Client comment (stop at hard stops) is now met by the website hard stops — PtP row 7; Client comment (stop at hard stops) is met by the website hard stops (EPIC-ELIG-US-001); Rewritten to the story format (actual role + benefit); scope unchanged; Combined EPIC-DEC-US-005, EPIC-DEC-US-006, EPIC-DEC-US-007 (SRS US-11.8). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-DEC-US-014"
+   },
+   "expect": {
+    "capability": "Auto-drafted chart note",
+    "userStory": "As a Physician, I should be able to have the chart note drafted from the intake answers and my decision, with the CIF's pre-written internal note added for each red-flag answer, so that I do not write notes from scratch and every rejection reason is documented."
+   },
+   "set": {
+    "status": "Modified",
+    "sourceRef": "live design erica-khaki.vercel.app case tab \"Chart note\"; CIF Library Legend p3 (RED FLAG: pre-written note auto-populated in \"Internal Physician Notes\")",
+    "capability": "Complete the chart note",
+    "userStory": "As a Physician, I should be able to have the chart note drafted from the intake answers and my decision, with the CIF internal note for each red-flag answer, and sign it when I decide, so that the visit record is complete and locked.",
+    "frontend": "8",
+    "backend": "8",
+    "notes": "Adds the red-flag internal note from the CIF. Red-flag handling itself open (digest conflict #2, DP 6); Combined EPIC-DEC-US-015 (SRS US-11.5). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-CFG-US-009"
+   },
+   "expect": {
+    "capability": "Red flag criteria",
+    "userStory": "As a Physician, I should be able to define red-flag rules for each condition, with the physician note and linked rejection message, without a release, so that clinical logic evolves with real cases."
+   },
+   "set": {
+    "status": "Modified",
+    "sourceRef": "Requirements Summary §5, §6; MOM 2026-10-26 (Discovery / workflow confirmation) §14 (KD 17); SRS Phase 1 (30-Oct-2026) US-14.3; CIF Library Legend p3 (YELLOW FLAG); SRS Phase 1 (30-Oct-2026) §1.4",
+    "capability": "Red and yellow flag rules",
+    "userStory": "As a Physician, I should be able to define red and yellow flag rules for each condition, with the physician note and linked rejection message, without a release, so that clinical logic evolves with real cases.",
+    "frontend": "8",
+    "backend": "8",
+    "notes": "Closes the deployment conflict for flags; Combined EPIC-CFG-US-010 (SRS US-14.3). Estimates added together; re-estimate"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-CFG-US-013"
+   },
+   "expect": {
+    "capability": "Maintain state lists",
+    "userStory": "As a Physician, I should be able to maintain the async-restricted state list and the launch-state list as separate configurations, so that hard stops and marketing reach are managed independently."
+   },
+   "set": {
+    "status": "Modified",
+    "sourceRef": "Requirements Summary §7 (Launch state list); MOM 2026-10-26 (Discovery / workflow confirmation) §13 (A7); SRS Phase 1 (30-Oct-2026) §1.4; live design erica-khaki.vercel.app /admin Eligibility",
+    "capability": "Manage state lists",
+    "userStory": "As a Physician, I should be able to maintain the restricted-state list, per-condition blocks and launch-state list, so that hard stops and marketing reach are managed independently.",
+    "frontend": "4",
+    "backend": "4",
+    "notes": "Updated state list pending from the client. DP 27; Design launch list (CA, CT, FL, IA, IL, ME, MI, NC, PA, WI) differs from the PRD list (K8); Role per SRS §1.4: no Administrator role; Combined EPIC-CFG-US-012 (SRS US-14.4). Estimates added together; re-estimate"
+   }
+  }
+ ]
+}

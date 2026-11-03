@@ -1,0 +1,302 @@
+{
+ "changes": [
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-PAY-US-011"
+   },
+   "expect": {
+    "userStory": "As a Patient, I should be able to request a refund through customer support, so that an authorized Ecura administrator can review it.",
+    "sourceRef": "Questions Sheet (Dr. Perez answers) §1 Refund Q2",
+    "notes": "No self-service or automatic refund. Support channel not defined anywhere (DP 54)"
+   },
+   "set": {
+    "sourceRef": "Questions Sheet (Dr. Perez answers) §1 Refund Q2; MOM 2026-11-02 (Design updates and discovery closure) §3 [00:05:00 – 00:10:00]",
+    "notes": "No self-service or automatic refund. Support channel not defined anywhere (DP 54); Replaces \"through customer support\" (closes DP 54). Unhappy with the medication = message, not refund. Partial refunds and more reasons pending Dr. Perez (A11)",
+    "userStory": "As a Patient, I should be able to request a full refund from my visit in the portal within 48 hours of approval, choosing a reason such as a duplicate visit or a prescription not received at the pharmacy, so that I am not charged for care I did not receive."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-PAY-US-002"
+   },
+   "expect": {
+    "userStory": "As a Admin, I should be able to approve and issue a refund with a reason on a charged visit, such as a duplicate charge, an unresolved prescription transmission failure or another error that stopped Ecura delivering the approved service, so that the patient does not pay for a service they did not receive.",
+    "sourceRef": "Requirements Summary §5 (\"Refund capability … for denied or referred cases\") vs §6 Payment; MOM 2026-08-26 (Phase 1 scoping) §20 (KD 9) [00:43:04 – 00:43:36], §13 [00:21:08 – 00:21:48]; SRS Phase 1 (30-Oct-2026) US-12.5; Questions Sheet (Dr. Perez answers) §1 Refund Q1, Q2",
+    "notes": "Was dissatisfied patients; Generally the full $39.99. Never automatic. Declined and referred visits are never charged, so have nothing to refund. Role conflicts with SRS §1.4 and US-12.5 (DP 52). Partial refund rules open (DP 53)"
+   },
+   "set": {
+    "sourceRef": "Requirements Summary §5 (\"Refund capability … for denied or referred cases\") vs §6 Payment; MOM 2026-08-26 (Phase 1 scoping) §20 (KD 9) [00:43:04 – 00:43:36], §13 [00:21:08 – 00:21:48]; SRS Phase 1 (30-Oct-2026) US-12.5; Questions Sheet (Dr. Perez answers) §1 Refund Q1, Q2; MOM 2026-11-02 (Design updates and discovery closure) §3 [00:05:00 – 00:10:00]",
+    "notes": "Was dissatisfied patients; Generally the full $39.99. Never automatic. Declined and referred visits are never charged, so have nothing to refund. Role conflicts with SRS §1.4 and US-12.5 (DP 52). Partial refund rules open (DP 53); Was administrator-issued; now patient request + provider review (closes DP 52; DP 53 full amount for now). Billing permissions per role pending (A9)",
+    "userStory": "As a Physician, I should be able to review refund requests in the visit queue's Refund section and approve a full refund or decline it with a message to the patient, so that the patient does not pay for a service they did not receive."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-PAY-US-010"
+   },
+   "expect": {
+    "userStory": "As a Patient, I should be able to be told when my payment fails and update my card to complete my visit, so that my care is not blocked by a card problem.",
+    "sourceRef": "MOM 2026-10-29 (Integrations and design flow review) §14 [01:05:00]; SRS Phase 1 (30-Oct-2026) US-12.4, US-8.8",
+    "notes": "SRS Open Issue 3: one retry, then ask the patient to update the card"
+   },
+   "set": {
+    "sourceRef": "MOM 2026-10-29 (Integrations and design flow review) §14 [01:05:00]; SRS Phase 1 (30-Oct-2026) US-12.4, US-8.8; MOM 2026-11-02 (Design updates and discovery closure) §4 [00:10:00 – 00:15:00]",
+    "notes": "SRS Open Issue 3: one retry, then ask the patient to update the card; No prescription on failed payment; provider is notified when the patient pays. Provider charging is EPIC-PAY-US-012",
+    "userStory": "As a Patient, I should be able to be told when my payment fails that my prescription was not sent, and update my card or pay from my portal, so that my care is not blocked by a card problem."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-INTAKE-US-011"
+   },
+   "expect": {
+    "userStory": "As a Patient, I should be able to add a work or school note at the end of my visit by giving the dates I need, so that I do not have to complete a separate visit.",
+    "sourceRef": "MOM 2026-10-29 (Integrations and design flow review) §11 [00:35:00] (KD 14)",
+    "notes": "Discounted price to be set by Dr. Perez (\"like $15\" was an example). Dates rules for AC: backdating up to 3 days, up to 5 days from submission"
+   },
+   "set": {
+    "sourceRef": "MOM 2026-10-29 (Integrations and design flow review) §11 [00:35:00] (KD 14); MOM 2026-11-02 (Design updates and discovery closure) §6 [00:15:00 – 00:25:00]",
+    "notes": "Discounted price to be set by Dr. Perez (\"like $15\" was an example). Dates rules for AC: backdating up to 3 days, up to 5 days from submission; Was \"at the end of my visit\". Add-on price still open (O6; $54.99 total is a design example)",
+    "userStory": "As a Patient, I should be able to add a work or school note when my intake asks whether I need one, choosing the note type and dates, with its charge added to my visit total, so that I do not have to complete a separate visit."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-ELIG-US-001"
+   },
+   "expect": {
+    "userStory": "As a Visitor, I should be able to complete a short eligibility check with my contact details, current state, age and sex (for sex-specific conditions) before I create an account, so that I know whether I can be treated online and nothing is stored if I am stopped.",
+    "sourceRef": "Original sheet Patient Portal row 7; SRS Phase 1 (30-Oct-2026) US-2.1",
+    "notes": "Row restored: deleted by hand after the 30-Oct run. Rule stops are EPIC-ELIG-US-002"
+   },
+   "set": {
+    "sourceRef": "Original sheet Patient Portal row 7; SRS Phase 1 (30-Oct-2026) US-2.1; MOM 2026-11-02 (Design updates and discovery closure) §9 [00:25:00 – 00:30:00]",
+    "notes": "Row restored: deleted by hand after the 30-Oct run. Rule stops are EPIC-ELIG-US-002; DOB replaces the age question; stored and not re-asked. Conflict: \"nothing is stored if I am stopped\" vs DOB stored (MOM O4)",
+    "userStory": "As a Visitor, I should be able to complete a short eligibility check with my contact details, current state, date of birth and sex (for sex-specific conditions) before I create an account, so that I know whether I can be treated online and nothing is stored if I am stopped."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-ELIG-US-002"
+   },
+   "expect": {
+    "userStory": "As a Visitor, I should be able to be stopped when I am physically in a restricted, blocked or unlicensed state, am under 18, or my sex at birth does not fit a sex-specific condition, so that I am only offered care that applies to me and is legal where I am.",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-2.2, US-2.3, US-2.4, US-2.7; MOM 2026-10-29 (Integrations and design flow review) §10 [00:30:00]; SRS Phase 1 (30-Oct-2026) US-2.3; SRS Phase 1 (30-Oct-2026) US-2.4",
+    "notes": "State check order: restricted list, condition block, active licence. Under 18: direct to a pediatrician or primary care physician; DOB at account creation must also give 18+. Sex-specific conditions: UTI, yeast, BV: female. ED: male. Configurable per condition. Closes the age question: on return, age and sex come from the profile; only state is asked. To confirm; Combined EPIC-ELIG-US-004, EPIC-ELIG-US-005 (Duplicate: ELIG-002 now covers age and sex stops)."
+   },
+   "set": {
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-2.2, US-2.3, US-2.4, US-2.7; MOM 2026-10-29 (Integrations and design flow review) §10 [00:30:00]; SRS Phase 1 (30-Oct-2026) US-2.3; SRS Phase 1 (30-Oct-2026) US-2.4; MOM 2026-11-02 (Design updates and discovery closure) §9 [00:30:00]",
+    "notes": "State check order: restricted list, condition block, active licence. Under 18: direct to a pediatrician or primary care physician; DOB at account creation must also give 18+. Sex-specific conditions: UTI, yeast, BV: female. ED: male. Configurable per condition. Closes the age question: on return, age and sex come from the profile; only state is asked. To confirm; Combined EPIC-ELIG-US-004, EPIC-ELIG-US-005 (Duplicate: ELIG-002 now covers age and sex stops).; System works out 18+ from the date of birth (2-Nov)",
+    "userStory": "As a Visitor, I should be able to be stopped when I am physically in a restricted, blocked or unlicensed state, my date of birth shows I am under 18, or my sex at birth does not fit a sex-specific condition, so that I am only offered care that applies to me and is legal where I am."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-FUL-US-001"
+   },
+   "expect": {
+    "userStory": "As a Patient, I should be able to see a list and map of pharmacies near my home address and search by name, ZIP or address, so that I can use the pharmacy I want.",
+    "sourceRef": "MOM 2026-10-29 (Integrations and design flow review) §12 [01:00:00 – 01:05:00]; SRS Phase 1 (30-Oct-2026) US-5.3; live design erica-khaki.vercel.app \"Where should we send your prescription?\"; MOM 2026-10-29 (Integrations and design flow review) §12 [01:05:00]",
+    "notes": "Name and address search restored. To confirm; Combined EPIC-FUL-US-002 (SRS US-5.3). Estimates added together; re-estimate"
+   },
+   "set": {
+    "sourceRef": "MOM 2026-10-29 (Integrations and design flow review) §12 [01:00:00 – 01:05:00]; SRS Phase 1 (30-Oct-2026) US-5.3; live design erica-khaki.vercel.app \"Where should we send your prescription?\"; MOM 2026-10-29 (Integrations and design flow review) §12 [01:05:00]; MOM 2026-11-02 (Design updates and discovery closure) §11 [00:30:00 – 00:40:00]",
+    "notes": "Name and address search restored. To confirm; Combined EPIC-FUL-US-002 (SRS US-5.3). Estimates added together; re-estimate; ScriptSure-registered pharmacies only, about 5–10 miles, Google Maps; no partner pharmacies. Closes the \"To confirm\" on home vs current location",
+    "userStory": "As a Patient, I should be able to see a list and map of pharmacies near my current location, or my home address when location is not available, and search by name, ZIP or another address, so that I can use the pharmacy I want."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-RPT-US-002"
+   },
+   "expect": {
+    "userStory": "As a Physician, I should be able to view visit volume, revenue and screening statistics by condition, visit type and date range, so that I can track the practice and tune my questionnaires.",
+    "sourceRef": "Requirements Summary §6 (Administrative backend); SRS Phase 1 (30-Oct-2026) US-15.1",
+    "notes": "DP 38; Adds screening statistics; hard-stop counts stay anonymous"
+   },
+   "set": {
+    "sourceRef": "Requirements Summary §6 (Administrative backend); SRS Phase 1 (30-Oct-2026) US-15.1; MOM 2026-11-02 (Design updates and discovery closure) §7 [00:15:00 – 00:20:00]; §13",
+    "notes": "DP 38; Adds screening statistics; hard-stop counts stay anonymous; Analytics dashboard accepted as shown (2-Nov). Super Admin: other Physicians cannot see analytics",
+    "userStory": "As a Super Admin, I should be able to view an analytics dashboard of visits submitted, revenue, approval and outcome rates, revenue by visit type, top conditions, visits by state, message statistics and screening statistics for a chosen date range, so that I can track the practice and tune my questionnaires."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-USR-US-003"
+   },
+   "expect": {
+    "userStory": "As a Physician (Owner), I should be able to invite, edit and disable Physician and Staff users and their roles, so that access matches the practice team.",
+    "sourceRef": "Requirements Summary §6 (Administrative backend); MOM 2025-09-04 (Feature list & costing) §3 [00:03:03 – 00:03:15]; MOM 2026-08-26 (Phase 1 scoping) §17 (KD 7) [00:28:12 – 00:28:20]; SRS Phase 1 (30-Oct-2026) US-14.9",
+    "notes": "Only the owner changes roles. Was TBD (Should Have, 2025)"
+   },
+   "set": {
+    "sourceRef": "Requirements Summary §6 (Administrative backend); MOM 2025-09-04 (Feature list & costing) §3 [00:03:03 – 00:03:15]; MOM 2026-08-26 (Phase 1 scoping) §17 (KD 7) [00:28:12 – 00:28:20]; SRS Phase 1 (30-Oct-2026) US-14.9; MOM 2026-11-02 (Design updates and discovery closure) §13 [00:45:00 – 01:00:00]",
+    "notes": "Only the owner changes roles. Was TBD (Should Have, 2025); Back in Phase 1 (2-Nov, reverses 29-Oct). Roles Super Admin, Physician, Staff; permissions per Dr. Perez write-up (A9)",
+    "userStory": "As a Super Admin, I should be able to invite, edit and disable Physician and Staff users and set their role, so that access matches the practice team."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-CFG-US-020"
+   },
+   "expect": {
+    "userStory": "As a Physician, I should be able to add, edit, reorder and deactivate the medication options for a condition, including form, directions and the default prescription, so that patients and I work from the current list.",
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-14.2",
+    "notes": "Gap: SRS story had no sheet story. Changes apply to new visits only. Exclusions are EPIC-CFG-US-011; controlled substances are EPIC-CFG-US-017"
+   },
+   "set": {
+    "sourceRef": "SRS Phase 1 (30-Oct-2026) US-14.2; MOM 2026-11-02 (Design updates and discovery closure) §12 [00:35:00 – 00:45:00]",
+    "notes": "Gap: SRS story had no sheet story. Changes apply to new visits only. Exclusions are EPIC-CFG-US-011; controlled substances are EPIC-CFG-US-017; List is Dr. Perez's CIF list, not the ScriptSure catalogue; NDC IDs from Dr. Perez (A6). Missing or discontinued NDC handling open (O12)",
+    "userStory": "As a Physician, I should be able to add, edit, reorder and deactivate the medication options for a condition, including form, directions, the NDC ID that links it to the e-prescribing catalogue and the default prescription, so that patients and I work from the current list."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-FUL-US-004"
+   },
+   "expect": {
+    "userStory": "As a Patient, I should be able to change my pharmacy until the Physician approves my visit, so that my prescription goes to the right place.",
+    "sourceRef": "2026-10-29 Discovery Call transcript [00:15:00]; live design 2026-10-30; SRS Phase 1 (30-Oct-2026) US-5.6",
+    "notes": "Self-service until approval confirmed; after that the \"Change pharmacy\" message topic applies"
+   },
+   "set": {
+    "sourceRef": "2026-10-29 Discovery Call transcript [00:15:00]; live design 2026-10-30; SRS Phase 1 (30-Oct-2026) US-5.6; MOM 2026-11-02 (Design updates and discovery closure) §5 [00:15:00]",
+    "notes": "Self-service until approval confirmed; after that the \"Change pharmacy\" message topic applies; After the prescription is submitted the patient asks the pharmacy to transfer it (2-Nov)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-PORTAL-US-007"
+   },
+   "expect": {
+    "userStory": "As a Patient, I should be able to view, search and filter my current and past prescriptions with their pharmacy status, so that I know what to collect and when I need a refill visit.",
+    "sourceRef": "Requirements Summary §4 (Prescriptions); live design erica-khaki.vercel.app /portal/prescriptions; SRS Phase 1 (30-Oct-2026) US-8.7",
+    "notes": "Split from EPIC-PORTAL-US-003. Design: read-only, \"Start a refill visit\"; Adds medication search and filters: All, Current, Past"
+   },
+   "set": {
+    "sourceRef": "Requirements Summary §4 (Prescriptions); live design erica-khaki.vercel.app /portal/prescriptions; SRS Phase 1 (30-Oct-2026) US-8.7; MOM 2026-11-02 (Design updates and discovery closure) §5 [00:15:00]",
+    "notes": "Split from EPIC-PORTAL-US-003. Design: read-only, \"Start a refill visit\"; Adds medication search and filters: All, Current, Past; Patients cannot print or download the prescription itself; e-prescription only (2-Nov)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-AUDIT-US-004"
+   },
+   "expect": {
+    "userStory": "As a Physician, I should be able to view, filter and export the audit log and see the previous and new value of each change, so that I can trace who did what and share it for compliance review.",
+    "sourceRef": "PRD §9.7 (Reporting, QA & Audit); MOM 2026-08-26 (Phase 1 scoping) §20 [00:42:40 – 00:43:04]; SRS Phase 1 (30-Oct-2026) §1.4; QA audit story set (2026-10-29); PRD §9.7 (Reports export to CSV)",
+    "notes": "DP 39; Replaces EPIC-RPT-US-004; Physician access to full log open; Role per SRS §1.4: no Administrator role; Combined EPIC-AUDIT-US-005, EPIC-AUDIT-US-007 (SRS US-15.3)."
+   },
+   "set": {
+    "sourceRef": "PRD §9.7 (Reporting, QA & Audit); MOM 2026-08-26 (Phase 1 scoping) §20 [00:42:40 – 00:43:04]; SRS Phase 1 (30-Oct-2026) §1.4; QA audit story set (2026-10-29); PRD §9.7 (Reports export to CSV); MOM 2026-11-02 (Design updates and discovery closure) §7 [00:20:00]",
+    "notes": "DP 39; Replaces EPIC-RPT-US-004; Physician access to full log open; Role per SRS §1.4: no Administrator role; Combined EPIC-AUDIT-US-005, EPIC-AUDIT-US-007 (SRS US-15.3).; Categories: all, case actions, billing & refund, configuration, record access (2-Nov)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-QUEUE-US-007"
+   },
+   "expect": {
+    "userStory": "As a Physician, I should be able to see the current status of each visit, so that I can pick up the cases that need my action next.",
+    "sourceRef": "live design erica-khaki.vercel.app /physician (queue tabs)",
+    "notes": "Status set differs: PRD §8.1 vs Visit Flow [v1] vs this row — confirm; Rewritten to the story format (actual role + benefit); scope unchanged"
+   },
+   "set": {
+    "sourceRef": "live design erica-khaki.vercel.app /physician (queue tabs); MOM 2026-11-02 (Design updates and discovery closure) §7 [00:15:00]",
+    "notes": "Status set differs: PRD §8.1 vs Visit Flow [v1] vs this row — confirm; Rewritten to the story format (actual role + benefit); scope unchanged; Badges such as \"clarification received\" (2-Nov)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-MSG-US-011"
+   },
+   "expect": {
+    "userStory": "As a Physician, I should be able to have common questions answered automatically and only real concerns routed to me, so that I can manage message volume as a solo physician.",
+    "sourceRef": "Messaging System Reference §1; MOM 2026-10-26 (Discovery / workflow confirmation) §15 (KD 18); live design erica-khaki.vercel.app Content libraries (Auto-send / Physician review / Emergency); SRS Phase 1 (30-Oct-2026) US-9.2",
+    "notes": "Routing order: emergency, physician review, auto-send. Topic routing is held in configuration"
+   },
+   "set": {
+    "sourceRef": "Messaging System Reference §1; MOM 2026-10-26 (Discovery / workflow confirmation) §15 (KD 18); live design erica-khaki.vercel.app Content libraries (Auto-send / Physician review / Emergency); SRS Phase 1 (30-Oct-2026) US-9.2; MOM 2026-11-02 (Design updates and discovery closure) §14 [00:45:00 – 00:55:00]",
+    "notes": "Routing order: emergency, physician review, auto-send. Topic routing is held in configuration; Variable-filled auto-replies per Dr. Perez templates: prescription not at pharmacy <4 h auto, >4 h to Dr. Perez; not better <24 h auto; side effects to Dr. Perez. Whether every auto-replied message also reaches her is open (O7)"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-MSG-US-005"
+   },
+   "expect": {
+    "userStory": "As a Physician, I should be able to send the patient a structured clarification request, so that I get the missing information before I decide.",
+    "sourceRef": "Requirements Summary §5 (Clinical decision); EMR Dev Spec §3.3; live design erica-khaki.vercel.app \"Request clarification\" dialog; Questions Sheet (Dr. Perez answers) §6 Clarification wait Q1; SRS Phase 1 (30-Oct-2026) US-11.7",
+    "notes": "Split: automatic responses move to EPIC-MSG-US-011. Channel SMS vs portal open (Q9); 72 h timer starts when the request is sent. Clarification rounds per visit still open (DP 19)"
+   },
+   "set": {
+    "sourceRef": "Requirements Summary §5 (Clinical decision); EMR Dev Spec §3.3; live design erica-khaki.vercel.app \"Request clarification\" dialog; Questions Sheet (Dr. Perez answers) §6 Clarification wait Q1; SRS Phase 1 (30-Oct-2026) US-11.7; MOM 2026-11-02 (Design updates and discovery closure) §2 [00:05:00]",
+    "notes": "Split: automatic responses move to EPIC-MSG-US-011. Channel SMS vs portal open (Q9); 72 h timer starts when the request is sent. Clarification rounds per visit still open (DP 19); Preset or custom questions; patient answers in a new stepper step (accepted 2-Nov)"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Patient Portal",
+   "after": {
+    "storyId": "EPIC-INTAKE-US-013"
+   },
+   "values": {
+    "storyId": "EPIC-INTAKE-US-019",
+    "category": "Screening Outcome",
+    "capability": "See after-hours notice",
+    "userStory": "As a Patient, I should be able to see a notice when I start a visit outside review hours that tells me when the physician will review it, so that I know when to expect a decision.",
+    "status": "New",
+    "sourceRef": "MOM 2026-11-02 (Design updates and discovery closure) §8 [00:20:00 – 00:25:00]",
+    "notes": "New capability from the 2-Nov call"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Provider Portal",
+   "after": {
+    "storyId": "EPIC-PAY-US-008"
+   },
+   "values": {
+    "storyId": "EPIC-PAY-US-012",
+    "category": "Staff Card Entry",
+    "capability": "Charge an updated card",
+    "userStory": "As a Physician, I should be able to charge a patient's updated card after a failed payment and then send the prescription, so that the visit completes without the patient starting again.",
+    "status": "New",
+    "sourceRef": "MOM 2026-11-02 (Design updates and discovery closure) §4 [00:15:00]",
+    "notes": "New capability from the 2-Nov call"
+   }
+  }
+ ]
+}
