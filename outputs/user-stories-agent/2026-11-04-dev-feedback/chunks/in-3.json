@@ -1,0 +1,308 @@
+[
+ {
+  "tab": "Patient Portal",
+  "row": 4,
+  "storyId": "EPIC-WEB-US-001",
+  "capability": "Find my condition",
+  "userStory": "As a Visitor, I should be able to find my condition by search, category tiles or browsing all conditions with short descriptions, so that I reach the right care path quickly.",
+  "status": "Modified",
+  "acceptanceCriteria": "AC-EPIC-WEB-US-001.1 — Search Entry\n1. The website entry asks \"What brings you in today?\" with a prominent search bar and suggestion chips, not a list of condition names.\n2. Typing a condition name shows the matching conditions; selecting a result opens that condition page.\n3. Selecting a suggestion chip shows the matching condition.\n4. [Needs Clarification — whether search also matches medication names and symptoms, and which suggestion chips are shown]\n\nAC-EPIC-WEB-US-001.2 — Category Tiles\n1. The visitor sees category tiles for: Women's Health; Men's Health; Skin, Hair & Nails; Mouth, Digestive & GI; Infections & Allergies; Travel & Prevention; Musculoskeletal & Joints.\n2. Selecting a tile opens that category page with its sub-categories and conditions (EPIC-WEB-US-012).\n3. [Needs Clarification — design shows 6 categories; Musculoskeletal & Joints is hidden as \"being finalised\"]\n\nAC-EPIC-WEB-US-001.3 — Browse All Conditions\n1. A \"Browse all conditions\" link opens a flat list of all available conditions, each with its name and short description.\n2. Selecting a condition in the list opens its condition page.\n\nAC-EPIC-WEB-US-001.4 — Catalogue-Driven Content\n1. Categories, conditions and short descriptions shown on the website come from the admin condition catalogue; an admin change appears on the website without a code release.\n2. A condition is not labelled \"coming soon\" only because it has no red or yellow flags.\n3. [Needs Clarification — final condition list and count (45 / 50 / 51 across sources)]"
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 5,
+  "storyId": "EPIC-WEB-US-002",
+  "capability": "See medications before committing",
+  "userStory": "As a Visitor, I should be able to see the medications available for a condition without an account, intake or payment, so that I know what Ecura can prescribe before I commit.",
+  "status": "Covered",
+  "acceptanceCriteria": ""
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 6,
+  "storyId": "EPIC-WEB-US-003",
+  "capability": "Know the cost upfront",
+  "userStory": "As a Visitor, I should be able to see the visit fee, that it does not include the medication, and that I pay only if approved, so that the cost holds no surprises.",
+  "status": "Modified",
+  "acceptanceCriteria": "AC-EPIC-WEB-US-003.1 — Price on the First Screen\n1. The first screen of the website states the flat visit fee of $39.99 and that the patient is charged only if the physician approves the visit.\n2. The first screen states that nothing ($0) is charged if the visit is not approved.\n3. The price and the pay-on-approval policy are not shown only on a pricing page or in the footer.\n\nAC-EPIC-WEB-US-003.2 — Medication Cost Not Included\n1. The website states that the visit fee does not include the cost of medication, which the patient pays at the pharmacy.\n2. [Needs Clarification — exact wording; confirmed only in the 2026-08-23 call]\n\nAC-EPIC-WEB-US-003.3 — Consistent Price per Visit Type\n1. The price shown on condition, category and eligible screens matches the visit price configured for that condition.\n2. No tiered pricing and no discounted return-visit pricing is shown.\n3. [Needs Clarification — refill visit price ($49.99 in Requirements Summary vs $39.99 in Dev Spec/design) and the work or school note add-on price]"
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 7,
+  "storyId": "EPIC-ELIG-US-001",
+  "capability": "Complete the eligibility check",
+  "userStory": "As a Visitor, I should be able to complete a short eligibility check with my contact details, current state, date of birth and sex (for sex-specific conditions) before I create an account, so that I know whether I can be treated online and nothing is stored if I am stopped.",
+  "status": "Modified",
+  "acceptanceCriteria": "AC-EPIC-ELIG-US-001.1 — Eligibility Form\n1. Selecting Start visit on a condition page opens a short eligibility form on the website, before any account exists.\n2. The form asks for contact details, the state the visitor is physically in right now, date of birth, and sex assigned at birth.\n3. Sex assigned at birth is asked only for the sex-specific conditions: UTI, yeast infection, bacterial vaginosis and erectile dysfunction.\n4. Age is worked out from the date of birth; there is no \"are you 18 or older\" yes/no question.\n5. Home address is not asked in this form.\n6. [Needs Clarification — exact contact fields collected before the result (design asks legal first/last name, email, mobile)]\n\nAC-EPIC-ELIG-US-001.2 — Evaluation Before Account and Payment\n1. State, age and sex are evaluated on the website before account creation, before any clinical question and before any payment step.\n2. The state is the visitor's current physical location, not the home address.\n\nAC-EPIC-ELIG-US-001.3 — Result\n1. When every check passes, the account is created and the eligible screen is shown (EPIC-ELIG-US-006); the current state is recorded on the visit.\n2. When any check stops the visitor, no visitor data is stored, no account or visit record is created, no email is sent, and the referral page is shown (EPIC-REF-US-001).\n3. [Needs Clarification — whether a date of birth under 18 is stored (MOM 2026-11-02 O4)]"
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 8,
+  "storyId": "EPIC-ELIG-US-002",
+  "capability": "Eligibility hard stops",
+  "userStory": "As a Visitor, I should be able to be stopped on the website when I am physically in a restricted, blocked or unlicensed state, my date of birth shows I am under 18, or my sex at birth does not fit a sex-specific condition, so that I am only offered care that applies to me and is legal where I am.",
+  "status": "Modified",
+  "acceptanceCriteria": "AC-EPIC-ELIG-US-002.1 — Restricted or Blocked State\n1. When the visitor's current state is on the configured restricted-state list, the visit stops immediately, before any clinical question or payment step.\n2. The current restricted list is AK, AZ, AR, DE, IN, KS, KY, MN, MS, NM, NY, RI, TN, VT, WV. [Needs Clarification — updated list pending from Dr. Perez (A7)]\n3. When the condition has an additional state block configured for it, a visitor in that state is stopped for that condition only.\n4. A licensed home state does not override the current state: a visitor whose home is in a served state but who is currently in a restricted state is stopped.\n5. The stop message names the visitor's actual state, not a fixed state name.\n6. When the visitor's current state is not one the physician is licensed in, the visit stops as a hard stop.\n\nAC-EPIC-ELIG-US-002.2 — Under 18\n1. When the date of birth shows the visitor is under 18, the visit stops.\n2. The message states that Ecura Health services are available to patients 18 years of age and older only and advises seeing a pediatrician or primary care physician.\n3. [Needs Clarification — condition-specific age bands (e.g., ED 30 to 65) and whether they are checked from the date of birth]\n\nAC-EPIC-ELIG-US-002.3 — Sex Does Not Fit the Condition\n1. For UTI, yeast infection, bacterial vaginosis and erectile dysfunction, when the sex assigned at birth does not fit the condition, the visit stops.\n\nAC-EPIC-ELIG-US-002.4 — Stop Behaviour\n1. Any hard stop ends the visit, shows the referral page, and never collects payment.\n2. No case is created and nothing reaches the physician queue.\n3. [Needs Clarification — whether the \"Change my answer\" option shown in the design is allowed, since the stop is categorical]\n\nAC-EPIC-ELIG-US-002.5 — Configurable Rules\n1. An admin can change the restricted-state list, per-condition state rules and physician licence states without a code release, and the website applies the change to new eligibility checks."
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 9,
+  "storyId": "EPIC-ELIG-US-003",
+  "capability": "Confirm state on return",
+  "userStory": "As a returning Patient, I should be able to confirm my current state each time I start a visit, without repeating my sex or date of birth, so that I only re-answer what can change.",
+  "status": "New",
+  "acceptanceCriteria": "AC-EPIC-ELIG-US-003.1 — State Asked Every Visit\n1. Each time a returning patient starts a new visit, the patient is asked which state they are physically in right now.\n2. When that state is restricted or blocked for the chosen condition, the visit stops with the same hard-stop rules as EPIC-ELIG-US-002.\n3. [Needs Clarification — what is stored when an existing patient is stopped on a return visit]\n\nAC-EPIC-ELIG-US-003.2 — Sex and Age Not Repeated\n1. A returning patient is not asked for date of birth or sex assigned at birth again.\n2. Age eligibility (18+) is worked out from the stored date of birth.\n3. [Needs Clarification — a returning patient whose sex was never asked who now chooses a sex-specific condition]\n\nAC-EPIC-ELIG-US-003.3 — No Re-entry of Stored Information\n1. A new visit started from the portal does not ask again for information already stored for the patient."
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 10,
+  "storyId": "EPIC-WEB-US-008",
+  "capability": "Open footer and legal pages",
+  "userStory": "As a Visitor, I should be able to open the Privacy, Terms, HIPAA Notice, Physician Credentials and Contact pages from the footer, so that I understand how my information is used before I start.",
+  "status": "New",
+  "acceptanceCriteria": "AC-EPIC-WEB-US-008.1 — Footer Links\n1. The website footer shows links to Privacy, Terms, HIPAA Notice, Physician Credentials and Contact.\n2. Each link opens its own page with content; no footer link leads to an empty anchor.\n3. Physician Credentials opens the credentials page (EPIC-WEB-US-011).\n\nAC-EPIC-WEB-US-008.2 — Legal Content\n1. Privacy, Terms and HIPAA Notice pages show the legal text supplied by the client.\n2. [Needs Clarification — legal text pending from Dr. Perez's lawyers (A20); legal entity name \"Ecura Health LLC\" vs \"PLLC\"]\n\nAC-EPIC-WEB-US-008.3 — Contact Page\n1. The Contact page shows the practice contact details.\n2. [Needs Clarification — which contact details are shown]"
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 11,
+  "storyId": "EPIC-WEB-US-009",
+  "capability": "Choose my visit type",
+  "userStory": "As a Visitor or Patient, I should be able to choose a new visit, a prescription refill or a work or school note when I start, so that I enter the right flow for my need.",
+  "status": "New",
+  "acceptanceCriteria": "AC-EPIC-WEB-US-009.1 — Visit Type Choice\n1. Selecting Get Treatment Now shows three options: New Visit, Prescription Refill and Work or School Note.\n2. New Visit lists the conditions, with the refill section and its chronic conditions shown at the bottom.\n3. Prescription Refill opens the bridge refill conditions (EPIC-WEB-US-013).\n4. Work or School Note opens the standalone work or school note visit.\n\nAC-EPIC-WEB-US-009.2 — Refill Option Name\n1. [Needs Clarification — new name for \"Prescription Refill\" pending (A27); \"bridging\" or \"chronic condition refills\" suggested]"
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 12,
+  "storyId": "EPIC-REF-US-001",
+  "capability": "See why I cannot be treated",
+  "userStory": "As a Visitor, I should be able to see an on-screen referral page when a hard stop ends my visit, explaining why Ecura cannot help and what care to seek, so that I know where to go next.",
+  "status": "New",
+  "acceptanceCriteria": "AC-EPIC-REF-US-001.1 — Referral Page Content\n1. When a hard stop ends the visit, a referral page appears on screen at that moment.\n2. The page states why Ecura cannot treat the visitor and what type of care to seek.\n3. The page states plainly that no charge was made.\n4. [Needs Clarification — care recommended for eligibility stops: 2026-10-29 call says primary care plus at least two urgent cares near the visitor; Questions Sheet R33 says eligibility exclusions should not automatically generate an urgent-care referral]\n\nAC-EPIC-REF-US-001.2 — Nothing Stored\n1. No file is generated, nothing is stored, no account or visit record exists and no email is sent.\n\nAC-EPIC-REF-US-001.3 — Print\n1. Printing the page from the browser gives a legible one-page document with Ecura identification, the date, the reason and the recommended level of care, with no navigation, buttons or background.\n\nAC-EPIC-REF-US-001.4 — Nearby Care Locations\n1. [Needs Clarification — source of nearby urgent care locations and what is shown when location access is denied (MOM 2026-11-02 O10)]"
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 13,
+  "storyId": "EPIC-WEB-US-010",
+  "capability": "Learn how Ecura works",
+  "userStory": "As a Visitor, I should be able to read how Ecura works, how it compares with other care options and answers to common questions, so that I can decide whether it is right for me.",
+  "status": "New",
+  "acceptanceCriteria": "AC-EPIC-WEB-US-010.1 — How It Works\n1. The website shows the steps: select a condition, complete a brief intake, a physician reviews, pay only if approved.\n2. [Needs Clarification — intake time shown: 1–3 minutes (prototype, 2026-10-26 call) vs 3–5 minutes (design); design says \"no account needed\" although an account is created at eligibility]\n\nAC-EPIC-WEB-US-010.2 — Comparison With Other Care\n1. The website compares Ecura with urgent care and with typical telemedicine.\n2. [Needs Clarification — client approval of the comparison figures]\n\nAC-EPIC-WEB-US-010.3 — Common Questions\n1. The website shows a list of common questions; selecting a question shows its answer.\n2. [Needs Clarification — client approval of the FAQ text, review-hours and states wording]\n\nAC-EPIC-WEB-US-010.4 — Copy Rules\n1. The word \"cure\" does not appear anywhere in website copy.\n2. No copy claims in the present tense a service that is not yet offered.\n3. No \"Ask AI\" feature is shown."
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 14,
+  "storyId": "EPIC-WEB-US-011",
+  "capability": "See physician credentials",
+  "userStory": "As a Visitor, I should be able to see the physician's credentials and the states she is licensed in, so that I can trust who reviews my visit.",
+  "status": "New",
+  "acceptanceCriteria": "AC-EPIC-WEB-US-011.1 — Physician Profile\n1. The Physician Credentials page shows the physician's name, title, specialty and bio.\n2. The page opens from the footer link Physician Credentials.\n\nAC-EPIC-WEB-US-011.2 — Licensed States\n1. The page lists the states the physician is licensed in, taken from the configured physician licence states; a change in that configuration appears on the page without a code release.\n2. The page states: \"Physician licensure does not indicate that Ecura Health currently offers services in every listed state.\"\n3. [Needs Clarification — whether licence numbers, NPI, licence expiry dates and launch-state badges are shown]"
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 15,
+  "storyId": "EPIC-WEB-US-005",
+  "capability": "View all available conditions",
+  "userStory": "As a Visitor, I should be able to view all available conditions with short descriptions, so that I can choose the right care.",
+  "status": "Covered",
+  "acceptanceCriteria": ""
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 16,
+  "storyId": "EPIC-WEB-US-006",
+  "capability": "View a condition page",
+  "userStory": "As a Visitor, I should be able to view a condition page with who it is for, the price and the medications offered, without an account, intake or payment, so that I know what Ecura can prescribe before I commit.",
+  "status": "Modified",
+  "acceptanceCriteria": "AC-EPIC-WEB-US-006.1 — Open Without Commitment\n1. A visitor can open any live condition page without an account, without starting intake and without payment.\n\nAC-EPIC-WEB-US-006.2 — Page Content\n1. The condition page shows the condition name, description, typical symptoms, who it is for, the flat fee and that it is charged only if approved, the physician review time, and the medications available.\n2. An info icon gives more information about the condition.\n3. [Needs Clarification — source of \"who it is for\" text (CIF scope statements) and review-time wording]\n\nAC-EPIC-WEB-US-006.3 — Medications Shown\n1. The page lists the medications configured for that condition from Dr. Perez's CIF list; no controlled medications are listed.\n2. The medication list is never placed behind a sign-up, intake or payment step.\n\nAC-EPIC-WEB-US-006.4 — Start Visit\n1. Selecting Start visit opens the eligibility check for that condition (EPIC-ELIG-US-001).\n\nAC-EPIC-WEB-US-006.5 — Content Source\n1. Condition page content comes from the admin condition catalogue, and clinical content matches the CIF."
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 17,
+  "storyId": "EPIC-WEB-US-012",
+  "capability": "View a category page",
+  "userStory": "As a Visitor, I should be able to open a category and see its sub-categories and conditions, so that I can narrow down to the right condition.",
+  "status": "New",
+  "acceptanceCriteria": "AC-EPIC-WEB-US-012.1 — Category Page\n1. Opening a category shows its name, its sub-categories and the conditions in each sub-category.\n2. Skin, Hair & Nails shows a two-level sub-group structure.\n3. Selecting a condition opens its condition page.\n\nAC-EPIC-WEB-US-012.2 — Configured Categories\n1. Category and sub-category names are shown exactly as configured in the admin catalogue; categories are not merged for visual tidiness.\n2. A change to categories or sub-categories in the admin catalogue appears on the website without a code release.\n3. [Needs Clarification — final sub-category list per category and whether a category index page exists]"
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 18,
+  "storyId": "EPIC-WEB-US-013",
+  "capability": "Find bridge refills",
+  "userStory": "As a Visitor already on a chronic medication, I should be able to find the bridge refill section, so that I can request a short supply.",
+  "status": "New",
+  "acceptanceCriteria": "AC-EPIC-WEB-US-013.1 — Refill Section\n1. The bridge refill section is reachable from Get Treatment Now and lists Hypertension, Hyperlipidemia and Hypothyroidism.\n2. Selecting a refill condition opens its refill page.\n\nAC-EPIC-WEB-US-013.2 — Bridge Rules Shown\n1. The section states that a refill is a time-limited bridge prescription for an existing diagnosis from another licensed physician and is not a transfer of care.\n2. Before the questionnaire starts, the visitor sees the exclusions: Clonidine is not available because of rebound-hypertension risk; PCSK9 inhibitors are not offered (injection, usually needs prior authorization, best managed by a specialist).\n3. [Needs Clarification — refill price ($49.99 vs $39.99), section name (A27) and the bridge supply length (Refill CIF offers 30, 60 or 90 days)]"
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 19,
+  "storyId": "EPIC-ELIG-US-006",
+  "capability": "See I am eligible",
+  "userStory": "As an eligible Visitor, I should be able to see what happens next, with my review ETA and payment note, so that I know to activate my account and finish my assessment.",
+  "status": "New",
+  "acceptanceCriteria": "AC-EPIC-ELIG-US-006.1 — Eligible Confirmation\n1. When the visitor passes every eligibility check, a screen confirms they are eligible for online care.\n\nAC-EPIC-ELIG-US-006.2 — What Happens Next\n1. The screen tells the visitor to check their email for the portal sign-in link and activation code.\n2. The screen shows the next steps: sign in to the portal with the activation code and set a password, finish the assessment, then the physician reviews it.\n\nAC-EPIC-ELIG-US-006.3 — Review Time\n1. The screen shows the expected physician review time.\n2. When the visit is started outside review hours, the visitor is warned that it is outside review hours and told the review time.\n3. [Needs Clarification — exact review-time wording and the review hours]\n\nAC-EPIC-ELIG-US-006.4 — Payment Note\n1. The screen states that nothing is charged now and the visit fee is charged only if the physician approves.\n2. [Needs Clarification — where the card is captured (MOM 2026-11-02 O3) and whether the fee shown changes by visit type]"
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 21,
+  "storyId": "EPIC-AUTH-US-005",
+  "capability": "Sign in and sign out",
+  "userStory": "As a Patient, I should be able to sign in to the Patient Portal and sign out when I finish, so that my health information stays protected.",
+  "status": "Retained",
+  "acceptanceCriteria": "AC-EPIC-AUTH-US-005.1 — Sign in with email and password\n1. The sign-in page shows Email, Password and a Forgot password link (see EPIC-AUTH-US-006).\n2. An activated patient who enters a correct email and password is taken to the page they requested, or to portal home.\n3. A wrong email or password shows \"Email or password is incorrect.\" and does not reveal which field was wrong.\n4. A patient who has not activated the account sees \"Activate your account using the code we emailed you.\" (see EPIC-WEB-US-004).\n5. [Needs Clarification — the message texts \"Email or password is incorrect.\" and \"Activate your account using the code we emailed you.\" come from the Thinkitive SRS only; confirm with Dr. Perez]\n\nAC-EPIC-AUTH-US-005.2 — Failed attempts and lockout\n1. After 5 failed attempts the account is locked for 15 minutes with \"Too many attempts. Try again in 15 minutes or reset your password.\"\n2. During the lockout, sign-in with the correct password is refused.\n3. [Needs Clarification — the 5-attempt / 15-minute lockout comes only from Thinkitive's SRS; confirm with Dr. Perez.]\n\nAC-EPIC-AUTH-US-005.3 — Two-factor authentication\n1. Two-factor authentication is mandatory for every patient; there is no setting to turn it off.\n2. Sign-in is not completed until the correct two-factor code is entered.\n3. [Needs Clarification — the two-factor method (SMS, email or app) and whether it is set up at account activation (MOM 10-29 O5, A22).]\n\nAC-EPIC-AUTH-US-005.4 — Sign out\n1. Log out is available from the portal account menu.\n2. Signing out ends the session; pressing Back or opening a portal URL afterwards shows the sign-in page, not portal data.\n3. Automatic sign-out after inactivity is covered by EPIC-AUTH-US-010."
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 22,
+  "storyId": "EPIC-AUTH-US-006",
+  "capability": "Via email if forgotten",
+  "userStory": "As a Patient, I should be able to reset my password by email when I forget it, so that I can regain access to my account.",
+  "status": "Retained",
+  "acceptanceCriteria": "AC-EPIC-AUTH-US-006.1 — Request a reset link\n1. Forgot password on the sign-in page asks for the patient's email address.\n2. After submit, the same confirmation message shows whether or not an account exists for that email.\n3. A reset link is emailed only when an account exists for that email.\n4. [Needs Clarification — exact confirmation message text; no source gives it.]\n\nAC-EPIC-AUTH-US-006.2 — Set a new password from the link\n1. The link opens a set-new-password screen with new and confirm password fields.\n2. The new password must meet the same rules as EPIC-WEB-US-004 (\"Your password must have at least 8 characters, including a capital letter, a number and a symbol.\"); a mismatch shows \"Passwords don't match.\"\n3. After a successful reset the patient can sign in with the new password and the old password no longer works.\n4. [Needs Clarification — the password rule and \"Passwords don't match.\" come from the Thinkitive SRS only; confirm with Dr. Perez]\n\nAC-EPIC-AUTH-US-006.3 — Link expiry and single use\n1. The reset link is valid for 60 minutes.\n2. An expired link shows \"This link has expired. Request a new one.\"\n3. A link that has already been used cannot be used again.\n4. [Needs Clarification — the 60-minute link validity and the expired-link message come from the Thinkitive SRS only; confirm with Dr. Perez]"
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 23,
+  "storyId": "EPIC-AUTH-US-007",
+  "capability": "Manage my profile",
+  "userStory": "As a Patient, I should be able to update my address, mobile and email, and change my legal name or date of birth with ID re-verification, so that my records stay current.",
+  "status": "Modified",
+  "acceptanceCriteria": "AC-EPIC-AUTH-US-007.1 — View and edit personal information\n1. Account > Profile shows Legal name, Date of birth, Sex assigned at birth, Home address, Mobile phone and Email address.\n2. The patient can edit home address and mobile phone and save them; field rules match account creation (ZIP 5 digits; invalid address shows \"Enter a valid US address.\").\n3. [Needs Clarification — whether sex assigned at birth can be edited by the patient; no source covers it.]\n4. [Needs Clarification — whether saved changes apply only to the next visit or also to an open visit (design copy says \"Changes apply to your next visit.\").]\n5. [Needs Clarification — the 5-digit ZIP rule and \"Enter a valid US address.\" come from the Thinkitive SRS only; confirm with Dr. Perez]\n\nAC-EPIC-AUTH-US-007.2 — Change email\n1. A new email address is saved only after the patient enters a code sent to it.\n2. A new email that already belongs to another account is refused with \"An account with this email already exists. Sign in instead.\"\n3. After the change, sign-in uses the new email.\n4. [Needs Clarification — the duplicate-email message come from the Thinkitive SRS only; confirm with Dr. Perez]\n\nAC-EPIC-AUTH-US-007.3 — Change legal name or date of birth\n1. Changing legal name or date of birth marks the patient's ID for re-verification.\n2. On the next visit the patient is asked for ID and selfie again (see EPIC-IDV-US-001), and the Physician cannot approve until the ID is verified.\n3. [Needs Clarification — what happens when the new date of birth gives an age under 18, and whether a DOB change must also update the eligibility result stored from the website (MOM 11-02 O4).]\n\nAC-EPIC-AUTH-US-007.4 — Audit\n1. Every profile change is recorded in the audit trail with the old value, new value, user and time."
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 24,
+  "storyId": "EPIC-AUTH-US-010",
+  "capability": "Sign out after inactivity",
+  "userStory": "As a Patient, I should be able to be signed out automatically after a period of inactivity, so that no one else can see my health information on a shared device.",
+  "status": "New",
+  "acceptanceCriteria": "AC-EPIC-AUTH-US-010.1 — Idle timeout\n1. A patient session with no activity for 2 hours ends automatically.\n2. After the timeout, any portal action or page refresh shows the sign-in page and no portal data.\n3. After signing in again, the patient returns to the page they were on (see EPIC-AUTH-US-005).\n\nAC-EPIC-AUTH-US-010.2 — Unsaved visit progress\n1. [Needs Clarification — whether a warning is shown before the timeout and whether the patient can extend the session; no source covers it.]\n2. [Needs Clarification — whether answers entered in an unfinished visit are kept when the session times out (see EPIC-PORTAL-US-013).]"
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 25,
+  "storyId": "EPIC-AUTH-US-014",
+  "capability": "Change Password",
+  "userStory": "As a Patient, I should be able to change my password from my account page, so that I can keep my account secure.",
+  "status": "New",
+  "acceptanceCriteria": "AC-EPIC-AUTH-US-014.1 — Change password from Sign-in & security\n1. Account > Sign-in & security offers a Change password action.\n2. The new password must meet the rules in EPIC-WEB-US-004; a mismatch between new and confirm password shows \"Passwords don't match.\"\n3. After a successful change the patient can sign in only with the new password.\n4. [Needs Clarification — whether the current password (or a 2FA code) must be entered before the change, and whether other signed-in sessions are ended.]\n5. [Needs Clarification — \"Passwords don't match.\" come from the Thinkitive SRS only; confirm with Dr. Perez]\n\nAC-EPIC-AUTH-US-014.2 — Forgotten current password\n1. A patient who does not know the current password uses Forgot password (EPIC-AUTH-US-006)."
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 26,
+  "storyId": "EPIC-WEB-US-004",
+  "capability": "Activate my account",
+  "userStory": "As a new Patient, I should be able to enter the code emailed to me and set a password, so that I can access my portal and go straight to my questionnaire.",
+  "status": "Modified",
+  "acceptanceCriteria": "AC-EPIC-WEB-US-004.1 — Activation email\n1. After the account is created (EPIC-AUTH-US-015), the patient receives an email with a portal sign-in link and a 6-digit activation code.\n2. The eligible screen tells the patient to check their email (see EPIC-ELIG-US-006).\n\nAC-EPIC-WEB-US-004.2 — Verify the code\n1. The code screen reads \"Enter the 6-digit code we sent to your email\" with Verify code and Resend code (see EPIC-AUTH-US-016).\n2. A correct, unexpired code opens the password step.\n3. A wrong code shows \"That code isn't right. Check your email and try again.\"\n4. After 5 wrong attempts the code is locked for 15 minutes.\n5. [Needs Clarification — the 6-digit code, the wrong-code message and the 5-attempt / 15-minute lock come from the Thinkitive SRS only; confirm with Dr. Perez]\n\nAC-EPIC-WEB-US-004.3 — Set password\n1. The password screen has New password and Confirm password with show/hide and \"Set password & continue\".\n2. A password must have at least 8 characters, a capital letter, a number and a symbol; otherwise \"Your password must have at least 8 characters, including a capital letter, a number and a symbol.\" shows.\n3. Mismatched entries show \"Passwords don't match.\"\n4. [Needs Clarification — the password rules and lockout come only from Thinkitive's SRS; confirm with Dr. Perez. Also confirm whether 2FA set-up happens at activation (MOM 10-29 O5, A22).]\n\nAC-EPIC-WEB-US-004.4 — Straight to the questionnaire\n1. After the password is set, the account status becomes Active and the patient is signed in.\n2. The questionnaire for the condition chosen on the website opens in the portal without the patient selecting it again."
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 27,
+  "storyId": "EPIC-AUTH-US-015",
+  "capability": "Create my account",
+  "userStory": "As an eligible Visitor, I should be able to create my patient account with my date of birth, so that I can continue my visit in the Patient Portal.",
+  "status": "New",
+  "acceptanceCriteria": "AC-EPIC-AUTH-US-015.1 — Account only after all hard stops pass\n1. The account is created only after the visitor passes every website hard stop (state, date of birth, sex where applicable — see EPIC-ELIG-US-001 / EPIC-ELIG-US-002).\n2. A visitor who hits a hard stop has no account, no visit record and receives no email.\n3. Portal access starts when the account is created.\n\nAC-EPIC-AUTH-US-015.2 — Account details\n1. Legal first name, legal last name, email and mobile entered at the eligibility check are carried over, not asked again.\n2. The date of birth entered at the eligibility check is stored on the patient record and is not asked again.\n3. An email that already has an account is refused with \"An account with this email already exists. Sign in instead.\"\n4. [Needs Clarification — the story and SRS take the home address at account creation; the 2026-10-29 call decided the home address is not asked before portal access and is collected before payment, after the visit is verified (EPIC-FUL-US-008). Which applies?]\n5. [Needs Clarification — the duplicate-email message come from the Thinkitive SRS only; confirm with Dr. Perez]\n\nAC-EPIC-AUTH-US-015.3 — Records created\n1. On submit, a patient record and a user account with status Pending activation are created.\n2. A visit in Draft status is created and linked to the patient and the chosen condition, with the current state stored on the visit.\n3. The activation email is sent (see EPIC-WEB-US-004)."
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 28,
+  "storyId": "EPIC-AUTH-US-016",
+  "capability": "Resend my activation code",
+  "userStory": "As a new Patient, I should be able to request my activation email again and be told when my code has expired, so that I can reach my portal and finish my visit without calling the practice.",
+  "status": "New",
+  "acceptanceCriteria": "AC-EPIC-AUTH-US-016.1 — Resend code\n1. The code screen shows Resend code, enabled 30 seconds after the last code was sent.\n2. Resend code sends a new activation email with a new 6-digit code.\n3. [Needs Clarification — whether a resent code makes the earlier code invalid, and whether there is a limit on resends.]\n4. [Needs Clarification — the 30-second resend delay (also open as DQ-44) come from the Thinkitive SRS only; confirm with Dr. Perez]\n\nAC-EPIC-AUTH-US-016.2 — Expired code\n1. An activation code expires 24 hours after it is sent.\n2. Entering an expired code shows \"This code has expired. Request a new one.\" and offers Resend code.\n3. [Needs Clarification — the 24-hour code expiry and its message come from the Thinkitive SRS only; confirm with Dr. Perez]\n\nAC-EPIC-AUTH-US-016.3 — Patient who left the flow\n1. [Needs Clarification — how a patient who closed the page or lost the email reaches the code screen again (e.g. from Sign in by entering the email), and how a patient who typed a wrong email corrects it.]\n2. [Needs Clarification — whether Staff can also resend the activation (Provider Portal EPIC-USR-US-004) and whether that sends the same email.]"
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 30,
+  "storyId": "EPIC-IDV-US-001",
+  "capability": "Verify my identity",
+  "userStory": "As a Patient, I should be able to upload or photograph the front and back of my government ID and a selfie on my first visit, kept for pharmacy verification, so that the Physician can verify who I am before prescribing.",
+  "status": "Modified",
+  "acceptanceCriteria": "AC-EPIC-IDV-US-001.1 — When the ID step appears\n1. The ID step opens only after the questionnaire passes screening; a patient referred at submit is never asked for ID or a selfie.\n2. On a first visit, ID and selfie are both mandatory; the patient cannot continue to pharmacy without both.\n3. [Needs Clarification — whether a standalone work or school note visit asks for ID and selfie: the 2026-10-29 call says identity/age verification is still required; the client work-note HTML has no ID upload.]\n4. [Needs Clarification — Dr. Perez is still researching the verification method and may change ID + selfie (A32).]\n\nAC-EPIC-IDV-US-001.2 — Capture ID front, ID back and selfie\n1. The step shows \"Federal telemedicine law requires identity verification before a prescription can be issued.\"\n2. The patient can take a photo with the device camera or upload a file for ID front, ID back and selfie, each with instructions, and can retake or delete each one.\n3. A missing item blocks Continue with \"Upload the front and back of your ID and a selfie.\"\n4. [Needs Clarification — the 2026-10-29 call describes ID front and selfie only; the story, SRS and design add ID back. Confirm ID back is required.]\n5. [Needs Clarification — accepted file types and size (SRS: JPG, PNG, HEIC, max 10 MB; client prototypes: JPG, PNG, PDF, max 10 MB) and accepted ID types (SRS: driver's licence, passport, state ID; design: \"Other reliable forms of ID are accepted\").]\n6. [Needs Clarification — the \"Federal telemedicine law requires identity verification…\" text is unverified (prototype digest L409) and needs compliance review; the upload instruction wording comes from the design/SRS]\n\nAC-EPIC-IDV-US-001.3 — Physician verification\n1. Uploaded ID and selfie appear on the Physician's case with status Pending.\n2. The Physician cannot approve the visit or issue a prescription until the identity is marked Verified.\n3. If the Physician marks it Doesn't match, the patient is asked for new photos.\n\nAC-EPIC-IDV-US-001.4 — ID kept on file and reused\n1. The verified ID stays on the patient record for pharmacy verification and cannot be deleted by the patient.\n2. On later visits the ID step is skipped while a verified ID is on file and within the re-verification period.\n3. [Needs Clarification — re-verification period: EMR Dev Spec says after 2 years; SRS assumes 12 months (Open Issue 22).]"
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 32,
+  "storyId": "EPIC-FUL-US-001",
+  "capability": "Find a pharmacy",
+  "userStory": "As a Patient, I should be able to see a list and map of pharmacies near my current location, or my home address when location is not available, and search by name, ZIP or another address, so that I can use the pharmacy I want.",
+  "status": "Modified",
+  "acceptanceCriteria": "AC-EPIC-FUL-US-001.1 — Nearby pharmacies by current location\n1. The pharmacy step lists pharmacies registered with ScriptSure near the patient's current device location, shown as a list and on a map.\n2. Results are not filtered to partner pharmacies; there are no partner pharmacies.\n3. Each result shows name, address and distance.\n4. [Needs Clarification — exact search radius (\"within like… 5 10 mile radius\" on 11-02) and the result sort order.]\n\nAC-EPIC-FUL-US-001.2 — Location not available\n1. If geolocation is denied or unavailable, the list uses the patient's home address.\n2. [Needs Clarification — the home address is collected before payment (EPIC-FUL-US-008); if that screen comes after the pharmacy step, a first-visit patient who denies location has no home address yet. Confirm the screen order and the fallback.]\n\nAC-EPIC-FUL-US-001.3 — Search another area\n1. The patient can search by pharmacy name, ZIP code or a different address, and the list and map refresh for that search.\n2. A search with no results shows \"No pharmacies found. Try another ZIP code.\"\n3. [Needs Clarification — \"No pharmacies found. Try another ZIP code.\" come from the Thinkitive SRS only; confirm with Dr. Perez]\n\nAC-EPIC-FUL-US-001.4 — Select one pharmacy\n1. Continue is blocked until a pharmacy is chosen, with \"Choose a pharmacy for your prescription.\"\n2. Exactly one pharmacy is saved per visit, and it appears on the Physician's case and on the prescription.\n3. Mail-order pharmacies are covered by EPIC-FUL-US-009; saving as preferred by EPIC-FUL-US-003.\n4. [Needs Clarification — whether the Physician is flagged when the pharmacy is in a different state from the patient's current state (SRS), and whether a pharmacy in a state the physician cannot prescribe into is blocked.]\n5. [Needs Clarification — \"Choose a pharmacy for your prescription.\" come from the Thinkitive SRS only; confirm with Dr. Perez]"
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 33,
+  "storyId": "EPIC-FUL-US-002",
+  "capability": "List of nearby pharmacies",
+  "userStory": "As a Patient, I should be able to see a list and map of pharmacies near my current location, so that I can choose a convenient one.",
+  "status": "Covered",
+  "acceptanceCriteria": ""
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 34,
+  "storyId": "EPIC-FUL-US-003",
+  "capability": "Save ",
+  "userStory": "As a Patient, I should be able to save a preferred pharmacy for future visits, so that I do not choose it again each time.",
+  "status": "Retained",
+  "acceptanceCriteria": "AC-EPIC-FUL-US-003.1 — Save during the visit\n1. The pharmacy step offers \"Save as my preferred pharmacy\".\n2. When ticked, the chosen pharmacy is stored on the patient record as the preferred pharmacy.\n3. [Needs Clarification — whether the pharmacy is saved as preferred when the option is not ticked (e.g. on a first visit).]\n\nAC-EPIC-FUL-US-003.2 — Reuse on later visits\n1. On a later visit the preferred pharmacy is preselected on the pharmacy step and the patient can keep it or choose another (EPIC-FUL-US-001).\n\nAC-EPIC-FUL-US-003.3 — Change preferred pharmacy in Account\n1. Account > Pharmacy shows the preferred pharmacy and lets the patient change it.\n2. Changing the preferred pharmacy in Account does not change the pharmacy on a visit already submitted (see EPIC-FUL-US-004)."
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 35,
+  "storyId": "EPIC-FUL-US-004",
+  "capability": "Change my selected pharmacy",
+  "userStory": "As a Patient, I should be able to change my pharmacy until the Physician approves my visit, so that my prescription goes to the right place.",
+  "status": "Retained",
+  "acceptanceCriteria": "AC-EPIC-FUL-US-004.1 — Change before the prescription is sent\n1. While the visit is waiting and the prescription has not been sent, the open visit offers a pharmacy change.\n2. [Needs Clarification — the SRS and design make this a self-service change until approval (\"You can change your pharmacy until your physician approves.\"); the 2026-11-02 decision makes it a patient request in the portal that Dr. Perez honours before she submits the prescription; on 2026-10-29 Erica said patients \"would have to send a message\". Confirm self-service change vs request.]\n3. The new pharmacy replaces the old one on the visit and on the Physician's case, and the change is logged in the visit activity.\n\nAC-EPIC-FUL-US-004.2 — After the prescription is sent\n1. Once the prescription has been sent to the pharmacy, the change option is no longer shown.\n2. The patient is told to ask the pharmacy to transfer the prescription, and can send a \"Change pharmacy\" message (no auto-reply; Dr. Perez answers).\n3. The patient cannot print or download the prescription to take to another pharmacy."
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 36,
+  "storyId": "EPIC-FUL-US-008",
+  "capability": "Provide my home address",
+  "userStory": "As a Patient, I should be able to enter my home address before I save my card, so that my record is complete without slowing the start of my visit.",
+  "status": "New",
+  "acceptanceCriteria": "AC-EPIC-FUL-US-008.1 — When the address is asked\n1. The home address is not asked on the website or before portal access.\n2. A first-visit patient enters the home address after the visit is verified and before the card step (EPIC-PAY-US-005).\n3. [Needs Clarification — \"after the visit is verified\" is not defined (screening pass or ID verification), and the exact screen order is open (MOM 11-02 O3). EPIC-AUTH-US-015 / SRS instead take the address at account creation.]\n\nAC-EPIC-FUL-US-008.2 — Address fields and validation\n1. Fields are street, apartment (optional), city, state and ZIP.\n2. Street, city and ZIP are required and ZIP must be 5 digits; otherwise \"Enter a valid US address.\" shows.\n3. The address is saved on the patient record and shown in Account > Profile (EPIC-AUTH-US-007).\n4. [Needs Clarification — the 5-digit ZIP rule and message come from the Thinkitive SRS and design only; confirm with Dr. Perez]\n\nAC-EPIC-FUL-US-008.3 — Address does not decide eligibility\n1. The home address is not used for the state hard stop; eligibility uses the state the patient is in now.\n2. The home address is used as the pharmacy-search fallback when location is not available (EPIC-FUL-US-001).\n3. [Needs Clarification — whether returning patients with an address on file skip this step or confirm it.]"
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 37,
+  "storyId": "EPIC-FUL-US-009",
+  "capability": "Use a mail-order pharmacy",
+  "userStory": "As a Patient, I should be able to choose a mail-order pharmacy instead of a nearby one, so that I can receive my medication without visiting a store.",
+  "status": "New",
+  "acceptanceCriteria": "AC-EPIC-FUL-US-009.1 — Choose mail order\n1. The pharmacy step offers \"Or use a mail-order pharmacy\" with a list of mail-order pharmacies.\n2. The mail-order list is shown whatever the patient's location, including when location is denied.\n3. Choosing a mail-order pharmacy replaces any nearby pharmacy selection; only one pharmacy is saved per visit.\n4. [Needs Clarification — the final mail-order list and its source: the SRS and client prototypes list Express Scripts, Optum Rx, CVS Caremark and Amazon Pharmacy; confirm these are ScriptSure-registered and approved by Dr. Perez.]\n\nAC-EPIC-FUL-US-009.2 — Downstream\n1. The chosen mail-order pharmacy appears on the Physician's case and the prescription, and can be saved as preferred (EPIC-FUL-US-003).\n2. [Needs Clarification — which address the mail-order pharmacy ships to (home address or another), and whether the patient enters it.]"
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 39,
+  "storyId": "EPIC-INTAKE-US-001",
+  "capability": "Condition-specific questionnaire",
+  "userStory": "As a Patient, I should be able to complete a condition-specific questionnaire that adapts to my answers, choosing answers from options rather than typing, covering my symptoms, how long I have had them and my relevant medical history, so that the Physician gets the information my condition needs.",
+  "status": "Modified",
+  "acceptanceCriteria": "AC-EPIC-INTAKE-US-001.1 — Questionnaire loads for the selected condition\n1. After the website hard stops are passed and the account is activated, the clinical questionnaire for the condition the patient selected opens in the patient portal.\n2. The questions, answer options and order match that condition's published CIF (condition intake form); a different condition shows a different questionnaire.\n3. Questions that only apply to certain answers (for example the pregnancy question only after \"Female\" sex at birth) are shown only when that answer is given.\n4. [Needs Clarification — the CIF Library is being updated by Dr. Perez (A6, 11-02); which CIF version is loaded at launch, and is the version stored on the visit?]\n\nAC-EPIC-INTAKE-US-001.2 — Answering questions\n1. Symptom and history questions are answered by selecting from listed options (single or multiple select as set in the CIF), not by free typing, except where the CIF asks for free text (for example allergies and current medications).\n2. The questionnaire has its own progress bar, and the top progress bar and step count change with the selected condition.\n3. The patient cannot continue past a required question without answering it.\n4. [Needs Clarification — the SRS adds \"Question n of N\", answers saved on Continue, resume at the last unanswered question and \"None of the above\" clearing other choices; are these confirmed?]\n\nAC-EPIC-INTAKE-US-001.3 — Flags stay hidden while answering\n1. No screen, message or count during the questionnaire tells the patient that an answer is a red or yellow flag; the patient continues to the end of the form (except the emergency screen in EPIC-INTAKE-US-003, if it is kept).\n2. Every answer and any flag it raises are stored on the visit for the Physician (red-flag answers highlighted in red, yellow in yellow) — outcome at submit is EPIC-INTAKE-US-013.\n3. [Needs Clarification — the CIF Library legend says a Hard Stop answer \"must terminate\" the questionnaire immediately, but Dr. Perez (08-23, 10-26, Questions Sheet Referral note) moved clinical disqualifiers to a referral at submit and kept only state, age and sex as hard stops; confirm no CIF answer ends the questionnaire mid-form (emergency answers: EPIC-INTAKE-US-003).]\n\nAC-EPIC-INTAKE-US-001.4 — Returning patient\n1. A returning patient sees their previously provided allergy and current-medication information to review and update, with the CIF wording \"(For returning patients: Please review and update your previously provided … information as needed.)\"\n2. [Needs Clarification — the shorter follow-up questionnaire for returning acute patients is not yet designed by Dr. Perez (10-26 O6, 11-02 A32); until then, do returning patients answer the full CIF again?]"
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 40,
+  "storyId": "EPIC-INTAKE-US-002",
+  "capability": "Select symptoms",
+  "userStory": "As a Patient, I should be able to select my symptoms from a checklist, so that I can report them quickly and accurately.",
+  "status": "Covered",
+  "acceptanceCriteria": ""
+ },
+ {
+  "tab": "Patient Portal",
+  "row": 41,
+  "storyId": "EPIC-INTAKE-US-003",
+  "capability": "Indicate emergency care",
+  "userStory": "As a Patient, I should be able to see an emergency (call 911) screen when an answer indicates I need emergency care, so that I seek urgent help immediately.",
+  "status": "Modified",
+  "acceptanceCriteria": "AC-EPIC-INTAKE-US-003.1 — When the emergency screen is shown\n1. [Needs Clarification — Dr. Perez (10-26) wants every red-flag answer hidden until submit, and the Questions Sheet puts Emergency-level red flags in the In-Person Care Recommendation at submit (\"including calling 911 when appropriate\"); the client HTML prototypes, PRD (HTN \"911 screen above 180/110\") and Refill CIF (\"Escalate / 911\") show a 911 screen mid-questionnaire. Is a mid-questionnaire 911 screen wanted, and only for which answers? (Discussion Point 4; SRS Open Issue 9). These AC apply only if it is.]\n2. The screen is shown only for answers configured as emergency-level; answers at Urgent Care level, yellow flags and other red flags never show it.\n3. [Needs Clarification — which answers are emergency-level per condition; the Questions Sheet examples marked \"Emergency — call 911\" are allergy tongue/throat swelling or difficulty breathing, heartburn chest pressure with sweating, shortness of breath or fainting, and sudden thunderclap headache or new focal neurological deficit; the Refill CIF marks HTN chest pain \"Escalate / 911\".]\n\nAC-EPIC-INTAKE-US-003.2 — Emergency screen content and action\n1. The screen tells the patient to call 911 or go to the nearest emergency room and gives a \"Call 911\" action that starts a phone call to 911 on a phone.\n2. The screen does not offer a way to continue the questionnaire.\n3. [Needs Clarification — exact screen wording; the client prototypes use \"Please seek emergency care now\" / \"Call 911 or go to your nearest emergency room immediately.\" (HTN), but no written client text is approved for all conditions.]\n4. [Needs Clarification — applies only if the mid-form emergency screen is kept (Discussion Point 4; see AC-EPIC-INTAKE-US-003.1)]\n\nAC-EPIC-INTAKE-US-003.3 — Visit outcome after an emergency screen\n1. The patient is not charged, and no ID, pharmacy or payment step is shown.\n2. The answers, the emergency trigger and the disposition are kept on the visit for the Physician and are not shown to the patient.\n3. [Needs Clarification — does the visit end at the emergency screen, or does the patient still reach the In-Person Care Recommendation (EPIC-REF-US-003) with the Emergency level?]\n4. [Needs Clarification — applies only if the mid-form emergency screen is kept (Discussion Point 4; see AC-EPIC-INTAKE-US-003.1)]"
+ }
+]

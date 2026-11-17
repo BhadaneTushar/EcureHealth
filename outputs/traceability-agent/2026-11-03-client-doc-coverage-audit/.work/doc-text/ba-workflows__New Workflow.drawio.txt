@@ -1,0 +1,153 @@
+## DIAGRAM: Patient Journey  (65 nodes, 87 edges)
+NODE [H86Tj2IMx7CetnkT0-4N-1] 
+NODE [H86Tj2IMx7CetnkT0-4N-2] Patient Visits Website
+NODE [H86Tj2IMx7CetnkT0-4N-4] View Condition Details Price & Medications
+NODE [H86Tj2IMx7CetnkT0-4N-5] Sign In / Create Account
+NODE [H86Tj2IMx7CetnkT0-4N-6] Starts Visit
+NODE [H86Tj2IMx7CetnkT0-4N-7] Eligibility Checks
+NODE [H86Tj2IMx7CetnkT0-4N-116] No
+NODE [H86Tj2IMx7CetnkT0-4N-122] Yes
+NODE [H86Tj2IMx7CetnkT0-4N-8] State Allows Asynchronous Visit?
+NODE [H86Tj2IMx7CetnkT0-4N-9] HARD STOP Inform Patient Async Visit Not Available
+NODE [H86Tj2IMx7CetnkT0-4N-124] No
+NODE [H86Tj2IMx7CetnkT0-4N-126] Yes
+NODE [H86Tj2IMx7CetnkT0-4N-10] Eligible for Selected Condition?
+NODE [H86Tj2IMx7CetnkT0-4N-11] HARD STOP Patient Cannot Continue
+NODE [H86Tj2IMx7CetnkT0-4N-12] Start Dynamic Questionnaire
+NODE [H86Tj2IMx7CetnkT0-4N-13] Answer Questions
+NODE [H86Tj2IMx7CetnkT0-4N-14] Dynamic Questions Based on Previous Responses
+NODE [H86Tj2IMx7CetnkT0-4N-15] Capture Clinical Information
+NODE [H86Tj2IMx7CetnkT0-4N-16] Medication Screening
+NODE [H86Tj2IMx7CetnkT0-4N-128] Yes
+NODE [H86Tj2IMx7CetnkT0-4N-130] No
+NODE [H86Tj2IMx7CetnkT0-4N-17] Medication Contraindication?
+NODE [H86Tj2IMx7CetnkT0-4N-18] Disable / Gray Out Medication
+NODE [H86Tj2IMx7CetnkT0-4N-19] Medication Available
+NODE [H86Tj2IMx7CetnkT0-4N-20] Continue Questionnaire
+NODE [H86Tj2IMx7CetnkT0-4N-21] Complete Questionnaire
+NODE [H86Tj2IMx7CetnkT0-4N-134] Yes
+NODE [H86Tj2IMx7CetnkT0-4N-136] No
+NODE [H86Tj2IMx7CetnkT0-4N-22] Red Flag Identified?
+NODE [H86Tj2IMx7CetnkT0-4N-23] Continue Normal Visit Flow
+NODE [H86Tj2IMx7CetnkT0-4N-24] Decision Tree Evaluation
+NODE [H86Tj2IMx7CetnkT0-4N-25] Generate In-Person Referral
+NODE [H86Tj2IMx7CetnkT0-4N-26] Send Referral to Patient
+NODE [H86Tj2IMx7CetnkT0-4N-27] Upload Photos if Required
+NODE [H86Tj2IMx7CetnkT0-4N-28] Submit Visit
+NODE [H86Tj2IMx7CetnkT0-4N-29] Payment / Visit Processing
+NODE [H86Tj2IMx7CetnkT0-4N-30] Visit Automatically Created
+NODE [H86Tj2IMx7CetnkT0-4N-31] Provider Dashboard
+NODE [H86Tj2IMx7CetnkT0-4N-32] Review Patient Responses
+NODE [H86Tj2IMx7CetnkT0-4N-33] Review Visit History
+NODE [H86Tj2IMx7CetnkT0-4N-34] Review Uploaded Photos
+NODE [H86Tj2IMx7CetnkT0-4N-35] Review Clinical / Medication Alerts
+NODE [-ByWFDHPK2ZUIbGA5Ppm-2] Edit
+NODE [-ByWFDHPK2ZUIbGA5Ppm-4] Approve
+NODE [-ByWFDHPK2ZUIbGA5Ppm-6] Reject
+NODE [H86Tj2IMx7CetnkT0-4N-36] Provider Decision
+NODE [H86Tj2IMx7CetnkT0-4N-37] Reject Visit
+NODE [H86Tj2IMx7CetnkT0-4N-38] Edit Medication / Treatment
+NODE [H86Tj2IMx7CetnkT0-4N-39] Approve Visit
+NODE [H86Tj2IMx7CetnkT0-4N-40] Prescription Issued
+NODE [H86Tj2IMx7CetnkT0-4N-41] SMS Notification
+NODE [H86Tj2IMx7CetnkT0-4N-42] Patient Portal Access
+NODE [H86Tj2IMx7CetnkT0-4N-43] View Visit History
+NODE [H86Tj2IMx7CetnkT0-4N-44] View Prescriptions
+NODE [H86Tj2IMx7CetnkT0-4N-45] Message Center
+NODE [H86Tj2IMx7CetnkT0-4N-46] Start New Visit
+NODE [H86Tj2IMx7CetnkT0-4N-47] Select Message Reason
+NODE [H86Tj2IMx7CetnkT0-4N-48] Message Type
+NODE [H86Tj2IMx7CetnkT0-4N-49] Auto-Response
+NODE [H86Tj2IMx7CetnkT0-4N-50] 911 / Seek Immediate Care
+NODE [H86Tj2IMx7CetnkT0-4N-51] Provider Inbox
+NODE [H86Tj2IMx7CetnkT0-4N-52] Provider Reviews Message
+NODE [H86Tj2IMx7CetnkT0-4N-53] Send Template / Custom Response
+NODE [H86Tj2IMx7CetnkT0-4N-54] Close / Lock Conversation
+NODE [H86Tj2IMx7CetnkT0-4N-112] Select condtions
+EDGE "Patient Visits Website" ----> "Select condtions"
+EDGE "State Allows Asynchronous Visit?" --No--> "HARD STOP Inform Patient Async Visit Not Available"
+EDGE "State Allows Asynchronous Visit?" --Yes--> "Eligible for Selected Condition?"
+EDGE "Eligible for Selected Condition?" --No--> "HARD STOP Patient Cannot Continue"
+EDGE "Eligible for Selected Condition?" --Yes--> "Start Dynamic Questionnaire"
+EDGE "Medication Contraindication?" --Yes--> "Disable / Gray Out Medication"
+EDGE "Medication Contraindication?" --No--> "Medication Available"
+EDGE "Disable / Gray Out Medication" ----> "Continue Questionnaire"
+EDGE "Medication Available" ----> "Continue Questionnaire"
+EDGE "Red Flag Identified?" --Yes--> "Decision Tree Evaluation"
+EDGE "Red Flag Identified?" --No--> "Continue Normal Visit Flow"
+EDGE "Continue Normal Visit Flow" ----> "Upload Photos if Required"
+EDGE "Send Referral to Patient" ----> "Upload Photos if Required"
+EDGE "Provider Dashboard" ----> "Review Patient Responses"
+EDGE "Provider Dashboard" ----> "Review Visit History"
+EDGE "Provider Dashboard" ----> "Review Clinical / Medication Alerts"
+EDGE "Review Patient Responses" ----> "Provider Decision"
+EDGE "Review Visit History" ----> "Provider Decision"
+EDGE "Review Uploaded Photos" ----> "Provider Decision"
+EDGE "Review Clinical / Medication Alerts" ----> "Provider Decision"
+EDGE "Provider Decision" --Edit--> "Edit Medication / Treatment"
+EDGE "Provider Decision" --Approve--> "Approve Visit"
+EDGE "Provider Decision" --Reject--> "Reject Visit"
+EDGE "Patient Portal Access" ----> "Start New Visit"
+EDGE "Patient Portal Access" ----> "Message Center"
+EDGE "Patient Portal Access" ----> "View Prescriptions"
+EDGE "Patient Portal Access" ----> "View Visit History"
+EDGE "View Condition Details Price & Medications" ----> "Sign In / Create Account"
+EDGE "View Condition Details Price & Medications" ----> "Sign In / Create Account"
+EDGE "Sign In / Create Account" ----> "Starts Visit"
+EDGE "Sign In / Create Account" ----> "Starts Visit"
+EDGE "Starts Visit" ----> "Eligibility Checks"
+EDGE "Starts Visit" ----> "Eligibility Checks"
+EDGE "Eligibility Checks" ----> "State Allows Asynchronous Visit?"
+EDGE "Eligibility Checks" ----> "State Allows Asynchronous Visit?"
+EDGE "Start Dynamic Questionnaire" ----> "Answer Questions"
+EDGE "Start Dynamic Questionnaire" ----> "Answer Questions"
+EDGE "Answer Questions" ----> "Dynamic Questions Based on Previous Responses"
+EDGE "Answer Questions" ----> "Dynamic Questions Based on Previous Responses"
+EDGE "Dynamic Questions Based on Previous Responses" ----> "Capture Clinical Information"
+EDGE "Dynamic Questions Based on Previous Responses" ----> "Capture Clinical Information"
+EDGE "Capture Clinical Information" ----> "Medication Screening"
+EDGE "Capture Clinical Information" ----> "Medication Screening"
+EDGE "Medication Screening" ----> "Medication Contraindication?"
+EDGE "Medication Screening" ----> "Medication Contraindication?"
+EDGE "Continue Questionnaire" ----> "Complete Questionnaire"
+EDGE "Continue Questionnaire" ----> "Complete Questionnaire"
+EDGE "Complete Questionnaire" ----> "Red Flag Identified?"
+EDGE "Complete Questionnaire" ----> "Red Flag Identified?"
+EDGE "Decision Tree Evaluation" ----> "Generate In-Person Referral"
+EDGE "Decision Tree Evaluation" ----> "Generate In-Person Referral"
+EDGE "Generate In-Person Referral" ----> "Send Referral to Patient"
+EDGE "Generate In-Person Referral" ----> "Send Referral to Patient"
+EDGE "Upload Photos if Required" ----> "Submit Visit"
+EDGE "Upload Photos if Required" ----> "Submit Visit"
+EDGE "Submit Visit" ----> "Payment / Visit Processing"
+EDGE "Submit Visit" ----> "Payment / Visit Processing"
+EDGE "Payment / Visit Processing" ----> "Visit Automatically Created"
+EDGE "Payment / Visit Processing" ----> "Visit Automatically Created"
+EDGE "Visit Automatically Created" ----> "Provider Dashboard"
+EDGE "Visit Automatically Created" ----> "Provider Dashboard"
+EDGE "Edit Medication / Treatment" ----> "Approve Visit"
+EDGE "Edit Medication / Treatment" ----> "Approve Visit"
+EDGE "Approve Visit" ----> "Prescription Issued"
+EDGE "Approve Visit" ----> "Prescription Issued"
+EDGE "Prescription Issued" ----> "SMS Notification"
+EDGE "Prescription Issued" ----> "SMS Notification"
+EDGE "SMS Notification" ----> "Patient Portal Access"
+EDGE "SMS Notification" ----> "Patient Portal Access"
+EDGE "Message Center" ----> "Select Message Reason"
+EDGE "Message Center" ----> "Select Message Reason"
+EDGE "Select Message Reason" ----> "Message Type"
+EDGE "Select Message Reason" ----> "Message Type"
+EDGE "Message Type" --Routine--> "Auto-Response"
+EDGE "Message Type" ----> "Auto-Response"
+EDGE "Message Type" --Serious Symptoms--> "911 / Seek Immediate Care"
+EDGE "Message Type" ----> "911 / Seek Immediate Care"
+EDGE "Message Type" --Provider Review--> "Provider Inbox"
+EDGE "Message Type" ----> "Provider Inbox"
+EDGE "Provider Inbox" ----> "Provider Reviews Message"
+EDGE "Provider Inbox" ----> "Provider Reviews Message"
+EDGE "Provider Reviews Message" ----> "Send Template / Custom Response"
+EDGE "Provider Reviews Message" ----> "Send Template / Custom Response"
+EDGE "Send Template / Custom Response" ----> "Close / Lock Conversation"
+EDGE "Send Template / Custom Response" ----> "Close / Lock Conversation"
+EDGE "Select condtions" ----> "View Condition Details Price & Medications"
+EDGE "Provider Dashboard" ----> "Review Uploaded Photos"

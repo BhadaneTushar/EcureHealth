@@ -1,0 +1,2290 @@
+{
+ "values": [
+  {
+   "range": "'QA Dashboard'!A1:Q629",
+   "majorDimension": "ROWS",
+   "values": [
+    [],
+    [
+     "",
+     "QA Testing Dashboard · Client Portal Test Scenario"
+    ],
+    [
+     "",
+     "Live view of 10 module tabs · Status read from column L · blank Status counts as Not Run · edit any Status cell and this page recalculates"
+    ],
+    [
+     "",
+     "Not available in this workbook: Project filter (one workbook = one project), Milestone filter and trend-over-time chart (no milestone or execution-date column)."
+    ],
+    [
+     "",
+     "Module",
+     "Sub-Module",
+     "",
+     "Test Type",
+     "",
+     "Priority",
+     "",
+     "Automation Feasibility",
+     "",
+     "Status"
+    ],
+    [
+     "",
+     "All",
+     "All",
+     "",
+     "All",
+     "",
+     "All",
+     "",
+     "All",
+     "",
+     "All",
+     "",
+     "Reset: set each filter back to All"
+    ],
+    [],
+    [
+     "",
+     "Total scenarios",
+     "Executed",
+     "",
+     "Pass",
+     "",
+     "Fail",
+     "",
+     "Unable to Execute",
+     "",
+     "Invalid",
+     "",
+     "Not Run",
+     "",
+     "Open risks"
+    ],
+    [
+     "",
+     "='_dash_calc'!AC9",
+     "='_dash_calc'!AC10",
+     "",
+     "='_dash_calc'!AC2",
+     "",
+     "='_dash_calc'!AC3",
+     "",
+     "='_dash_calc'!AC5",
+     "",
+     "='_dash_calc'!AC4",
+     "",
+     "='_dash_calc'!AC6",
+     "",
+     "='_dash_calc'!AC14"
+    ],
+    [
+     "",
+     "=\"across \"&'_dash_calc'!AC15&\" modules\"",
+     "=TEXT('_dash_calc'!AC11,\"0%\")&\" of total\"",
+     "",
+     "=TEXT('_dash_calc'!AC12,\"0%\")&\" of executed\"",
+     "",
+     "=TEXT('_dash_calc'!AC13,\"0%\")&\" of executed\"",
+     "",
+     "=TEXT(IF('_dash_calc'!AC10,'_dash_calc'!AC5/'_dash_calc'!AC10,0),\"0%\")&\" of executed\"",
+     "",
+     "=TEXT(IF('_dash_calc'!AC10,'_dash_calc'!AC4/'_dash_calc'!AC10,0),\"0%\")&\" of executed\"",
+     "",
+     "=TEXT(IF('_dash_calc'!AC9,'_dash_calc'!AC6/'_dash_calc'!AC9,0),\"0%\")&\" of total\"",
+     "",
+     "=\"Fail + Unable to Execute\""
+    ],
+    [],
+    [
+     "",
+     "Execution progress",
+     "=SPARKLINE('_dash_calc'!AC11,{\"charttype\",\"bar\";\"max\",1;\"color1\",\"#3B82F6\"})",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "='_dash_calc'!AC11",
+     "Pass rate",
+     "=SPARKLINE('_dash_calc'!AC12,{\"charttype\",\"bar\";\"max\",1;\"color1\",\"#34A853\"})",
+     "",
+     "",
+     "",
+     "",
+     "='_dash_calc'!AC12"
+    ],
+    [
+     "",
+     "=\"Executed \"&TEXT('_dash_calc'!AC10,\"#,##0\")&\" of \"&TEXT('_dash_calc'!AC9,\"#,##0\")&\"  ·  Pass rate = Pass ÷ executed  ·  Top risk modules (Fail + Unable to Execute): \"&'_dash_calc'!AC16"
+    ],
+    [
+     "",
+     "Status & outcomes",
+     "",
+     "",
+     "",
+     "■ Pass     ■ Fail     ■ Invalid     ■ Unable to Execute     ■ Not Run     ■ Executed"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+     "",
+     "Module-wise quality status",
+     "",
+     "",
+     "",
+     "■ Pass     ■ Fail     ■ Invalid     ■ Unable to Execute     ■ Not Run"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+     "",
+     "Module",
+     "Total",
+     "Pass",
+     "Fail",
+     "Invalid",
+     "Unable to Execute",
+     "Not Run",
+     "Execution %",
+     "Pass %"
+    ],
+    [
+     "",
+     "=ARRAYFORMULA('_dash_calc'!AI2:AI11)",
+     "=ARRAYFORMULA(IF(B53:B62=\"\",,'_dash_calc'!AJ2:AJ11+'_dash_calc'!AK2:AK11+'_dash_calc'!AL2:AL11+'_dash_calc'!AM2:AM11+'_dash_calc'!AN2:AN11))",
+     "=ARRAYFORMULA('_dash_calc'!AJ2:AN11)",
+     "",
+     "",
+     "",
+     "",
+     "=ARRAYFORMULA(IF(C53:C62>0,(C53:C62-H53:H62)/C53:C62,\"\"))",
+     "=ARRAYFORMULA(IF((C53:C62-H53:H62)>0,D53:D62/(C53:C62-H53:H62),\"\"))"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+     "",
+     "Risk list · Fail and Unable to Execute scenarios (sorted by priority)"
+    ],
+    [
+     "",
+     "Module",
+     "Scenario ID",
+     "Priority",
+     "Status",
+     "Sub-Module",
+     "JIRA Link",
+     "Test Scenario"
+    ],
+    [
+     "",
+     "=IFERROR(SORT(FILTER(CHOOSECOLS('_dash_calc'!K2:S,1,2,5,7,3,9,8),('_dash_calc'!Q2:Q=\"Fail\")+('_dash_calc'!Q2:Q=\"Unable to Execute\")),3,TRUE,4,TRUE,1,TRUE),\"No Fail or Unable to Execute scenarios match the current filters.\")"
+    ]
+   ]
+  },
+  {
+   "range": "Summary!A1:AN992",
+   "majorDimension": "ROWS",
+   "values": [
+    [
+     "",
+     "Test Type",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Automation Feasibility",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Issue Status",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Priority",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Progress"
+    ],
+    [
+     "TOTAL",
+     "=SUM(B4:B5)",
+     "=SUM(C4:C5)",
+     "=SUM(D4:D5)",
+     "=SUM(E4:E5)",
+     "=SUM(F4:F5)",
+     "",
+     "",
+     "=SUM(I4:I5)",
+     "=SUM(J4:J5)",
+     "=SUM(K4:K5)",
+     "=SUM(L4:L5)",
+     "",
+     "",
+     "=SUM(O4:O5)",
+     "=SUM(P4:P5)",
+     "=SUM(Q4:Q5)",
+     "=SUM(R4:R5)",
+     "=SUM(S4:S5)",
+     "",
+     "",
+     "=SUM(V4:V5)",
+     "=SUM(W4:W5)",
+     "=SUM(X4:X5)",
+     "=SUM(Y4:Y5)",
+     "",
+     "",
+     "=SUM(AB4:AB5)",
+     "=IFERROR(S2/F2,0)",
+     "=IFERROR(O2/S2,0)",
+     "=IFERROR(P2/S2,0)",
+     "=IFERROR(Q2/S2,0)",
+     "=IFERROR(R2/S2,0)"
+    ],
+    [
+     "Sheet Name",
+     "Functional",
+     "UI",
+     "Security",
+     "Integration",
+     "Total",
+     "",
+     "",
+     "Automatable",
+     "Partially Automatable",
+     "Manual",
+     "Total",
+     "",
+     "",
+     "Pass",
+     "Fail",
+     "Invalid",
+     "Unable to Execute",
+     "Total",
+     "",
+     "",
+     "P1",
+     "P2",
+     "P3",
+     "P4",
+     "",
+     "",
+     "Not Run",
+     "Execution %",
+     "Pass %",
+     "Fail %",
+     "Invalid %",
+     "Unable to Execute %"
+    ],
+    [
+     "01 Onboarding & Login",
+     "=COUNTIF(INDIRECT(\"'\"&$A4&\"'!C:C\"),\"Functional\")",
+     "=COUNTIF(INDIRECT(\"'\"&$A4&\"'!C:C\"),\"UI\")",
+     "=COUNTIF(INDIRECT(\"'\"&$A4&\"'!C:C\"),\"Security\")",
+     "=COUNTIF(INDIRECT(\"'\"&$A4&\"'!C:C\"),\"Integration\")",
+     "=SUM(B4:E4)",
+     "",
+     "",
+     "=COUNTIF(INDIRECT(\"'\"&$A4&\"'!J:J\"),\"Automatable\")",
+     "=COUNTIF(INDIRECT(\"'\"&$A4&\"'!J:J\"),\"Partially Automatable\")",
+     "=COUNTIF(INDIRECT(\"'\"&$A4&\"'!J:J\"),\"Manual\")",
+     "=SUM(I4:K4)",
+     "",
+     "",
+     "=COUNTIF(INDIRECT(\"'\"&$A4&\"'!L:L\"),\"Pass\")",
+     "=COUNTIF(INDIRECT(\"'\"&$A4&\"'!L:L\"),\"Fail\")",
+     "=COUNTIF(INDIRECT(\"'\"&$A4&\"'!L:L\"),\"Invalid\")",
+     "=COUNTIF(INDIRECT(\"'\"&$A4&\"'!L:L\"),\"Unable to Execute\")",
+     "=SUM(O4:R4)",
+     "",
+     "",
+     "=COUNTIF(INDIRECT(\"'\"&$A4&\"'!I:I\"),\"P1\")",
+     "=COUNTIF(INDIRECT(\"'\"&$A4&\"'!I:I\"),\"P2\")",
+     "=COUNTIF(INDIRECT(\"'\"&$A4&\"'!I:I\"),\"P3\")",
+     "=COUNTIF(INDIRECT(\"'\"&$A4&\"'!I:I\"),\"P4\")",
+     "",
+     "",
+     "=F4-S4",
+     "=IFERROR(S4/F4,0)",
+     "=IFERROR(O4/S4,0)",
+     "=IFERROR(P4/S4,0)",
+     "=IFERROR(Q4/S4,0)",
+     "=IFERROR(R4/S4,0)"
+    ],
+    [
+     "02 Dashboard",
+     "=COUNTIF(INDIRECT(\"'\"&$A5&\"'!C:C\"),\"Functional\")",
+     "=COUNTIF(INDIRECT(\"'\"&$A5&\"'!C:C\"),\"UI\")",
+     "=COUNTIF(INDIRECT(\"'\"&$A5&\"'!C:C\"),\"Security\")",
+     "=COUNTIF(INDIRECT(\"'\"&$A5&\"'!C:C\"),\"Integration\")",
+     "=SUM(B5:E5)",
+     "",
+     "",
+     "=COUNTIF(INDIRECT(\"'\"&$A5&\"'!J:J\"),\"Automatable\")",
+     "=COUNTIF(INDIRECT(\"'\"&$A5&\"'!J:J\"),\"Partially Automatable\")",
+     "=COUNTIF(INDIRECT(\"'\"&$A5&\"'!J:J\"),\"Manual\")",
+     "=SUM(I5:K5)",
+     "",
+     "",
+     "=COUNTIF(INDIRECT(\"'\"&$A5&\"'!L:L\"),\"Pass\")",
+     "=COUNTIF(INDIRECT(\"'\"&$A5&\"'!L:L\"),\"Fail\")",
+     "=COUNTIF(INDIRECT(\"'\"&$A5&\"'!L:L\"),\"Invalid\")",
+     "=COUNTIF(INDIRECT(\"'\"&$A5&\"'!L:L\"),\"Unable to Execute\")",
+     "=SUM(O5:R5)",
+     "",
+     "",
+     "=COUNTIF(INDIRECT(\"'\"&$A5&\"'!I:I\"),\"P1\")",
+     "=COUNTIF(INDIRECT(\"'\"&$A5&\"'!I:I\"),\"P2\")",
+     "=COUNTIF(INDIRECT(\"'\"&$A5&\"'!I:I\"),\"P3\")",
+     "=COUNTIF(INDIRECT(\"'\"&$A5&\"'!I:I\"),\"P4\")",
+     "",
+     "",
+     "=F5-S5",
+     "=IFERROR(S5/F5,0)",
+     "=IFERROR(O5/S5,0)",
+     "=IFERROR(P5/S5,0)",
+     "=IFERROR(Q5/S5,0)",
+     "=IFERROR(R5/S5,0)"
+    ]
+   ]
+  },
+  {
+   "range": "'_dash_calc'!A1:AX2035",
+   "majorDimension": "ROWS",
+   "values": [
+    [
+     "Module",
+     "Scenario ID",
+     "Sub-Module",
+     "Test Type",
+     "Priority",
+     "Automation Feasibility",
+     "Status",
+     "Test Scenario",
+     "JIRA Link",
+     "",
+     "f Module",
+     "f Scenario ID",
+     "f Sub-Module",
+     "f Test Type",
+     "f Priority",
+     "f Automation Feasibility",
+     "f Status",
+     "f Test Scenario",
+     "f JIRA Link",
+     "",
+     "Modules",
+     "Sub-Modules",
+     "Test Types",
+     "Priorities",
+     "Automation",
+     "Statuses",
+     "",
+     "Status",
+     "Scenarios",
+     "",
+     "Scope",
+     "Executed",
+     "Not Run",
+     "",
+     "Module",
+     "Pass",
+     "Fail",
+     "Invalid",
+     "Unable to Execute",
+     "Not Run",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Status (donut order)",
+     "Scenarios"
+    ],
+    [
+     "=ARRAYFORMULA(IFERROR(LET(d,IFNA(VSTACK(IFERROR(FILTER(HSTACK(IF(LEN('01 Onboarding & Login'!A2:A),\"01 Onboarding & Login\"),'01 Onboarding & Login'!A2:A,'01 Onboarding & Login'!B2:B,'01 Onboarding & Login'!C2:C,'01 Onboarding & Login'!I2:I,'01 Onboarding & Login'!J2:J,IF(LEN(TRIM('01 Onboarding & Login'!L2:L)),TRIM('01 Onboarding & Login'!L2:L),\"Not Run\"),'01 Onboarding & Login'!D2:D,'01 Onboarding & Login'!M2:M),LEN(TRIM('01 Onboarding & Login'!A2:A))),\"\"),IFERROR(FILTER(HSTACK(IF(LEN('02 Dashboard'!A2:A),\"02 Dashboard\"),'02 Dashboard'!A2:A,'02 Dashboard'!B2:B,'02 Dashboard'!C2:C,'02 Dashboard'!I2:I,'02 Dashboard'!J2:J,IF(LEN(TRIM('02 Dashboard'!L2:L)),TRIM('02 Dashboard'!L2:L),\"Not Run\"),'02 Dashboard'!D2:D,'02 Dashboard'!M2:M),LEN(TRIM('02 Dashboard'!A2:A))),\"\"),IFERROR(FILTER(HSTACK(IF(LEN('03 Navigation & Global'!A2:A),\"03 Navigation & Global\"),'03 Navigation & Global'!A2:A,'03 Navigation & Global'!B2:B,'03 Navigation & Global'!C2:C,'03 Navigation & Global'!I2:I,'03 Navigation & Global'!J2:J,IF(LEN(TRIM('03 Navigation & Global'!L2:L)),TRIM('03 Navigation & Global'!L2:L),\"Not Run\"),'03 Navigation & Global'!D2:D,'03 Navigation & Global'!M2:M),LEN(TRIM('03 Navigation & Global'!A2:A))),\"\"),IFERROR(FILTER(HSTACK(IF(LEN('04 Profile & Password'!A2:A),\"04 Profile & Password\"),'04 Profile & Password'!A2:A,'04 Profile & Password'!B2:B,'04 Profile & Password'!C2:C,'04 Profile & Password'!I2:I,'04 Profile & Password'!J2:J,IF(LEN(TRIM('04 Profile & Password'!L2:L)),TRIM('04 Profile & Password'!L2:L),\"Not Run\"),'04 Profile & Password'!D2:D,'04 Profile & Password'!M2:M),LEN(TRIM('04 Profile & Password'!A2:A))),\"\"),IFERROR(FILTER(HSTACK(IF(LEN('05 Appointments'!A2:A),\"05 Appointments\"),'05 Appointments'!A2:A,'05 Appointments'!B2:B,'05 Appointments'!C2:C,'05 Appointments'!I2:I,'05 Appointments'!J2:J,IF(LEN(TRIM('05 Appointments'!L2:L)),TRIM('05 Appointments'!L2:L),\"Not Run\"),'05 Appointments'!D2:D,'05 Appointments'!M2:M),LEN(TRIM('05 Appointments'!A2:A))),\"\"),IFERROR(FILTER(HSTACK(IF(LEN('06 Telehealth & Virtual Visit'!A2:A),\"06 Telehealth & Virtual Visit\"),'06 Telehealth & Virtual Visit'!A2:A,'06 Telehealth & Virtual Visit'!B2:B,'06 Telehealth & Virtual Visit'!C2:C,'06 Telehealth & Virtual Visit'!I2:I,'06 Telehealth & Virtual Visit'!J2:J,IF(LEN(TRIM('06 Telehealth & Virtual Visit'!L2:L)),TRIM('06 Telehealth & Virtual Visit'!L2:L),\"Not Run\"),'06 Telehealth & Virtual Visit'!D2:D,'06 Telehealth & Virtual Visit'!M2:M),LEN(TRIM('06 Telehealth & Virtual Visit'!A2:A))),\"\"),IFERROR(FILTER(HSTACK(IF(LEN('07 Documents'!A2:A),\"07 Documents\"),'07 Documents'!A2:A,'07 Documents'!B2:B,'07 Documents'!C2:C,'07 Documents'!I2:I,'07 Documents'!J2:J,IF(LEN(TRIM('07 Documents'!L2:L)),TRIM('07 Documents'!L2:L),\"Not Run\"),'07 Documents'!D2:D,'07 Documents'!M2:M),LEN(TRIM('07 Documents'!A2:A))),\"\"),IFERROR(FILTER(HSTACK(IF(LEN('08 Screening Paperwork'!A2:A),\"08 Screening Paperwork\"),'08 Screening Paperwork'!A2:A,'08 Screening Paperwork'!B2:B,'08 Screening Paperwork'!C2:C,'08 Screening Paperwork'!I2:I,'08 Screening Paperwork'!J2:J,IF(LEN(TRIM('08 Screening Paperwork'!L2:L)),TRIM('08 Screening Paperwork'!L2:L),\"Not Run\"),'08 Screening Paperwork'!D2:D,'08 Screening Paperwork'!M2:M),LEN(TRIM('08 Screening Paperwork'!A2:A))),\"\"),IFERROR(FILTER(HSTACK(IF(LEN('09 Assessments'!A2:A),\"09 Assessments\"),'09 Assessments'!A2:A,'09 Assessments'!B2:B,'09 Assessments'!C2:C,'09 Assessments'!I2:I,'09 Assessments'!J2:J,IF(LEN(TRIM('09 Assessments'!L2:L)),TRIM('09 Assessments'!L2:L),\"Not Run\"),'09 Assessments'!D2:D,'09 Assessments'!M2:M),LEN(TRIM('09 Assessments'!A2:A))),\"\"),IFERROR(FILTER(HSTACK(IF(LEN('10 Billing & Payments'!A2:A),\"10 Billing & Payments\"),'10 Billing & Payments'!A2:A,'10 Billing & Payments'!B2:B,'10 Billing & Payments'!C2:C,'10 Billing & Payments'!I2:I,'10 Billing & Payments'!J2:J,IF(LEN(TRIM('10 Billing & Payments'!L2:L)),TRIM('10 Billing & Payments'!L2:L),\"Not Run\"),'10 Billing & Payments'!D2:D,'10 Billing & Payments'!M2:M),LEN(TRIM('10 Billing & Payments'!A2:A))),\"\")),\"\"),FILTER(d,INDEX(d,,1)<>\"\")),\"\"))",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "=IFERROR(FILTER(A2:I,A2:A<>\"\",(('QA Dashboard'!$B$6=\"All\")+('QA Dashboard'!$B$6=\"\")+(A2:A='QA Dashboard'!$B$6))>0,(('QA Dashboard'!$C$6=\"All\")+('QA Dashboard'!$C$6=\"\")+(C2:C='QA Dashboard'!$C$6))>0,(('QA Dashboard'!$E$6=\"All\")+('QA Dashboard'!$E$6=\"\")+(D2:D='QA Dashboard'!$E$6))>0,(('QA Dashboard'!$G$6=\"All\")+('QA Dashboard'!$G$6=\"\")+(E2:E='QA Dashboard'!$G$6))>0,(('QA Dashboard'!$I$6=\"All\")+('QA Dashboard'!$I$6=\"\")+(F2:F='QA Dashboard'!$I$6))>0,(('QA Dashboard'!$K$6=\"All\")+('QA Dashboard'!$K$6=\"\")+(G2:G='QA Dashboard'!$K$6))>0),\"\")",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "={\"All\";IFERROR(SORT(UNIQUE(FILTER(A2:A,A2:A<>\"\"))),\"\")}",
+     "={\"All\";IFERROR(SORT(UNIQUE(FILTER(C2:C,C2:C<>\"\",(('QA Dashboard'!$B$6=\"All\")+('QA Dashboard'!$B$6=\"\")+(A2:A='QA Dashboard'!$B$6))>0))),\"\")}",
+     "={\"All\";IFERROR(SORT(UNIQUE(FILTER(D2:D,D2:D<>\"\"))),\"\")}",
+     "={\"All\";IFERROR(SORT(UNIQUE(FILTER(E2:E,E2:E<>\"\"))),\"\")}",
+     "={\"All\";IFERROR(SORT(UNIQUE(FILTER(F2:F,F2:F<>\"\"))),\"\")}",
+     "=UNIQUE({\"All\";\"Pass\";\"Fail\";\"Invalid\";\"Unable to Execute\";\"Not Run\";IFERROR(FILTER(G2:G,G2:G<>\"\"),\"Not Run\")})",
+     "",
+     "Pass",
+     "=COUNTIF($Q$2:$Q,AB2)",
+     "",
+     "All priorities",
+     "=AC10",
+     "=AC6",
+     "",
+     "=IFERROR(SORT(UNIQUE(FILTER(A2:A,A2:A<>\"\"))),\"\")",
+     "=ARRAYFORMULA(IF($AI2:$AI=\"\",,COUNTIFS($K$2:$K,$AI2:$AI,$Q$2:$Q,AJ$1)))",
+     "=ARRAYFORMULA(IF($AI2:$AI=\"\",,COUNTIFS($K$2:$K,$AI2:$AI,$Q$2:$Q,AK$1)))",
+     "=ARRAYFORMULA(IF($AI2:$AI=\"\",,COUNTIFS($K$2:$K,$AI2:$AI,$Q$2:$Q,AL$1)))",
+     "=ARRAYFORMULA(IF($AI2:$AI=\"\",,COUNTIFS($K$2:$K,$AI2:$AI,$Q$2:$Q,AM$1)))",
+     "=ARRAYFORMULA(IF($AI2:$AI=\"\",,COUNTIFS($K$2:$K,$AI2:$AI,$Q$2:$Q,AN$1)))",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Invalid",
+     "=AC4"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Fail",
+     "=COUNTIF($Q$2:$Q,AB3)",
+     "",
+     "=IFERROR(SORT(UNIQUE(FILTER(E2:E,E2:E<>\"\"))),\"\")",
+     "=ARRAYFORMULA(IF(AE3:AE=\"\",,COUNTIFS($O$2:$O,AE3:AE,$Q$2:$Q,\"<>Not Run\")))",
+     "=ARRAYFORMULA(IF(AE3:AE=\"\",,COUNTIFS($O$2:$O,AE3:AE,$Q$2:$Q,\"Not Run\")))",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Fail",
+     "=AC3"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Invalid",
+     "=COUNTIF($Q$2:$Q,AB4)",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Unable to Execute",
+     "=AC5"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Unable to Execute",
+     "=COUNTIF($Q$2:$Q,AB5)",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Pass",
+     "=AC2"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Not Run",
+     "=COUNTIF($Q$2:$Q,AB6)",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Other",
+     "=AC7"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Other",
+     "=AC9-SUM(AC2:AC6)",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Not Run",
+     "=AC6"
+    ],
+    [],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Total",
+     "=SUMPRODUCT(--(LEN($L$2:$L)>0))"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Executed",
+     "=AC9-AC6"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Execution %",
+     "=IF(AC9,AC10/AC9,0)"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Pass % (of executed)",
+     "=IF(AC10,AC2/AC10,0)"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Fail % (of executed)",
+     "=IF(AC10,AC3/AC10,0)"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Open risks (Fail + Unable to Execute)",
+     "=AC3+AC5"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Modules in view",
+     "=IFERROR(COUNTUNIQUE(FILTER(K2:K,K2:K<>\"\")),0)"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Top risk modules",
+     "=ARRAYFORMULA(IFERROR(TEXTJOIN(\" · \",TRUE,ARRAY_CONSTRAIN(SORT(FILTER(AI2:AI&\" (\"&(AK2:AK+AM2:AM)&\")\",(AK2:AK+AM2:AM)>0),FILTER(AK2:AK+AM2:AM,(AK2:AK+AM2:AM)>0),FALSE),3,1)),\"None\"))"
+    ]
+   ]
+  },
+  {
+   "range": "'_dropdowns'!A1:N5",
+   "majorDimension": "ROWS",
+   "values": [
+    [
+     "Scenario ID",
+     "Sub-Module",
+     "Test Type",
+     "Test Scenario",
+     "Pre-Conditions",
+     "Test Steps",
+     "Test Data",
+     "Expected Result",
+     "Priority",
+     "Automation Feasibility",
+     "Automation Notes",
+     "Status",
+     "JIRA Link",
+     "Comments"
+    ]
+   ]
+  }
+ ],
+ "meta": {
+  "sheets": [
+   {
+    "properties": {
+     "sheetId": 1728206113,
+     "title": "QA Dashboard",
+     "index": 0,
+     "sheetType": "GRID",
+     "gridProperties": {
+      "rowCount": 629,
+      "columnCount": 17,
+      "frozenRowCount": 6,
+      "hideGridlines": true
+     },
+     "tabColor": {
+      "red": 0.23137255,
+      "green": 0.50980395,
+      "blue": 0.9647059
+     },
+     "tabColorStyle": {
+      "rgbColor": {
+       "red": 0.23137255,
+       "green": 0.50980395,
+       "blue": 0.9647059
+      }
+     }
+    },
+    "merges": [
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 7,
+      "endRowIndex": 8,
+      "startColumnIndex": 6,
+      "endColumnIndex": 8
+     },
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 7,
+      "endRowIndex": 8,
+      "startColumnIndex": 8,
+      "endColumnIndex": 10
+     },
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 7,
+      "endRowIndex": 8,
+      "startColumnIndex": 12,
+      "endColumnIndex": 14
+     },
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 7,
+      "endRowIndex": 8,
+      "startColumnIndex": 14,
+      "endColumnIndex": 16
+     },
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 5,
+      "endRowIndex": 6,
+      "startColumnIndex": 2,
+      "endColumnIndex": 4
+     },
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 5,
+      "endRowIndex": 6,
+      "startColumnIndex": 4,
+      "endColumnIndex": 6
+     },
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 5,
+      "endRowIndex": 6,
+      "startColumnIndex": 6,
+      "endColumnIndex": 8
+     },
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 5,
+      "endRowIndex": 6,
+      "startColumnIndex": 8,
+      "endColumnIndex": 10
+     },
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 5,
+      "endRowIndex": 6,
+      "startColumnIndex": 10,
+      "endColumnIndex": 12
+     },
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 7,
+      "endRowIndex": 8,
+      "startColumnIndex": 4,
+      "endColumnIndex": 6
+     },
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 7,
+      "endRowIndex": 8,
+      "startColumnIndex": 10,
+      "endColumnIndex": 12
+     },
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 7,
+      "endRowIndex": 8,
+      "startColumnIndex": 2,
+      "endColumnIndex": 4
+     },
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 8,
+      "endRowIndex": 9,
+      "startColumnIndex": 4,
+      "endColumnIndex": 6
+     },
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 8,
+      "endRowIndex": 9,
+      "startColumnIndex": 6,
+      "endColumnIndex": 8
+     },
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 8,
+      "endRowIndex": 9,
+      "startColumnIndex": 8,
+      "endColumnIndex": 10
+     },
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 8,
+      "endRowIndex": 9,
+      "startColumnIndex": 10,
+      "endColumnIndex": 12
+     },
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 8,
+      "endRowIndex": 9,
+      "startColumnIndex": 12,
+      "endColumnIndex": 14
+     },
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 8,
+      "endRowIndex": 9,
+      "startColumnIndex": 14,
+      "endColumnIndex": 16
+     },
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 9,
+      "endRowIndex": 10,
+      "startColumnIndex": 6,
+      "endColumnIndex": 8
+     },
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 11,
+      "endRowIndex": 12,
+      "startColumnIndex": 2,
+      "endColumnIndex": 8
+     },
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 11,
+      "endRowIndex": 12,
+      "startColumnIndex": 10,
+      "endColumnIndex": 15
+     },
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 8,
+      "endRowIndex": 9,
+      "startColumnIndex": 2,
+      "endColumnIndex": 4
+     },
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 9,
+      "endRowIndex": 10,
+      "startColumnIndex": 2,
+      "endColumnIndex": 4
+     },
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 9,
+      "endRowIndex": 10,
+      "startColumnIndex": 4,
+      "endColumnIndex": 6
+     },
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 9,
+      "endRowIndex": 10,
+      "startColumnIndex": 8,
+      "endColumnIndex": 10
+     },
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 9,
+      "endRowIndex": 10,
+      "startColumnIndex": 10,
+      "endColumnIndex": 12
+     },
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 9,
+      "endRowIndex": 10,
+      "startColumnIndex": 12,
+      "endColumnIndex": 14
+     },
+     {
+      "sheetId": 1728206113,
+      "startRowIndex": 9,
+      "endRowIndex": 10,
+      "startColumnIndex": 14,
+      "endColumnIndex": 16
+     }
+    ],
+    "conditionalFormats": [
+     {
+      "ranges": [
+       {
+        "sheetId": 1728206113,
+        "startRowIndex": 66,
+        "endRowIndex": 629,
+        "startColumnIndex": 4,
+        "endColumnIndex": 5
+       }
+      ],
+      "booleanRule": {
+       "condition": {
+        "type": "TEXT_EQ",
+        "values": [
+         {
+          "userEnteredValue": "Fail"
+         }
+        ]
+       },
+       "format": {
+        "backgroundColor": {
+         "red": 0.16470589,
+         "green": 0.07058824,
+         "blue": 0.09411765
+        },
+        "textFormat": {
+         "foregroundColor": {
+          "red": 0.9882353,
+          "green": 0.64705884,
+          "blue": 0.64705884
+         },
+         "bold": true,
+         "foregroundColorStyle": {
+          "rgbColor": {
+           "red": 0.9882353,
+           "green": 0.64705884,
+           "blue": 0.64705884
+          }
+         }
+        },
+        "backgroundColorStyle": {
+         "rgbColor": {
+          "red": 0.16470589,
+          "green": 0.07058824,
+          "blue": 0.09411765
+         }
+        }
+       }
+      }
+     },
+     {
+      "ranges": [
+       {
+        "sheetId": 1728206113,
+        "startRowIndex": 66,
+        "endRowIndex": 629,
+        "startColumnIndex": 4,
+        "endColumnIndex": 5
+       }
+      ],
+      "booleanRule": {
+       "condition": {
+        "type": "TEXT_EQ",
+        "values": [
+         {
+          "userEnteredValue": "Unable to Execute"
+         }
+        ]
+       },
+       "format": {
+        "backgroundColor": {
+         "red": 0.16470589,
+         "green": 0.12156863,
+         "blue": 0.039215688
+        },
+        "textFormat": {
+         "foregroundColor": {
+          "red": 0.9882353,
+          "green": 0.827451,
+          "blue": 0.3019608
+         },
+         "bold": true,
+         "foregroundColorStyle": {
+          "rgbColor": {
+           "red": 0.9882353,
+           "green": 0.827451,
+           "blue": 0.3019608
+          }
+         }
+        },
+        "backgroundColorStyle": {
+         "rgbColor": {
+          "red": 0.16470589,
+          "green": 0.12156863,
+          "blue": 0.039215688
+         }
+        }
+       }
+      }
+     },
+     {
+      "ranges": [
+       {
+        "sheetId": 1728206113,
+        "startRowIndex": 5,
+        "endRowIndex": 6,
+        "startColumnIndex": 1,
+        "endColumnIndex": 12
+       }
+      ],
+      "booleanRule": {
+       "condition": {
+        "type": "CUSTOM_FORMULA",
+        "values": [
+         {
+          "userEnteredValue": "=AND(B6<>\"All\",B6<>\"\")"
+         }
+        ]
+       },
+       "format": {
+        "backgroundColor": {
+         "red": 0.11764706,
+         "green": 0.22745098,
+         "blue": 0.5411765
+        },
+        "textFormat": {
+         "foregroundColor": {
+          "red": 1,
+          "green": 1,
+          "blue": 1
+         },
+         "foregroundColorStyle": {
+          "rgbColor": {
+           "red": 1,
+           "green": 1,
+           "blue": 1
+          }
+         }
+        },
+        "backgroundColorStyle": {
+         "rgbColor": {
+          "red": 0.11764706,
+          "green": 0.22745098,
+          "blue": 0.5411765
+         }
+        }
+       }
+      }
+     },
+     {
+      "ranges": [
+       {
+        "sheetId": 1728206113,
+        "startRowIndex": 52,
+        "endRowIndex": 62,
+        "startColumnIndex": 4,
+        "endColumnIndex": 5
+       }
+      ],
+      "booleanRule": {
+       "condition": {
+        "type": "NUMBER_GREATER",
+        "values": [
+         {
+          "userEnteredValue": "0"
+         }
+        ]
+       },
+       "format": {
+        "backgroundColor": {
+         "red": 0.23137255,
+         "green": 0.07058824,
+         "blue": 0.09803922
+        },
+        "textFormat": {
+         "foregroundColor": {
+          "red": 0.9882353,
+          "green": 0.64705884,
+          "blue": 0.64705884
+         },
+         "bold": true,
+         "foregroundColorStyle": {
+          "rgbColor": {
+           "red": 0.9882353,
+           "green": 0.64705884,
+           "blue": 0.64705884
+          }
+         }
+        },
+        "backgroundColorStyle": {
+         "rgbColor": {
+          "red": 0.23137255,
+          "green": 0.07058824,
+          "blue": 0.09803922
+         }
+        }
+       }
+      }
+     },
+     {
+      "ranges": [
+       {
+        "sheetId": 1728206113,
+        "startRowIndex": 52,
+        "endRowIndex": 62,
+        "startColumnIndex": 6,
+        "endColumnIndex": 7
+       }
+      ],
+      "booleanRule": {
+       "condition": {
+        "type": "NUMBER_GREATER",
+        "values": [
+         {
+          "userEnteredValue": "0"
+         }
+        ]
+       },
+       "format": {
+        "backgroundColor": {
+         "red": 0.22745098,
+         "green": 0.14901961,
+         "blue": 0.03137255
+        },
+        "textFormat": {
+         "foregroundColor": {
+          "red": 0.9882353,
+          "green": 0.827451,
+          "blue": 0.3019608
+         },
+         "bold": true,
+         "foregroundColorStyle": {
+          "rgbColor": {
+           "red": 0.9882353,
+           "green": 0.827451,
+           "blue": 0.3019608
+          }
+         }
+        },
+        "backgroundColorStyle": {
+         "rgbColor": {
+          "red": 0.22745098,
+          "green": 0.14901961,
+          "blue": 0.03137255
+         }
+        }
+       }
+      }
+     },
+     {
+      "ranges": [
+       {
+        "sheetId": 1728206113,
+        "startRowIndex": 52,
+        "endRowIndex": 62,
+        "startColumnIndex": 8,
+        "endColumnIndex": 9
+       }
+      ],
+      "gradientRule": {
+       "minpoint": {
+        "color": {
+         "red": 0.12156863,
+         "green": 0.16078432,
+         "blue": 0.21568628
+        },
+        "type": "NUMBER",
+        "value": "0",
+        "colorStyle": {
+         "rgbColor": {
+          "red": 0.12156863,
+          "green": 0.16078432,
+          "blue": 0.21568628
+         }
+        }
+       },
+       "maxpoint": {
+        "color": {
+         "red": 0.11372549,
+         "green": 0.30588236,
+         "blue": 0.84705883
+        },
+        "type": "NUMBER",
+        "value": "1",
+        "colorStyle": {
+         "rgbColor": {
+          "red": 0.11372549,
+          "green": 0.30588236,
+          "blue": 0.84705883
+         }
+        }
+       }
+      }
+     },
+     {
+      "ranges": [
+       {
+        "sheetId": 1728206113,
+        "startRowIndex": 52,
+        "endRowIndex": 62,
+        "startColumnIndex": 9,
+        "endColumnIndex": 10
+       }
+      ],
+      "gradientRule": {
+       "minpoint": {
+        "color": {
+         "red": 0.49803922,
+         "green": 0.11372549,
+         "blue": 0.11372549
+        },
+        "type": "NUMBER",
+        "value": "0.5",
+        "colorStyle": {
+         "rgbColor": {
+          "red": 0.49803922,
+          "green": 0.11372549,
+          "blue": 0.11372549
+         }
+        }
+       },
+       "midpoint": {
+        "color": {
+         "red": 0.47058824,
+         "green": 0.20784314,
+         "blue": 0.05882353
+        },
+        "type": "NUMBER",
+        "value": "0.8",
+        "colorStyle": {
+         "rgbColor": {
+          "red": 0.47058824,
+          "green": 0.20784314,
+          "blue": 0.05882353
+         }
+        }
+       },
+       "maxpoint": {
+        "color": {
+         "red": 0.078431375,
+         "green": 0.3254902,
+         "blue": 0.1764706
+        },
+        "type": "NUMBER",
+        "value": "1",
+        "colorStyle": {
+         "rgbColor": {
+          "red": 0.078431375,
+          "green": 0.3254902,
+          "blue": 0.1764706
+         }
+        }
+       }
+      }
+     },
+     {
+      "ranges": [
+       {
+        "sheetId": 1728206113,
+        "startRowIndex": 66,
+        "endRowIndex": 629,
+        "startColumnIndex": 1,
+        "endColumnIndex": 16
+       }
+      ],
+      "booleanRule": {
+       "condition": {
+        "type": "CUSTOM_FORMULA",
+        "values": [
+         {
+          "userEnteredValue": "=$E67=\"Fail\""
+         }
+        ]
+       },
+       "format": {
+        "backgroundColor": {
+         "red": 0.16470589,
+         "green": 0.07058824,
+         "blue": 0.09411765
+        },
+        "backgroundColorStyle": {
+         "rgbColor": {
+          "red": 0.16470589,
+          "green": 0.07058824,
+          "blue": 0.09411765
+         }
+        }
+       }
+      }
+     },
+     {
+      "ranges": [
+       {
+        "sheetId": 1728206113,
+        "startRowIndex": 66,
+        "endRowIndex": 629,
+        "startColumnIndex": 1,
+        "endColumnIndex": 16
+       }
+      ],
+      "booleanRule": {
+       "condition": {
+        "type": "CUSTOM_FORMULA",
+        "values": [
+         {
+          "userEnteredValue": "=$E67=\"Unable to Execute\""
+         }
+        ]
+       },
+       "format": {
+        "backgroundColor": {
+         "red": 0.16470589,
+         "green": 0.12156863,
+         "blue": 0.039215688
+        },
+        "backgroundColorStyle": {
+         "rgbColor": {
+          "red": 0.16470589,
+          "green": 0.12156863,
+          "blue": 0.039215688
+         }
+        }
+       }
+      }
+     }
+    ],
+    "charts": [
+     {
+      "chartId": 604327469,
+      "spec": {
+       "title": "Execution status distribution",
+       "pieChart": {
+        "legendPosition": "RIGHT_LEGEND",
+        "domain": {
+         "sourceRange": {
+          "sources": [
+           {
+            "sheetId": 1996301861,
+            "startRowIndex": 1,
+            "endRowIndex": 7,
+            "startColumnIndex": 47,
+            "endColumnIndex": 48
+           }
+          ]
+         }
+        },
+        "series": {
+         "sourceRange": {
+          "sources": [
+           {
+            "sheetId": 1996301861,
+            "startRowIndex": 1,
+            "endRowIndex": 7,
+            "startColumnIndex": 48,
+            "endColumnIndex": 49
+           }
+          ]
+         }
+        },
+        "pieHole": 0.55
+       },
+       "hiddenDimensionStrategy": "SKIP_HIDDEN_ROWS_AND_COLUMNS",
+       "titleTextFormat": {
+        "foregroundColor": {
+         "red": 0.05882353,
+         "green": 0.09019608,
+         "blue": 0.16470589
+        },
+        "fontFamily": "Roboto",
+        "fontSize": 13,
+        "bold": true,
+        "foregroundColorStyle": {
+         "rgbColor": {
+          "red": 0.05882353,
+          "green": 0.09019608,
+          "blue": 0.16470589
+         }
+        }
+       },
+       "fontName": "Roboto",
+       "backgroundColor": {
+        "red": 0.9098039,
+        "green": 0.93333334,
+        "blue": 0.9647059
+       },
+       "backgroundColorStyle": {
+        "rgbColor": {
+         "red": 0.9098039,
+         "green": 0.93333334,
+         "blue": 0.9647059
+        }
+       }
+      },
+      "position": {
+       "overlayPosition": {
+        "anchorCell": {
+         "sheetId": 1728206113,
+         "rowIndex": 14,
+         "columnIndex": 1
+        },
+        "widthPixels": 500,
+        "heightPixels": 370
+       }
+      }
+     },
+     {
+      "chartId": 1129269467,
+      "spec": {
+       "title": "Pass vs Fail vs Invalid vs Unable to Execute",
+       "basicChart": {
+        "chartType": "COLUMN",
+        "legendPosition": "NO_LEGEND",
+        "axis": [
+         {
+          "position": "BOTTOM_AXIS",
+          "viewWindowOptions": {}
+         },
+         {
+          "position": "LEFT_AXIS",
+          "viewWindowOptions": {}
+         }
+        ],
+        "domains": [
+         {
+          "domain": {
+           "sourceRange": {
+            "sources": [
+             {
+              "sheetId": 1996301861,
+              "startRowIndex": 1,
+              "endRowIndex": 5,
+              "startColumnIndex": 27,
+              "endColumnIndex": 28
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "series": [
+         {
+          "series": {
+           "sourceRange": {
+            "sources": [
+             {
+              "sheetId": 1996301861,
+              "startRowIndex": 1,
+              "endRowIndex": 5,
+              "startColumnIndex": 28,
+              "endColumnIndex": 29
+             }
+            ]
+           }
+          },
+          "targetAxis": "LEFT_AXIS",
+          "dataLabel": {
+           "type": "NONE",
+           "textFormat": {
+            "fontFamily": "Roboto"
+           }
+          },
+          "color": {
+           "red": 0.20392157,
+           "green": 0.65882355,
+           "blue": 0.3254902
+          },
+          "styleOverrides": [
+           {
+            "color": {
+             "red": 0.20392157,
+             "green": 0.65882355,
+             "blue": 0.3254902
+            },
+            "colorStyle": {
+             "rgbColor": {
+              "red": 0.20392157,
+              "green": 0.65882355,
+              "blue": 0.3254902
+             }
+            }
+           },
+           {
+            "index": 1,
+            "color": {
+             "red": 0.91764706,
+             "green": 0.2627451,
+             "blue": 0.20784314
+            },
+            "colorStyle": {
+             "rgbColor": {
+              "red": 0.91764706,
+              "green": 0.2627451,
+              "blue": 0.20784314
+             }
+            }
+           },
+           {
+            "index": 2,
+            "color": {
+             "red": 0.25882354,
+             "green": 0.52156866,
+             "blue": 0.95686275
+            },
+            "colorStyle": {
+             "rgbColor": {
+              "red": 0.25882354,
+              "green": 0.52156866,
+              "blue": 0.95686275
+             }
+            }
+           },
+           {
+            "index": 3,
+            "color": {
+             "red": 0.9843137,
+             "green": 0.7372549,
+             "blue": 0.015686275
+            },
+            "colorStyle": {
+             "rgbColor": {
+              "red": 0.9843137,
+              "green": 0.7372549,
+              "blue": 0.015686275
+             }
+            }
+           }
+          ],
+          "colorStyle": {
+           "rgbColor": {
+            "red": 0.20392157,
+            "green": 0.65882355,
+            "blue": 0.3254902
+           }
+          }
+         }
+        ],
+        "headerCount": 0
+       },
+       "hiddenDimensionStrategy": "SKIP_HIDDEN_ROWS_AND_COLUMNS",
+       "titleTextFormat": {
+        "foregroundColor": {
+         "red": 0.05882353,
+         "green": 0.09019608,
+         "blue": 0.16470589
+        },
+        "fontFamily": "Roboto",
+        "fontSize": 13,
+        "bold": true,
+        "foregroundColorStyle": {
+         "rgbColor": {
+          "red": 0.05882353,
+          "green": 0.09019608,
+          "blue": 0.16470589
+         }
+        }
+       },
+       "fontName": "Roboto",
+       "backgroundColor": {
+        "red": 0.9098039,
+        "green": 0.93333334,
+        "blue": 0.9647059
+       },
+       "backgroundColorStyle": {
+        "rgbColor": {
+         "red": 0.9098039,
+         "green": 0.93333334,
+         "blue": 0.9647059
+        }
+       }
+      },
+      "position": {
+       "overlayPosition": {
+        "anchorCell": {
+         "sheetId": 1728206113,
+         "rowIndex": 14,
+         "columnIndex": 5
+        },
+        "offsetXPixels": 7,
+        "widthPixels": 500,
+        "heightPixels": 370
+       }
+      }
+     },
+     {
+      "chartId": 923037250,
+      "spec": {
+       "title": "Completion by priority (Executed vs Not Run)",
+       "basicChart": {
+        "chartType": "BAR",
+        "legendPosition": "BOTTOM_LEGEND",
+        "axis": [
+         {
+          "position": "BOTTOM_AXIS",
+          "viewWindowOptions": {}
+         },
+         {
+          "position": "LEFT_AXIS",
+          "viewWindowOptions": {}
+         }
+        ],
+        "domains": [
+         {
+          "domain": {
+           "sourceRange": {
+            "sources": [
+             {
+              "sheetId": 1996301861,
+              "startRowIndex": 0,
+              "endRowIndex": 6,
+              "startColumnIndex": 30,
+              "endColumnIndex": 31
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "series": [
+         {
+          "series": {
+           "sourceRange": {
+            "sources": [
+             {
+              "sheetId": 1996301861,
+              "startRowIndex": 0,
+              "endRowIndex": 6,
+              "startColumnIndex": 31,
+              "endColumnIndex": 32
+             }
+            ]
+           }
+          },
+          "targetAxis": "BOTTOM_AXIS",
+          "dataLabel": {
+           "type": "DATA",
+           "textFormat": {
+            "foregroundColor": {
+             "red": 1,
+             "green": 1,
+             "blue": 1
+            },
+            "fontFamily": "Roboto",
+            "fontSize": 9,
+            "bold": true,
+            "foregroundColorStyle": {
+             "rgbColor": {
+              "red": 1,
+              "green": 1,
+              "blue": 1
+             }
+            }
+           },
+           "placement": "CENTER"
+          },
+          "color": {
+           "red": 0.11372549,
+           "green": 0.30588236,
+           "blue": 0.84705883
+          },
+          "colorStyle": {
+           "rgbColor": {
+            "red": 0.11372549,
+            "green": 0.30588236,
+            "blue": 0.84705883
+           }
+          }
+         },
+         {
+          "series": {
+           "sourceRange": {
+            "sources": [
+             {
+              "sheetId": 1996301861,
+              "startRowIndex": 0,
+              "endRowIndex": 6,
+              "startColumnIndex": 32,
+              "endColumnIndex": 33
+             }
+            ]
+           }
+          },
+          "targetAxis": "BOTTOM_AXIS",
+          "dataLabel": {
+           "type": "DATA",
+           "textFormat": {
+            "foregroundColor": {
+             "red": 1,
+             "green": 1,
+             "blue": 1
+            },
+            "fontFamily": "Roboto",
+            "fontSize": 9,
+            "bold": true,
+            "foregroundColorStyle": {
+             "rgbColor": {
+              "red": 1,
+              "green": 1,
+              "blue": 1
+             }
+            }
+           },
+           "placement": "CENTER"
+          },
+          "color": {
+           "red": 0.27450982,
+           "green": 0.7411765,
+           "blue": 0.7764706
+          },
+          "colorStyle": {
+           "rgbColor": {
+            "red": 0.27450982,
+            "green": 0.7411765,
+            "blue": 0.7764706
+           }
+          }
+         }
+        ],
+        "headerCount": 1,
+        "stackedType": "PERCENT_STACKED"
+       },
+       "hiddenDimensionStrategy": "SKIP_HIDDEN_ROWS_AND_COLUMNS",
+       "titleTextFormat": {
+        "foregroundColor": {
+         "red": 0.05882353,
+         "green": 0.09019608,
+         "blue": 0.16470589
+        },
+        "fontFamily": "Roboto",
+        "fontSize": 13,
+        "bold": true,
+        "foregroundColorStyle": {
+         "rgbColor": {
+          "red": 0.05882353,
+          "green": 0.09019608,
+          "blue": 0.16470589
+         }
+        }
+       },
+       "fontName": "Roboto",
+       "backgroundColor": {
+        "red": 0.9098039,
+        "green": 0.93333334,
+        "blue": 0.9647059
+       },
+       "backgroundColorStyle": {
+        "rgbColor": {
+         "red": 0.9098039,
+         "green": 0.93333334,
+         "blue": 0.9647059
+        }
+       }
+      },
+      "position": {
+       "overlayPosition": {
+        "anchorCell": {
+         "sheetId": 1728206113,
+         "rowIndex": 14,
+         "columnIndex": 10
+        },
+        "offsetXPixels": 45,
+        "widthPixels": 505,
+        "heightPixels": 370
+       }
+      }
+     },
+     {
+      "chartId": 556431427,
+      "spec": {
+       "title": "Scenario status by module",
+       "basicChart": {
+        "chartType": "BAR",
+        "legendPosition": "BOTTOM_LEGEND",
+        "axis": [
+         {
+          "position": "LEFT_AXIS",
+          "viewWindowOptions": {}
+         }
+        ],
+        "domains": [
+         {
+          "domain": {
+           "sourceRange": {
+            "sources": [
+             {
+              "sheetId": 1996301861,
+              "startRowIndex": 0,
+              "endRowIndex": 11,
+              "startColumnIndex": 34,
+              "endColumnIndex": 35
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "headerCount": 1,
+        "stackedType": "STACKED"
+       },
+       "hiddenDimensionStrategy": "SKIP_HIDDEN_ROWS_AND_COLUMNS",
+       "titleTextFormat": {
+        "foregroundColor": {
+         "red": 0.05882353,
+         "green": 0.09019608,
+         "blue": 0.16470589
+        },
+        "fontFamily": "Roboto",
+        "fontSize": 13,
+        "bold": true,
+        "foregroundColorStyle": {
+         "rgbColor": {
+          "red": 0.05882353,
+          "green": 0.09019608,
+          "blue": 0.16470589
+         }
+        }
+       },
+       "fontName": "Roboto",
+       "backgroundColor": {
+        "red": 0.9098039,
+        "green": 0.93333334,
+        "blue": 0.9647059
+       },
+       "backgroundColorStyle": {
+        "rgbColor": {
+         "red": 0.9098039,
+         "green": 0.93333334,
+         "blue": 0.9647059
+        }
+       }
+      },
+      "position": {
+       "overlayPosition": {
+        "anchorCell": {
+         "sheetId": 1728206113,
+         "rowIndex": 34,
+         "columnIndex": 1
+        },
+        "widthPixels": 1550,
+        "heightPixels": 320
+       }
+      }
+     }
+    ]
+   },
+   {
+    "properties": {
+     "sheetId": 1956534885,
+     "title": "Summary",
+     "index": 1,
+     "sheetType": "GRID",
+     "gridProperties": {
+      "rowCount": 992,
+      "columnCount": 40,
+      "frozenRowCount": 3,
+      "frozenColumnCount": 1
+     }
+    },
+    "merges": [
+     {
+      "sheetId": 1956534885,
+      "startRowIndex": 0,
+      "endRowIndex": 1,
+      "startColumnIndex": 1,
+      "endColumnIndex": 6
+     },
+     {
+      "sheetId": 1956534885,
+      "startRowIndex": 0,
+      "endRowIndex": 1,
+      "startColumnIndex": 8,
+      "endColumnIndex": 12
+     },
+     {
+      "sheetId": 1956534885,
+      "startRowIndex": 0,
+      "endRowIndex": 1,
+      "startColumnIndex": 14,
+      "endColumnIndex": 19
+     },
+     {
+      "sheetId": 1956534885,
+      "startRowIndex": 0,
+      "endRowIndex": 1,
+      "startColumnIndex": 21,
+      "endColumnIndex": 25
+     },
+     {
+      "sheetId": 1956534885,
+      "startRowIndex": 0,
+      "endRowIndex": 1,
+      "startColumnIndex": 27,
+      "endColumnIndex": 33
+     }
+    ]
+   },
+   {
+    "properties": {
+     "sheetId": 1996301861,
+     "title": "_dash_calc",
+     "index": 2,
+     "sheetType": "GRID",
+     "gridProperties": {
+      "rowCount": 2035,
+      "columnCount": 50
+     },
+     "hidden": true
+    }
+   },
+   {
+    "properties": {
+     "sheetId": 1694249094,
+     "title": "_dropdowns",
+     "index": 3,
+     "sheetType": "GRID",
+     "gridProperties": {
+      "rowCount": 5,
+      "columnCount": 14
+     },
+     "hidden": true
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,506 @@
+{
+ "workbook": "patient",
+ "updates": [
+  {
+   "scenarioId": "TS-AUTH-012",
+   "tab": "02 Account & Identity",
+   "set": {
+    "testSteps": "1. Open the account menu (avatar with initials, top right)\n2. Select Log out\n3. Press browser Back\n4. Open a portal page (e.g. Visits) directly"
+   },
+   "why": "/portal: avatar menu holds Account, Payments, Log out; after Log out the design lands on the public website home"
+  },
+  {
+   "scenarioId": "TS-AUTH-049",
+   "tab": "02 Account & Identity",
+   "set": {
+    "testSteps": "1. On the activation code screen, read the Resend code button right after the code was sent\n2. Watch the countdown at about 29 s\n3. Check the button when the countdown reaches 0 (30 s)",
+    "expectedResult": "Resend code is disabled and shows a countdown (\"Resend code in 30s\", then 29s …) until 30 s have passed; it is enabled at 30 s (BVA 29/30 s)."
+   },
+   "why": "/sign-in: \"Resend code in 30s\" disabled, counts down to 29s after 1 s"
+  },
+  {
+   "scenarioId": "TS-AUTH-024",
+   "tab": "02 Account & Identity",
+   "set": {
+    "testSteps": "1. Open Account › Profile and select Edit\n2. In \"Edit personal information\" change Home address, City, State, ZIP and Mobile phone\n3. Select Save changes\n4. Reload the page"
+   },
+   "why": "/portal/account: Profile › Edit opens one \"Edit personal information\" dialog (legal name, DOB, sex, address, city, state, ZIP, mobile, email) with Save changes"
+  },
+  {
+   "scenarioId": "TS-AUTH-027",
+   "tab": "02 Account & Identity",
+   "set": {
+    "testSteps": "1. Open Account › Profile › Edit and change Email address\n2. Select Save changes\n3. Enter the code sent to the new email\n4. Sign out, then sign in with the old email and with the new email"
+   },
+   "why": "/portal/account: email is edited in the same dialog; the design shows no verification-code step (OQ-PB-07); expected result kept on the AC"
+  },
+  {
+   "scenarioId": "TS-IDV-001",
+   "tab": "02 Account & Identity",
+   "set": {
+    "testSteps": "1. Reach \"Verify your identity\" (ID, pharmacy & payment, Step 1 of 4)\n2. Add ID front (photo and name side) and ID back (barcode side) from each photo guide\n3. Add the selfie (passport-style headshot)\n4. Select Continue"
+   },
+   "why": "idstep: header \"ID, pharmacy & payment · Step 1 of 4\"; items ID front / ID back / Selfie with per-item photo guides"
+  },
+  {
+   "scenarioId": "TS-FUL-001",
+   "tab": "03 Location & Pharmacy",
+   "set": {
+    "testSteps": "1. On \"Where should we send your prescription?\" select Check my nearest pharmacies\n2. Allow location when the browser asks\n3. Check the list and map\n4. Check each result's fields"
+   },
+   "why": "visit pharmacy step offers \"Check my nearest pharmacies\" (geolocation, \"Fetching your location\") or ZIP search"
+  },
+  {
+   "scenarioId": "TS-FUL-004",
+   "tab": "03 Location & Pharmacy",
+   "set": {
+    "testSteps": "1. Enter a ZIP code and select Find pharmacies\n2. Search by a pharmacy name (where offered)\n3. Search by a different street address (where offered)"
+   },
+   "why": "pharmacy step shows ZIP code + Find pharmacies only; name/address search not in design (OQ-PB-11); expected result kept on the AC"
+  },
+  {
+   "scenarioId": "TS-FUL-012",
+   "tab": "03 Location & Pharmacy",
+   "set": {
+    "testSteps": "1. Open Account › Pharmacy\n2. Select Change; in \"Choose your preferred pharmacy\" pick another pharmacy from Pharmacies near you\n3. Select Save pharmacy\n4. Reload"
+   },
+   "why": "/portal/account#pharmacy: Change opens \"Choose your preferred pharmacy\" (retail pharmacies near the home city) with Save pharmacy"
+  },
+  {
+   "scenarioId": "TS-MED-012",
+   "tab": "05 Medication Management",
+   "set": {
+    "testSteps": "1. Choose \"I'd like to choose my medication\"\n2. Select the capsule/tablet form of a drug, then its liquid form\n3. Check the first form is deselected and hidden\n4. Change the selection and check the hidden form returns\n5. Repeat for each pill/liquid pair",
+    "testData": "Priya Raman (synthetic), DOB 1990-03-14, female, currently in Ohio, priya.raman@example.com, (614) 555-0187 — condition UTI; pairs on the design: Nitrofurantoin (Macrobid) 100 mg ↔ Nitrofurantoin oral suspension 25 mg/5 mL; Sulfamethoxazole/trimethoprim DS 800/160 mg ↔ 200/40 mg per 5 mL; Cefdinir 300 mg ↔ Cefdinir 250 mg/5 mL"
+   },
+   "why": "qwalk uti-first: the UTI option list has three pill/liquid pairs"
+  },
+  {
+   "scenarioId": "TS-MED-037",
+   "tab": "05 Medication Management",
+   "set": {
+    "testSteps": "1. On Drug allergies, select the quick option \"Sulfa drugs (sulfonamides)\"\n2. Continue to Treatment preference and choose \"I'd like to choose my medication\"\n3. Check every sulfa-based option (both forms)\n4. Try to select one",
+    "testData": "Priya Raman (synthetic), DOB 1990-03-14, female, currently in Ohio, priya.raman@example.com, (614) 555-0187 — condition UTI; allergy: Sulfa drugs (sulfonamides); sulfa-based options per CIF configuration (e.g. Sulfamethoxazole/trimethoprim DS tablet and liquid)"
+   },
+   "why": "qwalk: allergy step offers quick options \"Sulfa drugs (sulfonamides)\" and \"Penicillin\" under Other allergies"
+  },
+  {
+   "scenarioId": "TS-MED-047",
+   "tab": "05 Medication Management",
+   "set": {
+    "scenario": "UTI shows each configured add-on (Pyridium and the yeast-infection treatment Fluconazole) as optional, with name, purpose and directions",
+    "testSteps": "1. Open the UTI treatment step and choose \"I'd like to choose my medication\"\n2. Check the additional therapy options\n3. Open each add-on's details",
+    "testData": "Priya Raman (synthetic), DOB 1990-03-14, female, currently in Ohio, priya.raman@example.com, (614) 555-0187 — condition UTI; add-ons on the design: Phenazopyridine (Pyridium) 200 mg; Fluconazole (optional add-on) 150 mg",
+    "expectedResult": "Each configured add-on (Pyridium; Fluconazole) is shown as an optional choice with its name, purpose and directions; none is preselected."
+   },
+   "why": "qwalk uti-first: two add-on checkboxes, Pyridium 200 mg and \"Fluconazole (optional add-on) 150 mg\"; AC-MED-007.1 names both kinds"
+  },
+  {
+   "scenarioId": "TS-MED-024",
+   "tab": "05 Medication Management",
+   "set": {
+    "testData": "Priya Raman (synthetic), DOB 1990-03-14, female, currently in Ohio, priya.raman@example.com, (614) 555-0187 — condition UTI; options on the design: Nitrofurantoin/Macrobid, Bactrim/Trimethoprim Sulfamethoxazole, Cephalexin/Keflex, Amoxicillin/Augmentin, Cefdinir, Fosfomycin, Pyridium/Phenazopyridine, Fluconazole; typed other allergy: \"Adhesive tape\"; selected: Cephalexin/Keflex",
+    "expectedResult": "The listed options match the condition's configured medications, including add-on medications; the \"Other allergies\" text and quick options are available; the typed allergy and the selection are both saved."
+   },
+   "why": "qwalk uti: allergy list = 6 antibiotics + Pyridium + Fluconazole, then \"Other allergies\" text with quick options"
+  },
+  {
+   "scenarioId": "TS-MED-033",
+   "tab": "05 Medication Management",
+   "set": {
+    "testSteps": "1. Start a new visit as a returning patient\n2. On Drug allergies and Current medications, check the saved values are pre-filled (e.g. current medication \"Loratadine 10mg\")\n3. Continue without changes and submit"
+   },
+   "why": "qwalk acne/uti: returning patient sees \"Loratadine 10mg\" pre-filled under Current medications"
+  },
+  {
+   "scenarioId": "TS-FUL-056",
+   "tab": "06 Consent & Acknowledgments",
+   "set": {
+    "testSteps": "1. Complete the payment step and select Continue\n2. Read the \"Visit submitted\" dialog (\"Your visit is with your physician\")\n3. Open View in Visits and read the visit status"
+   },
+   "why": "qwalk acne/htn: \"Visit submitted · Your visit is with your physician · You're only charged $39.99 if it's approved · View in Visits / Done\""
+  }
+ ],
+ "adds": [
+  {
+   "tab": "02 Account & Identity",
+   "afterId": "TS-IDV-001",
+   "row": {
+    "apiEndpoint": "",
+    "testLayer": "UI",
+    "scenarioId": "NEW-PB-01",
+    "subModule": "Identity Verification",
+    "userStory": "EPIC-IDV-US-001 · AC-EPIC-IDV-US-001.2",
+    "category": "Positive",
+    "scenario": "Each ID item opens its own photo guide (ID front, ID back, selfie) with numbered instructions and a choice to take or upload the photo",
+    "preconditions": "First visit; at \"Verify your identity\"",
+    "testSteps": "1. Select Add on ID front\n2. Read the guide (Photo 1 of 3) and its options\n3. Close it and repeat for ID back (Photo 2 of 3) and Selfie (Photo 3 of 3)",
+    "testData": "Maya Thornton, DOB 1991-04-12, currently in Ohio, mobile (614) 555-0142, maya.thornton@example.com; synthetic driver's licence images (JPG) and selfie (PNG)",
+    "expectedResult": "Each item opens its own guide with numbered instructions for that photo and offers both Take photo and Upload photo; the guide order is ID front, ID back, selfie.",
+    "priority": "P3",
+    "automation": "Partially Automatable",
+    "technique": "EP, UC",
+    "source": "design idstep.log"
+   }
+  },
+  {
+   "tab": "02 Account & Identity",
+   "afterId": "NEW-PB-01",
+   "row": {
+    "apiEndpoint": "",
+    "testLayer": "UI",
+    "scenarioId": "NEW-PB-02",
+    "subModule": "Identity Verification",
+    "userStory": "EPIC-IDV-US-001 · AC-EPIC-IDV-US-001.2",
+    "category": "Edge Case",
+    "scenario": "Patient whose ID is a passport uses \"skip this photo\" for ID back; Continue follows the confirmed ID-back rule",
+    "preconditions": "First visit; ID front (passport photo page) added",
+    "testSteps": "1. Open ID back\n2. Select \"Using a passport? It has no back, skip this photo\"\n3. Add the selfie\n4. Select Continue",
+    "testData": "Maya Thornton, DOB 1991-04-12, currently in Ohio, mobile (614) 555-0142, maya.thornton@example.com; synthetic passport photo page (JPG) and selfie (PNG)",
+    "expectedResult": "If ID back is confirmed as required for every ID, Continue stays blocked with \"Upload the front and back of your ID and a selfie.\"; if a passport exception is confirmed, Continue opens the pharmacy step with ID front and selfie only (rule TBD — OQ-PB-25).",
+    "priority": "P2",
+    "automation": "Partially Automatable",
+    "technique": "EP, DT",
+    "source": "design idstep.log"
+   }
+  },
+  {
+   "tab": "03 Location & Pharmacy",
+   "afterId": "TS-FUL-004",
+   "row": {
+    "apiEndpoint": "",
+    "testLayer": "UI",
+    "scenarioId": "NEW-PB-03",
+    "subModule": "Search pharmacy",
+    "userStory": "EPIC-FUL-US-001 · AC-EPIC-FUL-US-001.3",
+    "category": "Negative",
+    "scenario": "A malformed ZIP code in the pharmacy search does not run a search and asks for a valid ZIP",
+    "preconditions": "Pharmacy step open",
+    "testSteps": "1. Enter each ZIP value below in ZIP code\n2. Select Find pharmacies\n3. Check the list and the field message",
+    "testData": "4 digits \"0651\"; 6 digits \"065101\"; letters \"06S10\"; blank; valid control \"06510\"",
+    "expectedResult": "Only the valid 5-digit ZIP returns results; each malformed value runs no search and the patient is asked for a valid ZIP (the design shows \"Enter a 5-digit ZIP code\"; rule and text TBD — OQ-PB-14).",
+    "priority": "P3",
+    "automation": "Automatable",
+    "technique": "BVA, EP",
+    "source": "design visit pharmacy step"
+   }
+  },
+  {
+   "tab": "03 Location & Pharmacy",
+   "afterId": "TS-FUL-003",
+   "row": {
+    "apiEndpoint": "",
+    "testLayer": "UI",
+    "scenarioId": "NEW-PB-04",
+    "subModule": "Find pharmacy",
+    "userStory": "EPIC-FUL-US-001 · AC-EPIC-FUL-US-001.1, AC-EPIC-FUL-US-001.2",
+    "category": "Edge Case",
+    "scenario": "While the device location is still being fetched, the pharmacy step shows a loading state and ZIP search stays usable",
+    "preconditions": "Pharmacy step open; location request slow or pending",
+    "testSteps": "1. Select Check my nearest pharmacies\n2. Leave the browser location prompt pending\n3. Enter a ZIP and select Find pharmacies\n4. Allow location afterwards",
+    "testData": "ZIP 06510; device location New Haven, CT",
+    "expectedResult": "A loading state is shown while location is fetched (design: \"Fetching your location\"); ZIP search still works; the page does not freeze or lose the ZIP results when location later resolves.",
+    "priority": "P3",
+    "automation": "Partially Automatable",
+    "technique": "EG",
+    "source": "design visit pharmacy step"
+   }
+  },
+  {
+   "tab": "03 Location & Pharmacy",
+   "afterId": "TS-FUL-012",
+   "row": {
+    "apiEndpoint": "",
+    "testLayer": "UI",
+    "scenarioId": "NEW-PB-05",
+    "subModule": "Preferred pharmacy",
+    "userStory": "EPIC-FUL-US-003 · AC-EPIC-FUL-US-003.3",
+    "category": "Edge Case",
+    "scenario": "Cancelling or closing the preferred-pharmacy change keeps the saved preferred pharmacy",
+    "preconditions": "Preferred pharmacy saved",
+    "testSteps": "1. Open Account › Pharmacy › Change\n2. Pick a different pharmacy\n3. Select Cancel (then repeat with Close)\n4. Reload Account › Pharmacy",
+    "testData": "Saved: \"Elm Street Pharmacy, 120 Elm St, New Haven, CT 06510\"; picked but not saved: \"Chapel Drug, 789 Chapel St, New Haven, CT 06511\"",
+    "expectedResult": "The preferred pharmacy is unchanged after Cancel and after Close, also after reload; nothing is saved.",
+    "priority": "P3",
+    "automation": "Automatable",
+    "technique": "EG",
+    "source": "design extras.log account Pharmacy → Change"
+   }
+  },
+  {
+   "tab": "05 Medication Management",
+   "afterId": "TS-MED-040",
+   "row": {
+    "apiEndpoint": "",
+    "testLayer": "UI",
+    "scenarioId": "NEW-PB-06",
+    "subModule": "Pregnancy gray-out",
+    "userStory": "EPIC-MED-US-005 · AC-EPIC-MED-US-005.2",
+    "category": "Edge Case",
+    "scenario": "Each pregnancy/breastfeeding answer applies the right gray-out on the treatment step (one case per answer class)",
+    "preconditions": "Female patient; condition where options differ by pregnancy safety (UTI)",
+    "testSteps": "1. Answer the pregnancy question with one class below\n2. Continue to Treatment preference and choose \"I'd like to choose my medication\"\n3. Record which options are greyed, with reasons\n4. Repeat for each class",
+    "testData": "Priya Raman (synthetic), DOB 1990-03-14, female, currently in Ohio, priya.raman@example.com, (614) 555-0187 — UTI; answer classes on the design: No | Yes | I am breastfeeding… | Possibly | Trying to conceive",
+    "expectedResult": "No: nothing greyed for pregnancy. Yes: pregnancy-unsafe options greyed with a reason, safe options selectable. Breastfeeding: breastfeeding-unsafe options greyed with a reason. Possibly / Trying to conceive: handled as the confirmed rule says (TBD — OQ-PB-23).",
+    "priority": "P1",
+    "automation": "Automatable",
+    "technique": "EP, DT",
+    "source": "design qwalk uti (pregnancy question options)"
+   }
+  },
+  {
+   "tab": "05 Medication Management",
+   "afterId": "TS-MED-037",
+   "row": {
+    "apiEndpoint": "",
+    "testLayer": "UI",
+    "scenarioId": "NEW-PB-07",
+    "subModule": "Allergy gray-out",
+    "userStory": "EPIC-MED-US-004 · AC-EPIC-MED-US-004.1, EPIC-MED-US-005 · AC-EPIC-MED-US-005.1",
+    "category": "Positive",
+    "scenario": "A penicillin allergy chosen from the quick options greys out the penicillin-class option while other options stay selectable",
+    "preconditions": "Signed in as patient; UTI intake at Drug allergies",
+    "testSteps": "1. Select the quick option \"Penicillin\"\n2. Continue to Treatment preference and choose \"I'd like to choose my medication\"\n3. Check the penicillin-class option and one non-penicillin option",
+    "testData": "Priya Raman (synthetic), DOB 1990-03-14, female, currently in Ohio, priya.raman@example.com, (614) 555-0187 — UTI; allergy: Penicillin; penicillin-class option per CIF configuration (e.g. Amoxicillin/clavulanate 500 mg/125 mg); control: Fosfomycin 3 g",
+    "expectedResult": "The penicillin-class option is greyed, still listed, cannot be selected and shows a short reason; non-penicillin options remain selectable.",
+    "priority": "P1",
+    "automation": "Automatable",
+    "technique": "EP, DT",
+    "source": "design qwalk uti allergy step"
+   }
+  },
+  {
+   "tab": "05 Medication Management",
+   "afterId": "NEW-PB-07",
+   "row": {
+    "apiEndpoint": "",
+    "testLayer": "UI",
+    "scenarioId": "NEW-PB-08",
+    "subModule": "Allergy gray-out",
+    "userStory": "EPIC-MED-US-004 · AC-EPIC-MED-US-004.1, EPIC-MED-US-005 · AC-EPIC-MED-US-005.1, EPIC-MED-US-002 · AC-EPIC-MED-US-002.3",
+    "category": "Positive",
+    "scenario": "An allergy ticked in the treatment-option list greys out every form of that drug (capsule and liquid)",
+    "preconditions": "Signed in as patient; UTI intake at Drug allergies",
+    "testSteps": "1. Tick \"Nitrofurantoin / Macrobid\" in the allergy list\n2. Continue to Treatment preference and choose \"I'd like to choose my medication\"\n3. Check the Macrobid capsule and the nitrofurantoin oral suspension\n4. Try to select each",
+    "testData": "Priya Raman (synthetic), DOB 1990-03-14, female, currently in Ohio, priya.raman@example.com, (614) 555-0187 — UTI; allergy: Nitrofurantoin / Macrobid; forms: Macrobid 100 mg capsule, Nitrofurantoin oral suspension 25 mg/5 mL",
+    "expectedResult": "Both nitrofurantoin forms are greyed, listed, not selectable and show a reason; the summary line counts both as unavailable.",
+    "priority": "P1",
+    "automation": "Automatable",
+    "technique": "DT",
+    "source": "design qwalk uti-first (Macrobid allergy; options still listed)"
+   }
+  }
+ ],
+ "oq": [
+  {
+   "id": "OQ-PB-01",
+   "route": "/portal/account#security",
+   "ac": "AC-EPIC-AUTH-US-005.3",
+   "question": "Design vs AC conflict: Sign-in & security says \"Two-factor authentication · Optional. We text a 6-digit code each time you sign in.\"; AC says 2FA is mandatory with no setting to turn it off. Which is right? (The design also implies SMS as the method — confirm.)"
+  },
+  {
+   "id": "OQ-PB-02",
+   "route": "/sign-in?returning=1",
+   "ac": "AC-EPIC-AUTH-US-005.3",
+   "question": "Not yet in design: returning sign-in goes straight to the portal (\"Welcome back, Sarah\") with no two-factor code step."
+  },
+  {
+   "id": "OQ-PB-03",
+   "route": "/sign-in",
+   "ac": "AC-EPIC-AUTH-US-005.1, AC-EPIC-AUTH-US-006.1",
+   "question": "Not yet in design: no \"Forgot password\" link, reset-request or set-new-password screens were found."
+  },
+  {
+   "id": "OQ-PB-04",
+   "route": "/sign-in?returning=1",
+   "ac": "AC-EPIC-AUTH-US-005.1",
+   "question": "The design prototype signs in on an empty email/password submit; the AC and TS-AUTH-006 expect refusal. Confirm the build validates."
+  },
+  {
+   "id": "OQ-PB-05",
+   "route": "/sign-in",
+   "ac": "AC-EPIC-WEB-US-004.2, AC-EPIC-WEB-US-004.3",
+   "question": "The design prototype accepts a wrong/empty activation code and a weak/short password (no \"That code isn't right…\" or password-rule message). Confirm the build validates."
+  },
+  {
+   "id": "OQ-PB-06",
+   "route": "/sign-in → /portal/visit",
+   "ac": "AC-EPIC-WEB-US-004.4",
+   "question": "Design vs AC conflict: after activation the design shows \"Picking up where you left off · Your answers were saved.\" and opens the ID step; the questionnaire appears to be answered before the account exists (sign-in side panel \"UTI visit · Question 3 of 6\"). The AC says the questionnaire opens in the portal after activation."
+  },
+  {
+   "id": "OQ-PB-07",
+   "route": "/portal/account (Edit personal information)",
+   "ac": "AC-EPIC-AUTH-US-007.2",
+   "question": "Design vs AC conflict: email is edited directly in the profile dialog with \"Save changes\"; there is no verification-code step for the new email."
+  },
+  {
+   "id": "OQ-PB-08",
+   "route": "/portal/account (Edit personal information)",
+   "ac": "AC-EPIC-AUTH-US-007.1",
+   "question": "The design lets the patient edit Sex assigned at birth (Female/Male), legal name and DOB in one dialog; AC-007.1.3 leaves sex editing open — confirm."
+  },
+  {
+   "id": "OQ-PB-09",
+   "route": "/portal/account (Edit personal information)",
+   "ac": "AC-EPIC-FUL-US-008.2",
+   "question": "Design vs AC: one \"Home address\" line plus City, State, ZIP; no separate optional Apartment field."
+  },
+  {
+   "id": "OQ-PB-10",
+   "route": "visit flow (idstep / qwalks)",
+   "ac": "AC-EPIC-FUL-US-008.1",
+   "question": "Not yet in design: no home-address step in the first-visit flow (ID → pharmacy → note → payment)."
+  },
+  {
+   "id": "OQ-PB-11",
+   "route": "visit pharmacy step",
+   "ac": "AC-EPIC-FUL-US-001.3",
+   "question": "Design vs AC: search offers device location or ZIP only; no pharmacy-name or street-address search. The result list/map and distance were not captured."
+  },
+  {
+   "id": "OQ-PB-12",
+   "route": "visit pharmacy step",
+   "ac": "AC-EPIC-FUL-US-001.4",
+   "question": "The design disables Continue until a pharmacy is chosen; the AC says Continue is blocked with \"Choose a pharmacy for your prescription.\" Disabled button or message?"
+  },
+  {
+   "id": "OQ-PB-13",
+   "route": "visit pharmacy step",
+   "ac": "AC-EPIC-FUL-US-003.1",
+   "question": "Not yet in design: the \"Save as my preferred pharmacy\" option is missing from the visit pharmacy step (Account › Pharmacy › Change exists)."
+  },
+  {
+   "id": "OQ-PB-14",
+   "route": "visit pharmacy step",
+   "ac": "AC-EPIC-FUL-US-001.3",
+   "question": "ZIP search validation (\"Enter a 5-digit ZIP code\") is design-only; confirm the rule and text."
+  },
+  {
+   "id": "OQ-PB-15",
+   "route": "visit flow (qwalks acne/htn/uti)",
+   "ac": "AC-EPIC-FUL-US-005.1, AC-EPIC-FUL-US-005.2, AC-EPIC-FUL-US-005.3",
+   "question": "Not yet in design: no consent step (\"Please confirm before submitting\", the five statements, legal consent links, optional SMS consent) in the visit flow questionnaire → pharmacy → note → payment → submitted."
+  },
+  {
+   "id": "OQ-PB-16",
+   "route": "visit flow (payment step)",
+   "ac": "AC-EPIC-FUL-US-006.1, AC-EPIC-FUL-US-006.2",
+   "question": "Not yet in design: no review screen before submit; the payment step (\"Pay for your visit · Paying sends your visit to your physician\") submits the visit."
+  },
+  {
+   "id": "OQ-PB-17",
+   "route": "/portal/account#consents",
+   "ac": "AC-EPIC-FUL-US-005.4",
+   "question": "The design shows consent records with month/year only (\"Signed September 2025\"), with no document version or time; records: Telemedicine consent, HIPAA Privacy Notice, Asynchronous care disclosure, SMS opt-in."
+  },
+  {
+   "id": "OQ-PB-18",
+   "route": "visit flow (note step)",
+   "ac": "AC-EPIC-FUL-US-006.1",
+   "question": "The design shows \"Work note +$15.00\" (School note shows no price); no AC states the add-on price. Confirm the price(s) and the total shown."
+  },
+  {
+   "id": "OQ-PB-19",
+   "route": "visit flow (Drug allergies / Current medications)",
+   "ac": "AC-EPIC-MED-US-004.3",
+   "question": "Not yet in design: the returning-patient line \"(For returning patients: Please review and update…)\" is not shown; current medications are pre-filled."
+  },
+  {
+   "id": "OQ-PB-20",
+   "route": "visit flow (Treatment preference)",
+   "ac": "AC-EPIC-MED-US-002.4",
+   "question": "The acknowledgement \"I understand my physician may change the medication…\" was not visible in the captured treatment step; Submit questionnaire stayed disabled after a medication was chosen. Confirm the acknowledgement control and wording."
+  },
+  {
+   "id": "OQ-PB-21",
+   "route": "visit flow (Treatment preference)",
+   "ac": "AC-EPIC-MED-US-003.1, AC-EPIC-MED-US-003.2",
+   "question": "Captured option labels show strength only (e.g. \"Cephalexin 500 mg\"); form/directions and the details (side effects, when to seek care) were not visible."
+  },
+  {
+   "id": "OQ-PB-22",
+   "route": "visit flow (Treatment preference)",
+   "ac": "AC-EPIC-MED-US-005.1",
+   "question": "After a Macrobid allergy was declared, both Macrobid forms were still listed; the greyed state, the \"Not available: …\" reason and the \"N options are unavailable\" summary were not seen. Confirm the gray-out is designed."
+  },
+  {
+   "id": "OQ-PB-23",
+   "route": "visit flow (pregnancy question)",
+   "ac": "AC-EPIC-MED-US-005.2",
+   "question": "Pregnancy answers include \"Possibly\" and \"Trying to conceive\"; which gray-out applies to each?"
+  },
+  {
+   "id": "OQ-PB-24",
+   "route": "visit flow (Drug allergies)",
+   "ac": "AC-EPIC-MED-US-004.1",
+   "question": "The walk typed an allergy and also ticked \"No known drug allergies\" and could continue; confirm how the contradiction is handled (TS-MED-027)."
+  },
+  {
+   "id": "OQ-PB-25",
+   "route": "visit flow (Verify your identity)",
+   "ac": "AC-EPIC-IDV-US-001.2",
+   "question": "The design offers \"Using a passport? It has no back, skip this photo\" for ID back; the AC requires ID back (the ID-back requirement itself is open). Confirm the passport rule."
+  },
+  {
+   "id": "OQ-PB-26",
+   "route": "visit flow (Verify your identity)",
+   "ac": "AC-EPIC-IDV-US-001.2",
+   "question": "The design shows Selfie \"After your ID · Locked\" until the ID photos are added; confirm this ordering rule."
+  }
+ ],
+ "designOnly": [
+  {
+   "route": "/portal/account",
+   "element": "Header \"Account holder · ID verified · Patient since September 2025 · 8 visits\"",
+   "note": "Patient-visible ID status has no AC (relates to EPIC-PORTAL-US-001, OQ-s5-05)"
+  },
+  {
+   "route": "/portal/account",
+   "element": "\"Your information is private · Protected under HIPAA · See consents\"",
+   "note": "Informational link to Consents"
+  },
+  {
+   "route": "/portal/account (Edit personal information)",
+   "element": "\"Use your legal name, as it appears on your ID.\" hint; Save changes disabled until a value changes",
+   "note": "UI behaviour only"
+  },
+  {
+   "route": "/portal/account#pharmacy",
+   "element": "Change dialog \"Choose your preferred pharmacy · Search retail pharmacies near <home city>\"; Save pharmacy disabled until a pharmacy is picked",
+   "note": "UI behaviour only"
+  },
+  {
+   "route": "/portal/account#security",
+   "element": "\"Signed out after 2 hours of inactivity.\" text",
+   "note": "Consistent with AC-EPIC-AUTH-US-010.1; display not required by any AC"
+  },
+  {
+   "route": "/sign-in",
+   "element": "Marketing side panel (Intake / Physician review / Pharmacy / Pricing slides, Pause slides)",
+   "note": "No story"
+  },
+  {
+   "route": "visit pharmacy step",
+   "element": "\"Your prescription will be sent electronically and ready within a few hours of physician approval.\"",
+   "note": "Copy only; no AC"
+  },
+  {
+   "route": "visit flow (Verify your identity)",
+   "element": "\"Your ID stays on your record for pharmacy verification. No driver's license? Other reliable forms of ID are accepted.\"",
+   "note": "Matches the intent of AC-IDV-001.4.1; ID types are open in AC-IDV-001.2.5"
+  }
+ ],
+ "screensChecked": [
+  "/sign-in",
+  "/sign-in?new-visit=1",
+  "/sign-in?returning=1",
+  "/portal?demo=first-visit",
+  "/portal/visit?demo=patient",
+  "/portal/visit?step=identity (idstep.log)",
+  "/portal/account (Profile, Pharmacy, Cards, Notifications, Sign-in & security, Consents, Edit, Pharmacy › Change, Consents › View)",
+  "visit flow: Drug allergies, Medication history / Current medications, Treatment preference, pregnancy question (qwalk uti-safe, uti-first, uti-last, acne-safe, htn-safe)",
+  "visit flow: pharmacy step, note step, payment step, Visit submitted (qwalk acne-safe, htn-safe)",
+  "portal account menu → Log out"
+ ]
+}

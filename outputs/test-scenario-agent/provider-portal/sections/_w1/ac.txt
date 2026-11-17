@@ -1,0 +1,392 @@
+
+=== EPIC-QUEUE-US-001 [Retained/sheet] Key metrics
+US: As a Provider, I should be able to see key queue metrics at the top of the Visit queue, so that I can see my workload at a glance.
+AC-EPIC-QUEUE-US-001.1 — Queue KPI Tiles
+1. The Visit queue shows KPI tiles above the queue tabs: Pending, Flagged, Approved today, Rejected today, Revenue today.
+2. Each tile shows the current count (or amount for Revenue today) for the signed-in user's practice.
+3. [Needs Clarification — the 2026-10-29 call decided to remove the queue KPIs (A11, carried as 2026-11-02 A22, open); the 2026-11-03 design still shows them. Confirm whether the tiles stay or this story becomes Covered by EPIC-RPT-US-002]
+
+AC-EPIC-QUEUE-US-001.2 — Tile Values
+1. Pending shows the number of visits in the Pending review tab.
+2. Approved today, Rejected today and Revenue today cover the current day only.
+3. [Needs Clarification — which flags count as Flagged (red only, or red and yellow); whether "Rejected" includes referrals and declines; which time zone defines "today"; whether Revenue today is net of refunds]
+4. [Needs Clarification — Role Visibility: Physicians cannot see analytics or the ledger (MOM 2026-11-02 §13). Confirm whether a Physician sees the Revenue today tile; detailed permissions pending Erica's write-up (A9)]
+
+=== EPIC-RPT-US-002 [New/sheet] See my headline numbers and trend
+US: As a Provider, I should be able to see how many visits came in, how much money was taken and how many I approved, for today, the last week, month or three months, with each figure and the trend chart compared against the same period before, so that I can tell at a glance whether things are improving.
+AC-EPIC-RPT-US-002.1 — Access
+1. The Dashboard is a tab in the provider portal navigation, alongside Visit queue, Messages, Patients and Configuration.
+2. A Super Admin can open the Dashboard.
+3. A user with the Physician role cannot see the Dashboard or its figures.
+4. [Needs Clarification — whether Staff can see the Dashboard; detailed permissions pending Erica's write-up (A9). The story actor "Provider" conflicts with the Physician restriction]
+
+AC-EPIC-RPT-US-002.2 — Period Selector
+1. The user can choose the period: Today, 7 days, 30 days, 90 days.
+2. Choosing a period refreshes every figure, chart and breakdown on the Dashboard for that period.
+3. Today shows the trend by hour; longer periods show it by day.
+4. [Needs Clarification — 30 days and "Current" are in the design but not in the call (today, 7, 90 days); what "Current" means; which time zone defines a day]
+
+AC-EPIC-RPT-US-002.3 — Headline KPIs
+1. The Dashboard shows three headline KPIs for the chosen period: Visits submitted, Revenue, Approval rate.
+2. Visits submitted counts visits submitted in the period.
+3. Revenue is the total charged in the period.
+4. Approval rate is shown as a percentage.
+5. [Needs Clarification — approval rate denominator (all submitted, or decided visits only); whether Revenue is net of refunds; whether visits referred at intake count as submitted]
+
+AC-EPIC-RPT-US-002.4 — Previous-Period Comparison
+1. Each headline KPI shows its change against the previous period of the same length: percentage change for counts and amounts, percentage points for the approval rate.
+2. The trend chart shows the selected KPI for this period and the previous period together, labelled "This period" and "Previous period".
+3. Selecting a headline KPI switches the trend chart to that KPI.
+4. The Report layout lists each metric with This period, Previous period, Change and Trend.
+5. [Needs Clarification — the design offers five layouts (KPI grid, Operations, Revenue, Bento, Report); confirm whether all ship or one is chosen]
+
+=== EPIC-RPT-US-003 [New/sheet] See the breakdowns below my headline numbers
+US: As a Provider, I should be able to see how my visits ended, where the money came from, which conditions and which states bring me the most work, and how much of the messaging the system handled on its own, so that I can understand what sits behind the headline numbers without running a report.
+AC-EPIC-RPT-US-003.1 — Outcomes
+1. For the chosen period, the Dashboard shows each visit outcome with its count and percentage: Approved, Referred at intake, Referred by physician, Declined, Cancelled.
+2. The outcome percentages are of visits in the period.
+3. [Needs Clarification — the design adds "Clarification requested" and "Closed – No Patient Response"; confirm they are outcomes on the Dashboard]
+
+AC-EPIC-RPT-US-003.2 — Revenue by Visit Type
+1. Revenue for the period is broken down by visit type: Acute, Chronic medication refill, Work or school note, each with its amount and share.
+2. Refunds for the period are shown.
+3. [Needs Clarification — whether refunds are deducted from revenue by visit type]
+
+AC-EPIC-RPT-US-003.3 — Top Conditions
+1. The Dashboard lists the top conditions for the period, ranked by volume.
+2. A switch changes the ranking between visit count and revenue.
+3. Each condition shows its visits and approval rate.
+4. [Needs Clarification — how many conditions are listed]
+
+AC-EPIC-RPT-US-003.4 — Visits by State
+1. The Dashboard lists visits by patient state for the period, highest first.
+2. A switch shows Launch states or Other states.
+3. [Needs Clarification — Launch states list pending from the client (A7); whether the state is the eligibility state given at visit start]
+
+AC-EPIC-RPT-US-003.5 — Message Stats
+1. The Dashboard shows message stats for the period: Patient messages, Auto-sent replies, Sent for physician review, Needing a reply.
+2. The share of patient messages answered by an auto-sent reply is shown as a percentage.
+3. Selecting Open messages opens the Messages screen.
+
+=== EPIC-QUEUE-US-002 [Modified/sheet] All pending cases
+US: As a Provider, I should be able to see all pending cases ordered oldest first by submission time, with the visit type (acute, refill or note) shown on each case, so that I review cases in order and know which flow each one followed.
+AC-EPIC-QUEUE-US-002.1 — Pending Review List
+1. The Pending review tab lists every submitted visit that is waiting for a provider decision.
+2. The list is ordered by submission time, oldest first.
+3. A hard-stopped encounter never appears in the queue.
+4. A visit referred at submit because of a red flag does not appear in Pending review; it appears in Referral issued (EPIC-DEC-US-004).
+5. [Needs Clarification — EMR Dev Spec §3.1 surfaces urgent flags to the top of the oldest-first order; the Requirements Summary sorts by submission time only. Confirm whether flagged visits are pinned to the top by default or only when the user sorts by Flags]
+
+AC-EPIC-QUEUE-US-002.2 — Visit Type on Each Case
+1. Each row shows the visit type: Acute, Refill or Work note.
+2. A standalone work-note visit shows the type Work note.
+3. [Needs Clarification — whether an acute or refill visit with a work/school note added in the intake (MOM 2026-11-02 §6) shows any note indicator, or only its own visit type]
+
+AC-EPIC-QUEUE-US-002.3 — Row Content, Sorting and Paging
+1. Each row shows the patient name, age and sex, First visit or Returning, the patient-reported condition with a summary line (symptoms, allergies, pharmacy), state, submitted time and flag.
+2. The user can sort by Patient, Patient-reported condition, Visit Type, State, Submitted and Flags.
+3. The user can choose 10, 25, 50 or 100 rows per page and move between pages.
+4. A search box filters the queue by patient, condition or visit ID.
+5. [Needs Clarification — EMR Dev Spec §3.1 lists filters by status, condition category and urgency; the design has sort and search only. Confirm whether filters are required]
+
+=== EPIC-QUEUE-US-003 [Modified/sheet] Search patients
+US: As a Provider or Staff, I should be able to view a list of all patients, search for any patient by name, date of birth, email or phone, and open a patient's case, so that I can open records outside the active queue.
+AC-EPIC-QUEUE-US-003.1 — Patients List
+1. The Patients tab in the provider portal navigation lists every patient.
+2. Each row shows the patient (name, age and sex, email and phone), date of birth, state, latest visit (condition, date and number of earlier visits) and status.
+3. The user can sort by Patient, Date of birth, State, Latest visit and Status.
+4. The user can choose 10, 25, 50 or 100 rows per page and move between pages.
+
+AC-EPIC-QUEUE-US-003.2 — Search
+1. The user can search patients by name, date of birth, email or phone from the Patients page.
+2. A "Search patients" control in the header (shortcut ⌘K) is available on every provider page and searches by the same fields.
+3. Search returns patients whether or not they have a visit in the active queue.
+4. [Needs Clarification — partial-match rules and the date-of-birth format accepted in search]
+
+AC-EPIC-QUEUE-US-003.3 — Open a Patient's Case
+1. Selecting a patient opens that patient's latest case.
+2. [Needs Clarification — the design has no separate patient page; confirm how the user opens an earlier visit (for example from the Visit History tab)]
+
+AC-EPIC-QUEUE-US-003.4 — Role Access
+1. Super Admin and Physician users can view the Patients list, search and open cases.
+2. Staff users can view the Patients list and search to find patient information.
+3. [Needs Clarification — Staff "probably shouldn't have access to… questioners" (MOM 2026-11-02 §13); confirm what a Staff user sees when opening a case. Detailed permissions pending Erica's write-up (A9)]
+
+=== EPIC-QUEUE-US-004 [Removed/removed] Wait time and SLA
+
+=== EPIC-QUEUE-US-005 [Modified/sheet] Urgency indicators
+US: As a Provider, I should be able to see red- and yellow-flagged cases highlighted in the queue, with every flag shown and the highest severity driving the highlight, so that I address clinically concerning visits first.
+AC-EPIC-QUEUE-US-005.1 — Flag Highlighting
+1. A red-flagged case is shown with red highlighting.
+2. A yellow-flagged case is shown with yellow highlighting.
+3. A case with no flag (green) has no highlighting.
+4. Each queue row shows a flag marker: Green flag, Yellow flag or Red flag.
+
+AC-EPIC-QUEUE-US-005.2 — Multiple Flags
+1. When a case carries several flags, all of them are shown; no flag is collapsed or hidden behind another.
+2. The highest severity flag drives the case highlighting (red over yellow over green).
+3. [Needs Clarification — the design shows one flag marker per queue row; confirm how several flags are shown in the row (each flag, or a count)]
+
+AC-EPIC-QUEUE-US-005.3 — Sort by Flag
+1. The user can sort the queue by flag so that red- and yellow-flagged cases are grouped together.
+
+AC-EPIC-QUEUE-US-005.4 — Where Red-Flagged Cases Appear
+1. A visit with a red flag is declined at submit and is shown under Referral issued with its red flag marker, not in Pending review.
+2. [Needs Clarification — whether a red-flagged case can appear in Pending review at all (only if a red-flag visit is reopened under the pending override, EPIC-DEC-US-021, MOM 2026-11-02 A13)]
+
+=== EPIC-QUEUE-US-006 [Modified/sheet] Disposition segregation
+US: As a Provider, I should be able to view the queue in tabs for pending review, awaiting clarification, referred, declined and completed visits and refund requests, so that I can work each type of case efficiently.
+AC-EPIC-QUEUE-US-006.1 — Queue Tabs
+1. The Visit queue has the tabs Pending review, Awaiting clarification, Referral issued, Declined, Completed and Refunds.
+2. Each tab lists only the visits (or refund requests) in that disposition.
+3. When a visit's disposition changes, it leaves its old tab and appears in the new one.
+
+AC-EPIC-QUEUE-US-006.2 — Awaiting Clarification
+1. A visit is listed here after the provider sends a clarification request.
+2. Each row shows the time left before the request expires and the question sent.
+3. A request expires 72 hours after it was sent; an unanswered visit closes as "Closed – No Patient Response", with no prescription and no charge.
+4. [Needs Clarification — which tab lists visits closed as "Closed – No Patient Response"]
+
+AC-EPIC-QUEUE-US-006.3 — Referral Issued and Declined
+1. Referral issued lists referred visits with the decision time and the level of care referred to; visits referred at intake are marked "Screened at intake".
+2. Declined lists declined visits with the decision time and the reason.
+3. Visits in Referral issued and Declined were not charged.
+
+AC-EPIC-QUEUE-US-006.4 — Completed
+1. Completed lists decided visits with the decision time, outcome and prescription status (for example "$39.99 charged", "Received by pharmacy").
+2. A visit whose payment failed shows "Payment failed · Waiting for approval".
+
+AC-EPIC-QUEUE-US-006.5 — Refunds
+1. The Refunds tab lists refund requests with request ID, patient, visit, amount charged, reason, time and status.
+2. Approving or declining a refund is covered by EPIC-PAY-US-002.
+3. [Needs Clarification — refund roles: Questions Sheet R6 says refunds are approved and initiated only by an authorised administrator, while this Refunds tab sits in the Physician's visit queue (MOM 2026-11-02 §3; user decision 2026-11-03). Confirm which roles see the Refunds tab and can approve refunds]
+4. [Needs Clarification — the call agreed requested, refunded and declined views (MOM 2026-11-02 §3); the design shows Requested, Refunded and All. Confirm the filters]
+5. [Needs Clarification — which tab lists escalated or flagged visits; Escalate / Flag "does not automatically resolve the visit" (EMR Dev Spec §3.3)]
+
+=== EPIC-QUEUE-US-007 [Retained/sheet] Visit status tracking
+US: As a Provider, I should be able to see the current status of each visit, so that I can pick up the cases that need my action next.
+AC-EPIC-QUEUE-US-007.1 — Current Status Shown
+1. Each visit shows its current status in the queue, on its case and in the Patients list.
+2. The status changes as soon as an action changes it (for example, sending a clarification shows "Clarification requested").
+3. [Needs Clarification — the status sets differ: Requirements Summary "pending → in review → complete or referred"; EMR Dev Spec "submitted | under_review | approved | rejected | referred | clarification_requested | escalated | expired"; Questions Sheet "Closed – No Patient Response"; design tab names. Confirm the final status list and labels]
+
+AC-EPIC-QUEUE-US-007.2 — Action Badges
+1. A visit whose patient answered a clarification shows a "Clarification received" badge; opening the badge shows the questions and answers with the reply time.
+2. A visit whose patient updated their card after a failed payment shows a "Card details updated" badge with the card and amount.
+3. A visit where the patient reported an emergency shows an "Emergency reported" badge with the time.
+4. [Needs Clarification — Concurrent Review: with more than one Physician now in Phase 1 (MOM 2026-11-02 §13), whether a case opened by one user shows as "in review" to others, and whether two users can decide the same case]
+
+=== EPIC-QUEUE-US-008 [New/sheet] Confirm the outcome and move to the next case
+US: As a Provider, I should see a confirmation of what the system did after each decision (prescription sent, charge taken, messages sent) and move straight to the next case, with the queue updating without a page reload, so that I work cases without losing my place.
+AC-EPIC-QUEUE-US-008.1 — Approval Confirmation
+1. After "Approve & transmit prescription", the system shows each step as it happens: card charged (with amount), prescription queued, sent to the named pharmacy, received by pharmacy, chart note signed and locked, after-visit summary generated, patient notified by text (no health details).
+2. The card is charged before the prescription is sent.
+3. If the payment fails, the confirmation shows that the prescription was not sent; the patient is alerted to update their payment method.
+4. [Needs Clarification — the exact failure messages; and transmission failure handling: EMR Dev Spec says the patient is not charged and the system retries once, but the charge now happens first (MOM 2026-11-02 §4) and Questions Sheet R5 refunds unresolved transmission failures]
+
+AC-EPIC-QUEUE-US-008.2 — Other Decision Confirmations
+1. After a rejection the system shows "Visit rejected. Patient notified without health details." and "No charge was made."
+2. After a referral the system shows "Patient referred for in-person care." and "No charge was made."
+3. After a clarification request the system shows "Question sent to the patient." and that the visit "Expires in about 72 hours. No charge if it expires."
+
+AC-EPIC-QUEUE-US-008.3 — Next Case
+1. After a decision the user can choose Back to queue or Next case.
+2. Next case opens the next visit without returning to the queue.
+3. [Needs Clarification — which visit is "next" (the next oldest in Pending review, or the next row in the user's current sort)]
+
+AC-EPIC-QUEUE-US-008.4 — Live Queue
+1. The queue updates without a page reload when visits are added or decided.
+2. A decided visit leaves Pending review and appears in its new tab.
+3. [Needs Clarification — refresh method and interval; EMR Dev Spec: "websocket or polling at 30-second intervals"]
+
+=== EPIC-CASE-US-001 [Retained/sheet] Case header
+US: As a Provider, I should be able to see the patient's demographics, identity verification state, current state and visit details in one case header, so that I know who and where the patient is before I decide.
+AC-EPIC-CASE-US-001.1 — Demographics
+1. The case header shows the case ID, patient name and initials, First visit or Returning, date of birth, age, sex and city with state.
+2. The header is shown on every tab of the case.
+
+AC-EPIC-CASE-US-001.2 — Identity Verification State
+1. The header shows "ID verified" when the patient's identity has been verified, otherwise "ID pending verification".
+2. Identity verification covers both the government ID and the selfie.
+
+AC-EPIC-CASE-US-001.3 — Current State
+1. The header shows the state the patient declared for this visit with its eligibility (for example "CT — Eligible").
+2. The state is the patient's current physical location at the time of the visit, not the home address.
+
+AC-EPIC-CASE-US-001.4 — Visit Details and Alerts
+1. The header shows the visit ID.
+2. The header shows a chip for each known drug allergy.
+3. When the patient reported an emergency, the header shows "Emergency reported" with the time.
+4. [Needs Clarification — the 2026-10-29 visit detail listed time in queue and pharmacy; the 2026-11-03 header has neither (pharmacy is in the side panel) and the wait-time story EPIC-QUEUE-US-004 is Removed. Confirm whether time in queue is shown]
+
+=== EPIC-CASE-US-002 [Modified/sheet] Facesheet
+US: As a Provider or Staff, I should be able to see a patient's facesheet with their overview, visits, prescriptions, messages and payments, so that I have the patient's context in one place.
+AC-EPIC-CASE-US-002.1 — Overview
+1. The facesheet shows the patient's overview: name, date of birth, age, sex, address, phone, email and preferred pharmacy.
+2. [Needs Clarification — the design has no separate facesheet page; a Patients row opens the latest case and the Visit History tab plays this role. Confirm the facesheet location]
+
+AC-EPIC-CASE-US-002.2 — Visits, Prescriptions and Messages
+1. The facesheet lists the patient's visits (EPIC-CASE-US-005).
+2. It lists the medications prescribed via Ecura.
+3. It lists the patient's message history with date, type, subject and resolution.
+4. [Needs Clarification — Payments: the design has no payments view on the case, and a Physician cannot see the ledger (MOM 2026-11-02 §13). Confirm whether per-patient payments are shown and to which roles]
+
+AC-EPIC-CASE-US-002.4 — Staff Access
+1. A Staff user can see the patient information needed to act for the patient, for example to contact the pharmacy.
+2. [Needs Clarification — Erica said Staff "probably shouldn't have access to… questioners" (MOM 2026-11-02 §13, A9; transcript 2026-11-02 L303); confirm that a Staff user does not see the patient's questionnaire answers, and the exact facesheet fields Staff can see; detailed permissions pending Erica's write-up (A9)]
+
+=== EPIC-CASE-US-003 [Retained/sheet] Intake answers
+US: As a Provider, I should be able to read all of the patient's intake answers in one formatted view, so that I can review the questionnaire quickly.
+AC-EPIC-CASE-US-003.1 — All Answers in One View
+1. The Intake Form tab shows every question the patient answered for the visit with the patient's answer.
+2. The answers are shown exactly as submitted; they are never altered after submission.
+
+AC-EPIC-CASE-US-003.2 — Formatted Groups
+1. Answers are grouped under Chief complaint & symptoms, Medical history & safety, Medication & pharmacy, and Identity & consents.
+2. Each answer shows its status chip: Cleared, Eligible, Red flag or Yellow flag.
+
+AC-EPIC-CASE-US-003.3 — Clarification Replies
+1. When the patient has answered a clarification request, "View clarification" shows each question and answer with the reply time.
+2. [Needs Clarification — Role Access: Staff "probably shouldn't have access to… questioners" (MOM 2026-11-02 §13); confirm the Intake Form tab is hidden from Staff. Detailed permissions pending A9]
+
+=== EPIC-CASE-US-004 [Retained/sheet] View patient's medication history
+US: As a Provider, I should be able to see the patient's medication history and allergies, so that I prescribe safely.
+AC-EPIC-CASE-US-004.1 — Allergies
+1. The case shows the drug allergies the patient reported, under Medical history & safety, and as allergy chips in the header.
+2. When none are reported, the case shows "No known drug allergies".
+
+AC-EPIC-CASE-US-004.2 — Medications
+1. The case shows the current medications the patient reported, or "No current medications".
+2. For a refill visit, the current medication is shown with its dose and frequency.
+3. The Visit History tab shows the patient's allergy and medication record and the medications prescribed via Ecura.
+4. [Needs Clarification — History Scope: whether the record carries allergies and medications forward from earlier visits or shows only this visit's answers; the EMR Dev Spec stores them as free text on the patient]
+
+=== EPIC-CASE-US-005 [Retained/sheet] Visit history
+US: As a Provider, I should be able to see the patient's previous Ecura visits, so that I keep continuity of care.
+AC-EPIC-CASE-US-005.1 — Visit List
+1. The Visit History tab lists every Ecura visit of the patient with the total count.
+2. Each visit shows its date, condition, prescription issued, outcome and notes (including follow-up messages).
+3. The current visit is marked "Current visit".
+
+AC-EPIC-CASE-US-005.2 — Outcomes
+1. Referred and declined visits are listed as well as treated ones.
+2. [Needs Clarification — the final outcome labels; the Requirements Summary uses plain-language outcomes (treated / clarification requested / referred) for the patient's history, the design shows "Referred" and "In queue"]
+3. [Needs Clarification — Open a Previous Visit: whether the user can open a previous visit's full case from the list; the design has no link]
+
+=== EPIC-CASE-US-006 [Modified/sheet] Prominent alerts
+US: As a Provider, I should be able to see red- and yellow-flagged answers highlighted in the case, each with the clinician note that explains the flag, so that I know what to weigh without searching for it.
+AC-EPIC-CASE-US-006.1 — Red-Flag Answers
+1. Each red-flag answer is highlighted in red in the Intake Form.
+2. Each red-flag answer shows the rule that triggered it and its urgency (Urgent Care or Emergency).
+3. A pre-written clinical note explains why the patient was rejected.
+
+AC-EPIC-CASE-US-006.2 — Yellow-Flag Answers
+1. Each yellow-flag answer is highlighted in yellow in the Intake Form.
+2. Each yellow-flag answer shows the clinician note that names what triggered it.
+
+AC-EPIC-CASE-US-006.3 — All Flags Visible
+1. Every flag on the visit is shown; none is hidden.
+2. The Intake Form tab label shows the number of flags on the visit.
+3. Flags and clinician notes are shown only in the provider portal, never to the patient.
+4. [Needs Clarification — Note Source: the 2026-11-03 design shows the rule title and urgency but no clinician note; most CIF rules have no flag class or clinician note yet (CIF update A6 open). Confirm the note text source for each flag]
+
+=== EPIC-CASE-US-007 [Modified/sheet] View uploaded photos and files
+US: As a Provider, I should be able to view and zoom every photo and document the patient uploaded for a visit, so that I can assess visible conditions and all clinical media sits with the chart.
+AC-EPIC-CASE-US-007.1 — Photos Tab
+1. The Photos tab shows every clinical photo the patient uploaded for the visit, each with its label (for example Affected area, Close-up; Front, Left profile, Right profile).
+2. The Photos tab also shows the identity document and selfie.
+3. The Photos tab label shows the number of clinical photos.
+
+AC-EPIC-CASE-US-007.2 — Zoom
+1. The user can open each photo in a zoomed view.
+
+AC-EPIC-CASE-US-007.3 — Media Kept with the Visit
+1. Uploaded photos stay on the visit record and are viewable whenever the case is opened.
+2. [Needs Clarification — where refill proof-of-use label photos (EPIC-INTAKE-US-007) are shown; not observed in the design]
+3. [Needs Clarification — no source names a non-image document upload; confirm whether "documents" (for example PDF) are accepted and how they open]
+
+=== EPIC-CASE-US-008 [Removed/removed] Attachments on facesheet
+
+=== EPIC-CASE-US-009 [Removed/removed] Licensure eligibility
+
+=== EPIC-CASE-US-010 [New/sheet] Physician Brief summary
+US: As a Provider, I should be able to see a Physician Brief at the top of case review showing the patient-reported condition, the treatment selected by patient, what the rules cannot assess, and a link to each source answer, so that I can make a safe decision quickly.
+AC-EPIC-CASE-US-010.1 — Placement
+1. The Physician Brief is a summary panel at the top of case review, above the full intake.
+2. [Needs Clarification — open decisions: (1) shown on all cases or only on zero-flag cases; (2) pinned above all tabs or inside the Intake tab. Ecura asked for Thinkitive's recommendation. The 2026-11-03 design has no brief]
+
+AC-EPIC-CASE-US-010.2 — Labels
+1. The patient's condition is labelled "Patient-reported condition", never "Diagnosis".
+2. The medication is labelled "Treatment selected by patient", never "Recommendation".
+
+AC-EPIC-CASE-US-010.3 — Rules Cannot Assess
+1. The brief includes a "Rules cannot assess" row listing what the automated screening cannot assess (for example recurrence patterns, clinical gestalt, anything the structured intake cannot capture).
+2. A constraint already screened (for example an allergy checked against the selected medication) reads as resolved, not as an open warning; only a genuinely unresolved element (for example an unknown reaction type) stays flagged.
+3. [Needs Clarification — who writes the "Rules cannot assess" content for each condition, and where it is configured]
+
+AC-EPIC-CASE-US-010.4 — Source Links
+1. Every line in the brief links to its source answer in the full intake.
+2. Selecting a line scrolls to that answer and flashes it.
+
+=== EPIC-INTAKE-US-012 [Removed/removed] Silent flag capture
+
+=== EPIC-CASE-US-011 [New/sheet] See the patient's consent record
+US: As a Provider, I should be able to see which consents the patient has given and when, including whether they agreed to text messages, so that I can confirm the visit is properly consented before I prescribe.
+AC-EPIC-CASE-US-011.1 — Consent List
+1. The Identity & consents group of the Intake Form lists each consent with its status and the date and time it was given (for example HIPAA consent "Agreed <date> · <time>").
+2. The group also shows the legal name, date of birth with "18+ confirmed", the state at time of visit with "Async permitted", and the government ID status.
+
+AC-EPIC-CASE-US-011.2 — Text Message Consent
+1. The SMS notification consent shows whether the patient agreed to texts; a patient who did not agree is shown as "Not consented".
+2. No SMS is sent to a patient whose SMS consent is not given.
+3. [Needs Clarification — Consent Before Prescribing: the final consent list is pending the client's legal forms (MOM 2026-10-29 A6, carried as 2026-11-02 A20); the design shows HIPAA, Telemedicine and SMS notification consent]
+4. [Needs Clarification — Consent Before Prescribing: whether approval is blocked when a required consent is missing; no source states it]
+
+=== EPIC-DEC-US-001 [Removed/removed] Response library selection
+
+=== EPIC-DEC-US-002 [Removed/removed] Edit before release
+
+=== EPIC-DEC-US-003 [Removed/removed] Release to patient
+
+=== EPIC-DEC-US-004 [Modified/sheet] Triage-referred visits
+US: As a Provider, I should be able to see visits referred at triage in my Referred list with all their answers, so that I keep clinical oversight without delaying the patient's referral.
+AC-EPIC-DEC-US-004.1 — Listed in Referral Issued
+1. Every visit referred at submit because of a red flag appears in the Referral issued tab.
+2. Each such visit is marked "Screened at intake" and shows the decision time and the recommended level of care.
+3. A triage-referred visit does not appear in Pending review.
+
+AC-EPIC-DEC-US-004.2 — No Delay to the Patient
+1. The patient's In-Person Care Recommendation is shown immediately after submission, without waiting for provider review.
+2. No provider action is needed to complete a triage referral.
+3. No ID, pharmacy or payment is requested, no prescription is issued and the patient is not charged.
+
+AC-EPIC-DEC-US-004.3 — All Answers Kept and Visible
+1. Opening the visit shows the full intake with every red-flag answer highlighted in red, each with its urgency.
+2. The case shows the decision "Referred for in-person care", "Screened at intake", the care level, payment "No charge" and the chart "Signed and locked · addenda only".
+3. The original answers, triggered red flags and disposition are kept on the visit and never shown to the patient.
+
+AC-EPIC-DEC-US-004.4 — Patient Reopen Request
+1. When the patient asks to reopen the visit, the case shows the patient's reopen text.
+2. [Needs Clarification — a provider override after a "genuine mistake" message is a "very limited option" still to be decided (MOM 2026-11-02 O2, A13); the design offers Reopen visit and Decline. Covered by EPIC-DEC-US-021 once decided]
+3. [Needs Clarification — Recurrence-Limit Visits: the design lists a recurrence-limit visit under Declined with a red flag; the Requirements Summary says a recurrence limit redirects to in-person care with a referral. Confirm which tab]
+
+=== EPIC-DEC-US-005 [Removed/removed] Auto-generated referral document
+
+=== EPIC-DEC-US-006 [Removed/removed] Edit referral before release
+
+=== EPIC-DEC-US-007 [Removed/removed] Referral delivery
+
+=== EPIC-DEC-US-008 [Retained/sheet] Referral history
+US: As a Provider, I should be able to see every referral issued to a patient, so that I have a record of care routed outside Ecura.
+AC-EPIC-DEC-US-008.1 — All Referrals
+1. The Referral issued tab lists every referral: those screened at intake and those decided by a provider.
+2. Each row shows the patient, visit ID, First visit or Returning, state, decision time, level of care referred to and flag.
+
+AC-EPIC-DEC-US-008.2 — Referrals for One Patient
+1. The patient's Visit History tab lists each referred visit with the outcome "Referred".
+2. [Needs Clarification — whether a per-patient list or filter of referrals is needed beyond the Visit History tab]
+
+AC-EPIC-DEC-US-008.3 — Referral Detail
+1. Each referral shows the recommended level of care and that no charge was made.
+2. [Needs Clarification — whether the provider can open the patient-facing In-Person Care Recommendation (PDF) from the case]
+3. [Needs Clarification — the final list of care levels: Questions Sheet (Urgent Care, Emergency, plus OB/GYN in its examples) vs design (Urgent Care, Emergency, Emergency — call 911, OB/GYN; Primary care and Specialist in queue data) vs MOM 2026-10-29 (primary care plus at least two urgent cares)]

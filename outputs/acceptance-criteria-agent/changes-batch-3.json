@@ -1,0 +1,194 @@
+{
+  "changes": [
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-NOTIF-US-002"
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-NOTIF-US-002.1 — Visit status texts\n1. The patient receives a text when the visit is approved and the prescription sent, not approved, referred, or when the Physician asks a follow-up question.\n2. A text is also sent when the prescription is changed and when the card is charged.\n3. A text is sent only if the patient has given SMS consent (see EPIC-NOTIF-US-006).\n4. [Needs Clarification — which other events send a text (visit expiring soon, payment failed, new message reply, refund outcome)?]\n\nAC-EPIC-NOTIF-US-002.2 — No PHI in texts\n1. Text content is limited to a visit status notice and the portal URL; it never contains a condition, medication, pharmacy or other health detail.\n2. Approved text: \"Your Ecura Health visit is complete. Your prescription has been sent to your pharmacy. Log in to your portal for details. ecurahealth.com/portal\"\n3. Clarification text: \"Your Ecura Health physician has a follow-up question about your visit. Log in to your portal to respond.\"\n4. Referred text: \"Your Ecura Health visit has been reviewed. Your physician recommends an in-person evaluation. Log in to your portal for details.\"\n5. [Needs Clarification — rejection text: the EMR Dev Spec says \"We were unable to approve your request at this time. Log in to your portal for details and next steps.\"; on 10-26 Dr. Perez suggested a generic \"log in for details\" notice for HIPAA reasons (10-26 O4). Which wording?]\n\nAC-EPIC-NOTIF-US-002.3 — Sending limits and opt-out\n1. No more than 3 texts are sent to a patient in any 24-hour period across all triggers.\n2. A STOP reply is honoured immediately and no further texts are sent."
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-NOTIF-US-003"
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-NOTIF-US-003.1 — Visit event emails\n1. The patient receives an email when the visit is submitted during review hours (B1), after hours (A2) or on a closed day (A3).\n2. The patient receives an email when the visit is approved (B2), more information is needed (B3), not approved (B4), referred for in-person care (B5), expiring soon (B6) and expired (B7).\n3. Each email includes the {visit_link} (or {conditions_link} for B7) and never shows an unfilled variable.\n4. Submission emails state \"You won't be charged unless your physician approves your visit.\"; the approved email states \"Your card has been charged $39.99 for this visit.\"\n5. [Needs Clarification — the approved email amount for refill visits ($49.99 vs $39.99) and for a visit with a note add-on]\n\nAC-EPIC-NOTIF-US-003.2 — Health details in email\n1. [Needs Clarification — the B-templates name {condition_name}, {medication_name} and {pharmacy_name}; the SRS rule is that email carries no condition or medication names, with details behind sign-in (DP 55). May emails name them?]\n2. [Needs Clarification — the after-visit summary PDF is to be \"attached to the approval notification\"; is it attached to the email, or linked in the portal only?]\n3. [Needs Clarification — use the built visit-status email wording or the Part B wording (Dr. Perez open item)?]"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-NOTIF-US-005"
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-NOTIF-US-005.1 — Notice when the prescription is sent\n1. When the visit is approved and the prescription is transmitted, the patient receives a notification (SMS per EPIC-NOTIF-US-002, email per EPIC-NOTIF-US-003).\n2. No notification says the prescription was sent before transmission succeeds.\n\nAC-EPIC-NOTIF-US-005.2 — Final prescription in the portal\n1. The portal shows the final prescribed medication, dosage, instructions and relevant precautions for the visit.\n2. Where the Physician changed the patient's chosen medication, the portal shows the final prescribed medication, not the patient's original choice.\n3. No patient confirmation is required before a routine medication change is sent.\n\nAC-EPIC-NOTIF-US-005.3 — Medication changed\n1. The patient is notified when the medication was changed from their selection.\n2. [Needs Clarification — when a prescription is corrected after transmission (original canceled, replacement issued), is the patient notified, and with what wording?]\n3. [Needs Clarification — does the changed-medication notice say the medication changed, or only \"log in for details\", given SMS and email carry no PHI (DP 59)?]"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-NOTIF-US-006"
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-NOTIF-US-006.1 — Give SMS consent\n1. SMS consent is off by default; no text is sent until the patient gives consent.\n2. One consent question asks whether the patient wants text messages.\n3. A patient who declines texts still receives email notifications.\n4. [Needs Clarification — where the consent question is asked (account creation, intake consents or settings) and whether it is required to continue.]\n\nAC-EPIC-NOTIF-US-006.2 — Change preferences in settings\n1. The Notifications section of the account lets the patient turn text updates and email updates on or off.\n2. Turning text updates off stops texts; a STOP reply also withdraws SMS consent immediately.\n3. The current consent and preference values are saved to the patient record.\n4. [Needs Clarification — which emails are still sent when email updates are off (e.g. approval, payment failed, receipts)?]"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-PORTAL-US-001"
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-PORTAL-US-001.1 — Live visit status\n1. An open visit shows exactly one current status from: Submitted, Under review, Clarification requested, Approved, Referred, Not approved, Closed – No Patient Response.\n2. The status changes in the portal without the patient signing out and in again when the Physician acts on the visit.\n3. The same status label is used for one visit on the home tracker, the Visits list and Payments.\n4. A visit that closes after 72 hours without a reply to a clarification shows \"Closed – No Patient Response\" and $0 charged.\n5. [Needs Clarification — the auto-response template B7 calls this state \"Visit expired\" and also uses it when the patient \"didn't complete required steps\"; confirm one patient-facing label and whether an unreviewed visit can also expire (expiry period is Dr. Perez's open item, DP 53).]\n\nAC-EPIC-PORTAL-US-001.2 — Expected review time\n1. While a visit is Submitted or Under review, the portal shows the expected review time.\n2. A visit submitted during review hours shows \"typically within 2 hours\".\n3. A visit submitted outside review hours or on a closed day shows the calculated {review_eta} / next opening ({reopen_time}) instead of the 2-hour promise.\n4. [Needs Clarification — actual review hours and days: templates say 7am to 1am ET, but the hours and the days they apply are unconfirmed (MOM 11-02 O8; templates open item p2).]\n\nAC-EPIC-PORTAL-US-001.3 — Activity timeline\n1. The visit shows an activity timeline listing each event on the visit with its date and time (e.g. submitted, reviewed, clarification requested and answered, decision, prescription sent).\n2. Events appear in the order they happened.\n3. [Needs Clarification — the full list of timeline events is not defined by any client source (e.g. pharmacy change, payment failed, refund requested).]\n\nAC-EPIC-PORTAL-US-001.4 — Pharmacy status explanation\n1. After approval the visit shows the prescription's pharmacy status and the pharmacy it was sent to.\n2. The pharmacy explanation states: \"Pharmacies usually have prescriptions ready within a few hours, but timing varies, so you may want to call ahead.\"\n3. If the payment fails at approval, the visit shows that the prescription was not sent and asks the patient to update the payment method (see EPIC-PAY stories for recovery).\n4. [Needs Clarification — the list of pharmacy status values and their patient-facing explanations (SRS proposes Waiting for approval, Sent, Received by pharmacy, Failed, Cancelled).]"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-PORTAL-US-008"
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-PORTAL-US-008.1 — Confirmation after submit\n1. Submitting the visit opens a confirmation (\"what happens next\") screen stating the visit was submitted and is under review by the Physician.\n2. The confirmation never says the visit is \"accepted\" or \"approved\".\n3. The confirmation states \"You won't be charged unless your physician approves your visit.\"\n4. The visit appears in the patient's portal as Submitted / Under review (see EPIC-PORTAL-US-001).\n\nAC-EPIC-PORTAL-US-008.2 — Review time on the confirmation\n1. During review hours the confirmation says the physician will review it \"typically within 2 hours\".\n2. Outside review hours the confirmation shows the {review_eta} and that the visit is in line for when review opens.\n3. On a day marked closed, the confirmation shows the reopening time ({reopen_time}).\n\nAC-EPIC-PORTAL-US-008.3 — Medication and pharmacy information\n1. The confirmation shows the medication the patient selected, or that the Physician will choose when \"let my physician choose\" was picked.\n2. The confirmation shows the selected pharmacy and that the prescription is sent electronically to it after approval.\n3. If a work or school note was added, the confirmation shows it in the visit total (see EPIC-INTAKE stories for the note).\n4. [Needs Clarification — which medication details the confirmation shows (name only, strength, directions?) and that the selection is a preference the Physician may change.]\n\nAC-EPIC-PORTAL-US-008.4 — Confirmation message\n1. A submission email is sent: B1 wording during review hours, A2 wording after hours, A3 wording on a closed day.\n2. [Needs Clarification — whether Thinkitive's built visit-status emails or the Part B template wording is used (templates open item p2, DP 55).]"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-PORTAL-US-003"
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-PORTAL-US-003.1 — Visit list content\n1. Every visit is listed with condition, date, visit type (Acute or Refill) and outcome.\n2. Outcomes use the patient-facing status labels listed in AC-EPIC-PORTAL-US-001.1, never internal status codes.\n3. Declined and referred visits show $0 charged.\n4. Hard-stopped encounters never appear in the list.\n5. [Needs Clarification — the design shows \"Visit type: New visit\"; confirm Acute / Refill (and whether Work/School Note is a third type).]\n\nAC-EPIC-PORTAL-US-003.2 — Filter and search\n1. Selecting a quick filter above the list narrows it to visits with the selected outcome; selecting All shows every visit again.\n2. Visits are listed newest first.\n3. [Needs Clarification — the filter values (design: All, In progress, Treated, Not treated) and which fields search matches (condition, date, visit ID?); no client source defines search.]\n\nAC-EPIC-PORTAL-US-003.3 — Open a past visit\n1. Selecting a visit opens its details; an approved visit links to its after-visit summary (EPIC-PORTAL-US-004).\n2. A referred or not-approved visit opens the referral page (EPIC-REF-US-002)."
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-PORTAL-US-004"
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-PORTAL-US-004.1 — AVS availability\n1. Every approved visit generates a condition-specific after-visit summary (AVS) on physician approval.\n2. The AVS is viewable and downloadable as a PDF from the visit record.\n3. The AVS can be printed from the portal.\n4. The approval notification links to the visit summary (B2 \"{visit_link}\").\n5. Visits that are not approved have no AVS.\n\nAC-EPIC-PORTAL-US-004.2 — AVS content\n1. The AVS shows the treatment plan, dosing instructions and signs to watch for.\n2. The AVS shows care instructions and warning signs taken from the condition's CIF end-of-visit content, not rewritten text.\n3. A refill (bridge) visit AVS states that the refill is a bridge prescription and not a transfer of care.\n4. The AVS does not let the patient print or download the prescription itself.\n5. [Needs Clarification — the full AVS field list: the template ecura-avs-template-generic.html is named in the Req Summary but is not in the repo.]\n\nAC-EPIC-PORTAL-US-004.3 — Records request\n1. A patient asking for their visit summary by message receives D7, pointing to the summary in the portal where it can be downloaded or printed."
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-CLAR-US-001"
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-CLAR-US-001.1 — Clarification request received\n1. When the Physician requests clarification, the visit status becomes \"Clarification requested\".\n2. The patient receives the B3 message containing the Physician's question ({physician_question}) and a link to reply in the portal.\n3. Any SMS says only that the physician has a follow-up question and to log in to the portal; it contains no clinical detail.\n\nAC-EPIC-CLAR-US-001.2 — Answer in the portal\n1. The visit shows a new step in the patient's stepper for the clarification, numbered per question (e.g. \"question one of three\").\n2. The patient types a reply to each question, clicks Next, and the replies are sent to the Physician.\n3. After the reply is sent, the visit returns to the Physician's queue with a \"clarification received\" badge.\n4. Optional detail fields are limited to 300 characters.\n5. [Needs Clarification — whether the patient can attach a new photo to a clarification reply (SRS only).]\n\nAC-EPIC-CLAR-US-001.3 — Reminders and closure\n1. The 72-hour timer starts when the clarification request is sent.\n2. A reminder is sent 24 hours after the request and a final reminder at 48 hours, stating the visit will close after 72 hours.\n3. With no reply by 72 hours, the visit closes automatically as \"Closed – No Patient Response\", no prescription is issued and the patient is not charged.\n4. On closure the patient receives the B7 message with a link to start a new visit.\n5. [Needs Clarification — the templates provide one \"expiring soon\" message (B6); confirm whether B6 is used for both the 24-hour and 48-hour reminders.]"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-REF-US-002"
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-REF-US-002.1 — Referral page in the portal\n1. A visit declined at physician review, or referred for in-person care, shows the referral page in the portal.\n2. The page states plainly that the patient was not charged ($0).\n3. The page shows the Physician's note when the Physician adds one.\n4. Notifications (B4 / B5) send the patient to the portal; details are visible only after sign-in and SMS carries no reason.\n\nAC-EPIC-REF-US-002.2 — Next step\n1. A not-approved visit recommends seeing a primary care provider or an urgent care clinic.\n2. A referred visit shows the urgency the Physician selected: today at an urgent care clinic, or right away at an emergency room, and \"If you think you are having a medical emergency, call 911.\"\n3. The page lists primary care plus at least two urgent cares near the patient's current device location.\n4. [Needs Clarification — fallback when the patient denies location access, and the data source for urgent cares (MOM 11-02 O10).]\n5. [Needs Clarification — the design offers a \"Specialist\" next step; the client templates give only urgent care / emergency room (B5) and primary care / urgent care (B4). Confirm the allowed levels.]\n\nAC-EPIC-REF-US-002.3 — Reason shown\n1. [Needs Clarification — Req Summary says the portal page shows \"the clinical reason\"; Questions Sheet R33 says the referral must NOT disclose the specific red flag, response or exclusion criteria. Confirm what reason text, if any, appears for physician declines and referrals.]\n\nAC-EPIC-REF-US-002.4 — Print\n1. The referral page prints as a legible one-page document with Ecura identification, date, the recommended level of care and no navigation, buttons or background chrome."
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-REF-US-004"
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-REF-US-004.1 — Download the recommendation\n1. A visit stopped by a red flag shows the In-Person Care Recommendation immediately after submission.\n2. The same document is downloadable as a PDF from the visit in the portal.\n3. No prescription is issued and the patient is not charged.\n4. [Needs Clarification — Req Summary says \"referrals are pages, not files\" and the AVS is the only PDF; Questions Sheet R33 (newer, higher) requires a portal PDF. Confirm the PDF replaces the page-only rule, and whether physician referrals/declines (EPIC-REF-US-002) also get the PDF.]\n\nAC-EPIC-REF-US-004.2 — Document fields\n1. The PDF shows the Ecura Health logo and business name and the title \"In-Person Care Recommendation\".\n2. The PDF shows the patient's full name, date of submission and the condition selected.\n3. The PDF shows the standardized message that Ecura Health cannot provide treatment for the concern through its asynchronous service.\n4. The PDF shows the recommended level of care: Urgent Care (nearest urgent care facility) or Emergency (immediate emergency evaluation, including calling 911 when appropriate), and states that no consultation fee was charged.\n5. Layout and wording are the same for every condition; only the condition and level of care vary.\n\nAC-EPIC-REF-US-004.3 — Level of care and privacy\n1. When more than one red flag is triggered, the highest urgency (Emergency over Urgent Care) is shown.\n2. The PDF never shows the triggering red flag, questionnaire response or exclusion criteria.\n3. Non-urgent eligibility exclusions do not generate an urgent-care recommendation.\n4. [Needs Clarification — the R33 examples include levels other than Urgent Care / Emergency (e.g. \"OB/GYN or appropriate in-person provider\"); confirm whether the PDF supports more than the two levels.]"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-PORTAL-US-006"
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-PORTAL-US-006.1 — Start from the portal\n1. The portal has a New visit action that opens the same visit options as Get Treatment Now (new visit and refill options).\n2. The new visit follows the same stepper flow as a first visit.\n3. After submission the new visit appears in the visit list as under review.\n4. A new visit can also be started from a not-approved visit (same or another condition) and is charged only if approved.\n\nAC-EPIC-PORTAL-US-006.2 — Information not re-asked\n1. The current-state question is asked on every new visit, and the state hard stop applies (see EPIC-ELIG stories).\n2. Date of birth and sex at birth are not re-asked; the stored date of birth is used for the age check.\n3. Information already on file (such as payment history) is not re-entered.\n4. [Needs Clarification — the exact list of fields reused versus re-confirmed (allergies, current medications, pharmacy, card, ID).]\n5. [Needs Clarification — whether a patient may start a new visit for a condition that already has an open visit.]"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-PORTAL-US-007"
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-PORTAL-US-007.1 — Prescription list\n1. Each prescription shows medication, dosage, date and the pharmacy it was sent to, with its pharmacy status.\n2. The list shows current prescriptions by default, with an option to see all.\n3. The list is read-only; the patient cannot edit a prescription or request a refill from it.\n4. The patient cannot print or download the prescription itself.\n\nAC-EPIC-PORTAL-US-007.2 — Search and filter\n1. [Needs Clarification — filter values (design: All, Current, Past) and which fields search matches; no client source defines prescription search.]\n\nAC-EPIC-PORTAL-US-007.3 — Refill entry and pharmacy\n1. [Needs Clarification — Req Summary/PRD say no refill button on this screen (\"refills are new visits\"); MOM 10-29 shows \"Start a refill visit\" on the visit card for eligible conditions and the design puts it on Prescriptions. Confirm whether a \"Start a refill visit\" link may appear here.]\n2. A pharmacy change is available only before the Physician submits the prescription; afterwards the patient is told to ask the pharmacy to transfer it (see EPIC-FUL-US-004)."
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-PORTAL-US-009"
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-PORTAL-US-009.1 — Consent list\n1. The Account area has a Consents section listing every consent the patient gave.\n2. Each consent shows its name, status and the full date it was given (day, month, year).\n3. The SMS opt-in is listed with its date; a patient who did not opt in is shown as not consented.\n4. [Needs Clarification — the final consent list: forms are still with Dr. Perez's lawyers (placeholders until then); the client prototype shows HIPAA consent, Telemedicine consent and SMS opt-in.]\n\nAC-EPIC-PORTAL-US-009.2 — Consent document\n1. Each consent links to the form the patient agreed to.\n2. [Needs Clarification — whether the patient can download the signed form, and whether a consent can be withdrawn or updated from the portal (prototype: \"Contact support to update consent records\").]"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-PORTAL-US-010"
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-PORTAL-US-010.1 — Cancel before a decision\n1. [Needs Clarification — whether patients may cancel a waiting visit (Discussion Point 54); these AC apply only if allowed.]\n2. While no physician decision has been made, the patient can select \"Cancel my visit\" on the visit.\n3. Once the Physician has made a decision, the cancel option is not available.\n4. [Needs Clarification — whether \"Cancel my visit\" is a button on the visit or a structured message topic, and whether a confirmation step is shown.]\n\nAC-EPIC-PORTAL-US-010.2 — Result of cancelling\n1. The cancelled visit leaves the Physician's queue and is not charged.\n2. The visit shows a cancelled outcome and $0 in the patient's visit list and payments.\n3. The patient receives D2: \"Your visit for {condition_name} has been canceled, and you have not been charged.\" with a link to start a new visit ({conditions_link})."
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-PORTAL-US-011"
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-PORTAL-US-011.1 — Access is kept\n1. The patient can still sign in to the portal after a visit is completed and its messaging window has ended.\n2. Past visits, after-visit summaries, prescriptions, payments and consents stay viewable.\n3. The patient can start a new visit from the portal (EPIC-PORTAL-US-006).\n\nAC-EPIC-PORTAL-US-011.2 — Messaging after the window\n1. After the messaging window ends, with no other visit in review, the new-message option for that visit is disabled and a disclaimer recommends in-person follow-up.\n2. [Needs Clarification — when the one-week window starts: visit approval (10-26) or submission of payment and questionnaire (10-29) (MOM 10-29 O2); covered by EPIC-MSG stories.]"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-INTAKE-US-018"
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-INTAKE-US-018.1 — Note available after approval\n1. When the Physician approves the note, it is placed in the patient's portal on the visit and can be downloaded as a PDF.\n2. No note is available before approval or on a visit that is not approved.\n3. The patient is notified that the note is ready; any SMS says only to log in for details.\n4. [Needs Clarification — the provider flow (view request, write note, patient views/downloads) has not been shown (MOM 11-02 A2).]\n\nAC-EPIC-INTAKE-US-018.2 — Note content\n1. The note title reads \"MEDICAL EXCUSE NOTE — WORK ABSENCE\" or \"— SCHOOL ABSENCE\" to match the note requested.\n2. The note shows Note ID, Issued date (approval date), patient full legal name, date of birth, the submission date, the absence start date, last day of absence and return date.\n3. Employer/School and ATTN rows are shown only when filled in; blank rows are hidden.\n4. The Clinical format adds Condition, Symptoms (at least 2, comma-separated) and Symptom Status (Improving / Resolved); the General format says \"and reported a medical illness\" and omits these rows.\n5. The note shows the fixed Telehealth Disclosure, Scope Limitation and \"NOT FOR USE WITH\" text, the physician signature image, name, NPI and the license for the patient's state.\n\nAC-EPIC-INTAKE-US-018.3 — Charge\n1. [Needs Clarification — SRS says the card is charged when the note is issued; MOM 11-02 says the note charge is added to the visit total at intake. Confirm when the note fee is charged and whether it is charged if the visit itself is not approved.]\n2. [Needs Clarification — the note fee: the add-on price is not set (MOM 11-02 O6, A21); the client prototype shows $39.99 for a standalone note visit.]\n\nAC-EPIC-INTAKE-US-018.4 — Note is fixed after issue\n1. [Needs Clarification — whether an issued note can be corrected or reissued (SRS: \"Issued notes can't be changed\"; no client source).]"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-PORTAL-US-012"
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-PORTAL-US-012.1 — Active visit first\n1. After sign-in, home shows the active visit with its status steps (submitted → under review → decision → prescription received) and the expected review time (EPIC-PORTAL-US-001).\n2. A visit waiting on the patient (clarification requested, payment failed) is shown on home with the action to take.\n3. An unfinished visit is shown on home with an option to continue it (EPIC-PORTAL-US-013).\n\nAC-EPIC-PORTAL-US-012.2 — Recent records\n1. Home shows the patient's most recent prescriptions, most recent visits and messages, newest first.\n2. Home shows the pharmacy and payment card on file.\n3. Home offers New visit and Message actions.\n4. [Needs Clarification — the message shown when the patient has no visits yet, and how many recent prescriptions and visits Home lists.]"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-PORTAL-US-013"
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-PORTAL-US-013.1 — Save and resume\n1. A visit left before submission is saved with the answers already given.\n2. Portal home shows the unfinished visit with the steps that remain.\n3. Resuming opens the exact step where the patient stopped, with earlier answers kept.\n4. An unfinished visit is never charged and never reaches the Physician's queue.\n5. Nothing is saved for a visitor who stopped at an eligibility hard stop (no account exists).\n\nAC-EPIC-PORTAL-US-013.2 — Expiry of an unfinished visit\n1. [Needs Clarification — how long an unfinished visit is kept before it expires (SRS proposes 14 days, configurable; no client source) and the message shown when an expired one is opened.]\n2. [Needs Clarification — whether the current-state question is re-asked when a patient resumes on a later day.]\n3. [Needs Clarification — whether Ecura follows up patients who drop off mid-process (10-26 O3, drop-off capture still open).]"
+      }
+    }
+  ]
+}

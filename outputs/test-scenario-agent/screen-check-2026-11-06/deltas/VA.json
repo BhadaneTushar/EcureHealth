@@ -1,0 +1,193 @@
+{
+ "workbook": "provider",
+ "updates": [
+  {
+   "scenarioId": "TS-VIS-001",
+   "tab": "05 Visit Actions",
+   "set": {
+    "expectedResult": "1. The Confirm & approve dialog shows the prescription(s), the pharmacy and the pharmacy note\n2. One confirmation (Approve & transmit prescription) runs the whole approval\n3. The physician does not re-enter the prescription\n4. A re-authentication step (\"Confirm it's you\") shown after the confirmation is checked separately in the re-authentication scenario and does not count as re-entering the prescription (OQ-VA-07)"
+   },
+   "why": "/physician/cases/EH-Q-1002 › Approve & Prescribe → Approve & transmit prescription opens \"Confirm it's you\" (password + 6-digit authenticator code); the AC says one confirmation runs the approval."
+  },
+  {
+   "scenarioId": "TS-CDS-047",
+   "tab": "06 Clinical Decision Support",
+   "set": {
+    "testSteps": "1. Open the refill case\n2. Read the Physician Brief › Resolved checks\n3. Open Visit History and read \"Medications prescribed via Ecura\"\n4. Compare the refill count with the approved bridge refills on record",
+    "expectedResult": "1. The earlier Ecura prescriptions for the same condition are listed with dates\n2. The count of approved bridge refills for the condition in the last 12 months is shown (2)\n3. The count matches the prescriptions listed in Visit History\n4. The design labels the count \"this year\"; rolling 12 months vs calendar year is TBD (OQ-VA-10)"
+   },
+   "why": "/physician/cases/EH-Q-1004 shows \"Refill limit: 1 of 2 used this year\" under Resolved checks; the AC says \"last 12 months\"."
+  }
+ ],
+ "adds": [
+  {
+   "tab": "01 Dashboard",
+   "afterId": "TS-DSH-020",
+   "row": {
+    "scenarioId": "NEW-VA-01",
+    "subModule": "Period Selector",
+    "testType": "Functional",
+    "scenario": "Verify that a visit submitted on the first or last day of the selected period is counted, and one just outside it is not, for Today, 7 days, 30 days and 90 days",
+    "preconditions": "Super Admin signed in; visits submitted at the edges of each period",
+    "testSteps": "1. Open the Dashboard\n2. Select Today and read Visits submitted\n3. Select 7 days, then 30 days, then 90 days and read Visits submitted each time\n4. Compare each count with the seeded visits",
+    "testData": "Visits: one at 12:00 AM today and one at 11:59 PM yesterday; one on the first day of the 7-, 30- and 90-day windows and one on the day before each",
+    "expectedResult": "1. Today counts the visit at 12:00 AM today and not the one at 11:59 PM yesterday\n2. Each longer period counts the visit on its first day and not the one on the day before\n3. Every figure, chart and breakdown uses the same period edges\n4. The time zone and whether \"7 days\" includes today are TBD (OQ-VA-12)",
+    "priority": "P2",
+    "automation": "Automatable",
+    "userStory": "EPIC-RPT-US-002 · AC-EPIC-RPT-US-002.2",
+    "category": "Edge Case",
+    "technique": "BVA",
+    "change": "new",
+    "note": "",
+    "source": "design /physician/dashboard (Today / 7 days / 30 days / 90 days)"
+   }
+  },
+  {
+   "tab": "02 Patient Queue Management",
+   "afterId": "TS-QUE-040",
+   "row": {
+    "scenarioId": "NEW-VA-02",
+    "subModule": "Awaiting Clarification",
+    "testType": "Functional",
+    "scenario": "Verify the clarification time-left shown on the case and in the Awaiting clarification tab right after sending, partway through, near expiry and at expiry",
+    "preconditions": "Physician signed in; a pending visit ready for a clarification request",
+    "testSteps": "1. Send a clarification question from the case\n2. Read the confirmation and the case decision panel\n3. Open Awaiting clarification and read Expires in\n4. Re-read both at 30 hours, at 71 hours and after 72 hours",
+    "testData": "Visit: Eczema / Atopic Dermatitis, first visit, Colorado; question \"Please upload a clearer photo of the affected area\"",
+    "expectedResult": "1. Right after sending the case shows \"Expires in about 72 hours. No charge if it expires.\" and the row shows about 72 h left\n2. At 30 hours the case and the row both show about 42 hours left\n3. At 71 hours both show about 1 hour left\n4. After 72 hours the visit has left Awaiting clarification\n5. The display format under 1 hour is TBD (OQ-VA-11)",
+    "priority": "P2",
+    "automation": "Partially Automatable",
+    "userStory": "EPIC-QUEUE-US-008 · AC-EPIC-QUEUE-US-008.2, EPIC-QUEUE-US-006 · AC-EPIC-QUEUE-US-006.2, EPIC-CLAR-US-002 · AC-EPIC-CLAR-US-002.1, AC-EPIC-CLAR-US-002.3",
+    "category": "Edge Case",
+    "technique": "BVA",
+    "change": "new",
+    "note": "",
+    "source": "design /physician (Awaiting clarification: \"42 h left\") and /physician/cases/EH-Q-1010 (\"Expires in about 42 hours\")"
+   }
+  },
+  {
+   "tab": "03 Patient Chart Review",
+   "afterId": "TS-CHT-003",
+   "row": {
+    "scenarioId": "NEW-VA-03",
+    "subModule": "Case Header",
+    "testType": "Functional",
+    "scenario": "Verify that the case header of a standalone work or school note visit shows the same fields as other visits, including sex and the identity verification state",
+    "preconditions": "Physician signed in; a pending standalone school-note visit",
+    "testSteps": "1. Open the standalone note visit from the queue\n2. Read the case header\n3. Compare it with the header of an acute visit",
+    "testData": "Visit: school note, acute gastroenteritis, returning patient, Michigan, Nov 5–Nov 7",
+    "expectedResult": "1. The header shows the case ID, name and initials, Returning, date of birth, age, sex and city with state\n2. The header shows \"ID verified\" or \"ID pending verification\"\n3. Whether identity verification applies to note-only visits is TBD (OQ-VA-09)",
+    "priority": "P2",
+    "automation": "Automatable",
+    "userStory": "EPIC-CASE-US-001 · AC-EPIC-CASE-US-001.1, AC-EPIC-CASE-US-001.2",
+    "category": "Edge Case",
+    "technique": "EP",
+    "change": "new",
+    "note": "",
+    "source": "design /physician/cases/EH-Q-1035 (header has no sex and no ID chip)"
+   }
+  },
+  {
+   "tab": "05 Visit Actions",
+   "afterId": "TS-VIS-001",
+   "row": {
+    "scenarioId": "NEW-VA-04",
+    "subModule": "Approve & Send",
+    "testType": "Security",
+    "scenario": "Verify the re-authentication step after Approve & transmit prescription: cancelling or failing it makes no decision and no charge, and only a correct password and code complete the approval",
+    "preconditions": "Physician signed in; acknowledgment ticked on a pending acute visit with a saved card and a chosen pharmacy",
+    "testSteps": "1. Select Approve & Prescribe, then Approve & transmit prescription\n2. In \"Confirm it's you\", select Cancel\n3. Repeat and enter a wrong password with a valid code, then a valid password with a wrong code\n4. Repeat with the correct password and code",
+    "testData": "Visit: Cold Sores Outbreak (HSV-1), Valacyclovir 1g, Walgreens #0451; codes: wrong 6-digit code and valid code from the physician's authenticator (credentials from project-context Test Credentials)",
+    "expectedResult": "1. \"Confirm it's you\" asks for the password and a 6-digit authenticator code\n2. Cancel closes it with the visit still pending, no charge and no prescription sent\n3. A wrong password or wrong code is refused and nothing is charged or sent\n4. The correct password and code complete the approval: card charged, then prescription transmitted\n5. Whether re-authentication is required at go-live, and its method, is TBD (OQ-VA-07)",
+    "priority": "P1",
+    "automation": "Partially Automatable",
+    "userStory": "EPIC-DEC-US-009 · AC-EPIC-DEC-US-009.1, AC-EPIC-DEC-US-009.2, EPIC-ERX-US-005 · AC-EPIC-ERX-US-005.3",
+    "category": "Security",
+    "technique": "ST, EP",
+    "change": "new",
+    "note": "",
+    "source": "design /physician/cases/EH-Q-1002, EH-Q-1032, EH-Q-1038 (Approve & transmit prescription → \"Confirm it's you\")"
+   }
+  },
+  {
+   "tab": "05 Visit Actions",
+   "afterId": "TS-VIS-073",
+   "row": {
+    "scenarioId": "NEW-VA-05",
+    "subModule": "Escalate / Flag",
+    "testType": "Functional",
+    "scenario": "Verify that Escalate / Flag needs at least one reason, records the escalation with its internal notes, and does not decide or charge the visit",
+    "preconditions": "Physician signed in; acknowledgment ticked on a pending visit",
+    "testSteps": "1. Select Escalate / Flag\n2. Try to confirm with no reason selected\n3. Select \"Flag for quality review\", add an internal note and confirm\n4. Read the case decision panel, the queue tabs and the payment state",
+    "testData": "Visit: Urinary tract infection (UTI), first visit; note \"Recheck photos with the covering physician\"",
+    "expectedResult": "1. Confirm escalation stays disabled until at least one reason is selected\n2. After confirming, \"Escalated and flagged.\" is shown\n3. The visit is not approved, rejected or referred, and nothing is charged or sent\n4. The reason and internal note are kept on the visit record and are not shown to the patient\n5. Which tab lists escalated visits, and whether escalation saves the chart note without locking it, is TBD (OQ-VA-08)",
+    "priority": "P2",
+    "automation": "Automatable",
+    "userStory": "EPIC-DEC-US-013 · AC-EPIC-DEC-US-013.1, EPIC-QUEUE-US-006 · AC-EPIC-QUEUE-US-006.5, EPIC-DEC-US-014 · AC-EPIC-DEC-US-014.3",
+    "category": "Positive",
+    "technique": "EX, EP",
+    "change": "new",
+    "note": "",
+    "source": "design /physician/cases/EH-Q-1001 (Escalate / Flag dialog: 8 reasons, internal notes, Confirm escalation disabled until a reason is chosen)"
+   }
+  },
+  {
+   "tab": "06 Clinical Decision Support",
+   "afterId": "TS-CDS-047",
+   "row": {
+    "scenarioId": "NEW-VA-06",
+    "subModule": "Refill History",
+    "testType": "Functional",
+    "scenario": "Verify the edge of the 12-month window for the bridge refill count: a refill approved just inside the window is counted, one just outside is not",
+    "preconditions": "Physician signed in; hypertension refill patient with earlier approved Ecura bridge refills",
+    "testSteps": "1. Seed one approved refill 364 days ago and one 366 days ago for the same condition\n2. Open the new refill case\n3. Read the refill count in the Physician Brief and Visit History\n4. Repeat with the inside refill moved to exactly 365 days ago",
+    "testData": "Patient: Robert Hayes (synthetic), hypertension medication refill, Lisinopril 20mg; refills approved 364, 365 and 366 days before today",
+    "expectedResult": "1. The refill approved 364 days ago is counted\n2. The refill approved 366 days ago is not counted\n3. The 365-day edge, and rolling 12 months vs calendar year, are TBD (OQ-VA-10)\n4. A refill for a different condition never changes the count",
+    "priority": "P1",
+    "automation": "Partially Automatable",
+    "userStory": "EPIC-CDS-US-006 · AC-EPIC-CDS-US-006.1, AC-EPIC-CDS-US-006.2",
+    "category": "Edge Case",
+    "technique": "BVA",
+    "change": "new",
+    "note": "",
+    "source": "design /physician/cases/EH-Q-1004 (\"Refill limit: 1 of 2 used this year\")"
+   }
+  }
+ ],
+ "oq": [
+  { "id": "OQ-VA-01", "route": "/physician/dashboard", "ac": "AC-EPIC-RPT-US-002.1", "question": "Design vs AC conflict: the signed-in user labelled \"Physician\" sees the Dashboard tab and its figures. The AC says a user with the Physician role cannot. Is Dr. Perez shown as Super Admin + Physician, or does the design need the tab hidden for Physicians? TS-DSH-014 stays on the AC." },
+  { "id": "OQ-VA-02", "route": "/physician/dashboard", "ac": "AC-EPIC-RPT-US-003.1", "question": "Design shows a \"Referral rate\" figure in Outcomes, plus the outcomes \"Clarification requested\" and \"Closed – No Patient Response\". None are in the AC. Confirm whether they ship." },
+  { "id": "OQ-VA-03", "route": "/physician (Pending review)", "ac": "AC-EPIC-QUEUE-US-002.2", "question": "Design shows the visit type \"Work or school note\" with a sub-label \"School note\" / \"Work note\". The AC says the type is \"Work note\". Confirm the label." },
+  { "id": "OQ-VA-04", "route": "/physician/cases/EH-Q-1001 › Refer — In-Person", "ac": "AC-EPIC-DEC-US-012.1", "question": "Design vs AC conflict: the Refer dialog's confirm button is enabled with no level of care chosen, and the decision panel then shows an empty Care level. The AC requires a choice of level. TS-VIS-067 stays on the AC." },
+  { "id": "OQ-VA-05", "route": "/physician/cases/* › Refer — In-Person", "ac": "AC-EPIC-DEC-US-012.2", "question": "Still not in the 2026-11-06 design: the Refer dialog has no pre-filled or editable patient message and no optional clarifying note. TS-VIS-013 stays on the AC." },
+  { "id": "OQ-VA-06", "route": "/physician/cases/* › Reject Visit", "ac": "AC-EPIC-DEC-US-011.2", "question": "Still not in the 2026-11-06 design: the Reject dialog has only reasons and an internal chart note, with no pre-filled or editable patient message. The confirmation still says \"Message released to the patient\". TS-VIS-009 stays on the AC." },
+  { "id": "OQ-VA-07", "route": "/physician/cases/* › Approve & transmit prescription", "ac": "AC-EPIC-ERX-US-005.3", "question": "Design adds a \"Confirm it's you\" step (password + 6-digit authenticator code) after Approve & transmit prescription, but AC-EPIC-DEC-US-009.1 says one confirmation runs the approval. Confirm that re-authentication is required, how often (every approval or per session), and the method (also AC-EPIC-AUTH-US-001.3)." },
+  { "id": "OQ-VA-08", "route": "/physician/cases/* › Escalate / Flag", "ac": "AC-EPIC-QUEUE-US-006.5", "question": "Design Escalate / Flag lists 8 reasons (Refer to covering physician, Flag for quality review, Complex clinical picture, Specialist review needed, Flag for follow-up in 7 days, Potential safety concern, Unusual drug interaction, Protocol edge case) and confirms \"Escalated and flagged.\". Which tab lists escalated visits, who is notified for \"Refer to covering physician\", and is the chart note left unlocked (AC-EPIC-DEC-US-014.3)?" },
+  { "id": "OQ-VA-09", "route": "/physician/cases/EH-Q-1035", "ac": "AC-EPIC-CASE-US-001.1", "question": "Design vs AC conflict: the standalone note visit header shows no sex and no identity state (and has no Photos tab). AC-EPIC-CASE-US-001.1/.2 require both on the header. Does identity verification apply to note-only visits?" },
+  { "id": "OQ-VA-10", "route": "/physician/cases/EH-Q-1004", "ac": "AC-EPIC-CDS-US-006.1", "question": "Design shows \"Refill limit: 1 of 2 used this year\", while the AC says approved bridge refills \"in the last 12 months\". Is it rolling 12 months or the calendar year, and is a refill exactly 365 days old counted? The same case's Visit History shows \"Medications prescribed via Ecura: None\", which contradicts \"1 of 2 used\" (demo data)." },
+  { "id": "OQ-VA-11", "route": "/physician (Awaiting clarification), /physician/cases/EH-Q-1010", "ac": "AC-EPIC-CLAR-US-002.1", "question": "How is time left shown near expiry (under 1 hour: minutes, \"less than 1 hour\", or \"0 h\")? Design shows \"42 h left\" in the row and \"Expires in about 42 hours\" on the case." },
+  { "id": "OQ-VA-12", "route": "/physician/dashboard", "ac": "AC-EPIC-RPT-US-002.2", "question": "For the period edges: does \"7 days\" include today, and which time zone defines midnight for Today? (Extends the existing period clarification.)" }
+ ],
+ "designOnly": [
+  { "route": "/physician, /physician/dashboard (header)", "element": "Search patients ⌘K", "note": "Prototype defect: opening it shows \"This page couldn't load\". The behaviour is covered by TS-QUE-033 (AC-EPIC-QUEUE-US-003.2); report to design, not a story gap." },
+  { "route": "/physician (profile menu)", "element": "\"Decline card on approval\" toggle", "note": "Demo control that simulates a declined card; not a product feature." },
+  { "route": "/physician/cases/EH-Q-1001", "element": "\"Verify identity\" action on a case with ID pending", "note": "Marks the ID verified and \"Saved to the patient record for future visits\". No Provider story covers a manual physician identity verification (no IDV story in the Provider Portal tab)." },
+  { "route": "/physician/cases/EH-Q-1001 › Reject Visit → confirm", "element": "Decision panel shows \"Care level: Urgent care\" after a rejection", "note": "A rejection carries no level of care in any AC. Likely demo carry-over; flag to design." },
+  { "route": "/physician/cases/* (side panel)", "element": "Pharmacy \"Change\" on any pending case, and the \"Pharmacy in CT · patient declared OH\" flag", "note": "Out of scope for tabs 01–06. These belong to EPIC-ERX-US-004/007/011 in tab 07 (worker VB)." },
+  { "route": "/physician?tab=refunds", "element": "Refunds sub-filters Requested / Refunded / All, \"Issue refund\" and the request detail with Decline / Approve refund", "note": "Listing is covered by TS-QUE-018. Filters and actions belong to EPIC-PAY-US-002/013 in tab 12 (worker VB). The design has no \"Declined\" filter, although AC-EPIC-PAY-US-002.1 lists declined." }
+ ],
+ "screensChecked": [
+  "/physician (Visit queue: KPI tiles, Pending review, Awaiting clarification, Referral issued, Declined, Completed, Refunds, sort, page size, search, badges)",
+  "/physician/dashboard (periods, KPIs, trend, outcomes, revenue by visit type, top conditions, states, message stats)",
+  "/physician/patients (list, sort, paging, search, row click)",
+  "/physician/cases/EH-Q-1001 (red-flag UTI; ID pending; all decision dialogs)",
+  "/physician/cases/EH-Q-1002 (first visit acute; approve flow, re-auth)",
+  "/physician/cases/EH-Q-1004 (HTN refill, yellow flags, refill count)",
+  "/physician/cases/EH-Q-1010 (awaiting clarification)",
+  "/physician/cases/EH-Q-1032 (HTN refill approve)",
+  "/physician/cases/EH-Q-1034 (screened at intake, reopen requested)",
+  "/physician/cases/EH-Q-1035 (standalone school note)",
+  "/physician/cases/EH-Q-1038 (acute + work note approve)",
+  "case-actions.log (refunds, profile menu, sign out, search)",
+  "extras.log (patients row click/search, queue tab first rows)"
+ ]
+}

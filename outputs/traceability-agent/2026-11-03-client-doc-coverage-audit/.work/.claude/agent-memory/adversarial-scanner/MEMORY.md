@@ -1,0 +1,1 @@
+- [Traceability audit patterns](traceability-audit-patterns.md) — authored prose drifts from generated stats; check counts, placeholders, cited ids

@@ -1,0 +1,164 @@
+This file is the same 26 Oct 2026 discovery call transcript you sent yesterday; the two files are byte-for-byte identical. Below are the detailed notes again, all in pointers. They match yesterday's notes.
+Call details
+Discovery call: Telehealth platform development, 26 Oct 2026, 7:27 PM IST, about 1 h 43 min.
+Client: Dr. Erica Perez.
+Thinkitive:
+Pranali Tanpure (moderator)
+Rushabh Deshmukh (BA, prototype walkthrough)
+Shubham Patil (design)
+Nilesh Chavare and Chhagan Raut (development)
+Manish Mohdure and Tushar Bhadane (QA)
+Shivraj Ahirekar
+Agenda: confirm the workflows using the demo prototype, then confirm branding and the design system.
+1. Website and hard stops
+She approved the hero page and the condition pages with no changes.
+The state question comes before patient-portal access. Confirmed correct.
+Eligibility depends on where the patient is right now, not their home address.
+Lives in Alaska but is in Connecticut now: can continue.
+Lives in Connecticut but is in Alaska now: stopped.
+If the patient's current state isn't one she is licensed in, it is a hard stop.
+The pharmacy's location will later be used to check that the patient's stated location is true.
+Only things that can be proven are hard stops:
+state
+age (18+)
+sex at birth, for UTI, yeast infection, BV and ED.
+The sex question moves to the website, alongside state and age (for example state → sex → age).
+Nothing is stored when a patient hits a hard stop, including under-18s. She first said to store basic details, then corrected this when Pranali asked.
+2. Account creation and portal access
+Final order: website → choose condition → hard stops → create account → questionnaire continues with portal access.
+She said mid-call that "it's in the website", then confirmed the order above.
+"Start a new visit" in the portal should take the patient back to the website, not start a questionnaire inside the portal.
+3. Red flags
+Once the patient is in the portal there are no more hard stops. Clinical findings become background red flags.
+The patient completes the whole questionnaire and is never shown which answer was flagged, because patients go back and change answers.
+On submit, a referral page appears straight away. It says only "based on your responses, an in-person evaluation is best", never the specific reason.
+Her UTI demo showed nearby urgent care centres (by location) and primary care on the referral page.
+She wants every flagged submission stored and visible to her:
+for statistics and to tune her questionnaires;
+to catch patients who come back and change their answers.
+Patients who get a referral never upload an ID or pay. She called the questionnaire "a freebie".
+4. Identity verification
+Both a photo ID and a selfie are required, not one or the other. She may look at other methods later.
+Collected only for patients who are approved.
+5. Refill ("bridge") flow
+She is a bridge provider. The patient already has a doctor and an active prescription.
+She won't start a medication, or restart one the patient has stopped for more than 6 months.
+Proof is photos of the prescription bottle, usually about 3, showing:
+patient name
+medication, dose and frequency
+date last prescribed.
+Refill patients get portal access.
+Red flags (the patient continues, and gets a referral at the end):
+a last fill a long time ago, for example a year;
+very high blood pressure, for example 200/150;
+dangerous reactions such as chest pain or shortness of breath.
+Medication, dose and frequency are dropdowns. A medication not in the list cannot continue.
+Clonidine is excluded and explained up front: stopping it causes rebound high blood pressure, and patients may under-report their readings.
+High cholesterol: PCSK9 inhibitors (for example Repatha) are excluded. They need a specialist and a prior authorization, and she doesn't do prior authorizations.
+"Prescription refill" will confuse patients, so she will rename it, for example "bridging" or "chronic condition refills".
+6. Returning acute patients
+A returning acute patient books a new acute visit at $39.99. It is not a refill.
+She wants short follow-up questions (for example "Is the medication working?") instead of the full questionnaire again. She hasn't written these yet.
+Unclear whether the "twice a year" limit also applies to acute repeats. She said both "no more than twice a year" and "as many times as they want".
+7. Two conditions in one visit (new request)
+Today each condition is a separate visit at $39.99.
+She wants patients to pick up to 2 conditions on the website, with a combined questionnaire and a reduced price. Possibly up to 3.
+If one condition gets a red flag, refer only that condition and charge only for the one treated.
+Thinkitive to propose the logic and get back to her.
+8. Phases
+Confirmed: refills are part of Phase 1. Wherever her documents say "Phase 2", read it as Phase 1.
+Phase 3 (chronic care subscription) is about a year away:
+labs about every 6 months;
+a lab integration that flags abnormal results;
+patients upload BP readings or logs and get check-in emails;
+about $299 a year.
+Build Phase 1 now so Phase 3 can be added easily.
+9. Configuration
+She can edit questions and add new conditions from the provider portal.
+Conflict: Nilesh and Pranali said hard-stop and red-flag logic for new conditions needs a code deployment. Her Requirements Summary says these must be configurable without one.
+The CIF sheet (question → response → logic) is the source for hard stops and red flags.
+She will send an updated state list.
+She will relax the pregnancy red flags for some conditions, for example topical skin treatments.
+10. Messaging
+Messages must be about the visit only. She is not the patient's regular doctor.
+Patients can message for 7 days after the visit is approved (counted from approval, not submission). After that they are told to start a new visit or see an in-person provider.
+No live chat. Messages go back and forth asynchronously, and she replies when she can.
+Some message reasons get automatic replies. Others, such as "change pharmacy" or "prescription not received", come to her to answer.
+She wants to write custom replies as well as use templates.
+She has no extra message sets per condition yet and will review the template document.
+11. Rejection
+She rejects the visit from the dashboard and records the reason in the chart, for example a drug interaction.
+The patient gets a text with no details: their visit wasn't approved, log in for details.
+The patient portal shows that the visit wasn't approved.
+No charge. The visit moves to the rejected queue.
+She demonstrated this in her "Ecura physician dashboard" HTML file, which Thinkitive already has.
+12. Payments
+The patient enters card details in the patient portal.
+Staff or the provider can also enter a card for the patient from the provider portal, for example when the patient phones in.
+13. Design and technology
+The logo is final. Branding, colors and the design system were approved.
+She approved the public website, visit steps, patient portal and provider portal, in light and dark themes.
+Backend will be Java and Spring Boot instead of Node.js or Python. She approved.
+Contradictions to resolve with her
+ID and card:
+On the call: collected only after approval.
+Current flow: collected before submit and charged on approval.
+Question: does the patient come back after approval to provide them?
+What happens on a red flag:
+On the call: a referral shows straight away on submit.
+Requirements Summary: the patient is told the visit is under review, and she confirms the rejection.
+Hard stops: confirm that every other hard stop in the CIF becomes a red flag.
+Emergencies: for BP 200/150, chest pain or shortness of breath, does she want a referral at the end or an immediate 911 screen?
+Twice-a-year limit: does it apply to acute repeats, or only to chronic refills?
+Rule changes: can flag rules be changed without a deployment, or not?
+Action items
+Thinkitive design:
+Move the sex question to the website hard stops.
+Remove in-portal hard stops; flag in the background and show a generic referral on submit.
+Move ID and payment to the approved path.
+Refill updates: dropdowns, bottle photos and the clonidine notice.
+Add the 7-day messaging window.
+Let the provider portal enter card details.
+Make "Start a new visit" go back to the website.
+Shubham: ideas for choosing two conditions and pre-filling forms, by 27 Oct. Email the design-system link.
+Rushabh and the dev team: propose the multi-condition logic and pricing. Decide how flag rules stay configurable.
+Pranali: email the tech stack.
+Dr. Perez:
+updated state list
+adjusted pregnancy red flags
+a new name for "Prescription refill"
+follow-up questions for returning acute patients
+any extra message sets.
+Next call: Thursday 29 Oct 2026, 9:00 AM ET, 1 hour, to review the updated designs.
+------------------------------------------------------------------------------------------------------------------------
+Here is the sequence and data split as confirmed on the 26 Oct call. One point (what "approved" means) needs a yes from Dr. Perez; it is flagged at the end.
+## Confirmed sequence
+[TABLE]
+# | Where | Step | Data the patient enters | Outcome
+1 | Website | Browse and pick a condition | Search text (optional) | Sees description, medications, price, "$0 if not approved". No account
+2 | Website | State | Current state (where they are now, not home state) | Restricted or unlicensed state → hard stop, nothing saved
+3 | Website | Sex at birth (UTI, yeast, BV, ED only) | Female / Male | Wrong sex for the condition → hard stop, nothing saved
+4 | Website | Age | 18 or older? Yes / No | Under 18 → hard stop, nothing saved
+5 | Website → Portal | Create account / sign in | Full legal name, date of birth, mobile, home address, email, password | Patient record created; portal access starts here
+6 | Patient portal | Clinical questionnaire | All CIF questions: symptoms, duration, history, pregnancy, allergies, current medications, photos where required, medication choice. Refills: medication, dose and frequency from dropdowns, bottle photos, BP readings | No hard stops. Red flags are recorded in the background; the patient doesn't see them
+7 | Patient portal | Submit questionnaire | Nothing | Answers stored either way. Red flag → referral page immediately (generic reason, nearby urgent care), no ID, no payment. No red flag → continue
+8 | Patient portal | Identity | Photo ID and a selfie (both) | Only patients who passed step 7
+9 | Patient portal | Pharmacy | Preferred pharmacy (search, nearby, mail order) | 
+10 | Patient portal | Payment | Card details (saved, charged only when Dr. Perez approves) | Staff can also enter the card from the provider portal
+11 | Patient portal | Consent and submit visit | Consent checkboxes | Visit goes to Dr. Perez's queue
+12 | Provider portal | Review | — | Approve (Rx sent, card charged) / clarify / refer / reject (text "log in for details", $0)
+13 | Patient portal | After the visit | Messages about this visit only | Messaging open 7 days after approval
+[/TABLE]
+## Website (no account, nothing stored)
+Condition browsing and details (medications visible before sign-up).
+The only three questions: current state, sex at birth (4 conditions only), 18+.
+Account creation form: the last website screen and the entry point to the portal.
+## Patient portal (from account creation onward)
+Clinical questionnaire and medication choice.
+Identity (ID and selfie), pharmacy, card and consents, only for patients without a red flag.
+Visit status, after-visit summary, prescriptions, payments, messages (7-day window).
+"Start a new visit" goes back to the website; no new questionnaire is started inside the portal.
+## To confirm with Dr. Perez
+What "approved" means for ID and payment. I read her as: the patient passes the questionnaire with no red flag, then uploads ID, picks a pharmacy and enters a card before the visit reaches her. The other reading is that the patient comes back after she approves to provide them, which would delay every prescription. Confirm which one she means.
+Yellow flags let the patient continue to steps 8–11 (only red flags stop at submit). Confirm.
+Refills. Same sequence, with no sex question on the website; bottle photos and dropdowns sit inside the questionnaire (step 6). Confirm.

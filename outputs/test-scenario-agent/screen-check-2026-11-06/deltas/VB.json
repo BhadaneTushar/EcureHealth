@@ -1,0 +1,377 @@
+{
+ "workbook": "provider",
+ "updates": [
+  {
+   "scenarioId": "TS-ERX-048",
+   "tab": "07 Prescription Management",
+   "set": {
+    "testSteps": "1. Open a pending case and complete the acknowledgment checklist\n2. Select Approve & Prescribe, then Approve & transmit prescription\n3. Note whether a \"Confirm it's you\" step asks for the password and an authenticator code\n4. Repeat through Edit Rx → Confirm & send updated prescription\n5. Note whether a licensure check runs before transmission",
+    "expectedResult": "1. The design shows a \"Confirm it's you\" step (password and 6-digit authenticator code) before an approved or edited prescription is transmitted; whether it is required, and its method, is TBD — OQ-VB-01\n2. Nothing is transmitted and no charge is taken until the step is completed\n3. Licensure check before transmission: TBD (OQ-w3-09)"
+   },
+   "why": "/physician/cases/EH-Q-1002: Approve & Prescribe → Approve & transmit, and Edit Rx → Confirm & send, both open \"Confirm it's you\" (password + authenticator code)"
+  },
+  {
+   "scenarioId": "TS-AUD-005",
+   "tab": "15 Audit Logs",
+   "set": {
+    "expectedResult": "1. Only entries inside the range are shown\n2. Each chip narrows the list to its category\n3. Each chip count equals the rows for that category in the range\n4. The design offers Last 7 days, Last 30 days, Last 90 days and All time; confirm the list (OQ-w6-18)"
+   },
+   "why": "/admin#audit period options: Last 7 days, Last 30 days, Last 90 days, All time"
+  },
+  {
+   "scenarioId": "TS-SET-005",
+   "tab": "09 Settings",
+   "set": {
+    "testData": "Fields shown in the design: legal name, website, email, phone, fax, street address, city, state, ZIP\nChange: practice phone (860) 555-0110 → (860) 555-0175",
+    "note": "AC draft — pending approval · practice profile fields not listed — OQ-w5-05 · design now has a practice-profile screen — OQ-VB-04"
+   },
+   "why": "/admin#practice now shows a Practice profile form (legal name, website, email, phone, fax, address, city, state, ZIP)"
+  }
+ ],
+ "adds": [
+  {
+   "tab": "07 Prescription Management",
+   "afterId": "TS-ERX-009",
+   "row": {
+    "apiEndpoint": "",
+    "status": "",
+    "jiraLink": "",
+    "comments": "",
+    "scenarioId": "NEW-VB-01",
+    "subModule": "Approve & Transmit",
+    "testType": "Functional",
+    "category": "Positive",
+    "technique": "EP",
+    "priority": "P1",
+    "automation": "Automatable",
+    "userStory": "EPIC-ERX-US-004 · AC-EPIC-ERX-US-004.1, EPIC-ERX-US-008 · AC-EPIC-ERX-US-008.3",
+    "scenario": "Verify that the Confirm & approve dialog shows the prescription, the pharmacy it will be sent to and the pharmacy note before anything is transmitted",
+    "preconditions": "A pending visit with a pre-filled order, a selected pharmacy and a saved card; acknowledgment checklist completed",
+    "testSteps": "1. Open the case from the Visit queue\n2. Select Approve & Prescribe\n3. Read the Confirm & approve dialog\n4. Select Cancel\n5. Check the visit status, the charge and the prescription status",
+    "testData": "Patient: Priya Nair, DOB 1990-03-14, cold sores visit, current state Connecticut\nMedication: valacyclovir 1 g tablet\nPharmacy: Riverside Pharmacy, 1420 Main St, Hartford, CT 06103, (860) 555-0110",
+    "expectedResult": "1. The dialog shows the medication with strength, directions, form, quantity and duration\n2. It shows the pharmacy name, address and phone the prescription will be sent to\n3. It shows the pharmacy note with the state telemedicine statute and the universal footer added\n4. Cancel closes the dialog; nothing is transmitted and the patient is not charged",
+    "note": "",
+    "source": "design /physician/cases/EH-Q-1002 Approve & Prescribe dialog",
+    "change": "new"
+   }
+  },
+  {
+   "tab": "15 Audit Logs",
+   "afterId": "TS-AUD-005",
+   "row": {
+    "apiEndpoint": "",
+    "status": "",
+    "jiraLink": "",
+    "comments": "",
+    "scenarioId": "NEW-VB-02",
+    "subModule": "View & Export",
+    "testType": "Functional",
+    "category": "Edge Case",
+    "technique": "BVA",
+    "priority": "P2",
+    "automation": "Automatable",
+    "userStory": "EPIC-AUDIT-US-004 · AC-EPIC-AUDIT-US-004.2",
+    "scenario": "Verify the audit-log date-range boundaries for Last 7 days, Last 30 days, Last 90 days and All time",
+    "preconditions": "Test environment with audit entries seeded at known ages; user with audit-log access",
+    "testSteps": "1. Open Configuration › Audit log\n2. Choose Last 7 days and note which seeded entries are listed\n3. Repeat for Last 30 days, Last 90 days and All time\n4. Compare the All chip count with the rows listed for each range",
+    "testData": "Seeded entry ages: today; 6 days 23 h; 7 days 1 h; 29 days 23 h; 30 days 1 h; 89 days 23 h; 90 days 1 h; 400 days",
+    "expectedResult": "1. Each range lists the entries just inside it and leaves out the entries just outside it\n2. All time lists every entry, including the 400-day one\n3. Each chip count matches the rows listed for the range\n4. Whether a range counts calendar days or a rolling window is TBD — OQ-VB-05",
+    "note": "AC draft — pending approval",
+    "source": "design /admin#audit period combobox",
+    "change": "new"
+   }
+  },
+  {
+   "tab": "15 Audit Logs",
+   "afterId": "TS-AUD-014",
+   "row": {
+    "apiEndpoint": "",
+    "status": "",
+    "jiraLink": "",
+    "comments": "",
+    "scenarioId": "NEW-VB-03",
+    "subModule": "Protect the Log",
+    "testType": "Security",
+    "category": "Edge Case",
+    "technique": "BVA",
+    "priority": "P1",
+    "automation": "Partially Automatable",
+    "userStory": "EPIC-AUDIT-US-008 · AC-EPIC-AUDIT-US-008.2",
+    "scenario": "Verify the audit retention boundary with seeded entries just inside and at 6 years",
+    "preconditions": "Test environment where entry dates can be seeded and the retention job run on demand (with the development team)",
+    "testSteps": "1. Seed audit entries aged 6 years minus 1 day and exactly 6 years\n2. Run the retention job\n3. Search the audit log for both entries",
+    "testData": "Seeded entry ages: 6 years − 1 day; 6 years",
+    "expectedResult": "1. Both entries are still listed after the job runs\n2. Neither entry can be edited or deleted\n3. What happens after 6 years (kept permanently or removed) is TBD — OQ-w6-23",
+    "note": "AC draft — pending approval · checked as a configuration/purge rule; no wall-clock wait",
+    "source": "boundary gap (screen-check spec rule 3)",
+    "change": "new"
+   }
+  },
+  {
+   "tab": "16 Platform & Non-Functional",
+   "afterId": "TS-NFR-006",
+   "row": {
+    "apiEndpoint": "",
+    "status": "",
+    "jiraLink": "",
+    "comments": "",
+    "scenarioId": "NEW-VB-04",
+    "subModule": "Document Storage",
+    "testType": "Security",
+    "category": "Edge Case",
+    "technique": "BVA",
+    "priority": "P1",
+    "automation": "Partially Automatable",
+    "userStory": "EPIC-NFR-US-003 · AC-EPIC-NFR-US-003.4",
+    "scenario": "Verify the 7-year document retention boundary with seeded documents just inside and at 7 years",
+    "preconditions": "Test environment where document dates can be seeded and the retention job run on demand (with the development team)",
+    "testSteps": "1. Seed an ID image and a clinical photo aged 7 years minus 1 day, and two aged exactly 7 years\n2. Run the retention job\n3. Request each document through a valid signed link as a permitted user",
+    "testData": "Seeded document ages: 7 years − 1 day; 7 years (synthetic images)",
+    "expectedResult": "1. All four documents are still stored and open through a valid signed link\n2. The start point of the period and what happens after 7 years are TBD — OQ-w6-30",
+    "note": "AC draft — pending approval · checked as a configuration/purge rule; no wall-clock wait",
+    "source": "boundary gap (screen-check spec rule 3)",
+    "change": "new"
+   }
+  },
+  {
+   "tab": "16 Platform & Non-Functional",
+   "afterId": "TS-NFR-034",
+   "row": {
+    "apiEndpoint": "",
+    "status": "",
+    "jiraLink": "",
+    "comments": "",
+    "scenarioId": "NEW-VB-05",
+    "subModule": "Record Retention",
+    "testType": "Security",
+    "category": "Edge Case",
+    "technique": "BVA, ST",
+    "priority": "P1",
+    "automation": "Partially Automatable",
+    "userStory": "EPIC-NFR-US-006 · AC-EPIC-NFR-US-006.1",
+    "scenario": "Verify the 7-year medical-record retention boundary from the last-contact date, and that a new contact moves that date",
+    "preconditions": "Test environment where last-contact dates can be seeded and the retention job run on demand (with the development team)",
+    "testSteps": "1. Seed patient A with last contact 7 years minus 1 day ago and patient B with last contact exactly 7 years ago\n2. Run the retention job\n3. Open both records as a permitted role\n4. Seed patient C with last contact 6 years 11 months ago, submit a new visit for C, and read C's last-contact date",
+    "testData": "Patients: Laura Bennett (A), Marcus Hale (B), Nadia Ortiz (C) — synthetic",
+    "expectedResult": "1. The records of A and B (visits, answers, chart notes, prescriptions) are still stored and readable\n2. Signed chart notes stay locked\n3. C's last-contact date changes to the new visit date, so the period restarts\n4. What happens after the period ends is TBD (AC-EPIC-NFR-US-006.1 item 5)",
+    "note": "AC draft — pending approval · checked as a configuration/purge rule; no wall-clock wait",
+    "source": "boundary gap (screen-check spec rule 3)",
+    "change": "new"
+   }
+  },
+  {
+   "tab": "16 Platform & Non-Functional",
+   "afterId": "TS-NFR-013",
+   "row": {
+    "apiEndpoint": "",
+    "status": "",
+    "jiraLink": "",
+    "comments": "",
+    "scenarioId": "NEW-VB-06",
+    "subModule": "Record Retention",
+    "testType": "Security",
+    "category": "Edge Case",
+    "technique": "BVA",
+    "priority": "P2",
+    "automation": "Partially Automatable",
+    "userStory": "EPIC-NFR-US-006 · AC-EPIC-NFR-US-006.3",
+    "scenario": "Verify the 1-year SMS-log retention boundary with seeded log entries just inside and at 1 year",
+    "preconditions": "Test environment where SMS-log dates can be seeded and the retention job run on demand (with the development team)",
+    "testSteps": "1. Seed SMS log entries aged 1 year minus 1 day and exactly 1 year\n2. Run the retention job\n3. Look up both entries",
+    "testData": "Seeded SMS ages: 1 year − 1 day; 1 year; content \"Your Ecura Health visit has an update. Sign in to view it.\"",
+    "expectedResult": "1. Both entries are still stored with their exact content and delivery status\n2. Whether TCPA needs a longer period is TBD (AC-EPIC-NFR-US-006.3 item 3)",
+    "note": "AC draft — pending approval · checked as a configuration/purge rule; no wall-clock wait",
+    "source": "boundary gap (screen-check spec rule 3)",
+    "change": "new"
+   }
+  },
+  {
+   "tab": "13 Rules Configurations",
+   "afterId": "TS-RUL-042",
+   "row": {
+    "apiEndpoint": "",
+    "status": "",
+    "jiraLink": "",
+    "comments": "",
+    "scenarioId": "NEW-VB-07",
+    "subModule": "State Lists",
+    "testType": "UI",
+    "category": "Edge Case",
+    "technique": "ST",
+    "priority": "P3",
+    "automation": "Automatable",
+    "userStory": "EPIC-CFG-US-013 · AC-EPIC-CFG-US-013.2, AC-EPIC-CFG-US-013.4, EPIC-CFG-US-018 · AC-EPIC-CFG-US-018.1",
+    "scenario": "Verify that Eligibility-tab actions stay unavailable until there is something to save or add",
+    "preconditions": "Super Admin; Eligibility tab at its published version",
+    "testSteps": "1. Open Configuration › Eligibility without changing anything\n2. Check Save draft and Publish\n3. Under per-condition state blocks, check Add rule before and after choosing a condition\n4. Under physician licensed states, check Add licence before and after choosing a state\n5. Add one restricted state and check Save draft and Publish again",
+    "testData": "Condition: Erectile Dysfunction; licensed state to add: Oregon; restricted state to add: Iowa",
+    "expectedResult": "1. With no change, Save draft and Publish are unavailable and the tab shows the published version\n2. Add rule becomes available only after a condition is chosen\n3. Add licence becomes available only after a state is chosen\n4. After a list change, Save draft and Publish become available",
+    "note": "AC draft — pending approval · enabled/disabled states are design detail",
+    "source": "design /admin#eligibility (Save draft, Publish, Add rule, Add licence disabled)",
+    "change": "new"
+   }
+  },
+  {
+   "tab": "11 Condition Catalogue",
+   "afterId": "TS-CAT-016",
+   "row": {
+    "apiEndpoint": "",
+    "status": "",
+    "jiraLink": "",
+    "comments": "",
+    "scenarioId": "NEW-VB-08",
+    "subModule": "Medication Library",
+    "testType": "Functional",
+    "category": "Negative",
+    "technique": "EP",
+    "priority": "P2",
+    "automation": "Automatable",
+    "userStory": "EPIC-CFG-US-020 · AC-EPIC-CFG-US-020.2",
+    "scenario": "Verify that a medication cannot be saved to the library without a name",
+    "preconditions": "Super Admin on Configuration › Medication library",
+    "testSteps": "1. Select Add medication\n2. Fill strength, form and default directions and leave Name empty\n3. Try to save\n4. Enter the name and save",
+    "testData": "Name: Fluconazole; strength 150 mg; form tablet; directions \"Take 1 tablet by mouth once\"",
+    "expectedResult": "1. Name is marked as required\n2. Without a name the medication is not saved and the empty field is pointed out (message wording TBD)\n3. With a name the medication saves and appears in the library",
+    "note": "AC draft — pending approval · required marker is design detail",
+    "source": "design /admin#medications Add medication (Name *)",
+    "change": "new"
+   }
+  }
+ ],
+ "oq": [
+  {
+   "id": "OQ-VB-01",
+   "route": "/physician/cases/* → Approve & Prescribe → Approve & transmit; Edit Rx → Confirm & send",
+   "ac": "AC-EPIC-AUTH-US-001.2",
+   "question": "Design vs AC conflict: the design asks \"Confirm it's you\" (password + 6-digit authenticator code) before an approved or edited prescription is transmitted. The AC leaves re-authentication before prescribing open. Is it required, and is the method password + authenticator code?"
+  },
+  {
+   "id": "OQ-VB-02",
+   "route": "/physician/cases/* → Confirm & approve dialog",
+   "ac": "AC-EPIC-ERX-US-008.2, AC-EPIC-CFG-US-019.3",
+   "question": "The approve dialog counts the whole pharmacy note, including the state statute and the 110-character universal footer, as \"199/210\". Does the 210-character limit include the auto-added statute and footer? If so, the physician has about 100 characters left."
+  },
+  {
+   "id": "OQ-VB-03",
+   "route": "/physician/account#profile",
+   "ac": "AC-EPIC-USR-US-001.1",
+   "question": "Design vs AC conflict: the profile shows photo, name, credentials, board certification, signature and bio, but no NPI field (NPI is shown only in Team & access). The AC says the clinician edits name, credentials and NPI on the profile. Where is the NPI edited?"
+  },
+  {
+   "id": "OQ-VB-04",
+   "route": "/admin#practice",
+   "ac": "AC-EPIC-USR-US-002.1, AC-EPIC-USR-US-002.2",
+   "question": "The design now has a Practice profile screen (legal name, website, email, phone, fax, street address, city, state, ZIP). Confirm these are the fields, and that the prescription's practice contact and fax come from here."
+  },
+  {
+   "id": "OQ-VB-05",
+   "route": "/admin#audit",
+   "ac": "AC-EPIC-AUDIT-US-004.2",
+   "question": "Do Last 7 / 30 / 90 days count calendar days (from midnight) or a rolling window from now, and in which timezone?"
+  },
+  {
+   "id": "OQ-VB-06",
+   "route": "/admin#audit",
+   "ac": "AC-EPIC-AUDIT-US-004.4",
+   "question": "Not yet in design: no Export control was found on the Audit log tab, but the AC requires exporting the current filter. Where is export offered?"
+  },
+  {
+   "id": "OQ-VB-07",
+   "route": "/admin#restrictions",
+   "ac": "AC-EPIC-CFG-US-011.1",
+   "question": "Design vs AC conflict: the design lists restriction types not in the AC (Trying to conceive, Age 65+, BMI, Medical condition, Current medication), and Add restriction has only Name and Answer type, with no patient-facing short reason (AC item 5). Confirm the types, and where the reason is set."
+  },
+  {
+   "id": "OQ-VB-08",
+   "route": "/physician/account#profile (Medical licences)",
+   "ac": "AC-EPIC-CFG-US-018.4",
+   "question": "Each licence has a \"Show on the public credentials page\" switch. The AC says the public page lists the licensed states from the record. May a licensed state be hidden from the public page?"
+  },
+  {
+   "id": "OQ-VB-09",
+   "route": "/admin#team",
+   "ac": "AC-EPIC-USR-US-003.2, AC-EPIC-USR-US-003.4",
+   "question": "Invited users have Resend invite, Open invite email and Cancel invite actions. The roles shown include Owner, Practice admin and (in the audit log) Nurse practitioner. Confirm the invite actions and the role names against Super Admin / Physician / Staff."
+  },
+  {
+   "id": "OQ-VB-10",
+   "route": "/physician/account#security",
+   "ac": "AC-EPIC-AUTH-US-001.1",
+   "question": "Sign-in & security shows Authenticator app (On / Set up again) and Recovery codes. Confirm the second-factor method is an authenticator app, and whether recovery codes are in scope (no story covers them)."
+  },
+  {
+   "id": "OQ-VB-11",
+   "route": "/admin#hours",
+   "ac": "AC-EPIC-CFG-US-016.1, AC-EPIC-CFG-US-016.2",
+   "question": "The closure calendar disables past dates, and hours are chosen in 30-minute steps with an on/off switch per day. Confirm that a closure cannot start in the past, and confirm the 30-minute granularity."
+  },
+  {
+   "id": "OQ-VB-12",
+   "route": "/admin#medications",
+   "ac": "AC-EPIC-CFG-US-020.2",
+   "question": "Add medication also has Variant, Labeler, Sent with, OTC, Brand only and Notes, which are not in the AC. Confirm these fields and what they do."
+  }
+ ],
+ "designOnly": [
+  {
+   "route": "/physician (user menu)",
+   "element": "\"Decline card on approval\" toggle",
+   "note": "Demo control in the prototype; not a product feature"
+  },
+  {
+   "route": "/physician/account#security",
+   "element": "Recovery codes (View new codes)",
+   "note": "No story; see OQ-VB-10"
+  },
+  {
+   "route": "/physician/account#profile",
+   "element": "Upload photo, Board certification, Bio",
+   "note": "Not in AC-EPIC-USR-US-001.1; they may feed the public credentials page (EPIC-WEB-US-011, Patient Portal tab)"
+  },
+  {
+   "route": "/admin#team",
+   "element": "Rows per page (10 / 25 / 50 / 100) and pagination",
+   "note": "No AC"
+  },
+  {
+   "route": "/admin#medications",
+   "element": "Variant, Labeler, Sent with, OTC, Brand only, Notes",
+   "note": "See OQ-VB-12"
+  },
+  {
+   "route": "/admin#restrictions",
+   "element": "Restriction types Trying to conceive, Age, BMI, Medical condition, Current medication",
+   "note": "See OQ-VB-07"
+  },
+  {
+   "route": "/admin#team → Add user",
+   "element": "Per-user permission switches (\"4 of 5\")",
+   "note": "Already open in AC-EPIC-USR-US-005.4 item 2"
+  },
+  {
+   "route": "/physician (header) → Search patients ⌘K",
+   "element": "Opens \"This page couldn't load\"",
+   "note": "Design defect; it belongs to EPIC-QUEUE-US-003 (tab 02, worker VA)"
+  }
+ ],
+ "screensChecked": [
+  "/physician/cases/* (Approve & Prescribe, Edit Rx, Change pharmacy, Confirm it's you)",
+  "/physician/messages (All, Needs reply, Reopen requests, Intake-routed, Templates, thread, Resolve, Send reply)",
+  "/physician/account#profile",
+  "/physician/account#security",
+  "/admin (Conditions + condition editor)",
+  "/admin#questionnaires (+ category, Add category)",
+  "/admin#eligibility",
+  "/admin#hours (+ Add closure)",
+  "/admin#libraries (+ New template, template detail)",
+  "/admin#routing",
+  "/admin#pharmacy-notes",
+  "/admin#faq",
+  "/admin#medications (+ Add/Edit medication, Deactivate)",
+  "/admin#restrictions (+ Add restriction, Allergy)",
+  "/admin#practice",
+  "/admin#team (+ Add user, row actions)",
+  "/admin#audit (chips, period, sort, entry details)",
+  "msg-matrix (patient compose topics vs routing config)"
+ ]
+}

@@ -1,0 +1,464 @@
+ECURA HEALTH
+EMR Developer Specification
+Phase 1 · Phase 2 · Phase 3 — Full Platform Architecture
+Foundation requirements · Database schema · Business logic · Integration points · Scalability
+Ecura Health  ·  Confidential  ·  For Development Team Only  ·  2025
+[TABLE]
+Phase 1 New acute visits $39.99/visit MVP — build first | Phase 2 Chronic refills $39.99/refill +3–4 weeks dev | Phase 3 Subscriptions $99–499/quarter +8–12 weeks dev
+[/TABLE]
+# How to Read This Document
+This document is written for the software development team building the Ecura Health EMR platform. It is organized as a complete specification covering all three phases of the product. Read it in full before writing any database schema or API design. Decisions made in Phase 1 architecture directly affect how much rework is required to add Phases 2 and 3.
+[TABLE]
+The most important sentence in this document Build the Phase 1 EMR as if Phases 2 and 3 already exist. Add the fields, tables, and flags now — even if they are null for all current patients. Retrofitting a live production database to add subscription management, lab tracking, and panel views costs 40–60% more than building it correctly from the start.
+[/TABLE]
+## Document structure
+Section 1 — Platform overview and three-phase model summary
+Section 2 — Core database schema (required for all phases)
+Section 3 — Phase 1 EMR specification (acute visit workflow)
+Section 4 — Phase 2 EMR specification (refill workflow)
+Section 5 — Phase 3 EMR specification (subscription and monitoring)
+Section 6 — API and integration specifications
+Section 7 — Security, compliance, and audit requirements
+Section 8 — Scalability and future-proofing guidelines
+# Section 1 — Platform Overview
+Ecura Health is an asynchronous telemedicine platform. Patients complete structured intake forms. A licensed physician reviews submissions and issues prescriptions without real-time video or audio contact. The platform operates across three phases of increasing clinical complexity and business model sophistication.
+[TABLE]
+PHASE 1 — ACUTE VISIT — MVP The patient submits a structured intake form (Condition Intake Form / CIF) for a new acute condition. The physician reviews the submission in their EMR dashboard, performs a pre-decision acknowledgment, and approves or declines. On approval, the prescription is sent electronically to the patient's selected pharmacy and the patient is charged $39.99. →  46 conditions at launch →  Patient portal + physician EMR dashboard →  Condition Intake Forms (CIFs) per condition →  E-prescribing integration →  Stripe payment processing →  SMS notification on decision →  Same physician every visit
+[/TABLE]
+[TABLE]
+PHASE 2 — REFILL VISIT — CHRONIC CONDITIONS Existing patients with a diagnosed chronic condition (hypertension, hyperlipidemia, hypothyroidism) return for prescription refills using a monitoring-focused CIF. The physician reviews a structured check-in covering symptom changes, lab currency, new medications, and adherence. Same $39.99 pricing. No new diagnosis — refill only. →  Three conditions at launch: HTN, Hyperlipidemia, Hypothyroidism →  Refill-specific CIFs with monitoring questions →  Lab currency tracking (BMP, lipid panel, TSH) →  Clonidine hard-stop exclusion logic →  Physician sees prior refill history alongside current submission →  Same workflow as Phase 1 — different visit_type flag
+[/TABLE]
+[TABLE]
+PHASE 3 — SUBSCRIPTION — CHRONIC CARE MANAGEMENT Enrolled patients pay a quarterly or annual subscription for ongoing management of their chronic condition. The system generates quarterly check-in prompts automatically. The physician reviews submissions and approves refills on a scheduled basis. A monitoring dashboard shows all enrolled patients with their key metrics, lab status, trends, and alerts. →  Quarterly recurring billing via Stripe Subscriptions →  Automated check-in scheduling and reminders →  Patient monitoring panel with traffic-light status →  Lab tracking dashboard per patient →  Outreach queue for silent or flagged patients →  Subscription renewal management →  PHQ-9 / GAD-7 scoring for mental health conditions (future) →  Diabetes HbA1c tracking (future)
+[/TABLE]
+# Section 2 — Core Database Schema
+The following tables must be designed and built before Phase 1 launches. Fields marked [P2] are null for Phase 1 patients but must exist in the schema. Fields marked [P3] are null for Phase 1 and Phase 2 patients. Do not create separate tables for different phases — use one extensible schema with nullable fields and type flags.
+[TABLE]
+TABLE: PATIENTS
+[/TABLE]
+[TABLE]
+Field | Type / Constraints | Description
+id | UUID PRIMARY KEY | Unique patient identifier
+created_at | TIMESTAMP NOT NULL | Account creation timestamp
+first_name | VARCHAR(100) NOT NULL | Legal first name — from identity verification
+last_name | VARCHAR(100) NOT NULL | Legal last name — from identity verification
+date_of_birth | DATE NOT NULL | Used for 18+ age verification at every visit
+email | VARCHAR(255) UNIQUE NOT NULL | Login credential and receipt delivery
+phone | VARCHAR(20) NOT NULL | SMS notification delivery
+state | VARCHAR(2) NOT NULL | State of residence — checked against licensed states list
+sms_consent | BOOLEAN DEFAULT FALSE | SMS opt-in — must be TRUE before any SMS is sent
+sms_consent_date | TIMESTAMP NULL | When SMS consent was given
+identity_verified | BOOLEAN DEFAULT FALSE | Set TRUE after ID document review
+identity_verified_at | TIMESTAMP NULL | When ID verification was completed
+id_document_url | TEXT NULL | S3 URL of uploaded government ID (encrypted at rest)
+preferred_pharmacy_name | VARCHAR(255) NULL | Display name of preferred pharmacy
+preferred_pharmacy_address | TEXT NULL | Full address of preferred pharmacy
+preferred_pharmacy_ncpdp | VARCHAR(20) NULL | NCPDP pharmacy identifier for e-prescribing
+drug_allergies | TEXT NULL | Free-text allergy list — surfaced prominently in EMR
+current_medications | TEXT NULL | Free-text current medication list
+chronic_conditions | TEXT[] NULL | [P2] Array of condition codes — e.g. {HTN, HYPERLIPIDEMIA}
+subscription_status | VARCHAR(20) NULL | [P3] none | active | paused | cancelled
+subscription_tier | VARCHAR(20) NULL | [P3] quarterly | annual
+subscription_start_date | DATE NULL | [P3] When subscription began
+subscription_renewal_date | DATE NULL | [P3] Next renewal date
+next_checkin_due_date | DATE NULL | [P3] Next quarterly check-in due date
+stripe_customer_id | VARCHAR(100) NULL | Stripe customer ID for payment processing
+stripe_subscription_id | VARCHAR(100) NULL | [P3] Stripe subscription ID for recurring billing
+assigned_physician_id | UUID NULL | FK → physicians.id — same physician always
+portal_last_login | TIMESTAMP NULL | For engagement tracking and silent-patient detection
+is_active | BOOLEAN DEFAULT TRUE | Soft delete flag
+[/TABLE]
+[TABLE]
+TABLE: VISITS
+[/TABLE]
+This is the most important table in the system. Do not create separate tables for acute visits, refill visits, and subscription check-ins. Use one visits table with a visit_type field. This allows a single review workflow in the physician EMR with conditional logic based on type.
+[TABLE]
+Field | Type / Constraints | Description
+id | UUID PRIMARY KEY | Unique visit identifier — shown to patient and physician
+created_at | TIMESTAMP NOT NULL | When the patient submitted the intake form
+patient_id | UUID FK → patients.id | The submitting patient
+physician_id | UUID FK → physicians.id | The reviewing physician — assigned at submission
+visit_type | VARCHAR(30) NOT NULL | acute | refill | subscription_checkin
+condition_code | VARCHAR(50) NOT NULL | e.g. UTI, HTN, HYPERLIPIDEMIA, HYPOTHYROIDISM
+condition_name | VARCHAR(255) NOT NULL | Human-readable condition name
+status | VARCHAR(30) NOT NULL | submitted | under_review | approved | rejected | referred | clarification_requested | escalated | expired
+cif_responses | JSONB NOT NULL | Full structured intake form responses — never alter after submission
+cif_version | VARCHAR(20) NOT NULL | Version of CIF used — e.g. "UTI_v2" — for audit trail
+physician_ack_at | TIMESTAMP NULL | When physician checked the acknowledgment checkbox
+physician_decision_at | TIMESTAMP NULL | When physician took final action
+decision_reason | TEXT NULL | For rejections — free-text reason logged in chart
+rejection_codes | TEXT[] NULL | Array of selected rejection reason codes
+chart_note | TEXT NULL | Auto-generated SOAP note — editable before finalizing
+chart_note_finalized_at | TIMESTAMP NULL | When physician saved final chart note
+prescription_1_name | VARCHAR(255) NULL | Primary medication prescribed
+prescription_1_sig | VARCHAR(255) NULL | Sig — directions for use
+prescription_1_qty | VARCHAR(50) NULL | Dispense quantity
+prescription_1_refills | INTEGER DEFAULT 0 | Number of refills authorized
+prescription_2_name | VARCHAR(255) NULL | Add-on medication (e.g. Pyridium)
+prescription_2_sig | VARCHAR(255) NULL | Sig for add-on
+pharmacy_name | VARCHAR(255) NULL | Pharmacy name at time of visit — snapshot
+pharmacy_ncpdp | VARCHAR(20) NULL | NCPDP ID at time of visit
+erx_sent_at | TIMESTAMP NULL | When e-prescription was transmitted
+erx_reference | VARCHAR(100) NULL | E-prescribing system reference number
+charged_at | TIMESTAMP NULL | When Stripe charge was executed
+charge_amount | DECIMAL(8,2) NULL | Amount charged — always 39.99 for Phase 1 and 2
+stripe_payment_intent | VARCHAR(100) NULL | Stripe PaymentIntent ID for this visit
+sms_sent_at | TIMESTAMP NULL | When patient notification SMS was sent
+sms_content | TEXT NULL | Exact SMS text sent — for audit
+subscription_id | UUID NULL | [P3] FK → subscriptions.id if part of a subscription cycle
+lab_snapshot | JSONB NULL | [P2] Snapshot of key lab values at time of refill submission
+flags | TEXT[] NULL | System-generated flags — e.g. {LAB_OVERDUE, BP_ELEVATED, TSH_HIGH}
+clarification_sent_at | TIMESTAMP NULL | When clarification request was sent to patient
+clarification_response | TEXT NULL | Patient response to clarification request
+clarification_response_at | TIMESTAMP NULL | When patient responded
+expires_at | TIMESTAMP NULL | Visit auto-expiry — for clarification non-response after 72 hours
+[/TABLE]
+[TABLE]
+TABLE: PATIENT_LABS
+[/TABLE]
+Build this table from day one. Phase 2 and Phase 3 both require lab currency checking. Even if Phase 1 patients never upload labs, the table must exist so Phase 2 can be added without a schema migration.
+[TABLE]
+Field | Type / Constraints | Description
+id | UUID PRIMARY KEY | Lab record identifier
+patient_id | UUID FK → patients.id | Patient this lab belongs to
+visit_id | UUID FK → visits.id NULL | Visit this lab was uploaded for — nullable
+lab_type | VARCHAR(50) NOT NULL | TSH | BMP | CMP | LIPID_PANEL | HbA1c | LFT | CK | PHQ9 | GAD7 | OTHER
+result_value | VARCHAR(100) NULL | Numeric result — e.g. "2.1" or "138/82" or "7.4%"
+result_unit | VARCHAR(30) NULL | mIU/L | mg/dL | % | mmHg | etc.
+result_date | DATE NOT NULL | Date lab was drawn — patient-reported or parsed from document
+normal_range_low | VARCHAR(30) NULL | Reference range low — populated from lab document if parseable
+normal_range_high | VARCHAR(30) NULL | Reference range high
+result_status | VARCHAR(20) NULL | normal | low | high | critical | unknown
+document_url | TEXT NULL | S3 URL of uploaded lab document (PDF or image)
+uploaded_by | VARCHAR(20) NOT NULL | patient | physician | system
+uploaded_at | TIMESTAMP NOT NULL | When the record was created
+reviewed_by | UUID NULL FK → physicians.id | Physician who reviewed this lab
+reviewed_at | TIMESTAMP NULL | When physician reviewed
+physician_note | TEXT NULL | Physician note on this lab result
+is_current | BOOLEAN DEFAULT TRUE | False if superseded by a newer result of same type
+[/TABLE]
+[TABLE]
+TABLE: MESSAGES
+[/TABLE]
+[TABLE]
+Field | Type / Constraints | Description
+id | UUID PRIMARY KEY | Message identifier
+patient_id | UUID FK → patients.id NOT NULL | Patient this message belongs to
+visit_id | UUID FK → visits.id NULL | Associated visit — nullable for general messages
+sender_type | VARCHAR(20) NOT NULL | patient | physician | system | autoresponder
+sender_id | UUID NULL | Physician ID if sender_type is physician
+message_type | VARCHAR(30) NOT NULL | patient_message | physician_reply | autoresponse | clarification_request | system_notification
+topic | VARCHAR(50) NULL | rx_status | side_effect | not_improving | medication_question | general
+subject | VARCHAR(255) NULL | Message subject — auto-populated from topic
+body | TEXT NOT NULL | Full message content
+is_read_by_patient | BOOLEAN DEFAULT FALSE | Message center read status
+is_read_by_physician | BOOLEAN DEFAULT FALSE | Physician inbox read status
+created_at | TIMESTAMP NOT NULL | When message was created
+auto_resolved | BOOLEAN DEFAULT FALSE | Whether autoresponder handled without physician
+auto_resolve_template | VARCHAR(100) NULL | Which autoresponder template was used
+escalated_to_physician | BOOLEAN DEFAULT FALSE | Overrode autoresponder — needs physician reply
+[/TABLE]
+[TABLE]
+[P3] TABLE: SUBSCRIPTIONS
+[/TABLE]
+[P3] Build this table schema now. Leave it empty. When Phase 3 launches, rows are inserted here. If you build it later you will need a deployment window and migration script on a live database.
+[TABLE]
+Field | Type / Constraints | Description
+id | UUID PRIMARY KEY | Subscription identifier
+patient_id | UUID FK → patients.id NOT NULL | Subscribed patient
+physician_id | UUID FK → physicians.id NOT NULL | Managing physician
+condition_code | VARCHAR(50) NOT NULL | HTN | HYPERLIPIDEMIA | HYPOTHYROIDISM | DM2 | ANXIETY
+tier | VARCHAR(20) NOT NULL | quarterly | annual
+status | VARCHAR(20) NOT NULL | active | paused | cancelled | past_due | pending_review
+start_date | DATE NOT NULL | Subscription start date
+current_period_start | DATE NOT NULL | Current billing period start
+current_period_end | DATE NOT NULL | Current billing period end — renewal date
+next_checkin_due | DATE NOT NULL | When the next quarterly check-in form is due
+checkin_reminder_sent_at | TIMESTAMP NULL | When 30-day reminder SMS was sent
+overdue_alert_sent_at | TIMESTAMP NULL | When overdue alert was sent (30 days past due)
+price_quarterly | DECIMAL(8,2) NOT NULL | Price per quarter at time of enrollment
+price_annual | DECIMAL(8,2) NULL | Annual price if annual tier
+stripe_subscription_id | VARCHAR(100) NOT NULL | Stripe Subscription ID for recurring billing
+stripe_price_id | VARCHAR(100) NOT NULL | Stripe Price ID for this tier
+cancelled_at | TIMESTAMP NULL | If cancelled — when
+cancel_reason | VARCHAR(100) NULL | patient_request | non_renewal | clinical_escalation | payment_failure
+enrollment_visit_id | UUID FK → visits.id NULL | The visit that triggered enrollment
+total_checkins_completed | INTEGER DEFAULT 0 | Running count of completed check-ins
+last_checkin_at | TIMESTAMP NULL | Most recent check-in submission timestamp
+last_refill_approved_at | TIMESTAMP NULL | Most recent refill approval timestamp
+notes | TEXT NULL | Physician notes on this subscription
+[/TABLE]
+[TABLE]
+TABLE: PHYSICIANS
+[/TABLE]
+[TABLE]
+Field | Type / Constraints | Description
+id | UUID PRIMARY KEY | Physician identifier
+name | VARCHAR(255) NOT NULL | Full legal name as it appears on license
+npi | VARCHAR(10) UNIQUE NOT NULL | 10-digit NPI number
+dea_number | VARCHAR(20) NULL | DEA number for controlled substance prescribing if applicable
+email | VARCHAR(255) UNIQUE NOT NULL | Login credential
+password_hash | TEXT NOT NULL | Bcrypt hash — never store plaintext
+licensed_states | VARCHAR(2)[] NOT NULL | Array of state codes where licensed — e.g. {CT, MA}
+is_active | BOOLEAN DEFAULT TRUE | Whether physician account is active
+default_sla_hours | INTEGER DEFAULT 2 | Target response time in hours
+notification_sms | VARCHAR(20) NULL | SMS for new visit alerts
+notification_email | VARCHAR(255) NULL | Email for new visit alerts
+phase3_enabled | BOOLEAN DEFAULT FALSE | [P3] Whether this physician has Phase 3 activated
+[/TABLE]
+[TABLE]
+TABLE: AUDIT_LOG
+[/TABLE]
+Every clinical action must be logged here. This is not optional — it is a legal requirement for telemedicine prescribing. The audit log is append-only. No row is ever updated or deleted.
+[TABLE]
+Field | Type / Constraints | Description
+id | UUID PRIMARY KEY | Log entry identifier
+created_at | TIMESTAMP NOT NULL DEFAULT NOW() | When the action occurred — server time, never client time
+actor_type | VARCHAR(20) NOT NULL | physician | patient | system
+actor_id | UUID NOT NULL | ID of the physician, patient, or system process
+action | VARCHAR(100) NOT NULL | visit.approved | visit.rejected | visit.acknowledged | prescription.sent | charge.processed | message.sent | lab.reviewed | subscription.created | subscription.cancelled | etc.
+entity_type | VARCHAR(50) NOT NULL | visit | patient | subscription | lab | message | prescription
+entity_id | UUID NOT NULL | ID of the affected record
+metadata | JSONB NULL | Additional context — e.g. {old_status: "submitted", new_status: "approved"}
+ip_address | INET NULL | IP address of actor — for physician actions
+user_agent | TEXT NULL | Browser/device info for physician actions
+[/TABLE]
+# Section 3 — Phase 1 EMR Specification
+Phase 1 is the MVP. It handles acute, one-time patient visits. The physician EMR has one primary workflow: reviewing submitted intake forms, performing the pre-decision acknowledgment, and taking action. Everything in Phase 1 must work perfectly before Phase 2 or Phase 3 development begins.
+## 3.1 Physician EMR — Visit Queue
+The visit queue is the physician's primary workspace. It shows all submitted visits awaiting review, ordered by submission time (oldest first, with urgent flags surfaced to the top).
+[TABLE]
+Queue display fields | Patient name · Age and sex · Condition · Visit ID · Submission time · Time in queue · Visit type badge (Phase 1/2/3) · Urgency flags · New/returning indicator
+Filtering | Filter by status (submitted, clarification pending, escalated) · Filter by condition category · Filter by urgency · Sort by time or condition
+Batch operations | Mark multiple visits as reviewed · Bulk clarification send — for future use, not required in MVP
+Real-time updates | Queue refreshes without page reload (websocket or polling at 30-second intervals) · New visit notification badge in browser tab
+Empty state | When queue is empty, show daily stats summary: visits completed, revenue generated, response time average
+[/TABLE]
+## 3.2 Physician EMR — Visit Detail View
+When the physician selects a visit from the queue, the detail view opens. This is the clinical workspace for the encounter.
+### Tabs in the visit detail view
+Intake Form — displays all CIF responses in structured Q&A format, with drug allergy flags, state eligibility badge, and identity verification status. All potential contraindications are surfaced with colored pills.
+Visit History — prior Ecura Health visits for this patient, with conditions, prescriptions issued, and outcomes. Message history for this patient.
+Photos — government ID with verification detail. Clinical photos for dermatology conditions. Photo quality requirements table by condition.
+Chart Note — auto-generated SOAP note from CIF responses. Editable by physician before finalizing. Stores separately from CIF responses.
+### Pre-decision acknowledgment
+A single checkbox the physician must check before any action button is enabled. Exact wording:
+[TABLE]
+Required acknowledgment text I have reviewed this patient's responses, allergies, medications, medical history, pregnancy status, state eligibility, and identity verification — and I confirm this visit is appropriate for asynchronous treatment.
+[/TABLE]
+Implementation: all five action buttons (Approve, Reject, Clarify, Refer, Escalate) are disabled until the checkbox is checked. The checkbox check event is logged in audit_log with action "visit.acknowledged" and a timestamp. Resetting the acknowledgment (when physician moves to next visit) is logged with action "visit.acknowledgment_reset".
+## 3.3 Decision Panel — Action Buttons
+[TABLE]
+Approve & Prescribe | Shows prescription summary panel. Physician can edit medication, sig, quantity, refills. One confirm button triggers: (1) E-prescription transmission, (2) Stripe charge $39.99, (3) Receipt generation, (4) Chart note auto-save, (5) Visit status → approved, (6) SMS to patient. Completion overlay shows developer-facing detail of what happened.
+Edit Rx | Alternate medication selector for same condition — e.g. different UTI antibiotic based on allergy. Shows list of alternatives. Selecting one updates the prescription panel before confirm.
+Reject Visit | Physician selects rejection reason(s) from a preset grid. Optional internal chart note. One confirm button triggers: visit status → rejected, patient notification (no charge). Completion popup shows: "Visit rejected. Reason: [X]. In the live system this would: mark rejected, send notification, no charge, log in EMR."
+Request Clarification | Physician sends a question to the patient via portal. Visit status → clarification_requested. Visit auto-expires 72 hours after clarification is sent if patient does not respond. Physician should use sparingly — each clarification request is an opportunity to improve the CIF.
+Refer — In-Person | No prescription issued. No charge. Patient directed to in-person care. Reason logged in chart. Patient receives portal message.
+Escalate / Flag | Routes to covering physician, quality review, or flags for follow-up. Eight reason options. Does not automatically resolve the visit. Internal note logged.
+[/TABLE]
+## 3.4 SMS Notification Rules
+[TABLE]
+Hard rule — no PHI in SMS ever SMS messages must never contain: condition name, medication name, diagnosis, prescription details, or any clinical information. SMS text is limited to: visit status notification + portal URL only. Full details are available in the patient portal only. This applies to all three phases.
+[/TABLE]
+[TABLE]
+Approved | Your Ecura Health visit is complete. Your prescription has been sent to your pharmacy. Log in to your portal for details. ecurahealth.com/portal
+Rejected | Your Ecura Health visit has been reviewed. We were unable to approve your request at this time. Log in to your portal for details and next steps.
+Clarification | Your Ecura Health physician has a follow-up question about your visit. Log in to your portal to respond.
+Referred | Your Ecura Health visit has been reviewed. Your physician recommends an in-person evaluation. Log in to your portal for details.
+P3 — Refill approved | Your Ecura Health prescription has been renewed. Log in to your portal for details.
+P3 — Check-in due | Your quarterly Ecura Health check-in is due. Log in to your portal to complete it. ecurahealth.com/portal
+P3 — Check-in overdue | Your Ecura Health check-in is overdue. Your refill cannot be processed until your check-in is complete. Log in now.
+[/TABLE]
+## 3.5 Patient Portal — Phase 1 Features
+Home screen — active visit status with step progress, previous visits, quick actions
+My Visits — visit history with status, tap to open detail sheet showing prescription, assessment, charge
+Messages — structured message form with topic selection (5 categories), 3-step compose flow, autoresponder integration, inbox with thread view
+My Prescriptions — pending and past prescriptions with pharmacy detail
+Account — profile, preferred pharmacy, SMS/email preferences, consent records
+Condition intake — linked from conditions page, 17-step questionnaire (UTI example), portal link on completion
+# Section 4 — Phase 2 EMR Specification
+Phase 2 adds refill visits for three chronic conditions: hypertension, hyperlipidemia, and hypothyroidism. From the EMR's perspective, a refill visit is a standard visit with visit_type = "refill". The queue, acknowledgment, and decision panel are identical to Phase 1. The differences are in the CIF, the visit detail display, and the system-generated flags.
+## 4.1 Refill-Specific CIF Data
+The refill CIF collects monitoring data rather than diagnostic data. The EMR must surface key refill-specific fields prominently in the Intake Form tab:
+[TABLE]
+Hypertension refill CIF | Two BP readings with dates · Symptom screen (7 items with escalation flags) · Medication name, dose, adherence · BMP date and result · New medications · Supplements including NSAIDs · Pharmacy
+Hyperlipidemia refill CIF | Statin symptom screen (5 items — muscle pain, dark urine, jaundice) · Medication adherence · Lipid panel date and LDL result · New interaction medications (antifungals, macrolides) · Grapefruit and red yeast rice flag · Pharmacy
+Hypothyroidism refill CIF | Undertreated symptoms (8 items) · Overtreated symptoms (6 items) · Medication name, dose · Empty-stomach dosing confirmation · Calcium/iron supplement timing · TSH date and result · Pregnancy status · Pharmacy
+[/TABLE]
+## 4.2 System-Generated Flags
+The system evaluates refill CIF responses on submission and appends flags to the visit.flags array. These flags surface in the queue (colored chip) and in the visit detail. Physician can override any flag — the flag is informational, not blocking.
+[TABLE]
+Flag code | Trigger condition | Display in EMR
+LAB_OVERDUE | BMP/lipid panel/TSH date > 365 days ago | Amber chip: "Labs 12+ months old"
+LAB_MISSING | No lab date provided when required | Red chip: "No lab on file"
+BP_ELEVATED | Either submitted BP reading systolic > 150 or diastolic > 95 | Amber chip: "BP elevated"
+BP_CRITICAL | Either submitted BP reading systolic > 180 or diastolic > 110 | Red chip: "BP critical — review urgently"
+STATIN_MUSCLE_SX | Patient reports muscle pain or weakness on statin | Red chip: "Statin muscle symptoms"
+STATIN_DARK_URINE | Patient reports dark or cola-colored urine on statin | Red chip: "Dark urine — refer in-person"
+TSH_HIGH | Patient reports TSH result > 4.5 mIU/L | Red chip: "TSH elevated"
+TSH_LOW | Patient reports TSH result < 0.3 mIU/L | Red chip: "TSH suppressed"
+CLONIDINE_REQUEST | CIF medication field contains "clonidine" (case-insensitive) | Hard stop — visit blocked before reaching physician queue
+PREGNANCY_DISCLOSED | Patient answers Yes to pregnancy question | Amber chip: "Pregnancy — medication safety review"
+NEW_INTERACTION_MED | Patient reports new medication from a predefined interaction list | Amber chip: "New interaction-risk medication"
+CARDIAC_EVENT | Patient reports cardiac event in past 12 months | Red chip: "Recent cardiac event — review"
+[/TABLE]
+## 4.3 Clonidine Hard Stop
+This must be implemented as a server-side check, not a client-side UI check. When the refill CIF is submitted, before creating the visit record, the system checks the medication field for the string "clonidine" (case-insensitive, partial match). If found:
+The visit record is not created.
+The patient sees an error message: "We are unable to process a refill for clonidine through Ecura Health. Clonidine requires supervised management due to the risk of rebound hypertension on discontinuation. Please contact your prescribing physician for this refill."
+The attempt is logged in audit_log with action "visit.blocked_clonidine".
+The patient is not charged.
+## 4.4 Lab Currency Check Logic
+For each Phase 2 refill submission, the system checks the patient's most recent lab of the required type from the patient_labs table. If not found or out of window, the LAB_OVERDUE or LAB_MISSING flag is set. The physician sees this flag and decides whether to approve with a reminder, request the lab, or hold the refill.
+[TABLE]
+-- Pseudocode: lab currency check on refill submission  function checkLabCurrency(patient_id, condition_code) { var requirements = { HTN:          { lab_type: "BMP",         max_days: 365 }, HYPERLIPIDEMIA: { lab_type: "LIPID_PANEL", max_days: 365 }, HYPOTHYROIDISM: { lab_type: "TSH",         max_days: 365 }, DM2:          { lab_type: "HbA1c",        max_days: 90  },   // P3 future }; var req = requirements[condition_code]; if (!req) return;  var latest = SELECT * FROM patient_labs WHERE patient_id = $1 AND lab_type = $2 AND is_current = TRUE ORDER BY result_date DESC LIMIT 1;  if (!latest) return addFlag(visit_id, "LAB_MISSING");  var daysSince = (NOW() - latest.result_date) / 86400; if (daysSince > req.max_days) return addFlag(visit_id, "LAB_OVERDUE"); }
+[/TABLE]
+## 4.5 Patient Portal — Phase 2 Additions
+Refill request entry point — separate from new-visit conditions. "Refill an existing prescription" section on conditions page.
+Lab upload — patient can upload PDF or photo of lab result. System creates patient_labs record with document_url and result_date (patient-entered). Physician reviews and confirms.
+Refill history — My Visits shows visit_type badge distinguishing acute vs refill visits.
+Phase 3 upsell — after third refill of same condition, portal shows: "Did you know? Switch to a subscription and save on future refills while getting ongoing monitoring."
+# Section 5 — Phase 3 EMR Specification
+Phase 3 adds subscription-based chronic care management. The EMR gains a new primary workspace: the patient monitoring panel. This is not a queue — it is a panel view of all enrolled patients with their current status, metrics, and alerts. The physician does not wait for patients to come to them; the system surfaces who needs attention.
+## 5.1 Monitoring Dashboard — Patient Panel
+The panel table is the Phase 3 equivalent of the Phase 1 visit queue. It shows all enrolled subscription patients. It is always visible and always up to date. Unlike the queue, it never empties — patients remain on the panel for the duration of their subscription.
+[TABLE]
+Traffic-light status | Each patient row has a colored indicator: Green = stable (all metrics in range, check-in current, labs current) · Amber = needs review (one or more metrics borderline, labs approaching due, or check-in slightly overdue) · Red = flagged (critical value, significant score change, 30+ days silent, lab significantly overdue). System auto-calculates status from structured data — physician can manually override.
+Panel row fields | Status dot · Patient name + age/sex · Condition pills · Last check-in date · Key metric (BP reading / TSH value / LDL / HbA1c / PHQ-9 or GAD-7 score) · Sparkline trend (5 data points) · Alert chip · Next refill date · Subscription plan
+Patient detail side panel | Clicking a row opens a slide-in panel (not a separate page) showing: metric cards for all key values, reading/score trend chart, check-in timeline, action buttons (approve refill / flag / refer / message)
+Filtering and sorting | Filter by condition · Filter by status (red/amber/green) · Filter by labs overdue · Sort by status (red first), by last check-in, by next refill date
+Panel persistence | The panel view is the default view when the physician opens the Phase 3 section. It is not cleared on page refresh. All patient data updates in real-time as check-ins are submitted.
+[/TABLE]
+## 5.2 Subscription Lifecycle
+[TABLE]
+Enrollment | Patient selects subscription from conditions page → completes onboarding check-in (first quarter CIF) → physician reviews and approves enrollment → Stripe subscription created → first charge processed → subscription record created → patient added to monitoring panel
+Quarterly check-in cycle | 30 days before next_checkin_due: send reminder SMS and portal notification · 7 days before: send second reminder · On due date: send final reminder and portal banner · 14 days overdue: add to outreach queue with CHECKIN_OVERDUE flag · 30 days overdue: physician alert — potential silent patient
+Auto-refill approval path | When physician approves a quarterly check-in with no flags: system creates new visit record with visit_type="subscription_checkin" and status="approved" → prescription transmitted → subscription.last_refill_approved_at updated → next_checkin_due calculated → patient notified
+Subscription renewal | Stripe handles recurring billing automatically. On successful renewal: update subscriptions.current_period_start/end, subscriptions.next_checkin_due. On failed payment: status → past_due, send payment failure notification, pause refill processing until resolved.
+Cancellation | Patient-initiated or physician-initiated. On cancel: status → cancelled, cancelled_at timestamp set, cancel_reason recorded, final chart note created, Stripe subscription cancelled, patient removed from monitoring panel at end of current period.
+[/TABLE]
+## 5.3 Outreach Queue
+The outreach queue surfaces patients who need proactive contact. The physician or a staff member works through this queue separately from the visit queue and panel. Items appear automatically based on system rules.
+[TABLE]
+Outreach trigger | Days until triggered | Action available
+Check-in reminder | 30 days before due | Send automated SMS reminder (system action)
+Check-in reminder final | 7 days before due | Send final reminder SMS
+Check-in overdue — mild | 14 days past due | Send outreach SMS — manual physician review
+Check-in overdue — severe | 30 days past due | Physician alert — consider suspension of refills
+Lab overdue reminder | 14 days before 12-month window closes | Send proactive lab reminder SMS
+Lab result uploaded — pending review | When patient uploads a lab | Physician reviews lab result — confirm or flag
+Flagged metric — no follow-up | 3 days after red flag without physician action | Escalation reminder to physician
+Subscription renewal upcoming | 30 days before renewal date | Confirm auto-renew or schedule physician review
+Payment failure | Day of failed charge | Patient payment failure notification + outreach
+[/TABLE]
+## 5.4 Monitoring Data Collection
+Phase 3 patients submit monitoring data through the patient portal on a schedule set by the subscription. For hypertension patients, this is a short BP log form (two readings with dates). For thyroid patients, this is a symptom check (no lab entry needed between quarterly check-ins). All data is stored in the patient_labs table for lab values or in a separate monitoring_readings table for non-lab vitals.
+[TABLE]
+-- New table for Phase 3: monitoring_readings -- Stores non-lab vitals submitted between formal check-ins  CREATE TABLE monitoring_readings ( id              UUID PRIMARY KEY DEFAULT gen_random_uuid(), patient_id      UUID NOT NULL REFERENCES patients(id), subscription_id UUID NOT NULL REFERENCES subscriptions(id), reading_type    VARCHAR(50) NOT NULL,  -- BP_SYSTOLIC | BP_DIASTOLIC | WEIGHT | etc. reading_value   DECIMAL(10,2) NOT NULL, reading_unit    VARCHAR(20),           -- mmHg | lbs | kg reading_date    DATE NOT NULL, submitted_at    TIMESTAMP NOT NULL DEFAULT NOW(), device_source   VARCHAR(50),           -- manual | connected_device | pharmacy_machine physician_note  TEXT, reviewed_at     TIMESTAMP );
+[/TABLE]
+## 5.5 Patient Portal — Phase 3 Additions
+Subscription dashboard — shows current subscription(s) with condition, next check-in date, next renewal date, and a "Submit check-in" button when due.
+BP / vitals logging — short form for bi-weekly BP readings (HTN subscribers). Two readings with date and time. Data feeds the monitoring panel trend chart.
+Lab upload — same as Phase 2 but check-in is gated on lab submission if required for that quarter.
+Monitoring history — patient can see their own trend data: BP over time, TSH values, etc.
+Subscription management — pause, cancel, or upgrade plan. Cancellation confirmation flow with "your refills will stop" notice.
+# Section 6 — Integration Specifications
+## 6.1 E-Prescribing
+[TABLE]
+Recommended provider | Dosespot, DrFirst, or Surescripts-certified partner. Dosespot is the most developer-friendly for telemedicine platforms with a REST API and sandbox environment.
+What it must do | Transmit prescriptions electronically to NCPDP-registered pharmacies by pharmacy ID · Support all standard medications across the 46 conditions · Return transmission confirmation and reference number · Support mail-order pharmacy routing
+Integration point | On physician approval: system calls e-prescribing API with: patient demographics, prescriber NPI, medication name/sig/quantity/refills, pharmacy NCPDP ID. Response contains erx_reference stored in visits table.
+Failure handling | If e-prescription transmission fails: visit status is NOT set to approved. Physician is notified. Patient is NOT charged. System retries once automatically before requiring physician re-action.
+Phase 3 consideration | For Phase 3 subscription refills, the e-prescribing call is identical to Phase 1 and 2. The visit_type does not change how the prescription is transmitted — only how the visit was initiated.
+[/TABLE]
+## 6.2 Payment Processing — Stripe
+[TABLE]
+Phase 1 and 2 billing | PaymentIntent API. Capture-on-approval pattern: create PaymentIntent when patient submits CIF (status: requires_capture) · Capture on physician approval · Cancel PaymentIntent on rejection — no charge. Never store card details — Stripe handles PCI compliance.
+Phase 3 billing | Stripe Subscriptions API. Create Customer and Subscription on enrollment. Stripe handles recurring billing, retry logic, and webhook events. Listen for: invoice.paid, invoice.payment_failed, customer.subscription.deleted, customer.subscription.updated.
+Stripe webhook events | invoice.paid → update subscription.current_period_start/end, trigger check-in scheduling · invoice.payment_failed → status → past_due, notify patient · customer.subscription.deleted → status → cancelled · All webhook events logged in audit_log
+Revenue reporting | Store charge_amount and stripe_payment_intent on each visit. Monthly revenue queries hit the visits table. Subscription MRR queries hit the subscriptions table. Do not rely on Stripe dashboard as source of truth for financial data — keep your own records.
+[/TABLE]
+## 6.3 SMS Notifications — Twilio
+[TABLE]
+Provider | Twilio Programmable Messaging. Register a 10-DLC number for A2P messaging compliance (required for business SMS in the US). Register Ecura Health as a brand and the notification campaigns as message use cases.
+Delivery | All SMS sent server-side on trigger events. Never client-side. Log exact message content and delivery status in messages table (sender_type = "system") and audit_log.
+Opt-out handling | Honor all STOP replies immediately via Twilio webhook. Set patient.sms_consent = FALSE and log in audit_log. Never send SMS to a patient who has opted out — check consent before every send.
+Rate limiting | Do not send more than 3 SMS to a patient in a 24-hour period across all triggers. Implement a send-rate check before each SMS dispatch.
+[/TABLE]
+## 6.4 Lab Integration (Optional — Phase 2 onward)
+[TABLE]
+Phase 2 MVP approach | Manual patient upload only. Patient photographs or scans their lab report and uploads through the portal. System creates patient_labs record. Physician reviews the uploaded document image to extract values. No API integration required for launch.
+Phase 2+ automated approach | Integrate with Health Gorilla or Particle Health (FHIR-based lab aggregators). Pull lab results electronically from Quest, LabCorp, and most hospital systems. Cost: $500–1,500/month depending on volume. Add 4–8 weeks of development. Recommended for Phase 3 launch — manual upload does not scale for a subscription panel.
+Implementation | Patient authorizes data sharing during enrollment. Lab aggregator pulls results matching patient demographics from connected labs. Results are ingested into patient_labs table automatically. Physician reviews and confirms. System recalculates lab currency flags.
+Fallback | If automated pull fails or patient's lab is not in the network, fall back to manual upload. Patient is notified to upload manually.
+[/TABLE]
+## 6.5 Identity Verification
+[TABLE]
+Requirement | Government-issued ID must be verified before any prescription is issued. This is a telemedicine legal requirement, not optional.
+Phase 1 MVP approach | Patient uploads photo of government ID during intake. Physician reviews the uploaded image in the Photos tab of the visit detail. Physician marks as verified. Record stored in patient.id_document_url (encrypted S3 URL) and patient.identity_verified = TRUE.
+Automated option | Stripe Identity or Persona.com for automated ID verification. Patient uploads ID, selfie is matched against ID photo, identity verified without physician review. Adds 1–2 weeks development. Recommended for Phase 3 enrollment automation when subscription volume grows.
+Subsequent visits | Once identity_verified = TRUE, the patient does not need to re-upload for every visit. Physician still sees the ID on file and the verification date. Re-verification required if more than 2 years have passed.
+[/TABLE]
+# Section 7 — Security, Compliance & Audit Requirements
+## 7.1 HIPAA Technical Safeguards
+Encryption at rest: All PHI stored in the database must be encrypted at rest. Use PostgreSQL with encryption or AWS RDS with storage encryption enabled. S3 buckets for uploaded documents must have server-side encryption enabled (SSE-S3 or SSE-KMS).
+Encryption in transit: All API endpoints must use HTTPS/TLS 1.2 minimum. No HTTP endpoints in production. Enforce HSTS. Database connections must use SSL.
+Access controls: Physicians can only access patients assigned to them (physician_id match). Patients can only access their own records. Admin access is logged and restricted. Role-based access control (RBAC) enforced at the API layer, not just the UI.
+Audit logging: Every access to PHI must be logged in audit_log. This includes: reading a visit, viewing a patient record, downloading a lab document, viewing an ID document. Read access logging is as important as write access logging for HIPAA.
+Session management: Physician sessions expire after 4 hours of inactivity. Patient sessions expire after 2 hours. Re-authentication required for sensitive actions (approving a prescription). MFA recommended for physician accounts.
+Business Associate Agreement: Any third-party service that handles PHI (Twilio for SMS content, S3 for documents, e-prescribing vendor, lab aggregator) must have a signed BAA. Maintain a BAA register.
+## 7.2 Data Retention
+[TABLE]
+Medical records | Minimum 7 years from last patient contact per federal guidelines. Some states require longer — check state-by-state. Build soft delete (is_active = FALSE) not hard delete for patient records.
+Audit logs | Permanent — never purged. Audit log is the legal paper trail. Store in a separate, append-only table or system.
+Uploaded documents | ID documents and lab uploads: 7 years minimum. Store in S3 with versioning enabled. Do not allow direct deletion from UI.
+SMS logs | 1 year minimum. TCPA compliance may require longer. Store message content and delivery status.
+[/TABLE]
+## 7.3 State Prescribing Rules
+The platform must enforce state eligibility at every visit submission. The following states do not permit async telemedicine prescribing and must be blocked:
+[TABLE]
+RESTRICTED_STATES = [ "AK", -- Alaska "AZ", -- Arizona "AR", -- Arkansas "DE", -- Delaware "IN", -- Indiana "KS", -- Kansas "KY", -- Kentucky "MN", -- Minnesota "MS", -- Mississippi "NM", -- New Mexico "NY", -- New York "RI", -- Rhode Island "TN", -- Tennessee "VT", -- Vermont "WV", -- West Virginia ]  -- Check at CIF submission, not at account creation. -- Patient state of residence can change. -- Always check against patient-reported state at time of visit. -- Store in cif_responses AND visits.patient_state_at_visit (add this column). -- Physician licensed states (physicians.licensed_states) must also be checked.
+[/TABLE]
+## 7.4 Telemedicine Prescribing Requirements
+Valid prescriber-patient relationship: established via the CIF. Document in chart note that the encounter was via async store-and-forward telemedicine and that clinical assessment is based on patient-submitted structured intake form.
+Ryan Haight Act compliance: the platform is designed for non-controlled substances only. No Schedule II–V controlled substances. If a condition treatment would require a controlled substance, the visit must be declined and patient referred.
+Physician licensure: system must verify that the physician's licensed states (physicians.licensed_states array) includes the patient's state (visits.patient_state_at_visit) before allowing prescription transmission.
+Chart note preservation: chart notes are finalized and locked after physician approval. No modification after locking. Amendments follow a separate amendment workflow (future feature).
+# Section 8 — Scalability and Future-Proofing
+## 8.1 Database Design for Scale
+Use PostgreSQL. It handles JSON (JSONB for CIF responses), arrays (licensed_states, chronic_conditions, flags), full-text search (condition name search), and complex queries for the monitoring panel. Do not use a NoSQL database for primary medical records.
+Index strategy from day one: index visits on (status, physician_id, created_at) for queue queries. Index visits on (patient_id, condition_code) for history queries. Index patient_labs on (patient_id, lab_type, result_date) for currency checks. Index subscriptions on (status, next_checkin_due) for outreach queue queries.
+Avoid N+1 queries: the monitoring panel loads 34–200 patients with metrics. Use joins and aggregation queries, not loops. Test panel load time with 500 patients before launch.
+Read replicas: when patient volume grows beyond 5,000 active patients, add a read replica for reporting and analytics queries. Write to primary, read from replica for dashboards.
+## 8.2 Future Conditions and Phases
+[TABLE]
+Adding new Phase 1 conditions | Create a new CIF JSON schema for the condition. Add the condition code to the allowed list. No database migration required — CIF responses stored as JSONB. New condition live in 1–2 days of development per condition.
+Adding new Phase 2 refill conditions | Define the monitoring CIF, lab requirement, and flag logic for the new condition. Add to the PHASE2_CONDITIONS list and the lab currency check function. Add flag codes. Estimated 1 week per new condition.
+Adding GLP-1 / Ozempic management (Phase 3+) | High-demand future condition. Requires: weight tracking in monitoring_readings, monthly check-ins (not quarterly), side effect screening for GI symptoms, lab monitoring for HbA1c and kidney function. Build on existing Phase 3 infrastructure — no new tables required.
+Multiple physicians | The platform is architected for one primary physician at launch (physicians table, assigned_physician_id on patients). Adding a second physician requires: physician selection logic for new patients, inter-physician visit transfer mechanism, shared vs. exclusive patient panel configuration. No schema changes — the tables already support multiple physicians.
+Telehealth video visits (future) | If synchronous visits are added (required for suicidal ideation escalation in Phase 3 anxiety/depression): add a video_sessions table linked to visits. Store session provider (Zoom SDK, Daily.co), session ID, start/end timestamps, and recording URL if applicable. visit_type gains a new value: "video". Existing async workflow is unaffected.
+Mobile app | Patient portal is built as a responsive web app. For native mobile: API layer must return JSON — no server-rendered HTML. Build REST or GraphQL API from day one, even if the initial client is web-only. This avoids rewriting the backend when mobile is added.
+Analytics and reporting | Build a separate analytics schema from day one: aggregate visit counts, revenue, condition breakdowns, and physician metrics into a reporting table updated nightly. Do not run heavy analytics queries against the production visits table. The monitoring dashboard analytics section queries this reporting table.
+[/TABLE]
+## 8.3 Development Timeline and Sequencing
+[TABLE]
+Phase | Estimated dev time | Key deliverables
+Phase 1 MVP | 14–18 weeks | Patient portal · Physician EMR dashboard · CIF for 46 conditions · E-prescribing · Stripe PaymentIntents · Twilio SMS · Identity verification (manual) · Audit log · State eligibility check · Full visit workflow
+Phase 2 additions | 3–4 weeks after P1 launch | Refill CIF for 3 conditions · Lab upload in patient portal · Lab currency check logic · System-generated flags · Clonidine hard stop · Refill visit_type in EMR · Refill history in patient portal
+Phase 3 additions | 8–12 weeks after P2 stable | Stripe Subscriptions billing · subscriptions table · monitoring_readings table · Patient monitoring panel · Outreach queue · Subscription check-in scheduling · Lab tracking dashboard · Renewals management · BP/vitals logging in patient portal · Subscription management in patient portal
+Phase 3+ (future) | 4–8 weeks per addition | GLP-1 management tier · Diabetes HbA1c tracking · PHQ-9/GAD-7 scoring automation · Automated lab integration (Health Gorilla) · Automated ID verification (Stripe Identity) · Multiple physician support · Native mobile app
+Analytics layer | 2–3 weeks (can overlap P2) | Reporting tables · Revenue dashboard · Condition volume analytics · Physician time tracking · Panel performance metrics
+[/TABLE]
+## 8.4 Technology Stack Recommendations
+[TABLE]
+Database | PostgreSQL 15+ on AWS RDS with automated backups, encryption at rest, and a read replica from the start. Use RDS Multi-AZ for high availability once patient volume justifies the cost (typically after 1,000 active patients).
+Backend API | Node.js with Express or Fastify, OR Python with FastAPI. Either is appropriate. Choose based on your developer's strongest language. RESTful API with JWT authentication. All endpoints versioned (/api/v1/).
+File storage | AWS S3 for all uploaded documents (ID images, lab reports). Signed URLs for secure access (expire after 15 minutes). Never serve files directly from S3 public URLs. Server-side encryption enabled.
+Frontend | React or Next.js for patient portal and physician EMR. Single codebase with role-based routing. Mobile-responsive from day one — significant portion of patients will access on phone.
+Hosting | AWS, GCP, or Azure — any major cloud. Avoid single-server hosting. Use containerized deployment (Docker + ECS or similar) for scalability. Separate environments: development, staging, production.
+Monitoring | Datadog or AWS CloudWatch for application monitoring, error tracking, and uptime alerts. Sentry for error reporting. Set up monitoring before Phase 1 goes live — not after.
+Background jobs | Bull (Node) or Celery (Python) for async tasks: SMS sending, check-in reminders, lab currency recalculation, Stripe webhook processing. Do not run these in request handlers.
+[/TABLE]
+This document is a living specification. It should be updated as the platform evolves and new requirements are identified. All changes to this document require physician review for clinical logic changes and attorney review for compliance-related changes. © 2025 Ecura Health. Confidential — for development team use only.
+
+[COMMENTS]

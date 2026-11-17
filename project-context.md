@@ -7,7 +7,7 @@
 
 - **Name**: Ecura Health ("Where Care Meets Clarity")
 - **Description**: Asynchronous, store-and-forward, cash-pay telemedicine platform. A patient picks a condition, completes a condition-specific intake, chooses a medication from a physician-curated list and a pharmacy, and one physician (Dr. Erica Perez, DO) reviews and signs every case. Prescriptions go electronically to the pharmacy; the patient is charged only on approval. No video, no insurance, no controlled substances.
-- **Repository**: Frontend [TBD] / Backend [TBD]
+- **Repository**: Frontend https://github.com/ecura-health/ecura-health-portal.git / Backend https://github.com/ecura-health/ecura-service.git (both read from branch `code-review`, which holds the latest code)
 - **Team**: Thinkitive Technologies. CTO: Mojib Patel · Project Manager: Pranali Tanpure · BA / PRD owner: Rushabh Deshmukh · Design: Shubham Patil · FE: Nilesh Chavare · BE: Chhagan Raut · QA Manager: Agam Mishra · QA/SDET: Tushar Bhadane, Manish Mohdure
 - **Client**: Ecura Health (Dr. Erica Perez, DO, Connecticut; Eastern time). Legal entity LLC or PLLC [TBD — kick-off call is titled "Ecura Health PLLC"; PRD §12 still lists it as open]
 - **Build scope**: Phase 1 only — acute/situational visits + refill ("bridging") visits for HTN, HLD and hypothyroidism (refill confirmed in Phase 1 on the 26-Oct-2026 call; the client wants a new patient-facing name for "refill" [TBD]). Phase 3 (chronic care subscription, ~1 year out) is architected for, not built
@@ -50,8 +50,8 @@
 
 ## Tech Stack
 
-- **Frontend**: [TBD] — local path: [TBD]
-- **Backend**: Java + Spring Boot (agreed with the client on 26-Oct-2026, KD 21; the Dev Spec's Node.js/Python preference is superseded) — local path: [TBD]
+- **Frontend**: pnpm + Turborepo monorepo (apps: website, patient-portal, provider-portal, gallery) — local path: `frontend/` (gitignored clone; `git -C frontend pull` before every use)
+- **Backend**: Java + Spring Boot (agreed with the client on 26-Oct-2026, KD 21; the Dev Spec's Node.js/Python preference is superseded) — local path: `backend/` (gitignored clone; `git -C backend pull` before every use)
 - **Database**: [TBD]
 - **API Style**: REST, JSON-only, versioned (PRD §11.2, so a native app can follow)
 - **Design**: Logo final; light and dark brand themes; design-system drafts accepted 26-Oct-2026 (live at the design source URL above)

@@ -1,0 +1,1763 @@
+ECURA HEALTH
+Messaging System Reference
+Template Library  ·  Routing Logic & Policy  ·  CDSS Compliance Notes
+Consolidated Master Reference  ·  Supersedes all prior autoresponder documents  ·  Confidential  ·  2026
+[TABLE]
+25 Enhanced conditions | 14 Universal templates | 51 Conditions covered | 3 Response types
+[/TABLE]
+# Section 1 — System Overview & Routing Policy
+This document is the consolidated master reference for the Ecura Health patient messaging system. It supersedes Ecura_AutoResponder_Templates.docx, Ecura_Autoresponder_Templates.docx, and Ecura_Enhanced_Autoresponder_Templates.docx. When the HTML implementation and this document conflict, this document governs intent.
+## How the Messaging System Works
+The message center uses a structured patient intake form instead of a free-text message box. Each combination of condition + topic + sub-option maps to a predetermined response type. The system is a Clinical Decision Support System (CDSS) under the 21st Century Cures Act. The physician of record is notified of every determination and remains accountable for every clinical output. The physician can override any determination at any time.
+## Response Types
+[TABLE]
+✓ INTAKE-ROUTED System sends pre-written response. Physician notified and accountable. Thread locked after delivery. | ⬆ ESCALATE Routed to physician queue with category tag. Holding message sent to patient. | 🚨 URGENT HARD STOP No message sent. Emergency screen shown immediately with 911 button.
+[/TABLE]
+## Thread Locking Policy (Effective 2026)
+All intake-routed threads are permanently locked against patient reply after delivery. When a thread is locked, the patient sees two options: (1) Start a new visit — routes to Step 1 intake. (2) This did not answer my question — opens a structured reason selector with four options, none of which open free-text chat. Options 1–3 escalate to physician queue with an ESC- reference number. Option 4 routes to new intake.
+## 300-Character Limit on Optional Detail
+The optional detail textarea at Step 3 is capped at 300 characters (browser-enforced). A live counter turns amber at 100 remaining and red at 50 remaining. Design intent: physicians already have full structured intake responses. The field is for one additional specific detail only.
+## Global Routing Rules
+[TABLE]
+Patient selection | Condition/timing | System action
+Rx not received | < 4 hours | INTAKE-ROUTED — Rx status with pharmacy details
+Rx not received | ≥ 4 hours | ESCALATE — physician follows up on transmission
+Drug interaction question | Any | INTAKE-ROUTED — redirect to pharmacist
+Dosing question | Answer in visit record | INTAKE-ROUTED — pull from visit summary
+Side effect — orange/red urine | Pyridium prescribed | INTAKE-ROUTED — expected side effect education
+Side effect — rash | Any | ESCALATE (PRIORITY)
+Side effect — breathing/swelling/jaundice | Any | EMERGENCY HARD STOP — 911 shown
+Symptoms not improving | Day 1–2 | INTAKE-ROUTED — expected timeline
+Symptoms not improving | Day 3+ or course finished | ESCALATE
+Refill request | Acute condition | INTAKE-ROUTED — redirect to new visit
+Refill request | Chronic maintenance | ESCALATE
+Significant mood changes | Varenicline | ESCALATE — FDA black box warning
+Thoughts of self-harm | Any | URGENT HARD STOP — 988 crisis line shown
+[/TABLE]
+# Section 2 — Dynamic Variable Reference
+All templates use curly-brace variables populated server-side from the patient’s visit record before delivery. No patient-facing UI should ever display unfilled variable placeholders.
+[TABLE]
+Variable | Data source
+{patient_name} | Patient first name — from account profile
+{pharmacy_name} | Pharmacy selected during intake — from visit record
+{rx_sent_time} | Timestamp prescription transmitted — from EMR log
+{rx_date} | Date prescription sent — from EMR log
+{rx_ref_number} | Unique prescription reference number
+{medication_name} | Name of medication(s) prescribed — from visit record
+{medication_instructions} | Full dosing instructions block — from EMR
+{course_length} | Duration of prescribed course — from visit record
+{condition_name} | Condition being treated — from visit record
+{days_on_treatment} | Calculated: days elapsed since visit date
+{weeks_on_treatment} | Calculated: weeks elapsed since visit date
+{months_on_treatment} | Calculated: months elapsed since visit date
+{outbreak_type} | First or recurrent — from patient intake selection
+{pack_week} | Week 1, 2, or 3 of pill pack — from patient intake selection
+{rash_location} | Body area selected — from patient intake selection
+{symptom_description} | Patient Step 2 structured intake summary
+{escalation_ref} | System-generated escalation reference (ESC-XXXXXXXX)
+[/TABLE]
+# Section 3 — Universal Templates
+These 14 templates apply to all conditions regardless of medication prescribed.
+## U-1: Prescription Not Received — Within 4 Hours
+[TABLE]
+TRIGGER: Prescription status + < 4 hours since visit | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {pharmacy_name} · {rx_sent_time} · {rx_date} · {rx_ref_number}
+[TABLE]
+Hi {patient_name},
+
+Your prescription was sent electronically to {pharmacy_name} on {rx_date} at
+{rx_sent_time}. Pharmacies typically process electronic prescriptions within 1–3 hours.
+
+If your pharmacy still does not have it after 3–4 hours, please call them directly
+and provide your prescription reference number: {rx_ref_number}.
+
+Your pharmacist is available 24 hours a day and is an excellent resource for
+prescription questions.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+## U-2: Prescription Not Received — Beyond 4 Hours
+[TABLE]
+TRIGGER: Prescription status + > 4 hours since visit | ⬆ ESCALATE | Physician notified
+[/TABLE]
+Variables: {patient_name} · {pharmacy_name} · {rx_ref_number}
+[TABLE]
+Hi {patient_name},
+
+Your message has been received and your physician has been notified. We will
+follow up with your pharmacy to confirm the transmission status of your prescription.
+
+We will update you within a few hours. Your prescription reference number is
+{rx_ref_number} — you may provide this to {pharmacy_name} if you call them directly.
+
+Thank you for your patience.
+
+Ecura Health
+[/TABLE]
+## U-3: Drug Interaction Question
+[TABLE]
+TRIGGER: Medication question → drug interactions | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {pharmacy_name}
+[TABLE]
+Hi {patient_name},
+
+For questions about medication interactions, your pharmacist at {pharmacy_name}
+is the best resource. They have access to your complete medication history and
+can give you accurate, personalized guidance immediately — free of charge.
+
+Pharmacists are specifically trained in drug interactions and are available 24
+hours a day at most retail pharmacies.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+## U-4: Dosing Question
+[TABLE]
+TRIGGER: Medication question → dosing / how to take it | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_instructions} · {pharmacy_name}
+[TABLE]
+Hi {patient_name},
+
+Your dosing instructions are included in your visit summary, accessible through
+your Ecura Health portal under “My Visits.”
+
+{medication_instructions}
+
+If you have additional questions about timing, food, or missed doses, your
+pharmacist at {pharmacy_name} can help.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+## U-5: Do I Need to Finish My Medication?
+[TABLE]
+TRIGGER: Medication question → course duration / can I stop early | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name} · {course_length}
+[TABLE]
+Hi {patient_name},
+
+Yes — please finish your full course of {medication_name} even if your symptoms
+improve before the last dose. Stopping a prescription medication early is one of
+the most common reasons conditions return or become harder to treat.
+
+Your prescribed course is {course_length}. Please complete all doses as directed.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+## U-6: Refill Request
+[TABLE]
+TRIGGER: Refill request → any medication from current or prior visit | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {condition_name}
+[TABLE]
+Hi {patient_name},
+
+To request a refill, please start a new visit through your Ecura Health portal
+and select {condition_name}. The follow-up form is shorter than your initial intake
+and takes only a few minutes to complete.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+## U-7: Thank You Message
+[TABLE]
+TRIGGER: Patient sends a thank you or positive message | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name}
+[TABLE]
+Hi {patient_name},
+
+Thank you for your kind message — we are so glad to hear you are feeling better.
+It is a privilege to be able to help.
+
+If you ever need care again, we are here for you.
+
+Ecura Health
+[/TABLE]
+## U-8: Symptoms Not Improving — Day 1
+[TABLE]
+TRIGGER: Symptoms not improving → less than 24 hours on medication | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name}
+[TABLE]
+Hi {patient_name},
+
+It is completely normal not to feel immediate improvement at this stage. Most
+prescription medications require 24–48 hours before meaningful symptom improvement.
+
+Please continue taking {medication_name} as prescribed. Most patients begin to
+feel significantly better by day 2 or 3.
+
+If you develop fever above 101°F, chills, severe pain, vomiting, or difficulty
+breathing, please seek in-person care immediately.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+## U-9: Symptoms Not Improving — Day 2
+[TABLE]
+TRIGGER: Symptoms not improving → 1–2 days on medication | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name} · {condition_name}
+[TABLE]
+Hi {patient_name},
+
+Some residual discomfort during the first 1–2 days of treatment for {condition_name}
+is common. Your medication is working, but it takes time for the underlying
+inflammation to resolve fully.
+
+Please continue taking {medication_name} and complete your full course. If symptoms
+are not showing any improvement at all by day 3, please message us again.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+## U-10: Symptoms Not Improving — Day 3+ or Course Complete (Escalate)
+[TABLE]
+TRIGGER: Symptoms not improving → Day 3+ or completed full course | ⬆ ESCALATE | Physician notified
+[/TABLE]
+Variables: {patient_name}
+[TABLE]
+Hi {patient_name},
+
+Your message has been received and your physician has been notified. A clinical
+review of your situation will be completed and you will hear back shortly.
+
+If your symptoms are worsening, or if you develop fever, severe pain, vomiting,
+or any new symptoms, please seek in-person care at an urgent care clinic or ER.
+
+Thank you for your patience.
+
+Ecura Health
+[/TABLE]
+## U-11: Side Effect — Non-Emergency (Escalate)
+[TABLE]
+TRIGGER: Side effect → rash, persistent nausea, or non-emergency concern | ⬆ ESCALATE | Physician notified
+[/TABLE]
+Variables: {patient_name}
+[TABLE]
+Hi {patient_name},
+
+Your message has been received and your physician has been notified to review
+your concern.
+
+You will receive a response within 24 hours. If your symptoms worsen or you
+develop emergency symptoms — difficulty breathing, facial swelling, or yellowing
+of skin or eyes — please seek emergency care immediately or call 911.
+
+Ecura Health
+[/TABLE]
+## U-12: Emergency Hard Stop — Breathing / Swelling / Jaundice
+[TABLE]
+TRIGGER: Side effect → difficulty breathing, facial swelling, or yellow skin/eyes | 🚨 HARD STOP | Physician notified
+[/TABLE]
+Variables: None — no message sent
+[TABLE]
+[NO MESSAGE IS SENT — emergency screen appears immediately]
+
+Headline: Seek emergency care now
+
+Body: The symptom you selected may indicate a serious allergic reaction or
+medical emergency. Please call 911 or go to your nearest emergency room
+immediately. Do not wait.
+
+Buttons: [Call 911 now]  [I am not in an emergency — go back]
+[/TABLE]
+## U-13: Pharmacy Transfer Request
+[TABLE]
+TRIGGER: Patient wants to transfer prescription to a different pharmacy | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name}
+[TABLE]
+Hi {patient_name},
+
+Transferring your prescription to a different pharmacy is straightforward and
+something your new pharmacy can handle directly on your behalf.
+
+You can initiate the transfer through your new pharmacy’s website or app,
+or by calling your new pharmacy and asking a pharmacist to handle it. They
+will contact your current pharmacy on your behalf.
+
+If the transfer is declined for any reason, please let us know and we will assist.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+## U-14: Blood in Urine During UTI (Non-Pyridium)
+[TABLE]
+TRIGGER: Blood or pink urine during UTI — Pyridium ruled out | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name}
+[TABLE]
+Hi {patient_name},
+
+Noticing blood or a pink tint in your urine during a UTI can occur. When a
+urinary tract infection is present, the bladder lining can become inflamed and
+irritated, which may cause a small amount of bleeding. This should improve as
+the antibiotic works.
+
+Please continue your full antibiotic course as prescribed.
+
+Seek care right away if: bleeding is heavy, urine is dark red or contains clots,
+bleeding worsens while on antibiotics, it has not resolved after your full course,
+or you develop fever, chills, or back/flank pain.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+# Section 4 — Enhanced Intake Conditions (25 Total)
+For each condition below, Step 2 of the patient message form collects structured clinical detail before routing. Branching logic tables show which answer combinations trigger which response type. When a message reaches the physician queue, the physician has a complete clinical mini-assessment and can respond in one reply.
+## Genital Herpes Treatment
+Condition 1 of 25 · Highest message volume. First-outbreak patients are often distressed. Recurrent patients need timely guidance on treatment response.
+Enhanced Intake Branching Logic
+[TABLE]
+Patient selects | Clinical rationale | Outcome
+First outbreak · Day 1–2 | Too early — expected timeline | INTAKE-ROUTED
+First outbreak · Day 3–5 · improving | Normal progress | INTAKE-ROUTED
+First outbreak · Day 3–5 · no change or worse | Possible resistance or failure | ESCALATE
+First outbreak · Course finished · not healed | Extended healing or resistance | ESCALATE
+Recurrent · Day 1–2 | Too early | INTAKE-ROUTED
+Recurrent · Day 3–5 · improving | Normal progress | INTAKE-ROUTED
+Recurrent · Day 3–5 · no change | May need dose adjustment | ESCALATE
+Any · Fever or chills | Systemic involvement | ESCALATE
+Any · Difficulty urinating | Urinary retention — urgent | ESCALATE
+[/TABLE]
+[TABLE]
+TRIGGER: Day 1–2 of antiviral (any outbreak type) | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name}
+[TABLE]
+Hi {patient_name},
+
+It is still early in your treatment course. Antiviral medications for genital
+herpes work by suppressing viral replication rather than eliminating symptoms
+immediately. Most patients begin to notice improvement between days 2 and 4.
+
+Please continue taking {medication_name} exactly as prescribed and complete your
+full course. Keep the affected area clean and dry.
+
+If you develop fever, chills, or difficulty urinating, please message us again
+immediately as these require prompt evaluation.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Day 3–5 + lesions improving | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name}
+[TABLE]
+Hi {patient_name},
+
+Improvement at this stage is a good sign your treatment is working as expected.
+Complete healing typically takes 7–10 days from the start of treatment.
+
+Please finish your full prescribed course. Do not stop early even if you feel
+significantly better — stopping early reduces the likelihood of complete resolution.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Day 3+ · lesions unchanged or worsening | ⬆ ESCALATE | Physician notified
+[/TABLE]
+Variables: {patient_name}
+Physician receives: outbreak type, days on medication, lesion status, new symptoms
+[TABLE]
+Hi {patient_name},
+
+Your physician has been notified and will review your situation. Outbreaks not
+responding as expected after 3–5 days may require evaluation for possible
+antiviral resistance or a dose adjustment.
+
+If you develop fever, chills, difficulty urinating, or rapidly spreading lesions,
+please seek in-person care today.
+
+Ecura Health
+[/TABLE]
+[TABLE]
+TRIGGER: Patient asks about switching to suppressive therapy | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name}
+[TABLE]
+Hi {patient_name},
+
+Daily suppressive antiviral therapy can significantly reduce both the frequency
+of outbreaks and the risk of transmission to sexual partners.
+
+To be evaluated for suppressive therapy, please start a new visit through your
+Ecura Health portal and select Genital Herpes Prevention.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Patient asks about long-term safety of antiviral | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name}
+[TABLE]
+Hi {patient_name},
+
+{medication_name} has been in clinical use for decades and has a well-established
+safety profile for both short-term episodic treatment and long-term daily
+suppressive therapy. The most commonly reported side effects are mild: headache
+and nausea. Serious adverse effects are uncommon.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+## Shingles
+Condition 2 of 25 · Generates urgent messages quickly. Critical branch: eye and ear involvement are medical emergencies requiring same-day in-person evaluation.
+Enhanced Intake Branching Logic
+[TABLE]
+Patient selects | Clinical rationale | Outcome
+Rash near eye or ear (any stage) | Ocular/auricular zoster — hard stop | URGENT HARD STOP
+Vision changes or eye pain | Possible HZO — hard stop | URGENT HARD STOP
+Day 1–3 · trunk/arm/leg · no vision symptoms | Early stage — expected course | INTAKE-ROUTED
+Day 4–7 · improving | Good trajectory | INTAKE-ROUTED
+Day 4–7 · same or worse | Pain management review | ESCALATE
+Day 7+ · no improvement | Post-herpetic neuralgia risk | ESCALATE
+Rash spreading to new area | Possible dissemination | ESCALATE
+Fever present | Systemic involvement | ESCALATE
+[/TABLE]
+[TABLE]
+TRIGGER: Rash near eye or ear OR vision changes | 🚨 HARD STOP | Physician notified
+[/TABLE]
+Variables: None — emergency screen only
+[TABLE]
+[EMERGENCY SCREEN — not a sent message]
+
+Seek in-person care today — do not wait.
+
+A shingles rash near the eye or ear requires same-day evaluation.
+If near your eye: Go to an emergency room or ophthalmologist today.
+Eye involvement can cause permanent vision loss if not treated promptly.
+If near your ear: Go to an emergency room today. Ear involvement
+(Ramsay Hunt syndrome) can cause facial paralysis and hearing loss.
+
+[ CALL 911 button ]  [ Find nearest ER button ]
+[/TABLE]
+[TABLE]
+TRIGGER: Day 1–3 · trunk, arm, leg, or face · no vision symptoms | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name}
+[TABLE]
+Hi {patient_name},
+
+At this early stage it is completely normal not to notice significant improvement.
+Antiviral medications for shingles work by stopping viral replication, reducing
+severity and duration, and lowering the risk of long-term nerve pain.
+
+Please continue {medication_name} as prescribed and complete your full course.
+For pain management, acetaminophen or ibuprofen may help. Cool compresses
+applied gently to the rash can provide some relief. Avoid breaking blisters.
+
+If your rash spreads toward your eye, or you develop fever or vision changes,
+please seek in-person care immediately rather than messaging us.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Day 4–7 · pain same or worse despite antiviral | ⬆ ESCALATE | Physician notified
+[/TABLE]
+Variables: {patient_name}
+Physician receives: rash location, days since onset, pain trend, new symptoms
+[TABLE]
+Hi {patient_name},
+
+Your physician has been notified and will review your situation. Shingles pain
+can be significant and may not improve in parallel with the rash. Pain control
+sometimes becomes the primary focus in the second week of illness.
+
+If your pain is severe and uncontrolled, please seek in-person evaluation today
+rather than waiting for a message response.
+
+Ecura Health
+[/TABLE]
+## Urinary Tract Infection (UTI)
+Condition 3 of 25 · High volume. Most messages are day 1 or 2 impatience. Key branch: duration on medication and whether kidney symptoms are present.
+Enhanced Intake Branching Logic
+[TABLE]
+Patient selects | Clinical rationale | Outcome
+Symptoms · Day 1 | Too early — expected timeline | INTAKE-ROUTED
+Symptoms · Day 2 | Within expected window | INTAKE-ROUTED
+Symptoms · Day 3+ or course finished | Possible resistance | ESCALATE
+Side effect · orange/red urine (Pyridium) | Expected side effect | INTAKE-ROUTED
+Side effect · nausea with Macrobid | Common — take with food | INTAKE-ROUTED
+Side effect · blood in urine (non-Pyridium) | Possible hematuria — educate | INTAKE-ROUTED
+Any · fever, back pain, or chills | Possible pyelonephritis | URGENT HARD STOP
+[/TABLE]
+[TABLE]
+TRIGGER: Orange or red urine discoloration (Pyridium prescribed) | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name}
+[TABLE]
+Hi {patient_name},
+
+The orange or reddish discoloration of your urine is completely normal and
+expected. It is caused by Pyridium (phenazopyridine), a urinary pain reliever
+included with your prescription. This is a known and harmless side effect.
+
+You only need to take Pyridium for 1–2 days alongside your antibiotic. Once
+you stop, the discoloration will resolve.
+
+Please continue your antibiotic as prescribed and complete the full course.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Nausea or upset stomach with Macrobid | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name}
+[TABLE]
+Hi {patient_name},
+
+Nausea is a common side effect of Macrobid (nitrofurantoin), and is significantly
+reduced when the medication is taken with food. If you have not been taking it
+with a meal or snack, please try this for your next dose.
+
+Continue taking your full course. If nausea is severe or you are unable to keep
+the medication down, please contact your pharmacist.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Symptoms Day 3+ or after full course | ⬆ ESCALATE | Physician notified
+[/TABLE]
+Variables: {patient_name}
+Physician receives: days on medication, symptoms present, any fever or back pain
+[TABLE]
+Hi {patient_name},
+
+Your physician has been notified and will review your situation. UTI symptoms
+that persist after 3 days or following a completed antibiotic course may indicate
+a resistant organism and may require a urine culture and possible change in antibiotic.
+
+Please avoid caffeine, alcohol, and citrus until your symptoms resolve.
+
+If you develop fever, chills, or back/flank pain, please seek in-person care
+today as this could indicate a kidney infection.
+
+Ecura Health
+[/TABLE]
+[TABLE]
+TRIGGER: Fever, back pain, or chills reported | 🚨 HARD STOP | Physician notified
+[/TABLE]
+Variables: None
+[TABLE]
+[EMERGENCY SCREEN]
+
+The symptoms you selected may indicate your infection has spread to your kidneys.
+This is a serious condition requiring in-person evaluation today.
+
+Please go to an urgent care clinic or emergency room immediately.
+
+[ CALL 911 button ]  [ Find nearest urgent care button ]
+[/TABLE]
+## Bacterial Vaginosis (BV)
+Condition 4 of 25 · Alcohol interaction questions are high volume. Key branches: days on medication and metronidazole alcohol restriction education.
+Enhanced Intake Branching Logic
+[TABLE]
+Patient selects | Clinical rationale | Outcome
+Symptoms · Day 1–2 | Too early — expected timeline | INTAKE-ROUTED
+Symptoms · Day 3–5 · improving | Expected progress | INTAKE-ROUTED
+Symptoms · Day 5+ · no improvement | Possible resistance or re-infection | ESCALATE
+Side effect · metallic taste or mild nausea | Common with metronidazole | INTAKE-ROUTED
+Medication question · alcohol interaction | Critical — disulfiram-like reaction risk | INTAKE-ROUTED
+New symptoms · fever or pelvic pain | Possible PID | ESCALATE
+[/TABLE]
+[TABLE]
+TRIGGER: Symptoms Day 1–2 | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name}
+[TABLE]
+Hi {patient_name},
+
+It is normal for BV symptoms such as discharge and odor to improve gradually
+over the first 3–5 days of treatment rather than resolving immediately.
+
+Please continue your prescribed course and allow a few more days. Avoid alcohol
+completely if you are taking oral metronidazole.
+
+If symptoms are not improving at all by day 5, or if they worsen, please message
+us again.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Side effect · metallic taste or mild nausea with metronidazole | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name}
+[TABLE]
+Hi {patient_name},
+
+A metallic taste and mild nausea are very common side effects of metronidazole
+and are not a sign that anything is wrong. These typically improve as your body
+adjusts to the medication.
+
+Taking metronidazole with food and staying well hydrated can help reduce nausea.
+The metallic taste resolves when your course is complete.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Medication question · can I drink alcohol? | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name}
+[TABLE]
+Hi {patient_name},
+
+If you were prescribed oral metronidazole (Flagyl): you must avoid ALL alcohol
+— including wine, beer, and alcohol-containing mouthwash or cough syrups —
+for the entire duration of treatment and for 48 hours after your last dose.
+Combining alcohol with metronidazole can cause a serious reaction: severe
+nausea, vomiting, flushing, and rapid heart rate.
+
+If you were prescribed topical or vaginal metronidazole, or clindamycin cream,
+the alcohol restriction does not apply.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Symptoms Day 5+ with no improvement | ⬆ ESCALATE | Physician notified
+[/TABLE]
+Variables: {patient_name}
+Physician receives: medication prescribed, days on treatment, symptoms present, alcohol use
+[TABLE]
+Hi {patient_name},
+
+Your physician has been notified. BV symptoms that do not improve after 5–7
+days of treatment may indicate a resistant organism, a concurrent yeast infection
+triggered by antibiotics, or re-exposure.
+
+Your physician will review your situation and respond shortly.
+
+Ecura Health
+[/TABLE]
+## Yeast Infection
+Condition 5 of 25 · Most messages resolve to timeline education. Single-dose fluconazole takes 24–72 hours to work — the most important patient education point.
+Enhanced Intake Branching Logic
+[TABLE]
+Patient selects | Clinical rationale | Outcome
+Symptoms · Day 1 after single-dose fluconazole | Too early — 24–72 hrs needed | INTAKE-ROUTED
+Symptoms · Day 2–3 · improving | Expected progress | INTAKE-ROUTED
+Symptoms · Day 3+ · no improvement | Possible resistant strain | ESCALATE
+Side effect · nausea, headache, stomach upset | Common with fluconazole | INTAKE-ROUTED
+[/TABLE]
+[TABLE]
+TRIGGER: Symptoms Day 1–2 after single-dose fluconazole | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name}
+[TABLE]
+Hi {patient_name},
+
+Fluconazole (Diflucan) is a single-dose oral antifungal that continues working
+for 24–72 hours after you take it. It is completely normal not to feel
+immediate relief — the medication is still active.
+
+Most patients notice meaningful improvement by day 2–3. Avoid tight-fitting
+clothing, scented soaps, and douching, as these can worsen symptoms.
+
+If you have not noticed any improvement at all by day 3, please message us again.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Side effect · nausea, stomach discomfort, or headache | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name}
+[TABLE]
+Hi {patient_name},
+
+Mild nausea, stomach discomfort, and headache are common and expected side
+effects of fluconazole. These are generally mild and resolve within 1–2 days.
+
+Staying hydrated and taking the medication with food can help.
+
+If you develop yellowing of the skin or eyes, please seek in-person care.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Symptoms Day 3+ with no improvement | ⬆ ESCALATE | Physician notified
+[/TABLE]
+Variables: {patient_name}
+Physician receives: medication prescribed, days on treatment, symptom severity, prior yeast infections
+[TABLE]
+Hi {patient_name},
+
+Your physician has been notified. Some yeast infections are caused by strains
+less responsive to fluconazole (most commonly Candida glabrata) or may require
+a longer course. Your physician will review and may recommend a follow-up treatment.
+
+Ecura Health
+[/TABLE]
+## Birth Control
+Condition 6 of 25 · High volume of protocol-driven messages. Missed pill and bleeding questions have standardized answers based on 2–3 data points.
+Enhanced Intake Branching Logic
+[TABLE]
+Patient selects | Clinical rationale | Outcome
+Missed 1 pill · any point | Take missed pill immediately, continue | INTAKE-ROUTED
+Missed 2 pills · Week 1 or 2 | Take 2 pills x2 days, backup 7 days | INTAKE-ROUTED
+Missed 2 pills · Week 3 | Discard pack, start new, backup 7 days | INTAKE-ROUTED
+Missed 3+ pills | Discard pack, start new, consider EC | INTAKE-ROUTED
+Breakthrough bleeding · months 1–3 | Normal adjustment period | INTAKE-ROUTED
+Breakthrough bleeding · 3+ months stable | May indicate formulation mismatch | ESCALATE
+Heavy bleeding or severe cramping | Rule out other causes | ESCALATE
+Nausea with new pill | Common — timing tips | INTAKE-ROUTED
+[/TABLE]
+[TABLE]
+TRIGGER: Missed 1 pill | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name}
+[TABLE]
+Hi {patient_name},
+
+If you missed a single pill, take it as soon as you remember — even if that
+means taking two pills on the same day. Then continue the rest of your pack as
+normal. Missing a single pill does not significantly reduce contraceptive
+effectiveness and no backup method is required.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Missed 2 pills in a row | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {pack_week}
+[TABLE]
+Hi {patient_name},
+
+Take 2 pills on the day you remember and 2 pills the following day, then
+continue your pack on your normal schedule. Use a backup method such as
+condoms for the next 7 days.
+
+If the 2 missed pills occurred in week 3 of your pack: finish the active pills,
+skip the placebo row, and start a new pack immediately. Continue backup for 7 days.
+
+If you had unprotected intercourse during the missed days, please contact your
+pharmacist about emergency contraception options.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Missed 3+ pills | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name}
+[TABLE]
+Hi {patient_name},
+
+Discard the remainder of your current pack and begin a new pack immediately,
+starting with day 1. Use a backup method for at least 7 days after restarting.
+
+If you had unprotected intercourse during the missed days, emergency
+contraception may be an option — please contact your pharmacist today.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Breakthrough bleeding · months 1–3 on pill | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name}
+[TABLE]
+Hi {patient_name},
+
+Irregular spotting and breakthrough bleeding during the first 1–3 months of a
+new oral contraceptive is very common and expected. Your body is adjusting to
+the hormone levels. This type of bleeding does not mean the pill is failing.
+
+Continue taking your pill at the same time each day. The spotting typically
+resolves on its own by the end of your third pack.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Breakthrough bleeding · 3+ months stable | ⬆ ESCALATE | Physician notified
+[/TABLE]
+Variables: {patient_name}
+Physician receives: months on current formulation, bleeding description, associated symptoms
+[TABLE]
+Hi {patient_name},
+
+Your physician has been notified. Breakthrough bleeding after a period of
+stability may indicate the current formulation’s hormone levels are not the
+optimal match for your profile — this is a common and manageable issue.
+
+Please continue taking your pill as prescribed in the meantime.
+
+Ecura Health
+[/TABLE]
+## Erectile Dysfunction
+Condition 7 of 25 · Sensitive condition requiring non-judgmental tone. Most not-working messages resolve to timing and food interaction education.
+Enhanced Intake Branching Logic
+[TABLE]
+Patient selects | Clinical rationale | Outcome
+Used once · with heavy meal | Absorption reduced by food | INTAKE-ROUTED
+Used once · significant alcohol | Potentiation effect | INTAKE-ROUTED
+Used once · correct timing · no alcohol | Too early to assess | INTAKE-ROUTED
+2–3 uses · timing issues identified | Correct technique | INTAKE-ROUTED
+2–3 uses · correct usage · no effect | Dose assessment needed | ESCALATE
+Any · chest pain or vision change | PDE5 adverse effect — urgent | URGENT HARD STOP
+[/TABLE]
+[TABLE]
+TRIGGER: Used once · with heavy/fatty meal OR incorrect timing | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name}
+[TABLE]
+Hi {patient_name},
+
+The most common reason {medication_name} does not work as expected on a first
+use is timing or food interaction.
+
+For best results: take your medication 30–60 minutes before sexual activity on
+an empty stomach or after only a light, low-fat meal. A heavy or fatty meal
+can delay absorption significantly and reduce peak effectiveness by up to 50%.
+
+Please try the medication again with attention to timing and food.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Used once · correct timing · no food or alcohol issue | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name}
+[TABLE]
+Hi {patient_name},
+
+A single use is often not enough to fully assess whether a medication is working
+at its best. Several factors affect response on a first use — including anxiety
+and individual variation in absorption timing.
+
+Please allow 2–3 uses under similar conditions before drawing conclusions.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: 2+ uses · correct timing and food · no meaningful response | ⬆ ESCALATE | Physician notified
+[/TABLE]
+Variables: {patient_name}
+Physician receives: number of uses, timing habits, food and alcohol use, response description
+[TABLE]
+Hi {patient_name},
+
+Your physician has been notified and will review your situation. When
+{medication_name} is used correctly but does not produce the expected response
+after multiple attempts, a dose adjustment or evaluation of contributing
+factors may be appropriate.
+
+All responses through your Ecura Health portal are completely confidential.
+
+Ecura Health
+[/TABLE]
+## Premature Ejaculation
+Condition 8 of 25 · Sensitive condition. Non-judgmental tone throughout. Most messages resolve to consistency education.
+Enhanced Intake Branching Logic
+[TABLE]
+Patient selects | Clinical rationale | Outcome
+Used once · any result | Too early to assess consistency | INTAKE-ROUTED
+2–3 uses · some improvement | Working — reinforce technique | INTAKE-ROUTED
+2–3 uses · no improvement | Timing or dose assessment | ESCALATE
+Side effect · mild dizziness or nausea | Common — positional tips | INTAKE-ROUTED
+Side effect · significant or worsening | Physician review | ESCALATE
+[/TABLE]
+[TABLE]
+TRIGGER: First use · medication not working as expected | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name}
+[TABLE]
+Hi {patient_name},
+
+A single use is generally not enough to fully assess the effectiveness of your
+medication. Response tends to improve with consistent use over several occasions.
+
+Please continue using the medication as prescribed and allow at least 2–4 uses
+before evaluating results.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Side effect · mild dizziness, lightheadedness, or nausea | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name}
+[TABLE]
+Hi {patient_name},
+
+Mild dizziness, lightheadedness, and nausea are among the most commonly
+reported side effects of this type of medication and tend to diminish with
+continued use.
+
+To reduce these effects: stay well hydrated, take the medication with food,
+avoid alcohol, and remain seated for 20–30 minutes after taking it.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+## Facial Acne
+Condition 9 of 25 · Most timeline-dependent condition. Week on medication is the single most important branching variable.
+Enhanced Intake Branching Logic
+[TABLE]
+Patient selects | Clinical rationale | Outcome
+Week 1–4 · any skin status | Purging phase — expected timeline | INTAKE-ROUTED
+Week 4–7 · skin worse or same | Still within purging window | INTAKE-ROUTED
+Week 8–10 · no change | Approaching assessment threshold | INTAKE-ROUTED
+Week 10+ · no meaningful improvement | True treatment failure | ESCALATE
+Any week · severe burning or blistering | Skin reaction | ESCALATE
+[/TABLE]
+[TABLE]
+TRIGGER: Weeks 1–7 · worsening or no improvement | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name} · {weeks_on_treatment}
+[TABLE]
+Hi {patient_name},
+
+What you are experiencing at {weeks_on_treatment} weeks is a normal and expected
+part of how retinoid therapy works. During the first 4–8 weeks, the medication
+accelerates skin cell turnover and brings existing congestion to the surface
+before clearing. This is called a purging phase — a sign the medication is active.
+
+The purging phase typically subsides by weeks 6–8, with clear improvement visible
+at weeks 10–12. Please continue using {medication_name} consistently as directed.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Side effect · dryness, peeling, redness | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name}
+[TABLE]
+Hi {patient_name},
+
+Dryness, peeling, redness, and skin tightness are expected side effects,
+most pronounced in the first 4–8 weeks.
+
+Apply a pea-sized amount only. Use every other night if irritation is severe
+(buffering), gradually increasing to nightly. Apply to completely dry skin.
+Apply a fragrance-free moisturizer immediately after the medication.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Week 10+ · no meaningful improvement | ⬆ ESCALATE | Physician notified
+[/TABLE]
+Variables: {patient_name}
+Physician receives: weeks on treatment, skin status description, irritation level
+[TABLE]
+Hi {patient_name},
+
+Your physician will review your situation. At 10 or more weeks of consistent
+use, evaluation of concentration, formulation, or addition of a complementary
+treatment is appropriate.
+
+Ecura Health
+[/TABLE]
+## Eczema
+Condition 10 of 25 · Critical distinction: non-responding flare with signs of secondary bacterial infection requires physician evaluation, not reassurance.
+Enhanced Intake Branching Logic
+[TABLE]
+Patient selects | Clinical rationale | Outcome
+Day 1–3 of topical steroid | Too early — expected timeline | INTAKE-ROUTED
+Day 4–6 · improving | Progressing well | INTAKE-ROUTED
+Day 5–7 · not improving | May need stronger formulation | ESCALATE
+Any day · honey-colored crusting | Possible secondary bacterial infection | ESCALATE
+Any day · warm, swollen, weeping | Infected eczema — urgent review | ESCALATE
+Concern about long-term steroid use | Safe use education | INTAKE-ROUTED
+[/TABLE]
+[TABLE]
+TRIGGER: Day 1–3 of topical corticosteroid · flare not improving | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name}
+[TABLE]
+Hi {patient_name},
+
+Topical corticosteroids typically require 3–5 days of consistent twice-daily
+application before inflammation visibly responds.
+
+Please continue applying {medication_name} as directed — a thin layer to the
+affected area only, twice daily. Apply to slightly damp skin after bathing.
+
+If you notice warmth, swelling, weeping fluid, or honey-colored crusting,
+please message us again right away.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Honey-colored crusting, warmth, swelling, or purulent discharge | ⬆ ESCALATE | Physician notified
+[/TABLE]
+Variables: {patient_name}
+Physician receives: days on treatment, skin status, specific signs of infection
+[TABLE]
+Hi {patient_name},
+
+Your physician has been notified and will review your situation promptly. The
+signs you described may indicate a secondary bacterial infection, which requires
+a different treatment approach alongside your current medication.
+
+If the affected area is rapidly spreading or you develop fever, please seek
+in-person evaluation today.
+
+Ecura Health
+[/TABLE]
+[TABLE]
+TRIGGER: Patient asks about skin thinning or long-term steroid safety | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name}
+[TABLE]
+Hi {patient_name},
+
+Skin thinning is a potential side effect of prolonged topical corticosteroid use,
+but the risk depends on potency, body area, and duration of use. Short treatment
+courses for active flares as prescribed carry a low risk.
+
+For ongoing eczema management between flares, daily fragrance-free moisturization
+is the most important maintenance step.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+## Male Pattern Baldness
+Condition 11 of 25 · Almost entirely timeline education. Auto-resolve rate is very high. Sexual side effects require sensitive physician handling.
+Enhanced Intake Branching Logic
+[TABLE]
+Patient selects | Clinical rationale | Outcome
+Under 3 months · no visible results | Far too early | INTAKE-ROUTED
+3–6 months · no visible change | Still within normal timeline | INTAKE-ROUTED
+3–6 months · increased shedding | Shedding phase — reassurance | INTAKE-ROUTED
+6–12 months · no change at all | Assess compliance and scalp health | ESCALATE
+Sexual side effect | Physician review — sensitive handling | ESCALATE
+Breast tenderness or nipple discharge | Gynecomastia — urgent review | ESCALATE
+[/TABLE]
+[TABLE]
+TRIGGER: Under 6 months · no visible results | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name} · {months_on_treatment}
+[TABLE]
+Hi {patient_name},
+
+At {months_on_treatment} months, it is too early to assess final results.
+Hair loss medications work on the hair growth cycle, which spans several months.
+
+General timeline: Months 1–3: no visible change yet; some shedding is normal.
+Months 4–6: shedding slows, new growth may begin. Months 6–9: early visible
+improvement for most responders. Months 9–12: most significant improvement.
+
+Continue your medication daily without interruption.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Increased shedding in first 3 months | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name}
+[TABLE]
+Hi {patient_name},
+
+Increased shedding in the first 2–4 months of treatment is a well-recognized
+and expected phase — not a sign the medication is making things worse.
+
+The medication shifts resting follicles into an active growth phase, causing
+old hairs to shed before new growth emerges. This shedding phase typically
+resolves by month 4–5.
+
+Please continue your medication consistently through this phase.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Sexual side effects · decreased libido or ejaculatory changes | ⬆ ESCALATE | Physician notified
+[/TABLE]
+Variables: {patient_name}
+Physician receives: duration of side effect, severity, patient preference on continuing vs discontinuing
+[TABLE]
+Hi {patient_name},
+
+Your physician has been notified and will review your situation.
+
+Sexual side effects are recognized and reported by a small percentage of
+finasteride users. These effects are generally considered reversible upon
+discontinuation. Your physician will discuss your options directly.
+
+Please do not make any changes to your medication before speaking with your
+physician. All responses are completely confidential and protected by HIPAA.
+
+Ecura Health
+[/TABLE]
+## Smoking Cessation
+Condition 12 of 25 · Messages cluster around varenicline side effects and discouragement after slips. Mood changes warrant physician review. Thoughts of self-harm trigger hard stop.
+Enhanced Intake Branching Logic
+[TABLE]
+Patient selects | Clinical rationale | Outcome
+Vivid dreams or nightmares | Very common — reassurance + tips | INTAKE-ROUTED
+Nausea | Common — food and timing tips | INTAKE-ROUTED
+Persistent cravings or slip | Motivational support | INTAKE-ROUTED
+Significant depression or anxiety | FDA black box warning — physician review | ESCALATE
+Thoughts of self-harm | Crisis resources — hard stop | URGENT HARD STOP
+[/TABLE]
+[TABLE]
+TRIGGER: Side effect · vivid dreams, nightmares, or insomnia | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name}
+[TABLE]
+Hi {patient_name},
+
+Vivid dreams, nightmares, and sleep disruption are among the most commonly
+reported side effects of {medication_name} and are not a sign that anything is
+wrong. They typically diminish after the first 2–4 weeks.
+
+Taking your evening dose earlier — with dinner rather than at bedtime — often
+reduces sleep-related effects. If using a nicotine patch, try removing it
+before bed.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Patient reports smoking despite medication or persistent strong cravings | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name}
+[TABLE]
+Hi {patient_name},
+
+Cravings and slips are a normal part of the quitting process and do not mean
+the medication is failing or that you have failed. If you smoked while taking
+{medication_name}: do not stop your medication. Continue on schedule and
+recommit to your quit goal today.
+
+For managing cravings: they typically peak and pass within 3–5 minutes.
+The four Ds — Delay, Distract, Drink water, Deep breathe — are effective.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Significant depression, anxiety, or mood changes on varenicline | ⬆ ESCALATE | Physician notified
+[/TABLE]
+Variables: {patient_name}
+Physician receives: medication, duration and severity of mood changes, any thoughts of self-harm
+[TABLE]
+Hi {patient_name},
+
+Your physician has been notified and will review your situation as a priority.
+Mood changes while taking varenicline are taken very seriously.
+
+Please do not stop your medication abruptly without physician guidance.
+
+If at any point you have thoughts of harming yourself or feel you are in crisis,
+please call or text 988 (Suicide and Crisis Lifeline) immediately, or go to
+your nearest emergency room.
+
+Ecura Health
+[/TABLE]
+[TABLE]
+TRIGGER: Thoughts of self-harm reported | 🚨 HARD STOP | Physician notified
+[/TABLE]
+Variables: None — crisis resources shown
+[TABLE]
+[EMERGENCY SCREEN — not a sent message]
+
+If you are having thoughts of harming yourself, please reach out right now.
+
+Call or text 988 (Suicide and Crisis Lifeline) — available 24 hours a day.
+You can also go to your nearest emergency room or call 911.
+
+[ Call 988 button ]  [ Text 988 button ]  [ Find nearest ER button ]
+
+You are not alone. Help is available right now.
+[/TABLE]
+## Cold Sores (HSV-1)
+Condition 13 of 25 · High volume of timing questions. Key education: antivirals work best when started at first sign (prodrome), not after blister forms.
+Enhanced Intake Branching Logic
+[TABLE]
+Patient selects | Clinical rationale | Outcome
+Tingling but no blister yet | Start now — most effective timing | INTAKE-ROUTED
+Blister present · Day 1–2 | Early — expected timeline | INTAKE-ROUTED
+Day 7+ · not healing or spreading | Possible resistance | ESCALATE
+[/TABLE]
+[TABLE]
+TRIGGER: Can I use this if I feel a tingling but no blister yet? | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name}
+[TABLE]
+Hi {patient_name},
+
+Yes — starting {medication_name} at the first sign of a cold sore outbreak,
+including the tingling or burning sensation before a blister appears, is the
+most effective approach. Early treatment significantly reduces severity and
+duration and may prevent the blister from fully forming.
+
+Do not wait for a blister to appear.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Cold sore not healing · Day 2–3 after starting antiviral | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name}
+[TABLE]
+Hi {patient_name},
+
+If treatment was started after the blister had already appeared, healing may
+take the full 4–7 days even with medication.
+
+Continue your antiviral as prescribed and complete the full course. Avoid picking
+or squeezing the sore.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Day 7+ · no healing or spreading significantly | ⬆ ESCALATE | Physician notified
+[/TABLE]
+Variables: {patient_name}
+Physician receives: days on medication, blister status, any spreading, immune status
+[TABLE]
+Hi {patient_name},
+
+Your physician has been notified. A cold sore not healing after 7 days or
+spreading significantly may indicate a need for a different antiviral or a
+longer treatment course.
+
+Ecura Health
+[/TABLE]
+## Seasonal Allergies
+Condition 14 of 25 · Most messages are about inadequate symptom control. Nasal steroids require 1–2 weeks of consistent daily use to reach full effect.
+Enhanced Intake Branching Logic
+[TABLE]
+Patient selects | Clinical rationale | Outcome
+Symptoms · under 7 days on medication | Too early — nasal steroids need consistency | INTAKE-ROUTED
+Symptoms · 14+ days · no control | Treatment plan review | ESCALATE
+Side effect · drowsiness with antihistamine | Common — timing and formulation tips | INTAKE-ROUTED
+Side effect · nasal burning or nosebleed | Spray technique correction | INTAKE-ROUTED
+[/TABLE]
+[TABLE]
+TRIGGER: Medication not controlling symptoms · under 2 weeks | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name}
+[TABLE]
+Hi {patient_name},
+
+Antihistamines and nasal corticosteroid sprays require consistent daily use
+for 1–2 weeks before reaching full therapeutic effect. If you have been taking
+{medication_name} for fewer than 7–14 days, it may not yet be fully effective.
+
+Tips: take your antihistamine at the same time each day, use your nasal spray
+before peak pollen hours in the morning, rinse sinuses with saline, and stay
+indoors on high-pollen days.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Side effect · drowsiness or sedation | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name}
+[TABLE]
+Hi {patient_name},
+
+Drowsiness is a common side effect of first-generation antihistamines such as
+diphenhydramine (Benadryl). Taking it at bedtime can help minimize this effect.
+
+Second-generation antihistamines (cetirizine, loratadine, fexofenadine) cause
+significantly less drowsiness and are preferred for daytime use.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Nasal burning, stinging, or nosebleed with nasal spray | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name}
+[TABLE]
+Hi {patient_name},
+
+Nasal burning and nosebleeds with nasal steroid sprays are almost always
+related to spray technique rather than the medication itself.
+
+Correct technique: aim the spray toward the outer wall of your nostril — toward
+your ear, away from the nasal septum. Insert the nozzle just into the nostril
+opening and spray once while inhaling gently.
+
+Spraying directly at the septum is the most common cause of irritation.
+Adjusting your aim typically resolves this within a few days.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+## Heartburn / GERD
+Condition 15 of 25 · PPI timing and dietary interaction are the most common questions. Most messages in first week are auto-resolvable with timing and dietary education.
+Enhanced Intake Branching Logic
+[TABLE]
+Patient selects | Clinical rationale | Outcome
+Symptoms · Day 1–3 on PPI | Too early — PPIs take 1–4 days to reach full effect | INTAKE-ROUTED
+Symptoms · Day 7+ · correct timing · no improvement | Treatment plan review | ESCALATE
+Side effect · headache | Common with PPI — hydration tips | INTAKE-ROUTED
+New symptoms · black or tarry stools | GI bleeding — urgent hard stop | URGENT HARD STOP
+New symptoms · difficulty swallowing | Dysphagia — escalate | ESCALATE
+[/TABLE]
+[TABLE]
+TRIGGER: Still having heartburn · first 3–5 days on PPI | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name}
+[TABLE]
+Hi {patient_name},
+
+PPIs such as {medication_name} take 1–4 days to reach full effectiveness and
+are most effective when taken 30–60 minutes before your first meal of the day
+on an empty stomach.
+
+Dietary changes also play an important role. Avoid: fatty and fried foods,
+tomato-based foods, chocolate, coffee, alcohol, carbonated drinks, and large
+meals close to bedtime. Elevating the head of your bed 4–6 inches can help
+with nighttime symptoms.
+
+If you have been taking {medication_name} correctly for 7 days without
+improvement, please message us again.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Side effect · headache with PPI | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name}
+[TABLE]
+Hi {patient_name},
+
+Headache is one of the most commonly reported but usually mild side effects
+of PPI medications. It typically improves within the first 1–2 weeks.
+
+Staying well hydrated and taking acetaminophen (Tylenol) can help manage
+mild headaches.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Black or tarry stools reported | 🚨 HARD STOP | Physician notified
+[/TABLE]
+Variables: None
+[TABLE]
+[EMERGENCY SCREEN]
+
+Black or tarry stools can indicate gastrointestinal bleeding, which is a
+medical emergency. Please go to your nearest emergency room immediately.
+
+[ CALL 911 button ]  [ Find nearest ER button ]
+[/TABLE]
+## Lice
+Condition 16 of 25 · Most messages are about live lice still visible after treatment. Dead lice visible for 24 hours after treatment is normal. Nit combing is essential for 2–3 weeks.
+Enhanced Intake Branching Logic
+[TABLE]
+Patient selects | Clinical rationale | Outcome
+Still seeing lice · within 24 hours of treatment | Dead lice visible — normal | INTAKE-ROUTED
+Still seeing live lice · 48 hours post-treatment | Possible retreatment needed | INTAKE-ROUTED
+Second treatment failed · live lice still present | Possible resistant strain | ESCALATE
+Scalp irritation from treatment | Common — reassurance | INTAKE-ROUTED
+[/TABLE]
+[TABLE]
+TRIGGER: Still seeing lice · within 24 hours of treatment | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name}
+[TABLE]
+Hi {patient_name},
+
+It is normal to still see dead or dying lice for up to 24 hours after treatment.
+The medication kills them but they remain on the hair until removed by combing.
+
+The most important step is thorough nit combing with a fine-toothed nit comb
+every 2–3 days for 2–3 weeks following treatment. Nits (eggs) that remain on
+the hair can hatch and cause re-infestation even after all live lice are gone.
+
+All bedding, clothing, and hair accessories used in the 48 hours before
+treatment should be washed in hot water and dried on high heat.
+
+A second application in 7–9 days is often recommended. Check your prescription.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Second treatment failed · live lice still present | ⬆ ESCALATE | Physician notified
+[/TABLE]
+Variables: {patient_name}
+Physician receives: medication used, number of treatments, whether contacts were treated, nit combing performed
+[TABLE]
+Hi {patient_name},
+
+Your physician has been notified. Live lice persisting after two full courses
+of treatment may indicate a resistant strain, which is increasingly common with
+permethrin in some regions. Your physician will review and may recommend an
+alternative treatment approach.
+
+Ecura Health
+[/TABLE]
+## Scabies
+Condition 17 of 25 · Most messages are about persistent itching. Critical education: itching lasting 2–4 weeks post-treatment is normal and does not indicate failure.
+Enhanced Intake Branching Logic
+[TABLE]
+Patient selects | Clinical rationale | Outcome
+Itching persisting · Days 1–14 post-treatment | Post-treatment allergic itch — normal | INTAKE-ROUTED
+Itching persisting · 2–4 weeks post-treatment | Still within expected window | INTAKE-ROUTED
+New burrow tracks or spreading rash · 4 weeks post | Possible failure or re-infestation | ESCALATE
+[/TABLE]
+[TABLE]
+TRIGGER: Still itching after permethrin or ivermectin treatment | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name}
+[TABLE]
+Hi {patient_name},
+
+Itching after scabies treatment is very common and does not mean the treatment
+failed. Even after all mites have been eliminated, the allergic reaction to
+mite proteins in the skin can cause itching that persists for 2–4 weeks.
+This is a normal part of healing.
+
+An oral antihistamine such as diphenhydramine or cetirizine, along with a gentle
+moisturizer or mild topical corticosteroid, can help manage post-treatment itching.
+
+All household members and close contacts should have been treated simultaneously.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: New burrow tracks or spreading rash after 4 weeks | ⬆ ESCALATE | Physician notified
+[/TABLE]
+Variables: {patient_name}
+Physician receives: date of original treatment, medications used, whether all contacts were treated, new rash description
+[TABLE]
+Hi {patient_name},
+
+Your physician has been notified. New burrow tracks or a spreading rash more
+than 4 weeks after initial treatment may indicate treatment failure, re-infestation
+from an untreated contact, or Norwegian (crusted) scabies.
+
+Ecura Health
+[/TABLE]
+## Hemorrhoids
+Condition 18 of 25 · Key distinction: mild discomfort and intermittent spotting expected during treatment. Heavy rectal bleeding warrants urgent care.
+Enhanced Intake Branching Logic
+[TABLE]
+Patient selects | Clinical rationale | Outcome
+Mild discomfort · Day 1–5 · improving | Expected progress | INTAKE-ROUTED
+Day 5+ · not improving or worsening | Treatment response concern | ESCALATE
+Heavy rectal bleeding | Possible significant bleed — urgent | URGENT HARD STOP
+[/TABLE]
+[TABLE]
+TRIGGER: Still having pain or discomfort · Day 3–5 | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name}
+[TABLE]
+Hi {patient_name},
+
+Mild discomfort can persist during treatment. Significant improvement is
+typically expected within 5–7 days of consistent use.
+
+In the meantime: take warm sitz baths 2–3 times daily (10–15 minutes each),
+use your prescribed medication as directed, avoid straining, eat a high-fiber
+diet, and stay well hydrated.
+
+If bleeding is heavy — bright red blood filling the toilet bowl rather than small
+amounts on tissue — please seek in-person care today.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Heavy rectal bleeding | 🚨 HARD STOP | Physician notified
+[/TABLE]
+Variables: None
+[TABLE]
+[EMERGENCY SCREEN]
+
+Heavy rectal bleeding can indicate a serious condition requiring immediate
+medical evaluation. Please go to your nearest emergency room today.
+
+[ CALL 911 button ]  [ Find nearest ER button ]
+[/TABLE]
+## Athlete's Foot
+Condition 19 of 25 · Most messages about slow response. 2–4 weeks required for full resolution. Stopping early is the most common reason for recurrence.
+Enhanced Intake Branching Logic
+[TABLE]
+Patient selects | Clinical rationale | Outcome
+Symptoms · first week of antifungal | Too early — 2–4 weeks required | INTAKE-ROUTED
+Symptoms · 4 weeks · no improvement | Possible resistant fungus | ESCALATE
+Symptoms · spreading to nails | May need oral antifungal | ESCALATE
+[/TABLE]
+[TABLE]
+TRIGGER: Feet still peeling or itching · first week | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name}
+[TABLE]
+Hi {patient_name},
+
+Topical antifungal medications typically require 2–4 weeks for complete
+resolution. Some itching and peeling may persist in the first week.
+
+Continue using {medication_name} for the full prescribed duration even after
+symptoms appear to resolve. Stopping early is the most common reason
+athlete’s foot returns.
+
+Keep your feet clean and dry, especially between the toes.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Symptoms spreading to nails or 4 weeks with no improvement | ⬆ ESCALATE | Physician notified
+[/TABLE]
+Variables: {patient_name}
+Physician receives: weeks on treatment, medication used, nail involvement, symptom distribution
+[TABLE]
+Hi {patient_name},
+
+Your physician has been notified. Athlete’s foot that spreads to the toenails
+or does not respond after 4 weeks of topical treatment may require oral
+antifungal therapy.
+
+Ecura Health
+[/TABLE]
+## Toenail Fungus
+Condition 20 of 25 · Requires the most patient education of any condition. Nail grows 1–2mm/month; full clearance takes 6–12 months. Auto-resolve rate for first 3 months is near 100%.
+Enhanced Intake Branching Logic
+[TABLE]
+Patient selects | Clinical rationale | Outcome
+No visible improvement · under 3 months | Far too early — nail grows 1–2mm/month | INTAKE-ROUTED
+No visible improvement · 3–6 months | Still expected — look for new growth at base | INTAKE-ROUTED
+No new healthy growth at nail base · 6 months | Assess compliance and confirm diagnosis | ESCALATE
+[/TABLE]
+[TABLE]
+TRIGGER: No visible improvement · first 6 months | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name}
+[TABLE]
+Hi {patient_name},
+
+Toenail fungus treatment requires significant patience. Toenails grow at
+approximately 1–2mm per month, and the full nail must grow out for complete
+clearance to be visible. This typically takes 6–12 months.
+
+Do not be discouraged. Continue {medication_name} exactly as prescribed.
+
+The sign to look for: new nail growth appearing at the base of the nail that
+looks clearer and healthier than the existing infected nail.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: 6 months · no healthy new growth visible at nail base | ⬆ ESCALATE | Physician notified
+[/TABLE]
+Variables: {patient_name}
+Physician receives: months on treatment, medication and dose, nail appearance at base vs tip, compliance history
+[TABLE]
+Hi {patient_name},
+
+Your physician has been notified. At 6 months, the absence of any new healthy
+nail growth may warrant a review of your treatment.
+
+Ecura Health
+[/TABLE]
+## Melasma
+Condition 21 of 25 · Single most important patient education point: sun protection is as important as the medication. UV exposure can reverse weeks of treatment progress.
+Enhanced Intake Branching Logic
+[TABLE]
+Patient selects | Clinical rationale | Outcome
+No lightening · under 6 weeks | Too early — 8–12 weeks required | INTAKE-ROUTED
+No lightening · 6–12 weeks · inconsistent sun protection | Sun protection gap — education | INTAKE-ROUTED
+No lightening · 12 weeks · consistent sunscreen | Treatment plan review | ESCALATE
+[/TABLE]
+[TABLE]
+TRIGGER: Skin not lightening · under 8 weeks | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name}
+[TABLE]
+Hi {patient_name},
+
+Melasma treatments require consistent daily use for a minimum of 8–12 weeks
+before significant lightening is visible.
+
+The single most important step alongside your medication is strict daily sun
+protection. Melasma is directly worsened by UV exposure — even brief unprotected
+sun exposure can reverse weeks of treatment progress.
+
+Please use a broad-spectrum SPF 30+ sunscreen every morning, even on cloudy days.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: 12 weeks · no improvement with consistent sunscreen | ⬆ ESCALATE | Physician notified
+[/TABLE]
+Variables: {patient_name}
+Physician receives: weeks on treatment, medications used, sunscreen SPF and frequency, sun exposure pattern
+[TABLE]
+Hi {patient_name},
+
+Your physician has been notified. Melasma that does not respond after 12 weeks
+of consistent treatment and strict sun protection may benefit from a different
+combination therapy or higher-potency formulation.
+
+Ecura Health
+[/TABLE]
+## Excessive Sweating (Hyperhidrosis)
+Condition 22 of 25 · Most messages are about application site irritation. Must apply to completely dry skin at bedtime, not after recent shaving.
+Enhanced Intake Branching Logic
+[TABLE]
+Patient selects | Clinical rationale | Outcome
+Side effect · skin irritation or burning at site | Application technique correction | INTAKE-ROUTED
+Medication not reducing sweating · 4 weeks | Treatment plan review | ESCALATE
+[/TABLE]
+[TABLE]
+TRIGGER: Skin irritation or burning at application site | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name}
+[TABLE]
+Hi {patient_name},
+
+Skin irritation at the application site is a common side effect of prescription-
+strength antiperspirant medications. To reduce irritation:
+
+Apply only to completely dry skin — wait at least 30 minutes after showering.
+Apply at bedtime rather than in the morning. Do not apply to broken, irritated,
+or recently shaved skin.
+
+If irritation persists, try applying every other night instead of nightly.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: No reduction in sweating · 4 weeks | ⬆ ESCALATE | Physician notified
+[/TABLE]
+Variables: {patient_name}
+Physician receives: medication used, application frequency, technique, areas treated
+[TABLE]
+Hi {patient_name},
+
+Your physician has been notified. Prescription antiperspirants that do not
+achieve adequate reduction after 4 weeks may warrant evaluation for a different
+formulation, concentration, or treatment approach.
+
+Ecura Health
+[/TABLE]
+## Influenza Exposure (Post-Exposure Prophylaxis)
+Condition 23 of 25 · Low message volume but time-sensitive. Key branch: did the patient develop symptoms despite prophylaxis?
+Enhanced Intake Branching Logic
+[TABLE]
+Patient selects | Clinical rationale | Outcome
+Developed symptoms despite prophylaxis | Possible flu despite treatment | ESCALATE
+Nausea or stomach upset with oseltamivir | Common — take with food | INTAKE-ROUTED
+[/TABLE]
+[TABLE]
+TRIGGER: Developed flu symptoms despite taking antiviral prophylaxis | ⬆ ESCALATE | Physician notified
+[/TABLE]
+Variables: {patient_name}
+Physician receives: symptoms present, days since exposure, whether full course was completed
+[TABLE]
+Hi {patient_name},
+
+Your physician has been notified. Influenza prophylaxis reduces the risk of
+developing illness but does not provide complete protection in all cases.
+
+Please rest, stay well hydrated, and monitor your temperature. If you develop
+severe symptoms — difficulty breathing, chest pain, or confusion — please
+seek in-person care today.
+
+Ecura Health
+[/TABLE]
+[TABLE]
+TRIGGER: Nausea or stomach upset with oseltamivir | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name}
+[TABLE]
+Hi {patient_name},
+
+Nausea and stomach upset with oseltamivir (Tamiflu) can be significantly
+reduced by taking the medication with food.
+
+Please take your dose with a full meal or a substantial snack for the remainder
+of your course.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+## Motion Sickness
+Condition 24 of 25 · Low clinical complexity. Most messages are about side effects of scopolamine or meclizine. Drowsiness is expected and manageable.
+Enhanced Intake Branching Logic
+[TABLE]
+Patient selects | Clinical rationale | Outcome
+Side effect · drowsiness, dry mouth, blurred vision | Expected — mechanism-related | INTAKE-ROUTED
+Medication not working during travel | Timing or placement correction | INTAKE-ROUTED
+Skin reaction to scopolamine patch | Possible contact dermatitis | ESCALATE
+[/TABLE]
+[TABLE]
+TRIGGER: Drowsiness, dry mouth, or mild blurred vision | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name}
+[TABLE]
+Hi {patient_name},
+
+Drowsiness, dry mouth, and mild blurred vision are expected side effects of
+motion sickness medications and are related to how they work.
+
+Tips: avoid alcohol, place the scopolamine patch the night before travel for
+a more gradual onset, and avoid driving until you know how the medication
+affects you. Sugar-free gum can help with dry mouth.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+## Flight Anxiety / Situational Performance Anxiety
+Condition 25 of 25 · Messages are about sedation concern and repeat use. Beta-blockers (propranolol) do not cause sedation — the most important education point.
+Enhanced Intake Branching Logic
+[TABLE]
+Patient selects | Clinical rationale | Outcome
+Medication question · will this make me fall asleep? | Beta-blocker vs anxiolytic education | INTAKE-ROUTED
+Medication question · can I take this more than once? | Repeat as-needed use education | INTAKE-ROUTED
+Side effect · slow heart rate or very low blood pressure | Possible bradycardia | ESCALATE
+[/TABLE]
+[TABLE]
+TRIGGER: Will this medication make me fall asleep? | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name}
+[TABLE]
+Hi {patient_name},
+
+The answer depends on which medication was prescribed for you.
+
+If you were prescribed a beta-blocker (such as propranolol): beta-blockers do
+not cause sedation. They reduce the physical symptoms of anxiety — trembling,
+racing heart, sweating — without affecting your mental clarity or alertness.
+Most patients find they can perform, speak, or fly normally while taking them.
+
+If you were prescribed an anxiolytic: some mild drowsiness is possible. Please
+review your visit summary for specific instructions for your medication.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+[TABLE]
+TRIGGER: Can I take this medication more than once? | ✓ INTAKE-ROUTED | Physician notified
+[/TABLE]
+Variables: {patient_name} · {medication_name}
+[TABLE]
+Hi {patient_name},
+
+These medications are intended for as-needed use only — taken before the
+specific triggering situation, not on a daily basis.
+
+If you need to use the medication again for a future flight or event, you may
+do so within the prescribed dosage. If you run out of doses, please start a
+new visit through your Ecura Health portal.
+
+If you find yourself needing this medication frequently for daily anxiety,
+we recommend discussing ongoing management with your primary care provider
+or a mental health professional.
+
+Thank you for choosing Ecura Health.
+[/TABLE]
+# Section 5 — CDSS Compliance Notes
+This section documents the regulatory framework governing the Ecura Health messaging system. It must be reviewed by the physician of record, any compliance officer, and legal counsel before deployment in any new state.
+## Classification
+The Ecura Health patient messaging system is a Clinical Decision Support System (CDSS) as defined under the 21st Century Cures Act (2016) and FDA guidance on Software as a Medical Device (SaMD). It performs intake routing that filters, categorizes, and responds to patient-entered data — meeting the functional definition of clinical decision support.
+## FDA CDSS Exemption Analysis
+The 21st Century Cures Act CDSS exemption from FDA device regulation requires ALL FOUR of the following criteria to be met:
+The software does not acquire, process, or analyze medical images or signals. ✓ MET
+It displays, analyzes, or prints medical information generally accepted in medical practice. ✓ MET
+It supports or provides recommendations to a licensed clinician. ✓ MET — every intake-routed response triggers physician notification
+The clinician does not have to follow the recommendation and can independently review the basis for it. ✓ MET — physician can override any routing determination
+## Prohibited Language
+The following language is PROHIBITED in all patient-facing communications and in all internal documentation:
+"Automatically resolved"
+"No physician review required"
+"No physician involvement"
+"System handled without physician"
+This language creates CDSS exemption risk by implying the system makes final clinical determinations without physician accountability.
+## Required Language for All Intake-Routed Responses
+All intake-routed responses must be accompanied by system-level documentation confirming:
+Physician has been notified of the routing determination
+Physician is accountable for the clinical output
+Physician has the ability to override the determination at any time
+## Physician Audit Requirements
+The physician of record is responsible for:
+Reviewing a random sample of intake-routed threads monthly (minimum 10% of volume or 20 threads, whichever is greater)
+Documenting any routing errors and reporting them for template correction
+Reviewing all escalation threads within 2 hours of physician notification during operating hours
+Confirming annually that routing logic and template content remain consistent with current standard of care for each covered condition
+## Excluded States
+The following states are currently excluded due to restrictions on asynchronous telehealth: Alaska, Arizona, Arkansas, Delaware, Indiana, Kansas, Kentucky, Minnesota, Mississippi, New Mexico, New York, Rhode Island, Tennessee, Vermont, West Virginia. This list must be reviewed before any geographic expansion.
+Ecura Health · Messaging System Reference · Consolidated Master · Confidential · 2026
+
+[COMMENTS]
