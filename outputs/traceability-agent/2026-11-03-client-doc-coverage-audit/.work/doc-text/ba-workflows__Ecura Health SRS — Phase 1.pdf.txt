@@ -1,0 +1,3132 @@
+Ecura Health SRS -- Phase 1
+
+Ecura Health -- Software Requirements
+Specification (Phase 1)
+
+ Oct 30, 2026 � @Anita
+
+1. Introduction
+
+This SRS defines Phase 1 of Ecura Health: an asynchronous, cash-pay telemedicine
+platform where one physician, Dr. Erica Perez, DO, reviews every visit. Phase 1 covers
+acute visits, bridge refills and work/school notes; Phase 3 (chronic care subscription) is
+designed for but not built.
+
+1.1 Scope
+
+Surface                      Users             Phase 1 scope
+Public website               Visitors
+Patient portal               Patients          Home, conditions, condition pages, refill section,
+                                               FAQ, physician credentials, eligibility check
+Provider portal              Physician, staff
+                                               Intake questionnaire, photos, ID, pharmacy,
+Integrations                 System            payment, visits, after-visit summary, prescriptions,
+                                               payments, structured messages, account
+
+                                               Visit queue, case review, clinical decisions, e-
+                                               prescribing, messages, patients, configuration,
+                                               reports
+
+                                               E-prescribing (Surescripts), payments (Stripe or
+                                               equivalent), email, SMS, maps/pharmacy directory,
+                                               file storage
+
+Out of scope: insurance billing, video or audio visits, controlled substances, free-text
+patient messaging, non-physician reviewers, the Ask AI feature, Phase 3 labs and
+subscriptions.
+
+1.2 Sources and precedence
+
+Where sources conflict, the higher row wins; unresolved conflicts are listed in Open
+issues.
+1. Dr. Perez's emails of 28 Oct 2026 and 29 Oct 2026, with attachments (new and
+
+    corrected auto-response templates, Our Physician page)
+2. Discovery call of 26 Oct 2026
+
+                                                                                                     Page 1 of 68
+Ecura Health SRS -- Phase 1
+
+3. ecura-thinkitive-requirements-summary
+4. Ecura EMR Dev Spec, CIF Library (52 conditions), Messaging System Reference,
+
+    Rejection Response Library, Pharmacy Toolkit
+5. Dr. Perez's HTML prototypes (UTI, BV, yeast, acne, melasma, ED, HTN, HLD, thyroid,
+
+    work note, dashboards)
+6. Thinkitive design prototype (erica-khaki.vercel.app) and feature list
+
+1.3 Decisions this SRS is built on
+
+Topic                        Decision
+Hard stops
+                             Only on the website, before an account: current
+Account                      state, age 18+, sex at birth for UTI, yeast, BV and ED.
+Red flags                    Nothing is stored on a hard stop.
+
+Post-screening steps         Created after the hard stops; record starts here
+Payment
+                             Silent during the questionnaire; checked at Submit
+Prices                       questionnaire; patient sees a general referral,
+Review hours                 never the reason
+Messaging
+Configuration                Clinical photos (where needed), ID and selfie,
+Legal entity                 pharmacy, card, consents, final submit
+Launch states
+Tech                         Card saved at intake; charged only when the
+                             physician approves; $0 if referred, rejected,
+                             expired or cancelled; no hold
+
+                             $39.99 acute, bridge refill and work/school note
+
+                             7am to 1am ET, configurable; intake open 24/7
+
+                             Structured only, about one visit; auto-send,
+                             physician review or emergency routing
+
+                             Conditions, medications, flags, states, hours,
+                             templates editable without a release
+
+                             Ecura Health PLLC
+
+                             CA, CT, FL, PA, IL, IA, ME, MI, NC, WI
+
+                             Java and Spring Boot backend; HIPAA-eligible cloud
+                             with BAA
+
+                                                                                      Page 2 of 68
+Ecura Health SRS -- Phase 1
+
+1.4 User roles               Description                Access
+                             Not signed in              Public website, eligibility check
+  Role                       Adult 18+ with an account  Own visits, records, messages, account
+  Visitor                    Dr. Perez; reviews and     Full provider portal and configuration
+  Patient                    prescribes
+  Physician                  Practice staff             Patients, cards, pharmacy updates,
+  (Owner)                                               messages as permitted; no prescribing
+  Staff                      Backup prescriber (to      Queue and case review for assigned visits
+                             confirm)
+  Covering                   Automated jobs             Flags, notifications, expiry, charging,
+  physician                                             logging
+  System
+
+1.5 Glossary
+
+    Acute visit: one-time treatment for a short-term condition (e.g. UTI).
+    Bridge refill: short supply of a chronic medication already prescribed by another
+    doctor (HTN, HLD, hypothyroidism). Not a transfer of care.
+    Hard stop: eligibility failure on the website; visit ends, nothing stored.
+    Red flag: answer that makes the patient ineligible; silent until submit; leads to referral.
+    Yellow flag: answer needing physician judgement; not disqualifying.
+    Greying: medication shown but unselectable, with a reason (allergy, pregnancy,
+    breastfeeding).
+    CIF: Condition Intake Form, the per-condition questionnaire.
+    AVS: after-visit summary PDF.
+    {review_eta}: expected review time calculated from review hours.
+
+1.6 How to read the user stories
+
+Each epic groups related user stories. Every story has: Summary (the user story),
+Description (context plus core entities and attributes), Functional requirements,
+Acceptance criteria, and Validations and errors.
+
+                                                        Page 3 of 68
+Ecura Health SRS -- Phase 1
+
+Epic 1. Public Website
+
+The website takes a visitor from "I have a problem" to "I know what Ecura will prescribe,
+what it costs and whether I'm eligible" without an account. All content (conditions,
+medications, prices, hours, states, FAQ, physician profile) is read from Configuration.
+
+US-1.1 View home page
+
+Summary: As a visitor, I should be able to view the home page so I understand the service,
+price and how it works.
+Description: The home page explains the service, shows the flat price and pay-on-
+approval policy above the fold, and links to conditions. Review hours, states and price
+come from Configuration so they change without a release.
+
+Core entities and attributes:
+
+Entity                       Attributes
+Site Content
+                             Hero title, hero sub-text, trust bullets, stats (price,
+Practice Settings            review time, condition count, $0 if not approved),
+Category                     step cards (title, text, image, tag), why-us cards,
+                             comparison rows, closing CTA text
+
+                             Visit price, review hours, timezone, launch states
+                             sentence, legal entity name
+
+                             Name, icon, display order, condition list
+
+Functional requirements:
+
+1. Header shows logo and links: How it works, Conditions, Why us, FAQ, Get treatment
+    now.
+
+2. Hero shows "Get prescription treatment online, typically within 2 hours", price $39.99,
+    "$0 if not approved".
+
+3. "Three steps. No waiting room." shows intake, physician review and pharmacy steps
+    with the approved images (step 2 = UTI visit accepted).
+
+4. Conditions block lists categories with conditions; "Coming soon" badge where status is
+    Coming soon; links to Browse all conditions and refill visits.
+
+5. Comparison table: Urgent care vs Ecura Health (cost, wait time, leave home = "No visit
+    needed", insurance, board-certified physician, 7 days).
+
+6. Closing section shows review hours and the launch-states sentence.
+7. Text never uses "24/7" for review, "in under 2 hours", "Plan B" or the word "cure".
+
+                                                                                      Page 4 of 68
+Ecura Health SRS -- Phase 1
+
+Acceptance criteria:
+
+1. Price, review hours and states shown on the page match Configuration values.
+2. Changing review hours in Configuration updates the home page without a deployment.
+3. Every CTA "Get treatment now" opens the conditions page.
+4. Page renders correctly on mobile (375 px), tablet and desktop.
+5. Footer shows "� 2026 Ecura Health PLLC".
+Validations and errors:
+
+Case                         Rule / message
+Configuration value missing  Show last published value; log error
+Image fails to load          Show alt text; layout must not break
+
+US-1.2 Browse and search all conditions
+
+Summary: As a visitor, I should be able to browse and search all conditions so I can find
+the one I need.
+
+Description: The conditions page shows "What do you need help with?", a search box,
+category tabs and condition cards. It is the entry point for every visit.
+
+Entity     Attributes
+Condition
+           Condition ID, name, short description,
+Category   synonyms/keywords, category, sub-category,
+           status (Live, Coming soon, Archived), price, visit
+           type (Acute, Refill, Note), display order
+
+           Category ID, name, sub-categories, order
+
+Functional requirements:
+
+1. Search matches condition name, synonyms and common symptoms (e.g. "burning
+    urination" finds UTI).
+
+2. Category tabs filter the list; "All conditions" shows counts per category.
+3. Each card shows name, short description and "Coming soon" where applicable.
+4. Archived conditions are hidden.
+5. A link to bridge refill visits is shown on this page.
+
+Acceptance criteria:
+
+                                                                   Page 5 of 68
+Ecura Health SRS -- Phase 1
+
+1. Typing 2+ characters filters results live.
+2. Clicking a Live condition opens its condition page; a Coming soon condition opens the
+
+    Coming soon page.
+3. Category counts equal the number of visible conditions.
+
+Validations and errors:
+
+Case                         Rule / message
+No search results
+                             "No conditions match. Try another word or browse
+                             by category."
+
+US-1.3 View category page
+
+Summary: As a visitor, I should be able to open a category to see its sub-categories and
+conditions.
+
+Description: Category pages group conditions into sub-categories (e.g. Women's Health:
+Urinary and vaginal health, Contraception, Period care). Skin, Hair and Nails uses a two-
+level structure.
+
+Entity    Attributes
+Category
+          Name, intro text, sub-categories (name, order),
+          conditions
+
+Functional requirements: Breadcrumb (Home > Conditions > Category); sub-category
+headings with counts; condition cards as in US-1.2.
+
+Acceptance criteria: Each condition appears under exactly one sub-category;
+breadcrumb links work.
+
+Validations and errors: Empty sub-category is not displayed.
+
+US-1.4 View condition page
+
+Summary: As a visitor, I should be able to view a condition page so I can see the
+medications offered, the price and who it is for before starting.
+
+Description: Medication transparency is non-negotiable: medications are visible without
+an account, intake or payment. The page must stay short and must not reveal red-flag
+answers.
+
+                                                                               Page 6 of 68
+Ecura Health SRS -- Phase 1
+
+Entity                       Attributes
+Condition
+                             Name, intro line, price, review time text, who it's for
+Medication Option            (age, sex, state), what you'll need (ID, pharmacy,
+                             card, photos), in-person warning text
+
+                             Name, generic name, form, strength, tag (First-line,
+                             Alternative, Single dose, Liquid), optional extra flag
+
+Functional requirements:
+
+1. Intro uses the approved line, e.g. UTI: "Burning or frequent urination? Get UTI
+    treatment online from a board-certified physician. $39.99, charged only if approved. No
+    appointment needed."
+
+2. Shows flat fee, ~2 hour review, $0 if not approved/referred/expired.
+3. "Who it's for" lists only hard-stop criteria (18+, sex where applicable, served state).
+
+    Pregnancy or other red-flag criteria are never listed.
+4. Lists every medication the physician can prescribe for the condition.
+5. "What you'll need" lists photo ID (first visit), photos (if the condition needs them),
+
+    pharmacy and card.
+6. Emergency line: "Not for emergencies. Call 911 or go to your nearest emergency room."
+7. Start visit button opens the eligibility check (US-2.1).
+
+Acceptance criteria:
+
+1. Medication list matches the condition's medication catalogue in Configuration.
+2. No text repeats the intro symptoms in a separate symptoms list.
+3. No red-flag criteria (pregnancy, fever, flank pain) appear as eligibility rules.
+4. Start visit is visible above the fold on mobile.
+
+Validations and errors:
+
+Case                         Rule / message
+Condition not Live           Redirect to Coming soon page
+Condition archived           404 page with link to conditions
+
+US-1.5 View bridge refill section
+
+Summary: As a visitor already on a chronic medication, I should be able to find the bridge
+refill visits so I can request a short supply.
+
+                                                                                      Page 7 of 68
+Ecura Health SRS -- Phase 1
+
+Description: A separate refill section (name to be confirmed by Dr. Perez) lists
+hypertension, hyperlipidemia and hypothyroidism. It is distinct from acute categories to
+avoid confusion.
+
+Entity                       Attributes
+Refill Condition
+                             Name, description, medications covered,
+                             medications not included + reason, price,
+                             requirements (existing diagnosis, bottle photos,
+                             labs), refill limit text
+
+Functional requirements:
+
+1. Cards show covered medications and "Not included" lines: clonidine (rebound risk),
+    PCSK9 inhibitors (specialist, prior authorization), methimazole/PTU (specialist).
+
+2. States that a refill is a time-limited bridge, not a transfer of care.
+3. Shows price $39.99 and the 2-per-12-months limit.
+4. No "Phase" labels shown to patients.
+5. Note: "Need more of a medication from a previous Ecura visit? Start a new visit for that
+
+    condition."
+
+Acceptance criteria: Section reachable from home, conditions page and portal; Start refill
+opens the refill eligibility check.
+
+Validations and errors: None beyond US-1.4.
+
+US-1.6 Request notification for a Coming soon condition
+
+Summary: As a visitor, I should be able to leave my email for a Coming soon condition so
+I'm told when visits open.
+Description: Conditions in Coming soon status show a notify-me form.
+
+Entity                       Attributes
+Notify Request
+                             Email, condition ID, consent flag, created date,
+                             notified date
+
+Functional requirements: Email field, consent checkbox, Notify me button; one email
+sent when the condition becomes Live.
+
+Acceptance criteria: Submission saved; confirmation shown; duplicate email for same
+condition not stored twice.
+
+Validations and errors:
+
+                                                                               Page 8 of 68
+Ecura Health SRS -- Phase 1
+
+Field     Rule / message
+Email
+          Required, valid format: "Enter a valid email
+Consent   address."
+          Required: "Please agree to receive this email."
+
+US-1.7 View FAQ
+
+Summary: As a visitor, I should be able to read FAQs so I know what to expect, what it
+costs and when visits are reviewed.
+
+Description: FAQ shows six questions with "Show all" for the rest (16 total). Includes
+"When are visits reviewed?" and "Can I start a visit outside those hours?" with hours read
+from Configuration.
+
+Entity    Attributes
+FAQ Item
+          Question, answer, order, visible flag, variables
+          ({review_hours})
+
+Functional requirements: Accordion; answers editable in Configuration; review-hours
+answers use the configured hours.
+Acceptance criteria: Changing hours changes both FAQ answers; all 16 questions
+available.
+
+Validations and errors: Empty answer is not published.
+
+US-1.8 View physician credentials page
+
+Summary: As a visitor, I should be able to view the physician's credentials so I can trust
+who reviews my visit.
+Description: Footer link "Physician Credentials" opens the "Our Physician" page from Dr.
+Perez's HTML. Content must be editable by her and the licence list must come from the
+same licence records used for approval checks.
+
+Entity                       Attributes
+Physician Profile
+                             Name, credentials (DO), title, photo, bio, approach
+                             text
+
+                                                                                  Page 9 of 68
+Ecura Health SRS -- Phase 1
+
+Entity                       Attributes
+Licence
+                             State, licence number (internal), expiry date, status
+                             (Active, Expiring, Expired), launch-state tag
+
+Functional requirements:
+
+1. Shows name, title, bio, photo and "A personal approach to everyday care".
+2. Licence list: state, expiry date, status; filter All / Launch states.
+3. Disclaimer: "Physician licensure does not indicate that Ecura Health currently offers
+
+    services in every listed state."
+4. Expired licences are hidden automatically.
+
+Acceptance criteria: Editing the profile or a licence in Configuration updates this page
+without a release.
+
+Validations and errors: Licence expiry date must be a valid future date when status is
+Active.
+
+US-1.9 View footer and legal pages
+
+Summary: As a visitor, I should be able to open Privacy, Terms, HIPAA Notice, Physician
+Credentials and Contact from the footer.
+Description: Footer is shared across website and portals.
+
+Entity      Attributes
+Legal Page  Title, body, version, effective date
+
+Functional requirements: Footer text: "� 2026 Ecura Health PLLC � Not for emergencies --
+call 911 � Services available to individuals 18 years of age and older only � Ecura Health is not
+affiliated with any insurance provider."
+
+Acceptance criteria: Each link opens its page; legal pages are versioned and editable in
+Configuration.
+
+Validations and errors: Broken link check before publish.
+
+Epic 2. Eligibility and Hard Stops
+
+Hard stops run on the website before any account exists. They cover only facts that can
+be proven: current state, age, and sex at birth for UTI, yeast infection, BV and ED. A hard
+stop ends the visit, shows a referral screen and stores nothing.
+
+                                                                                    Page 10 of 68
+Ecura Health SRS -- Phase 1
+
+US-2.1 Complete the eligibility check
+
+Summary: As a visitor, I should be able to complete a short eligibility check after clicking
+Start visit so I know whether I can be treated online.
+
+Description: The eligibility check is the first step of every new visit. It collects the contact
+details needed to create an account if eligible, plus the hard-stop questions for the
+chosen condition. Details are held in the browser session only and are discarded if any
+hard stop fires.
+
+Entity                       Attributes
+Eligibility Session
+                             Session ID, condition ID, legal first name, legal last
+Hard Stop Rule               name, email, mobile, current state, 18+ answer, sex
+                             at birth (if applicable), result (Eligible / Hard stop),
+                             hard-stop reason, timestamp
+
+                             Rule ID, type (State, Age, Sex), condition scope (all
+                             / specific), allowed values, referral text
+
+Functional requirements:
+
+1. Fields: legal first name, legal last name, email, mobile, "Which state are you physically in
+    right now?", "Are you 18 years of age or older?", and "What was your biological sex
+    assigned at birth?" only for conditions configured with a sex rule.
+
+2. State list shows all 50 states and DC.
+3. Side panel "Who it's for" lists the hard-stop criteria for the condition.
+4. Check eligibility evaluates all rules at once.
+5. Page shows price and "Charged only if approved".
+6. Text under contact fields: "We'll use these details to create your secure patient
+
+    account if you're eligible. Nothing is saved if you're not."
+
+Acceptance criteria:
+
+1. If all rules pass, the account step opens (US-3.1).
+2. If any rule fails, the hard-stop screen opens (US-2.5) and no record is written to the
+
+    database.
+3. Sex question is not shown for refill, work note or conditions without a sex rule.
+4. Rules are read from Configuration (Eligibility tab).
+
+Validations and errors:
+
+                                                                                       Page 11 of 68
+Ecura Health SRS -- Phase 1
+
+Field                        Rule                                Error message
+Legal first / last           Required, letters, spaces, hyphen,
+name                         apostrophe, max 50                  "Enter your legal first name." /
+Email                        Required, valid format              "Enter your legal last name."
+Mobile                       Required, valid 10-digit US number  "Enter a valid email address."
+State                        Required
+                                                                 "Enter a valid US mobile number."
+18+                          Required
+Sex at birth                 Required when shown                 "Select the state you are in right
+Email already                Prompt sign-in                      now."
+registered
+                                                                 "Please answer this question."
+
+                                                                 "Please answer this question."
+                                                                 "You already have an account.
+                                                                 Sign in to continue."
+
+US-2.2 Hard stop on current state
+
+Summary: As the practice, I want visitors who are physically in a restricted or unlicensed
+state to be stopped so care is only given where it is legal.
+
+Description: Eligibility depends on where the patient is at that moment, not their home
+address. A state fails if it is on the async-restricted list, on a per-condition block list, or not
+covered by an active physician licence.
+
+Entity      Attributes
+State Rule
+            State code, async-restricted flag, per-condition
+Licence     blocks (condition IDs), licence status
+
+            State, expiry date, status
+
+Functional requirements: Check order: async-restricted list, then per-condition block,
+then active licence.
+
+Acceptance criteria:
+
+1. Patient in Alaska with a Connecticut home address is stopped; patient in Connecticut
+    with an Alaska home address passes.
+
+2. A state whose licence has expired is treated as not served.
+3. Message: "Ecura Health is not currently available in [state]."
+
+Validations and errors: Not applicable beyond US-2.1.
+
+                                                                 Page 12 of 68
+Ecura Health SRS -- Phase 1
+
+US-2.3 Hard stop on age
+
+Summary: As the practice, I want visitors under 18 to be stopped so no paediatric care is
+given.
+Description: Age is self-declared here and confirmed later by date of birth and ID.
+
+Entity    Attributes
+Age Rule  Minimum age (18)
+
+Functional requirements: "No" to 18+ triggers the hard stop. Date of birth entered at
+account creation must also give 18+.
+
+Acceptance criteria: Message: "Ecura Health services are available to patients 18 years of
+age and older only. Please see your pediatrician or primary care physician for treatment."
+
+Validations and errors: DOB under 18 at account step: "You must be 18 or older to use
+Ecura Health."
+
+US-2.4 Hard stop on sex at birth
+
+Summary: As the practice, I want sex-specific conditions to stop visitors of the other sex
+so only clinically appropriate patients continue.
+
+Description: Applies to UTI, yeast infection and BV (female only) and ED (male only).
+Configurable per condition.
+
+Entity    Attributes
+Sex Rule  Condition ID, allowed sex (Female / Male)
+
+Functional requirements: Answer outside the allowed value triggers the hard stop with
+the condition's text.
+
+Acceptance criteria: UTI with Male shows: "UTI treatment through this questionnaire is
+only available for biological females. UTI symptoms in biological males require in person
+evaluation and usually urine testing."
+
+Validations and errors: As US-2.1.
+
+US-2.5 View the hard-stop referral screen
+
+Summary: As a visitor who failed eligibility, I should see why online care isn't available and
+where to go instead.
+
+                                                     Page 13 of 68
+Ecura Health SRS -- Phase 1
+
+Description: The screen states that nothing was charged or saved. It is printable and has
+no download.
+
+Entity                       Attributes
+Hard Stop Screen
+                             Title, failed rule(s), message per rule,
+                             recommended care, print layout
+
+Functional requirements:
+
+1. Title: "[Condition] treatment isn't available to you online."
+2. Text: "You haven't been charged, and nothing you entered was saved."
+3. Lists the failed requirement with its message; recommended care (primary care,
+
+    urgent care, pediatrician).
+4. Button: Return to conditions.
+5. No "change my answer" option for state or age (to stop patients changing a proven
+
+    fact).
+6. Print stylesheet: one page with Ecura identification, date, reason and recommended
+
+    care.
+
+Acceptance criteria: No database record, email or SMS is created; print output is one
+page without navigation.
+
+Validations and errors: Not applicable.
+
+US-2.6 View the eligible confirmation
+
+Summary: As an eligible visitor, I should see what happens next so I know to activate my
+account and finish my assessment.
+
+Description: Shown after all hard stops pass and the account is created.
+
+Entity      Attributes
+Next Steps
+            Patient first name, steps (eligibility done, sign in,
+            finish assessment, physician review), review ETA,
+            payment note
+
+Functional requirements: "You're eligible, [first name]"; tracker; review ETA from review
+hours (e.g. "After we open at 7am ET"); "$0.00 now � $39.99 only if approved"; "Check your
+email" with activation code sent.
+
+Acceptance criteria: ETA text reflects the configured review hours at the current time.
+
+                                                                       Page 14 of 68
+Ecura Health SRS -- Phase 1
+
+Validations and errors: Email send failure: "We couldn't send your code. Resend code."
+
+US-2.7 Re-check current state for returning patients
+
+Summary: As the practice, I want every returning patient to confirm their current state at
+the start of each visit so treatment follows where they are now.
+Description: Age and sex come from the profile; state is asked every visit because it can
+change.
+
+Entity   Attributes
+Visit    State at time of visit, state confirmed timestamp
+
+Functional requirements: Signed-in patients starting a visit from the portal or website
+answer the state question only; the state hard stop applies as in US-2.2.
+
+Acceptance criteria: Visit cannot start without a current state; state is stored on the visit
+and shown to the physician.
+
+Validations and errors: "Select the state you are in right now."
+
+Epic 3. Account Creation and Authentication
+
+The account is created right after the hard stops pass and before the questionnaire, so
+every answer, including red-flagged ones, is saved against one patient record.
+
+US-3.1 Create a patient account
+
+Summary: As an eligible visitor, I should be able to create my patient account so I can
+continue my visit in the patient portal.
+Description: Contact details from the eligibility check are carried over. The patient adds
+date of birth and home address. An activation code is emailed. The patient record starts
+here.
+
+Entity                       Attributes
+Patient
+                             Patient ID, legal first name, legal last name, date of
+                             birth, sex at birth, email, mobile, home address
+                             (street, apt, city, state, ZIP), status (Pending
+                             activation, Active, Dormant, Closed), created date,
+                             ID verified flag
+
+                                                                                     Page 15 of 68
+Ecura Health SRS -- Phase 1
+
+Entity                       Attributes
+User Account
+                             User ID, patient ID, email (login), password hash,
+                             activation code, code expiry, 2FA enabled, last
+                             login, failed attempts
+
+Functional requirements:
+1. Fields: legal first and last name, email, mobile (prefilled), date of birth, home address.
+2. On submit, create Patient and User Account (status Pending activation) and send a 6-
+
+    digit activation code by email with a portal link valid 24 hours.
+3. The visit is created in Draft linked to the patient and condition.
+
+Acceptance criteria:
+
+1. Account is created only after a pass on all hard stops.
+2. Activation email arrives with the code and link.
+3. Date of birth must give age 18+.
+Validations and errors:
+
+Field                        Rule                       Error message
+Date of birth                Required, valid date, age  "You must be 18 or older to use Ecura Health."
+                             18+
+Street, city,                Required; ZIP 5 digits     "Enter a valid US address."
+ZIP
+Email                        Unique                     "An account with this email already exists.
+                                                        Sign in instead."
+
+US-3.2 Activate account and set password
+
+Summary: As a new patient, I should be able to enter the emailed code and create a
+password so I can access my portal.
+
+Description: Two steps: verify the 6-digit code, then set a password. The patient is then
+taken straight to the questionnaire.
+
+Entity         Attributes
+Activation     Code, sent at, expires at, attempts, resend count
+
+Functional requirements:
+
+                                                                                 Page 16 of 68
+Ecura Health SRS -- Phase 1
+
+1. Code screen: "Enter the 6-digit code we sent to your email", Verify code, Resend code
+    (after 30 seconds).
+
+2. Password screen: new password, confirm password, show/hide, "Set password &
+    continue".
+
+3. After success, open the questionnaire for the condition chosen.
+
+Acceptance criteria: Valid code unlocks password step; after password set, account
+status is Active and the patient is signed in.
+
+Validations and errors:
+
+Case                         Error message
+Wrong code
+Expired code (24 h)          "That code isn't right. Check your email and try
+5 wrong attempts             again."
+Password rules
+                             "This code has expired. Request a new one."
+Mismatch
+                             Code locked for 15 minutes
+
+                             Min 8 characters, 1 uppercase, 1 number, 1 symbol:
+                             "Your password must have at least 8 characters,
+                             including a capital letter, a number and a symbol."
+
+                             "Passwords don't match."
+
+US-3.3 Sign in to the patient portal
+
+Summary: As a patient, I should be able to sign in with my email and password so I can see
+my visits and start new ones.
+Description: Email and password sign-in; optional two-factor by SMS.
+
+Entity   Attributes
+Session
+         Session ID, user ID, device, IP, started at, last
+         activity, expires at
+
+Functional requirements: Sign-in page with email, password, Forgot password; 2FA code
+step if enabled; redirect to the page requested or portal home.
+
+Acceptance criteria: Correct credentials open the portal; session ends after 2 hours of
+inactivity; sign-out clears the session.
+
+Validations and errors:
+
+                                                                                  Page 17 of 68
+Ecura Health SRS -- Phase 1
+
+Case                         Error message
+Wrong email or password
+5 failed attempts            "Email or password is incorrect."
+
+Account not activated        Account locked 15 minutes: "Too many attempts.
+                             Try again in 15 minutes or reset your password."
+
+                             "Activate your account using the code we emailed
+                             you."
+
+US-3.4 Reset a forgotten password
+
+Summary: As a patient, I should be able to reset my password by email so I can regain
+access.
+Description: A reset link valid for 60 minutes is emailed.
+
+Entity                       Attributes
+Password Reset               Token, user ID, created at, expires at, used flag
+
+Functional requirements: Enter email, send link, set new password, sign in.
+
+Acceptance criteria: The same message shows whether or not the email exists; link works
+once.
+
+Validations and errors: Expired link: "This link has expired. Request a new one." Same
+password rules as US-3.2.
+
+US-3.5 Manage two-factor authentication
+
+Summary: As a patient, I should be able to turn on two-factor sign-in so my health records
+are better protected.
+Description: Optional for patients; a 6-digit SMS code at each sign-in.
+
+Entity                       Attributes
+User Account                 2FA enabled, 2FA phone, last 2FA at
+
+Functional requirements: Toggle in Account > Security; verify phone with a code before
+enabling.
+Acceptance criteria: When on, sign-in needs the SMS code; when off, it does not.
+Validations and errors: Wrong code: "That code isn't right." Code expires after 10 minutes.
+
+                                                                                Page 18 of 68
+Ecura Health SRS -- Phase 1
+
+US-3.6 Sign in to the provider portal
+
+Summary: As the physician or a staff member, I should be able to sign in securely to the
+provider portal so I can work on visits.
+
+Description: Provider accounts are invited from Configuration > Team and access. Two-
+factor is mandatory.
+
+Entity                       Attributes
+Provider User
+                             User ID, name, email, role (Physician-Owner,
+                             Physician, Staff), NPI, credentials, licensed states,
+                             status (Invited, Active, Disabled), 2FA, last active
+
+Functional requirements: Email, password and mandatory 2FA; invite link to set
+password; session timeout 30 minutes idle; all sign-ins audited.
+
+Acceptance criteria: Staff cannot see prescribing actions; disabled users cannot sign in.
+
+Validations and errors: As US-3.3; expired invite: "This invite has expired. Ask the practice
+owner to resend it."
+
+Epic 4. Acute Intake Questionnaire
+
+The questionnaire runs in the signed-in portal with the website look. There are no hard
+stops inside it: red and yellow flags are recorded silently, and the outcome is decided only
+when the patient clicks Submit questionnaire. Questions, flags and medications come
+from the CIF for each condition in Configuration.
+
+US-4.1 Answer the condition questionnaire
+
+Summary: As a patient, I should be able to answer the questions for my condition one
+step at a time so my physician has what they need.
+
+Description: Each condition has its own versioned questionnaire. Questions show one per
+screen with a progress indicator. Answers save as the patient goes.
+
+Entity                       Attributes
+Questionnaire (CIF)
+                             CIF ID, condition ID, version, status (Draft,
+Question                     Published), questions
+
+                             Question ID, text, help text, type (single select,
+                             multi select, text, number, date, file), options,
+                             required flag, order, show-if rule, flag rules
+
+                                                                                    Page 19 of 68
+Ecura Health SRS -- Phase 1
+
+Entity                       Attributes
+Visit Answer
+                             Visit ID, question ID, CIF version, answer value(s),
+Visit                        answered at, changed count
+
+                             Visit ID, patient ID, condition ID, visit type, status,
+                             state at time of visit, created at, submitted at
+
+Functional requirements:
+
+1. Header shows condition, step "Question n of N", price and "Charged only if approved".
+2. Left stepper: Health questions, then (only after screening) Photos where needed, ID,
+
+    Pharmacy, Payment.
+3. Back and Continue buttons; answers saved on Continue.
+4. Show-if logic hides questions that don't apply.
+5. Multi-select lists offer "None of the above", which clears other choices.
+6. The patient never sees which answer is flagged.
+
+Acceptance criteria:
+
+1. The questionnaire matches the published CIF version; the version is stored on the visit.
+2. Leaving and returning resumes at the last unanswered question.
+3. Continue is disabled until required answers are given.
+
+Validations and errors:
+
+Case                         Error message
+Required question empty      "Please answer this question to continue."
+Number out of range          "Enter a value between [min] and [max]."
+Text over limit              "Keep this under [n] characters."
+
+US-4.2 Flag answers silently
+
+Summary: As the physician, I want red and yellow flags recorded in the background so
+patients can't change answers to get through.
+
+Description: Each answer is checked against the CIF flag rules. Red = ineligible; yellow =
+needs judgement. Nothing is shown to the patient until submit, and then only a general
+message.
+
+                                                                                      Page 20 of 68
+Ecura Health SRS -- Phase 1
+
+Entity      Attributes
+Flag Rule
+            Rule ID, CIF ID, question ID, condition (answer
+Visit Flag  equals / includes / range), severity (Red, Yellow),
+            label, physician note, rejection template ID
+
+            Visit ID, rule ID, severity, label, answer value, raised
+            at
+
+Functional requirements:
+
+1. Flags are evaluated on every answer change and stored on the visit.
+2. If an answer is changed later, the old answer and its flag are kept in the visit history.
+3. Repeat attempts for the same condition within a set period are linked and shown to
+
+    the physician.
+
+Acceptance criteria:
+
+1. Example UTI: fever, chills or flank pain = Red ("Systemic symptoms - possible kidney
+    infection"); pregnancy, possible pregnancy or trying to conceive = Red; catheter = Red;
+    recurrent UTIs = Red; kidney disease = Yellow.
+
+2. No screen, tooltip or count reveals a red flag before submit.
+3. Flag rules are editable in Configuration without a release.
+
+Validations and errors: Not applicable (system rule).
+
+US-4.3 Record allergies and current medications
+
+Summary: As a patient, I should be able to tell the physician my allergies and current
+medications so unsafe options are excluded.
+
+Description: Allergies and medications are saved to the patient profile and reused on
+later visits for confirmation.
+
+Entity                       Attributes
+Allergy
+                             Patient ID, allergen (from list or free text), reaction,
+Current Medication           recorded at
+
+                             Patient ID, name, dose, frequency, recorded at
+
+Functional requirements: Condition-specific allergy list plus "Other"; "No known drug
+allergies"; current medications with type-ahead and "No current medications"; recent
+antibiotics question where the CIF asks it.
+
+                                                                                       Page 21 of 68
+Ecura Health SRS -- Phase 1
+
+Acceptance criteria: Returning patients see their saved lists to confirm or update;
+changes are versioned.
+
+Validations and errors: Must choose at least one allergy or "No known drug allergies": "Tell
+us about any drug allergies, or choose No known drug allergies."
+
+US-4.4 Choose a treatment preference
+
+Summary: As a patient, I should be able to choose one medication from the physician's
+list, or let my physician choose, so my preference is known.
+Description: Medication transparency is the practice's differentiator. The patient picks
+exactly one option, and the option includes its form (tablet, capsule or liquid). Unsafe
+options are greyed out with a reason, not hidden. The physician makes the final decision.
+
+Entity                       Attributes
+Medication Option
+                             Option ID, condition ID, drug name, generic name,
+Grey-out Rule                strength, form, sig (directions), quantity, duration,
+Additional Therapy           refills, tag (First-line, Alternative, Single dose,
+Treatment Preference         Liquid), purpose, why preferred, side effects, when
+                             to seek care, course type (fixed, ongoing daily, as
+                             needed, single dose), grey-out rules
+
+                             Option ID, trigger (allergy, pregnancy,
+                             breastfeeding, age, interacting medication), reason
+                             text
+
+                             Option ID, name, purpose, sig, optional flag
+
+                             Visit ID, choice (Patient selected / Physician to
+                             choose), option ID, additional therapy option IDs,
+                             selected at
+
+Functional requirements:
+
+1. Choice: "I'd like to choose my medication" ("Your physician may adjust it if clinically
+    needed") or "Let my physician choose".
+
+2. One list of options combining drug and form; selecting one replaces any other (e.g.
+    Macrobid capsule or Macrobid liquid, never both).
+
+3. Each option shows strength, form, tag and directions; details (purpose, side effects,
+    when to seek care) on expand.
+
+4. Greyed options show a reason, e.g. "Not available: you reported a sulfa drugs allergy."
+    Count shown: "n options are unavailable based on your answers" for allergy-type
+    reasons only.
+
+                                                                                    Page 22 of 68
+Ecura Health SRS -- Phase 1
+
+5. Optional additional therapy where configured (e.g. Pyridium, Fluconazole for UTI), max
+    as configured.
+
+6. Acknowledgement: "I understand my physician may change the medication I selected,
+    or decline to prescribe, if it is not clinically appropriate."
+
+7. Saved to the chart as "Treatment selected by patient".
+
+Acceptance criteria:
+
+1. Only one main option can be selected.
+2. A greyed option cannot be selected.
+3. Pregnancy and other red-flag answers do not grey options or show any count.
+4. If every option is unsafe and the CIF defines that as a red flag, no option list is shown
+
+    and the visit is routed at submit.
+
+Validations and errors:
+
+Case                                 Error message
+
+"Choose my medication" with nothing  "Choose a medication, or select Let my
+selected                             physician choose."
+
+Acknowledgement unticked             "Please confirm you understand before
+                                     continuing."
+
+US-4.5 Accept consents before submitting the questionnaire
+
+Summary: As a patient, I should be able to read and accept the required consents before I
+submit my questionnaire.
+
+Description: Per Dr. Perez (28 Oct email), consents come before "Submit questionnaire".
+Signed consents are stored with version and time.
+
+Entity                       Attributes
+Consent Document
+                             Consent ID, type (Telemedicine, HIPAA Privacy
+Patient Consent              Notice, Asynchronous care, SMS opt-in, condition-
+                             specific), version, text
+
+                             Patient ID, visit ID, consent ID, version, accepted at,
+                             IP
+
+Functional requirements: Checkboxes with links to each document; condition-specific
+statements (e.g. UTI: "I understand Ecura Health does not manage complicated UTIs or
+kidney infections, and does not complete insurance prior authorizations."); SMS opt-in
+
+                                                                                      Page 23 of 68
+Ecura Health SRS -- Phase 1
+
+optional.
+Acceptance criteria: Submit questionnaire is disabled until required consents are ticked;
+consents appear in Account > Consents.
+Validations and errors: "Please agree to the required statements to continue."
+
+US-4.6 Submit the questionnaire and get the screening outcome
+
+Summary: As a patient, I should be able to submit my questionnaire and immediately learn
+whether I can continue online.
+Description: Submit questionnaire runs the red-flag check. No red flag: the patient
+continues to photos (if needed), ID, pharmacy and payment. Red flag: referral page, no
+card asked, $0.
+
+Entity  Attributes
+Visit
+        Status (Draft, Screening passed, Referred at triage,
+        Submitted, In review, Clarification requested,
+        Approved, Rejected, Referred, Expired, Cancelled),
+        screening result, screened at
+
+Functional requirements:
+
+1. On submit, lock the answers and evaluate flags.
+2. Red: set status Referred at triage, show referral page (US-4.7), save all answers for the
+
+    physician's Referred list.
+3. No red: set status Screening passed and open the next step.
+4. Yellow flags do not stop the patient.
+
+Acceptance criteria: The patient cannot edit answers after submit; a red-flagged visit is
+never charged and never asks for ID, pharmacy or card.
+
+Validations and errors: Server error: "We couldn't submit your answers. Please try again."
+Answers are not lost.
+
+US-4.7 View the referral page after a red flag
+
+Summary: As a patient whose answers show I need in-person care, I should see where to
+go next without being told which answer caused it.
+Description: General message only. The page stays in the portal under the visit.
+
+                                                              Page 24 of 68
+Ecura Health SRS -- Phase 1
+
+Entity    Attributes
+Referral
+          Visit ID, type (Triage, Physician), level (Urgent care,
+          Emergency, Primary care, Specialist), message,
+          nearby care list, created at
+
+Functional requirements:
+
+1. Text: "Your visit requires an in-person evaluation based on the clinical details you
+    provided. We are unable to safely manage this condition through telemedicine at this
+    time."
+
+2. Recommended care near the patient: urgent care centres (live search by location or
+    ZIP) and "Your primary care physician".
+
+3. General emergency line: "If your symptoms are severe or getting worse, go to the ER or
+    call 911."
+
+4. States "You have not been charged."
+5. Print layout; buttons Go to my visits / Start another visit.
+
+Acceptance criteria: The text never names a symptom or answer; the visit shows
+"Referred - $0" in Visits and Payments.
+
+Validations and errors: Location blocked: show ZIP search box: "Enter your ZIP code to
+find care near you."
+
+US-4.8 See an emergency screen for emergency answers
+
+Summary: As a patient reporting emergency symptoms, I should be told immediately to
+call 911 so I don't wait for an online review.
+
+Description: Only for answers configured as Emergency (e.g. chest pain, trouble
+breathing, BP above 180/110). Logged and flagged for physician review; not an overnight
+page.
+
+Entity                       Attributes
+Emergency Event
+                             Visit ID, question ID, answer, shown at,
+                             acknowledged flag
+
+Functional requirements: Full-screen alert with Call 911; visit stops; event logged on the
+visit and flagged on the dashboard.
+
+Acceptance criteria: Emergency event appears on the physician dashboard at next
+review; patient not charged.
+
+                                                                       Page 25 of 68
+Ecura Health SRS -- Phase 1
+
+Validations and errors: Not applicable.
+
+US-4.9 Resume or lose an unfinished visit
+
+Summary: As a patient, I should be able to leave an unfinished visit and come back to it
+later.
+Description: Unfinished visits show on portal home. Drafts expire after a configurable
+period.
+
+Entity  Attributes
+Visit   Draft started at, last saved at, draft expires at
+
+Functional requirements: Portal card "Unfinished visit - Finish your visit" showing
+remaining steps; draft expiry (default 14 days, configurable) sets status Expired with $0.
+
+Acceptance criteria: Resuming returns to the exact step; expired drafts can't be
+resumed.
+
+Validations and errors: "This visit has expired. Please start a new visit."
+
+US-4.10 Answer a shorter return questionnaire
+
+Summary: As a returning patient with the same condition, I should get shorter follow-up
+questions where my physician allows it.
+
+Description: If a prior visit exists for this condition and the condition is set for simplified
+return, the return questionnaire loads (e.g. "Did the medication work for you?"); otherwise
+the full CIF loads.
+
+Entity                       Attributes
+Return Questionnaire
+                             Condition ID, enabled flag, look-back period,
+                             question block
+
+Functional requirements: One return engine with condition-specific blocks; recurrence
+limits checked first (e.g. acute repeats max as configured).
+
+Acceptance criteria: Only conditions configured for return get the short form; allergies
+and medications are prefilled for confirmation.
+
+Validations and errors: Recurrence limit reached: clinical explanation and referral, $0.
+
+                                                                            Page 26 of 68
+Ecura Health SRS -- Phase 1
+
+Epic 5. Photos, Identity, Pharmacy, Payment and Final Submit
+
+These steps open only after the questionnaire passes screening. Red-flagged patients
+never see them. Order: clinical photos (only for conditions that need them), ID and selfie,
+pharmacy, payment, final submit.
+
+US-5.1 Upload clinical photos
+
+Summary: As a patient with a visible condition (e.g. a rash), I should be able to upload
+photos of the affected area so my physician can assess it.
+Description: About 20 conditions require photos (e.g. acne, eczema, rosacea, poison ivy,
+ringworm, melasma, cold sores, canker sores, thrush, lice). Number of photos, labels and
+instructions are set per condition.
+
+Entity                       Attributes
+Photo Requirement
+                             Condition ID, required flag, photo count, labels (e.g.
+Clinical Photo               Front, Left, Right), instructions, quality rules
+
+                             Photo ID, visit ID, label, file URL (encrypted
+                             storage), file type, size, uploaded at, quality status
+
+Functional requirements:
+
+1. Message: "Your questionnaire has passed the initial safety review. Please upload clear
+    photos so your physician can assess your condition."
+
+2. One slot per required photo with label and tips (remove makeup, natural light, no
+    filters).
+
+3. Take a photo with the phone camera or upload a file; preview, retake, delete.
+4. Continue enabled when all required photos are uploaded.
+
+Acceptance criteria: Photos show in the physician's Photos tab; the physician can
+request a clearer photo through clarification.
+
+Validations and errors:
+
+Case                         Error message
+File type                    JPG, PNG, HEIC only: "Upload a JPG, PNG or HEIC
+                             photo."
+File size                    Max 10 MB: "This photo is too large. Max 10 MB."
+Missing required photo       "Add all required photos to continue."
+
+                                                                                     Page 27 of 68
+Ecura Health SRS -- Phase 1
+
+US-5.2 Verify my identity
+
+Summary: As a patient, I should be able to upload my government ID and a selfie so the
+physician can confirm I am who I say I am.
+
+Description: Both ID and selfie are required on the first visit. They are reused on later
+visits unless expired or older than the re-verification period.
+
+Entity                       Attributes
+Identity Document
+                             Patient ID, ID front URL, ID back URL, selfie URL, ID
+                             type (driver's licence, passport, state ID), uploaded
+                             at, verification status (Pending, Verified, Doesn't
+                             match), verified by, verified at
+
+Functional requirements:
+1. Text: "Federal telemedicine law requires identity verification before a prescription can
+
+    be issued."
+2. Upload ID front, ID back and a selfie; camera capture on mobile.
+3. Confirm legal name and date of birth match the ID.
+4. Step skipped when a verified ID is on file and within the re-verification period.
+Acceptance criteria: The physician cannot approve until identity is marked Verified; if
+marked Doesn't match, the patient is asked for new photos.
+Validations and errors: As US-5.1 for file rules; missing item: "Upload the front and back of
+your ID and a selfie."
+
+US-5.3 Choose a pharmacy
+
+Summary: As a patient, I should be able to choose where my prescription is sent.
+Description: Pharmacies come from the e-prescribing network directory. Retail or mail
+order. The pharmacy location is compared with the declared state.
+
+Entity                       Attributes
+Pharmacy                     NCPDP ID, name, address, city, state, ZIP, phone,
+                             fax, hours, type (Retail, Mail order)
+Patient Pharmacy             Patient ID, pharmacy ID, preferred flag, saved at
+Visit                        Pharmacy ID
+
+Functional requirements:
+
+                                                                                    Page 28 of 68
+Ecura Health SRS -- Phase 1
+
+1. Search by name, ZIP or address; list and map near home address.
+2. Mail order list (Express Scripts, Optum Rx, CVS Caremark, Amazon Pharmacy).
+3. "Save as my preferred pharmacy"; returning patients see it preselected.
+4. Note: "You can change your pharmacy until your physician approves."
+5. If pharmacy state differs from the declared state, show the physician a flag (e.g.
+
+    "Pharmacy is in Connecticut; patient declared Colorado").
+
+Acceptance criteria: Exactly one pharmacy per visit; chosen pharmacy appears on the
+physician's case and on the prescription.
+
+Validations and errors: None selected: "Choose a pharmacy for your prescription." No
+results: "No pharmacies found. Try another ZIP code."
+
+US-5.4 Add a payment card
+
+Summary: As a patient, I should be able to add a card that is only charged if my physician
+approves.
+
+Description: Card entered in secure payment-provider fields; Ecura stores only a token,
+brand, last 4 and expiry. No charge and no hold that shows as a charge. Card can also be
+added by staff (US-13.3).
+
+Entity                       Attributes
+Payment Method
+                             Payment method ID, patient ID, provider token,
+Visit Payment                brand, last 4, expiry, billing ZIP, default flag, added
+                             by (patient, staff), added at
+
+                             Visit ID, payment method ID, amount, status (Card
+                             saved, Charged, Failed, Refunded, No charge)
+
+Functional requirements:
+
+1. Text: "Pay for your visit. Paying sends your visit to your physician. You will only be
+    charged if your physician approves your visit."
+
+2. Fields: card number, expiry, CVC, billing ZIP; optional Apple Pay / Google Pay.
+3. Returning patients choose a saved card or add a new one.
+4. Card verified with the payment provider (bank security check where needed) while
+
+    the patient is present.
+
+Acceptance criteria: No charge is created at this step; card data never touches Ecura
+servers; statement name is "Ecura Health".
+
+Validations and errors:
+
+                                                                                      Page 29 of 68
+Ecura Health SRS -- Phase 1
+
+Case                           Error message
+Invalid card number            "Check your card number."
+Expired card                   "This card has expired."
+Card declined at verification  "We couldn't verify this card. Try another card."
+Missing ZIP                    "Enter your billing ZIP code."
+
+US-5.5 Review and submit my visit
+
+Summary: As a patient, I should be able to review my visit and submit it to the physician.
+Description: Final submission places the visit in the physician's queue.
+
+Entity  Attributes
+Visit   Status Submitted, submitted at, review ETA
+
+Functional requirements: Summary of condition, treatment preference, pharmacy, card
+(last 4), price; Submit visit; confirmation screen "Your visit has been submitted" with what
+happens next (review typically within 2 hours or {review_eta}, SMS when decided,
+pharmacy, "$39.99 on approval only").
+Acceptance criteria: Visit appears in the queue immediately; B1 or A2 notification sent
+based on review hours; the confirmation wording never says "accepted" or "approved".
+Validations and errors: Missing step: "Finish [step] before submitting."
+
+US-5.6 Change pharmacy before approval
+
+Summary: As a patient, I should be able to change my pharmacy while my visit is waiting.
+Description: Allowed until the physician approves.
+
+Entity  Attributes
+Visit   Pharmacy ID, pharmacy changed at
+
+Functional requirements: Change option on the open visit; logged in visit activity.
+
+Acceptance criteria: After approval, the option is replaced by the "Change pharmacy"
+message topic.
+
+                                                                                  Page 30 of 68
+Ecura Health SRS -- Phase 1
+
+Validations and errors: "Your prescription has already been sent. Send us a message to
+change pharmacy."
+
+US-5.7 Cancel a waiting visit
+
+Summary: As a patient, I should be able to cancel my visit before the physician decides.
+Description: Pending Dr. Perez's confirmation that cancellation is allowed (open item in
+her templates).
+
+Entity  Attributes
+Visit   Status Cancelled, cancelled at, reason
+
+Functional requirements: Cancel my visit with confirmation; template D2 sent; $0.
+Acceptance criteria: Cancelled visit leaves the queue; no charge.
+Validations and errors: Already decided: "Your visit has already been reviewed and can't
+be cancelled."
+
+Epic 6. Bridge Refill Visit
+
+A bridge refill is a short supply of a medication the patient already takes, prescribed by
+their own doctor, for hypertension, hyperlipidemia or hypothyroidism. It is not a transfer
+of care. It costs $39.99 and uses the same engine as acute visits; only the questions differ.
+Website hard stops (state, age) apply; there is no sex question.
+
+US-6.1 Check the refill limit
+
+Summary: As the practice, I want each patient limited to two approved bridge refills per
+condition per 12 months so Ecura does not become their ongoing prescriber.
+Description: Checked right after sign-in, before any refill question.
+
+Entity                       Attributes
+Refill Limit Rule
+                             Condition ID, max approved refills (2), window (12
+Refill Count                 months, rolling or calendar to confirm)
+
+                             Patient ID, condition ID, approved refill dates
+
+Functional requirements: Count approved refill visits for the condition in the window;
+under the limit, start the questionnaire; at the limit, show the limit page and create no
+visit.
+
+                                                                                 Page 31 of 68
+Ecura Health SRS -- Phase 1
+
+Acceptance criteria: Message: "Ecura Health provides a maximum of two refills per
+condition per 12-month period. After two refills, please see your primary care physician
+for continued management." No charge; referred, rejected and expired visits do not count.
+Validations and errors: Not applicable.
+
+US-6.2 Confirm diagnosis and select my current medication
+
+Summary: As a refill patient, I should be able to confirm my diagnosis and pick my current
+medication, dose and frequency from lists so I don't have to type them.
+Description: Only medications in the list can be refilled. Excluded medications are not
+listed and the reason is shown at the top of the step.
+
+Entity                       Attributes
+Refill Medication
+                             Condition ID, drug name, brand, strengths, tablets
+Excluded Medication          per dose options, frequency options, course type
+Refill Request
+                             Condition ID, drug name, patient-facing reason
+
+                             Visit ID, diagnosed by another physician (Yes/No),
+                             drug, strength, tablets per dose, frequency
+
+Functional requirements:
+
+1. "Has [condition] been diagnosed by a licensed physician?" No = silent red flag.
+2. Dropdowns: medication, dose, tablets per dose (1/2, 1, 1 1/2, 2), frequency.
+3. Exclusion notices: HTN clonidine ("requires supervised management due to rebound
+
+    hypertension risk"), HLD PCSK9 inhibitors ("require specialist co-management"),
+    thyroid methimazole/PTU ("anti-thyroid medications require close specialist
+    monitoring").
+4. "Other (not listed)" = silent red flag.
+
+Acceptance criteria: Lists come from Configuration; selection is prefilled into the bridge
+prescription for the physician.
+
+Validations and errors: "Select your medication, dose and how often you take it."
+
+US-6.3 Confirm continuous use and last fill
+
+Summary: As the physician, I want to know the patient is still taking the medication so I
+never restart a stopped medication.
+
+Description: Ecura does not start or restart medications. Not taken for more than 6
+months, or last fill too long ago, is a silent red flag.
+
+                                                                                 Page 32 of 68
+Ecura Health SRS -- Phase 1
+
+Entity                       Attributes
+Refill Request
+                             Currently taking (Yes/No), last prescribed date,
+                             last filled date, days remaining
+
+Functional requirements: Questions for current use, last prescribed date and days of
+medication left (14 or fewer, 15-30, over 30).
+
+Acceptance criteria: Off medication over 6 months or last fill over 12 months raises a red
+flag; shown only to the physician.
+
+Validations and errors: Date in the future: "Enter a date in the past."
+
+US-6.4 Upload prescription bottle photos
+
+Summary: As a refill patient, I should be able to upload guided photos of my prescription
+bottle as proof I'm on the medication.
+
+Description: Three labelled uploads replace the single upload (29 Oct email). Labels are
+editable per condition.
+
+Entity                       Attributes
+Bottle Photo
+                             Visit ID, slot (1 Patient name on label, 2 Dose and
+                             directions, 3 Last refill date), file URL, uploaded at
+
+Functional requirements: Three slots with example images and instructions; camera or
+file; preview and retake.
+Acceptance criteria: All three slots required; photos appear beside the selected
+medication in the physician's case review.
+
+Validations and errors: File rules as US-5.1; missing slot: "Add all three photos of your
+prescription label."
+
+US-6.5 Enter readings and labs
+
+Summary: As a refill patient, I should be able to give my recent readings and lab results so
+the physician can judge whether a bridge is safe.
+Description: Condition-specific. For HTN, BMP upload is optional; uploading a BMP
+unlocks a 90-day supply option (29 Oct email).
+
+                                                                                     Page 33 of 68
+Ecura Health SRS -- Phase 1
+
+Entity      Attributes
+Reading
+Lab Result  Visit ID, type (BP), systolic, diastolic, taken on
+
+            Visit ID, lab type (BMP, Lipid panel, TSH), done in
+            last 12 months (Yes/No/Not sure), date, values
+            (LDL, HDL, total, triglycerides, TSH), uploaded file
+            URL
+
+Functional requirements:
+
+1. HTN: two BP readings (seated, rested); "Have you had a BMP in the past 12 months?";
+    optional BMP upload.
+
+2. HLD: fasting lipid panel in 12 months with values and date.
+3. Thyroid: TSH in 12 months with value and date (normal 0.5-4.5 mIU/L).
+4. Labs not done or not sure = yellow flag; patient may still proceed.
+
+Acceptance criteria:
+
+1. BP above 150/95 = yellow flag; above 180/110 on two readings = emergency screen (US-
+    4.8).
+
+2. With a BMP uploaded, the 90-day option is offered; without, only the shorter bridge.
+3. TSH above 10 or below 0.5 = yellow flag.
+
+Validations and errors:
+
+Field       Rule                         Error message
+Systolic    70-250                       "Enter a systolic value between 70 and 250."
+Diastolic   40-150, lower than systolic  "Enter a diastolic value between 40 and 150."
+Lab date    Not in future                "Enter a date in the past."
+Lab file    PDF, JPG, PNG, max 10 MB     "Upload a PDF or photo under 10 MB."
+
+US-6.6 Report symptoms and side effects
+
+Summary: As a refill patient, I should be able to report symptoms and side effects so
+dangerous situations are caught.
+
+Description: Condition-specific lists. Emergencies trigger the emergency screen; others
+are silent flags.
+
+                                                                                        Page 34 of 68
+Ecura Health SRS -- Phase 1
+
+Entity                       Attributes
+Symptom Answer               Visit ID, symptom list selected
+
+Functional requirements: HTN: headache, vision changes, chest pain, shortness of
+breath, ankle swelling, palpitations, nosebleed. HLD: muscle pain or weakness, dark urine,
+yellow skin or eyes, right upper belly pain; grapefruit and red yeast rice. Thyroid: under-
+and over-treatment symptoms; calcium and iron timing.
+
+Acceptance criteria: HTN chest pain or shortness of breath and HLD dark urine show the
+emergency screen; jaundice or right upper pain = red flag; palpitations (thyroid) = yellow,
+priority review.
+
+Validations and errors: "Select any symptoms, or choose None."
+
+US-6.7 Confirm adherence, supply and bridge terms
+
+Summary: As a refill patient, I should be able to confirm how I take my medication and
+accept that this is a short bridge.
+
+Description: Includes new medications or supplements since last refill and the bridge
+acknowledgement.
+
+Entity                       Attributes
+Refill Request
+                             Missed doses, new medications/supplements,
+                             requested supply (30 or 90 days), bridge
+                             acknowledgement at
+
+Functional requirements: Missed doses (rarely, 1-2/week, 3+/week); new medications
+including NSAIDs and supplements; supply choice (30 days; 90 days only with BMP);
+acknowledgements: "I understand this is a time-limited bridge prescription, not a transfer
+of care, and that I will continue to see my primary care physician" and the 2-per-12-
+months limit.
+
+Acceptance criteria: The physician can shorten the supply at approval; the visit summary
+states it is a bridge refill.
+
+Validations and errors: "Please confirm the bridge refill terms to continue."
+
+                                                                         Page 35 of 68
+Ecura Health SRS -- Phase 1
+
+Epic 7. Work / School Note Visit
+
+A $39.99 visit that produces a signed, locked PDF note instead of a prescription. Phase 1
+scope to be confirmed by Dr. Perez. Not for FMLA, workers' compensation, disability,
+insurance or legal use.
+
+US-7.1 Check note limits and scope
+
+Summary: As a patient, I should see my note limits and what notes can't be used for
+before I start.
+Description: Limits are per patient, so they are checked after sign-in.
+
+Entity                       Attributes
+Note Limit Rule
+                             Per month (1), per 6 months (3), per year (6), max
+Note Usage                   consecutive days (5), backdating days (3)
+
+                             Patient ID, issued note dates
+
+Functional requirements: Show usage (e.g. "Notes this month 0 of 1"); list of excluded
+uses; acknowledgement checkbox.
+Acceptance criteria: At any limit: "You have reached the maximum number of work notes
+allowed for this period. Please contact your primary care physician for additional
+documentation." No visit created.
+Validations and errors: "Please confirm you understand these limits."
+
+US-7.2 Request a work or school note
+
+Summary: As a patient who missed work or school through illness, I should be able to
+request a note for my absence.
+Description: Patient selects note type, illness, symptoms, current status and dates.
+
+Entity                       Attributes
+Note Request
+                             Visit ID, note type (Work, School), illness (9
+                             options), symptoms (min 2), status (Improving,
+                             Resolved, Worsening), fever, temperature, start
+                             date, return date, employer/school name,
+                             supervisor name, format (General, Clinical)
+
+Functional requirements:
+
+                                                                                 Page 36 of 68
+Ecura Health SRS -- Phase 1
+
+1. Illnesses: gastroenteritis, URI/cold, influenza-like illness, sinusitis, bronchitis, sore
+    throat, migraine, back/musculoskeletal pain, viral illness/fever.
+
+2. At least two matching symptoms.
+3. Worsening symptoms: in-person message, no note.
+4. Dates: start up to 3 days before today; maximum 5 consecutive days.
+5. Format: General (dates only) or Clinical (condition and symptoms).
+6. Consents, then card (US-5.4), then submit.
+
+Acceptance criteria: Summary shows type, condition, dates, format and "$39.99 on
+physician approval"; no pharmacy or ID photo step unless configured.
+
+Validations and errors:
+
+Case                         Error message
+Start more than 3 days ago   "The first day of absence can be up to 3 days
+                             before today."
+More than 5 days             "Notes cover a maximum of 5 consecutive days."
+Return before start          "Return date must be after the start date."
+Fewer than 2 symptoms        "Select at least two symptoms."
+
+US-7.3 Receive the issued note
+
+Summary: As a patient, I should be able to download my approved note from the portal.
+Description: On approval a PDF is generated, signed and locked; the card is charged when
+the note is issued.
+
+Entity                       Attributes
+Issued Note
+                             Note ID, visit ID, issue date, patient name, DOB,
+                             employer/school, condition and symptoms (clinical
+                             only), dates, telehealth disclosure, scope limitation,
+                             physician name, NPI, licence, signature, PDF URL,
+                             locked flag
+
+Functional requirements: Download PDF from the visit; SMS "log in for details"; note
+cannot be edited after issue.
+
+Acceptance criteria: Note PDF matches the chosen format; charge appears in Payments.
+
+                                                                                     Page 37 of 68
+Ecura Health SRS -- Phase 1
+
+Validations and errors: Request to change an issued note: "Issued notes can't be
+changed."
+
+Epic 8. Patient Portal
+
+The portal is a record of care received, built to make returning fast. Menu: Home, Visits,
+Messages, Prescriptions, Payments, Account, New visit. Access never expires; actions
+narrow over time (messaging 7 days after approval; records always viewable).
+
+US-8.1 View portal home
+
+Summary: As a patient, I should see my active or unfinished visit and recent records when
+I sign in.
+Description: Home shows what needs attention first.
+
+Entity                       Attributes
+Portal Home
+                             Greeting, patient since, active visit (condition,
+                             status steps, ETA, requested medication, cost if
+                             approved), unfinished visit (remaining steps),
+                             recent prescriptions, recent visits, recent
+                             messages, pharmacy and card on file
+
+Functional requirements:
+1. Active visit tracker: Submitted, Under review, Decision, Prescription sent; ETA (e.g. "In
+
+    the queue - reviewed after we open at 7am ET").
+2. Unfinished visit card: "ID, pharmacy and payment left - Finish your visit".
+3. Quick actions: New visit, Message.
+
+Acceptance criteria: Status and ETA update as the visit moves; ETA follows review hours
+and closures.
+Validations and errors: No visits: "You have no visits yet. Start a new visit."
+
+US-8.2 Start a new visit from the portal
+
+Summary: As a returning patient, I should be able to start a new visit without signing in
+again.
+
+Description: New visit opens a picker: New visit (acute), Prescription refill, Work or
+school note, each $39.99; then condition, condition card, current state (US-2.7),
+questionnaire.
+
+                                                                                  Page 38 of 68
+Ecura Health SRS -- Phase 1
+
+Entity  Attributes
+Visit   Visit type, condition, started from (Website, Portal)
+
+Functional requirements: Same condition list and cards as the website; age and sex from
+profile; state asked; refill limit and recurrence checks apply.
+
+Acceptance criteria: Visit opens at the first question after the state check; prior allergies
+and medications prefilled for confirmation.
+
+Validations and errors: Same condition already open: "You already have an open visit for
+this condition."
+
+US-8.3 View my visits
+
+Summary: As a patient, I should be able to see all my visits with their outcome and charge.
+Description: Plain-language outcomes, not system codes.
+
+Entity                       Attributes
+Visit List Item
+                             Visit ID, condition, visit type, submitted date,
+                             treatment, outcome (In progress, Treated,
+                             Clarification requested, Referred, Not approved,
+                             Expired, Cancelled), amount charged
+
+Functional requirements: Filters: All, In progress, Treated, Not treated; newest first; open
+a visit for details.
+Acceptance criteria: Referred, not approved, expired and cancelled visits show $0.00.
+Validations and errors: Not applicable.
+
+US-8.4 View visit details and after-visit summary
+
+Summary: As a patient, I should be able to open an approved visit and download my after-
+visit summary.
+Description: The AVS PDF is generated on approval from the condition template.
+
+                                                                               Page 39 of 68
+Ecura Health SRS -- Phase 1
+
+Entity                       Attributes
+After-Visit Summary
+                             Visit ID, date, condition treated (patient-reported),
+                             patient name, DOB, physician name and NPI, state
+                             at time of visit, treatment (drug, sig, quantity,
+                             duration, refills), pharmacy, care instructions,
+                             when to seek care, prevention tips, async
+                             disclosure, bridge statement (refill), PDF URL
+
+Functional requirements: Visit details (submitted, physician, reviewed time, payment);
+prescriptions with pharmacy status; care instructions; AVS view, download and print.
+
+Acceptance criteria: AVS available immediately after approval and attached to the
+approval notification link; refill AVS states it is a bridge, not a transfer of care.
+
+Validations and errors: PDF generation failure is retried and logged.
+
+US-8.5 View a referral or not-approved visit
+
+Summary: As a patient whose visit was referred or not approved, I should see the next
+step and that I wasn't charged.
+
+Description: Physician decisions show the referral page in the portal with the physician's
+note.
+
+Entity    Attributes
+Referral
+          Level (Urgent care, Emergency, Primary care,
+          Specialist), message from Rejection Response
+          Library, physician note, created at
+
+Functional requirements: "Your visit needs an in-person exam"; recommended next step;
+physician note; "Emergency? Call 911"; $0; print layout.
+Acceptance criteria: SMS/email said only "log in for details"; details visible only after sign-
+in.
+Validations and errors: Not applicable.
+
+US-8.6 Answer a clarification request
+
+Summary: As a patient, I should be able to answer my physician's follow-up question so
+my visit can be decided.
+Description: Structured reply to the physician's question; may include a new photo.
+
+                                                                                    Page 40 of 68
+Ecura Health SRS -- Phase 1
+
+Entity                       Attributes
+Clarification
+                             Visit ID, question, asked at, expires at, reply text,
+                             reply files, replied at
+
+Functional requirements: Show question and expiry time; reply up to 300 characters and
+optional upload; visit returns to the queue.
+
+Acceptance criteria: Unanswered by expiry: visit Expired, $0, template B7; reminder B6
+before expiry.
+
+Validations and errors: Empty reply: "Answer your physician's question to continue." Over
+300 characters: "Keep your reply under 300 characters."
+
+US-8.7 View my prescriptions
+
+Summary: As a patient, I should see my prescriptions and where they were sent.
+Description: Read-only; no refill button (refills are new visits).
+
+Entity                       Attributes
+Prescription
+                             Rx ID, visit ID, drug, strength, form, sig, quantity,
+                             supply days, refills, pharmacy, status (Waiting for
+                             approval, Sent, Received by pharmacy, Failed,
+                             Cancelled), sent at
+
+Functional requirements: Filters Current / Past; preferred pharmacy panel with Change;
+link "Start a refill visit" opens the refill picker.
+
+Acceptance criteria: Status updates from the e-prescribing vendor appear within
+minutes.
+
+Validations and errors: Not applicable.
+
+US-8.8 View payments and receipts
+
+Summary: As a patient, I should see what I was charged and download receipts.
+Description: Shows $0 outcomes to prove the pay-on-approval policy.
+
+                                                                                    Page 41 of 68
+Ecura Health SRS -- Phase 1
+
+Entity   Attributes
+Payment
+         Payment ID, visit ID, date, outcome, amount, status
+         (Charged, Not charged yet, No charge, Failed,
+         Refunded), card last 4, receipt URL
+
+Functional requirements: Total charged; card used; statement name "Ecura Health";
+filters Charged / Not charged yet / No charge; receipt download.
+Acceptance criteria: Each approved visit has one charge and receipt; refunds show as
+Refunded.
+Validations and errors: Payment failed: "Your payment didn't go through. Update your
+card to complete your visit."
+
+US-8.9 Manage my profile
+
+Summary: As a patient, I should be able to view and update my personal information.
+Description: Legal name and DOB changes need re-verification of ID.
+
+Entity   Attributes
+Patient
+         Legal name, DOB, sex at birth, home address,
+         mobile, email, ID verified, patient since, visit count
+
+Functional requirements: Edit address, mobile, email (email change verified by code);
+name or DOB change marks ID for re-verification.
+Acceptance criteria: Changes logged in the audit trail.
+Validations and errors: Same field rules as US-3.1.
+
+US-8.10 Manage pharmacy and payment cards
+
+Summary: As a patient, I should be able to change my preferred pharmacy and manage
+my saved cards.
+Description: Multiple cards with one default.
+
+Entity                       Attributes
+Payment Method               Brand, last 4, expiry, default flag
+Patient Pharmacy             Preferred pharmacy
+
+                                                                  Page 42 of 68
+Ecura Health SRS -- Phase 1
+
+Functional requirements: Add card, set default, remove card (not if linked to an open
+visit); change preferred pharmacy.
+Acceptance criteria: Removing the only card linked to an open visit is blocked.
+Validations and errors: "This card is used for an open visit. Add another card first."
+
+US-8.11 Manage notifications, security and consents
+
+Summary: As a patient, I should control my notifications and see the consents I signed.
+Description: SMS never includes condition or medication names.
+
+Entity                       Attributes
+Notification Preference      SMS on/off, email on/off
+Patient Consent              Type, version, signed at, document link
+
+Functional requirements: Toggles for text and email; password change; 2FA; sign-out
+after 2 hours idle; consent list with View/Download.
+Acceptance criteria: Turning SMS off stops texts; required email notices still sent.
+Validations and errors: Not applicable.
+
+Epic 9. Patient Messaging and Auto-Responses
+
+Messaging is structured, never free chat, and always about one visit. Each message
+routes in this order: Emergency, then Physician review, then Auto-send education. Rules
+follow the Messaging System Reference and Dr. Perez's 27 Oct corrections and new
+templates.
+
+US-9.1 Send a structured message about a visit
+
+Summary: As a patient, I should be able to send a message about a specific visit by
+choosing a topic and reason, so I get the right help quickly.
+
+Description: Five steps: Visit, Topic, Reason, Detail (optional, 300 characters), Review.
+Messaging opens on approval and stays open 7 days (window to confirm; follow-up timing
+TBD).
+
+                                                                      Page 43 of 68
+Ecura Health SRS -- Phase 1
+
+Entity                       Attributes
+Message Thread
+                             Thread ID, patient ID, visit ID, topic, reason, status
+Message                      (Open, Waiting on physician, Answered, Resolved),
+                             reference (ESC-), created at, closed at
+Message Topic
+                             Message ID, thread ID, sender (Patient, System,
+                             Physician), template ID, body, detail text,
+                             attachments, sent at
+
+                             Topic, reasons, routing type (Auto-send, Physician
+                             review, Emergency), template ID, required visit
+                             fields
+
+Functional requirements:
+
+1. Visit list shows only visits within the messaging window.
+2. Topics include: prescription not received, change pharmacy, side effect, not improving,
+
+    medication question, finish my medication, refill, billing, records, cancel visit, new
+    condition, pregnancy after prescription, medication too expensive, out of stock.
+3. Optional detail field up to 300 characters.
+4. Review then Send.
+5. Text: "Messages start from a visit. Choose a visit and a topic, no typing needed."
+
+Acceptance criteria: A visit outside the window cannot be messaged: "Messaging for this
+visit has closed. Start a new visit or see an in-person provider." Only one open thread per
+topic per visit.
+
+Validations and errors: Over 300 characters: "Keep this under 300 characters." No topic:
+"Choose what your message is about."
+
+US-9.2 Route messages and send auto-responses
+
+Summary: As the physician, I want common questions answered automatically and only
+real concerns routed to me, so I can manage volume as a solo physician.
+
+Description: Three message types: AUTO-SEND (education only), PHYSICIAN REVIEW
+(holding message sent and the thread added to the physician queue), EMERGENCY
+(patient told to call 911 or go to the ER). An automatic clinical reply is sent only if
+condition, actual medication and form, treatment start date and absence of warning
+symptoms all match; otherwise it goes to physician review.
+
+                                                                                     Page 44 of 68
+Ecura Health SRS -- Phase 1
+
+Entity                       Attributes
+Template
+                             Template ID, name, library (Universal, Condition,
+Template Variable            Review hours, Visit status, Refills, Other),
+                             condition ID, trigger, type, body, variables, course
+                             type, version, updated by
+
+                             {patient_name}, {condition_name},
+                             {medication_name}, {pharmacy_name},
+                             {course_length}, {review_eta}, {reopen_time},
+                             {review_hours}, {expiry_time},
+                             {physician_question}, {visit_link}, {refill_link},
+                             {conditions_link}
+
+Functional requirements:
+
+1. Routing order: emergency check, then physician-review triggers, then education.
+2. "Do I need to finish my medication?" uses one of four versions by {course_type} (fixed
+
+    course, ongoing daily, as needed, single dose); a side effect always takes priority.
+3. Physician-review replies use {review_eta}; no fixed promises ("within 24 hours",
+
+    "shortly").
+4. After hours, physician-review messages get template A1 instead of the normal holding
+
+    message.
+5. Corrected texts from the 27 Oct document replace the old ones (drug interaction,
+
+    symptoms not improving days 1-3, lice, scabies, flight anxiety, acne purging check, hair
+    loss wording).
+
+Acceptance criteria:
+
+1. A holding message does not close the physician-review item.
+2. Missing or conflicting visit data sends the message to physician review.
+3. Variables are filled from the visit record; unfilled variables block sending and route to
+
+    physician review.
+
+Validations and errors: Template with unknown variable cannot be published: "Unknown
+variable {x}."
+
+US-9.3 Get an emergency alert from a message
+
+Summary: As a patient reporting a serious symptom in a message, I should be told
+immediately to get emergency care.
+
+                                                                                   Page 45 of 68
+Ecura Health SRS -- Phase 1
+
+Description: Emergency topics (trouble breathing, facial or lip swelling, yellow skin or
+eyes) show a 911 alert. Thoughts of self-harm show the 988 line. Events are logged and
+flagged.
+
+Entity                       Attributes
+Emergency Event              Thread ID, visit ID, trigger, shown at
+
+Functional requirements: Full-screen alert with Call 911 (or 988 for self-harm); no
+message is sent; event logged on the visit and flagged for the physician's next review.
+Acceptance criteria: Alert text: "The symptom you selected may indicate a serious
+allergic reaction or medical emergency. Please call 911 or go to your nearest emergency
+room immediately. Do not wait."
+
+Validations and errors: Not applicable.
+
+US-9.4 View, resolve and reopen my message threads
+
+Summary: As a patient, I should be able to read replies, mark a thread resolved, and
+reopen a concern that wasn't solved.
+
+Description: Unresolved concerns can be reopened (27 Oct correction). After a reply, the
+patient can choose "Start a new visit" or "This didn't answer my question".
+
+Entity                       Attributes
+Message Thread               Status, resolved at, reopened at, reopen count
+
+Functional requirements: Filters All, Waiting on reply, Answered; search; thread view with
+visit context; Reopen within the messaging window.
+
+Acceptance criteria: Reopened thread returns to the physician queue if it was a
+physician-review item; SMS "You have a new message from Ecura Health" without health
+details.
+
+Validations and errors: Window closed: "This conversation can't be reopened. Start a new
+visit if you still need help."
+
+Epic 10. Notifications
+
+Email and SMS notices for visit events and the physician. SMS and email never contain
+condition or medication names; the detail is in the portal behind sign-in. Wording comes
+from the template library (Part A and B of the 27 Oct templates).
+
+                                                                             Page 46 of 68
+Ecura Health SRS -- Phase 1
+
+US-10.1 Receive visit status notifications
+
+Summary: As a patient, I should be notified at each step of my visit so I know what is
+happening.
+Description: Event-driven notices using templates; the time promise uses {review_eta}.
+
+Entity                       Attributes
+Notification
+                             Notification ID, patient ID, visit ID, event, channel
+Notification Event           (Email, SMS), template ID, sent at, delivery status
+
+                             Event code, template ID, channels, active flag
+
+Functional requirements:
+
+Event                           Template                                            Channel
+Visit submitted during hours    B1                                                  Email
+Visit submitted after hours     A2                                                  Email
+Submitted on a closed day       A3                                                  Email
+More information needed         B3                                                  Email + SMS (log in)
+Visit expiring soon             B6                                                  Email + SMS
+Visit expired                   B7                                                  Email
+Approved and prescription sent  B2                                                  Email + SMS (log in)
+Not approved                    B4                                                  Email + SMS (log in)
+Referred for in-person care     B5 (urgency chosen by physician)                    Email + SMS (log in)
+Payment failed                  Payment template                                    Email + SMS
+New message reply               Message template                                    SMS
+
+Acceptance criteria:
+
+1. SMS text is limited to status and a portal link, e.g. "Your Ecura Health visit has an
+    update. Please log in for details."
+
+2. Email includes the visit link; health details only after sign-in.
+3. SMS only if the patient opted in.
+
+Validations and errors: Delivery failure retried 3 times then logged; bounced email flags
+the account for staff.
+
+                                                                                    Page 47 of 68
+Ecura Health SRS -- Phase 1
+
+US-10.2 Alert the physician to new work
+
+Summary: As the physician, I should be alerted when a visit or escalated message is
+waiting so I don't need to watch the screen.
+Description: Alerts during review hours only; no patient details in the alert.
+
+Entity                       Attributes
+Physician Alert Setting
+                             Channel (SMS, Email), new visit, escalated
+                             message, SLA warning, quiet outside review hours
+
+Functional requirements: "A new visit is waiting in your queue"; SLA warning when a visit
+nears the review target; summary of after-hours items at opening time.
+Acceptance criteria: No alerts between closing and opening time; alerts contain no PHI.
+Validations and errors: Not applicable.
+
+Epic 11. Provider Portal: Visit Queue and Case Review
+
+One physician reviews every case. The provider portal makes a safe decision fast and
+shows what the automated screening could not assess. Menu: Visit queue, Messages,
+Patients, Configuration; patient search (Cmd/Ctrl+K).
+
+US-11.1 View the visit queue
+
+Summary: As the physician, I should see all visits waiting for review, oldest first, with flags
+highlighted.
+Description: KPIs and tabs give a view of the day's work.
+
+Entity                       Attributes
+Queue Item
+                             Visit ID, patient name, age, sex, first visit /
+Queue KPIs                   returning, patient-reported condition, summary
+                             (key symptoms, allergies, pharmacy), visit type
+                             (Acute, Refill, Note), state, submitted at, time in
+                             queue, flag level (Green, Yellow, Red), licensure
+                             alert, SLA status
+
+                             Pending, Flagged, Approved today, Rejected today,
+                             Revenue today
+
+Functional requirements:
+
+                                                                                  Page 48 of 68
+Ecura Health SRS -- Phase 1
+
+1. Tabs: Pending review, Awaiting clarification, Referred (triage and physician), Declined,
+    Completed.
+
+2. Columns as above; sort by submitted (default oldest first); filters by visit type,
+    condition, state, flag.
+
+3. Yellow and red highlighting; licensure alert when the patient's state has no active
+    licence.
+
+4. Emergency events flagged at the top for the next review.
+5. Pagination 25 rows.
+
+Acceptance criteria: Hard-stopped encounters never appear; triage-referred visits
+appear only under Referred; new visits appear without page reload.
+
+Validations and errors: Empty tab: "No visits here."
+
+US-11.2 Review the Physician Brief
+
+Summary: As the physician, I should see a brief of the key facts at the top of each case so
+I can decide quickly and safely.
+
+Description: The brief lists open items, resolved checks and a "Rules cannot assess" row.
+Labels: "Patient-reported condition", never "Diagnosis"; "Treatment selected by patient",
+never "Recommendation".
+
+Entity                       Attributes
+Case Header
+                             Patient name, first/returning, state and eligibility, ID
+Physician Brief              status, DOB, age, sex, city, visit ID, submitted, time
+                             in queue
+
+                             Open items (flag, label, link to source), resolved
+                             checks, rules cannot assess, treatment selected by
+                             patient, pharmacy and patient contact
+
+Functional requirements: Every line links to its source in the intake with scroll-and-
+highlight; all flags shown (highest severity governs colour); resolved allergy checks read
+as resolved.
+
+Acceptance criteria: Brief shown on every case (placement to confirm); clicking a flag
+opens the answer in the Intake tab.
+
+Validations and errors: Not applicable.
+
+                                                                                       Page 49 of 68
+Ecura Health SRS -- Phase 1
+
+US-11.3 Review intake, history and photos
+
+Summary: As the physician, I should be able to review the full intake, visit history and
+photos for a case.
+Description: Tabs: Physician Brief, Intake Form, Visit History, Photos, Chart Note.
+
+Entity                       Attributes
+Intake View
+                             Sections (chief complaint and symptoms, medical
+Visit History                history and safety, medication and pharmacy,
+Photos                       identity and consents), each answer with tag
+                             (Cleared, Yellow, Red)
+
+                             Past visits (date, condition, prescription, outcome,
+                             notes), allergy and medication record, message
+                             history, previous attempts and changed answers
+
+                             ID front/back, selfie, clinical photos, bottle photos,
+                             lab uploads
+
+Functional requirements: Answers grouped by section with flag tags; earlier attempts for
+the same condition shown with changed answers; photo zoom; pharmacy vs declared
+state check shown.
+Acceptance criteria: All answers stored for the visit are visible, including those from
+triage-referred attempts.
+Validations and errors: Missing photo file: "Image unavailable" with retry.
+
+US-11.4 Verify patient identity
+
+Summary: As the physician, I should be able to confirm the ID and selfie match the
+account before prescribing.
+Description: Verification is stored on the patient and reused.
+
+Entity                       Attributes
+Identity Document
+                             Status (Pending, Verified, Doesn't match), verified
+                             by, verified at, note
+
+Functional requirements: Compare name and DOB on ID; buttons Verify identity /
+Doesn't match; Doesn't match asks the patient for new photos via clarification.
+
+Acceptance criteria: Approve is disabled until identity is Verified.
+
+                                                                                     Page 50 of 68
+Ecura Health SRS -- Phase 1
+
+Validations and errors: "Verify the patient's identity before approving."
+
+US-11.5 Complete the chart note
+
+Summary: As the physician, I should get an auto-filled chart note I can edit and sign.
+Description: Built from intake answers; signed and locked at decision; addenda allowed.
+
+Entity        Attributes
+Chart Note
+              Visit ID, date, visit type, patient summary, chief
+Addendum      complaint (patient-reported), HPI, allergies,
+              medications, PMH, pregnancy/breastfeeding,
+              assessment, decision rationale, plan, async
+              documentation statement, prescription record,
+              status (Draft, Signed), signed by, signed at
+
+              Note ID, text, author, created at
+
+Functional requirements: Edit note, Save to chart; sign on decision; addendum after
+signing ("The signed note stays unchanged. Your addendum is added with your name and
+the time.").
+
+Acceptance criteria: Signed notes can't be edited; addenda are time-stamped.
+
+Validations and errors: Empty assessment on sign: "Add your assessment before signing."
+
+US-11.6 Approve and prescribe
+
+Summary: As the physician, I should be able to approve a visit and send the prescription
+in one step when the case is clear.
+
+Description: Decision buttons unlock after the acknowledgement checklist. "Auto-
+approve" means pre-checked, never unattended.
+
+Entity                       Attributes
+Decision
+                             Visit ID, outcome (Approved, Clarification,
+Prescription                 Referred, Rejected, Escalated), acknowledgement
+                             at, decided by, decided at, note
+
+                             Drug, strength, form, sig, quantity, supply days,
+                             refills, pharmacy, pharmacy note
+
+Functional requirements:
+
+                                                                                Page 51 of 68
+Ecura Health SRS -- Phase 1
+
+1. Acknowledgement: "I have reviewed this patient's responses, allergies, medications,
+    medical history, state eligibility, and identity verification, and I confirm this visit is
+    appropriate for asynchronous treatment."
+
+2. Approve & Prescribe uses the pre-filled prescription (patient's choice or default).
+3. Edit Rx: change drug, strength, quantity, duration (e.g. shorten bridge), refills; patient
+
+    told the choice changed.
+4. Approving a red-flag case asks "Approve despite the red flag?" with a required reason.
+5. Approval disabled when no active licence for the patient's state: "You don't hold an
+
+    active license there, so approval is disabled. Refer or reject."
+6. On approve: sign note, send e-prescription (Epic 12), generate AVS, notify patient.
+
+Acceptance criteria: Approval is impossible without acknowledgement, verified identity
+and active licence; every approval is audit-logged.
+
+Validations and errors: Missing sig or quantity: "Complete the prescription before
+approving."
+
+US-11.7 Request clarification
+
+Summary: As the physician, I should be able to ask the patient a follow-up question before
+deciding.
+
+Description: Uses template B3 with the physician's question; visit expires if unanswered.
+
+Entity                       Attributes
+Clarification
+                             Question, quick picks (e.g. clearer photo, confirm
+                             dose), asked at, expires at (default 72 h,
+                             configurable)
+
+Functional requirements: Free-text question up to 300 characters or quick pick; visit
+moves to Awaiting clarification; expiry countdown shown ("Expires in about 52 hours. No
+charge if it expires.").
+
+Acceptance criteria: Patient reply returns the case to Pending review with the reply
+highlighted.
+
+Validations and errors: Empty question: "Enter your question for the patient."
+
+US-11.8 Refer for in-person care
+
+Summary: As the physician, I should be able to refer a patient to in-person care with the
+right urgency.
+Description: Uses the Rejection Response Library text for the condition and reason.
+
+                                                                                 Page 52 of 68
+Ecura Health SRS -- Phase 1
+
+Entity     Attributes
+Referral
+           Level (Urgent care today, Emergency now, Primary
+           care, Specialist), library message ID, editable
+           message, physician note
+
+Functional requirements: Choose level; pre-filled message editable; send; template B5;
+$0.
+Acceptance criteria: Patient sees the referral page in the portal; visit status Referred.
+Validations and errors: Level required: "Choose where the patient should be seen."
+
+US-11.9 Reject a visit
+
+Summary: As the physician, I should be able to decline a visit with a reason, without
+charging the patient.
+Description: For red-flagged cases the matching rejection message is pre-filled and
+editable.
+
+Entity     Attributes
+Rejection
+           Reasons (multi-select), library message, edited
+           message, internal note (not visible to patient)
+
+Functional requirements: Select rejection reason(s); edit message; internal chart note;
+"Confirm rejection - no charge to patient"; SMS "log in for details"; visit moves to Declined.
+
+Acceptance criteria: Card never charged; reason logged in the EMR; patient sees the
+message only in the portal.
+
+Validations and errors: No reason: "Select at least one rejection reason."
+
+US-11.10 Escalate, flag or hand to the covering physician
+
+Summary: As the physician, I should be able to flag a case for follow-up or hand it to a
+covering physician.
+Description: Supports QA and backup coverage (multi-physician routing to confirm).
+
+                                                             Page 53 of 68
+Ecura Health SRS -- Phase 1
+
+Entity      Attributes
+Escalation
+            Visit ID, type (Flag, Refer to covering physician),
+            note, created by, assigned to
+
+Functional requirements: Escalate/Flag with internal notes; Refer to covering physician
+(when one is set up).
+Acceptance criteria: Escalated cases show a badge and appear in QA review.
+Validations and errors: Note required: "Add a note for the escalation record."
+
+Epic 12. E-Prescribing and Charging
+
+Prescriptions go through a DEA-compliant e-prescribing partner (DrFirst Rcopia or
+equivalent, Ecura to approve) over Surescripts. No controlled substances. The card is
+charged only when the physician approves (exact moment to confirm: approval or
+pharmacy receipt).
+
+US-12.1 Send the e-prescription
+
+Summary: As the physician, I want the approved prescription sent electronically to the
+patient's pharmacy without retyping it.
+
+Description: The system builds the prescription from the approved medication and
+pharmacy, adds the condition's pharmacy note, and transmits.
+
+Entity                       Attributes
+Prescription
+                             Rx ID, visit ID, prescriber NPI, patient, drug
+Pharmacy Note                (NDC/RxNorm), strength, form, sig, quantity, days
+                             supply, refills, substitution allowed, pharmacy
+                             NCPDP ID, pharmacy note, status (Queued,
+                             Sending, Sent, Received, Failed, Cancelled), vendor
+                             reference, sent at
+
+                             Condition ID, text (max 210 characters), state
+                             statute (auto by state), universal footer
+
+Functional requirements:
+
+1. Pharmacy note is fixed per condition, max 210 characters, never contains drug, dose or
+    quantity.
+
+2. State telemedicine statute added automatically from the patient's state.
+
+                                                                                  Page 54 of 68
+Ecura Health SRS -- Phase 1
+
+3. Footer: asynchronous encounter, no phone clarifications, fax and platform contact,
+    "Ecura does not complete prior authorizations".
+
+4. Allergy and interaction checks from the vendor shown before sending.
+5. Status updates from the vendor stored and shown to physician and patient.
+
+Acceptance criteria: Sent prescription matches the approved one exactly; status reaches
+Sent or Failed within the vendor's response time.
+
+Validations and errors:
+
+Case                         Rule / message
+Note over 210 characters
+Note contains drug or dose   Blocked at the field: "Pharmacy note must be 210
+Controlled substance         characters or fewer."
+
+                             "Remove the medication name or dose from the
+                             pharmacy note."
+
+                             Not selectable anywhere
+
+US-12.2 Handle a failed transmission
+
+Summary: As the physician, I should be alerted when a prescription fails so I can resend,
+change pharmacy or cancel.
+
+Description: One automatic retry, then alert; no charge until sent (if charge-on-
+transmission is confirmed).
+
+Entity                       Attributes
+Transmission Attempt         Rx ID, attempt number, result, error code, at
+
+Functional requirements: Failed queue item; Resend, Change pharmacy, Cancel
+prescription; patient notified only on final outcome.
+
+Acceptance criteria: "Resend, change the pharmacy or cancel the prescription from the
+decision panel." Cancelling closes the visit with no charge.
+
+Validations and errors: Vendor error message shown with code.
+
+US-12.3 Charge the card on approval
+
+Summary: As the practice, I want the saved card charged only when the visit is approved
+so the patient pays only for approved care.
+
+Description: Off-session charge of the saved payment method; receipt generated.
+
+                                                                               Page 55 of 68
+Ecura Health SRS -- Phase 1
+
+Entity  Attributes
+Charge
+        Charge ID, visit ID, payment method ID, amount
+        ($39.99), status (Succeeded, Failed, Refunded),
+        provider reference, charged at, receipt URL
+
+Functional requirements: Charge on approval (or after pharmacy receipt, to confirm); one
+charge per visit; work notes charged when the note is issued; receipt in Payments;
+template B2 says "Your card has been charged $39.99."
+Acceptance criteria: No charge for referred, rejected, expired or cancelled visits; no pre-
+authorization hold.
+Validations and errors: Duplicate charge attempt blocked by idempotency key.
+
+US-12.4 Recover a failed payment
+
+Summary: As the practice, I want a failed charge to be retried and the patient asked to
+update their card.
+Description: Policy to confirm: hold the prescription, or send and collect later.
+
+Entity                       Attributes
+Payment Retry
+                             Charge ID, retries, next retry at, patient notified at,
+                             resolution
+
+Functional requirements: One automatic retry; email and SMS asking to update the card;
+staff view of failed payments.
+
+Acceptance criteria: Updating the card triggers a new charge; outcome logged.
+
+Validations and errors: "Your payment didn't go through. Update your card to complete
+your visit."
+
+US-12.5 Issue a refund
+
+Summary: As the physician, I should be able to refund a charge when needed.
+Description: For errors or a pharmacy that can't fill; reason required.
+
+                                                                                      Page 56 of 68
+Ecura Health SRS -- Phase 1
+
+Entity  Attributes
+Refund
+        Charge ID, amount (full/partial), reason, issued by,
+        issued at, provider reference
+
+Functional requirements: Refund from the case or payments list; patient notified;
+payment status Refunded.
+
+Acceptance criteria: Refund appears in the patient's Payments; audit-logged; staff refund
+permission to confirm.
+
+Validations and errors: Amount above charge: "Refund can't be more than the amount
+charged."
+
+Epic 13. Physician Messages and Patients
+
+US-13.1 Reply to escalated patient messages
+
+Summary: As the physician, I should see messages that need my review and reply from
+templates or my own text.
+Description: Only physician-review and reopened threads come here, with the visit
+context beside them.
+
+Entity                       Attributes
+Message Thread
+                             ESC- reference, patient, age, sex, state, topic,
+Physician Reply              reason, priority, waiting time, holding message
+                             sent, visit summary (condition, allergies,
+                             prescription, pharmacy)
+
+                             Thread ID, template ID, body, variables filled, sent
+                             by, sent at
+
+Functional requirements:
+
+1. Tabs: All, Needs reply, Intake-routed, Templates.
+2. Thread view with patient message, auto-sent holding message and visit panel.
+3. Reply from template (variables filled from the visit record, preview before send) or
+
+    custom text.
+4. Actions: Send reply, Resolve, Open case.
+5. Search by patient name, ESC- reference or topic.
+
+                                                                                   Page 57 of 68
+Ecura Health SRS -- Phase 1
+
+Acceptance criteria: Sending a reply notifies the patient (SMS "new message"); resolving
+without reply requires a reason; the thread stays reopenable by the patient within the
+window.
+Validations and errors: Empty reply: "Write a reply or choose a template." "This template
+can't be sent for this visit" when required variables are missing.
+
+US-13.2 Review auto-sent messages for quality
+
+Summary: As the physician, I should review a sample of auto-sent replies so I know they
+were appropriate.
+Description: Monthly sample: the greater of 10% or 20 auto-sent threads.
+
+Entity     Attributes
+QA Sample
+           Month, thread IDs, reviewed by, result
+           (Appropriate, Needs change), note
+
+Functional requirements: QA list; mark each as appropriate or not; link to edit the
+template.
+Acceptance criteria: Sample generated automatically on the 1st of each month.
+Validations and errors: Note required when marked Needs change.
+
+US-13.3 View patients and facesheets
+
+Summary: As the physician or staff, I should be able to find a patient and see their
+facesheet.
+Description: Patient list with search; staff can update contact details, pharmacy and
+cards.
+
+Entity                       Attributes
+Patient Facesheet
+                             Name, age, sex, DOB, email, phone, address, state,
+                             allergies, current medications, ID status, visits
+                             (date, condition, outcome), prescriptions,
+                             messages, payments, account status
+
+Functional requirements:
+
+1. List columns: patient (name, age, sex, contact), DOB, state, latest visit, status; search
+    by name, DOB, email or phone; pagination.
+
+2. Facesheet tabs: Overview, Visits, Prescriptions, Messages, Payments.
+
+                                                                                 Page 58 of 68
+Ecura Health SRS -- Phase 1
+
+3. Staff actions: update pharmacy, add card (secure fields, logged), resend activation,
+    update contact details.
+
+Acceptance criteria: Staff can't see prescribing actions; every view and change of patient
+data is audit-logged.
+
+Validations and errors: Field rules as US-3.1; card rules as US-5.4.
+
+Epic 14. Configuration (No-Deployment Admin)
+
+Configuration without deployment is the single most important architectural instruction:
+everything clinical or commercial that Dr. Perez refines must be editable here, versioned
+and published without a Thinkitive release. Tabs: Conditions, Questionnaires, Eligibility,
+Review hours, Content libraries, Team and access, plus Practice settings and Limits.
+
+US-14.1 Manage conditions and categories
+
+Summary: As the physician, I should be able to add, view, edit, list and archive conditions
+and categories without a release.
+Description: Conditions drive the website, intake and queue.
+
+Entity     Attributes
+Condition
+           Name, short description, synonyms, category, sub-
+Category   category, visit type, status (Live, Coming soon,
+           Archived), price, photos required, sex rule, CIF
+           version, return questionnaire flag, recurrence limit
+
+           Name, sub-categories, order, icon
+
+Functional requirements:
+
+1. List with filters (category, status) and search; columns: condition, category,
+    medications, intake version, status, price, actions.
+
+2. Add / Edit condition form; Archive (hidden from site, history kept).
+3. Add / edit categories and sub-categories; reorder.
+
+Acceptance criteria: Published changes appear on the website immediately; archived
+conditions keep past visits intact.
+
+Validations and errors: Name required and unique: "A condition with this name already
+exists." Price > 0. Can't set Live without a published CIF and at least one medication:
+"Publish an intake form and add medications before going live."
+
+                                                                 Page 59 of 68
+Ecura Health SRS -- Phase 1
+
+US-14.2 Manage medications per condition
+
+Summary: As the physician, I should be able to manage the medications offered for each
+condition, including form, directions and grey-out rules.
+
+Description: One option = one drug in one form. Includes refill dropdown lists and
+excluded medications.
+
+Entity                       Attributes
+Medication Option
+                             Drug, generic, strength, form, sig, quantity,
+Grey-out Rule                duration, refills, tag, course type, patient info
+Excluded Medication          (purpose, why preferred, side effects, when to
+                             seek care), additional therapy flag, status
+
+                             Trigger (allergy, pregnancy, breastfeeding, age,
+                             interacting drug), reason text
+
+                             Drug, reason shown to patient
+
+Functional requirements: Add, view, edit, deactivate options; reorder; set default
+prescription for one-click approve; manage grey-out rules and exclusions.
+
+Acceptance criteria: Changes apply to new visits only; open visits keep their snapshot.
+
+Validations and errors: Sig, quantity and course type required; controlled substances
+blocked: "Controlled substances can't be added."
+
+US-14.3 Build and publish questionnaires
+
+Summary: As the physician, I should be able to edit condition questionnaires and flag
+rules and publish new versions.
+
+Description: Versioned CIFs (e.g. UTI-CIF v1.4). Drafts can be previewed before
+publishing. New hard-stop types beyond state, age and sex need a release (to confirm).
+
+Entity                        Attributes
+CIF Version                   Version, status (Draft, Published, Retired),
+                              published by, published at, change note
+Question / Flag Rule / Photo
+Requirement                   As in US-4.1, US-4.2, US-5.1
+
+                                                                                Page 60 of 68
+Ecura Health SRS -- Phase 1
+
+Functional requirements: Question builder (types, options, show-if), flag rules
+(red/yellow, labels, physician note, rejection message link), emergency answers, photo
+requirements, end-of-visit summary text; preview; publish; version history.
+
+Acceptance criteria: In-progress visits finish on the version they started; the version is
+shown on each case.
+Validations and errors: Publishing blocked if a question has no options or a rule points to a
+missing question: "Fix [n] errors before publishing."
+
+US-14.4 Manage eligibility and state lists
+
+Summary: As the physician, I should be able to manage the restricted states, per-
+condition blocks and launch states.
+
+Description: Two independent lists: async-restricted states (hard stop) and
+launch/marketing states (marketing only).
+
+Entity                       Attributes
+State Settings               State, async-restricted flag, launch-state flag
+Condition State Block        Condition ID, state
+
+Functional requirements: Edit each list; add per-condition rule; Save draft and Publish.
+Acceptance criteria: Restricted states hard-stop at eligibility; launch states never change
+who can be seen; the website sentence of launch states updates from this list.
+Validations and errors: Publishing a list that leaves no allowed state shows a warning.
+
+US-14.5 Manage physician licences
+
+Summary: As the physician, I should be able to keep my licences up to date so eligibility,
+approvals and my credentials page stay correct.
+
+Description: One licence record feeds the eligibility check, the approval block and the
+public credentials page.
+
+Entity   Attributes
+Licence
+         Physician, state, licence number, expiry date,
+         status (Active, Expiring within 90 days, Expired)
+
+Functional requirements: Add, edit, remove licences; expiring alerts; expired licences
+block approval in that state and hide from the public page.
+
+                                                                              Page 61 of 68
+Ecura Health SRS -- Phase 1
+
+Acceptance criteria: Status calculated daily from the expiry date.
+Validations and errors: Duplicate state: "A licence for this state already exists." Expiry
+required.
+
+US-14.6 Configure review hours and closures
+
+Summary: As the physician, I should be able to set my review hours and closed days so
+the site, portal and templates show the right times.
+Description: Default 7am to 1am ET, 7 days. Drives {review_eta}, {reopen_time},
+{review_hours}, after-hours templates, alerts and the review timer.
+
+Entity                       Attributes
+Review Hours
+                             Start time, end time (may cross midnight), days,
+Closure                      timezone, text shown, ETA wording
+
+                             Start date, end date, internal reason
+
+Functional requirements: Edit hours and days; add closures; preview of text shown;
+review timer pauses outside hours.
+Acceptance criteria: Changing hours updates hero, FAQ, portal ETA and templates
+without a release; visits during closures get template A3.
+Validations and errors: End equal to start: "Choose different start and end times."
+Closure end before start: "End date must be after start date."
+
+US-14.7 Manage content libraries
+
+Summary: As the physician, I should be able to edit rejection messages, auto-response
+templates, pharmacy notes, FAQs and legal pages.
+Description: All patient-facing text lives in libraries with versions and an edit history.
+
+Entity                       Attributes
+Library Item
+                             Library (Rejection messages, Auto-responses,
+                             Pharmacy notes, FAQ, Legal, Consents, AVS
+                             templates), condition, reason/trigger, routing
+                             (urgent care, primary care, specialist), type, body,
+                             variables, updated by, updated at
+
+Functional requirements: List with filters by library and condition; add, view, edit;
+preview with sample variables; version history.
+
+                                                                                       Page 62 of 68
+Ecura Health SRS -- Phase 1
+
+Acceptance criteria: Edits apply to new messages only; history shows who changed
+what.
+Validations and errors: Pharmacy note over 210 characters blocked; unknown variable
+blocked.
+
+US-14.8 Manage the physician profile
+
+Summary: As the physician, I should be able to update my public profile so the credentials
+page stays current.
+Description: Feeds the "Our Physician" page.
+
+Entity                       Attributes
+Physician Profile
+                             Name, credentials, title, photo, bio, approach text,
+                             NPI, board certification
+
+Functional requirements: Edit text and photo; preview; publish.
+Acceptance criteria: Published changes show on the public page immediately.
+Validations and errors: Photo JPG/PNG under 5 MB; bio max 1,000 characters.
+
+US-14.9 Manage team and access
+
+Summary: As the practice owner, I should be able to invite and manage providers and
+staff and their access.
+Description: Roles: Physician-Owner, Physician (covering), Staff.
+
+Entity                       Attributes
+Provider User
+                             Name, email, role, credentials, NPI, licensed states,
+                             access level, status (Invited, Active, Disabled), last
+                             active
+
+Functional requirements: Invite, resend, edit role, disable; list with filters (Providers,
+Staff).
+
+Acceptance criteria: Only the owner can change roles; disabled users lose access at
+once.
+
+Validations and errors: Physicians require NPI (10 digits): "Enter a valid 10-digit NPI."
+
+                                                                                     Page 63 of 68
+Ecura Health SRS -- Phase 1
+
+US-14.10 Configure limits, timers and practice settings
+
+Summary: As the physician, I should be able to set the limits and timers that control visits
+and accounts.
+Description: Central settings used across epics.
+
+Entity                       Attributes
+Practice Settings
+                             Visit prices, legal entity (Ecura Health PLLC),
+                             contact details, refill limit and window, acute
+                             recurrence limits, work-note limits and backdating
+                             days, draft expiry, clarification expiry, messaging
+                             window, ID re-verification period, cooling-off after
+                             red flag, review target (2 h)
+
+Functional requirements: Edit and publish; changes logged.
+Acceptance criteria: New values apply to new visits; text on site and templates updates.
+Validations and errors: Numbers must be positive whole values: "Enter a whole number
+greater than 0."
+
+Epic 15. Reports, Audit and Non-Functional Requirements
+
+US-15.1 View visit and revenue reports
+
+Summary: As the physician, I should see visit volume and revenue by condition, type and
+date range.
+Description: Includes screening statistics so questionnaires can be tuned (how many
+patients are referred at triage and why).
+
+Entity  Attributes
+Report
+        Date range, condition, visit type, counts (started,
+        eligible, hard-stopped by reason, triage-referred by
+        flag, submitted, approved, rejected, referred,
+        expired), revenue, refunds, average review time,
+        SLA breaches
+
+Functional requirements: Filters; charts and table; CSV export.
+
+Acceptance criteria: Totals match visit and payment records; hard-stop counts are
+anonymous (nothing stored about the person).
+
+                                                                                   Page 64 of 68
+Ecura Health SRS -- Phase 1
+
+Validations and errors: Range over 24 months: "Choose a range of 24 months or less."
+
+US-15.2 Review cases for quality
+
+Summary: As the physician, I should be able to review a sample of decided cases for
+quality assurance.
+Description: QA case review interface alongside the auto-message QA (US-13.2).
+
+Entity       Attributes
+QA Review
+             Visit ID, reviewer, checklist result, note, reviewed
+             at
+
+Functional requirements: Sample list; open case read-only; record result.
+Acceptance criteria: QA results reportable by month.
+Validations and errors: Note required when an issue is found.
+
+US-15.3 Keep an audit log
+
+Summary: As the practice, I want every access to and change of patient data logged so we
+meet HIPAA requirements.
+
+Description: Immutable log of views, edits, decisions, prescriptions, charges, refunds,
+sign-ins and configuration changes.
+
+Entity                       Attributes
+Audit Event
+                             Event ID, user ID, role, action, object type, object ID,
+                             before/after values, IP, device, timestamp
+
+Functional requirements: Searchable by patient, user, date; export for compliance.
+Acceptance criteria: Logs can't be edited or deleted by any user; retained per policy
+(minimum 6 years).
+Validations and errors: Not applicable.
+
+                                                                                       Page 65 of 68
+Ecura Health SRS -- Phase 1
+
+Non-functional requirements
+
+Area                         Requirement
+HIPAA
+                             HIPAA-eligible hosting (AWS, Azure or GCP) with
+Encryption                   an executed BAA before launch; BAAs with every
+Access control               vendor handling PHI; compliance documentation
+                             before final payment
+PHI in messages
+                             TLS 1.2+ in transit; AES-256 at rest; files in private
+Payments                     storage with signed URLs expiring in 15 minutes
+Availability
+Performance                  Role-based access (patient, physician, staff);
+Mobile                       provider 2FA mandatory; patient 2FA optional;
+                             session timeout 2 h patient, 30 min provider
+Accessibility
+Browsers                     No condition, medication or health detail in SMS,
+Configuration                email subject lines, payment descriptions or
+Phase 3 readiness            statement names
+
+Tech stack                   Card data handled only by the payment provider's
+                             secure fields (PCI SAQ A)
+
+                             99.5% monthly uptime; intake open 24/7
+
+                             Pages load in under 3 s on 4G; queue updates
+                             within 10 s
+
+                             Fully responsive website and patient portal (375 px
+                             and up); camera capture for ID, selfie, bottle and
+                             clinical photos; key provider screens usable on
+                             phone
+
+                             WCAG 2.1 AA
+
+                             Latest two versions of Chrome, Safari, Edge,
+                             Firefox; iOS Safari, Android Chrome
+
+                             All items in Epic 14 editable without deployment
+
+                             Extensible patient record; visit model supports
+                             recurring/scheduled visits; longitudinal data
+                             (readings, labs) not tied to one visit; queue not
+                             hard-coded as the only model; chronic-condition
+                             fields captured on every visit
+
+                             Java and Spring Boot backend
+
+                                                                                     Page 66 of 68
+Ecura Health SRS -- Phase 1
+
+Area                         Requirement
+Retention
+                             Medical records kept per state law; deleted
+                             accounts keep the medical record
+
+Open Issues and Assumptions
+
+The SRS assumes the default shown below until Dr. Perez confirms. Each item names the
+stories it affects.
+
+#  Open item                           Assumed in this SRS                Stories
+
+1  Red flag at submit: instant referral Instant referral; answers saved to US-4.6, 4.7,
+
+   (call, 28 Oct email) vs "under      Referred list                      11.1
+
+   review" then released by physician
+
+   (Requirements Summary)
+
+2  Moment of charge: on approval or On approval                           US-12.3
+
+   after pharmacy confirms receipt
+
+3  Failed payment at charge: hold      Retry once, then ask patient to    US-12.4
+                                       update card
+   prescription or send and collect
+
+4  E-prescribing vendor: DrFirst       Vendor-neutral integration         US-12.1
+
+   Rcopia or DoseSpot
+
+5  Refill limit window: rolling 12     Rolling 12 months                  US-6.1
+
+   months or calendar year
+
+6  Without BMP: bridge supply          30 days without lab; HTN rule      US-6.5, 6.7
+
+   length; does lab-for-90-days apply only
+
+   to lipid panel and TSH
+
+7  Bottle-photo labels for HLD and     Same three labels as HTN           US-6.4
+
+   thyroid
+
+8  "No diagnosis" and "Other           Silent red flag                    US-6.2
+
+   medication" in refills: silent red
+
+   flag vs immediate stop
+
+9  Emergency screen mid-               Kept for true emergencies only     US-4.8, 6.6
+
+   questionnaire despite "no stops in
+
+   the portal"
+
+10 Messaging window and follow-up 7 days from approval; follow-up         US-9.1
+
+   review ETA                          ETA TBD
+
+                                                                                Page 67 of 68
+Ecura Health SRS -- Phase 1
+
+#  Open item                              Assumed in this SRS              Stories
+
+11 Visit expiry for unreviewed visits; Draft 14 days; clarification 72 h;  US-4.9, 8.6,
+                                                                           11.7
+   draft expiry; clarification expiry     unreviewed TBD
+
+12 Can patients cancel a waiting visit Allowed before decision             US-5.7
+
+13 Work/school note in Phase 1 scope; In scope; note PDF allowed           Epic 7
+         note PDF vs "AVS is the only PDF"
+
+14 Add-ons (Pyridium, Fluconazole)        Optional extras in treatment step US-4.4
+         during intake vs bundles post-
+         approval only
+
+15 New hard-stop types for new            State, age, sex configurable; new US-14.3
+
+   conditions: configurable or need a types need a release
+
+   release
+
+16 Days review hours apply; holidays 7 days; closures via Configuration US-14.6
+
+17 Name of refill section                 "Prescription refills" placeholder US-1.5
+
+18 Footer link name: "Physician           Link "Physician Credentials",    US-1.8
+         Credentials" or "Our Physician"  page title "Our Physician"
+
+19 Two conditions in one visit            Not in this SRS; Thinkitive to   -
+
+                                          propose
+
+20 Covering physician and multi-          Role exists; routing deferred    US-11.10,
+         physician routing at launch                                       14.9
+
+21 Physician Brief on all cases and its All cases, above tabs              US-11.2
+         placement
+
+22 ID re-verification period; selfie vs 12 months; ID front, back and      US-5.2
+
+   headshot                               selfie
+
+23 Updated CIF Library (Dr. Perez         Questions and flags loaded from  Epic 4, 14
+         revising)                        the published CIF
+
+24 Musculoskeletal and Joints             Category supported, populated    US-1.2
+         category (7th category)          when conditions are added
+
+                                                                              Page 68 of 68
+

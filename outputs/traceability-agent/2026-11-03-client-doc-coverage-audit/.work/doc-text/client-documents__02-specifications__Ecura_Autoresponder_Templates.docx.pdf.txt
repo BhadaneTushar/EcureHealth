@@ -1,0 +1,1323 @@
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+
+            ECURA HEALTH
+
+                Automated Response Template Library
+
+                     Developer Reference Document � Confidential � 2025
+
+   14                                                22                 51
+
+Universal templates                               Conditions covered  Total templates
+
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+
+How to Use This Document
+
+This document contains every auto-response template for the Ecura Health patient messaging system. Each
+template is triggered by a structured patient form selection -- not free-text input. The patient selects their topic,
+answers follow-up questions, and the system matches their path to the appropriate template below.
+
+Template Format
+
+    � TRIGGER: The patient form path that activates this template
+    � AUTO-RESOLVE (green): System sends the response automatically. No physician review needed.
+    � ESCALATE (red): System notifies the physician queue. No auto-response is sent (or a holding message is
+
+        sent).
+    � Variables in {curly_braces}: These are dynamic values pulled from the patient's visit record and filled in
+
+        automatically before sending.
+
+Variable Reference         Source
+                           Patient's first name -- from account profile
+ Variable                  Pharmacy selected during intake -- from visit record
+  {patient_name}           Timestamp prescription was transmitted -- from EMR log
+  {pharmacy_name}          Date prescription was sent -- from EMR log
+  {rx_sent_time}           Unique prescription reference number -- generated at time of Rx
+  {rx_date}                transmission
+  {rx_ref_number}          Name of medication(s) prescribed -- from visit record
+                           Dosing instructions block -- pulled from treatment plan in EMR
+  {medication_name}
+  {medication_instruction  Duration of prescribed course -- from visit record
+  s}                       Condition being treated -- from visit record
+  {course_length}          Patient's free-text description (Step 3 optional field)
+  {condition_name}
+  {symptom_description}
+
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+PART 1 -- UNIVERSAL TEMPLATES (APPLY TO ALL CONDITIONS)
+
+These templates apply regardless of condition. They cover the five most common message types across all visits.
+
+Prescription not received -- within 4 hours
+
+TRIGGER: Prescription status + submitted < 4        AUTO-RESOLVE                No physician needed
+hours ago
+
+Applies to: Any condition where prescription was sent
+Variables: {patient_name} � {pharmacy_name} � {rx_sent_time} � {rx_date} � {rx_ref_number}
+
+   Hi {patient_name},
+
+Your prescription was sent electronically to {pharmacy_name} on {rx_date} at
+{rx_sent_time}. Pharmacies typically process electronic prescriptions within
+1-3 hours of receipt.
+
+If your pharmacy still does not have it after 3-4 hours, please call them
+directly and provide your prescription reference number: {rx_ref_number}. A
+pharmacist can locate it using this number.
+
+Your pharmacist is available 24 hours a day and is an excellent resource for
+prescription questions.
+
+Thank you for choosing Ecura Health.
+
+Prescription not received -- beyond 4 hours
+
+TRIGGER: Prescription status + submitted > 4        ESCALATE to physician       No physician needed
+hours ago
+
+Variables: {patient_name} � {pharmacy_name} � {rx_sent_time} � {rx_ref_number}
+   Hi {patient_name},
+
+Thank you for reaching out. Your message has been received and your
+physician has been notified. We will follow up with your pharmacy to confirm
+the transmission status of your prescription.
+
+We will update you within a few hours. In the meantime, your prescription
+reference number is {rx_ref_number} -- you may provide this to
+{pharmacy_name} if you call them directly.
+
+Thank you for your patience.
+
+Ecura Health
+
+Drug interaction question                           AUTO-RESOLVE                No physician needed
+
+  TRIGGER: Medication question  drug interactions
+
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+
+Variables: {patient_name} � {pharmacy_name}
+
+   Hi {patient_name},
+
+   For questions about medication interactions, your pharmacist at
+   {pharmacy_name} is the best resource. They have access to your complete
+   medication history and can give you accurate, personalized guidance
+   immediately -- and this service is free of charge.
+
+   Pharmacists are specifically trained in drug interactions and are available
+   24 hours a day at most retail pharmacies.
+
+   If your concern feels urgent or you are experiencing any new symptoms,
+   please message us again and select "I am experiencing a side effect."
+
+   Thank you for choosing Ecura Health.
+
+Dosing question                                    AUTO-RESOLVE          No physician needed
+
+  TRIGGER: Medication question  dosing / how to
+  take it
+
+Variables: {patient_name} � {medication_instructions} � {pharmacy_name}
+   Hi {patient_name},
+
+Your dosing instructions are included in your visit summary, which you can
+access at any time through your Ecura Health portal under "My Visits."
+
+{medication_instructions}
+
+If you have additional questions about timing, food, or what to do if you
+miss a dose, your pharmacist at {pharmacy_name} can help.
+
+Thank you for choosing Ecura Health.
+
+Do I need to finish my medication?                 AUTO-RESOLVE          No physician needed
+
+  TRIGGER: Medication question  course duration
+
+Variables: {patient_name} � {medication_name} � {course_length}
+   Hi {patient_name},
+
+Yes -- please finish your full course of {medication_name} even if your
+symptoms improve before the last dose. Stopping an antibiotic or
+prescription medication early is one of the most common reasons conditions
+return or become harder to treat.
+
+Your prescribed course is {course_length}. Please complete all doses as
+directed.
+
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+
+   If you are experiencing a side effect that is making it difficult to
+   continue, please message us again and select "I am experiencing a side
+   effect."
+
+   Thank you for choosing Ecura Health.
+
+Refill request -- new visit needed                 AUTO-RESOLVE  No physician needed
+
+  TRIGGER: Refill request  any medication from
+  current or prior visit
+
+Variables: {patient_name} � {condition_name}
+   Hi {patient_name},
+
+To request a refill, please start a new visit through your Ecura Health
+portal and select {condition_name}. The follow-up form is shorter than your
+initial intake and takes only a few minutes to complete. Your physician will
+review your responses and issue a renewal if appropriate.
+
+This step ensures that your care remains safe and that your medical record
+reflects your current health status.
+
+You can start a new visit at: ecura-conditions.html
+
+Thank you for choosing Ecura Health.
+
+Thank you / general positive message
+
+TRIGGER: Patient sends a thank you or positive     AUTO-RESOLVE  No physician needed
+feedback
+
+Variables: {patient_name}
+   Hi {patient_name},
+
+Thank you for your kind message -- we are so glad to hear you are feeling
+better. It is a privilege to be able to help.
+
+If you ever need care again, we are here for you. Take care of yourself.
+
+Ecura Health
+
+Symptoms not improving -- Day 1 (too early)
+
+TRIGGER: Symptoms not improving  less than 24      AUTO-RESOLVE  No physician needed
+hours
+
+Variables: {patient_name} � {medication_name}
+
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+
+   Hi {patient_name},
+
+   It is completely normal to not feel immediate improvement at this stage.
+   Most prescription medications, including antibiotics, require 24-48 hours
+   before you begin to notice meaningful symptom improvement. Your body needs
+   time to respond to treatment.
+
+   Please continue taking {medication_name} as prescribed and allow another day
+   or two. Most patients begin to feel significantly better by day 2 or 3.
+
+   If you develop any of the following, please seek in-person care immediately:
+   fever above 101�F, chills, severe pain, vomiting, or difficulty breathing.
+
+   Thank you for choosing Ecura Health.
+
+Symptoms not improving -- Day 2 (within expected timeline)
+
+TRIGGER: Symptoms not improving  1-2 days of       AUTO-RESOLVE           No physician needed
+treatment
+
+Variables: {patient_name} � {medication_name} � {condition_name}
+   Hi {patient_name},
+
+Some residual discomfort during the first 1-2 days of treatment for
+{condition_name} is common. Your medication is working, but it takes time
+for the underlying inflammation and irritation to resolve fully.
+
+Please continue taking {medication_name} as directed and complete your full
+course. If your symptoms are not showing any improvement at all by day 3,
+please message us again.
+
+If you develop fever, severe pain, or any worsening symptoms, please seek
+in-person care promptly.
+
+Thank you for choosing Ecura Health.
+
+Symptoms not improving -- Day 3+ or finished (escalate)
+
+TRIGGER: Symptoms not improving  Day 3 or          ESCALATE to physician  No physician needed
+completed full course
+
+Variables: {patient_name}
+   Hi {patient_name},
+
+Thank you for reaching out. Your message has been received and your
+physician has been notified. A clinical review of your situation will be
+completed and you will hear back shortly.
+
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+
+   In the meantime, if your symptoms are worsening, or if you develop fever,
+   severe pain, vomiting, or any other new symptoms, please seek in-person care
+   at an urgent care clinic or emergency room.
+
+   Thank you for your patience.
+
+   Ecura Health
+
+Emergency hard stop -- breathing, swelling, jaundice
+
+TRIGGER: Side effect selected  difficulty              ESCALATE to physician  No physician needed
+breathing, facial swelling, or yellow skin/eyes
+
+HARD STOP -- No message sent. Patient sees emergency alert immediately:
+
+"[Symptom-specific message] -- Call 911 or go to your nearest emergency room
+immediately."
+
+A 911 call button is displayed.
+No physician notification required -- this is an emergency referral only.
+
+Side effect -- escalate to physician                   ESCALATE to physician No physician needed
+
+  TRIGGER: Side effect selected  rash, nausea
+  persisting, or other non-emergency concern
+
+Variables: {patient_name} � {symptom_description}
+   Hi {patient_name},
+
+Thank you for letting us know. Your message has been received and your
+physician has been notified to review your concern.
+
+You will receive a response within 24 hours. If your symptoms worsen or you
+develop any emergency symptoms -- difficulty breathing, facial swelling, or
+yellowing of skin or eyes -- please seek emergency care immediately or call
+911.
+
+Ecura Health
+
+Pharmacy transfer request                              AUTO-RESOLVE           No physician needed
+
+  TRIGGER: Patient wants to transfer prescription to
+  a different pharmacy
+
+Variables: {patient_name} � {medication_name}
+   Hi {patient_name},
+
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+
+   Transferring your prescription to a different pharmacy is straightforward
+   and something your new pharmacy can handle directly on your behalf.
+
+   You can initiate the transfer in one of two ways. Most major pharmacies
+   allow you to request a prescription transfer through their website or mobile
+   app -- look for a transfer or move prescription option and have your current
+   pharmacy information ready. Alternatively, you can call your new pharmacy
+   and ask to speak with a pharmacist. Let them know you have a prescription at
+   another location that you would like transferred. They will reach out to
+   your current pharmacy and take care of the process.
+
+   You will typically need to provide the name and phone number of your current
+   pharmacy along with the name of your medication. Transfers are generally
+   completed within a few hours and are available at no cost at most retail
+   pharmacies.
+
+   Please note that certain medications cannot be transferred and may require a
+   new prescription. If your transfer request is declined for any reason,
+   please let us know and we will assist you.
+
+   Ecura Health
+
+Blood in urine with UTI                            AUTO-RESOLVE                No physician needed
+
+  TRIGGER: Patient reports blood or pink/red
+  discoloration in urine (not on Pyridium)
+
+Applies to: UTI only -- applies when Pyridium has been ruled out as the cause
+Variables: {patient_name}
+
+   Hi {patient_name},
+
+Thank you for reaching out. Noticing blood or a pink tint in your urine
+during a UTI is something that can occur and is worth understanding.
+
+When a urinary tract infection is present, the lining of the bladder and
+urinary tract can become inflamed and irritated, which may cause a small
+amount of bleeding. This is a recognized feature of some UTI presentations
+and is not uncommon. As your antibiotic works and the infection resolves,
+this should improve alongside your other symptoms.
+
+Please continue your full antibiotic course as prescribed.
+
+That said, there are situations where blood in the urine warrants prompt
+in-person evaluation. Please seek care right away if the bleeding is heavy,
+if your urine appears dark red or contains clots, if the bleeding worsens
+while you are on antibiotics rather than improving, if it has not resolved
+after you complete your full course of treatment, or if you develop fever,
+chills, or pain in your back or sides.
+
+If you are unsure whether what you are seeing is significant, it is always
+better to be evaluated in person.
+
+Thank you for choosing Ecura Health.
+
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+PART 2 -- CONDITION-SPECIFIC TEMPLATES
+
+These templates are triggered only when the patient's visit condition matches. They address condition-specific
+side effects, expected treatment timelines, and clinical questions unique to each medication.
+
+UTI
+
+Orange urine (Pyridium)                            AUTO-RESOLVE  No physician needed
+
+  TRIGGER: Side effect  orange/red urine
+  discoloration
+
+Variables needed: {patient_name}
+   Hi {patient_name},
+
+The orange or reddish discoloration of your urine is completely normal and
+expected. It is caused by Pyridium (phenazopyridine), a urinary pain
+reliever included with your prescription. This is a known and harmless side
+effect of this medication.
+
+Pyridium can also temporarily stain clothing and soft contact lenses, so
+please use caution.
+
+You only need to take Pyridium for 1-2 days alongside your antibiotic. Once
+you stop taking it, the discoloration will resolve.
+
+Please continue your antibiotic as prescribed and complete the full course.
+
+Thank you for choosing Ecura Health.
+
+Nausea with Macrobid                               AUTO-RESOLVE  No physician needed
+
+  TRIGGER: Side effect  nausea / upset stomach
+
+Variables needed: {patient_name}
+   Hi {patient_name},
+
+Nausea is a common side effect of Macrobid (nitrofurantoin), and is
+significantly reduced when the medication is taken with food. If you have
+not been taking it with a meal or snack, please try this for your next dose.
+
+Continue taking your full course. If your nausea is severe or you are unable
+to keep the medication down, please message us again or contact your
+pharmacist for guidance.
+
+If you develop yellowing of the skin or eyes, or difficulty breathing,
+please seek care immediately.
+
+Thank you for choosing Ecura Health.
+
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+
+Symptoms not clearing -- Day 3+ or after full course
+
+TRIGGER: Symptoms not improving  Day 3 or          ESCALATE to physician                     No physician needed
+completed Macrobid course
+
+Variables needed: {patient_name}
+   Hi {patient_name},
+
+Thank you for reaching out. Your physician has been notified and will review
+your situation. UTI symptoms that persist after 3 days of treatment or
+following a completed antibiotic course may indicate a resistant organism
+and may require a urine culture and possible change in antibiotic.
+
+Please avoid caffeine, alcohol, and citrus until your symptoms resolve, as
+these can worsen bladder irritation.
+
+You will receive a response from your physician shortly. If your symptoms
+worsen -- particularly if you develop fever, chills, or back/flank pain --
+please seek in-person care today as this could indicate a kidney infection.
+
+Ecura Health
+
+Bacterial Vaginosis (BV)
+
+Discharge or odor still present -- Day 2           AUTO-RESOLVE                              No physician needed
+
+  TRIGGER: Symptoms not improving  within first
+  2 days
+
+Variables needed: {patient_name}
+   Hi {patient_name},
+
+It is normal for BV symptoms such as discharge and odor to improve gradually
+over the first 3-5 days of treatment rather than resolving immediately.
+Metronidazole or clindamycin typically takes several days to fully work.
+
+Please continue your prescribed course and allow a few more days. Avoid
+alcohol completely if you are taking oral metronidazole, as this can cause a
+severe reaction.
+
+If symptoms are not improving at all by day 5, or if they worsen at any
+point, please message us again.
+
+Thank you for choosing Ecura Health.
+
+Metallic taste or nausea with metronidazole        AUTO-RESOLVE                              No physician needed
+
+  TRIGGER: Side effect  metallic taste or nausea
+
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+Variables needed: {patient_name}
+
+   Hi {patient_name},
+
+   A metallic taste and mild nausea are very common side effects of
+   metronidazole and are not a sign that anything is wrong. These typically
+   improve as your body adjusts to the medication.
+
+   Taking metronidazole with food and staying well hydrated can help reduce
+   nausea. The metallic taste usually resolves on its own and will go away when
+   your course is complete.
+
+   Please continue your medication as prescribed. If your nausea is severe or
+   you are unable to keep the medication down, please contact your pharmacist
+   for guidance.
+
+   Thank you for choosing Ecura Health.
+
+Can I drink alcohol?                                  AUTO-RESOLVE  No physician needed
+
+  TRIGGER: Medication question  alcohol
+  interaction
+
+Variables needed: {patient_name}, {medication_name}
+   Hi {patient_name},
+
+If you were prescribed oral metronidazole (Flagyl), you must avoid all
+alcohol -- including wine, beer, and alcohol-containing mouthwash or cough
+syrups -- for the entire duration of treatment and for 48 hours after your
+last dose. Combining alcohol with metronidazole can cause a serious reaction
+including severe nausea, vomiting, flushing, and rapid heart rate.
+
+If you were prescribed topical or vaginal metronidazole or clindamycin
+cream, the alcohol restriction does not apply.
+
+Please check your prescription label or ask your pharmacist to confirm which
+formulation you received.
+
+Thank you for choosing Ecura Health.
+
+Yeast Infection                                       ESCALATE to physician No physician needed
+
+Fluconazole not working after 48 hours
+
+  TRIGGER: Symptoms not improving  2+ days
+  after single-dose fluconazole
+
+Variables needed: {patient_name}
+
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+
+   Hi {patient_name},
+
+   Thank you for reaching out. Your physician has been notified. While
+   fluconazole (Diflucan) typically begins to work within 24-72 hours, some
+   yeast infections require a longer course of treatment or are caused by
+   strains that are less responsive to fluconazole.
+
+   Your physician will review your situation and may recommend a follow-up
+   treatment option.
+
+   In the meantime, avoid tight-fitting clothing, scented soaps, and douching,
+   as these can worsen symptoms.
+
+   Ecura Health
+
+Stomach upset or headache with fluconazole
+
+TRIGGER: Side effect  nausea, stomach                 AUTO-RESOLVE  No physician needed
+discomfort, headache
+
+Variables needed: {patient_name}
+   Hi {patient_name},
+
+Mild nausea, stomach discomfort, and headache are common and expected side
+effects of fluconazole. These are generally mild and resolve within 1-2 days
+of taking the dose.
+
+Staying hydrated and taking the medication with food can help reduce stomach
+discomfort.
+
+If your symptoms are severe or you develop yellowing of the skin or eyes,
+please seek in-person care immediately. Otherwise, no further action is
+needed.
+
+Thank you for choosing Ecura Health.
+
+Facial Acne
+
+Skin getting worse before better (purging)            AUTO-RESOLVE  No physician needed
+
+  TRIGGER: Symptoms not improving  first 2-4
+  weeks of retinoid or topical antibiotic
+
+Variables needed: {patient_name}, {medication_name}
+   Hi {patient_name},
+
+What you are experiencing is likely a normal part of the treatment process.
+Retinoids and some topical antibiotics can cause an initial "purging" phase
+
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+
+   during the first 2-6 weeks, where existing breakouts come to the surface
+   before the skin improves. This is a sign that the medication is working.
+
+   Please continue using {medication_name} as directed. Improvement typically
+   becomes noticeable after 6-8 weeks of consistent use, and significant
+   results are often seen at 12 weeks.
+
+   Use a gentle, non-comedogenic moisturizer and apply sunscreen daily if using
+   a retinoid, as these medications increase sun sensitivity.
+
+   Thank you for choosing Ecura Health.
+
+Redness, dryness or peeling with retinoid             AUTO-RESOLVE           No physician needed
+
+  TRIGGER: Side effect  skin irritation, dryness,
+  peeling
+
+Variables needed: {patient_name}, {medication_name}
+   Hi {patient_name},
+
+Redness, dryness, and peeling are very common and expected side effects of
+retinoid therapy, particularly in the first 4-8 weeks. Your skin is
+adjusting to the medication.
+
+To reduce irritation: apply a pea-sized amount only, use it every other
+night instead of nightly if irritation is significant, wait 20-30 minutes
+after washing your face before applying, and use a fragrance-free
+moisturizer immediately after application.
+
+Do not use exfoliants, benzoyl peroxide, or products containing alcohol or
+vitamin C at the same time as your retinoid, as this increases irritation.
+
+If your skin develops severe burning, blistering, or swelling, please
+message us again.
+
+Thank you for choosing Ecura Health.
+
+Eczema
+
+Flare not improving with topical steroid              ESCALATE to physician  No physician needed
+
+  TRIGGER: Symptoms not improving  3-5 days of
+  topical corticosteroid
+
+Variables needed: {patient_name}
+   Hi {patient_name},
+
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+
+   Thank you for reaching out. Your physician has been notified. An eczema
+   flare that does not respond to topical corticosteroid within 5-7 days may
+   indicate a secondary bacterial infection (most commonly Staphylococcus), a
+   contact allergen, or a need for a stronger formulation.
+
+   Please avoid scratching and keep the affected area clean and moisturized. If
+   the area is warm, swollen, weeping yellow fluid, or crusted with
+   honey-colored discharge, this may indicate a skin infection and you should
+   seek in-person evaluation today.
+
+   Your physician will review your situation and respond shortly.
+
+   Ecura Health
+
+Skin thinning concern with steroid                    AUTO-RESOLVE  No physician needed
+
+  TRIGGER: Medication question  concern about
+  long-term steroid use
+
+Variables needed: {patient_name}, {medication_name}
+   Hi {patient_name},
+
+Skin thinning (atrophy) is a potential side effect of long-term topical
+corticosteroid use, but it is generally only a concern with prolonged,
+high-potency use on thin-skinned areas such as the face or groin.
+
+For a short treatment course as prescribed, the risk of skin thinning is
+very low. It is important to use the prescribed medication only on the
+affected areas and only for the duration recommended.
+
+If your flare has resolved, you may discontinue the medication. Regular
+moisturization with a fragrance-free emollient is the best long-term
+maintenance strategy for eczema.
+
+Thank you for choosing Ecura Health.
+
+Cold Sores
+
+Cold sore not healing -- Day 2-3                      AUTO-RESOLVE  No physician needed
+
+  TRIGGER: Symptoms not improving  2-3 days
+  after starting antiviral
+
+Variables needed: {patient_name}
+   Hi {patient_name},
+
+Antiviral medications for cold sores work best when started at the very
+first sign of an outbreak -- tingling, itching, or burning -- before the
+
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+
+   blister forms. If treatment was started after the blister had already
+   appeared, healing may take the full 4-7 days even with medication.
+
+   Continue your antiviral as prescribed and complete the full course. Keep the
+   area clean and avoid picking or squeezing the sore, as this can prolong
+   healing and increase the risk of spreading.
+
+   If your cold sore is not showing any improvement after 7 days, or if it is
+   spreading significantly, please message us again.
+
+   Thank you for choosing Ecura Health.
+
+Can I use this if I feel a tingling but no blister yet?
+
+TRIGGER: Medication question  when to start           AUTO-RESOLVE           No physician needed
+antiviral
+
+Variables needed: {patient_name}, {medication_name}
+   Hi {patient_name},
+
+Yes -- starting {medication_name} at the first sign of a cold sore outbreak,
+including the tingling or burning sensation before a blister appears, is the
+most effective approach. Early treatment significantly reduces the severity
+and duration of the outbreak and may prevent the blister from fully forming
+in some cases.
+
+Do not wait for a blister to appear. Begin your medication as soon as you
+notice any prodromal symptoms.
+
+Thank you for choosing Ecura Health.
+
+Genital Herpes Treatment
+
+Outbreak not clearing after 3-5 days                  ESCALATE to physician  No physician needed
+
+  TRIGGER: Symptoms not improving  3-5 days of
+  antiviral
+
+Variables needed: {patient_name}
+   Hi {patient_name},
+
+Thank you for reaching out. Your message has been received and your
+physician has been notified. Most genital herpes outbreaks respond to
+antiviral treatment within 3-5 days, with lesions healing completely within
+7-10 days.
+
+Your physician will review your situation. Please complete your full
+prescribed course of medication in the meantime.
+
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+
+If lesions are spreading, you develop fever, or you have difficulty
+urinating, please seek in-person care today.
+
+Ecura Health
+
+Is this medication safe long-term (suppressive therapy question)?
+
+TRIGGER: Medication question  long-term safety        AUTO-RESOLVE                           No physician needed
+of valacyclovir or acyclovir
+
+Variables needed: {patient_name}, {medication_name}
+   Hi {patient_name},
+
+{medication_name} has been used safely for many years, including as
+long-term daily suppressive therapy. It has a well-established safety
+profile and is generally very well tolerated.
+
+The most common side effects are headache, nausea, and dizziness, all of
+which are typically mild. Serious adverse effects are rare.
+
+If you are interested in discussing suppressive therapy to reduce the
+frequency of future outbreaks, please start a new visit through your Ecura
+Health portal and select "Genital Herpes Prevention."
+
+Thank you for choosing Ecura Health.
+
+Shingles
+
+Pain getting worse despite antiviral                  ESCALATE to physician No physician needed
+
+  TRIGGER: Symptoms not improving  pain
+  worsening after starting antiviral
+
+Variables needed: {patient_name}
+   Hi {patient_name},
+
+Thank you for reaching out. Your physician has been notified and will review
+your situation as a priority.
+
+Shingles pain can be significant and may worsen before it improves, even
+with antiviral treatment. Antiviral medications reduce the severity and
+duration of the rash and lower the risk of complications -- but pain
+management is a separate component of treatment.
+
+If your pain is severe and uncontrolled, please seek in-person evaluation
+today. Your physician will respond to your message shortly.
+
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+
+Ecura Health
+
+Rash spreading beyond original area                   ESCALATE to physician No physician needed
+
+  TRIGGER: Symptoms not improving  rash
+  spreading to new areas
+
+Variables needed: {patient_name}
+   Hi {patient_name},
+
+Thank you for reaching out. Your physician has been notified. A shingles
+rash that spreads significantly beyond the original dermatome, or that
+appears near the eye or ear, requires prompt in-person evaluation.
+
+Please do not delay -- if the rash is near your eye, go to an emergency room
+or ophthalmologist today, as ocular involvement can affect vision.
+
+Your physician will also follow up with you directly.
+
+Ecura Health
+
+Seasonal Allergies
+
+Medication not controlling symptoms                   AUTO-RESOLVE                           No physician needed
+
+  TRIGGER: Symptoms not improving  3-5 days of
+  antihistamine or nasal spray
+
+Variables needed: {patient_name}, {medication_name}
+   Hi {patient_name},
+
+Antihistamines and nasal corticosteroid sprays work differently,                             and optimal
+results often require consistent daily use for 1-2 weeks. If you                             have been
+taking {medication_name} for fewer than 5-7 days, it may not yet                             have
+reached its full therapeutic effect -- particularly nasal steroid                            sprays,
+which require consistent daily use to build up effectiveness.
+
+A few tips to improve results: take your antihistamine at the same time each
+day, use your nasal spray before peak pollen hours in the morning, rinse
+your sinuses with saline, and stay indoors on high-pollen days.
+
+If you have been taking your medication consistently for 2 weeks without
+improvement, please message us again so your physician can review your
+treatment plan.
+
+Thank you for choosing Ecura Health.
+
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+
+Drowsiness with antihistamine                         AUTO-RESOLVE                           No physician needed
+
+  TRIGGER: Side effect  drowsiness / sedation
+
+Variables needed: {patient_name}, {medication_name}
+   Hi {patient_name},
+
+Drowsiness is a common side effect of first-generation antihistamines such
+as diphenhydramine (Benadryl). If your prescription includes a sedating
+antihistamine, taking it at bedtime can help minimize this effect while
+still providing coverage.
+
+Second-generation antihistamines such as cetirizine, loratadine, and
+fexofenadine cause significantly less drowsiness and are generally preferred
+for daytime use.
+
+Please check your medication label and contact your pharmacist if you have
+questions about switching to a less sedating option at your pharmacy.
+
+Thank you for choosing Ecura Health.
+
+Smoking Cessation
+
+Vivid dreams or sleep disturbance with varenicline
+
+TRIGGER: Side effect  vivid dreams, nightmares,       AUTO-RESOLVE                           No physician needed
+insomnia
+
+Variables needed: {patient_name}, {medication_name}
+   Hi {patient_name},
+
+Vivid dreams, nightmares, and sleep disturbances are among the most commonly
+reported side effects of varenicline (Chantix). These are not dangerous and
+typically diminish after the first few weeks as your body adjusts.
+
+Taking your evening dose earlier -- such as with dinner rather than at
+bedtime -- may reduce sleep-related side effects for some patients.
+
+Nicotine replacement therapy (NRT) such as the patch, gum, or lozenge also
+commonly causes vivid dreams, particularly with the overnight nicotine
+patch. If you are using the patch, try removing it before bed.
+
+If sleep disruption is significantly affecting your daily functioning,
+please message us again and your physician will review your options.
+
+Thank you for choosing Ecura Health.
+
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+
+Still having cravings -- is this normal?              AUTO-RESOLVE                           No physician needed
+
+  TRIGGER: Symptoms not improving  cravings
+  persist during medication
+
+Variables needed: {patient_name}, {medication_name}
+   Hi {patient_name},
+
+Experiencing cravings during the early stages of smoking cessation treatment
+is completely normal. Varenicline and bupropion significantly reduce the
+intensity of cravings but do not eliminate them entirely, particularly in
+the first 1-2 weeks.
+
+Behavioral strategies make a significant difference alongside medication:
+identify your craving triggers, have a distraction plan ready (a walk,
+water, gum), and use the 4 Ds -- Delay, Distract, Drink water, Deep breathe --
+when a craving hits.
+
+Most cravings pass within 3-5 minutes. The medication becomes more effective
+with consistent daily use over time.
+
+If you smoke despite cravings, do not give up. A slip does not mean failure
+-- continue your medication and your quit date.
+
+Thank you for choosing Ecura Health.
+
+Heartburn / GERD
+
+Still having heartburn after starting PPI             AUTO-RESOLVE                           No physician needed
+
+  TRIGGER: Symptoms not improving  first 3-5
+  days of PPI
+
+Variables needed: {patient_name}, {medication_name}
+   Hi {patient_name},
+
+PPIs such as omeprazole or pantoprazole take 1-4 days to reach full
+effectiveness and are most effective when taken 30-60 minutes before your
+first meal of the day on an empty stomach. If you have been taking your
+medication with food or at a different time of day, this may be reducing its
+effectiveness.
+
+Dietary changes also play an important role in controlling GERD symptoms.
+While taking your medication, try to avoid: fatty and fried foods,
+tomato-based foods, chocolate, coffee, alcohol, carbonated drinks, and large
+meals close to bedtime. Elevating the head of your bed 4-6 inches can also
+help with nighttime symptoms.
+
+If you have been taking {medication_name} correctly for 7 days without any
+improvement, please message us again.
+
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+
+Thank you for choosing Ecura Health.
+
+Headache with PPI                                     AUTO-RESOLVE                           No physician needed
+
+  TRIGGER: Side effect  headache
+
+Variables needed: {patient_name}
+   Hi {patient_name},
+
+Headache is one of the most commonly reported but usually mild side effects
+of PPI medications. It typically improves within the first 1-2 weeks as your
+body adjusts.
+
+Staying well hydrated and taking over-the-counter pain relief such as
+acetaminophen (Tylenol) can help manage mild headaches.
+
+If headaches are severe or persistent, please contact your pharmacist or
+message us again.
+
+Thank you for choosing Ecura Health.
+
+Male Pattern Baldness
+
+No hair growth after 2-3 months                       AUTO-RESOLVE                           No physician needed
+
+  TRIGGER: Symptoms not improving  < 3 months
+  of finasteride or minoxidil
+
+Variables needed: {patient_name}, {medication_name}
+   Hi {patient_name},
+
+Hair loss medications such as finasteride and minoxidil require consistent
+daily use for a minimum of 3-6 months before visible regrowth is expected.
+This is because hair grows in cycles, and the medication must work through a
+full cycle before results become apparent.
+
+In the first 1-3 months, some patients notice a temporary increase in
+shedding -- this is normal and a sign that the treatment is working.
+
+Please continue using {medication_name} daily without interruption.
+Consistent use is essential for results. Most patients see meaningful
+improvement at 6-12 months.
+
+Thank you for choosing Ecura Health.
+
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+
+Sexual side effects concern with finasteride          ESCALATE to physician                  No physician needed
+
+  TRIGGER: Side effect  sexual side effects
+  (decreased libido, erectile concerns)
+
+Variables needed: {patient_name}
+   Hi {patient_name},
+
+Thank you for reaching out. Your message has been received and your
+physician has been notified.
+
+Sexual side effects including decreased libido and erectile changes are
+reported in a small percentage of finasteride users. These effects are
+typically reversible upon discontinuation of the medication.
+
+Your physician will review your situation and provide guidance. Please do
+not stop your medication before speaking with your physician, as abrupt
+discontinuation decisions are best made with clinical guidance.
+
+Ecura Health
+
+Excessive Sweating
+
+Antiperspirant medication causing skin irritation                                            No physician needed
+
+  TRIGGER: Side effect  skin irritation or burning at  AUTO-RESOLVE
+  application site
+
+Variables needed: {patient_name}, {medication_name}
+   Hi {patient_name},
+
+Skin irritation at the application site is a common side effect of
+prescription-strength antiperspirant medications. To reduce irritation:
+
+Apply only to completely dry skin -- wait at least 30 minutes                                after showering
+or bathing.                                                                                  with clothing.
+Apply at bedtime rather than in the morning.
+Use a small amount and allow it to dry fully before covering
+Do not apply to broken, irritated, or recently shaved skin.
+
+If irritation persists despite these measures, try applying every other
+night instead of nightly until your skin adjusts.
+
+Thank you for choosing Ecura Health.
+
+Melasma
+
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+
+Skin not lightening after 4-6 weeks                   AUTO-RESOLVE                           No physician needed
+
+  TRIGGER: Symptoms not improving  < 6 weeks
+  of treatment
+
+Variables needed: {patient_name}, {medication_name}
+   Hi {patient_name},
+
+Melasma treatments such as hydroquinone, tretinoin, and azelaic acid require
+consistent daily use for a minimum of 8-12 weeks before significant
+lightening is visible. Melasma is a gradual condition and treatment response
+takes time.
+
+The single most important step alongside your medication is strict, daily
+sun protection. Melasma is directly worsened by UV and visible light
+exposure -- even brief unprotected sun exposure can reverse weeks of
+treatment progress. Please use a broad-spectrum SPF 30 or higher sunscreen
+every morning, even on cloudy days, and reapply every 2 hours if you are
+outdoors.
+
+Please continue using {medication_name} as directed and allow at least 8-12
+weeks before assessing results.
+
+Thank you for choosing Ecura Health.
+
+Influenza Exposure
+
+Developed flu symptoms despite taking antiviral
+
+TRIGGER: Symptoms not improving  developed            ESCALATE to physician                  No physician needed
+flu despite prophylaxis
+
+Variables needed: {patient_name}
+   Hi {patient_name},
+
+Thank you for reaching out. Your physician has been notified. Influenza
+prophylaxis reduces the risk of developing illness but does not provide
+complete protection in all cases. If you have developed symptoms consistent
+with influenza, your physician will review your situation.
+
+Please rest, stay well hydrated, and monitor your temperature. If you
+develop severe symptoms -- difficulty breathing, chest pain, confusion, or a
+high fever that does not respond to acetaminophen -- please seek in-person
+care today.
+
+Ecura Health
+
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+
+Lice
+
+Still seeing lice after treatment                     AUTO-RESOLVE                           No physician needed
+
+  TRIGGER: Symptoms not improving  24-48 hours
+  after treatment
+
+Variables needed: {patient_name}, {medication_name}
+   Hi {patient_name},
+
+It is normal to still see dead or dying lice for up to 24 hours after
+treatment -- the medication kills them but they remain on the hair until
+removed by combing. The presence of some activity immediately after
+treatment does not necessarily mean the treatment has failed.
+
+The most important step is thorough nit combing with a fine-toothed nit comb
+every 2-3 days for 2-3 weeks following treatment. Nits (eggs) that remain on
+the hair can hatch and cause re-infestation even after all live lice are
+eliminated.
+
+All bedding, clothing, and hair accessories used in the 48 hours before
+treatment should be washed in hot water and dried on high heat. Items that
+cannot be washed should be sealed in a bag for 2 weeks.
+
+A second application of {medication_name} in 7-9 days is often recommended
+to catch any newly hatched lice. Please check your prescription
+instructions.
+
+If live lice are still present 24 hours after a second treatment, please
+message us again.
+
+Thank you for choosing Ecura Health.
+
+Scabies
+
+Still itching after treatment                         AUTO-RESOLVE                           No physician needed
+
+  TRIGGER: Symptoms not improving  itching
+  persisting after permethrin or ivermectin
+
+Variables needed: {patient_name}
+   Hi {patient_name},
+
+Itching after scabies treatment is very common and does not necessarily mean
+the treatment has failed. Even after all mites have been eliminated, the
+allergic reaction to mite proteins in the skin can cause itching that
+
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+
+   persists for 2-4 weeks following successful treatment. This is a normal part
+   of the healing process.
+
+   An oral antihistamine such as diphenhydramine (Benadryl) or cetirizine,
+   along with a gentle moisturizer or mild topical corticosteroid, can help
+   manage post-treatment itching.
+
+   All household members and close contacts should have been treated
+   simultaneously to prevent re-infestation.
+
+   If you develop new burrow tracks, a new spreading rash, or worsening
+   symptoms after 4 weeks, please message us again or seek in-person
+   evaluation.
+
+   Thank you for choosing Ecura Health.
+
+Motion Sickness
+
+Drowsiness with scopolamine patch or meclizine
+
+TRIGGER: Side effect  drowsiness, dry mouth,          AUTO-RESOLVE  No physician needed
+blurred vision
+
+Variables needed: {patient_name}, {medication_name}
+   Hi {patient_name},
+
+Drowsiness, dry mouth, and mild blurred vision are expected side effects of
+motion sickness medications including scopolamine and meclizine. These
+effects are related to how the medications work and are generally
+manageable.
+
+Tips to reduce side effects: avoid alcohol while using motion sickness
+medication, place the scopolamine patch the night before travel rather than
+the morning of for a more gradual onset, and avoid driving or operating
+heavy machinery until you know how the medication affects you.
+
+Staying hydrated and chewing sugar-free gum can help with dry mouth.
+
+Thank you for choosing Ecura Health.
+
+Flight Anxiety / Situational Performance Anxiety
+
+Will this medication make me fall asleep?             AUTO-RESOLVE  No physician needed
+
+  TRIGGER: Medication question  sedation
+  concern with beta-blocker or anxiolytic
+
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+
+Variables needed: {patient_name}, {medication_name}
+
+   Hi {patient_name},
+
+   The answer depends on which medication was prescribed for you.
+
+   If you were prescribed a beta-blocker (such as propranolol): Beta-blockers
+   do not cause sedation. They reduce the physical symptoms of anxiety --
+   trembling, racing heart, sweating -- without affecting your mental clarity or
+   alertness. Most patients find they can perform, speak, or fly normally while
+   taking them.
+
+   If you were prescribed an anxiolytic medication: Some anxiolytics can cause
+   mild drowsiness. Your visit summary includes specific instructions about
+   timing and activities to avoid.
+
+   Please review your visit summary in your Ecura Health portal for complete
+   instructions for your specific medication.
+
+   Thank you for choosing Ecura Health.
+
+Can I take this medication more than once?            AUTO-RESOLVE  No physician needed
+
+  TRIGGER: Medication question  repeat use of
+  as-needed prescription
+
+Variables needed: {patient_name}, {medication_name}
+   Hi {patient_name},
+
+The medications prescribed for situational anxiety or flight anxiety are
+intended for as-needed use only. They should be taken before the specific
+triggering situation -- not on a daily basis.
+
+If you need to use the medication again for a future flight or event, you
+may do so as long as you stay within the prescribed dosage. If you run out
+of doses, please start a new visit through your Ecura Health portal.
+
+If you find yourself needing this medication frequently for daily anxiety or
+panic, we recommend discussing ongoing management with a primary care
+provider or mental health professional, as different treatment approaches
+are better suited for generalized or daily anxiety.
+
+Thank you for choosing Ecura Health.
+
+Hemorrhoids
+
+Still having pain or bleeding after 3-5 days
+
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+
+TRIGGER: Symptoms not improving  3-5 days of          ESCALATE to physician                  No physician needed
+treatment
+
+Variables needed: {patient_name}
+   Hi {patient_name},
+
+Thank you for reaching out. Your physician has been notified.
+
+While mild discomfort and some intermittent spotting can persist during
+treatment, significant or worsening rectal bleeding, severe pain, or failure
+to improve after 5-7 days of consistent treatment should be evaluated in
+person. Your physician will review your situation.
+
+In the meantime: take warm sitz baths 2-3 times daily, use your prescribed
+medication as directed, avoid straining, eat a high-fiber diet, and stay
+well hydrated.
+
+If you experience heavy rectal bleeding -- bright red blood in the toilet
+bowl rather than small amounts on tissue -- please seek in-person care today.
+
+Ecura Health
+
+Athlete's Foot
+
+Feet still peeling or itching after 1 week            AUTO-RESOLVE                           No physician needed
+
+  TRIGGER: Symptoms not improving  first week of
+  antifungal cream
+
+Variables needed: {patient_name}, {medication_name}
+   Hi {patient_name},
+
+Topical antifungal medications for athlete's foot typically require 2-4
+weeks of consistent use for complete resolution. Some itching and peeling
+may persist in the first week even as treatment is working.
+
+Important: continue using {medication_name} for the full prescribed duration
+even after symptoms appear to resolve. Stopping early is the most common
+reason athlete's foot returns.
+
+Keep your feet clean and dry, especially between the toes. Wear
+moisture-wicking socks, change them daily, and allow shoes to air out
+between wears. Fungal infections thrive in moist environments.
+
+If symptoms are worsening or not improving at all after 2 weeks, please
+message us again.
+
+Thank you for choosing Ecura Health.
+
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+
+Toenail Fungus
+
+No visible improvement after 1-2 months               AUTO-RESOLVE                           No physician needed
+
+  TRIGGER: Symptoms not improving  within first
+  2 months of oral antifungal
+
+Variables needed: {patient_name}, {medication_name}
+   Hi {patient_name},
+
+Toenail fungus treatment requires significant patience. Toenails grow very
+slowly -- approximately 1-2mm per month -- and the full nail must grow out for
+complete clearance to be visible. This means it typically takes 6-12 months
+of treatment and growth before the nail looks fully clear, even when the
+treatment is working correctly.
+
+Do not be discouraged by a lack of visible change in the first 1-2 months.
+Continue {medication_name} exactly as prescribed.
+
+Some signs that treatment is working include: new nail growth appearing at
+the base that looks clearer and healthier than the existing infected nail.
+Focus on the new growth rather than the appearance of the old nail.
+
+Thank you for choosing Ecura Health.
+
+� 2025 Ecura Health | Confidential & Proprietary
+ECURA HEALTH | Automated Response Template LibraryConfidential � Developer Reference � 2025
+
+Document Notes
+All templates are written to be clinically accurate, patient-friendly, and legally conservative. They do not make
+clinical diagnoses, interpret symptoms, or modify prescriptions. The physician escalation paths exist for all
+situations where clinical judgment is required.
+Templates should be stored in the EMR database as plain text strings with variable placeholders. Variables are
+filled server-side before delivery. No patient-facing UI should display raw template text with unfilled variables.
+This document is confidential and proprietary to Ecura Health. � 2025 Ecura Health.
+
+� 2025 Ecura Health | Confidential & Proprietary
+

@@ -1,0 +1,192 @@
+{
+  "changes": [
+    {
+      "op": "addColumn",
+      "tab": "Patient Portal",
+      "key": "acceptanceCriteria",
+      "header": "Acceptance Criteria"
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-WEB-US-001"
+      },
+      "expect": {
+        "acceptanceCriteria": ""
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-WEB-US-001.1 — Search Entry\n- The website entry asks \"What brings you in today?\" with a prominent search bar and suggestion chips, not a list of condition names.\n- Typing a condition name shows the matching conditions; selecting a result opens that condition page.\n- Selecting a suggestion chip shows the matching condition.\n- [Needs Clarification — whether search also matches medication names and symptoms, and which suggestion chips are shown]\n\nAC-EPIC-WEB-US-001.2 — Category Tiles\n- The visitor sees category tiles for: Women's Health; Men's Health; Skin, Hair & Nails; Mouth, Digestive & GI; Infections & Allergies; Travel & Prevention; Musculoskeletal & Joints.\n- Selecting a tile opens that category page with its sub-categories and conditions (EPIC-WEB-US-012).\n- [Needs Clarification — design shows 6 categories; Musculoskeletal & Joints is hidden as \"being finalised\"]\n\nAC-EPIC-WEB-US-001.3 — Browse All Conditions\n- A \"Browse all conditions\" link opens a flat list of all available conditions, each with its name and short description.\n- Selecting a condition in the list opens its condition page.\n\nAC-EPIC-WEB-US-001.4 — Catalogue-Driven Content\n- Categories, conditions and short descriptions shown on the website come from the admin condition catalogue; an admin change appears on the website without a code release.\n- A condition is not labelled \"coming soon\" only because it has no red or yellow flags.\n- [Needs Clarification — final condition list and count (45 / 50 / 51 across sources)]"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-WEB-US-003"
+      },
+      "expect": {
+        "acceptanceCriteria": ""
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-WEB-US-003.1 — Price on the First Screen\n- The first screen of the website states the flat visit fee of $39.99 and that the patient is charged only if the physician approves the visit.\n- The first screen states that nothing ($0) is charged if the visit is not approved.\n- The price and the pay-on-approval policy are not shown only on a pricing page or in the footer.\n\nAC-EPIC-WEB-US-003.2 — Medication Cost Not Included\n- The website states that the visit fee does not include the cost of medication, which the patient pays at the pharmacy.\n- [Needs Clarification — exact wording; confirmed only in the 2026-08-23 call]\n\nAC-EPIC-WEB-US-003.3 — Consistent Price per Visit Type\n- The price shown on condition, category and eligible screens matches the visit price configured for that condition.\n- No tiered pricing and no discounted return-visit pricing is shown.\n- [Needs Clarification — refill visit price ($49.99 in Requirements Summary vs $39.99 in Dev Spec/design) and the work or school note add-on price]"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-ELIG-US-001"
+      },
+      "expect": {
+        "acceptanceCriteria": ""
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-ELIG-US-001.1 — Eligibility Form\n- Selecting Start visit on a condition page opens a short eligibility form on the website, before any account exists.\n- The form asks for contact details, the state the visitor is physically in right now, date of birth, and sex assigned at birth.\n- Sex assigned at birth is asked only for the sex-specific conditions: UTI, yeast infection, bacterial vaginosis and erectile dysfunction.\n- Age is worked out from the date of birth; there is no \"are you 18 or older\" yes/no question.\n- Home address is not asked in this form.\n- [Needs Clarification — exact contact fields collected before the result (design asks legal first/last name, email, mobile)]\n\nAC-EPIC-ELIG-US-001.2 — Evaluation Before Account and Payment\n- State, age and sex are evaluated on the website before account creation, before any clinical question and before any payment step.\n- The state is the visitor's current physical location, not the home address.\n\nAC-EPIC-ELIG-US-001.3 — Result\n- When every check passes, the account is created and the eligible screen is shown (EPIC-ELIG-US-006); the current state is recorded on the visit.\n- When any check stops the visitor, no visitor data is stored, no account or visit record is created, no email is sent, and the referral page is shown (EPIC-REF-US-001).\n- [Needs Clarification — whether a date of birth under 18 is stored (MOM 2026-11-02 O4)]"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-ELIG-US-002"
+      },
+      "expect": {
+        "acceptanceCriteria": ""
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-ELIG-US-002.1 — Restricted or Blocked State\n- When the visitor's current state is on the configured restricted-state list, the visit stops immediately, before any clinical question or payment step.\n- The current restricted list is AK, AZ, AR, DE, IN, KS, KY, MN, MS, NM, NY, RI, TN, VT, WV. [Needs Clarification — updated list pending from Dr. Perez (A7)]\n- When the condition has an additional state block configured for it, a visitor in that state is stopped for that condition only.\n- A licensed home state does not override the current state: a visitor whose home is in a served state but who is currently in a restricted state is stopped.\n- The stop message names the visitor's actual state, not a fixed state name.\n- When the visitor's current state is not one the physician is licensed in, the visit stops as a hard stop.\n\nAC-EPIC-ELIG-US-002.2 — Under 18\n- When the date of birth shows the visitor is under 18, the visit stops.\n- The message states that Ecura Health services are available to patients 18 years of age and older only and advises seeing a pediatrician or primary care physician.\n- [Needs Clarification — condition-specific age bands (e.g., ED 30 to 65) and whether they are checked from the date of birth]\n\nAC-EPIC-ELIG-US-002.3 — Sex Does Not Fit the Condition\n- For UTI, yeast infection, bacterial vaginosis and erectile dysfunction, when the sex assigned at birth does not fit the condition, the visit stops.\n\nAC-EPIC-ELIG-US-002.4 — Stop Behaviour\n- Any hard stop ends the visit, shows the referral page, and never collects payment.\n- No case is created and nothing reaches the physician queue.\n- [Needs Clarification — whether the \"Change my answer\" option shown in the design is allowed, since the stop is categorical]\n\nAC-EPIC-ELIG-US-002.5 — Configurable Rules\n- An admin can change the restricted-state list, per-condition state rules and physician licence states without a code release, and the website applies the change to new eligibility checks."
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-ELIG-US-003"
+      },
+      "expect": {
+        "acceptanceCriteria": ""
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-ELIG-US-003.1 — State Asked Every Visit\n- Each time a returning patient starts a new visit, the patient is asked which state they are physically in right now.\n- When that state is restricted or blocked for the chosen condition, the visit stops with the same hard-stop rules as EPIC-ELIG-US-002.\n- [Needs Clarification — what is stored when an existing patient is stopped on a return visit]\n\nAC-EPIC-ELIG-US-003.2 — Sex and Age Not Repeated\n- A returning patient is not asked for date of birth or sex assigned at birth again.\n- Age eligibility (18+) is worked out from the stored date of birth.\n- [Needs Clarification — a returning patient whose sex was never asked who now chooses a sex-specific condition]\n\nAC-EPIC-ELIG-US-003.3 — No Re-entry of Stored Information\n- A new visit started from the portal does not ask again for information already stored for the patient."
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-WEB-US-008"
+      },
+      "expect": {
+        "acceptanceCriteria": ""
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-WEB-US-008.1 — Footer Links\n- The website footer shows links to Privacy, Terms, HIPAA Notice, Physician Credentials and Contact.\n- Each link opens its own page with content; no footer link leads to an empty anchor.\n- Physician Credentials opens the credentials page (EPIC-WEB-US-011).\n\nAC-EPIC-WEB-US-008.2 — Legal Content\n- Privacy, Terms and HIPAA Notice pages show the legal text supplied by the client.\n- [Needs Clarification — legal text pending from Dr. Perez's lawyers (A20); legal entity name \"Ecura Health LLC\" vs \"PLLC\"]\n\nAC-EPIC-WEB-US-008.3 — Contact Page\n- The Contact page shows the practice contact details.\n- [Needs Clarification — which contact details are shown]"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-WEB-US-009"
+      },
+      "expect": {
+        "acceptanceCriteria": ""
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-WEB-US-009.1 — Visit Type Choice\n- Selecting Get Treatment Now shows three options: New Visit, Prescription Refill and Work or School Note.\n- New Visit lists the conditions, with the refill section and its chronic conditions shown at the bottom.\n- Prescription Refill opens the bridge refill conditions (EPIC-WEB-US-013).\n- Work or School Note opens the standalone work or school note visit.\n\nAC-EPIC-WEB-US-009.2 — Refill Option Name\n- [Needs Clarification — new name for \"Prescription Refill\" pending (A27); \"bridging\" or \"chronic condition refills\" suggested]"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-REF-US-001"
+      },
+      "expect": {
+        "acceptanceCriteria": ""
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-REF-US-001.1 — Referral Page Content\n- When a hard stop ends the visit, a referral page appears on screen at that moment.\n- The page states why Ecura cannot treat the visitor and what type of care to seek.\n- The page states plainly that no charge was made.\n- [Needs Clarification — care recommended for eligibility stops: 2026-10-29 call says primary care plus at least two urgent cares near the visitor; Questions Sheet R33 says eligibility exclusions should not automatically generate an urgent-care referral]\n\nAC-EPIC-REF-US-001.2 — Nothing Stored\n- No file is generated, nothing is stored, no account or visit record exists and no email is sent.\n\nAC-EPIC-REF-US-001.3 — Print\n- Printing the page from the browser gives a legible one-page document with Ecura identification, the date, the reason and the recommended level of care, with no navigation, buttons or background.\n\nAC-EPIC-REF-US-001.4 — Nearby Care Locations\n- [Needs Clarification — source of nearby urgent care locations and what is shown when location access is denied (MOM 2026-11-02 O10)]"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-WEB-US-010"
+      },
+      "expect": {
+        "acceptanceCriteria": ""
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-WEB-US-010.1 — How It Works\n- The website shows the steps: select a condition, complete a brief intake, a physician reviews, pay only if approved.\n- [Needs Clarification — intake time shown: 1–3 minutes (prototype, 2026-10-26 call) vs 3–5 minutes (design); design says \"no account needed\" although an account is created at eligibility]\n\nAC-EPIC-WEB-US-010.2 — Comparison With Other Care\n- The website compares Ecura with urgent care and with typical telemedicine.\n- [Needs Clarification — client approval of the comparison figures]\n\nAC-EPIC-WEB-US-010.3 — Common Questions\n- The website shows a list of common questions; selecting a question shows its answer.\n- [Needs Clarification — client approval of the FAQ text, review-hours and states wording]\n\nAC-EPIC-WEB-US-010.4 — Copy Rules\n- The word \"cure\" does not appear anywhere in website copy.\n- No copy claims in the present tense a service that is not yet offered.\n- No \"Ask AI\" feature is shown."
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-WEB-US-011"
+      },
+      "expect": {
+        "acceptanceCriteria": ""
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-WEB-US-011.1 — Physician Profile\n- The Physician Credentials page shows the physician's name, title, specialty and bio.\n- The page opens from the footer link Physician Credentials.\n\nAC-EPIC-WEB-US-011.2 — Licensed States\n- The page lists the states the physician is licensed in, taken from the configured physician licence states; a change in that configuration appears on the page without a code release.\n- The page states: \"Physician licensure does not indicate that Ecura Health currently offers services in every listed state.\"\n- [Needs Clarification — whether licence numbers, NPI, licence expiry dates and launch-state badges are shown]"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-WEB-US-006"
+      },
+      "expect": {
+        "acceptanceCriteria": ""
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-WEB-US-006.1 — Open Without Commitment\n- A visitor can open any live condition page without an account, without starting intake and without payment.\n\nAC-EPIC-WEB-US-006.2 — Page Content\n- The condition page shows the condition name, description, typical symptoms, who it is for, the flat fee and that it is charged only if approved, the physician review time, and the medications available.\n- An info icon gives more information about the condition.\n- [Needs Clarification — source of \"who it is for\" text (CIF scope statements) and review-time wording]\n\nAC-EPIC-WEB-US-006.3 — Medications Shown\n- The page lists the medications configured for that condition from Dr. Perez's CIF list; no controlled medications are listed.\n- The medication list is never placed behind a sign-up, intake or payment step.\n\nAC-EPIC-WEB-US-006.4 — Start Visit\n- Selecting Start visit opens the eligibility check for that condition (EPIC-ELIG-US-001).\n\nAC-EPIC-WEB-US-006.5 — Content Source\n- Condition page content comes from the admin condition catalogue, and clinical content matches the CIF."
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-WEB-US-012"
+      },
+      "expect": {
+        "acceptanceCriteria": ""
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-WEB-US-012.1 — Category Page\n- Opening a category shows its name, its sub-categories and the conditions in each sub-category.\n- Skin, Hair & Nails shows a two-level sub-group structure.\n- Selecting a condition opens its condition page.\n\nAC-EPIC-WEB-US-012.2 — Configured Categories\n- Category and sub-category names are shown exactly as configured in the admin catalogue; categories are not merged for visual tidiness.\n- A change to categories or sub-categories in the admin catalogue appears on the website without a code release.\n- [Needs Clarification — final sub-category list per category and whether a category index page exists]"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-WEB-US-013"
+      },
+      "expect": {
+        "acceptanceCriteria": ""
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-WEB-US-013.1 — Refill Section\n- The bridge refill section is reachable from Get Treatment Now and lists Hypertension, Hyperlipidemia and Hypothyroidism.\n- Selecting a refill condition opens its refill page.\n\nAC-EPIC-WEB-US-013.2 — Bridge Rules Shown\n- The section states that a refill is a time-limited bridge prescription for an existing diagnosis from another licensed physician and is not a transfer of care.\n- Before the questionnaire starts, the visitor sees the exclusions: Clonidine is not available because of rebound-hypertension risk; PCSK9 inhibitors are not offered (injection, usually needs prior authorization, best managed by a specialist).\n- [Needs Clarification — refill price ($49.99 vs $39.99), section name (A27) and the bridge supply length (Refill CIF offers 30, 60 or 90 days)]"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Patient Portal",
+      "match": {
+        "storyId": "EPIC-ELIG-US-006"
+      },
+      "expect": {
+        "acceptanceCriteria": ""
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-ELIG-US-006.1 — Eligible Confirmation\n- When the visitor passes every eligibility check, a screen confirms they are eligible for online care.\n\nAC-EPIC-ELIG-US-006.2 — What Happens Next\n- The screen tells the visitor to check their email for the portal sign-in link and activation code.\n- The screen shows the next steps: sign in to the portal with the activation code and set a password, finish the assessment, then the physician reviews it.\n\nAC-EPIC-ELIG-US-006.3 — Review Time\n- The screen shows the expected physician review time.\n- When the visit is started outside review hours, the visitor is warned that it is outside review hours and told the review time.\n- [Needs Clarification — exact review-time wording and the review hours]\n\nAC-EPIC-ELIG-US-006.4 — Payment Note\n- The screen states that nothing is charged now and the visit fee is charged only if the physician approves.\n- [Needs Clarification — where the card is captured (MOM 2026-11-02 O3) and whether the fee shown changes by visit type]"
+      }
+    }
+  ]
+}

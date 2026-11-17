@@ -1,0 +1,161 @@
+{
+ "changes": [
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-CFG-US-016"
+   },
+   "expect": {
+    "userStory": "As a Provider, I should be able to set my review hours and mark days as closed, so that patients are told when their visit or message will be reviewed."
+   },
+   "set": {
+    "userStory": "As a Provider, I should be able to set my review hours (start and end time) and mark days as closed, so that the hours shown on the website, in the Patient Portal and in automatic messages update without a release and patients are told when their visit or message will be reviewed."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-WEB-US-009"
+   },
+   "expect": {
+    "userStory": "As a Visitor or Patient, I should be able to choose a new visit, a prescription refill or a work or school note when I start, so that I enter the right flow for my need."
+   },
+   "set": {
+    "userStory": "As a Visitor or Patient, I should be able to choose a new visit or a work or school note when I start, with bridge refills started like any other condition from the Chronic Medication Refill category, so that I enter the right flow for my need."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-WEB-US-013"
+   },
+   "expect": {
+    "capability": "Find bridge refills",
+    "userStory": "As a Visitor already on a chronic medication, I should be able to find the bridge refill section, so that I can request a short supply."
+   },
+   "set": {
+    "capability": "Find chronic medication refills",
+    "userStory": "As a Visitor already on a chronic medication, I should be able to find bridge refills as conditions under the Chronic Medication Refill category, with no separate refill section on the website or in the Patient Portal, so that I request a short supply the same way I start any visit."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-MED-US-003"
+   },
+   "expect": {
+    "userStory": "As a Patient, I should be able to see the dosing and side effects of each medication option, so that I can make an informed choice.",
+    "status": "Retained"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to see, for each medication option, how to take it, its common side effects, important precautions and when to stop and seek care, so that I can make an informed choice.",
+    "status": "Modified"
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Patient Portal",
+   "match": {
+    "storyId": "EPIC-MED-US-005"
+   },
+   "expect": {
+    "userStory": "As a Patient, I should be able to see medications ruled out by my allergies, pregnancy/breastfeeding or other intake answers grayed out with a short reason, so that I understand why I cannot choose them."
+   },
+   "set": {
+    "userStory": "As a Patient, I should see only the medication options that are medically safe for me, with options ruled out by my own history (an allergy on file or side effects I had before) greyed out with a short label, an option that worked for me before shown first and one that did not help shown last, so that I understand my choices and cannot pick an unsafe option."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-CFG-US-011"
+   },
+   "expect": {
+    "userStory": "As a Provider, I should be able to maintain which allergies, pregnancy/lactation status, weight ranges and intake answers rule out each medication, so that unsafe options gray out for the patient with a reason."
+   },
+   "set": {
+    "userStory": "As a Provider, I should be able to maintain which allergies (by drug and drug class), pregnancy/lactation status, age, weight ranges, interacting medications and intake answers rule out each medication, and whether each rule hides the option or greys it out with a reason, so that the patient sees only safe options."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-CFG-US-020"
+   },
+   "expect": {
+    "userStory": "As a Provider, I should be able to add, edit, reorder and deactivate medications in a shared medication library, looking each up by NDC and setting its strength, form, default directions, quantity, refills, duration and first-line role, and link it to its conditions, so that patients and I work from the current list."
+   },
+   "set": {
+    "userStory": "As a Provider, I should be able to add, edit, reorder and deactivate medications in a shared medication library, looking each up by NDC and setting its strength, form, quantity, refills, duration and first-line role, and link it to its conditions with directions set per condition (or worked out from the patient's answers where the CIF says so), so that patients and I work from the current list."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Provider Portal",
+   "match": {
+    "storyId": "EPIC-ERX-US-003"
+   },
+   "expect": {
+    "userStory": "As a Provider, I should be able to change the patient's selected medication during review without their confirmation, or request clarification first when the change differs materially from their preference or needs further consent, so that I keep final clinical authority without delaying the visit."
+   },
+   "set": {
+    "userStory": "As a Provider, I should be able to change the patient's selected medication during review without their confirmation, including choosing a medication outside the condition's list from a searchable formulary with a short reason recorded on the visit and the patient notified, or request clarification first when the change differs materially from their preference or needs further consent, so that I keep final clinical authority without delaying the visit."
+   }
+  },
+  {
+   "op": "modify",
+   "tab": "Third party Integrations",
+   "match": {
+    "storyId": "EPIC-INT-US-001"
+   },
+   "expect": {
+    "userStory": "As a Patient, I should be able to have my saved card charged securely by a payment processor, so that I pay only for approved care.",
+    "vendors": "Stripe / Square/ Authorised.net/card connect",
+    "status": "Retained"
+   },
+   "set": {
+    "userStory": "As a Patient, I should be able to have my saved card charged securely by a payment processor, with every charge, receipt and payment record described only generically (such as \"Ecura Health visit\" or \"Ecura Health work note\") and never naming my condition, medication or symptoms, so that I pay only for approved care and my health information never reaches the processor.",
+    "vendors": "Stripe (Square as fallback)",
+    "status": "Modified"
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Provider Portal",
+   "after": {
+    "storyId": "EPIC-ERX-US-011"
+   },
+   "values": {
+    "storyId": "EPIC-ERX-US-012",
+    "category": "Prescription Management",
+    "capability": "Send two-prescription treatment options",
+    "userStory": "As a Provider, I should be able to approve a treatment option made of two prescriptions (such as a starter and a continuation pack) and have both sent together, with a pharmacy note on the continuation, so that the pharmacy fills them as one course and not as a duplicate.",
+    "status": "New",
+    "required": "",
+    "priority": ""
+   }
+  },
+  {
+   "op": "add",
+   "tab": "Provider Portal",
+   "after": {
+    "storyId": "EPIC-MSG-US-021"
+   },
+   "values": {
+    "storyId": "EPIC-MSG-US-022",
+    "category": "Messaging",
+    "capability": "Prescribe from a message",
+    "userStory": "As a Provider, I should be able to send a new prescription in reply to a patient's message while the visit's 7-day messaging window is open, such as when the medication is not working or is causing side effects, so that the patient gets a change of treatment without starting a new visit.",
+    "status": "New",
+    "required": "",
+    "priority": ""
+   }
+  }
+ ]
+}

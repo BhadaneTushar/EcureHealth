@@ -1,0 +1,60 @@
+{
+  "changes": [
+    {
+      "op": "addColumn",
+      "tab": "Third party Integrations",
+      "key": "acceptanceCriteria",
+      "header": "Acceptance Criteria"
+    },
+    {
+      "op": "modify",
+      "tab": "Third party Integrations",
+      "match": {
+        "storyId": "EPIC-INT-US-001"
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-INT-US-001.1 — Processor\n1. Card saving, charges and refunds run through one payment processor that is Stripe or a HIPAA-eligible equivalent approved by Ecura.\n2. [Needs Clarification — final vendor: Stripe is Erica's first choice; Square, CardConnect and Stax are backups; decision pending with Erica (MOM 2026-11-02 A3, O1). Payments development depends on it]\n\nAC-EPIC-INT-US-001.2 — Charge Only on Approval\n1. Saving a card at intake does not charge it.\n2. The saved card is charged through the processor only when the Physician approves the visit.\n3. No charge is made for a hard stop, red-flag referral, rejection, referral or expired visit.\n4. The prescription is sent only after the charge succeeds.\n5. [Needs Clarification — authorization hold at submission (EMR Dev Spec PaymentIntent requires_capture) or no hold (project-context); see AC-EPIC-NFR-US-004.3]\n\nAC-EPIC-INT-US-001.3 — Failures, Refunds and Records\n1. When a charge fails, no prescription is sent and the patient gets an alert explaining that the prescription was not sent and asking them to update the payment method.\n2. After a failed charge, either the provider charges the updated card (EPIC-PAY-US-012) or the patient pays from the portal and the provider is notified.\n3. Refunds are issued through the processor for the full amount (EPIC-PAY-US-002, EPIC-PAY-US-013).\n4. Every charge and refund is stored in Ecura's own records with the amount and processor reference; processor webhook events are logged in the audit log.\n5. Card data is handled only as a processor token (EPIC-NFR-US-004)."
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Third party Integrations",
+      "match": {
+        "storyId": "EPIC-INT-US-002"
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-INT-US-002.1 — Partner\n1. Prescriptions are sent through ScriptSure, a Surescripts-certified e-prescribing partner.\n2. [Needs Clarification — ScriptSure was accepted \"as long as it works with the flow\"; Thinkitive's research and demo are still open (MOM 2026-10-29 A1, carried as 2026-11-02 A17)]\n\nAC-EPIC-INT-US-002.2 — Transmission\n1. On approval, the system sends the prescription to the partner with patient demographics, prescriber NPI, medication name, sig, quantity, refills and the pharmacy NCPDP ID.\n2. Prescriptions can be routed to retail and mail-order pharmacies.\n3. The partner's transmission confirmation and reference number are stored on the visit.\n4. Prescriptions are sent only electronically; the patient cannot print or download the prescription itself.\n5. Only non-controlled medications are prescribed; no EPCS or identity proofing for controlled substances is set up.\n\nAC-EPIC-INT-US-002.3 — Transmission Failure\n1. [Needs Clarification — EMR Dev Spec §6.1 says that on a failed transmission the system retries once automatically and the Physician is notified; §6.1 assumes transmit-then-charge. Confirm the retry and the notification under charge-first (EPIC-ERX-US-007)]\n2. A failed transmission is not shown to the patient as sent.\n3. [Needs Clarification — EMR Dev Spec: a failed transmission leaves the visit not approved and the patient not charged (transmit, then charge); MOM 2026-11-02 §4: the prescription is sent only after a successful payment (charge, then transmit). Confirm the order and whether a charged patient is refunded if transmission then fails]\n\nAC-EPIC-INT-US-002.4 — Medications and Pharmacies from the Partner\n1. Each medication in Erica's per-condition list is linked to the partner's medication by NDC ID; the live partner catalogue is not shown.\n2. The pharmacy list shown to the patient contains only pharmacies registered with ScriptSure (EPIC-INT-US-006).\n3. [Needs Clarification — what happens when an NDC is missing or discontinued in ScriptSure (MOM 2026-11-02 O12); NDC IDs pending from Erica (A6)]"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Third party Integrations",
+      "match": {
+        "storyId": "EPIC-INT-US-003"
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-INT-US-003.1 — Email Service\n1. Account emails (activation code, password reset) and visit emails are sent through AWS SES.\n2. Emails are sent from the server on trigger events, not from the browser.\n3. Each email send is logged with its delivery status.\n4. [Needs Clarification — the sender address and domain; whether a BAA is in place for the email service (EMR Dev Spec BAA list names Twilio, S3 and the e-prescribing vendor, not email)]\n\nAC-EPIC-INT-US-003.2 — Content\n1. Visit emails use the fixed templates in the auto-response template library (A2, A3, B1–B7), with every variable filled (EPIC-NOTIF-US-003).\n2. Required account and visit emails are still sent when the patient turns SMS off.\n3. [Needs Clarification — whether emails may name the condition, medication or pharmacy (open in Patient Portal AC-EPIC-NOTIF-US-003.2); what happens when an email bounces]"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Third party Integrations",
+      "match": {
+        "storyId": "EPIC-INT-US-004"
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-INT-US-004.1 — Twilio and Fixed Templates\n1. SMS are sent through Twilio from a registered 10-DLC number, with Ecura Health registered as the brand.\n2. SMS are sent from the server on trigger events, never from the browser.\n3. Every SMS uses a fixed template that contains only a visit status notice and the portal link; no condition, medication, pharmacy or other health detail.\n4. [Needs Clarification — rejection SMS wording open (project-context O4; Patient Portal AC-EPIC-NOTIF-US-002.2)]\n\nAC-EPIC-INT-US-004.2 — Consent and Opt-Out\n1. No SMS is sent unless the patient has given SMS consent; consent is checked before every send.\n2. A STOP reply is honoured immediately: SMS consent is set off, the change is logged in the audit log and no further SMS is sent.\n3. The patient can also turn text updates off in account settings (EPIC-NOTIF-US-006).\n\nAC-EPIC-INT-US-004.3 — Limits and Logs\n1. No more than 3 SMS are sent to a patient in any 24-hour period across all triggers; the limit is checked before each send.\n2. The exact message content and delivery status of each SMS are stored and kept at least 1 year (EPIC-NFR-US-006).\n3. [Needs Clarification — what happens to an SMS blocked by the 3-per-24-hour limit (dropped, queued, or sent by email instead)]"
+      }
+    },
+    {
+      "op": "modify",
+      "tab": "Third party Integrations",
+      "match": {
+        "storyId": "EPIC-INT-US-006"
+      },
+      "set": {
+        "acceptanceCriteria": "AC-EPIC-INT-US-006.1 — Patient Location\n1. The patient's current location is taken from the device (with the browser's permission) using Google Maps APIs.\n2. The patient can enter a different address, and the results refresh for that address.\n3. If geolocation is not available, the pharmacy search falls back to the patient's home address.\n4. [Needs Clarification — the SRS and the Deviation sheet (Thinkitive) offer a ZIP search box when location is denied (\"Enter your ZIP code to find care near you.\"); Dr. Perez gave home address as the fallback for pharmacies. Confirm the fallback for urgent cares]\n\nAC-EPIC-INT-US-006.2 — Pharmacies from the e-Prescribing Network\n1. The pharmacy list shows only pharmacies registered with ScriptSure, near the patient's location, as a list and on a map.\n2. There are no partner pharmacies and no other filtering; the patient chooses.\n3. Mail-order pharmacies are offered regardless of location.\n4. [Needs Clarification — exact radius (\"within like… 5 10 mile radius\"), sort order and maximum results (open in Patient Portal AC-EPIC-FUL-US-001.1)]\n\nAC-EPIC-INT-US-006.3 — Urgent Cares near the Patient\n1. When the referral page is shown, it lists the patient's primary care and at least two urgent cares near the patient's current device location (EPIC-REF-US-002, EPIC-REF-US-004).\n2. Location is where the patient is now, not the address on the ID.\n3. [Needs Clarification — the data source for urgent cares (Google Maps / Places or another) and the denied-location fallback were not discussed (MOM 2026-11-02 O10)]\n4. [Needs Clarification — Questions Sheet R33: non-urgent eligibility exclusions should not automatically generate an urgent-care referral; confirm which referral pages show urgent cares]"
+      }
+    }
+  ]
+}

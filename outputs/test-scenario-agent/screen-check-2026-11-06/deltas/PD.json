@@ -1,0 +1,249 @@
+{
+ "workbook": "patient",
+ "updates": [
+  {
+   "scenarioId": "TS-PAY-057",
+   "tab": "08 Payment Processing",
+   "set": {
+    "userStory": "EPIC-PAY-US-011 · AC-EPIC-PAY-US-011.3, EPIC-PAY-US-007 · AC-EPIC-PAY-US-007.2",
+    "testSteps": "1. Provider declines the refund request and sends a message\n2. As the patient, open the visit, Payments and Messages\n3. Open View receipt for the visit",
+    "expectedResult": "Request shows declined; payment remains Charged; the patient sees the provider's message; the receipt shows the refund information as declined with the decision date and the total paid unchanged."
+   },
+   "why": "/portal/payments View receipt (UTI EH-20250903-0412) shows 'Refund declined' with date and reason on the receipt; no scenario checked refund-declined information on the receipt"
+  },
+  {
+   "scenarioId": "TS-PAY-023",
+   "tab": "08 Payment Processing",
+   "set": {
+    "testSteps": "1. Open Payments\n2. Select View receipt for the charged entry and read the on-screen receipt\n3. Select Download receipt and open the file\n4. Compare the two",
+    "expectedResult": "On-screen and downloaded receipts match and show Ecura Health business name, transaction ID, date, patient name, service description, itemized charges, total paid and payment status."
+   },
+   "why": "/portal/payments has separate 'View receipt' (statement popup) and 'Download receipt' actions per entry; scenario only covered download"
+  },
+  {
+   "scenarioId": "TS-PAY-043",
+   "tab": "08 Payment Processing",
+   "set": {
+    "testSteps": "1. Sign in to the portal\n2. Open the visit with the failed payment and select Try again\n3. Check the cards listed and the Proceed payment button before choosing a card\n4. Choose another saved card",
+    "expectedResult": "The payment modal opens on the decline, lists the saved cards by brand, last 4 and expiry with the failed card marked as failed, offers Add card, and Proceed payment stays disabled until a card is chosen; the payment method can be changed."
+   },
+   "why": "/portal/visits?visit=EH-20261103-0102 → Try again opens 'Pay for your visit' with saved cards, failed card flagged, Add card, Proceed payment disabled until selection"
+  },
+  {
+   "scenarioId": "TS-PAY-040",
+   "tab": "08 Payment Processing",
+   "set": {
+    "testSteps": "1. Physician approves the visit and the charge on the default card is declined\n2. As the patient, open Home, the visit, Prescriptions and Payments\n3. Check the prescription status on each screen",
+    "expectedResult": "Nothing is transmitted to the pharmacy and no screen (Home, visit, Prescriptions) shows the prescription as sent or received by the pharmacy; the visit states the prescription was not sent because the payment failed (patient-facing prescription label for this state TBD — OQ-PD-05)."
+   },
+   "why": "Design shows a failed-payment prescription as 'Waiting for approval' on Home and Prescriptions; scenario now checks every screen"
+  },
+  {
+   "scenarioId": "TS-PORTAL-061",
+   "tab": "09 Visit Management",
+   "set": {
+    "testSteps": "1. Select New visit on home\n2. Read the options in the visit-type chooser and their prices\n3. Compare them with Get Treatment Now on the website\n4. Open each option",
+    "expectedResult": "Same visit options as Get Treatment Now are shown, including new visit and refill, each stating the patient is charged only if approved (design reaches refill through the condition list instead of a separate option — OQ-PD-03)."
+   },
+   "why": "/portal?new-visit=1 chooser shows 'New visit' and 'Work or school note' only; refill reached via 'Chronic Medication Refill' category"
+  },
+  {
+   "scenarioId": "TS-MSG-034",
+   "tab": "07 Structured Messaging",
+   "set": {
+    "testSteps": "1. Open an answered or resolved thread within the window\n2. Select the onward option to say the answer did not help (\"This did not answer my question\"; design label \"Reopen\")\n3. Check the options, look for any text box and check Continue before and after choosing\n4. Select Cancel",
+    "expectedResult": "Four reasons are shown as single choices with no free-text field; Continue stays disabled until a reason is chosen; Cancel closes the selector and the thread is unchanged (reason labels and button label TBD — OQ-s4-39, OQ-PD-07)."
+   },
+   "why": "/portal/messages?thread=th-1 → Reopen dialog: 4 radio reasons, Continue disabled until chosen, Cancel; button labelled 'Reopen' not 'This did not answer my question'"
+  }
+ ],
+ "adds": [
+  {
+   "tab": "07 Structured Messaging",
+   "afterId": "TS-MSG-014",
+   "row": {
+    "scenarioId": "NEW-PD-01",
+    "subModule": "Compose",
+    "userStory": "EPIC-MSG-US-007 · AC-EPIC-MSG-US-007.2, AC-EPIC-MSG-US-007.3",
+    "category": "Negative",
+    "scenario": "The visit picker in New message offers only visits the patient may still message about; visits whose 7-day window has closed, or that were referred or not approved, cannot be chosen",
+    "preconditions": "Patient with: a visit under review; a visit approved 3 days ago; a visit approved 30 days ago; a referred visit",
+    "testSteps": "1. Open Messages and select New message\n2. Read the visits offered at step 1 (Visit)\n3. Try to choose each visit",
+    "testData": "Nadia Brooks (synthetic), DOB 1991-05-22, currently in Connecticut, nadia.brooks@example.com, (203) 555-0119; visits: cold sores (under review), seasonal allergies (approved 3 days ago), motion sickness (approved 30 days ago), UTI (referred)",
+    "expectedResult": "The under-review visit and the visit within its 7-day window can be chosen; the visit whose window has closed cannot be messaged about and shows the in-person follow-up guidance; messaging rules for referred / not-approved visits per OQ-PD-08.",
+    "testLayer": "UI + API",
+    "apiEndpoint": "",
+    "priority": "P2",
+    "automation": "Automatable",
+    "technique": "DT",
+    "source": "design /portal/messages?new=1 (step 1 lists visits back to Sep 2025 and a referred visit)"
+   }
+  },
+  {
+   "tab": "08 Payment Processing",
+   "afterId": "TS-PAY-025",
+   "row": {
+    "scenarioId": "NEW-PD-02",
+    "subModule": "Receipts",
+    "userStory": "EPIC-PAY-US-007 · AC-EPIC-PAY-US-007.2, EPIC-PORTAL-US-008 · AC-EPIC-PORTAL-US-008.3",
+    "category": "Positive",
+    "scenario": "Receipt for a visit with a work or school note itemizes the consultation and the note separately, and the total equals their sum",
+    "preconditions": "Approved, charged visit that included a work or school note",
+    "testSteps": "1. Open Payments\n2. View the receipt for the visit\n3. Read each line item and the total\n4. Download the receipt and compare",
+    "testData": "Owen Patel, DOB 1987-11-30, currently in Connecticut, owen.patel@example.com, (203) 555-0172; influenza exposure visit with a work note",
+    "expectedResult": "Receipt lists \"Telemedicine Consultation\" and the note as separate charges with their amounts; total charges and total paid equal the sum; the condition is not named; the note amount matches the configured note fee (fee TBD — OQ-PD-02).",
+    "testLayer": "UI",
+    "apiEndpoint": "",
+    "priority": "P1",
+    "automation": "Partially Automatable",
+    "technique": "EP",
+    "source": "design /portal/payments View receipt for Influenza Exposure (Consultation $39.99 + Work/school note $15.00 = $54.99)"
+   }
+  },
+  {
+   "tab": "08 Payment Processing",
+   "afterId": "TS-PAY-046",
+   "row": {
+    "scenarioId": "NEW-PD-03",
+    "subModule": "Failed payment",
+    "userStory": "EPIC-PAY-US-010 · AC-EPIC-PAY-US-010.2",
+    "category": "Negative",
+    "scenario": "Adding a new card in the failed-payment modal rejects invalid card details and does not charge or release the prescription",
+    "preconditions": "Visit with a failed payment; Try again → Add card open",
+    "testSteps": "1. Open the visit and select Try again, then Add card\n2. Enter each invalid set below in turn and try Proceed payment\n3. Enter a valid new card and proceed",
+    "testData": "Owen Patel (synthetic); invalid sets: blank name on card; 15-digit card number; expiry last month (e.g. 10/26 when run in Nov 2026); expiry 13/27; 2-digit CVC; valid set: test Visa 4242 4242 4242 4242, expiry current month 11/26, CVC 123",
+    "expectedResult": "Each invalid set is refused with a field-level message and no charge, and the prescription stays held; expiry in the current month is accepted (boundary); the valid card proceeds to payment (exact error text TBD).",
+    "testLayer": "UI + API",
+    "apiEndpoint": "",
+    "priority": "P1",
+    "automation": "Automatable",
+    "technique": "EP, BVA",
+    "source": "design /portal/visits?visit=EH-20261103-0102 Try again → Add card (Name on card, Card number, Expiry, CVC; Proceed payment)"
+   }
+  },
+  {
+   "tab": "08 Payment Processing",
+   "afterId": "TS-PAY-052",
+   "row": {
+    "scenarioId": "NEW-PD-04",
+    "subModule": "Refund request",
+    "userStory": "EPIC-PAY-US-011 · AC-EPIC-PAY-US-011.1",
+    "category": "Edge Case",
+    "scenario": "Cancelling the refund request form after choosing a reason and typing details creates no request",
+    "preconditions": "Charged visit within 48 hours of approval",
+    "testSteps": "1. Open the visit and select Request a refund\n2. Choose a reason and type details\n3. Select Cancel\n4. Reopen the visit and check Payments",
+    "testData": "Nadia Brooks (synthetic); reason \"I was charged more than once\"; details \"Charged twice for the same allergy visit.\"",
+    "expectedResult": "The form closes; no refund request exists; Request a refund is still offered; the payment stays Charged.",
+    "testLayer": "UI + API",
+    "apiEndpoint": "",
+    "priority": "P3",
+    "automation": "Automatable",
+    "technique": "EG",
+    "source": "design /portal/visits?visit=EH-20260112-0218 Request a refund (reason radios, details, Cancel, Submit request disabled until reason)"
+   }
+  },
+  {
+   "tab": "09 Visit Management",
+   "afterId": "TS-CLAR-006",
+   "row": {
+    "scenarioId": "NEW-PD-05",
+    "subModule": "Clarification",
+    "userStory": "EPIC-CLAR-US-001 · AC-EPIC-CLAR-US-001.3",
+    "category": "Positive",
+    "scenario": "The clarification step shows the time left to reply and a reply-by deadline exactly 72 hours after the request was sent",
+    "preconditions": "Physician sent a clarification request at a known time",
+    "testSteps": "1. Note the time the clarification request was sent\n2. Open the visit's clarification step\n3. Read the time left and the reply-by date and time\n4. Reopen the step later and read them again",
+    "testData": "Elena Ruiz (synthetic); request sent Nov 6, 2026 3:16 PM ET",
+    "expectedResult": "Reply-by shows Nov 9, 2026 3:16 PM ET (request time + 72 h, in the patient's displayed time zone); time left starts at 72 h and decreases; it matches the 72-hour closure in TS-CLAR-012.",
+    "testLayer": "UI",
+    "apiEndpoint": "",
+    "priority": "P2",
+    "automation": "Automatable",
+    "technique": "BVA",
+    "source": "design clarification stepper ('72 h left to reply · Reply by Nov 9, 2026 · 3:16 PM')"
+   }
+  },
+  {
+   "tab": "09 Visit Management",
+   "afterId": "TS-CLAR-006",
+   "row": {
+    "scenarioId": "NEW-PD-06",
+    "subModule": "Clarification",
+    "userStory": "EPIC-CLAR-US-001 · AC-EPIC-CLAR-US-001.2",
+    "category": "Edge Case",
+    "scenario": "Going Back from question 3 to question 1 keeps every answer already given, and nothing is duplicated when the patient continues",
+    "preconditions": "Clarification request with 3 questions",
+    "testSteps": "1. Answer question 1 and select Next\n2. Answer question 2 and select Next\n3. Select Back twice and check question 1\n4. Go forward again and send the reply",
+    "testData": "Elena Ruiz (synthetic); answers: \"No\", \"The name and dose are correct\", \"No fever or back pain\"",
+    "expectedResult": "Earlier answers are still filled in after Back; the Physician receives one answer per question with the final values (whether answers are sent per question or at the end — OQ-s5-13).",
+    "testLayer": "UI + API",
+    "apiEndpoint": "",
+    "priority": "P2",
+    "automation": "Automatable",
+    "technique": "EG",
+    "source": "design clarification stepper (Question 1–3 of 3, Back / Next / Send reply)"
+   }
+  },
+  {
+   "tab": "09 Visit Management",
+   "afterId": "TS-REF-043",
+   "row": {
+    "scenarioId": "NEW-PD-07",
+    "subModule": "In-Person Care Recommendation",
+    "userStory": "EPIC-REF-US-004 · AC-EPIC-REF-US-004.2, EPIC-PORTAL-US-003 · AC-EPIC-PORTAL-US-003.1",
+    "category": "Integration",
+    "scenario": "The level of care shown for a red-flag-stopped visit is the same in the Visits list, the visit details and the downloaded recommendation PDF",
+    "preconditions": "Visit stopped at submission by an Urgent Care-level red flag",
+    "testSteps": "1. Open Visits and read the outcome line for the visit\n2. Open the visit and read the recommended level of care\n3. Download the PDF and read the level of care",
+    "testData": "Nadia Brooks (synthetic); UTI visit stopped by an Urgent Care-level red flag",
+    "expectedResult": "All three show Urgent Care as the recommended level of care and $0 charged; no screen shows a different level (design shows 'Primary care' in the list and 'Urgent Care' in the document — OQ-PD-04).",
+    "testLayer": "UI",
+    "apiEndpoint": "",
+    "priority": "P2",
+    "automation": "Partially Automatable",
+    "technique": "EG",
+    "source": "design /portal/visits list 'In-person care · Primary care' vs drawer 'Recommended level of care: Urgent Care' (EH-20261101-0274)"
+   }
+  }
+ ],
+ "oq": [
+  { "id": "OQ-PD-01", "route": "/portal/visits, /portal (home), /portal/payments", "ac": "AC-EPIC-PORTAL-US-001.1", "question": "Design vs AC conflict: the design shows visit outcomes 'Treated', 'Not treated', 'Submitted', 'Referred' and a separate 'Payment failed' status; the AC list is Submitted, Under review, Clarification requested, Approved, Referred, Not approved, Closed – No Patient Response. Which patient-facing labels are final, and how does an approved visit with a failed payment appear?" },
+  { "id": "OQ-PD-02", "route": "/portal?new-visit=1, /portal/payments receipt", "ac": "AC-EPIC-INTAKE-US-018.3", "question": "Design vs AC conflict on the note fee: the visit chooser shows 'Work or school note $39.99' (standalone visit) while visit EH-20261020-0388 and its receipt show a 'Work/school note $15.00' add-on. Which pricing applies, and is the note both a standalone visit type and an add-on?" },
+  { "id": "OQ-PD-03", "route": "/portal?new-visit=1", "ac": "AC-EPIC-PORTAL-US-006.1", "question": "Design vs AC conflict: AC says the portal New visit opens new visit and refill options; the design chooser offers 'New visit' and 'Work or school note', with refill reached through the 'Chronic Medication Refill' category. Is that acceptable as the refill option?" },
+  { "id": "OQ-PD-04", "route": "/portal/visits (EH-20261101-0274)", "ac": "AC-EPIC-REF-US-004.2", "question": "Design inconsistency: the Visits list shows 'In-person care · Primary care' while the recommendation shows 'Recommended level of care: Urgent Care'. AC levels are Urgent Care or Emergency only; should 'Primary care' appear at all?" },
+  { "id": "OQ-PD-05", "route": "/portal (home), /portal/prescriptions", "ac": "AC-EPIC-PAY-US-010.1", "question": "A prescription held by a failed payment is labelled 'Waiting for approval' although the physician already approved the visit. What label should the patient see for a held prescription?" },
+  { "id": "OQ-PD-06", "route": "/portal/visits drawer (in queue)", "ac": "AC-EPIC-NOTIF-US-006.1", "question": "The in-queue visit says 'We'll text you when there's a decision.' For a patient without SMS consent no text is sent; should this copy change by consent?" },
+  { "id": "OQ-PD-07", "route": "/portal/messages?thread=th-1", "ac": "AC-EPIC-MSG-US-009.4", "question": "Design vs AC conflict: AC names the onward options 'Start a new visit' and 'This did not answer my question'; the design shows a 'Reopen' button with reasons 'The answer doesn't match my situation', 'I still have the same problem', 'I need my physician to look at this', 'I have a new problem' (marked as prototype labels pending MSG-05). Confirm the button label and the four reasons." },
+  { "id": "OQ-PD-08", "route": "/portal/messages?new=1, /portal/messages?thread=th-1", "ac": "AC-EPIC-MSG-US-007.3, AC-EPIC-MSG-US-009.4", "question": "Design vs AC conflict: the New message visit picker lists visits from Sep 2025 and a referred visit, and a Sep 2025 resolved thread can be reopened, although messaging and reopening are limited to the visit's 7-day window. Confirm that closed-window, referred and not-approved visits are excluded." },
+  { "id": "OQ-PD-09", "route": "/portal?new-visit=1 → Work or school note", "ac": "AC-EPIC-INTAKE-US-018.2", "question": "The design lets the patient choose 'General note' or 'Clinical note' at the start of a note visit. Confirm the patient (not the Physician) picks the format (dev feedback question on EPIC-INTAKE-US-018)." },
+  { "id": "OQ-PD-10", "route": "/portal/account#notifications", "ac": "AC-EPIC-NOTIF-US-006.2", "question": "The captured Notifications section shows the descriptions of text and email updates but no visible on/off controls were recorded. Confirm the section has the on/off switches the AC requires." },
+  { "id": "OQ-PD-11", "route": "/portal/payments", "ac": "AC-EPIC-PAY-US-007.2", "question": "The design shows no receipt action for $0 entries (referred, not charged). Confirms one option of the open AC question (receipt for $0 visits) — please confirm." },
+  { "id": "OQ-PD-12", "route": "/portal (home) visit tracker", "ac": "AC-EPIC-PORTAL-US-012.1", "question": "Tracker steps in the design read Submitted → Under review → Decision → Prescription sent; the AC says '… → prescription received'. Which last step label applies?" },
+  { "id": "OQ-PD-13", "route": "clarification stepper", "ac": "AC-EPIC-CLAR-US-001.2", "question": "Design vs AC conflict: AC says the patient types a reply to each question; the design offers fixed choices (Yes / No / I'm not sure; 'The name and dose are correct' …) with an optional 'Add a detail', and free text only on some questions. Are physician questions structured choices, free text, or both?" }
+ ],
+ "designOnly": [
+  { "route": "/portal/visits, /portal/payments", "element": "Sortable column headers (Visit, Submitted, Treatment, Outcome, Charged / Date, Card used, Payment status, Amount)", "note": "No story mentions sorting" },
+  { "route": "/portal/visits", "element": "'+ Note' badge on visits with a work/school note", "note": "Visit-type display is an open AC question (AC-EPIC-PORTAL-US-003.1.5)" },
+  { "route": "/portal/messages", "element": "'How messages work' link", "note": "No story covers a messaging help page" },
+  { "route": "/portal/payments receipt", "element": "Statement number (RCT-…) and card authorization code on the receipt", "note": "Not in the AC receipt field list" },
+  { "route": "/portal/prescriptions", "element": "Rx reference number (RX-…) and 'Preferred pharmacy · all N prescriptions were sent here' panel with Change → Account", "note": "Not in AC-EPIC-PORTAL-US-007.1; the Change link edits the account's preferred pharmacy (tab 03 scope)" },
+  { "route": "/portal/visits drawer", "element": "'About pharmacy status' explainer button", "note": "Possibly the fixed pharmacy explanation of AC-EPIC-PORTAL-US-001.4 — confirm" }
+ ],
+ "screensChecked": [
+  "/portal?demo=patient",
+  "/portal/visits?demo=patient",
+  "/portal/visits?visit=EH-20261029-0951 (in queue)",
+  "/portal/visits?visit=EH-20261103-0102 (payment failed, Try again, Add card)",
+  "/portal/visits?visit=EH-20260112-0218 (charged, Request a refund, After-visit summary)",
+  "/portal/visits?visit=EH-20261020-0388 (note visit, Print or save as PDF)",
+  "/portal/visits?visit=EH-20261101-0274 (referred at intake, Download PDF)",
+  "/portal/prescriptions?demo=patient (All, Current, Past)",
+  "/portal/payments?demo=patient (filters, View receipt, Download receipt, refunded and refund-declined receipts)",
+  "/portal/messages?demo=patient (All, Waiting on reply, Answered, search)",
+  "/portal/messages?thread=th-1 (Reopen dialog and the four reasons)",
+  "/portal/messages?new=1 (5-step compose)",
+  "/portal?new-visit=1 (visit-type chooser, Work or school note intro, New visit condition list)",
+  "/portal/account#notifications (text only)",
+  "clarification stepper (questions 1–3)"
+ ]
+}

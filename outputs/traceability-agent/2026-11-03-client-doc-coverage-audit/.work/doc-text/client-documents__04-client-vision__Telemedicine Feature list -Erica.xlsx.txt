@@ -1,0 +1,248 @@
+## SHEET: Overview (dims A1:F34)
+r1: Sr.No | Module | Description | Required ? | Priority | Client Comments
+r2:  | Patient Portal (Web portal)
+r3: 1.0 | Account Management (Log-in) | Account Management allows patients to securely log in and out, reset passwords via email, and manage personal information like address, phone, and email—ensuring secure access and up-to-date health records. | Yes | Must Have
+r4: 2.0 | Identity Verification  | Identity Verification ensures secure patient access by allowing ID and selfie uploads for authentication. Patients can track their verification status (pending, approved, or rejected) to confirm eligibility for treatment and prescriptions. | Yes | Must Have | ID/selfie verification is a nice option to have. However, any form of verification process can be used it does not have to use an ID card, as this may limit some patients who do not have driver licenses.
+r5: 3.0 | Location & Pharmacy Management | Location & Pharmacy Management lets patients select their state for compliant care, search and view nearby pharmacies, save preferred pharmacies, and change selections before approval—ensuring convenience and accurate prescription delivery. | Yes | Must Have
+r6: 4.0 | Condition Selection & Assessment  | Condition Selection & Assessment enables patients to browse and learn about conditions, complete dynamic questionnaires, select symptoms, and provide medical history. Immediate alerts highlight emergencies, helping ensure accurate, safe, and timely care decisions. | Yes | Must Have
+r7: 5.0 | Medication Management | Medication Management allows patients to view and update medication history, select pre-approved medications, declare allergies, and add symptom relief options. It provides detailed medication information to support informed and safe treatment choices. | Yes | Must Have
+r8: 6.0 | Messaging | Enable structured patient-provider communication through predefined issue categories, automated responses, emergency routing, templated provider replies, and locked conversations to efficiently manage patient contact. | Yes | Must Have
+r9: 7.0 | Consent & Acknowledgments | Consent & Acknowledgments ensures patients review and consent to telemedicine treatment terms and confirm the accuracy of their information, promoting informed and safe healthcare delivery. | Yes | Must Have
+r10: 8.0 | Payment Processing | Payment Processing enables patients to pay securely via credit or debit card, with card scanning for convenience. Patients receive payment confirmations and automatic refund notifications if requests are declined, ensuring transparency and ease. | Yes | Must Have | Credit card scanning is optional (this may be an costly add-on). Patient can type in credit card information
+r11: 9.0 | Visit Management | Visit Management lets patients track real-time visit status and estimated wait times, view past visits and prescriptions, and receive detailed visit summaries and after-visit care instructions for better understanding and follow-up. | Yes | Must Have
+r12: 10.0 | Communication & Notifications | Communication & Notifications keep patients informed through SMS and email updates about visit and prescription status. In-app messaging enables direct communication with providers, ensuring timely and clear information throughout care. | Yes | Must Have | My "should have" option for in-app messaging: I would like in-app mesaaging to have common issues for patient to choose from a dropdown such as change pharmacy, change medicatin, prescription not received, prescription lost, symptom not improving, worsening symptoms, allergic reaction.  Provider have option of selecting prepopulated response. "Pharmacy has been changed. Expect medication in 1-2 hours," "Medication has been changed," "Please go to your local urgent care or emegency department for further evaluation."
+r13:  | Provider Portal  (Web portal)
+r14: 1.0 | Dashbord | The dashboard enables providers to securely log in using two-factor authentication, ensuring patient data protection. It offers a clear overview of key workflow metrics like pending and completed cases. Real-time notifications alert providers when new patients enter the queue, and secure messaging allows direct communication with patients about their care. | Yes | Must Have
+r15: 2.0 | Patient Queue Management | Patient Queue Management allows providers to view and filter pending cases by condition and urgency, with wait times and visual indicators helping prioritize care and streamline workflow for timely patient management. | Yes | Must Have | Does not need to be filtered by conditions
+r16: 3.0 | Patient Chart  | Patient Chart Review offers a comprehensive view of patient information, including demographics, medical history, and clinical data. It highlights questionnaire responses, visit history, and red flag alerts to support safe, informed care. | Yes | Must Have
+r17: 4.0 | Rejection | Manage standardized rejection responses based on condition and rejection reason. Providers can review, edit, and release the message to notify patients when a visit is not approved. | Yes | Must Have
+r18: 5.0 | Referral Workflow | Manage referrals triggered by red-flag responses through provider review and approval. The system generates referral documents, allows edits and clinical notes, delivers them through portal/email/SMS, and maintains referral history. | Yes | Must Have
+r19: 6.0 | Visit Actions | Visit Actions streamline provider workflows with options to approve, edit, or decline visits, refer to in-person care, and confirm case review. Auto-generated notes, digital signatures, and visit summaries support efficiency and compliance. | Yes | Must Have
+r20: 7.0 | Clinical Decision Support | Clinical Decision Support enhances prescribing safety by providing real-time alerts for drug interactions, allergy conflicts, and contraindications. It also offers age- and weight-based dosing guidelines to support accurate, informed decisions. | Yes | Must Have
+r21: 8.0 | Prescription Management  | Prescription Management streamlines the prescribing process with pre-populated medications, editable fields, and support for alternative options. It ensures accurate pharmacy routing and enables one-click electronic prescription submission for efficiency and safety. | Yes | Must Have
+r22: 9.0 | Messaging | Manage patient communications through a structured inbox with predefined response templates and clarification requests. Support automated responses for routine queries, emergency 911 guidance, unresolved-message routing, and conversation locking. | Yes | Must Have
+r23: 10.0 | Settings  | The Settings module allows providers to manage personal and practice profiles, update locations, and configure roles and permissions. Admins can add, edit, or disable users, ensuring tailored access and streamlined practice operations. | Yes | Must Have
+r24: 11.0 | Condition Catalog | Manage the conditions available on the website, including condition status, pricing, intake forms, eligible medications, and patient-facing descriptions. | Yes | Must Have
+r25: 12.0 | Payments | Manage visit pricing, payment status, refunds, and transaction history for patient visits, including declined visits and referrals. | Yes | Must Have
+r26: 13.0 | Rules Config | Configure condition-specific hard stops, red flags, yellow flags, and allergy-to-medication mappings to control questionnaire and medication logic. | Yes | Must Have
+r27: 14.0 | Eligibility Config | Configure additional state-level restrictions for individual conditions to ensure condition-specific eligibility rules are enforced. | Yes | Must Have
+r28: 15.0 | Form/Questionnaire Builder | The Intake Form/Questionnaire Builder empowers providers to create and customize patient intake forms using a drag-and-drop interface. Features include form duplication, previewing as patients see it, and options to update or delete forms as needed. | Yes | Must Have
+r29:  | Integrations
+r30: 1.0 | Credit card processor | Stripe | Yes | Must Have | Any credit card processor
+r31: 2.0 | E-prescriptions | Surescript | Yes | Must Have | Any e-prescription
+r32: 3.0 | email | sendgrid | Yes | Must Have | Any Email
+r33: 4.0 | Messaging | Twilio | Yes | Must Have | Any messaging
+## SHEET: Provider Portal (dims A1:I94)
+r2: # | Category | Capability | User Story | Required? | Priority | FE | BE | Client comments
+r3: Dashbaord
+r4:  | Authentication & Dashboard | Secure Login | As a provider, I should be able to securely login with two-factor authentication to protect patient data | Yes | Must Have | 2.0 | 2.0
+r5:  | Dashboard Overview | Key metrics  | As a provider, I should see a dashboard with key metrics (pending cases, completed today) to manage my workflow | Yes | Must Have | 2.0 | 2.0
+r6:  | Queue Notifications | Notifications | As a provider, I should receive email/SMS alerts when new patients enter the queue to ensure timely response | Yes | Must Have | 2.0 | 2.0
+r7:  | Patient Messaging | Send secure messages | As a provider, I should be able to send secure messages to patients about their care | Yes | Must Have | 4.0 | 4.0
+r8: Patient Queue Management
+r9:  | Queue View | All pending cases | As a provider, I should see all pending cases sorted by wait time to prioritize appropriately | Yes | Must Have | 4.0 | 4.0
+r10:  | Patient Search | Search patients | As a provider, I should be able to search for any patient by name, DOB, email, or phone so that I can access records outside the active queue | Yes | Must Have | 4.0 | 4.0
+r11:  | Wait Time Display | Wait Time Display | As a provider, I should see how long each patient has been waiting to manage expectations | Yes | Must Have | 4.0 | 4.0
+r12:  | Patient Queue | Urgency indicators | As a provider, I should be able to see visual priority indicators on red-flagged cases in the queue so that I can address clinically concerning visits first | Yes | Must Have | 4.0 | 4.0
+r13:  | Patient Queue | Disposition segregation | As a provider, I should be able to view the queue separated by disposition (pending review, referral issued, declined, completed) so that I can work each type efficiently | Yes | Must Have | 4.0 | 4.0
+r14:  | Patient Queue | Visit status tracking | As a provider, I should be able to see the current status of each visit (new, in review, awaiting my action, closed) so that I know where every case stands | Yes | Must Have | 4.0 | 4.0
+r15: Patient Chart Review
+r16:  | Complete Patient View | (Demographics, ID verification, location) | As a provider, I should see all patient information (demographics, ID verification, location) in one view | Yes | Must Have | 2.0 | 2.0
+r17:  | Facesheet | Facesheet | As a Provider, I should be able to get an overview of patient clinical data like / -Diagnoses / -Allergies / -Upcoming & past appointment / -Medication / - Result (Quetionaries) / - Messages | Yes | Must Have | 4.0 | 4.0
+r18:  | Questionnaire Responses | All patient responses | As a provider, I should see all patient responses clearly formatted for quick review | Yes | Must Have | 2.0 | 2.0
+r19:  | Medical History | View patient's medication history | As a provider, I should view patient's medication history and allergies to ensure safe prescribing | Yes | Must Have | 4.0 | 4.0
+r20:  | Previous Visits | Visit history  | As a provider, I should see the patient's visit history within the platform for continuity of care | Yes | Must Have | 4.0 | 4.0
+r21:  | Red Flag Alerts | Prominent alerts | As a provider, I should see prominent alerts for concerning symptoms requiring immediate attention | Yes | Must Have | 4.0 | 4.0
+r22:  | Chart Review | View uploaded photos | As a provider, I should be able to view photos uploaded by the patient during intake so that I can visually assess conditions such as rashes | Yes | Must Have | 4.0 | 4.0
+r23:  | Chart Review | Attachments on facesheet | As a provider, I should be able to see all patient-uploaded images and documents in the facesheet so that clinical media is available alongside the chart | Yes | Must Have | 4.0 | 4.0
+r24:  | Chart Review | Licensure eligibility | As a provider, I should be able to see the patient's state of residence against my licensed states so that I can confirm I am permitted to treat them | Yes | Must Have | 4.0 | 4.0
+r25: Rejection and Referral Workflow
+r26:  | Rejection | Response library selection | As a provider, I should be able to have the applicable message from the Rejection Response Library pre-populated by condition and rejection reason so that my default action is to confirm rather than compose | Yes | Must Have | 4.0 | 4.0
+r27:  | Rejection | Edit before release | As a provider, I should be able to edit the pre-written rejection message before releasing it so that the wording fits the specific case | Yes | Must Have | 4.0 | 4.0
+r28:  | Rejection | Release to patient | As a provider, I should be able to release the rejection so that the patient is notified their visit was reviewed and not approved | Yes | Must Have | 4.0 | 4.0
+r29:  | Referral Workflow | Referral disposition review | As a provider, I should be able to review visits that the system has flagged for referral before the referral is released to the patient so that I retain clinical oversight | Yes | Must Have | 4.0 | 4.0
+r30:  | Referral Workflow | Auto-generated referral document | As a provider, I should be able to have a referral document automatically generated from the patient's red-flag responses so that I do not have to write one manually | Yes | Must Have | 4.0 | 4.0
+r31:  | Referral Workflow | Edit referral before release | As a provider, I should be able to edit the referral content and add clinical notes before it is sent so that the guidance is accurate | Yes | Must Have | 4.0 | 4.0
+r32:  | Referral Workflow | Referral delivery | As a provider, I should be able to send the referral to the patient through their portal and by email/SMS so that they receive the in-person care instruction | Yes | Must Have | 4.0 | 4.0
+r33:  | Referral Workflow | Referral history | As a provider, I should be able to view all referrals issued to a patient so that I have a record of care routed out of the platform | Yes | Must Have | 4.0 | 4.0
+r34: Visit Actions
+r35:  | One-Click Approve | One-Click Approve | As a provider, I should be able to approve a visit with one click when everything is appropriate | Yes | Must Have | 2.0 | 4.0
+r36:  | Edit and Approve | Make changes and then approve | As a provider, I should be able to make changes and then approve in a streamlined workflow | Yes | Must Have | 4.0 | 4.0
+r37:  | Decline with Reason | Decline a visit and select/enter a reason for the patient | As a provider, I should be able to decline a visit and select/enter a reason for the patient | Yes | Must Have | 2.0 | 2.0
+r38:  | Refer to In-Person Care | Refer | As a provider, I should be able to refer patients to in-person care when conditions are beyond scope | Yes | Must Have | 4.0 | 8.0 | Patients should receive this information during the hard-stops of the questionnaires. Ideally, patient should not complete visits if they are stopped
+r39:  | Attestation Checkbox | Personally reviewed the case before final approval | As a provider, I should confirm I've personally reviewed the case before final approval | Yes | Must Have | 4.0 | 4.0
+r40:  | Auto-generated Notes | Visit notes auto-generated | As a provider, I should have visit notes auto-generated from the questionnaire and actions taken | Yes | Must Have | 4.0 | 4.0
+r41:  | Digital Signature | Digitally sign visit documentation | As a provider, I should be able to digitally sign visit documentation for legal compliance | Yes | Must Have | 4.0 | 4.0
+r42:  | Visit Summary Generation | Summary  | As a provider, I should have a patient-friendly visit summary generated automatically | Yes | Must Have | 4.0 | 4.0
+r43:  | Visit Actions | Note amendment | As a provider, I should be able to add an addendum to a visit note after it has been signed so that I can correct or supplement the record compliantly | Yes | Must Have | 4.0 | 4.0
+r44: Clinical Decision Support
+r45:  | Drug Interaction Checks | Potential drug interactions | As a provider, I should receive alerts about potential drug interactions based on patient's medications | Yes | Must Have | 4.0 | 4.0
+r46:  | Allergy Alerts | Warnings  | As a provider, I should see warnings if selected medications conflict with patient allergies | Yes | Must Have | 4.0 | 4.0
+r47:  | Contraindication Warnings | Contraindications (pregnancy, conditions) | As a provider, I should receive alerts for contraindications (pregnancy, conditions) | Yes | Must Have | 4.0 | 4.0
+r48:  | Dosing Guidelines | Recommended dosing | As a provider, I should see recommended dosing for patient's age/weight when relevant | Yes | Nice to Have | 4.0 | 4.0
+r49: Prescription Management
+r50:  | Pre-populated Prescriptions | Patient's selected medication | As a provider, I should see the patient's selected medication auto-populated in the prescription field to save time | Yes | Must Have | 8.0 | 8.0
+r51:  | Prescription Editing | Prescription Editing | As a provider, I should be able to modify medication, dosage, or duration before approval if clinically necessary | Yes | Must Have | 4.0 | 4.0
+r52:  | Alternative Medication | Substitute medications | As a provider, I should be able to substitute medications if the patient's choice is contraindicated | Yes | Must Have | 4.0 | 8.0
+r53:  | Pharmacy Verification | Patient's selected pharmacy | As a provider, I should see the patient's selected pharmacy clearly displayed for prescription routing | Yes | Must Have | 4.0 | 4.0
+r54:  | e-Prescribing Integration | e-Prescribing | As a provider, I should be able to send prescriptions electronically with one click after approval | Yes | Must Have | 4.0 | 4.0
+r55:  | Prescription Management | Transmission status | As a provider, I should be able to see the status and timestamp of each electronic prescription (sent, pending, failed, acknowledged) so that I can confirm delivery to the pharmacy | Yes | Must Have | 4.0 | 4.0
+r56:  | Prescription Management | Resend or cancel prescription | As a provider, I should be able to resend or cancel a prescription when transmission fails so that the patient still receives their medication | Yes | Must Have | 2.0 | 4.0
+r57: Messaging
+r58:  | Messaging | Structured Inbox | As a provider, I should be able to view patient messages in a structured inbox with unread indicators. | Yes | Must Have | 2.0 | 4.0
+r59:  | Messaging | Response Templates | As a provider, I should be able to use, create, edit, and delete response templates. | Yes | Must Have | 2.0 | 4.0
+r60:  | Messaging | Thread Locking | As a provider, I should be able to permanently lock a thread after responding to prevent further replies. | Yes | Must Have | 2.0 | 4.0
+r61:  | Messaging | Clarification & Auto-Response | As a provider, I should be able to send structured clarification requests and configure automated responses for predefined reasons. | Yes | Must Have | 2.0 | 4.0
+r62:  | Messaging | Emergency & Unresolved Handling | As a provider, I should be able to configure emergency 911 bypasses and receive unresolved messages when patients indicate their issue was not resolved. | Yes | Must Have | 2.0 | 4.0
+r63: Settings
+r64:  | Account | Profile | As a provider, I should be able to view and edit profile details | Yes | Must Have | 2.0 | 2.0
+r65:  | Practice | Practice | As a provider Admin, I should be able to view and edit practice profile details | Yes | Must Have | 2.0 | 2.0
+r66: Intake Form / Questionnare Builder
+r67:  | Intake form | Create Customise Intake form | As a Provider, I should be able to drag-and-drop pre-built form sections and questions, allowing me to quickly design forms without needing technical expertise. | Yes | Must Have | 24.0 | 32.0 | Can I create my own questions and add Hard-stops?
+r68:  | Intake form | Preview form | As a Provider, I should be able to see a preview of a form as patients will see it. | Yes | Must Have | 8.0 | 8.0
+r69:  | Intake form | Update and delete intake form | As a Provider, I should be able to update or delete any form created. | Yes | Must Have | 8.0 | 4.0
+r71:  | Condition Catalog | Manage conditions | As a provider, I should be able to add, edit, and deactivate the conditions offered on the website so that I control my service lines | Yes | Must Have | 8.0 | 8.0
+r72:  | Condition Catalog | Set condition pricing | As a provider, I should be able to set and update the price for each condition so that patients see accurate pricing before starting a visit | Yes | Must Have | 8.0 | 8.0
+r73:  | Condition Catalog | Map condition to form | As a provider, I should be able to map each condition to its intake form and eligible medication list so that the correct workflow runs | Yes | Must Have | 8.0 | 8.0
+r74:  | Condition Catalog | Manage patient-facing content | As a provider, I should be able to edit the condition description, included medications, and preview content shown to patients so that expectations are set correctly | Yes | Must Have | 8.0 | 8.0
+r75: Payments
+r76:  | Payments | Visit payment status | As a provider, I should be able to see the payment status of each visit so that I know which encounters have been paid | Yes | Must Have | 4.0 | 4.0
+r77:  | Payments | Refund on decline or referral | As a provider, I should be able to issue a full or partial refund when I decline a visit or issue a referral so that patients are charged fairly | Yes | Must Have | 4.0 | 4.0
+r78:  | Payments | Transaction history | As a provider, I should be able to view a history of all transactions and refunds so that I can reconcile revenue | Yes | Must Have | 4.0 | 4.0
+r79:  | Payments | Price configuration | As a provider, I should be able to configure the flat price per visit type so that acute and refill pricing can be updated without a release | Yes | Must Have | 4.0 | 4.0
+r80: Rules Configurations
+r81:  | Rules Config | Hard stop criteria | As a provider, I should be able to define which responses constitute a hard stop for each condition so that categorical ineligibility ends the encounter immediately | Yes | Should Have | 4.0 | 4.0
+r82:  | Rules Config | Red flag criteria | As a provider, I should be able to define red flag criteria and thresholds per condition without a deployment so that clinical logic evolves with real cases | Yes | Should Have | 4.0 | 4.0
+r83:  | Rules Config | Yellow flag criteria | As a provider, I should be able to define yellow flag criteria per condition so that judgement calls surface without blocking the visit | Yes | Should Have | 4.0 | 4.0
+r84:  | Rules Config | Allergy mapping | As a provider, I should be able to maintain the allergy-to-medication mapping so that contraindicated options gray out for the patient | Yes | Should Have | 4.0 | 4.0
+r85:  | Eligibility Config | Per-condition state blocks | As a provider, I should be able to set additional state restrictions for individual conditions so that condition-specific rules are enforced | Yes | Should Have | 4.0 | 4.0
+r86: Provider Onboarding
+r87:  | Provider Onboarding | Login | - As a Provider, I should be able to login the the Provider portal | Yes | Must Have | 2.0 | 2.0
+r88:  | Provider Onboarding | Forgot Password | - As a Provider, I should be able to set the password if I forgot it | Yes | Must Have | 2.0 | 2.0
+r89:  | Provider Onboarding | Set Password | - As a Provider, I should be able to Set the password  | Yes | Must Have | 2.0 | 2.0
+r91:  |  |  |  | Yes |  | 304 | 330
+r92:  |  |  |  |  | Must Have | 280 | 306
+r93:  |  |  |  |  | Should Have | 20 | 20
+r94:  |  |  |  |  | Nice to Have | 4 | 4
+## SHEET: Patient Portal (dims A1:I59)
+r2: # | Category | Capability | User Story | Required? | Priority | FE | BE | Client comments
+r3: Website Flow
+r4:  | Condition Discovery | Find my condition | As a patient, I should be able to find my condition through a search bar, category tiles, or a browse-all list so that I can reach the right care path quickly | Yes | Must Have | 4.0 | 4.0
+r5:  | Medication Transparency | See medications before committing | As a patient, I should be able to see the specific medications available for my condition without an account, intake, or payment so that I know what Ecura will prescribe | Yes | Must Have | 4.0 | 4.0
+r6:  | Pricing Clarity | Know the cost upfront | As a patient, I should be able to see the flat price and the pay-only-if-approved policy on the first screen so that there are no surprises | Yes | Must Have | 2.0 | 2.0
+r7:  | Eligibility Gating | Be screened before I start | As a patient, I should be able to have my state and age checked before any clinical questions so that I am not led through a visit I cannot complete | Yes | Must Have | 2.0 | 2.0
+r8:  | Visit Initiation | Start my visit | As a patient, I should be able to start a visit from a condition page and create my account so that I move into intake without friction | Yes | Must Have | 2.0 | 2.0
+r9: Account Management
+r10:  | Login/Logout | View upcoming appointments | As a patient, I should be able to securely login using my credentials and logout when finished to protect my health information | Yes | Must Have | 2.0 | 2.0
+r11:  | Password Reset | Via email if forgotten | As a patient, I should be able to reset my password via email if forgotten so that I can regain access to my account | Yes | Must Have | 2.0 | 2.0
+r12:  | Profile Management | (Address, phone, email) | As a patient, I should be able to update my personal information (address, phone, email) to keep my records current | Yes | Must Have | 2.0 | 2.0
+r13: Identity Verification
+r14:  | ID Upload | Upload a photo of my government-issued ID | As a patient, I should be able to upload a photo of my government-issued ID to verify my identity for prescription services | Yes | Must Have | 2.0 | 4.0
+r15: Location & Pharmacy Management
+r16:  | Location Selection | select my current state | As a patient, I should be able to select my current state to ensure I receive care compliant with local regulations | Yes | Must Have | 4.0 | 4.0
+r17:  | Pharmacy Search | Search | As a patient, I should be able to search for pharmacies by name or zip code to find my preferred pharmacy | Yes | Must Have | 2.0 | 2.0
+r18:  | Nearby Pharmacy Suggestions | List of nearby pharmacies | As a patient, I should see a list of nearby pharmacies based on my location to easily select a convenient option | Yes | Must Have | 4.0 | 4.0
+r19:  | Preferred Pharmacy Save | Save  | As a patient, I should be able to save my preferred pharmacy for future visits to streamline the process | Yes | Should Have | 2.0 | 2.0
+r20:  | Pharmacy Change | Change my selected pharmacy | As a patient, I should be able to change my selected pharmacy before provider approval to ensure prescriptions go to the right location | Yes | Must Have | 2.0 | 2.0
+r21: Condition Selection & Assessment
+r22:  | Condition Browse | View all available conditions | As a patient, I should be able to view all available conditions with descriptions to select the appropriate care | Yes | Must Have | 8.0 | 8.0
+r23:  | Condition Information | Details | As a patient, I should be able to read about each condition's symptoms and available treatments before proceeding | Yes | Must Have | 8.0 | 8.0
+r24:  | Dynamic Questionnaire | Condition-specific questionnaire | As a patient, I should complete a condition-specific questionnaire that adapts based on my responses to gather relevant information | Yes | Must Have | 8.0 | 8.0
+r25:  | Symptom Checklist | Select symptoms | As a patient, I should be able to select symptoms from checkboxes to quickly indicate what I'm experiencing | Yes | Must Have | 8.0 | 8.0
+r26:  | Red Flag Detection | Indicate emergency care | As a patient, I should receive immediate alerts if my symptoms indicate emergency care is needed to ensure my safety | Yes | Must Have | 4.0 | 4.0
+r27:  | Symptom Duration | Symptoms  | As a patient, I should be able to indicate how long I've had symptoms to help the provider assess urgency | Yes | Must Have | 8.0 | 8.0
+r28:  | Medical History Questions | Medical History | As a patient, I should answer questions about relevant medical history (allergies, pregnancy status, chronic conditions) for safe treatment | Yes | Must Have | 8.0 | 8.0
+r29: Medication Management
+r30:  | Current Medications | Confirm or update my current medications | As a patient, I should be able to confirm or update my current medications to prevent drug interactions | Yes | Must Have | 4.0 | 4.0
+r31:  | Medication Selection | Select from pre-approved medications | As a patient, I should be able to select from pre-approved medications for my condition to expedite treatment | Yes | Must Have | 4.0 | 4.0
+r32:  | Medication Information | View information | As a patient, I should be able to view information about each medication option (dosing, side effects) to make an informed choice | Yes | Must Have | 4.0 | 4.0
+r33:  | Allergy Declaration | Medication allergies  | As a patient, I should be able to declare medication allergies to ensure safe prescribing | Yes | Must Have | 4.0 | 4.0
+r34: Consent & Acknowledgments
+r35:  | Treatment Consent | Review and consent to telemedicine treatment | As a patient, I should review and consent to telemedicine treatment terms before proceeding | Yes | Must Have | 2.0 | 2.0
+r36:  | Information Accuracy Confirmation | Information Accuracy Confirmation | As a patient, I should confirm that all provided information is accurate to ensure safe treatment | Yes | Must Have | 2.0 | 2.0
+r37: Structured Messaging
+r38:  | Scope-Controlled Contact | Raise an issue in a defined way | As a patient, I should be able to raise an issue only by selecting from defined reasons so that routine questions resolve automatically, urgent ones route to emergency care, and only genuine clinical issues reach the physician | Yes | Must Have | 4.0 | 4.0
+r39:  | Message Handling | Manage patient contact efficiently | As a provider, I should be able to work a structured message inbox with templated responses and locked threads so that a solo practice can absorb patient communication | Yes | Must Have | 4.0 | 4.0
+r40: Payment Processing
+r41:  | Payment Methods | Pay via credit/debit card | As a patient, I should be able to pay via credit/debit card to complete my visit | Yes | Must Have | 8.0 | 8.0
+r42:  | Payment Confirmation | Confirmation  | As a patient, I should receive confirmation of successful payment with a receipt | Yes | Must Have | 4.0 | 4.0
+r43: Visit Management
+r44:  | Visit Status Tracking | My visit status  (pending review, approved, declined)  | As a patient, I should be able to see my visit status (pending review, approved, declined) in real-time | Yes | Must Have | 8.0 | 8.0
+r45:  | Wait Time Display | Estimated wait time | As a patient, I should see estimated wait time for provider review to set expectations | Yes | Must Have | 2.0 | 2.0
+r46:  | Visit History | My past visits | As a patient, I should be able to view my past visits and prescriptions for reference | Yes | Must Have | 4.0 | 4.0
+r47:  | Visit Summary | Receive a summary | As a patient, I should receive a summary of my visit including diagnosis and treatment plan | Yes | Must Have | 4.0 | 4.0
+r48:  | After-Visit Instructions | Care instructions | As a patient, I should receive care instructions and warning signs to watch for | Yes | Must Have | 2.0 | 2.0
+r49: Communication & Notifications
+r50:  | SMS Notifications | SMS Notifications | As a patient, I should receive text updates about my visit status to stay informed | Yes | Must Have | 4.0 | 4.0
+r51:  | Email Notifications | Email Notifications | As a patient, I should receive email confirmations of important actions for my records | Yes | Must Have | 4.0 | 4.0
+r52:  | In-App Messages | In-App Messages | As a patient, I should be able to view messages from my provider within the platform | Yes | Must Have | 4.0 | 4.0
+r53:  | Prescription Status | Prescription Status | As a patient, I should be notified when my prescription has been sent to the pharmacy | Yes | Must Have | 4.0 | 4.0 | Also notified if medication was changed
+r55:  |  |  |  | Yes |  | 164 | 166
+r56:  |  |  |  |  | Must Have | 148 | 150
+r57:  |  |  |  |  | Should Have | 2 | 2
+r58:  |  |  |  |  | Nice to Have | 0 | 0
+## SHEET: Third party Integrations (dims A1:I11)
+r2: # | Capability | User story | Preferred Vendors | Required? | Priority | BE | Client comments
+r3:  | Credit card processor | Processes credit card payments  | Stripe / Square/ Authorised.net/card connect | Yes | Must Have | 32.0 | No preference on vendors
+r4:  | E-prescriptions | Medication order managment | Surescript | Yes | Must Have | 40.0 | No preference on vendors
+r5:  | email | Send receive email | sendgrid | Yes | Must Have | 24.0 | No preference on vendors
+r6:  | Messaging | Notification and two way messages | Twilio | Yes | Must Have | 24.0 | No preference on vendors
+r8:  |  |  |  | Yes |  | 120
+r9:  |  |  |  |  | Must Have | 120
+r10:  |  |  |  |  | Should Have | 0
+r11:  |  |  |  |  | Nice to Have | 0
+## SHEET: Discussion Points (dims A1:D54)
+r1: Sr.No | Module | Point to discuss | Client Comments
+r2:  | Conflicts with the 26 Oct call
+r3: 1.0 | Identity Verification | ID and selfie both required (list shows ID only; earlier comment said any method)
+r4: 2.0 | Location & Pharmacy Management | Current state moves to a website hard stop, before the account
+r5: 3.0 | Location & Pharmacy Management | ID, pharmacy and card only after approval: screening pass at submit or final approval?
+r6: 4.0 | Condition Selection & Assessment | Red flags hidden from patient; emergency answers: 911 screen or referral at end?
+r7: 5.0 | Visit Actions: Refer | Earlier comment "stop the visit" replaced by "complete form, referral at end"?
+r8: 6.0 | Referral Workflow | Who releases red-flag referrals: system at submit or provider? Page only, or document by email/SMS?
+r9: 7.0 | Payment Processing / Payments | No charge on decline or referral; refunds only for charged visits; partial refunds?
+r10: 8.0 | Medication Management | Symptom-relief add-ons in Phase 1? (after approval, max one)
+r11: 9.0 | Patient Chart: Facesheet | Rename "Diagnoses" to patient-reported conditions and "Appointments" to open and past visits
+r12: 10.0 | Visit Management: Visit Summary | Avoid "diagnosis" wording in the visit summary
+r13: 11.0 | Patient Chart: Licensure | Current location, not residence; licensure is now a website hard stop
+r14: 12.0 | Settings | Staff at launch? Roles, permissions, add/edit/disable users
+r15:  | To clarify
+r16: 13.0 | Patient Queue | Red-flag cases in the queue, or only in a review log?
+r17: 14.0 | Patient Queue | Disposition tabs, including the rejected queue
+r18: 15.0 | Visit Management | Wait-time estimate logic and display outside working hours
+r19: 16.0 | Visit Management | Patient visit statuses: add clarification requested and referred?
+r20: 17.0 | Clinical Decision Support | Interaction data from the e-prescribing vendor; keep weight-based dosing?
+r21: 18.0 | Prescription Management | Off-list substitutes allowed? Patient consent or notice when medication changes?
+r22: 19.0 | Messaging | Clarification rounds per visit; 72-hour expiry
+r23: 20.0 | Messaging | Auto-reply after the 7-day window; message sets per condition
+r24: 21.0 | Payment Processing | Card scanning out of scope?
+r25: 22.0 | Condition Catalog | Price per condition, or flat price per visit type?
+r26: 23.0 | Form/Questionnaire Builder | Own questions: yes. Hard-stop and flag logic without a deployment?
+r27:  | Missing from the feature list
+r28: 24.0 | Website Flow | Sex-at-birth hard stop (UTI, yeast, BV, ED)
+r29: 25.0 | Website Flow | Licensure hard stop; nothing stored on a hard stop
+r30: 26.0 | Website Flow | Two conditions in one visit at a reduced price
+r31: 27.0 | Eligibility Config | Two state lists: async-restricted vs launch states
+r32: 28.0 | Refill (bridge) visit | Dropdowns, bottle photos, 6-month rule, clonidine/PCSK9 notices, 2 per 12 months, $49.99, new name
+r33: 29.0 | Condition Selection & Assessment | Return-visit questionnaire; recurrence limits per condition
+r34: 30.0 | Referral page | Nearby urgent care on the referral page
+r35: 31.0 | Messaging | 7-day messaging window after approval
+r36: 32.0 | Patient Portal | "Start a new visit" returns to the website
+r37: 33.0 | Data model | Chronic-condition fields captured on every visit (Phase 3)
+r38: 34.0 | Provider Portal | Red-flag submission log (answers, changed answers)
+r39: 35.0 | Payments | Card entry by staff or provider
+r40: 36.0 | Visit Actions | After-visit summary PDF; template ecura-avs-template-generic.html not received
+r41: 37.0 | Prescription Management | Pharmacy note rules per condition (210 characters, state statute, footer, no prior authorization)
+r42: 38.0 | Admin | Reporting (visit volume, revenue) and QA case review
+r43: 39.0 | Compliance | Audit log
+r44: 40.0 | Provider Portal | Backup physician routing at launch?
+r45:  | Integrations
+r46: 41.0 | E-prescriptions | Vendor: DrFirst Rcopia (Requirements Summary) or DoseSpot (Dev Spec); who holds the contract
+r47: 42.0 | Location service | Maps/location service for urgent care, pharmacies and location checks
+r48: 43.0 | PDF generation | PDF generation for the after-visit summary
+r49: 44.0 | All vendors | BAAs with each vendor
+r50: 45.0 | Labs | Lab integration in Phase 3 only
+r51:  | Priority and estimate
+r52: 46.0 | Rules Config, Eligibility Config | Should Have to Must Have (configurable without a deployment)
+r53: 47.0 | Estimate | Added scope increases FE/BE hours
+r54: 48.0 | Two-condition visit | January launch or a later release?

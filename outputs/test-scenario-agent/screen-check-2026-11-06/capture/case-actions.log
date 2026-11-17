@@ -1,0 +1,445 @@
+
+## EH-Q-1001 acknowledgment
+BEFORE: Physician Brief | Intake Form
+1 | Visit History | Photos | Chart Note | View in intake | View in intake | View in intake | Compare in Photos | 3 checks passed | Change | Approve & Prescribe(disabled) | Edit Rx(disabled) | Request Clarification(disabled) | Refer — In-Person(disabled) | Escalate / Flag(disabled) | Reject Visit(disabled)
+AFTER: Physician Brief | Intake Form
+1 | Visit History | Photos | Chart Note | View in intake | View in intake | View in intake | Compare in Photos | 3 checks passed | Change | Approve & Prescribe | Edit Rx | Request Clarification | Refer — In-Person | Escalate / Flag | Reject Visit
+
+## EH-Q-1001 Approve & Prescribe /physician/cases/EH-Q-1001
+POPUP: Approve despite the red flag? ¦ The intake flagged “Systemic symptoms — possible kidney infection (pyelonephritis)”. Approving overrides the rule. Your override is recorded in the audit log. ¦ Keep reviewing ¦ Override and continue
+CTL: 
+ADDED: Approve despite the red flag? ¦ The intake flagged “Systemic symptoms — possible kidney infection (pyelonephritis)”. Approving overrides the rule. Your override is recorded in the audit log. ¦ Keep reviewing ¦ Override and continue
+
+## EH-Q-1001 Edit Rx /physician/cases/EH-Q-1001
+POPUP: Select alternative medication ¦ Choose replacement medication ¦ Nitrofurantoin monohydrate/macrocrystals (Macrobid) (Nitrofurantoin monohydrate/macrocrystals) 100 mg ¦ Twice daily × 5 days. · 10 capsules ¦ Good alternative ¦ Sulfamethoxazole / trimethoprim DS (Bactrim DS) (Trimethoprim-sulfamethoxazole) 800 mg / 160 mg ¦ Twice daily × 3 days. · 6 tablets ¦ Cephalexin 500 mg ¦ Alternative ¦ Fosfomycin (Fosfomycin tromethamine) 3 g ¦ 1 packet by mouth once · 1 packet ¦ Single dose ¦ Amoxicillin / clavulanate (Amoxicillin-clavulanate) 500 mg / 125 mg ¦ Twice daily × 7 days. · 14 tablets ¦ Cefdinir 300 mg ¦ Twice daily × 7 days. · 14 capsules ¦ Nitrofurantoin oral suspension 25 mg/5 mL ¦ 10 mL four times daily × 7 days (280 mL). · 2 bottles (230 mL each) ¦ Liquid ¦ Sulfamethoxazole / trimethoprim 200 mg / 40 mg per 5 mL ¦ 20 mL twice daily × 3 days. · 120 mL ¦ Cefdinir (Cefdinir oral suspension) 250 mg/5 mL ¦ 6 mL twice daily × 7 days. · 100 mL (1 bottle) ¦ Cancel ¦ Confirm & send updated prescription ¦ Close
+CTL: radio: | input/radio: | button/button:Cancel | button/button:Confirm & send updated prescription(disabled) | button/button:Close
+ADDED: Select alternative medication ¦ Choose replacement medication ¦ Nitrofurantoin monohydrate/macrocrystals (Macrobid) (Nitrofurantoin monohydrate/macrocrystals) 100 mg ¦ Twice daily × 5 days. · 10 capsules ¦ Good alternative ¦ Sulfamethoxazole / trimethoprim DS (Bactrim DS) (Trimethoprim-sulfamethoxazole) 800 mg / 160 mg ¦ Twice daily × 3 days. · 6 tablets ¦ Cephalexin 500 mg ¦ Alternative ¦ Fosfomycin (Fosfomycin tromethamine) 3 g ¦ 1 packet by mouth once · 1 packet ¦ Single dose ¦ Amoxicillin / clavulanate (Amoxicillin-clavulanate) 500 mg / 125 mg ¦ Twice daily × 7 days. · 14 tablets ¦ Cefdinir 300 mg ¦ Twice daily × 7 days. · 14 capsules ¦ Nitrofurantoin oral suspension 25 mg/5 mL ¦ 10 mL four times daily × 7 days (280 mL). · 2 bottles (230 mL each) ¦ Liquid ¦ Sulfamethoxazole / trimethoprim 200 mg / 40 mg per 5 mL ¦ 20 mL twice daily × 3 days. · 120 mL ¦ Cefdinir (Cefdinir oral suspension) 250 mg/5 mL ¦ 6 mL twice daily × 7 days. · 100 mL (1 bottle) ¦ Cancel ¦ Confirm & send updated prescription ¦ Close
+
+## EH-Q-1001 Edit Rx → Confirm & send updated prescription /physician/cases/EH-Q-1001
+POPUP: Confirm it's you ¦ Password ¦ Authenticator code ¦ 1 ¦ 2 ¦ 3 ¦ 4 ¦ 5 ¦ 6 ¦ Cancel ¦ Confirm ¦ Close
+CTL: input/password: | button/button:Show password | input/text: | button/button:Cancel | button/submit:Confirm | button/button:Close
+ADDED: Confirm it's you ¦ Password ¦ Authenticator code ¦ 2 ¦ 3 ¦ 4 ¦ 5 ¦ 6 ¦ Confirm
+
+## EH-Q-1001 Request Clarification /physician/cases/EH-Q-1001
+POPUP: Request clarification from patient ¦ Templates ¦ Please describe your allergy reaction type — rash, hives, or anaphylaxis ¦ Rash · Hives · Anaphylaxis · I'm not sure ¦ Please confirm the exact name and dosage of the medication you listed ¦ The name and dose are correct · The name or dose is different · I'm not sure ¦ Please upload a clearer photo of the affected area ¦ I've uploaded a new photo · I can't take a clearer photo right now · I'm not sure what's needed ¦ Please confirm your current state of residence ¦ The state on file is correct · I've moved to another state ¦ Please confirm whether you have taken this medication before. ¦ Yes · No · I'm not sure ¦ Your own questions ¦ Question for the patient ¦ Add question ¦ Cancel ¦ Send question to patient ¦ Close
+CTL: checkbox: | input/checkbox: | textarea/textarea:Type a question for the patient… | button/button:Add question(disabled) | button/button:Cancel | button/button:Send question to patient(disabled) | button/button:Close
+ADDED: Request clarification from patient ¦ Templates ¦ Please describe your allergy reaction type — rash, hives, or anaphylaxis ¦ Rash · Hives · Anaphylaxis · I'm not sure ¦ Please confirm the exact name and dosage of the medication you listed ¦ The name and dose are correct · The name or dose is different · I'm not sure ¦ Please upload a clearer photo of the affected area ¦ I've uploaded a new photo · I can't take a clearer photo right now · I'm not sure what's needed ¦ Please confirm your current state of residence ¦ The state on file is correct · I've moved to another state ¦ Please confirm whether you have taken this medication before. ¦ Yes · No · I'm not sure ¦ Your own questions ¦ Question for the patient ¦ Add question ¦ Cancel ¦ Send question to patient ¦ Close
+
+## EH-Q-1001 Request Clarification → Send question to patient /physician/cases/EH-Q-1001
+POPUP: Question sent to the patient.
+CTL: 
+ADDED: Back to queue ¦ Next case ¦ Decision ¦ Clarification requested ¦ Nov 6, 2026 · 2:11 PM ¦ Expires in about 72 hours. No charge if it expires. ¦ Question sent to the patient.
+
+## EH-Q-1001 Refer — In-Person /physician/cases/EH-Q-1001
+POPUP: Refer for in-person care ¦ Recommended level of care ¦ Urgent Care ¦ Emergency ¦ Emergency — call 911 ¦ OB/GYN ¦ Patient charge ¦ $0.00 — no charge ¦ Visit status ¦ Referred — closed ¦ Cancel ¦ Refer — In-Person ¦ Close
+CTL: radio: | input/radio: | button/button:Cancel | button/button:Refer — In-Person | button/button:Close
+ADDED: Refer for in-person care ¦ Recommended level of care ¦ Urgent Care ¦ Emergency ¦ Emergency — call 911 ¦ OB/GYN ¦ Patient charge ¦ $0.00 — no charge ¦ Visit status ¦ Referred — closed ¦ Cancel ¦ Close
+
+## EH-Q-1001 Refer — In-Person → Refer — In-Person /physician/cases/EH-Q-1001
+POPUP: Patient referred for in-person care. ¦ No charge was made.
+CTL: 
+ADDED: Back to queue ¦ Next case ¦ Decision ¦ Referred for in-person care ¦ Nov 6, 2026 · 2:11 PM ¦ Care level ¦ Payment ¦ No charge ¦ Chart ¦ Signed and locked · addenda only ¦ Patient referred for in-person care. ¦ No charge was made.
+
+## EH-Q-1001 Escalate / Flag /physician/cases/EH-Q-1001
+POPUP: Escalate or flag this visit ¦ Reasons ¦ Refer to covering physician ¦ Flag for quality review ¦ Complex clinical picture ¦ Specialist review needed ¦ Flag for follow-up in 7 days ¦ Potential safety concern ¦ Unusual drug interaction ¦ Protocol edge case ¦ Internal notes ¦ Cancel ¦ Confirm escalation ¦ Close
+CTL: checkbox: | input/checkbox: | textarea/textarea:Notes for escalation record… | button/button:Cancel | button/button:Confirm escalation(disabled) | button/button:Close
+ADDED: Escalate or flag this visit ¦ Reasons ¦ Refer to covering physician ¦ Flag for quality review ¦ Complex clinical picture ¦ Specialist review needed ¦ Flag for follow-up in 7 days ¦ Potential safety concern ¦ Unusual drug interaction ¦ Protocol edge case ¦ Internal notes ¦ Cancel ¦ Confirm escalation ¦ Close
+
+## EH-Q-1001 Escalate / Flag → Confirm escalation /physician/cases/EH-Q-1001
+POPUP: Escalated and flagged.
+CTL: 
+ADDED: Escalated and flagged.
+
+## EH-Q-1001 Reject Visit /physician/cases/EH-Q-1001
+POPUP: Select rejection reason(s) ¦ Reasons ¦ Drug interaction identified ¦ Contraindication to requested Rx ¦ Requires in-person evaluation ¦ Poor photo quality ¦ Incomplete or inconsistent intake ¦ Red flag symptoms present ¦ Suspected misuse or diversion ¦ Outside scope of async care ¦ Pregnancy — Rx not safe ¦ State licensing issue ¦ Internal chart note (not visible to patient) ¦ Cancel ¦ Confirm rejection — no charge to patient ¦ Close
+CTL: checkbox: | input/checkbox: | textarea/textarea:Additional clinical notes for the record… | button/button:Cancel | button/button:Confirm rejection — no charge to patient | button/button:Close
+ADDED: Select rejection reason(s) ¦ Reasons ¦ Drug interaction identified ¦ Contraindication to requested Rx ¦ Requires in-person evaluation ¦ Poor photo quality ¦ Incomplete or inconsistent intake ¦ Red flag symptoms present ¦ Suspected misuse or diversion ¦ Outside scope of async care ¦ Pregnancy — Rx not safe ¦ State licensing issue ¦ Internal chart note (not visible to patient) ¦ Cancel ¦ Confirm rejection — no charge to patient ¦ Close
+
+## EH-Q-1001 Reject Visit → Confirm rejection — no charge to patient /physician/cases/EH-Q-1001
+POPUP: Visit rejected. Patient notified without health details. ¦ No charge was made.
+CTL: 
+ADDED: Back to queue ¦ Next case ¦ Decision ¦ Not approved — rejection released ¦ Nov 6, 2026 · 2:12 PM ¦ Care level ¦ Urgent care ¦ Red flag symptoms present, Drug interaction identified ¦ Payment ¦ No charge ¦ Chart ¦ Signed and locked · addenda only ¦ Message released to the patient ¦ Visit rejected. Patient notified without health details. ¦ No charge was made.
+
+## EH-Q-1001 Change /physician/cases/EH-Q-1001
+POPUP: Change pharmacy ¦ Pharmacies near the patient, closest first. ¦ CVS Pharmacy #1042 ¦ 123 Main St, New Haven, CT 06510 ¦ (203) 555-0142 · Open 24 hours ¦ Current ¦ Walgreens #0451 ¦ 456 Elm St, New Haven, CT 06511 ¦ (203) 555-0177 · Open until 10:00 PM ¦ 0.9 mi ¦ CVS Pharmacy #2218 ¦ 789 Chapel St, New Haven, CT 06511 ¦ (203) 555-0118 · Open until 9:00 PM ¦ 1.2 mi ¦ Rite Aid #1120 ¦ 88 Whalley Ave, New Haven, CT 06511 ¦ (203) 555-0133 · Open until 8:00 PM ¦ 1.8 mi ¦ Walmart Pharmacy #3301 ¦ 315 Foxon Blvd, East Haven, CT 06513 ¦ (203) 555-0190 · Open until 9:00 PM ¦ 3.6 mi ¦ Costco Pharmacy #322 ¦ 1718 Boston Post Rd, Milford, CT 06460 ¦ (203) 555-0164 · Open until 7:00 PM ¦ 9.4 mi ¦ Close
+CTL: button/button:CVS Pharmacy #1042 123 Main St, New Haven, CT 06510 (203) 555-0142 · Open 24 hou(disabled) | button/button:Walgreens #0451 456 Elm St, New Haven, CT 06511 (203) 555-0177 · Open until 10:0 | button/button:CVS Pharmacy #2218 789 Chapel St, New Haven, CT 06511 (203) 555-0118 · Open unti | button/button:Rite Aid #1120 88 Whalley Ave, New Haven, CT 06511 (203) 555-0133 · Open until 8 | button/button:Walmart Pharmacy #3301 315 Foxon Blvd, East Haven, CT 06513 (203) 555-0190 · Ope | button/button:Costco Pharmacy #322 1718 Boston Post Rd, Milford, CT 06460 (203) 555-0164 · Ope | button/button:Close
+ADDED: Change pharmacy ¦ Pharmacies near the patient, closest first. ¦ 123 Main St, New Haven, CT 06510 ¦ (203) 555-0142 · Open 24 hours ¦ Current ¦ Walgreens #0451 ¦ 456 Elm St, New Haven, CT 06511 ¦ (203) 555-0177 · Open until 10:00 PM ¦ 0.9 mi ¦ CVS Pharmacy #2218 ¦ 789 Chapel St, New Haven, CT 06511 ¦ (203) 555-0118 · Open until 9:00 PM ¦ 1.2 mi ¦ Rite Aid #1120 ¦ 88 Whalley Ave, New Haven, CT 06511 ¦ (203) 555-0133 · Open until 8:00 PM ¦ 1.8 mi ¦ Walmart Pharmacy #3301 ¦ 315 Foxon Blvd, East Haven, CT 06513 ¦ (203) 555-0190 · Open until 9:00 PM ¦ 3.6 mi ¦ Costco Pharmacy #322 ¦ 1718 Boston Post Rd, Milford, CT 06460 ¦ (203) 555-0164 · Open until 7:00 PM ¦ 9.4 mi ¦ Close
+
+## EH-Q-1001 Verify identity /physician/cases/EH-Q-1001
+POPUP: Identity verified ¦ Saved to the patient record for future visits.
+CTL: 
+ADDED: ID verified ¦ Verified ¦ Matches ¦ Identity verified ¦ Saved to the patient record for future visits.
+
+## EH-Q-1001 Edit note /physician/cases/EH-Q-1001
+POPUP: 
+CTL: 
+ADDED: 
+
+## EH-Q-1001 Save to chart /physician/cases/EH-Q-1001
+POPUP: Chart note saved
+CTL: 
+ADDED: Chart note saved
+
+## EH-Q-1002 acknowledgment
+BEFORE: Physician Brief | Intake Form | Visit History | Photos
+2 | Chart Note | View in intake | View in intake | 3 checks passed | Change | Approve & Prescribe(disabled) | Edit Rx(disabled) | Request Clarification(disabled) | Refer — In-Person(disabled) | Escalate / Flag(disabled) | Reject Visit(disabled)
+AFTER: Physician Brief | Intake Form | Visit History | Photos
+2 | Chart Note | View in intake | View in intake | 3 checks passed | Change | Approve & Prescribe | Edit Rx | Request Clarification | Refer — In-Person | Escalate / Flag | Reject Visit
+
+## EH-Q-1002 Approve & Prescribe /physician/cases/EH-Q-1002
+POPUP: Confirm & approve ¦ Prescription ¦ Valacyclovir 1g ¦ 2 g by mouth twice daily × 1 day ¦ Tablet · 4 tablets · 1 day ¦ Pharmacy ¦ Walgreens #0451 ¦ 456 Elm St, New Haven, CT 06511 · (203) 555-0177 ¦ Pharmacy note ¦ May substitute within class. Call only if no in-class option. CT telehealth law applies. Async telemedicine. No phone clarifications; fax (203) 555-0100 or message via Ecura. No prior authorizations. ¦ 199/210 ¦ Cancel ¦ Approve & transmit prescription ¦ Close
+CTL: button/button:Cancel | button/button:Approve & transmit prescription | button/button:Close
+ADDED: Confirm & approve ¦ Prescription ¦ Valacyclovir 1g ¦ 2 g by mouth twice daily × 1 day ¦ Tablet · 4 tablets · 1 day ¦ Pharmacy note ¦ May substitute within class. Call only if no in-class option. CT telehealth law applies. Async telemedicine. No phone clarifications; fax (203) 555-0100 or message via Ecura. No prior authorizations. ¦ 199/210 ¦ Cancel ¦ Approve & transmit prescription ¦ Close
+
+## EH-Q-1002 Approve & Prescribe → Approve & transmit prescription /physician/cases/EH-Q-1002
+POPUP: Confirm it's you ¦ Password ¦ Authenticator code ¦ 1 ¦ 2 ¦ 3 ¦ 4 ¦ 5 ¦ 6 ¦ Cancel ¦ Confirm ¦ Close
+CTL: input/password: | button/button:Show password | input/text: | button/button:Cancel | button/submit:Confirm | button/button:Close
+ADDED: Confirm it's you ¦ Password ¦ Authenticator code ¦ 1 ¦ 3 ¦ 4 ¦ 5 ¦ 6 ¦ Confirm
+
+## EH-Q-1002 Edit Rx /physician/cases/EH-Q-1002
+POPUP: Select alternative medication ¦ Choose replacement medication ¦ Valacyclovir 1 g ¦ 2 tablets (2 g) twice daily, 12 hours apart, × 1 day. · 28 tablets ¦ Original selection ¦ Strength ¦ Quantity ¦ Directions ¦ Duration ¦ Acyclovir 400 mg ¦ 5 times daily × 5 days (1 outbreak per fill). · 25 tablets ¦ Famciclovir 500 mg ¦ Directions confirmed by your physician · 21 tablets ¦ Acyclovir 5% ¦ Directions confirmed by your physician · 5 g ¦ Cancel ¦ Confirm & send updated prescription ¦ Close
+CTL: radio: | input/radio: | input/text: | textarea/textarea: | button/button:Cancel | button/button:Confirm & send updated prescription(disabled) | button/button:Close
+ADDED: Select alternative medication ¦ Choose replacement medication ¦ Valacyclovir 1 g ¦ 2 tablets (2 g) twice daily, 12 hours apart, × 1 day. · 28 tablets ¦ Original selection ¦ Strength ¦ Quantity ¦ Directions ¦ Duration ¦ Acyclovir 400 mg ¦ 5 times daily × 5 days (1 outbreak per fill). · 25 tablets ¦ Famciclovir 500 mg ¦ Directions confirmed by your physician · 21 tablets ¦ Acyclovir 5% ¦ Directions confirmed by your physician · 5 g ¦ Cancel ¦ Confirm & send updated prescription ¦ Close
+
+## EH-Q-1002 Edit Rx → Confirm & send updated prescription /physician/cases/EH-Q-1002
+POPUP: Confirm it's you ¦ Password ¦ Authenticator code ¦ 1 ¦ 2 ¦ 3 ¦ 4 ¦ 5 ¦ 6 ¦ Cancel ¦ Confirm ¦ Close
+CTL: input/password: | button/button:Show password | input/text: | button/button:Cancel | button/submit:Confirm | button/button:Close
+ADDED: Confirm it's you ¦ Password ¦ Authenticator code ¦ 1 ¦ 3 ¦ 4 ¦ 5 ¦ 6 ¦ Confirm
+
+## EH-Q-1002 Request Clarification /physician/cases/EH-Q-1002
+POPUP: Request clarification from patient ¦ Templates ¦ Please describe your allergy reaction type — rash, hives, or anaphylaxis ¦ Rash · Hives · Anaphylaxis · I'm not sure ¦ Please confirm the exact name and dosage of the medication you listed ¦ The name and dose are correct · The name or dose is different · I'm not sure ¦ Please upload a clearer photo of the affected area ¦ I've uploaded a new photo · I can't take a clearer photo right now · I'm not sure what's needed ¦ Please confirm your current state of residence ¦ The state on file is correct · I've moved to another state ¦ Please confirm whether you have taken this medication before. ¦ Yes · No · I'm not sure ¦ Your own questions ¦ Question for the patient ¦ Add question ¦ Cancel ¦ Send question to patient ¦ Close
+CTL: checkbox: | input/checkbox: | textarea/textarea:Type a question for the patient… | button/button:Add question(disabled) | button/button:Cancel | button/button:Send question to patient(disabled) | button/button:Close
+ADDED: Request clarification from patient ¦ Templates ¦ Please describe your allergy reaction type — rash, hives, or anaphylaxis ¦ Rash · Hives · Anaphylaxis · I'm not sure ¦ Please confirm the exact name and dosage of the medication you listed ¦ The name and dose are correct · The name or dose is different · I'm not sure ¦ Please upload a clearer photo of the affected area ¦ I've uploaded a new photo · I can't take a clearer photo right now · I'm not sure what's needed ¦ Please confirm your current state of residence ¦ The state on file is correct · I've moved to another state ¦ Please confirm whether you have taken this medication before. ¦ Yes · No · I'm not sure ¦ Your own questions ¦ Question for the patient ¦ Add question ¦ Cancel ¦ Send question to patient ¦ Close
+
+## EH-Q-1002 Request Clarification → Send question to patient /physician/cases/EH-Q-1002
+POPUP: Question sent to the patient.
+CTL: 
+ADDED: Back to queue ¦ Next case ¦ Decision ¦ Clarification requested ¦ Nov 6, 2026 · 2:12 PM ¦ Expires in about 72 hours. No charge if it expires. ¦ Question sent to the patient.
+
+## EH-Q-1002 Refer — In-Person /physician/cases/EH-Q-1002
+POPUP: Refer for in-person care ¦ Recommended level of care ¦ Urgent Care ¦ Emergency ¦ Emergency — call 911 ¦ OB/GYN ¦ Patient charge ¦ $0.00 — no charge ¦ Visit status ¦ Referred — closed ¦ Cancel ¦ Refer — In-Person ¦ Close
+CTL: radio: | input/radio: | button/button:Cancel | button/button:Refer — In-Person | button/button:Close
+ADDED: Refer for in-person care ¦ Recommended level of care ¦ Urgent Care ¦ Emergency ¦ Emergency — call 911 ¦ OB/GYN ¦ Patient charge ¦ $0.00 — no charge ¦ Visit status ¦ Referred — closed ¦ Cancel ¦ Close
+
+## EH-Q-1002 Refer — In-Person → Refer — In-Person /physician/cases/EH-Q-1002
+POPUP: Patient referred for in-person care. ¦ No charge was made.
+CTL: 
+ADDED: Back to queue ¦ Next case ¦ Decision ¦ Referred for in-person care ¦ Nov 6, 2026 · 2:12 PM ¦ Care level ¦ Payment ¦ No charge ¦ Chart ¦ Signed and locked · addenda only ¦ Patient referred for in-person care. ¦ No charge was made.
+
+## EH-Q-1002 Escalate / Flag /physician/cases/EH-Q-1002
+POPUP: Escalate or flag this visit ¦ Reasons ¦ Refer to covering physician ¦ Flag for quality review ¦ Complex clinical picture ¦ Specialist review needed ¦ Flag for follow-up in 7 days ¦ Potential safety concern ¦ Unusual drug interaction ¦ Protocol edge case ¦ Internal notes ¦ Cancel ¦ Confirm escalation ¦ Close
+CTL: checkbox: | input/checkbox: | textarea/textarea:Notes for escalation record… | button/button:Cancel | button/button:Confirm escalation(disabled) | button/button:Close
+ADDED: Escalate or flag this visit ¦ Reasons ¦ Refer to covering physician ¦ Flag for quality review ¦ Complex clinical picture ¦ Specialist review needed ¦ Flag for follow-up in 7 days ¦ Potential safety concern ¦ Unusual drug interaction ¦ Protocol edge case ¦ Internal notes ¦ Cancel ¦ Confirm escalation ¦ Close
+
+## EH-Q-1002 Escalate / Flag → Confirm escalation /physician/cases/EH-Q-1002
+POPUP: Escalated and flagged.
+CTL: 
+ADDED: Escalated and flagged.
+
+## EH-Q-1002 Reject Visit /physician/cases/EH-Q-1002
+POPUP: Select rejection reason(s) ¦ Reasons ¦ Drug interaction identified ¦ Contraindication to requested Rx ¦ Requires in-person evaluation ¦ Poor photo quality ¦ Incomplete or inconsistent intake ¦ Red flag symptoms present ¦ Suspected misuse or diversion ¦ Outside scope of async care ¦ Pregnancy — Rx not safe ¦ State licensing issue ¦ Internal chart note (not visible to patient) ¦ Cancel ¦ Confirm rejection — no charge to patient ¦ Close
+CTL: checkbox: | input/checkbox: | textarea/textarea:Additional clinical notes for the record… | button/button:Cancel | button/button:Confirm rejection — no charge to patient(disabled) | button/button:Close
+ADDED: Select rejection reason(s) ¦ Reasons ¦ Drug interaction identified ¦ Contraindication to requested Rx ¦ Requires in-person evaluation ¦ Poor photo quality ¦ Incomplete or inconsistent intake ¦ Red flag symptoms present ¦ Suspected misuse or diversion ¦ Outside scope of async care ¦ Pregnancy — Rx not safe ¦ State licensing issue ¦ Internal chart note (not visible to patient) ¦ Cancel ¦ Confirm rejection — no charge to patient ¦ Close
+
+## EH-Q-1002 Reject Visit → Confirm rejection — no charge to patient /physician/cases/EH-Q-1002
+POPUP: Visit rejected. Patient notified without health details. ¦ No charge was made.
+CTL: 
+ADDED: Back to queue ¦ Next case ¦ Decision ¦ Not approved — rejection released ¦ Nov 6, 2026 · 2:12 PM ¦ Care level ¦ Primary care ¦ Payment ¦ No charge ¦ Chart ¦ Signed and locked · addenda only ¦ Message released to the patient ¦ Visit rejected. Patient notified without health details. ¦ No charge was made.
+
+## EH-Q-1002 Change /physician/cases/EH-Q-1002
+POPUP: Change pharmacy ¦ Pharmacies near the patient, closest first. ¦ CVS Pharmacy #1042 ¦ 123 Main St, New Haven, CT 06510 ¦ (203) 555-0142 · Open 24 hours ¦ 0.4 mi ¦ Walgreens #0451 ¦ 456 Elm St, New Haven, CT 06511 ¦ (203) 555-0177 · Open until 10:00 PM ¦ Current ¦ CVS Pharmacy #2218 ¦ 789 Chapel St, New Haven, CT 06511 ¦ (203) 555-0118 · Open until 9:00 PM ¦ 1.2 mi ¦ Rite Aid #1120 ¦ 88 Whalley Ave, New Haven, CT 06511 ¦ (203) 555-0133 · Open until 8:00 PM ¦ 1.8 mi ¦ Walmart Pharmacy #3301 ¦ 315 Foxon Blvd, East Haven, CT 06513 ¦ (203) 555-0190 · Open until 9:00 PM ¦ 3.6 mi ¦ Costco Pharmacy #322 ¦ 1718 Boston Post Rd, Milford, CT 06460 ¦ (203) 555-0164 · Open until 7:00 PM ¦ 9.4 mi ¦ Close
+CTL: button/button:CVS Pharmacy #1042 123 Main St, New Haven, CT 06510 (203) 555-0142 · Open 24 hou | button/button:Walgreens #0451 456 Elm St, New Haven, CT 06511 (203) 555-0177 · Open until 10:0(disabled) | button/button:CVS Pharmacy #2218 789 Chapel St, New Haven, CT 06511 (203) 555-0118 · Open unti | button/button:Rite Aid #1120 88 Whalley Ave, New Haven, CT 06511 (203) 555-0133 · Open until 8 | button/button:Walmart Pharmacy #3301 315 Foxon Blvd, East Haven, CT 06513 (203) 555-0190 · Ope | button/button:Costco Pharmacy #322 1718 Boston Post Rd, Milford, CT 06460 (203) 555-0164 · Ope | button/button:Close
+ADDED: Change pharmacy ¦ Pharmacies near the patient, closest first. ¦ CVS Pharmacy #1042 ¦ 123 Main St, New Haven, CT 06510 ¦ (203) 555-0142 · Open 24 hours ¦ 0.4 mi ¦ 456 Elm St, New Haven, CT 06511 ¦ (203) 555-0177 · Open until 10:00 PM ¦ Current ¦ CVS Pharmacy #2218 ¦ 789 Chapel St, New Haven, CT 06511 ¦ (203) 555-0118 · Open until 9:00 PM ¦ 1.2 mi ¦ Rite Aid #1120 ¦ 88 Whalley Ave, New Haven, CT 06511 ¦ (203) 555-0133 · Open until 8:00 PM ¦ 1.8 mi ¦ Walmart Pharmacy #3301 ¦ 315 Foxon Blvd, East Haven, CT 06513 ¦ (203) 555-0190 · Open until 9:00 PM ¦ 3.6 mi ¦ Costco Pharmacy #322 ¦ 1718 Boston Post Rd, Milford, CT 06460 ¦ (203) 555-0164 · Open until 7:00 PM ¦ 9.4 mi ¦ Close
+
+## EH-Q-1002 Edit note /physician/cases/EH-Q-1002
+POPUP: 
+CTL: 
+ADDED: 
+
+## EH-Q-1002 Save to chart /physician/cases/EH-Q-1002
+POPUP: Chart note saved
+CTL: 
+ADDED: Chart note saved
+
+## EH-Q-1038 acknowledgment
+BEFORE: Physician Brief | Intake Form | Visit History | Photos | Chart Note | View in intake | View in intake | 1 check passed | Change | Approve & Prescribe(disabled) | Edit Rx(disabled) | Request Clarification(disabled) | Refer — In-Person(disabled) | Escalate / Flag(disabled) | Reject Visit(disabled)
+AFTER: Physician Brief | Intake Form | Visit History | Photos | Chart Note | View in intake | View in intake | 1 check passed | Change | Approve & Prescribe | Edit Rx | Request Clarification | Refer — In-Person | Escalate / Flag | Reject Visit
+
+## EH-Q-1038 Approve & Prescribe /physician/cases/EH-Q-1038
+POPUP: Confirm & approve ¦ Prescription ¦ Oseltamivir 75mg ¦ 1 capsule by mouth twice daily × 5 days ¦ Capsule · 10 capsules · 5 days ¦ Pharmacy ¦ CVS Pharmacy #2218 ¦ 789 Chapel St, New Haven, CT 06511 · (203) 555-0118 ¦ Pharmacy note ¦ May substitute within class. Call only if no in-class option. IL telehealth law applies. Async telemedicine. No phone clarifications; fax (203) 555-0100 or message via Ecura. No prior authorizations. ¦ 199/210 ¦ Asynchronous Telemedicine Platform ¦ MEDICAL EXCUSE NOTE — WORK ABSENCE ¦ PATIENT NAME ¦ Henry Adams ¦ DATE OF BIRTH ¦ January 5, 1976 ¦ This is to certify that Henry Adams contacted Ecura Health on November 6, 2026 and reported a medical illness. A licensed physician reviewed the reported symptoms and determined that a medical excuse is appropriate. Henry Adams is excused from work from November 5, 2026 through November 7, 2026, and may return to work on November 8, 2026. No physical examination was performed. ¦ Telehealth Disclosure: This note was issued following a review of a structured symptom report submitted by the patient through Ecura Health, an asynchronous telemedicine platform. No physical examination was performed. The physician reviewed the patient's self-reported symptom history and issued this documentation based solely on that information. ¦ Scope Limitation: This note is issued for standard employer or school absence documentation only. It is not appropriate for FMLA leave, workers' compensation, short or long-term disability, insurance documentation, or legal proceedings. ¦ Erica Perez ¦ Erica Perez, DO ¦ NPI: 1043297861 · License: IL ¦ Ecura Health · ecurahealth.com ¦ NOT FOR USE WITH: FMLA · Workers' Compensation · Disability Insurance · Legal Proceedings ¦ Cancel ¦ Approve & transmit prescription ¦ Close
+CTL: button/button:Cancel | button/button:Approve & transmit prescription | button/button:Close
+ADDED: Confirm & approve ¦ Prescription ¦ Oseltamivir 75mg ¦ 1 capsule by mouth twice daily × 5 days ¦ Capsule · 10 capsules · 5 days ¦ Pharmacy note ¦ May substitute within class. Call only if no in-class option. IL telehealth law applies. Async telemedicine. No phone clarifications; fax (203) 555-0100 or message via Ecura. No prior authorizations. ¦ 199/210 ¦ Asynchronous Telemedicine Platform ¦ MEDICAL EXCUSE NOTE — WORK ABSENCE ¦ PATIENT NAME ¦ DATE OF BIRTH ¦ January 5, 1976 ¦ This is to certify that Henry Adams contacted Ecura Health on November 6, 2026 and reported a medical illness. A licensed physician reviewed the reported symptoms and determined that a medical excuse is appropriate. Henry Adams is excused from work from November 5, 2026 through November 7, 2026, and may return to work on November 8, 2026. No physical examination was performed. ¦ Telehealth Disclosure: This note was issued following a review of a structured symptom report submitted by the patient through Ecura Health, an asynchronous telemedicine platform. No physical examination was performed. The physician reviewed the patient's self-reported symptom history and issued this documentation based solely on that information. ¦ Scope Limitation: This note is issued for standard employer or school absence documentation only. It is not appropriate for FMLA leave, workers' compensation, short or long-term disability, insurance documentation, or legal proceedings. ¦ Erica Perez ¦ Erica Perez, DO ¦ NPI: 1043297861
+
+## EH-Q-1038 Approve & Prescribe → Approve & transmit prescription /physician/cases/EH-Q-1038
+POPUP: Confirm it's you ¦ Password ¦ Authenticator code ¦ 1 ¦ 2 ¦ 3 ¦ 4 ¦ 5 ¦ 6 ¦ Cancel ¦ Confirm ¦ Close
+CTL: input/password: | button/button:Show password | input/text: | button/button:Cancel | button/submit:Confirm | button/button:Close
+ADDED: Confirm it's you ¦ Password ¦ Authenticator code ¦ 1 ¦ 2 ¦ 3 ¦ 4 ¦ 5 ¦ 6 ¦ Confirm
+
+## EH-Q-1038 Edit Rx /physician/cases/EH-Q-1038
+POPUP: Select alternative medication ¦ Choose replacement medication ¦ Oseltamivir (Tamiflu) 75 mg ¦ Once daily × 7 days. · 7 capsules ¦ Baloxavir marboxil (Xofluza) 40 mg ¦ Directions confirmed by your physician · 1 tablet ¦ Baloxavir marboxil (Xofluza) 80 mg ¦ Cancel ¦ Confirm & send updated prescription ¦ Close
+CTL: radio: | input/radio: | button/button:Cancel | button/button:Confirm & send updated prescription(disabled) | button/button:Close
+ADDED: Select alternative medication ¦ Choose replacement medication ¦ Oseltamivir (Tamiflu) 75 mg ¦ Once daily × 7 days. · 7 capsules ¦ Baloxavir marboxil (Xofluza) 40 mg ¦ Directions confirmed by your physician · 1 tablet ¦ Baloxavir marboxil (Xofluza) 80 mg ¦ Cancel ¦ Confirm & send updated prescription ¦ Close
+
+## EH-Q-1038 Edit Rx → Confirm & send updated prescription /physician/cases/EH-Q-1038
+POPUP: Confirm it's you ¦ Password ¦ Authenticator code ¦ 1 ¦ 2 ¦ 3 ¦ 4 ¦ 5 ¦ 6 ¦ Cancel ¦ Confirm ¦ Close
+CTL: input/password: | button/button:Show password | input/text: | button/button:Cancel | button/submit:Confirm | button/button:Close
+ADDED: Confirm it's you ¦ Password ¦ Authenticator code ¦ 1 ¦ 2 ¦ 3 ¦ 4 ¦ 5 ¦ 6 ¦ Confirm
+
+## EH-Q-1038 Request Clarification /physician/cases/EH-Q-1038
+POPUP: Request clarification from patient ¦ Templates ¦ Please describe your allergy reaction type — rash, hives, or anaphylaxis ¦ Rash · Hives · Anaphylaxis · I'm not sure ¦ Please confirm the exact name and dosage of the medication you listed ¦ The name and dose are correct · The name or dose is different · I'm not sure ¦ Please upload a clearer photo of the affected area ¦ I've uploaded a new photo · I can't take a clearer photo right now · I'm not sure what's needed ¦ Please confirm your current state of residence ¦ The state on file is correct · I've moved to another state ¦ Please confirm whether you have taken this medication before. ¦ Yes · No · I'm not sure ¦ Your own questions ¦ Question for the patient ¦ Add question ¦ Cancel ¦ Send question to patient ¦ Close
+CTL: checkbox: | input/checkbox: | textarea/textarea:Type a question for the patient… | button/button:Add question(disabled) | button/button:Cancel | button/button:Send question to patient(disabled) | button/button:Close
+ADDED: Request clarification from patient ¦ Templates ¦ Please describe your allergy reaction type — rash, hives, or anaphylaxis ¦ Rash · Hives · Anaphylaxis · I'm not sure ¦ Please confirm the exact name and dosage of the medication you listed ¦ The name and dose are correct · The name or dose is different · I'm not sure ¦ Please upload a clearer photo of the affected area ¦ I've uploaded a new photo · I can't take a clearer photo right now · I'm not sure what's needed ¦ Please confirm your current state of residence ¦ The state on file is correct · I've moved to another state ¦ Please confirm whether you have taken this medication before. ¦ Yes · No · I'm not sure ¦ Your own questions ¦ Question for the patient ¦ Add question ¦ Cancel ¦ Send question to patient ¦ Close
+
+## EH-Q-1038 Request Clarification → Send question to patient /physician/cases/EH-Q-1038
+POPUP: Question sent to the patient.
+CTL: 
+ADDED: Back to queue ¦ Next case ¦ Decision ¦ Clarification requested ¦ Nov 6, 2026 · 2:13 PM ¦ Expires in about 72 hours. No charge if it expires. ¦ Question sent to the patient.
+
+## EH-Q-1038 Refer — In-Person /physician/cases/EH-Q-1038
+POPUP: Refer for in-person care ¦ Recommended level of care ¦ Urgent Care ¦ Emergency ¦ Emergency — call 911 ¦ OB/GYN ¦ Patient charge ¦ $0.00 — no charge ¦ Visit status ¦ Referred — closed ¦ Cancel ¦ Refer — In-Person ¦ Close
+CTL: radio: | input/radio: | button/button:Cancel | button/button:Refer — In-Person | button/button:Close
+ADDED: Refer for in-person care ¦ Recommended level of care ¦ Urgent Care ¦ Emergency ¦ Emergency — call 911 ¦ OB/GYN ¦ Patient charge ¦ $0.00 — no charge ¦ Visit status ¦ Referred — closed ¦ Cancel ¦ Close
+
+## EH-Q-1038 Refer — In-Person → Refer — In-Person /physician/cases/EH-Q-1038
+POPUP: Patient referred for in-person care. ¦ No charge was made.
+CTL: 
+ADDED: Back to queue ¦ Next case ¦ Decision ¦ Referred for in-person care ¦ Nov 6, 2026 · 2:13 PM ¦ Care level ¦ Payment ¦ No charge ¦ Chart ¦ Signed and locked · addenda only ¦ Patient referred for in-person care. ¦ No charge was made.
+
+## EH-Q-1038 Escalate / Flag /physician/cases/EH-Q-1038
+POPUP: Escalate or flag this visit ¦ Reasons ¦ Refer to covering physician ¦ Flag for quality review ¦ Complex clinical picture ¦ Specialist review needed ¦ Flag for follow-up in 7 days ¦ Potential safety concern ¦ Unusual drug interaction ¦ Protocol edge case ¦ Internal notes ¦ Cancel ¦ Confirm escalation ¦ Close
+CTL: checkbox: | input/checkbox: | textarea/textarea:Notes for escalation record… | button/button:Cancel | button/button:Confirm escalation(disabled) | button/button:Close
+ADDED: Escalate or flag this visit ¦ Reasons ¦ Refer to covering physician ¦ Flag for quality review ¦ Complex clinical picture ¦ Specialist review needed ¦ Flag for follow-up in 7 days ¦ Potential safety concern ¦ Unusual drug interaction ¦ Protocol edge case ¦ Internal notes ¦ Cancel ¦ Confirm escalation ¦ Close
+
+## EH-Q-1038 Escalate / Flag → Confirm escalation /physician/cases/EH-Q-1038
+POPUP: Escalated and flagged.
+CTL: 
+ADDED: Escalated and flagged.
+
+## EH-Q-1038 Reject Visit /physician/cases/EH-Q-1038
+POPUP: Select rejection reason(s) ¦ Reasons ¦ Drug interaction identified ¦ Contraindication to requested Rx ¦ Requires in-person evaluation ¦ Poor photo quality ¦ Incomplete or inconsistent intake ¦ Red flag symptoms present ¦ Suspected misuse or diversion ¦ Outside scope of async care ¦ Pregnancy — Rx not safe ¦ State licensing issue ¦ Internal chart note (not visible to patient) ¦ Cancel ¦ Confirm rejection — no charge to patient ¦ Close
+CTL: checkbox: | input/checkbox: | textarea/textarea:Additional clinical notes for the record… | button/button:Cancel | button/button:Confirm rejection — no charge to patient(disabled) | button/button:Close
+ADDED: Select rejection reason(s) ¦ Reasons ¦ Drug interaction identified ¦ Contraindication to requested Rx ¦ Requires in-person evaluation ¦ Poor photo quality ¦ Incomplete or inconsistent intake ¦ Red flag symptoms present ¦ Suspected misuse or diversion ¦ Outside scope of async care ¦ Pregnancy — Rx not safe ¦ State licensing issue ¦ Internal chart note (not visible to patient) ¦ Cancel ¦ Confirm rejection — no charge to patient ¦ Close
+
+## EH-Q-1038 Reject Visit → Confirm rejection — no charge to patient /physician/cases/EH-Q-1038
+POPUP: Visit rejected. Patient notified without health details. ¦ No charge was made.
+CTL: 
+ADDED: Back to queue ¦ Next case ¦ Decision ¦ Not approved — rejection released ¦ Nov 6, 2026 · 2:13 PM ¦ Care level ¦ Primary care ¦ Payment ¦ No charge ¦ Chart ¦ Signed and locked · addenda only ¦ Message released to the patient ¦ Visit rejected. Patient notified without health details. ¦ No charge was made.
+
+## EH-Q-1038 Change /physician/cases/EH-Q-1038
+POPUP: Change pharmacy ¦ Pharmacies near the patient, closest first. ¦ CVS Pharmacy #1715 ¦ 805 Main St, Chicago, IL 60601 ¦ (555) 555-0185 · Open 24 hours ¦ 0.5 mi ¦ Walgreens #3495 ¦ 961 Market St, Chicago, IL 60601 ¦ (555) 555-0193 · Open until 10:00 PM ¦ 1.6 mi ¦ Walmart Pharmacy #5519 ¦ 335 Broadway, Chicago, IL 60601 ¦ (555) 555-0113 · Open until 9:00 PM ¦ 3.3 mi ¦ Rite Aid #1861 ¦ 860 Oak Ave, Chicago, IL 60601 ¦ (555) 555-0180 · Open until 8:00 PM ¦ 6.3 mi ¦ Costco Pharmacy #1452 ¦ 185 Washington St, Chicago, IL 60601 ¦ (555) 555-0146 · Open until 7:00 PM ¦ 10.5 mi ¦ Close
+CTL: button/button:CVS Pharmacy #1715 805 Main St, Chicago, IL 60601 (555) 555-0185 · Open 24 hours | button/button:Walgreens #3495 961 Market St, Chicago, IL 60601 (555) 555-0193 · Open until 10: | button/button:Walmart Pharmacy #5519 335 Broadway, Chicago, IL 60601 (555) 555-0113 · Open unt | button/button:Rite Aid #1861 860 Oak Ave, Chicago, IL 60601 (555) 555-0180 · Open until 8:00 P | button/button:Costco Pharmacy #1452 185 Washington St, Chicago, IL 60601 (555) 555-0146 · Open | button/button:Close
+ADDED: Change pharmacy ¦ Pharmacies near the patient, closest first. ¦ CVS Pharmacy #1715 ¦ 805 Main St, Chicago, IL 60601 ¦ (555) 555-0185 · Open 24 hours ¦ 0.5 mi ¦ Walgreens #3495 ¦ 961 Market St, Chicago, IL 60601 ¦ (555) 555-0193 · Open until 10:00 PM ¦ 1.6 mi ¦ Walmart Pharmacy #5519 ¦ 335 Broadway, Chicago, IL 60601 ¦ (555) 555-0113 · Open until 9:00 PM ¦ 3.3 mi ¦ Rite Aid #1861 ¦ 860 Oak Ave, Chicago, IL 60601 ¦ (555) 555-0180 · Open until 8:00 PM ¦ 6.3 mi ¦ Costco Pharmacy #1452 ¦ 185 Washington St, Chicago, IL 60601 ¦ (555) 555-0146 · Open until 7:00 PM ¦ 10.5 mi ¦ Close
+
+## EH-Q-1038 Edit note /physician/cases/EH-Q-1038
+POPUP: 
+CTL: 
+ADDED: 
+
+## EH-Q-1038 Save to chart /physician/cases/EH-Q-1038
+POPUP: Chart note saved
+CTL: 
+ADDED: Chart note saved
+
+## EH-Q-1032 acknowledgment
+BEFORE: Physician Brief | Intake Form | Visit History | Photos | Chart Note | View in intake | View in intake | 2 checks passed | Change | Approve & Prescribe(disabled) | Edit Rx(disabled) | Request Clarification(disabled) | Refer — In-Person(disabled) | Escalate / Flag(disabled) | Reject Visit(disabled)
+AFTER: Physician Brief | Intake Form | Visit History | Photos | Chart Note | View in intake | View in intake | 2 checks passed | Change | Approve & Prescribe | Edit Rx | Request Clarification | Refer — In-Person | Escalate / Flag | Reject Visit
+
+## EH-Q-1032 Approve & Prescribe /physician/cases/EH-Q-1032
+POPUP: Confirm & approve ¦ Prescription ¦ Lisinopril 10mg ¦ As directed on the label ¦ Tablet · Standard quantity · As directed ¦ Pharmacy ¦ CVS Pharmacy #1042 ¦ 123 Main St, New Haven, CT 06510 · (203) 555-0142 ¦ Pharmacy note ¦ May substitute within class. Call only if no in-class option. OH telehealth law applies. Async telemedicine. No phone clarifications; fax (203) 555-0100 or message via Ecura. No prior authorizations. ¦ 199/210 ¦ Cancel ¦ Approve & transmit prescription ¦ Close
+CTL: button/button:Cancel | button/button:Approve & transmit prescription | button/button:Close
+ADDED: Confirm & approve ¦ Prescription ¦ Lisinopril 10mg ¦ As directed on the label ¦ Tablet · Standard quantity · As directed ¦ Pharmacy note ¦ May substitute within class. Call only if no in-class option. OH telehealth law applies. Async telemedicine. No phone clarifications; fax (203) 555-0100 or message via Ecura. No prior authorizations. ¦ 199/210 ¦ Cancel ¦ Approve & transmit prescription ¦ Close
+
+## EH-Q-1032 Approve & Prescribe → Approve & transmit prescription /physician/cases/EH-Q-1032
+POPUP: Confirm it's you ¦ Password ¦ Authenticator code ¦ 1 ¦ 2 ¦ 3 ¦ 4 ¦ 5 ¦ 6 ¦ Cancel ¦ Confirm ¦ Close
+CTL: input/password: | button/button:Show password | input/text: | button/button:Cancel | button/submit:Confirm | button/button:Close
+ADDED: Confirm it's you ¦ Password ¦ Authenticator code ¦ 1 ¦ 2 ¦ 3 ¦ 4 ¦ 5 ¦ 6 ¦ Confirm
+
+## EH-Q-1032 Edit Rx /physician/cases/EH-Q-1032
+POPUP: Select alternative medication ¦ Choose replacement medication ¦ Lisinopril 2.5mg, 5mg, 10mg, 20mg, 30mg, 40mg ¦ Directions confirmed by your physician · Standard quantity ¦ Original selection ¦ Strength ¦ 10mg ¦ Quantity ¦ Directions ¦ Duration ¦ Amlodipine 2.5mg, 5mg, 10mg ¦ Losartan 25mg, 50mg, 100mg ¦ Metoprolol Standard dose ¦ Hydrochlorothiazide 12.5mg, 25mg, 50mg ¦ Sulfonamides allergy ¦ Atenolol 25mg, 50mg, 100mg ¦ Valsartan 40mg, 80mg, 160mg, 320mg ¦ Cancel ¦ Confirm & send updated prescription ¦ Close
+CTL: radio: | input/radio: | combobox/button:10mg | input/text: | textarea/textarea: | input/radio:(disabled) | button/button:Cancel | button/button:Confirm & send updated prescription(disabled) | button/button:Close
+ADDED: Select alternative medication ¦ Choose replacement medication ¦ Lisinopril 2.5mg, 5mg, 10mg, 20mg, 30mg, 40mg ¦ Directions confirmed by your physician · Standard quantity ¦ Original selection ¦ Strength ¦ 10mg ¦ Quantity ¦ Directions ¦ Duration ¦ Amlodipine 2.5mg, 5mg, 10mg ¦ Losartan 25mg, 50mg, 100mg ¦ Metoprolol Standard dose ¦ Hydrochlorothiazide 12.5mg, 25mg, 50mg ¦ Sulfonamides allergy ¦ Atenolol 25mg, 50mg, 100mg ¦ Valsartan 40mg, 80mg, 160mg, 320mg ¦ Cancel ¦ Confirm & send updated prescription ¦ Close
+
+## EH-Q-1032 Edit Rx → Confirm & send updated prescription /physician/cases/EH-Q-1032
+POPUP: Confirm it's you ¦ Password ¦ Authenticator code ¦ 1 ¦ 2 ¦ 3 ¦ 4 ¦ 5 ¦ 6 ¦ Cancel ¦ Confirm ¦ Close
+CTL: input/password: | button/button:Show password | input/text: | button/button:Cancel | button/submit:Confirm | button/button:Close
+ADDED: Confirm it's you ¦ Password ¦ Authenticator code ¦ 1 ¦ 2 ¦ 3 ¦ 4 ¦ 5 ¦ 6 ¦ Confirm
+
+## EH-Q-1032 Request Clarification /physician/cases/EH-Q-1032
+POPUP: Request clarification from patient ¦ Templates ¦ Please describe your allergy reaction type — rash, hives, or anaphylaxis ¦ Rash · Hives · Anaphylaxis · I'm not sure ¦ Please confirm the exact name and dosage of the medication you listed ¦ The name and dose are correct · The name or dose is different · I'm not sure ¦ Please upload a clearer photo of the affected area ¦ I've uploaded a new photo · I can't take a clearer photo right now · I'm not sure what's needed ¦ Please confirm your current state of residence ¦ The state on file is correct · I've moved to another state ¦ Please confirm whether you have taken this medication before. ¦ Yes · No · I'm not sure ¦ Your own questions ¦ Question for the patient ¦ Add question ¦ Cancel ¦ Send question to patient ¦ Close
+CTL: checkbox: | input/checkbox: | textarea/textarea:Type a question for the patient… | button/button:Add question(disabled) | button/button:Cancel | button/button:Send question to patient(disabled) | button/button:Close
+ADDED: Request clarification from patient ¦ Templates ¦ Please describe your allergy reaction type — rash, hives, or anaphylaxis ¦ Rash · Hives · Anaphylaxis · I'm not sure ¦ Please confirm the exact name and dosage of the medication you listed ¦ The name and dose are correct · The name or dose is different · I'm not sure ¦ Please upload a clearer photo of the affected area ¦ I've uploaded a new photo · I can't take a clearer photo right now · I'm not sure what's needed ¦ Please confirm your current state of residence ¦ The state on file is correct · I've moved to another state ¦ Please confirm whether you have taken this medication before. ¦ Yes · No · I'm not sure ¦ Your own questions ¦ Question for the patient ¦ Add question ¦ Cancel ¦ Send question to patient ¦ Close
+
+## EH-Q-1032 Request Clarification → Send question to patient /physician/cases/EH-Q-1032
+POPUP: Question sent to the patient.
+CTL: 
+ADDED: Back to queue ¦ Next case ¦ Decision ¦ Clarification requested ¦ Nov 6, 2026 · 2:13 PM ¦ Expires in about 72 hours. No charge if it expires. ¦ Question sent to the patient.
+
+## EH-Q-1032 Refer — In-Person /physician/cases/EH-Q-1032
+POPUP: Refer for in-person care ¦ Recommended level of care ¦ Urgent Care ¦ Emergency ¦ Emergency — call 911 ¦ OB/GYN ¦ Patient charge ¦ $0.00 — no charge ¦ Visit status ¦ Referred — closed ¦ Cancel ¦ Refer — In-Person ¦ Close
+CTL: radio: | input/radio: | button/button:Cancel | button/button:Refer — In-Person | button/button:Close
+ADDED: Refer for in-person care ¦ Recommended level of care ¦ Urgent Care ¦ Emergency ¦ Emergency — call 911 ¦ OB/GYN ¦ Patient charge ¦ $0.00 — no charge ¦ Visit status ¦ Referred — closed ¦ Cancel ¦ Close
+
+## EH-Q-1032 Refer — In-Person → Refer — In-Person /physician/cases/EH-Q-1032
+POPUP: Patient referred for in-person care. ¦ No charge was made.
+CTL: 
+ADDED: Back to queue ¦ Next case ¦ Decision ¦ Referred for in-person care ¦ Nov 6, 2026 · 2:13 PM ¦ Care level ¦ Payment ¦ No charge ¦ Chart ¦ Signed and locked · addenda only ¦ Patient referred for in-person care. ¦ No charge was made.
+
+## EH-Q-1032 Escalate / Flag /physician/cases/EH-Q-1032
+POPUP: Escalate or flag this visit ¦ Reasons ¦ Refer to covering physician ¦ Flag for quality review ¦ Complex clinical picture ¦ Specialist review needed ¦ Flag for follow-up in 7 days ¦ Potential safety concern ¦ Unusual drug interaction ¦ Protocol edge case ¦ Internal notes ¦ Cancel ¦ Confirm escalation ¦ Close
+CTL: checkbox: | input/checkbox: | textarea/textarea:Notes for escalation record… | button/button:Cancel | button/button:Confirm escalation(disabled) | button/button:Close
+ADDED: Escalate or flag this visit ¦ Reasons ¦ Refer to covering physician ¦ Flag for quality review ¦ Complex clinical picture ¦ Specialist review needed ¦ Flag for follow-up in 7 days ¦ Potential safety concern ¦ Unusual drug interaction ¦ Protocol edge case ¦ Internal notes ¦ Cancel ¦ Confirm escalation ¦ Close
+
+## EH-Q-1032 Escalate / Flag → Confirm escalation /physician/cases/EH-Q-1032
+POPUP: Escalated and flagged.
+CTL: 
+ADDED: Escalated and flagged.
+
+## EH-Q-1032 Reject Visit /physician/cases/EH-Q-1032
+POPUP: Select rejection reason(s) ¦ Reasons ¦ Drug interaction identified ¦ Contraindication to requested Rx ¦ Requires in-person evaluation ¦ Poor photo quality ¦ Incomplete or inconsistent intake ¦ Red flag symptoms present ¦ Suspected misuse or diversion ¦ Outside scope of async care ¦ Pregnancy — Rx not safe ¦ State licensing issue ¦ Internal chart note (not visible to patient) ¦ Cancel ¦ Confirm rejection — no charge to patient ¦ Close
+CTL: checkbox: | input/checkbox: | textarea/textarea:Additional clinical notes for the record… | button/button:Cancel | button/button:Confirm rejection — no charge to patient(disabled) | button/button:Close
+ADDED: Select rejection reason(s) ¦ Reasons ¦ Drug interaction identified ¦ Contraindication to requested Rx ¦ Requires in-person evaluation ¦ Poor photo quality ¦ Incomplete or inconsistent intake ¦ Red flag symptoms present ¦ Suspected misuse or diversion ¦ Outside scope of async care ¦ Pregnancy — Rx not safe ¦ State licensing issue ¦ Internal chart note (not visible to patient) ¦ Cancel ¦ Confirm rejection — no charge to patient ¦ Close
+
+## EH-Q-1032 Reject Visit → Confirm rejection — no charge to patient /physician/cases/EH-Q-1032
+POPUP: Visit rejected. Patient notified without health details. ¦ No charge was made.
+CTL: 
+ADDED: Back to queue ¦ Next case ¦ Decision ¦ Not approved — rejection released ¦ Nov 6, 2026 · 2:13 PM ¦ Care level ¦ Primary care ¦ Payment ¦ No charge ¦ Chart ¦ Signed and locked · addenda only ¦ Message released to the patient ¦ Visit rejected. Patient notified without health details. ¦ No charge was made.
+
+## EH-Q-1032 Change /physician/cases/EH-Q-1032
+POPUP: Change pharmacy ¦ Pharmacies near the patient, closest first. ¦ CVS Pharmacy #1416 ¦ 952 Main St, Columbus, OH 43215 ¦ (555) 555-0144 · Open 24 hours ¦ 0.5 mi ¦ Walgreens #3990 ¦ 965 Market St, Columbus, OH 43215 ¦ (555) 555-0117 · Open until 10:00 PM ¦ 1.5 mi ¦ Walmart Pharmacy #4559 ¦ 538 Broadway, Columbus, OH 43215 ¦ (555) 555-0199 · Open until 9:00 PM ¦ 3.2 mi ¦ Rite Aid #2477 ¦ 164 Oak Ave, Columbus, OH 43215 ¦ (555) 555-0191 · Open until 8:00 PM ¦ 6.1 mi ¦ Costco Pharmacy #5357 ¦ 782 Washington St, Columbus, OH 43215 ¦ (555) 555-0133 · Open until 7:00 PM ¦ 10.3 mi ¦ Close
+CTL: button/button:CVS Pharmacy #1416 952 Main St, Columbus, OH 43215 (555) 555-0144 · Open 24 hour | button/button:Walgreens #3990 965 Market St, Columbus, OH 43215 (555) 555-0117 · Open until 10 | button/button:Walmart Pharmacy #4559 538 Broadway, Columbus, OH 43215 (555) 555-0199 · Open un | button/button:Rite Aid #2477 164 Oak Ave, Columbus, OH 43215 (555) 555-0191 · Open until 8:00  | button/button:Costco Pharmacy #5357 782 Washington St, Columbus, OH 43215 (555) 555-0133 · Ope | button/button:Close
+ADDED: Change pharmacy ¦ Pharmacies near the patient, closest first. ¦ CVS Pharmacy #1416 ¦ 952 Main St, Columbus, OH 43215 ¦ (555) 555-0144 · Open 24 hours ¦ 0.5 mi ¦ Walgreens #3990 ¦ 965 Market St, Columbus, OH 43215 ¦ (555) 555-0117 · Open until 10:00 PM ¦ 1.5 mi ¦ Walmart Pharmacy #4559 ¦ 538 Broadway, Columbus, OH 43215 ¦ (555) 555-0199 · Open until 9:00 PM ¦ 3.2 mi ¦ Rite Aid #2477 ¦ 164 Oak Ave, Columbus, OH 43215 ¦ (555) 555-0191 · Open until 8:00 PM ¦ 6.1 mi ¦ Costco Pharmacy #5357 ¦ 782 Washington St, Columbus, OH 43215 ¦ (555) 555-0133 · Open until 7:00 PM ¦ 10.3 mi ¦ Close
+
+## EH-Q-1032 Edit note /physician/cases/EH-Q-1032
+POPUP: 
+CTL: 
+ADDED: 
+
+## EH-Q-1032 Save to chart /physician/cases/EH-Q-1032
+POPUP: Chart note saved
+CTL: 
+ADDED: Chart note saved
+
+## queue Refunds → Issue refund /physician?tab=refunds
+POPUP: Issue refund ¦ Visit ¦ Henry Adams ¦ $39.99 ¦ EH-Q-1014 · Swimmer's Ear · Nov 6, 2026 ¦ Grace Liu ¦ EH-Q-1013 · Motion Sickness · Nov 6, 2026 ¦ Maria Santos ¦ EH-Q-1015 · Yeast Infection · Nov 6, 2026 ¦ EH-Q-1036 · Yeast Infection · Nov 6, 2026 ¦ Sarah Monroe ¦ EH-20260112-0218 · Seasonal Allergies · Nov 5, 2026 ¦ Dana Fields ¦ EH-Q-1037 · Urinary tract infection (UTI) · Nov 5, 2026 ¦ $54.99 ¦ EH-20261020-0388 · Influenza Exposure · Oct 20, 2026 ¦ EH-20250903-0412 · Urinary tract infection (UTI) · Sep 3, 2025 ¦ Amount ¦ Refund reason ¦ Select a reason ¦ Internal note ¦ Cancel ¦ Refund ¦ Close
+CTL: input/text:Search charged visits | radio: | input/radio: | input/text: | combobox/button:Select a reason | textarea/textarea: | button/button:Cancel | button/button:Refund(disabled) | button/button:Close
+ADDED: Henry Adams ¦ EH-Q-1014 · Swimmer's Ear · Nov 6, 2026 ¦ Grace Liu ¦ EH-Q-1013 · Motion Sickness · Nov 6, 2026 ¦ Maria Santos ¦ EH-Q-1015 · Yeast Infection · Nov 6, 2026 ¦ EH-Q-1036 · Yeast Infection · Nov 6, 2026 ¦ Sarah Monroe ¦ EH-20260112-0218 · Seasonal Allergies · Nov 5, 2026 ¦ Dana Fields ¦ EH-Q-1037 · Urinary tract infection (UTI) · Nov 5, 2026 ¦ $54.99 ¦ EH-20261020-0388 · Influenza Exposure · Oct 20, 2026 ¦ EH-20250903-0412 · Urinary tract infection (UTI) · Sep 3, 2025 ¦ Amount ¦ Refund reason ¦ Select a reason ¦ Internal note ¦ Cancel ¦ Refund ¦ Close
+
+## queue Refunds → row click /physician?tab=refunds&id=RF-1001
+POPUP: RF-1001 ¦ Requested ¦ Nov 6, 2026 · 10:14 AM ¦ Source ¦ Patient ¦ Patient & visit ¦ Maria Santos ¦ Date of birth ¦ Sep 12, 1993 ¦ Visit ID ¦ EH-Q-1036 ¦ Condition ¦ Yeast Infection ¦ Visit type ¦ New visit ¦ Decision date ¦ Nov 6, 2026 · 8:50 AM ¦ Charge ¦ Amount ¦ $39.99 ¦ Card ¦ — ¦ Transaction ID ¦ ch_3PqKx3Gp8mVcRb2u6Nf0Ya5L ¦ Charged at ¦ Checks ¦ Prescription ¦ Fluconazole 150mg ¦ CVS Pharmacy #2218 · Nov 6, 2026 · 8:49 AM ¦ Received by pharmacy ¦ Charges for this patient ¦ Nov 6, 2026 ¦ EH-Q-1015 ¦ Same day ¦ Patient's request ¦ I was charged more than once ¦ “I pressed submit twice by mistake and was charged for both visits.” ¦ Timeline ¦ Refund requested by patient ¦ Nov 6, 2026 · 10:14 AM · Maria Santos ¦ Patient notified by text and email ¦ No health details ¦ Nov 6, 2026 · 10:14 AM · System ¦ Decline ¦ Approve refund ¦ Close
+CTL: button/button:Decline | button/button:Approve refund | button/button:Close
+ADDED: RF-1001 ¦ Nov 6, 2026 · 10:14 AM ¦ Source ¦ Patient & visit ¦ Maria Santos ¦ Date of birth ¦ Sep 12, 1993 ¦ Visit ID ¦ Condition ¦ Visit type ¦ New visit ¦ Decision date ¦ Nov 6, 2026 · 8:50 AM ¦ Charge ¦ Amount ¦ Card ¦ — ¦ Transaction ID ¦ ch_3PqKx3Gp8mVcRb2u6Nf0Ya5L ¦ Charged at ¦ Checks ¦ Prescription ¦ Fluconazole 150mg ¦ CVS Pharmacy #2218 · Nov 6, 2026 · 8:49 AM ¦ Received by pharmacy ¦ Charges for this patient ¦ EH-Q-1015 ¦ Same day ¦ Patient's request ¦ I was charged more than once ¦ “I pressed submit twice by mistake and was charged for both visits.” ¦ Timeline ¦ Refund requested by patient ¦ Nov 6, 2026 · 10:14 AM · Maria Santos ¦ Patient notified by text and email ¦ No health details ¦ Nov 6, 2026 · 10:14 AM · System ¦ Decline ¦ Approve refund ¦ Close
+
+## profile menu → Decline card on approval /physician
+POPUP: EP ¦ Dr. Erica Perez, DO ¦ Physician ¦ Decline card on approval ¦ Account ¦ Team & users ¦ Sign out
+CTL: input/checkbox: | button/button:Account | button/button:Team & users | button/button:Sign out
+ADDED: Decline card on approval ¦ Account ¦ Team & users ¦ Sign out
+
+## profile menu → Sign out /physician/sign-in?next=%2Fphysician
+POPUP: Signed out of the physician portal
+CTL: 
+ADDED: Sign in ¦ Email ¦ * ¦ Password ¦ Forgot password? ¦ HIPAA compliant ¦ 256-bit encryption ¦ UTI visit ¦ Question 3 of 6 ¦ In progress ¦ How long have you had symptoms? ¦ Less than 2 days ¦ 2 to 7 days ¦ More than a week ¦ Complete your intake in minutes. ¦ Pick your condition and answer a short questionnaire written by a physician. No appointment, no video call. ¦ Intake ¦ Physician review ¦ Pharmacy ¦ Pricing ¦ Conditions ¦ Signed out of the physician portal
+
+## queue ⌘K search 'Sarah' /physician
+POPUP: 
+CTL: 
+ADDED: This page couldn’t load ¦ Reload to try again, or go back. ¦ Reload ¦ Back
+
+## queue filter 'Nina' /physician
+POPUP: 
+CTL: 
+ADDED: 1–2 of 2
+
+## first-visit outcome Approved
+TEXT: Home ¦ Visits ¦ Messages ¦ Prescriptions ¦ Payments ¦ Account ¦ New visit ¦ Back ¦ Patient portal ¦ PN ¦ Priya Nair ¦ Patient since 2026 ¦ Good afternoon, Priya ¦ Message ¦ Latest visit ¦ Urinary tract infection (UTI) ¦ Treated ¦ x ¦ Submitted ¦ complete ¦ Under review ¦ Decision ¦ Prescription sent ¦ Ready at CVS Pharmacy #1042 ¦ View prescription ¦ Nov 6, 2026, 1:36 PM ¦ Visit type ¦ Outcome ¦ Macrobid 100mg ¦ Charged ¦ $39.99 ¦ 1 ¦ All ¦ Qty 10 capsules · No refills ¦ Received by pharmacy ¦ 0 ¦ No visits ¦ No messages ¦ On file ¦ Edit ¦ Pharmacy ¦ CVS Pharmacy #1042 ¦ 123 Main St, New Haven, CT 06510 ¦ (203) 555-0142 · Open 24 hours ¦ Payment card ¦ Visa •••• 4242 ¦ Expires 08/29
+CTL: Back | Patient portal | PN Priya Nair | Message | View prescription | All | Macrobid 100mg Qty 10 capsules · No refills Received by pharmacy | Edit
+
+## first-visit Approved → Back /portal?demo=first-visit
+POPUP: 
+CTL: 
+ADDED: Preview outcome ¦ Your portal opens once your provider reviews your visit. ¦ Your case is with Dr. Erica Perez ¦ Under review · submitted 38 min ago ¦ Reviewed after we open at 7am ET ¦ What happens next ¦ 1:36 PM ¦ (done) ¦ Dr. Erica Perez has your case ¦ To CVS Pharmacy #1042 ¦ What you submitted ¦ Case ID ¦ EH-Q-1001 ¦ Visit ¦ Requested ¦ Payment ¦ $39.99 on approval · Visa •••• 4242 ¦ Feeling worse? Don't wait for the review. Call 911 or go to the nearest ER.
+
+## first-visit Approved → PN Priya Nair /portal?demo=first-visit
+POPUP: 
+CTL: 
+ADDED: 
+
+## first-visit Approved → Message /portal?new=1
+POPUP: New message ¦ Step 1 of 5 ¦ Close ¦ 1 ¦ Visit ¦ 2 ¦ Topic ¦ 3 ¦ Reason ¦ 4 ¦ Detail ¦ 5 ¦ Review ¦ Which visit is this about? ¦ Your physician already has its full record. ¦ Urinary tract infection (UTI) ¦ Nov 6, 2026 · Macrobid 100mg ¦ Treated ¦ Cancel ¦ Continue
+CTL: button/button:Close | tab/button:1 Visit | tab/button:2 Topic(disabled) | tab/button:3 Reason(disabled) | tab/button:4 Detail(disabled) | tab/button:5 Review(disabled) | radio: | input/radio: | button/button:Cancel | button/button:Continue(disabled)
+ADDED: New message ¦ Step 1 of 5 ¦ Close ¦ Visit ¦ 2 ¦ Topic ¦ 3 ¦ Reason ¦ 4 ¦ Detail ¦ 5 ¦ Review ¦ Which visit is this about? ¦ Your physician already has its full record. ¦ Nov 6, 2026 · Macrobid 100mg ¦ Cancel ¦ Continue
+
+## first-visit Approved → View prescription /portal?demo=first-visit
+POPUP: Urinary tract infection (UTI) ¦ Treated ¦ Type ¦ New visit ¦ ID ¦ EH-Q-1001 ¦ Details ¦ Activity ¦ Submitted ¦ Nov 6, 2026 ¦ 1:36 PM ¦ Physician ¦ Dr. Erica Perez, DO ¦ Reviewed 2:14 PM ¦ Payment ¦ $39.99 ¦ Charged ¦ Visa ·· 4242 · Nov 6, 2026 ¦ Prescriptions ¦ Macrobid 100mg ¦ Nitrofurantoin monohydrate/macrocrystals · Capsule ¦ Received by pharmacy ¦ Directions ¦ 1 capsule twice daily × 5 days ¦ Supply ¦ 10 capsules · 5 days · No refills ¦ Pharmacy ¦ CVS Pharmacy #1042 · Allow 1–2 hours to fill. ¦ 123 Main St, New Haven, CT 06510 · (203) 555-0142 · Open 24 hours ¦ Care instructions ¦ Get care right away if you have ¦ Fever, chills, or back or flank pain — may indicate kidney infection ¦ Symptoms worsening or not improving after 2–3 days of antibiotics ¦ Rash, facial swelling, or difficulty breathing after starting antibiotics — call 911 ¦ UTI prevention tips ¦ Stay well hydrated — drink 6 to 8 glasses of water daily ¦ Always wipe front to back after using the bathroom ¦ Urinate soon after sexual intercourse ¦ Avoid scented feminine products and harsh soaps in the genital area ¦ If you have 3 or more UTIs per year, discuss prophylactic options with your physician ¦ After-visit summary ¦ Message ¦ Close
+CTL: tab/button:Details | tab/button:Activity | button/button:About pharmacy status | button/button:After-visit summary | button/button:Close
+ADDED: Type ¦ ID ¦ EH-Q-1001 ¦ Details ¦ Activity ¦ Nov 6, 2026 ¦ 1:36 PM ¦ Physician ¦ Dr. Erica Perez, DO ¦ Reviewed 2:14 PM ¦ Payment ¦ Visa ·· 4242 · Nov 6, 2026 ¦ Nitrofurantoin monohydrate/macrocrystals · Capsule ¦ Directions ¦ 1 capsule twice daily × 5 days ¦ Supply ¦ 10 capsules · 5 days · No refills ¦ CVS Pharmacy #1042 · Allow 1–2 hours to fill. ¦ 123 Main St, New Haven, CT 06510 · (203) 555-0142 · Open 24 hours ¦ Care instructions ¦ Get care right away if you have ¦ Fever, chills, or back or flank pain — may indicate kidney infection ¦ Symptoms worsening or not improving after 2–3 days of antibiotics ¦ Rash, facial swelling, or difficulty breathing after starting antibiotics — call 911 ¦ UTI prevention tips ¦ Stay well hydrated — drink 6 to 8 glasses of water daily ¦ Always wipe front to back after using the bathroom ¦ Urinate soon after sexual intercourse ¦ Avoid scented feminine products and harsh soaps in the genital area ¦ If you have 3 or more UTIs per year, discuss prophylactic options with your physician ¦ After-visit summary ¦ Close
+
+## first-visit Approved → All /portal/prescriptions
+POPUP: 
+CTL: 
+ADDED: Current ¦ Past ¦ Preferred pharmacy · your prescription was sent here ¦ CVS Pharmacy #1042 · 123 Main St, New Haven, CT 06510 ¦ Open 24 hours ¦ (203) 555-0142 ¦ Change ¦ Rx RX-680383-1 ¦ Nov 6, 2026, 2:14 PM ¦ MACROBID 100MG ¦ Nitrofurantoin monohydrate/macrocrystals · Capsule ¦ 1 capsule twice daily × 5 days ¦ Quantity ¦ 10 capsules ¦ Supply ¦ 5 days ¦ Refills ¦ None ¦ For Urinary tract infection (UTI) · Nov 6, 2026
+
+## first-visit Approved → Macrobid 100mg Qty 10 capsules · No refills Received by pharmacy /portal?demo=first-visit
+POPUP: 
+CTL: 
+ADDED: 
+
+## first-visit Approved → Edit /portal/account
+POPUP: 
+CTL: 
+ADDED: Profile ¦ Cards ¦ Notifications ¦ Sign-in & security ¦ Consents ¦ Account holder ¦ ID submitted · awaiting verification ¦ Patient since ¦ 2026 · 1 visit ¦ Your information is private ¦ Protected under HIPAA · See consents ¦ Personal information ¦ Legal name ¦ Date of birth ¦ Mar 2, 1997 ¦ Sex assigned at birth ¦ Female ¦ Home address ¦ 100 Main St, Hartford, Connecticut 00000 ¦ Mobile phone ¦ (860) 555-0119 ¦ Email address ¦ priya.n@example.com
+
+## first-visit outcome Payment failed
+TEXT: Back ¦ Preview outcome ¦ Patient portal ¦ PN ¦ Approved by Dr. Erica Perez · just now ¦ Your case was approved, but your payment failed ¦ Dr. Erica Perez approved Macrobid 100mg, but your prescription was not sent because your payment failed. ¦ •• 4242 ¦ VISA ¦ Payment failed ¦ Your prescription was not sent. Update your payment method to receive it. ¦ Try again ¦ What happens next ¦ Submitted ¦ 1:36 PM ¦ (done) ¦ Approved ¦ Dr. Erica Perez · 2:14 PM ¦ $39.99 · Visa •••• 4242 ¦ Prescription sent ¦ To CVS Pharmacy #1042 ¦ What you submitted ¦ Case ID ¦ EH-Q-1001 ¦ Visit ¦ Urinary tract infection (UTI) ¦ Macrobid 100mg ¦ Pharmacy ¦ CVS Pharmacy #1042 ¦ Payment ¦ Payment failed · Visa •••• 4242 ¦ Feeling worse? Call 911 or go to the nearest ER.
+CTL: Back | Preview outcome | Patient portal | Try again
+
+## first-visit Payment failed → Back /portal?demo=first-visit
+POPUP: 
+CTL: 
+ADDED: Your portal opens once your provider reviews your visit. ¦ Your case is with Dr. Erica Perez ¦ Under review · submitted 38 min ago ¦ Reviewed after we open at 7am ET ¦ x ¦ Under review ¦ Dr. Erica Perez has your case ¦ Decision ¦ Requested ¦ $39.99 on approval · Visa •••• 4242 ¦ Feeling worse? Don't wait for the review. Call 911 or go to the nearest ER.
+
+## first-visit Payment failed → Try again /portal?demo=first-visit
+POPUP: Pay for your visit ¦ Visa •••• 4242 ¦ Payment failed ¦ Expires 08/29 ¦ Add card ¦ Proceed payment ¦ Close
+CTL: radio: | input/radio: | button/button:Add card | button/button:Proceed payment(disabled) | button/button:Close
+ADDED: Pay for your visit ¦ Visa •••• 4242 ¦ Expires 08/29 ¦ Add card ¦ Proceed payment ¦ Close
+
+## first-visit outcome Rejected
+TEXT: Back ¦ Preview outcome ¦ Patient portal ¦ PN ¦ Your visit wasn't approved ¦ Not approved · no charge ¦ Charged ¦ $0.00 ¦ What happens next ¦ Submitted ¦ 1:36 PM ¦ (done) ¦ Under review ¦ Dr. Erica Perez reviewed your case ¦ Not approved ¦ Dr. Erica Perez · 2:14 PM ¦ Visit closed ¦ No charge ¦ What you submitted ¦ Case ID ¦ EH-Q-1001 ¦ Visit ¦ Urinary tract infection (UTI) ¦ Requested ¦ Macrobid 100mg ¦ Payment ¦ $0.00 · not charged · Visa •••• 4242 ¦ Dr. Erica Perez: Thank you for your visit with Ecura Health. After carefully reviewing your intake form, I am unable to approve your visit request at this time. ¦ Feeling worse? Call 911 or go to the nearest ER.
+CTL: Back | Preview outcome | Patient portal
+
+## first-visit Rejected → Back /portal?demo=first-visit
+POPUP: 
+CTL: 
+ADDED: Your portal opens once your provider reviews your visit. ¦ Your case is with Dr. Erica Perez ¦ Under review · submitted 38 min ago ¦ Reviewed after we open at 7am ET ¦ x ¦ Dr. Erica Perez has your case ¦ Decision ¦ Prescription sent ¦ To CVS Pharmacy #1042 ¦ Pharmacy ¦ CVS Pharmacy #1042 ¦ $39.99 on approval · Visa •••• 4242 ¦ Feeling worse? Don't wait for the review. Call 911 or go to the nearest ER.
+
+## first-visit outcome Refer
+TEXT: Back ¦ Preview outcome ¦ Patient portal ¦ PN ¦ Ecura Health PLLC ¦ In-Person Care Recommendation ¦ Patient ¦ Priya Nair ¦ Date of submission ¦ Nov 6, 2026, 1:37 PM ¦ Condition ¦ Urinary tract infection (UTI) ¦ Based on the information you provided, Ecura Health is unable to treat this concern through our online service. An in-person evaluation is recommended. ¦ Recommended level of care ¦ Urgent Care ¦ Please be evaluated at the nearest urgent care facility today. ¦ No consultation fee was charged for this visit. ¦ Download PDF
+CTL: Back | Preview outcome | Patient portal | Download PDF
+
+## first-visit Refer → Back /portal?demo=first-visit
+POPUP: 
+CTL: 
+ADDED: Your portal opens once your provider reviews your visit. ¦ Your case is with Dr. Erica Perez ¦ Under review · submitted 38 min ago ¦ Reviewed after we open at 7am ET ¦ x ¦ What happens next ¦ Submitted ¦ 1:37 PM ¦ (done) ¦ Under review ¦ Dr. Erica Perez has your case ¦ Decision ¦ Prescription sent ¦ To CVS Pharmacy #1042 ¦ What you submitted ¦ Case ID ¦ EH-Q-1001 ¦ Visit ¦ Requested ¦ Macrobid 100mg ¦ Pharmacy ¦ CVS Pharmacy #1042 ¦ Payment ¦ $39.99 on approval · Visa •••• 4242 ¦ Feeling worse? Don't wait for the review. Call 911 or go to the nearest ER.
+
+## first-visit Refer → Download PDF /portal?demo=first-visit
+POPUP: 
+CTL: 
+ADDED: 
+
+## first-visit outcome Clarification
+TEXT: Back ¦ Preview outcome ¦ Patient portal ¦ PN ¦ Your portal opens once your provider reviews your visit. ¦ Your case is with Dr. Erica Perez ¦ Under review · submitted 38 min ago ¦ 72 h left to reply ¦ x ¦ Reply by Nov 9, 2026 · 2:15 PM ¦ What happens next ¦ Submitted ¦ 1:37 PM ¦ (done) ¦ Under review ¦ Dr. Erica Perez has your case ¦ Clarification pending ¦ Dr. Erica Perez asked a question ¦ Decision ¦ Reviewed after we open at 7am ET ¦ Prescription sent ¦ To CVS Pharmacy #1042 ¦ What you submitted ¦ Case ID ¦ EH-Q-1001 ¦ Visit ¦ Urinary tract infection (UTI) ¦ Requested ¦ Macrobid 100mg ¦ Pharmacy ¦ CVS Pharmacy #1042 ¦ Payment ¦ $39.99 on approval · Visa •••• 4242 ¦ Feeling worse? Don't wait for the review. Call 911 or go to the nearest ER. ¦ EP ¦ Dr. Erica Perez ¦ just now ¦ Question 1 of 3 ¦ Please confirm whether you have taken this medication before. ¦ Your reply ¦ Yes ¦ No ¦ I'm not sure ¦ Add a detail ¦ (optional) ¦ Next
+CTL: Back | Preview outcome | Patient portal | Anything that helps answer the question | Next
+
+## first-visit Clarification → Back /portal?demo=first-visit
+POPUP: 
+CTL: 
+ADDED: 
+
+## first-visit Clarification → Anything that helps answer the question /portal?demo=first-visit
+POPUP: 
+CTL: 
+ADDED: 
+
+## first-visit Clarification → Next /portal?demo=first-visit
+POPUP: 
+CTL: 
+ADDED: 

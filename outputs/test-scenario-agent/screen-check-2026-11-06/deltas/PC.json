@@ -1,0 +1,375 @@
+{
+ "workbook": "patient",
+ "updates": [
+  {
+   "scenarioId": "TS-INTAKE-007",
+   "tab": "04 Condition & Assessment",
+   "set": {
+    "testSteps": "1. Open each questionnaire\n2. Note the questionnaire progress bar and the top step count\n3. Advance a page and check both update\n5. On the hypertension refill, note the step total at \"Where was the reading taken?\", choose \"Home blood pressure monitor\", then read the total again\n6. Go Back, choose \"Pharmacy machine\" and read the total",
+    "testData": "Maya Thornton, DOB 1991-04-12, sex at birth Female, currently in Ohio, maya.thornton@example.com, (614) 555-0142; Ethan Brooks, DOB 1999-11-08, sex at birth Male, currently in Texas, ethan.brooks@example.com; HTN refill: design shows \"Step 5 of 21\" before and \"Step 6 of 22\" after choosing Home blood pressure monitor (calibration question added)",
+    "expectedResult": "Both progress indicators are present and advance with the patient; the step count matches the selected condition (meaning of \"changes with condition\" TBD — OQ-s3-03). The step count stays consistent when a conditional question is added or removed (the total rises when the calibration question is added and falls when it is removed); whether the total may change mid-form is TBD (OQ-PC-01)."
+   },
+   "why": "/portal?new-visit=htn-refill steps 5–6: total changes 21→22 when the calibration question appears"
+  },
+  {
+   "scenarioId": "TS-INTAKE-047",
+   "tab": "04 Condition & Assessment",
+   "set": {
+    "testData": "Daniel Okafor, DOB 1968-09-03, currently in Ohio, hypertension, lisinopril 10 mg once daily; Design slot labels (pending AC-EPIC-INTAKE-US-007.1 item 3): \"Image 1: Patient name on label\", \"Image 2: Dose and directions\", \"Image 3: Last refill date\""
+   },
+   "why": "htn-refill medication step shows the three labelled label-photo slots"
+  },
+  {
+   "scenarioId": "TS-INTAKE-049",
+   "tab": "04 Condition & Assessment",
+   "set": {
+    "expectedResult": "0/1/2 → blocked; 3 → continues. (Required vs optional — OQ-s3-20.) (Design currently marks the label photos \"Strongly recommended. Without it your physician may follow up before approving.\" — optional vs required is TBD, OQ-PC-07; test against the AC.)"
+   },
+   "why": "htn-refill: label photos marked \"Strongly recommended\" in design (AC says required)"
+  },
+  {
+   "scenarioId": "TS-INTAKE-051",
+   "tab": "04 Condition & Assessment",
+   "set": {
+    "testData": "Daniel Okafor, DOB 1968-09-03, currently in Ohio, hypertension, lisinopril 10 mg once daily; Design file hint for label photos: \"JPG or PNG · Max 10 MB\" (rules pending AC-EPIC-INTAKE-US-007.2 item 2) — also test 10 MB vs 10 MB + 1 KB, .heic and .pdf"
+   },
+   "why": "htn-refill label photo slot shows \"JPG or PNG · Max 10 MB\""
+  },
+  {
+   "scenarioId": "TS-FUL-031",
+   "tab": "04 Condition & Assessment",
+   "set": {
+    "testData": "Ethan Brooks, DOB 1999-11-08, sex at birth Male, currently in Texas, ethan.brooks@example.com; Design file hint for condition photos: \"JPEG, PNG or HEIC · Max 10 MB · At least 1080 px on the shortest side\" (rules pending AC-EPIC-FUL-US-007.3 item 4) — also test 10 MB vs 10 MB + 1 KB and 1080 px vs 1079 px on the shortest side"
+   },
+   "why": "acne photo step shows a file hint with type, size and resolution"
+  },
+  {
+   "scenarioId": "TS-INTAKE-032",
+   "tab": "04 Condition & Assessment",
+   "set": {
+    "testData": "Maya Thornton, DOB 1991-04-12, sex at birth Female, currently in Ohio, maya.thornton@example.com, (614) 555-0142; Design copy states review hours \"7am–1am ET, 7 days a week\" — if that is the configured value, test 6:59 am / 7:00 am ET and 12:59 am / 1:00 am ET"
+   },
+   "why": "after-hours banner on every questionnaire step shows \"7am–1am ET, 7 days a week\""
+  },
+  {
+   "scenarioId": "TS-INTAKE-079",
+   "tab": "04 Condition & Assessment",
+   "set": {
+    "testData": "Daniel Okafor, DOB 1968-09-03, currently in Ohio, hypertension, lisinopril 10 mg once daily; Design offers \"30-day supply\" and \"90-day supply\" only; the Refill CIF offers 30, 60 and 90 days (OQ-PC-09)"
+   },
+   "why": "htn-refill step 22 shows only 30-day and 90-day supply"
+  },
+  {
+   "scenarioId": "TS-INTAKE-087",
+   "tab": "04 Condition & Assessment",
+   "set": {
+    "testSteps": "1. Choose Worsening\n4. On the stop screen, select \"Change my answer\", then repeat and select \"Return to conditions\"",
+    "expectedResult": "Request ends with the exact message (\"Worsening symptoms require clinical evaluation… Work notes are not issued when symptoms are worsening.\"); no charge, nothing sent to the queue. No absence-date, details or consent step can be reached while \"Worsening\" is the answer. Whether \"Change my answer\" (shown on the design stop screen) may return the patient to the status question is TBD (OQ-PC-04)."
+   },
+   "why": "note walk: Worsening stop screen offers \"Return to conditions\" and \"Change my answer\""
+  },
+  {
+   "scenarioId": "TS-INTAKE-041",
+   "tab": "04 Condition & Assessment",
+   "set": {
+    "testSteps": "1. Answer \"No\" to the diagnosis question\n2. Continue as far as allowed\n3. Submit if possible\n4. If a stop screen appears, check its controls (\"Return to conditions\", \"Change my answer\")",
+    "expectedResult": "Behaviour TBD — OQ-s3-17; record the observed outcome. In every case the patient is not charged and gets no prescription without Physician review. (Design currently stops immediately with \"In-person visit required — A new hypertension diagnosis requires a physical exam…\" and offers \"Change my answer\"; the decided rule governs — OQ-PC-04.)"
+   },
+   "why": "htn-refill: \"No\" to the diagnosis question stops mid-form in design"
+  },
+  {
+   "scenarioId": "TS-INTAKE-089",
+   "tab": "04 Condition & Assessment",
+   "set": {
+    "expectedResult": "4/5 ok; 6 blocked; equal/before → exact message. How days are counted (return date inclusive?) and the \"5 days from submission\" rule — OQ-s3-40. (Design labels the dates \"First day of absence\" / \"Last day of absence\" and disables Continue when both are the same day instead of showing the message; inclusive last day vs return date, and single-day notes, are TBD — OQ-PC-05.)"
+   },
+   "why": "note walk: both dates today → Continue disabled; labels First/Last day of absence"
+  },
+  {
+   "scenarioId": "TS-INTAKE-109",
+   "tab": "04 Condition & Assessment",
+   "set": {
+    "testData": "Maya Thornton, DOB 1991-04-12, sex at birth Female, currently in Ohio, maya.thornton@example.com, (614) 555-0142; Also try a first day of absence at T+5, T+6 and T+28 (the design calendar currently accepts a first day four weeks ahead, e.g. Dec 4 on Nov 6)"
+   },
+   "why": "notestep: add-on note calendar accepts a first day weeks in the future"
+  }
+ ],
+ "adds": [
+  {
+   "tab": "04 Condition & Assessment",
+   "afterId": "NEW-PC-01",
+   "row": {
+    "scenarioId": "NEW-PC-02",
+    "subModule": "Condition-specific questionnaire",
+    "apiEndpoint": "",
+    "source": "design /portal?new-visit=<condition> (qwalk 2026-11-06)",
+    "userStory": "EPIC-INTAKE-US-001 · AC-EPIC-INTAKE-US-001.2, AC-EPIC-INTAKE-US-001.3",
+    "category": "Negative",
+    "technique": "EG",
+    "priority": "P1",
+    "testLayer": "UI + API",
+    "automation": "Automatable",
+    "scenario": "Contradictory allergy or medication answers (\"No known drug allergies\" ticked while another drug allergy is typed; \"No current medications\" ticked while a medication is typed) are not silently stored as \"none\"",
+    "preconditions": "Activated patient Sarah Monroe (synthetic) signed in to the Patient Portal; acute visit at the \"Drug allergies\" step (UTI step 8, Facial Acne step 3)",
+    "testSteps": "1. Type a drug allergy in \"List any other drug allergies\"\n2. Tick \"No known drug allergies\"\n3. Try to continue\n4. Repeat on the current-medications step with \"No current medications\"\n5. Submit and open the visit as the Physician",
+    "testData": "Other allergy: Lisinopril; current medication: Lisinopril 10 mg once daily",
+    "expectedResult": "Either the patient cannot continue with both answers, or the Physician sees both the typed allergy/medication and the tick; a typed allergy or medication is never lost or replaced by \"none\". Expected behaviour TBD (OQ-PC-03) — the design currently lets the patient continue."
+   }
+  },
+  {
+   "tab": "04 Condition & Assessment",
+   "afterId": "TS-INTAKE-016",
+   "row": {
+    "scenarioId": "NEW-PC-03",
+    "subModule": "Condition-specific questionnaire",
+    "apiEndpoint": "",
+    "source": "design /portal?new-visit=<condition> (qwalk 2026-11-06)",
+    "userStory": "EPIC-INTAKE-US-001 · AC-EPIC-INTAKE-US-001.1, AC-EPIC-INTAKE-US-001.2",
+    "category": "Edge Case",
+    "technique": "ST, EG",
+    "priority": "P2",
+    "testLayer": "UI",
+    "automation": "Automatable",
+    "scenario": "In-questionnaire Back keeps earlier answers, and changing an answer that hides a conditional question removes that question and its answer",
+    "preconditions": "Activated patient Sarah Monroe (synthetic) signed in to the Patient Portal; hypertension refill visit at \"Where was the reading taken?\"",
+    "testSteps": "1. Choose \"Home blood pressure monitor\" and answer the calibration question \"No\"\n2. Go Back twice, then forward again\n3. Change the reading location to \"Pharmacy machine\" and continue\n4. Submit and open the visit as the Physician",
+    "testData": "Reading location: Home blood pressure monitor → Pharmacy machine; calibration answer: No",
+    "expectedResult": "Answers are still filled in after Back and forward; after switching to \"Pharmacy machine\" the calibration question is no longer shown and its earlier answer is not stored or shown to the Physician; the step total returns to its earlier value."
+   }
+  },
+  {
+   "tab": "04 Condition & Assessment",
+   "afterId": "NEW-PC-03",
+   "row": {
+    "scenarioId": "NEW-PC-04",
+    "subModule": "Condition-specific questionnaire",
+    "apiEndpoint": "",
+    "source": "design /portal?new-visit=<condition> (qwalk 2026-11-06)",
+    "userStory": "EPIC-INTAKE-US-001 · AC-EPIC-INTAKE-US-001.2, EPIC-PORTAL-US-013 · AC-EPIC-PORTAL-US-013.1",
+    "category": "Positive",
+    "technique": "UC, ST",
+    "priority": "P2",
+    "testLayer": "UI + API",
+    "automation": "Automatable",
+    "scenario": "Closing the questionnaire with \"Close\" (x) mid-way keeps the visit unfinished with the answers given, and resuming reopens the same step",
+    "preconditions": "Activated patient Sarah Monroe (synthetic) signed in to the Patient Portal; UTI visit at step 5 of 10",
+    "testSteps": "1. Answer steps 1–4 and select Close\n2. Check portal home for the unfinished visit\n3. Resume the visit\n4. Check the step shown and the earlier answers",
+    "testData": "UTI; answers on steps 1–4 as in TS-INTAKE-001",
+    "expectedResult": "Portal home shows the unfinished visit with the steps remaining; resuming opens step 5 with the step 1–4 answers kept; the visit is not charged and does not reach the Physician queue."
+   }
+  },
+  {
+   "tab": "04 Condition & Assessment",
+   "afterId": "TS-INTAKE-042",
+   "row": {
+    "scenarioId": "NEW-PC-05",
+    "subModule": "Refill medication selection",
+    "apiEndpoint": "",
+    "source": "design /portal?new-visit=<condition> (qwalk 2026-11-06)",
+    "userStory": "EPIC-INTAKE-US-006 · AC-EPIC-INTAKE-US-006.3",
+    "category": "Positive",
+    "technique": "EP",
+    "priority": "P2",
+    "testLayer": "UI",
+    "automation": "Automatable",
+    "scenario": "Refill medication step: each tablets-per-dose and frequency option can be chosen, and the selection reaches the Physician",
+    "preconditions": "Activated patient Sarah Monroe (synthetic) signed in to the Patient Portal; hypertension refill at \"What blood pressure medication are you taking?\"",
+    "testSteps": "1. Choose a medication and dose\n2. Choose each tablets-per-dose option in turn\n3. Choose each frequency option in turn\n4. Submit and open the visit as the Physician",
+    "testData": "Medication Lisinopril, dose 2.5mg; tablets per dose: ½, 1, 1½, 2; frequency: Once daily, Every morning, Every evening, Twice daily, Morning and evening, Three times daily (design options; AC says dropdowns — OQ-PC-13)",
+    "expectedResult": "Every option can be selected; the Physician sees the medication, dose, tablets per dose and frequency exactly as chosen."
+   }
+  },
+  {
+   "tab": "04 Condition & Assessment",
+   "afterId": "TS-FUL-030",
+   "row": {
+    "scenarioId": "NEW-PC-06",
+    "subModule": "Upload condition photos",
+    "apiEndpoint": "",
+    "source": "design /portal?new-visit=<condition> (qwalk 2026-11-06)",
+    "userStory": "EPIC-FUL-US-007 · AC-EPIC-FUL-US-007.3",
+    "category": "Edge Case",
+    "technique": "ST",
+    "priority": "P3",
+    "testLayer": "UI",
+    "automation": "Automatable",
+    "scenario": "Photo slots fill in order: the next slot is unavailable until the previous photo is added, and deleting an earlier photo blocks submit again",
+    "preconditions": "Activated patient Sarah Monroe (synthetic) signed in to the Patient Portal; Facial Acne visit at \"Add photos of the affected area\"",
+    "testSteps": "1. Try the second slot before adding the first\n2. Add the first photo, then the second\n3. Delete the first photo\n4. Try to submit",
+    "testData": "Two valid JPEG photos, 3024×4032 px, 2.1 MB each",
+    "expectedResult": "The second slot shows \"Add the previous photo first\" until the first photo is added; after deleting the first photo the patient cannot submit until the required photos are present again."
+   }
+  },
+  {
+   "tab": "04 Condition & Assessment",
+   "afterId": "TS-INTAKE-085",
+   "row": {
+    "scenarioId": "NEW-PC-07",
+    "subModule": "Standalone note visit",
+    "apiEndpoint": "",
+    "source": "design /portal?new-visit=<condition> (qwalk 2026-11-06)",
+    "userStory": "EPIC-INTAKE-US-009 · AC-EPIC-INTAKE-US-009.2",
+    "category": "Positive",
+    "technique": "EP",
+    "priority": "P3",
+    "testLayer": "UI",
+    "automation": "Automatable",
+    "scenario": "Each listed absence condition and each listed symptom can be selected on the note request",
+    "preconditions": "Activated patient Sarah Monroe (synthetic) signed in to the Patient Portal; standalone Work or School Note at \"What condition caused your absence?\"",
+    "testSteps": "1. Select each condition in turn\n2. Select each symptom in turn together with one other\n3. Continue and check the Physician view",
+    "testData": "Conditions (design list): Acute gastroenteritis (GI illness); Upper respiratory infection (URI); Influenza-like illness; Acute sinusitis; Acute bronchitis; Viral pharyngitis (sore throat); Migraine; Acute musculoskeletal pain; Generalized viral illness or fever. Symptoms: Fever; Fatigue; Body aches; Chills; Loss of appetite; Headache; General malaise",
+    "expectedResult": "One condition and any two or more symptoms can be chosen; the Physician sees the chosen condition and symptoms."
+   }
+  },
+  {
+   "tab": "04 Condition & Assessment",
+   "afterId": "TS-INTAKE-100",
+   "row": {
+    "scenarioId": "NEW-PC-08",
+    "subModule": "Note limits",
+    "apiEndpoint": "",
+    "source": "design /portal?new-visit=<condition> (qwalk 2026-11-06)",
+    "userStory": "EPIC-INTAKE-US-017 · AC-EPIC-INTAKE-US-017.2",
+    "category": "Negative",
+    "technique": "DT",
+    "priority": "P2",
+    "testLayer": "UI",
+    "automation": "Automatable",
+    "scenario": "Note limits step: Continue requires ticking the limits and excluded-uses acknowledgement (if the acknowledgement is kept)",
+    "preconditions": "Activated patient Sarah Monroe (synthetic) signed in to the Patient Portal; standalone note visit at \"Note usage and limits\"",
+    "testSteps": "1. Try to continue without ticking the acknowledgement\n2. Tick it and continue",
+    "testData": "Acknowledgement: \"I understand these limits, and that this note is not for FMLA, workers’ compensation, disability, legal or insurance documentation.\"",
+    "expectedResult": "The patient cannot continue until the acknowledgement is ticked; after ticking, the note-type step opens. Applies only if the acknowledgement is confirmed (AC-EPIC-INTAKE-US-017.2 item 2)."
+   }
+  }
+ ],
+ "oq": [
+  {
+   "id": "OQ-PC-01",
+   "route": "/portal?new-visit=htn-refill",
+   "ac": "AC-EPIC-INTAKE-US-001.2",
+   "question": "The step total changes mid-form (HTN \"Step 5 of 21\" → \"Step 6 of 22\" after choosing Home blood pressure monitor). Is a changing total acceptable, or should the count be fixed per condition?"
+  },
+  {
+   "id": "OQ-PC-02",
+   "route": "/portal?new-visit=uti",
+   "ac": "AC-EPIC-INTAKE-US-001.2",
+   "question": "Confirm \"None of the above\" clears other choices on multi-select questions (AC item 4 is open); the design behaviour could not be confirmed from the walk."
+  },
+  {
+   "id": "OQ-PC-03",
+   "route": "/portal?new-visit=uti, acne, htn-refill",
+   "ac": "AC-EPIC-INTAKE-US-001.2",
+   "question": "The design accepts \"No known drug allergies\" / \"No current medications\" ticked together with a typed allergy or medication. Should the combination be blocked?"
+  },
+  {
+   "id": "OQ-PC-04",
+   "route": "/portal?new-visit=htn-refill; worknote",
+   "ac": "AC-EPIC-INTAKE-US-006.2, AC-EPIC-INTAKE-US-009.2, AC-EPIC-INTAKE-US-001.3",
+   "question": "Design vs AC conflict: mid-form stop screens (\"In-person visit required\" when HTN is not diagnosed; \"In-person evaluation recommended\" on Worsening) offer \"Change my answer\". AC 009.2 says Worsening ends the request. May the patient change the answer and continue?"
+  },
+  {
+   "id": "OQ-PC-05",
+   "route": "/portal?new-visit=worknote step 6",
+   "ac": "AC-EPIC-INTAKE-US-009.3",
+   "question": "Design vs AC conflict: the design uses \"First day / Last day of absence\" (inclusive) and disables Continue when both are the same day; the AC uses a return date with the message \"Return date must be after the start date.\" Is a one-day note allowed, and which wording applies?"
+  },
+  {
+   "id": "OQ-PC-06",
+   "route": "/portal?new-visit=uti, add-on note step",
+   "ac": "AC-EPIC-INTAKE-US-011.2",
+   "question": "Design vs AC conflict: the add-on note calendar accepted a first day of absence four weeks ahead (Dec 4 on Nov 6). What are the latest allowed first and last days?"
+  },
+  {
+   "id": "OQ-PC-07",
+   "route": "/portal?new-visit=htn-refill step 3",
+   "ac": "AC-EPIC-INTAKE-US-007.3, AC-EPIC-INTAKE-US-007.2",
+   "question": "Design vs AC conflict: label photos are \"Strongly recommended\" (optional), with \"JPG or PNG · Max 10 MB\"; the AC says all three are required. Design slot labels: Patient name on label / Dose and directions / Last refill date — confirm."
+  },
+  {
+   "id": "OQ-PC-08",
+   "route": "/portal?new-visit=acne step 7",
+   "ac": "AC-EPIC-FUL-US-007.1, AC-EPIC-FUL-US-007.2, AC-EPIC-FUL-US-007.3",
+   "question": "Design vs AC conflict: Facial Acne shows 2 photo slots (\"Affected area\", \"Close-up\") inside the questionnaire, before submit; the AC/CIF say 3 slots (front, right 90°, left 90°) and a step after screening. File hint \"JPEG, PNG or HEIC · Max 10 MB · At least 1080 px\" — confirm the rules."
+  },
+  {
+   "id": "OQ-PC-09",
+   "route": "/portal?new-visit=htn-refill step 22",
+   "ac": "AC-EPIC-INTAKE-US-016.2",
+   "question": "The design offers 30-day and 90-day supply only; the Refill CIF offers 30, 60 and 90. Which options apply, and is 90 days conditional on a BMP?"
+  },
+  {
+   "id": "OQ-PC-10",
+   "route": "/portal?new-visit=htn-refill step 7",
+   "ac": "AC-EPIC-INTAKE-US-015.1",
+   "question": "The design shows the HTN symptoms as one checklist with \"None of the above\"; the AC says a Yes/No answer per symptom. Confirm the format."
+  },
+  {
+   "id": "OQ-PC-11",
+   "route": "/portal?new-visit=htn-refill steps 10, 14, 18–21",
+   "ac": "AC-EPIC-INTAKE-US-016.1, AC-EPIC-INTAKE-US-008.2",
+   "question": "The design asks questions that are in no AC: pregnancy (HTN); \"Any allergies changed or updated since your last visit?\"; \"Do you monitor your blood pressure at home regularly?\"; \"In the past 3 months, have most of your home readings been below 130/80?\"; \"Have you seen your primary care provider or cardiologist in the past 12 months?\"; \"Date of last in-person visit for blood pressure management\". Add them to the AC, or remove them from the design?"
+  },
+  {
+   "id": "OQ-PC-12",
+   "route": "/portal?new-visit=htn-refill steps 8–9",
+   "ac": "AC-EPIC-INTAKE-US-008.2",
+   "question": "The design asks \"Have you had a basic metabolic panel (BMP) in the past 12 months?\" (Yes / No / Not sure) with an optional upload, instead of the BMP date. Which applies?"
+  },
+  {
+   "id": "OQ-PC-13",
+   "route": "/portal?new-visit=htn-refill step 3",
+   "ac": "AC-EPIC-INTAKE-US-006.3",
+   "question": "The design uses radio lists for frequency and adds \"How many tablets per dose?\" (½–2); the AC says dropdowns for medication, dose and frequency. Confirm the fields and control type."
+  },
+  {
+   "id": "OQ-PC-14",
+   "route": "/portal?new-visit=uti (walk \"last\")",
+   "ac": "AC-EPIC-INTAKE-US-003.1",
+   "question": "No mid-questionnaire emergency (911) screen appeared in any walk; \"Feeling very unwell, confused, or faint\" led to the In-Person Care Recommendation (Urgent Care) with a \"Having a medical emergency?\" block. Discussion Point 4 is still open."
+  },
+  {
+   "id": "OQ-PC-15",
+   "route": "/portal?new-visit=uti In-Person Care Recommendation",
+   "ac": "AC-EPIC-REF-US-003.2",
+   "question": "The \"Condition\" row on the recommendation shows a generic sentence (\"Based on the information you provided…\") instead of the condition name. Confirm the condition is named, as the AC requires."
+  }
+ ],
+ "designOnly": [
+  {
+   "route": "/portal?new-visit=<condition> step 1",
+   "element": "\"Which state are you physically in right now?\" is step 1 of every in-portal questionnaire, with \"Ecura Health is not available in all states.\"",
+   "note": "Belongs to EPIC-ELIG-US-003 (tab 01, worker PA) and AC-EPIC-PORTAL-US-013.2 item 2; not added here."
+  },
+  {
+   "route": "/portal?new-visit=acne step 2",
+   "element": "\"Do your symptoms match the description of Facial Acne?\" (Yes / I'm not sure)",
+   "note": "CIF question; covered generically by TS-INTAKE-002 (condition-specific CIF)."
+  },
+  {
+   "route": "/portal?new-visit=worknote intro",
+   "element": "General / Clinical note choice on the intro card before the questions, plus \"~2 hours\", \"After 3–5 min of questions\", \"$0 also if referred or expired\"",
+   "note": "Note-format rules are covered by TS-INTAKE-092; the timing figures are in no AC."
+  },
+  {
+   "route": "add-on note step",
+   "element": "Add-on note price \"+$15.00\" and total $54.99",
+   "note": "Price TBD in AC-EPIC-WEB-US-003.3; TS-INTAKE-110 checks the total update without fixing the amount."
+  }
+ ],
+ "screensChecked": [
+  "/portal?new-visit=uti (5 walks: safe, flag, last, first, state)",
+  "/portal?new-visit=htn-refill (safe, flag, last)",
+  "/portal?new-visit=worknote (safe, last)",
+  "/portal?new-visit=acne (safe)",
+  "add-on note step and payment step (notestep.log)",
+  "/portal?new-visit=1 new-visit chooser (extras.log)"
+ ],
+ "mergedIntoExisting": [
+  {
+   "tempId": "NEW-PC-01",
+   "survivor": "TS-INTAKE-129",
+   "reason": "Duplicate of the QA-review row (None of the above exclusivity, same AC-EPIC-INTAKE-US-001.2)"
+  }
+ ]
+}

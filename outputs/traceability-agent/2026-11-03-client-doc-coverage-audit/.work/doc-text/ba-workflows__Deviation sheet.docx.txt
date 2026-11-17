@@ -1,0 +1,69 @@
+## Work Note and School Note (standalone visit)
+A non-treatment visit where a patient asks for a note that excuses them from work or school because of a recent illness.
+Website: listed as its own visit type, with the same hard stops: current state and age 18+.
+Patient flow:
+Picks Work note or School note.
+Gives the dates away and the reason or symptoms.
+Uploads ID and selfie (required for this visit), adds consent and saves a card.
+Submits.
+Rules:
+Backdating up to 3 days.
+Excused period of 5 days maximum.
+No proof of illness needed.
+Physician: reviews and approves or declines the request. On approval, the card is charged ($39.99) and the system creates a signed note PDF on the practice letterhead.
+Patient portal: the note can be downloaded and printed to hand to the employer or school.
+Source: Erica's work-note HTML and the 29 Oct call.
+## Work / School Note add-on (inside an acute visit)
+Offered at the end of an acute visit questionnaire as "Need a work/school note?".
+The patient enters dates only. The clinical details come from the acute visit itself.
+Charged at a discounted price (~$15, TBD) along with the visit fee, and only if the visit is approved.
+The note PDF is issued with the visit and follows the same backdating and 5-day rules.
+## Clinical Photo Upload (per condition)
+Patients upload photos of the affected area so the physician can assess it visually.
+Which conditions: about 20 in Erica's CIF Library, such as rashes, acne, melasma, cold sores and scalp or skin conditions. Each condition is set to Required, Optional or Not applicable.
+When: stage 2, after "Submit questionnaire" passes the red-flag check and before ID and pharmacy.
+Guidance: on-screen instructions per condition (for example, "close-up and wide shot, good lighting"), plus limits on number of photos, file type and size, and a retake option.
+Refills: bottle photos follow the same pattern, as 3 guided shots of the label.
+Physician side: photos appear in the visit review and the chart attachments, with zoom.
+## Auto-Response Engine
+Lets a solo physician handle most patient contact without writing replies by hand.
+3 message types:
+Auto-send: routine answers go out instantly (for example, how to change pharmacy or when to expect the prescription).
+Physician review: the system drafts a reply from a template, and Erica edits or approves it before it is sent.
+Emergency: shows 911 or 988 guidance at once, logs the event and flags it on the dashboard.
+Routing order:
+Emergency check.
+Matching auto-send template.
+Physician review queue.
+Variables are filled into templates: {patient_first_name}, {condition}, {medication}, {pharmacy}, {review_eta}, {course_type}, and others.
+Per-course versions ({course_type}): one template can have different wording for, say, a 3-day course versus a 7-day course.
+After-hours templates: when a message arrives outside review hours (7am–1am ET), the reply states when it will be reviewed, using {review_eta}.
+Template management: Erica creates, edits, activates and deactivates templates. For each template she sets the trigger reason, the type and the conditions it applies to. Her library A1–D7 is pre-loaded.
+## Refill and Visit Configuration
+The physician sets the limits and timers herself, with no release needed.
+Refill limits: maximum bridge refills per patient per year (default 2), plus excluded medications.
+Recurrence limits: how often an acute condition can be treated per patient within a period before the patient is referred instead.
+Return-visit questionnaire: a shorter questionnaire for returning patients that skips answers already on file.
+Timers:
+Draft expiry: unfinished visits.
+Clarification expiry: the patient must reply within a set time (for example, 72 hours) or the visit expires.
+Messaging window: 7 days.
+## Audit Log
+A record that cannot be edited, kept for HIPAA compliance and disputes.
+What it captures:
+Logins.
+Chart views.
+Approvals, declines and referrals.
+Prescription edits and sends.
+Charges and refunds.
+Messages sent.
+Template, questionnaire and setting changes.
+Each entry shows the user, the action, the record, the time and the old and new values.
+View: a searchable list, with filters by date, patient, action type and user.
+Source: raised by us as a compliance item (Discussion Points). Erica has not specifically asked for it.
+## Third party: Maps / Places Service
+Finds nearby care and pharmacies from the patient's location.
+Device location: the browser asks permission and uses GPS or IP. If location is denied or wrong, the patient enters a ZIP code.
+Referral page: shows at least 2 nearby urgent cares with name, address, distance, phone and a directions link. Primary care is also listed.
+Pharmacy step: lists pharmacies near the device location. Mail order is offered as an option.
+Vendor: for example Google Places or Mapbox. Pricing is per request, and we should check the vendor's terms on storing and displaying results.

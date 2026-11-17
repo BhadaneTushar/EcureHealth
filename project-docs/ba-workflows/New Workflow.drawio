@@ -1,0 +1,631 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Patient Journey" id="G94HxU33mPemLFMNE6RK">
+    <mxGraphModel grid="0" page="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;flowchart TD\n\nA[Patient Visits Website]\n--&gt; B[Select Condition]\n\nB --&gt; C[View Condition Details&lt;br/&gt;Price &amp; Medications]\nC --&gt; D[Start Visit]\n\nD --&gt; E[Sign In / Create Account]\nE --&gt; F[Eligibility Checks]\n\nF --&gt; G{State Allows&lt;br/&gt;Asynchronous Visit?}\n\nG --&gt;|No| H[HARD STOP&lt;br/&gt;Inform Patient Async Visit Not Available]\nG --&gt;|Yes| I{Eligible for&lt;br/&gt;Selected Condition?}\n\nI --&gt;|No| J[HARD STOP&lt;br/&gt;Patient Cannot Continue]\nI --&gt;|Yes| K[Start Dynamic Questionnaire]\n\nK --&gt; L[Answer Questions]\nL --&gt; M[Dynamic Questions&lt;br/&gt;Based on Previous Responses]\n\nM --&gt; N[Capture Clinical Information]\nN --&gt; O[Medication Screening]\n\nO --&gt; P{Medication&lt;br/&gt;Contraindication?}\nP --&gt;|Yes| Q[Disable / Gray Out Medication]\nP --&gt;|No| R[Medication Available]\n\nQ --&gt; S[Continue Questionnaire]\nR --&gt; S\n\nS --&gt; T[Complete Questionnaire]\n\nT --&gt; U{Red Flag&lt;br/&gt;Identified?}\n\nU --&gt;|No| V[Continue Normal Visit Flow]\n\nU --&gt;|Yes| W[Decision Tree Evaluation]\nW --&gt; X[Generate In-Person Referral]\nX --&gt; Y[Send Referral to Patient]\n\nV --&gt; Z[Upload Photos if Required]\nY --&gt; Z\n\nZ --&gt; AA[Submit Visit]\nAA --&gt; AB[Payment / Visit Processing]\nAB --&gt; AC[Visit Automatically Created]\n\nAC --&gt; AD[Provider Dashboard]\n\nAD --&gt; AE[Review Patient Responses]\nAD --&gt; AF[Review Visit History]\nAD --&gt; AG[Review Uploaded Photos]\nAD --&gt; AH[Review Clinical / Medication Alerts]\n\nAE --&gt; AI[Provider Decision]\nAF --&gt; AI\nAG --&gt; AI\nAH --&gt; AI\n\nAI --&gt;|Reject| AJ[Reject Visit]\nAI --&gt;|Edit| AK[Edit Medication / Treatment]\nAI --&gt;|Approve| AL[Approve Visit]\n\nAK --&gt; AL\n\nAL --&gt; AM[Prescription Issued]\nAM --&gt; AN[SMS Notification]\nAN --&gt; AO[Patient Portal Access]\n\nAO --&gt; AP[View Visit History]\nAO --&gt; AQ[View Prescriptions]\nAO --&gt; AR[Message Center]\nAO --&gt; AS[Start New Visit]\n\nAR --&gt; AT[Select Message Reason]\n\nAT --&gt; AU{Message Type}\n\nAU --&gt;|Routine| AV[Auto-Response]\nAU --&gt;|Serious Symptoms| AW[911 / Seek Immediate Care]\nAU --&gt;|Provider Review| AX[Provider Inbox]\n\nAX --&gt; AY[Provider Reviews Message]\nAY --&gt; AZ[Send Template / Custom Response]\nAZ --&gt; BA[Close / Lock Conversation]&quot;,&#xa;  &quot;config&quot;: null&#xa;}" id="H86Tj2IMx7CetnkT0-4N-1">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry height="294" width="470" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-113" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="H86Tj2IMx7CetnkT0-4N-112">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Patient Visits Website" mermaidId="n:A" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Patient Visits Website" id="H86Tj2IMx7CetnkT0-4N-2">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="215" x="299" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="View Condition Details&#xa;Price &amp; Medications" mermaidId="n:C" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="View Condition Details&#xa;Price &amp; Medications" id="H86Tj2IMx7CetnkT0-4N-4">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="73" width="222" x="299" y="200" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Sign In / Create Account" mermaidId="n:D" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Start Visit" id="H86Tj2IMx7CetnkT0-4N-5">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="196" x="312" y="310" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Starts Visit" mermaidId="n:E" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Sign In / Create Account" id="H86Tj2IMx7CetnkT0-4N-6">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="235" x="292" y="400" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Eligibility Checks" mermaidId="n:F" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Eligibility Checks" id="H86Tj2IMx7CetnkT0-4N-7">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="182" x="319" y="500" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-115" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="H86Tj2IMx7CetnkT0-4N-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-116" connectable="0" parent="H86Tj2IMx7CetnkT0-4N-115" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;span style=&quot;color: rgb(51, 51, 51); font-family: &amp;quot;Trebuchet MS&amp;quot;, Verdana, Arial, sans-serif; font-size: 16px; background-color: rgba(232, 232, 232, 0.553);&quot;&gt;No&lt;/span&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.1652" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-121" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="H86Tj2IMx7CetnkT0-4N-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-122" connectable="0" parent="H86Tj2IMx7CetnkT0-4N-121" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Yes" vertex="1">
+          <mxGeometry relative="1" x="0.3399" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="State Allows&#xa;Asynchronous Visit?" mermaidId="n:G" mermaidBaseStyle="rhombus;html=1;strokeWidth=1;whiteSpace=wrap;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="State Allows&#xa;Asynchronous Visit?" id="H86Tj2IMx7CetnkT0-4N-8">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="rhombus;html=1;strokeWidth=1;whiteSpace=wrap;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="237" width="237" x="292" y="590" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="HARD STOP&#xa;Inform Patient Async Visit Not Available" mermaidId="n:H" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="HARD STOP&#xa;Inform Patient Async Visit Not Available" id="H86Tj2IMx7CetnkT0-4N-9">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="73" width="342" x="90" y="950" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-123" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="H86Tj2IMx7CetnkT0-4N-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-124" connectable="0" parent="H86Tj2IMx7CetnkT0-4N-123" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;span style=&quot;color: rgb(51, 51, 51); font-family: &amp;quot;Trebuchet MS&amp;quot;, Verdana, Arial, sans-serif; font-size: 16px; background-color: rgba(232, 232, 232, 0.553);&quot;&gt;No&lt;/span&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.196" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-125" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="H86Tj2IMx7CetnkT0-4N-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-126" connectable="0" parent="H86Tj2IMx7CetnkT0-4N-125" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;span style=&quot;color: rgb(51, 51, 51); font-family: &amp;quot;Trebuchet MS&amp;quot;, Verdana, Arial, sans-serif; font-size: 16px; background-color: rgba(232, 232, 232, 0.553);&quot;&gt;Yes&lt;/span&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.2637" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="Eligible for&#xa;Selected Condition?" mermaidId="n:I" mermaidBaseStyle="rhombus;html=1;strokeWidth=1;whiteSpace=wrap;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Eligible for&#xa;Selected Condition?" id="H86Tj2IMx7CetnkT0-4N-10">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="rhombus;html=1;strokeWidth=1;whiteSpace=wrap;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="242" width="242" x="588" y="860" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="HARD STOP&#xa;Patient Cannot Continue" mermaidId="n:J" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="HARD STOP&#xa;Patient Cannot Continue" id="H86Tj2IMx7CetnkT0-4N-11">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="73" width="235" x="591.5" y="1160" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Start Dynamic Questionnaire" mermaidId="n:K" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Start Dynamic Questionnaire" id="H86Tj2IMx7CetnkT0-4N-12">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="265" x="873" y="1169.5" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Answer Questions" mermaidId="n:L" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Answer Questions" id="H86Tj2IMx7CetnkT0-4N-13">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="186" x="913" y="1270" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Dynamic Questions&#xa;Based on Previous Responses" mermaidId="n:M" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Dynamic Questions&#xa;Based on Previous Responses" id="H86Tj2IMx7CetnkT0-4N-14">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="73" width="264" x="874" y="1360" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Capture Clinical Information" mermaidId="n:N" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Capture Clinical Information" id="H86Tj2IMx7CetnkT0-4N-15">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="264" x="874" y="1480" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Medication Screening" mermaidId="n:O" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Medication Screening" id="H86Tj2IMx7CetnkT0-4N-16">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="212" x="899.5" y="1570" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-127" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="H86Tj2IMx7CetnkT0-4N-18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-128" connectable="0" parent="H86Tj2IMx7CetnkT0-4N-127" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;span style=&quot;color: rgb(51, 51, 51); font-family: &amp;quot;Trebuchet MS&amp;quot;, Verdana, Arial, sans-serif; font-size: 16px; background-color: rgba(232, 232, 232, 0.553);&quot;&gt;Yes&lt;/span&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.1982" y="-3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-129" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="H86Tj2IMx7CetnkT0-4N-19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-130" connectable="0" parent="H86Tj2IMx7CetnkT0-4N-129" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;span style=&quot;color: rgb(51, 51, 51); font-family: &amp;quot;Trebuchet MS&amp;quot;, Verdana, Arial, sans-serif; font-size: 16px; background-color: rgba(232, 232, 232, 0.553);&quot;&gt;No&lt;/span&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.3476" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="Medication&#xa;Contraindication?" mermaidId="n:P" mermaidBaseStyle="rhombus;html=1;strokeWidth=1;whiteSpace=wrap;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Medication&#xa;Contraindication?" id="H86Tj2IMx7CetnkT0-4N-17">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="rhombus;html=1;strokeWidth=1;whiteSpace=wrap;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="216" width="216" x="897.5" y="1650" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-131" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="H86Tj2IMx7CetnkT0-4N-20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Disable / Gray Out Medication" mermaidId="n:Q" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Disable / Gray Out Medication" id="H86Tj2IMx7CetnkT0-4N-18">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="277" x="730" y="1960" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-132" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" target="H86Tj2IMx7CetnkT0-4N-20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Medication Available" mermaidId="n:R" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Medication Available" id="H86Tj2IMx7CetnkT0-4N-19">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="207" x="1090" y="1960" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Continue Questionnaire" mermaidId="n:S" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Continue Questionnaire" id="H86Tj2IMx7CetnkT0-4N-20">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="228" x="892" y="2212" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Complete Questionnaire" mermaidId="n:T" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Complete Questionnaire" id="H86Tj2IMx7CetnkT0-4N-21">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="233" x="889" y="2316" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-133" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="H86Tj2IMx7CetnkT0-4N-24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-134" connectable="0" parent="H86Tj2IMx7CetnkT0-4N-133" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;span style=&quot;color: rgb(51, 51, 51); font-family: &amp;quot;Trebuchet MS&amp;quot;, Verdana, Arial, sans-serif; font-size: 16px; background-color: rgba(232, 232, 232, 0.553);&quot;&gt;Yes&lt;/span&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.6611" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-135" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="H86Tj2IMx7CetnkT0-4N-23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-136" connectable="0" parent="H86Tj2IMx7CetnkT0-4N-135" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;span style=&quot;color: rgb(51, 51, 51); font-family: &amp;quot;Trebuchet MS&amp;quot;, Verdana, Arial, sans-serif; font-size: 16px; background-color: rgba(232, 232, 232, 0.553);&quot;&gt;No&lt;/span&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1958" y="3" as="geometry">
+            <mxPoint y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="Red Flag&#xa;Identified?" mermaidId="n:U" mermaidBaseStyle="rhombus;html=1;strokeWidth=1;whiteSpace=wrap;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Red Flag&#xa;Identified?" id="H86Tj2IMx7CetnkT0-4N-22">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="rhombus;html=1;strokeWidth=1;whiteSpace=wrap;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="138" width="138" x="937" y="2420" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-137" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="H86Tj2IMx7CetnkT0-4N-27">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Continue Normal Visit Flow" mermaidId="n:V" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Continue Normal Visit Flow" id="H86Tj2IMx7CetnkT0-4N-23">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="255" x="879" y="2640" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Decision Tree Evaluation" mermaidId="n:W" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Decision Tree Evaluation" id="H86Tj2IMx7CetnkT0-4N-24">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="235" x="1149" y="2627" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Generate In-Person Referral" mermaidId="n:X" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Generate In-Person Referral" id="H86Tj2IMx7CetnkT0-4N-25">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="260" x="1136" y="2730" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-139" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="H86Tj2IMx7CetnkT0-4N-27">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Send Referral to Patient" mermaidId="n:Y" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Send Referral to Patient" id="H86Tj2IMx7CetnkT0-4N-26">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="232" x="1149" y="2820" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Upload Photos if Required" mermaidId="n:Z" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Upload Photos if Required" id="H86Tj2IMx7CetnkT0-4N-27">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="245" x="885" y="2949" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Submit Visit" mermaidId="n:AA" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Submit Visit" id="H86Tj2IMx7CetnkT0-4N-28">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="145" x="934" y="3040" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Payment / Visit Processing" mermaidId="n:AB" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Payment / Visit Processing" id="H86Tj2IMx7CetnkT0-4N-29">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="249" x="883" y="3155" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Visit Automatically Created" mermaidId="n:AC" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Visit Automatically Created" id="H86Tj2IMx7CetnkT0-4N-30">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="256" x="878" y="3270" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-140" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="H86Tj2IMx7CetnkT0-4N-32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-141" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="H86Tj2IMx7CetnkT0-4N-33">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-143" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="H86Tj2IMx7CetnkT0-4N-35">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Provider Dashboard" mermaidId="n:AD" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Provider Dashboard" id="H86Tj2IMx7CetnkT0-4N-31">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="199" x="906" y="3374" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-144" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="H86Tj2IMx7CetnkT0-4N-36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Review Patient Responses" mermaidId="n:AE" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Review Patient Responses" id="H86Tj2IMx7CetnkT0-4N-32">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="243" x="456" y="3478" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-145" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="H86Tj2IMx7CetnkT0-4N-36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Review Visit History" mermaidId="n:AF" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Review Visit History" id="H86Tj2IMx7CetnkT0-4N-33">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="202" x="723" y="3478" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-146" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="H86Tj2IMx7CetnkT0-4N-36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Review Uploaded Photos" mermaidId="n:AG" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Review Uploaded Photos" id="H86Tj2IMx7CetnkT0-4N-34">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="235" x="975" y="3478" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-147" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-35" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="H86Tj2IMx7CetnkT0-4N-36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Review Clinical / Medication Alerts" mermaidId="n:AH" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Review Clinical / Medication Alerts" id="H86Tj2IMx7CetnkT0-4N-35">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="310" x="1260" y="3478" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="-ByWFDHPK2ZUIbGA5Ppm-1" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;" target="H86Tj2IMx7CetnkT0-4N-38">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="-ByWFDHPK2ZUIbGA5Ppm-2" connectable="0" parent="-ByWFDHPK2ZUIbGA5Ppm-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;span style=&quot;color: rgb(51, 51, 51); font-family: &amp;quot;Trebuchet MS&amp;quot;, Verdana, Arial, sans-serif; font-size: 16px; background-color: rgba(232, 232, 232, 0.553);&quot;&gt;Edit&lt;/span&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.6163" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-ByWFDHPK2ZUIbGA5Ppm-3" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;" target="H86Tj2IMx7CetnkT0-4N-39">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="-ByWFDHPK2ZUIbGA5Ppm-4" connectable="0" parent="-ByWFDHPK2ZUIbGA5Ppm-3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;span style=&quot;color: rgb(51, 51, 51); font-family: &amp;quot;Trebuchet MS&amp;quot;, Verdana, Arial, sans-serif; font-size: 16px; background-color: rgba(232, 232, 232, 0.553);&quot;&gt;Approve&lt;/span&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.6751" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-ByWFDHPK2ZUIbGA5Ppm-5" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;" target="H86Tj2IMx7CetnkT0-4N-37">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="-ByWFDHPK2ZUIbGA5Ppm-6" connectable="0" parent="-ByWFDHPK2ZUIbGA5Ppm-5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;span style=&quot;color: rgb(51, 51, 51); font-family: &amp;quot;Trebuchet MS&amp;quot;, Verdana, Arial, sans-serif; font-size: 16px; background-color: rgba(232, 232, 232, 0.553);&quot;&gt;Reject&lt;/span&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.6258" y="-1" as="geometry">
+            <mxPoint y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="Provider Decision" mermaidId="n:AI" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Provider Decision" id="H86Tj2IMx7CetnkT0-4N-36">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="183" x="753" y="3582" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Reject Visit" mermaidId="n:AJ" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Reject Visit" id="H86Tj2IMx7CetnkT0-4N-37">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="142" x="540" y="3705" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Edit Medication / Treatment" mermaidId="n:AK" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Edit Medication / Treatment" id="H86Tj2IMx7CetnkT0-4N-38">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="263" x="811" y="3705" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Approve Visit" mermaidId="n:AL" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Approve Visit" id="H86Tj2IMx7CetnkT0-4N-39">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="155" x="865" y="3809" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Prescription Issued" mermaidId="n:AM" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Prescription Issued" id="H86Tj2IMx7CetnkT0-4N-40">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="194" x="845" y="3913" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="SMS Notification" mermaidId="n:AN" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="SMS Notification" id="H86Tj2IMx7CetnkT0-4N-41">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="176" x="854" y="4017" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-148" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-42" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="H86Tj2IMx7CetnkT0-4N-46">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-149" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-42" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="H86Tj2IMx7CetnkT0-4N-45">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-150" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-42" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="H86Tj2IMx7CetnkT0-4N-44">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-151" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-42" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="H86Tj2IMx7CetnkT0-4N-43">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Patient Portal Access" mermaidId="n:AO" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Patient Portal Access" id="H86Tj2IMx7CetnkT0-4N-42">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="209" x="838" y="4121" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="View Visit History" mermaidId="n:AP" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="View Visit History" id="H86Tj2IMx7CetnkT0-4N-43">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="186" x="270" y="4225" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="View Prescriptions" mermaidId="n:AQ" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="View Prescriptions" id="H86Tj2IMx7CetnkT0-4N-44">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="191" x="506" y="4225" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Message Center" mermaidId="n:AR" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Message Center" id="H86Tj2IMx7CetnkT0-4N-45">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="171" x="747" y="4225" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Start New Visit" mermaidId="n:AS" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Start New Visit" id="H86Tj2IMx7CetnkT0-4N-46">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="167" x="1047" y="4225" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Select Message Reason" mermaidId="n:AT" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Select Message Reason" id="H86Tj2IMx7CetnkT0-4N-47">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="222" x="722" y="4329" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Message Type" mermaidId="n:AU" mermaidBaseStyle="rhombus;html=1;strokeWidth=1;whiteSpace=wrap;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Message Type" id="H86Tj2IMx7CetnkT0-4N-48">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="rhombus;html=1;strokeWidth=1;whiteSpace=wrap;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="170" width="170" x="748" y="4433" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Auto-Response" mermaidId="n:AV" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Auto-Response" id="H86Tj2IMx7CetnkT0-4N-49">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="164" x="466" y="4672" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="911 / Seek Immediate Care" mermaidId="n:AW" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="911 / Seek Immediate Care" id="H86Tj2IMx7CetnkT0-4N-50">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="256" x="680" y="4672" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Provider Inbox" mermaidId="n:AX" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Provider Inbox" id="H86Tj2IMx7CetnkT0-4N-51">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="163" x="986" y="4672" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Provider Reviews Message" mermaidId="n:AY" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Provider Reviews Message" id="H86Tj2IMx7CetnkT0-4N-52">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="244" x="945" y="4776" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Send Template / Custom Response" mermaidId="n:AZ" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Send Template / Custom Response" id="H86Tj2IMx7CetnkT0-4N-53">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="306" x="914" y="4880" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Close / Lock Conversation" mermaidId="n:BA" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Close / Lock Conversation" id="H86Tj2IMx7CetnkT0-4N-54">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="246" x="944" y="4984" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:C-&gt;D#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="H86Tj2IMx7CetnkT0-4N-56">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-4" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-5">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:D-&gt;E#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="H86Tj2IMx7CetnkT0-4N-57">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-5" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-6">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:E-&gt;F#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="H86Tj2IMx7CetnkT0-4N-58">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-6" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-7">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:F-&gt;G#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="H86Tj2IMx7CetnkT0-4N-59">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-7" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-8">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:K-&gt;L#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="H86Tj2IMx7CetnkT0-4N-64">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-12" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-13">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:L-&gt;M#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="H86Tj2IMx7CetnkT0-4N-65">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-13" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-14">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:M-&gt;N#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="H86Tj2IMx7CetnkT0-4N-66">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-14" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-15">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:N-&gt;O#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="H86Tj2IMx7CetnkT0-4N-67">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-15" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-16">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:O-&gt;P#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="H86Tj2IMx7CetnkT0-4N-68">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-16" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-17">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:S-&gt;T#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="H86Tj2IMx7CetnkT0-4N-73">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-20" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-21">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:T-&gt;U#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="H86Tj2IMx7CetnkT0-4N-74">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-21" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-22">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:W-&gt;X#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="H86Tj2IMx7CetnkT0-4N-77">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-24" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-25">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:X-&gt;Y#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="H86Tj2IMx7CetnkT0-4N-78">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-25" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-26">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:Z-&gt;AA#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="H86Tj2IMx7CetnkT0-4N-81">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-27" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-28">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:AA-&gt;AB#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="H86Tj2IMx7CetnkT0-4N-82">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-28" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-29">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:AB-&gt;AC#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="H86Tj2IMx7CetnkT0-4N-83">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-29" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-30">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:AC-&gt;AD#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="H86Tj2IMx7CetnkT0-4N-84">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-30" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-31">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:AK-&gt;AL#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="H86Tj2IMx7CetnkT0-4N-96">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-38" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-39">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:AL-&gt;AM#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="H86Tj2IMx7CetnkT0-4N-97">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-39" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-40">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:AM-&gt;AN#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="H86Tj2IMx7CetnkT0-4N-98">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-40" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-41">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:AN-&gt;AO#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="H86Tj2IMx7CetnkT0-4N-99">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-41" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-42">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:AR-&gt;AT#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="H86Tj2IMx7CetnkT0-4N-104">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-45" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-47">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:AT-&gt;AU#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="H86Tj2IMx7CetnkT0-4N-105">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-47" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-48">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Routine" mermaidId="e:AU-&gt;AV#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);html=1;fontSize=16;labelBackgroundColor=light-dark(#E8E8E88D,#2a2a2a8D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=light-dark(#333333,#cccccc);exitX=0;exitY=0.71;entryX=0.5;entryY=0;" mermaidBaseValue="Routine" id="H86Tj2IMx7CetnkT0-4N-106">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-48" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);html=1;fontSize=16;labelBackgroundColor=light-dark(#E8E8E88D,#2a2a2a8D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=light-dark(#333333,#cccccc);exitX=0;exitY=0.71;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-49">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="548" y="4637" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Serious Symptoms" mermaidId="e:AU-&gt;AW#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);html=1;fontSize=16;labelBackgroundColor=light-dark(#E8E8E88D,#2a2a2a8D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=light-dark(#333333,#cccccc);exitX=0.39;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="Serious Symptoms" id="H86Tj2IMx7CetnkT0-4N-107">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-48" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);html=1;fontSize=16;labelBackgroundColor=light-dark(#E8E8E88D,#2a2a2a8D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=light-dark(#333333,#cccccc);exitX=0.39;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-50">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="808" y="4637" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Provider Review" mermaidId="e:AU-&gt;AX#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);html=1;fontSize=16;labelBackgroundColor=light-dark(#E8E8E88D,#2a2a2a8D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=light-dark(#333333,#cccccc);exitX=0.99;exitY=0.75;entryX=0.5;entryY=0;" mermaidBaseValue="Provider Review" id="H86Tj2IMx7CetnkT0-4N-108">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-48" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);html=1;fontSize=16;labelBackgroundColor=light-dark(#E8E8E88D,#2a2a2a8D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=light-dark(#333333,#cccccc);exitX=0.99;exitY=0.75;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-51">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1067" y="4637" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:AX-&gt;AY#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="H86Tj2IMx7CetnkT0-4N-109">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-51" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-52">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:AY-&gt;AZ#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="H86Tj2IMx7CetnkT0-4N-110">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-52" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-53">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:AZ-&gt;BA#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="H86Tj2IMx7CetnkT0-4N-111">
+          <mxCell edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-53" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="H86Tj2IMx7CetnkT0-4N-54">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-114" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-112" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="H86Tj2IMx7CetnkT0-4N-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Select condtions" mermaidId="n:A" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Patient Visits Website" id="H86Tj2IMx7CetnkT0-4N-112">
+          <mxCell parent="H86Tj2IMx7CetnkT0-4N-1" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="215" x="302" y="110" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="H86Tj2IMx7CetnkT0-4N-142" edge="1" parent="H86Tj2IMx7CetnkT0-4N-1" source="H86Tj2IMx7CetnkT0-4N-31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.45;entryY=0.027;entryDx=0;entryDy=0;entryPerimeter=0;" target="H86Tj2IMx7CetnkT0-4N-34">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
