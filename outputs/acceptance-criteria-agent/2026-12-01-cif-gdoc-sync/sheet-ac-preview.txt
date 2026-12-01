@@ -1,0 +1,131 @@
+=================== ECURA-77
+AC-EPIC-CFG-US-009.1 — Define a Flag Rule
+1. In a condition's questionnaire, the user can mark an answer option as a red flag or a yellow flag. The other per-answer outcomes are hard stop and green.
+2. Each flag rule has a physician note naming what triggered it. The note is shown to the provider on the case.
+3. Each red-flag rule has one referral urgency, starting from the Referral Urgency column in CIF v7: ER (go to the emergency room now), Urgent Care (be seen today or within 24 hours), PCP (see your primary care provider within 1–2 weeks) or Redirect (start a different Ecura visit instead, e.g. Cold Sores). [Confirmed — E-1106-11, Dr. Perez email; CIF v7 Legend "Referral Urgency"]
+4. Pregnancy red flags use the urgency set in that CIF: usually PCP, with "or OB/midwife" added to the warning text (there is no separate OB/GYN level); Genital Herpes Outbreak, Menstrual Cramp, Shingles, Tickbite Prophylaxis and UTI set Urgent Care. [Confirmed — CIF v7 Legend "Referral Urgency" and each CIF's pregnancy question]
+5. Each flag rule can be linked to a rejection message from the Rejection Response Library (EPIC-CFG-US-015 / ECURA-89).
+6. A condition can be published with no red or yellow flag rules.
+7. [Needs Clarification — the 2026-11-03 design offers per-answer outcomes Green / Hard stop / Recommended care / Urgent care / Emergency screen (call 911) and has no yellow-flag option in the edit panel; it does not match the CIF v7 urgency levels (ER / Urgent Care / PCP / Redirect). Confirm the design will follow the CIF.]
+
+AC-EPIC-CFG-US-009.2 — How the Rules Act
+1. Flags are never shown to the patient during the questionnaire. The patient finishes it.
+2. A submitted visit with one or more red flags is declined by the system and shows the In-Person Care Recommendation with the highest urgency of the red flags triggered (EPIC-REF-US-003). The visit stays visible to the provider.
+3. The order is ER, then Urgent Care, then PCP, then Redirect; a Redirect never outranks a real referral (e.g. blisters with a fever: the fever's Urgent Care referral is shown). [Confirmed — CIF v7 Legend "Referral Urgency"]
+4. A visit with a yellow flag continues and reaches the provider with a yellow highlight and the rule's physician note.
+5. When a case has several flags, all are shown and the highest severity drives the highlight.
+6. [Needs Clarification — how the linked rejection message is used when the system declines at submit (Questions Sheet R33, MOM 2026-11-02 §9) rather than the physician releasing a pre-filled rejection (Requirements Summary L312); digests conflict #2.]
+7. [Needs Clarification — whether a provider may approve a red-flag visit after a patient's "genuine mistake" message (MOM 2026-11-02 A13, open).]
+
+AC-EPIC-CFG-US-009.3 — Change Without a Release
+1. Flag rules are saved as a draft and take effect only when published as a new questionnaire version.
+2. A published change applies to visits started after publishing.
+3. [Needs Clarification — the SRS says in-progress visits finish on the version they started; confirm. The 2026-10-26 call said red-flag logic needs a code change (KD 17); the internal check (MOM 2026-10-29 A12) is open.]
+
+AC-EPIC-CFG-US-009.4 — Access
+1. A Super Admin can create, edit and publish flag rules.
+2. A user with the Physician role cannot modify questionnaires or their flag rules.
+3. [Needs Clarification — Staff access; permissions pending A9.]
+=================== ECURA-311
+AC-EPIC-REF-US-003.1 — Shown immediately after submit
+1. When a submitted questionnaire has one or more red flags, the In-Person Care Recommendation is displayed immediately after submission, without waiting for Physician review.
+2. No ID, pharmacy or payment step is shown, and no prescription is issued.
+3. [Needs Clarification — the Requirements Summary and PRD say a red-flag patient "is told the visit is under review" and the Physician releases the rejection; Dr. Perez's Questions Sheet answer and the 10-26 and 11-02 calls say the system declines it and the referral shows at submit. Confirm the Requirements Summary rule is replaced.]
+
+AC-EPIC-REF-US-003.2 — Standard document content
+1. The page and document contain: Ecura Health logo and business name; the title "In-Person Care Recommendation"; the patient's full name; the date of submission; the condition selected; the standardized message that Ecura Health cannot provide treatment for the concern through its asynchronous service; the recommended level of care; and a statement that no consultation fee was charged.
+2. Layout and wording are the same for every condition; only the condition and the recommended level of care change.
+3. The page never names the red flag, the questionnaire answer or the exclusion criteria that triggered it.
+4. [Needs Clarification — the 10-29 call asked for "see your primary care" plus at least two nearby urgent cares on the referral page; these are not in Dr. Perez's written field list (Discussion Point 57).]
+
+AC-EPIC-REF-US-003.3 — Recommended level of care
+1. Each red flag has one urgency, set in the CIF v7 Referral Urgency column: ER ("immediate emergency evaluation, including calling 911 when appropriate"), Urgent Care ("evaluation at the nearest urgent care facility" — be seen today or within 24 hours), PCP (see your primary care provider within 1–2 weeks) or Redirect (start a different Ecura visit instead, e.g. Cold Sores). [Confirmed — Questions Sheet R33; CIF v7 Legend "Referral Urgency"]
+2. Pregnancy red flags use the urgency set in that CIF: usually PCP, with "or OB/midwife" added to the warning text (there is no separate OB/GYN level); Genital Herpes Outbreak, Menstrual Cramp, Shingles, Tickbite Prophylaxis and UTI set Urgent Care. [Confirmed — CIF v7 Legend "Referral Urgency" and each CIF's pregnancy question]
+3. When several red flags are triggered, only the highest urgency is shown, in the order ER, Urgent Care, PCP, Redirect; a Redirect never outranks a real referral (e.g. blisters with a fever: the fever's Urgent Care referral is shown). [Confirmed — CIF v7 Legend "Referral Urgency"]
+4. [Needs Clarification — CIF v7 sets the levels (ER / Urgent Care / PCP / Redirect), but 117 of its 325 red-flag rows (46 conditions) have no Referral Urgency; which level do those get? The R33 table's "often emergency/ophthalmology" wording is not in CIF v7 (Discussion Point 58).]
+5. [Needs Clarification — "nonurgent eligibility exclusions should be handled separately and should not automatically generate an urgent-care referral"; CIF v7 now has a PCP level (1–2 weeks) — confirm non-urgent red flags use PCP. Hard stops (wrong state, age, sex) stay on the hard-stop referral page (EPIC-ELIG-US-001).]
+
+AC-EPIC-REF-US-003.4 — Stored, downloadable and not charged
+1. The In-Person Care Recommendation can be downloaded as a PDF from the patient portal.
+2. The visit is not charged and shows the referral outcome in the portal.
+3. The original answers, triggered red flags and disposition are kept on the visit and are visible to the Physician, but not to the patient.
+4. [Needs Clarification — Dr. Perez may allow a Physician to approve a red-flag visit after a patient's "genuine mistake" message ("very limited option", 11-02 A13); not decided.]
+=================== ECURA-383
+AC-EPIC-DEC-US-012.1 — Choose the Level of Care
+1. Refer — In-Person opens "Refer for in-person care" with a required choice of recommended level of care.
+2. The dialog shows the patient charge as "$0.00 — no charge" and the resulting status "Referred — closed".
+3. [Needs Clarification — allowed levels in the physician Refer dialog. CIF v7 sets the intake red-flag levels as ER / Urgent Care / PCP / Redirect, with pregnancy usually "PCP (or OB/midwife)" and no separate OB/GYN level. Confirm the dialog uses the same levels (Redirect likely does not apply to a physician referral); the design still offers Urgent Care / Emergency / Emergency — call 911 / OB/GYN, and the Req Summary also lists specialist.]
+
+AC-EPIC-DEC-US-012.2 — Pre-filled Message and Note
+1. The patient message is pre-filled for the chosen level of care and can be edited by the Provider.
+2. The Provider can add an optional clarifying note that the patient sees on the portal referral page.
+3. The message and page never name the answer, red flag or exclusion criteria that led to the referral.
+4. [Needs Clarification — the design has no pre-filled or editable message in the Refer dialog; confirm the source text (New Auto-Response Templates B5 or the standard In-Person Care Recommendation)]
+
+AC-EPIC-DEC-US-012.3 — Outcome of Referral
+1. On confirmation no prescription is issued and the patient is not charged.
+2. The visit moves to the Referral issued tab with the level of care; the chart is signed and locked.
+3. The patient sees the referral page in the portal, stating no charge was made (EPIC-REF-US-002).
+4. The patient gets an SMS reading "Your Ecura Health visit has been reviewed. Your physician recommends an in-person evaluation. Log in to your portal for details." and an email notification; neither carries clinical detail.
+5. [Needs Clarification — the referral email text; and whether the physician referral also produces the downloadable In-Person Care Recommendation PDF (EPIC-REF-US-004)]
+
+AC-EPIC-DEC-US-012.4 — Scope
+1. This action applies to physician decisions during review only; referrals at hard stops and red flags at submit are handled by the intake (EPIC-ELIG-US-001, EPIC-REF-US-003), so stopped patients do not complete a visit.
+=================== ECURA-395
+AC-EPIC-DEC-US-008.1 — All Referrals
+1. The Referral issued tab lists every referral: those screened at intake and those decided by a provider.
+2. Each row shows the patient, visit ID, First visit or Returning, state, decision time, level of care referred to and flag.
+
+AC-EPIC-DEC-US-008.2 — Referrals for One Patient
+1. The patient's Visit History tab lists each referred visit with the outcome "Referred".
+2. [Needs Clarification — whether a per-patient list or filter of referrals is needed beyond the Visit History tab]
+
+AC-EPIC-DEC-US-008.3 — Referral Detail
+1. Each referral shows the recommended level of care and that no charge was made.
+2. [Needs Clarification — whether the provider can open the patient-facing In-Person Care Recommendation (PDF) from the case]
+3. Referrals screened at intake show the CIF v7 level: ER, Urgent Care, PCP or Redirect; a PCP referral for pregnancy shows "PCP (or OB/midwife)". [Confirmed — CIF v7 Legend "Referral Urgency"]
+4. [Needs Clarification — levels for provider-decided referrals follow EPIC-DEC-US-012 (ECURA-383), still open; the design shows Urgent Care, Emergency, Emergency — call 911, OB/GYN, with Primary care and Specialist in queue data. Whether a Redirect is listed as a referral at all, since the patient is sent to another Ecura visit rather than outside care.]
+=================== ECURA-454
+AC-EPIC-REF-US-004.1 — Download the recommendation
+1. A visit stopped by a red flag shows the In-Person Care Recommendation immediately after submission.
+2. The same document is downloadable as a PDF from the visit in the portal.
+3. No prescription is issued and the patient is not charged.
+4. [Needs Clarification — Req Summary says "referrals are pages, not files" and the AVS is the only PDF; Questions Sheet R33 (newer, higher) requires a portal PDF. Confirm the PDF replaces the page-only rule, and whether physician referrals/declines (EPIC-REF-US-002) also get the PDF.]
+
+AC-EPIC-REF-US-004.2 — Document fields
+1. The PDF shows the Ecura Health logo and business name and the title "In-Person Care Recommendation".
+2. The PDF shows the patient's full name, date of submission and the condition selected.
+3. The PDF shows the standardized message that Ecura Health cannot provide treatment for the concern through its asynchronous service.
+4. The PDF shows the recommended level of care from the CIF v7 Referral Urgency column: ER (immediate emergency evaluation, including calling 911 when appropriate), Urgent Care (nearest urgent care facility, today or within 24 hours) or PCP (primary care provider within 1–2 weeks; for pregnancy "or OB/midwife"), and states that no consultation fee was charged. [Confirmed — Questions Sheet R33; CIF v7 Legend "Referral Urgency"]
+5. Layout and wording are the same for every condition; only the condition and level of care vary.
+
+AC-EPIC-REF-US-004.3 — Level of care and privacy
+1. When more than one red flag is triggered, only the highest urgency is shown, in the order ER, Urgent Care, PCP, Redirect; a Redirect never outranks a real referral. [Confirmed — CIF v7 Legend "Referral Urgency"]
+2. The PDF never shows the triggering red flag, questionnaire response or exclusion criteria.
+3. Non-urgent eligibility exclusions do not generate an urgent-care recommendation.
+4. [Needs Clarification — when the only red flags triggered are Redirects (start a different Ecura visit), is an In-Person Care Recommendation PDF produced, or does the patient see a redirect to the other condition instead?]
+=================== ECURA-259
+AC-EPIC-MED-US-005.1 — Allergy rules out an option
+1. Every medication option that matches an allergy on file is shown greyed out and cannot be selected.
+2. The greyed option stays visible in the list; it is not hidden or removed.
+3. The greyed option shows the label "Allergy on file". [Confirmed — E-1106-02, Dr. Perez email]
+4. A summary line shows how many options are unavailable, e.g. "2 options are unavailable based on your answers".
+5. [Needs Clarification — the summary-line wording comes from the Thinkitive SRS and prototype UI only (OQ-s4-13)]
+
+AC-EPIC-MED-US-005.2 — Pregnancy or breastfeeding rules out an option
+1. Options unsafe in pregnancy or breastfeeding are hidden, not greyed out; safe options stay selectable. [Confirmed — E-1106-02, Dr. Perez email]
+2. When no safe option is left, the patient sees a message and cannot submit the visit (EPIC-MED-US-008). [Confirmed — E-1106-02, Dr. Perez email]
+3. The hide rules per condition are the HIDES rules listed under each question in CIF v7. [Confirmed — E-1106-02, Dr. Perez email]
+4. "Possibly — I could be pregnant" is treated the same as "Yes — I am currently pregnant": the same options are hidden. [Confirmed — CIF v7, pregnancy question in each CIF]
+5. After "Possibly", the patient is asked when her last period started and, if within the past 4 weeks, whether she has had sex without a condom or other birth control since. Only "within the past 4 weeks" plus "No" treats her as not pregnant, and the hide rules re-run on that status; every other answer keeps her as possibly pregnant. [Confirmed — CIF v7 Adaptive Interview Engine (CDC criteria)]
+6. "Trying to conceive" is set per condition in CIF v7: in most conditions it has no restriction; where the CIF gives it a hide rule (e.g. Melasma hides hydroquinone 4%, tretinoin and Tri-Luma; Rosacea hides doxycycline 40 mg) only that rule applies, and in Birth Control, Eyelash Growth, Facial Wrinkles and Period Delay it is a red flag (EPIC-CFG-US-009). [Confirmed — CIF v7, pregnancy question in each CIF]
+7. Pregnancy, breastfeeding and trying-to-conceive answers are asked fresh at every visit and never pre-filled. [Confirmed — CIF v7 Adaptive Interview Engine]
+
+AC-EPIC-MED-US-005.3 — Other intake answers
+1. Hide and grey rules are read from configuration per medication, not hard-coded per form (rule setup is EPIC-CFG-US-011).
+2. Options ruled out for medical safety — interacting medications, age and health conditions (e.g. Flight Anxiety propranolol, Vaginal Dryness flags) — are hidden. [Confirmed — E-1106-02, Dr. Perez email]
+3. [Needs Clarification — when an option is both hidden for medical safety and matches an allergy, it is hidden and no grey label is shown (inferred, OQ-s4-17)]
+
+AC-EPIC-MED-US-005.4 — Own history and ordering
+1. An option that caused side effects for the patient before is greyed out with the label "Caused side effects before" and cannot be selected. [Confirmed — E-1106-02, Dr. Perez email]
+2. An option that worked for the patient before is shown first; an option that did not help is shown last. [Confirmed — E-1106-02, Dr. Perez email]

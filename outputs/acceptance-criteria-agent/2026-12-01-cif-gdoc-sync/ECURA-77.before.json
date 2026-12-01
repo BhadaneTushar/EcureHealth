@@ -1,0 +1,608 @@
+{
+ "summary": "As a Provider, I should be able to define red and yellow flag rules for a condition, with the physician note,",
+ "description": {
+  "type": "doc",
+  "version": 1,
+  "content": [
+   {
+    "type": "paragraph",
+    "content": [
+     {
+      "type": "text",
+      "text": "As a Provider, I should be able to define red and yellow flag rules for a condition, with the physician note, linked rejection message and, for each red flag, an urgency of ER, Urgent Care, PCP or Redirect, without a release, so that clinical logic evolves with real cases."
+     }
+    ]
+   },
+   {
+    "type": "rule"
+   },
+   {
+    "type": "heading",
+    "attrs": {
+     "level": 4
+    },
+    "content": [
+     {
+      "type": "text",
+      "text": "AC-EPIC-CFG-US-009.1 — Define a Flag Rule"
+     }
+    ]
+   },
+   {
+    "type": "orderedList",
+    "attrs": {
+     "order": 1
+    },
+    "content": [
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "In a condition's questionnaire, the user can mark an answer option as a red flag or a yellow flag. The other per-answer outcomes are hard stop and green."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "Each flag rule has a physician note naming what triggered it. The note is shown to the provider on the case."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "Each red-flag rule has one referral urgency, starting from the Referral Urgency column in CIF v7: ER (go to the emergency room now), Urgent Care (be seen today or within 24 hours), PCP (see your primary care provider within 1–2 weeks) or Redirect (start a different Ecura visit instead, e.g. Cold Sores). [Confirmed — E-1106-11, Dr. Perez email; CIF v7 Legend \"Referral Urgency\"]"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "Pregnancy red flags use PCP, with \"or OB/midwife\" added to the warning text; there is no separate OB/GYN level. [Confirmed — CIF v7 Legend \"Referral Urgency\"]"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "Each flag rule can be linked to a rejection message from the Rejection Response Library (EPIC-CFG-US-015 / ECURA-89)."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "A condition can be published with no red or yellow flag rules."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "[Needs Clarification — the 2026-11-03 design offers per-answer outcomes Green / Hard stop / Recommended care / Urgent care / Emergency screen (call 911) and has no yellow-flag option in the edit panel; it does not match the CIF v7 urgency levels (ER / Urgent Care / PCP / Redirect). Confirm the design will follow the CIF.]"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "heading",
+    "attrs": {
+     "level": 4
+    },
+    "content": [
+     {
+      "type": "text",
+      "text": "AC-EPIC-CFG-US-009.2 — How the Rules Act"
+     }
+    ]
+   },
+   {
+    "type": "orderedList",
+    "attrs": {
+     "order": 1
+    },
+    "content": [
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "Flags are never shown to the patient during the questionnaire. The patient finishes it."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "A submitted visit with one or more red flags is declined by the system and shows the In-Person Care Recommendation with the highest urgency of the red flags triggered (EPIC-REF-US-003). The visit stays visible to the provider."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "The order is ER, then Urgent Care, then PCP, then Redirect; a Redirect never outranks a real referral (e.g. blisters with a fever: the fever's Urgent Care referral is shown). [Confirmed — CIF v7 Legend \"Referral Urgency\"]"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "A visit with a yellow flag continues and reaches the provider with a yellow highlight and the rule's physician note."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "When a case has several flags, all are shown and the highest severity drives the highlight."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "[Needs Clarification — how the linked rejection message is used when the system declines at submit (Questions Sheet R33, MOM 2026-11-02 §9) rather than the physician releasing a pre-filled rejection (Requirements Summary L312); digests conflict #2.]"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "[Needs Clarification — whether a provider may approve a red-flag visit after a patient's \"genuine mistake\" message (MOM 2026-11-02 A13, open).]"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "heading",
+    "attrs": {
+     "level": 4
+    },
+    "content": [
+     {
+      "type": "text",
+      "text": "AC-EPIC-CFG-US-009.3 — Change Without a Release"
+     }
+    ]
+   },
+   {
+    "type": "orderedList",
+    "attrs": {
+     "order": 1
+    },
+    "content": [
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "Flag rules are saved as a draft and take effect only when published as a new questionnaire version."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "A published change applies to visits started after publishing."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "[Needs Clarification — the SRS says in-progress visits finish on the version they started; confirm. The 2026-10-26 call said red-flag logic needs a code change (KD 17); the internal check (MOM 2026-10-29 A12) is open.]"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "heading",
+    "attrs": {
+     "level": 4
+    },
+    "content": [
+     {
+      "type": "text",
+      "text": "AC-EPIC-CFG-US-009.4 — Access"
+     }
+    ]
+   },
+   {
+    "type": "orderedList",
+    "attrs": {
+     "order": 1
+    },
+    "content": [
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "A Super Admin can create, edit and publish flag rules."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "A user with the Physician role cannot modify questionnaires or their flag rules."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "[Needs Clarification — Staff access; permissions pending A9.]"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "heading",
+    "attrs": {
+     "level": 4
+    },
+    "content": [
+     {
+      "type": "text",
+      "text": "Source documents"
+     }
+    ]
+   },
+   {
+    "type": "bulletList",
+    "content": [
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "Requirements Summary",
+          "marks": [
+           {
+            "type": "link",
+            "attrs": {
+             "href": "https://docs.google.com/document/d/1Vp7IVwFVGMeotzuca7QBoqUQuGbMFgCxuOXncn_1qQs/edit"
+            }
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " — §5, §6; L315; L312–318; L321, L365"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "MOM",
+          "marks": [
+           {
+            "type": "link",
+            "attrs": {
+             "href": "https://docs.google.com/document/d/1LVnijke7MenzgnBNN-ZeuwmJdpxxTpMUmp2a3KAcSm8/edit"
+            }
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " — 2026-10-26 (Discovery / workflow confirmation) §14 (KD 17); 2026-10-29 §13 [01:00:00]; 2026-10-26 §4 [00:10:00–00:15:00]; 2026-11-02 §9 [00:25:00], A13; 2026-10-29 §13; 2026-11-02 §13 [00:45:00–01:00:00], A9"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "SRS",
+          "marks": [
+           {
+            "type": "link",
+            "attrs": {
+             "href": "https://drive.google.com/file/d/1_1V01ir28CuGcgp9sKmzc_ThIKNdwkt9/view"
+            }
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " — Phase 1 (30-Oct-2026) US-14.3; Phase 1 (30-Oct-2026) §1.4; US-14.3"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "CIF Library",
+          "marks": [
+           {
+            "type": "link",
+            "attrs": {
+             "href": "https://drive.google.com/file/d/1smiLFOztDHhjPajoxgpQZbSybZ2OzqDs/view"
+            }
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " — Legend p3 (YELLOW FLAG)"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "Questions Sheet",
+          "marks": [
+           {
+            "type": "link",
+            "attrs": {
+             "href": "https://docs.google.com/spreadsheets/d/1CL2nt8cN8SGHpnaktleZG3-kWHKFn1BSGiaGJGjTNWw/edit"
+            }
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " — (Dr. Perez answers) §2 Red-flag logic Q1; (Dr. Perez answers) Note: Referral Flow Clarification; R10, R33; R33"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "transcript",
+          "marks": [
+           {
+            "type": "link",
+            "attrs": {
+             "href": "https://docs.google.com/document/d/10Vr_ELBfyA_TqUfbZMfdVOq7MYVS7h3rzjTQ_3DcFik/edit"
+            }
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " — 2026-10-29 L573"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "Live design",
+          "marks": [
+           {
+            "type": "link",
+            "attrs": {
+             "href": "https://erica-khaki.vercel.app"
+            }
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " — /admin#questionnaires (06-matrix-config row \"Questionnaire editor\", UI)"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "CIF v7 — Complete CIF (Dr. Perez GDoc, shared 2026-12-01), Legend \"Referral Urgency\""
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "status": {
+  "self": "https://thinkitive-ecura.atlassian.net/rest/api/3/status/3",
+  "description": "",
+  "iconUrl": "https://thinkitive-ecura.atlassian.net/images/icons/statuses/inprogress.png",
+  "name": "In Progress",
+  "id": "3",
+  "statusCategory": {
+   "self": "https://thinkitive-ecura.atlassian.net/rest/api/3/statuscategory/4",
+   "id": 4,
+   "key": "indeterminate",
+   "colorName": "yellow",
+   "name": "In Progress"
+  }
+ }
+}

@@ -66,6 +66,7 @@ const ALIASES = {
   description: ['description', 'point to discuss'],
   vendors: ['preferred vendors'],
   storyId: ['user story id', 'story id'],
+  legacyId: ['legacy id', 'legacy story id'],
   sourceRef: ['source reference', 'source'],
   meetingRef: [
     'meeting / call reference',
@@ -85,6 +86,7 @@ const ALIASES = {
 const TRACE_KEYS = ['storyId', 'sourceRef', 'notes'];
 const HEADER_OF = {
   storyId: 'User Story ID',
+  legacyId: 'Legacy ID',
   sourceRef: 'Source Reference',
   meetingRef: 'Meeting or Call Reference',
   designRef: 'Design or Prototype Reference',
