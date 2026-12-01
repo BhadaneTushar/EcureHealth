@@ -1,0 +1,11 @@
+const fs=require('fs'),path=require('path');
+const root=path.resolve(__dirname,'../../..');const G=path.resolve(root,'.gdrive-mcp');
+const {google:g}=require(G+'/node_modules/googleapis');
+const k=JSON.parse(fs.readFileSync(G+'/gcp-oauth.keys.json','utf8'));const c=k.installed||k.web;
+const auth=new g.auth.OAuth2(c.client_id,c.client_secret);
+auth.setCredentials(JSON.parse(fs.readFileSync(G+'/.gdrive-server-credentials.json','utf8')));g.options({auth});
+const S=g.sheets('v4').spreadsheets;
+(async()=>{const id=process.argv[2];
+const v=await S.values.batchGet({spreadsheetId:id,ranges:["'QA Dashboard'!A1:P146","'_dash_calc'!Q1:AH40","'Summary'!A1:N19"],valueRenderOption:'FORMULA'});
+v.data.valueRanges.forEach(vr=>{console.log('==',vr.range);(vr.values||[]).forEach((x,i)=>{const s=x.map((y,j)=>y===''?'':j+':'+String(y).slice(0,140)).filter(Boolean);if(s.length)console.log(i+1,s.join(' ¦ '))})});
+})().catch(e=>{console.error(e.message);process.exit(1)});

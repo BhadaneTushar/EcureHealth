@@ -1,0 +1,506 @@
+{
+ "summary": "As a Patient, I should see only the medication options that are medically safe for me, with unsafe ones greyed out with a short reason, so that I understand my choices and cannot pick an unsafe option.",
+ "description": {
+  "type": "doc",
+  "version": 1,
+  "content": [
+   {
+    "type": "heading",
+    "attrs": {
+     "level": 4
+    },
+    "content": [
+     {
+      "type": "text",
+      "text": "User Story (full text)"
+     }
+    ]
+   },
+   {
+    "type": "paragraph",
+    "content": [
+     {
+      "type": "text",
+      "text": "As a Patient, I should see only the medication options that are medically safe for me, with options ruled out by my own history (an allergy on file or side effects I had before) greyed out with a short label, an option that worked for me before shown first and one that did not help shown last, so that I understand my choices and cannot pick an unsafe option."
+     }
+    ]
+   },
+   {
+    "type": "paragraph",
+    "content": [
+     {
+      "type": "text",
+      "text": "The summary field is shortened because Jira caps it at 255 characters; this paragraph is the verbatim text from the User Stories Sheet (EPIC-MED-US-005)."
+     }
+    ]
+   },
+   {
+    "type": "heading",
+    "attrs": {
+     "level": 4
+    },
+    "content": [
+     {
+      "type": "text",
+      "text": "AC-EPIC-MED-US-005.1 — Allergy rules out an option"
+     }
+    ]
+   },
+   {
+    "type": "orderedList",
+    "attrs": {
+     "order": 1
+    },
+    "content": [
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "Every medication option that matches an allergy on file is shown greyed out and cannot be selected."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "The greyed option stays visible in the list; it is not hidden or removed."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "The greyed option shows the label \"Allergy on file\". [Confirmed — E-1106-02, Dr. Perez email]"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "A summary line shows how many options are unavailable, e.g. \"2 options are unavailable based on your answers\"."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "[Needs Clarification — the summary-line wording comes from the Thinkitive SRS and prototype UI only (OQ-s4-13)]"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "heading",
+    "attrs": {
+     "level": 4
+    },
+    "content": [
+     {
+      "type": "text",
+      "text": "AC-EPIC-MED-US-005.2 — Pregnancy or breastfeeding rules out an option"
+     }
+    ]
+   },
+   {
+    "type": "orderedList",
+    "attrs": {
+     "order": 1
+    },
+    "content": [
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "Options unsafe in pregnancy or breastfeeding are hidden, not greyed out; safe options stay selectable. [Confirmed — E-1106-02, Dr. Perez email]"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "When no safe option is left, the patient sees a message and cannot submit the visit (EPIC-MED-US-008). [Confirmed — E-1106-02, Dr. Perez email]"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "The hide rules per condition are the HIDES rules listed under each question in CIF v7. [Confirmed — E-1106-02, Dr. Perez email]"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "\"Possibly — I could be pregnant\" is treated the same as \"Yes — I am currently pregnant\": the same options are hidden. [Confirmed — CIF v7, pregnancy question in each CIF]"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "After \"Possibly\", the patient is asked when her last period started and, if within the past 4 weeks, whether she has had sex without a condom or other birth control since. Only \"within the past 4 weeks\" plus \"No\" treats her as not pregnant, and the hide rules re-run on that status; every other answer keeps her as possibly pregnant. [Confirmed — CIF v7 Adaptive Interview Engine (CDC criteria)]"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "\"Trying to conceive\" is set per condition in CIF v7: in most conditions it has no restriction; where the CIF gives it a hide rule (e.g. Melasma hides hydroquinone 4%, tretinoin and Tri-Luma; Rosacea hides doxycycline 40 mg) only that rule applies, and in Birth Control, Eyelash Growth, Facial Wrinkles and Period Delay it is a red flag (EPIC-CFG-US-009). [Confirmed — CIF v7, pregnancy question in each CIF]"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "Pregnancy, breastfeeding and trying-to-conceive answers are asked fresh at every visit and never pre-filled. [Confirmed — CIF v7 Adaptive Interview Engine]"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "heading",
+    "attrs": {
+     "level": 4
+    },
+    "content": [
+     {
+      "type": "text",
+      "text": "AC-EPIC-MED-US-005.3 — Other intake answers"
+     }
+    ]
+   },
+   {
+    "type": "orderedList",
+    "attrs": {
+     "order": 1
+    },
+    "content": [
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "Hide and grey rules are read from configuration per medication, not hard-coded per form (rule setup is EPIC-CFG-US-011)."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "Options ruled out for medical safety — interacting medications, age and health conditions (e.g. Flight Anxiety propranolol, Vaginal Dryness flags) — are hidden. [Confirmed — E-1106-02, Dr. Perez email]"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "[Needs Clarification — when an option is both hidden for medical safety and matches an allergy, it is hidden and no grey label is shown (inferred, OQ-s4-17)]"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "heading",
+    "attrs": {
+     "level": 4
+    },
+    "content": [
+     {
+      "type": "text",
+      "text": "AC-EPIC-MED-US-005.4 — Own history and ordering"
+     }
+    ]
+   },
+   {
+    "type": "orderedList",
+    "attrs": {
+     "order": 1
+    },
+    "content": [
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "An option that caused side effects for the patient before is greyed out with the label \"Caused side effects before\" and cannot be selected. [Confirmed — E-1106-02, Dr. Perez email]"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "An option that worked for the patient before is shown first; an option that did not help is shown last. [Confirmed — E-1106-02, Dr. Perez email]"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "heading",
+    "attrs": {
+     "level": 4
+    },
+    "content": [
+     {
+      "type": "text",
+      "text": "Source documents"
+     }
+    ]
+   },
+   {
+    "type": "bulletList",
+    "content": [
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "Requirements Summary",
+          "marks": [
+           {
+            "type": "link",
+            "attrs": {
+             "href": "https://docs.google.com/document/d/1Vp7IVwFVGMeotzuca7QBoqUQuGbMFgCxuOXncn_1qQs/edit"
+            }
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " — §2 (Medication availability); L133, L139; L136; L142"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "CIF Library",
+          "marks": [
+           {
+            "type": "link",
+            "attrs": {
+             "href": "https://drive.google.com/file/d/1smiLFOztDHhjPajoxgpQZbSybZ2OzqDs/view"
+            }
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " — Flight Anxiety pp. 116–117 (\"Propranolol should not appear in treatment option\"), Vaginal Dryness p338 (\"Hard Stop for hormonal options\"); Flight Anxiety pp. 116–117, Vaginal Dryness p338"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "MOM",
+          "marks": [
+           {
+            "type": "link",
+            "attrs": {
+             "href": "https://docs.google.com/document/d/1LVnijke7MenzgnBNN-ZeuwmJdpxxTpMUmp2a3KAcSm8/edit"
+            }
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " — 2026-08-22 [00:04:10]; 2026-11-02 §12 [00:35:00–00:45:00]"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "PRD",
+          "marks": [
+           {
+            "type": "link",
+            "attrs": {
+             "href": "https://drive.google.com/file/d/1XSVWtIl-a_O9HCjDrxXDkPLPA2HSuBNp/view"
+            }
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " — §6.5"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "listItem",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "CIF v7 — Complete CIF (Dr. Perez GDoc, shared 2026-12-01), Adaptive Interview Engine (pregnancy follow-ups) and each CIF's pregnancy question"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "status": {
+  "self": "https://thinkitive-ecura.atlassian.net/rest/api/3/status/10005",
+  "description": "",
+  "iconUrl": "https://thinkitive-ecura.atlassian.net/",
+  "name": "Ready to Work",
+  "id": "10005",
+  "statusCategory": {
+   "self": "https://thinkitive-ecura.atlassian.net/rest/api/3/statuscategory/2",
+   "id": 2,
+   "key": "new",
+   "colorName": "blue-gray",
+   "name": "To Do"
+  }
+ }
+}
