@@ -1,0 +1,224 @@
+{
+  "tab": "11 Condition Catalogue",
+  "rows": [
+    {
+      "id": "TS-CAT-077",
+      "decision": "KEEP_DEFECT",
+      "reason": "App's \"Red flag\" outcome proceeds to priority physician review with no referral, but the client decided any red flag sends the patient straight to the referral screen on Submit, uncharged (config-screens-decisions-2026-11-23.md).",
+      "old": {}
+    },
+    {
+      "id": "TS-CAT-025",
+      "decision": "REWRITE",
+      "reason": "The app's Intake column shows the form type (\"Standard\") and Medications shows \"—\" when none; no recorded client decision requires a CIF name/version there.",
+      "old": {
+        "Test Scenario": "Verify that the Conditions list shows each condition with its category, medications, intake version, status and price",
+        "Test Steps": "1. Open Conditions\n2. Read each row",
+        "Test Data": "UTI, Live, $39.99",
+        "Expected Result": "1. Each row shows category, medications, intake, status and price\n2. The intake column shows the condition's own CIF and version, or \"None\" for a Draft or Coming soon condition; \"Standard\" is never shown"
+      },
+      "set": {
+        "Test Scenario": "Verify that the Conditions list shows each condition with its category, medications, intake type, status and price",
+        "Test Steps": "1. Open Configuration › Conditions\n2. Read the table headers\n3. Read the Pink eye row",
+        "Test Data": "Pink eye · Infections & Allergies · no medications · Coming soon · $39.99",
+        "Expected Result": "1. The Conditions tab opens with the All / Live / Coming soon / Archived chips, \"Search conditions\" and the \"All categories\" filter\n2. The headers are Condition · Category · Medications · Intake · Status · Price · Actions\n3. The row shows Pink eye, Infections & Allergies, \"—\" for Medications, \"Standard\" for Intake, Coming soon, $39.99 and \"Edit Pink eye\""
+      }
+    },
+    {
+      "id": "TS-CAT-028",
+      "decision": "REWRITE",
+      "reason": "The app's Status help text says \"Coming soon opens a notify-me page.\"; no recorded client decision forbids the notify-me page, so the scenario follows the built behaviour.",
+      "old": {
+        "Test Scenario": "Verify that a Coming soon condition is not displayed anywhere on the website and cannot be started, including by direct link or request",
+        "Pre-Conditions": "A condition is Coming soon",
+        "Test Steps": "1. As a visitor, look for the condition on the home page, in search, on its category page and in Browse all conditions\n2. Open its page link directly\n3. Try to start a visit by direct link or request",
+        "Test Data": "Condition: Hair loss (Coming soon)",
+        "Expected Result": "1. The condition is in no tile, listing, search result or category page; there is no Coming soon label and no notify-me page\n2. Its direct link shows \"This condition is not available.\" with a link to Browse all conditions\n3. No visit can be started by any route"
+      },
+      "set": {
+        "Test Scenario": "Verify that a Coming soon condition opens a notify-me page on the website and cannot be started by any route",
+        "Pre-Conditions": "Pink eye set to Status \"Coming soon\" and published (Configuration › Conditions › \"Edit Pink eye\" › \"Listing & pricing\")",
+        "Test Steps": "1. Open Configuration › Conditions › \"Edit Pink eye\" › \"Listing & pricing\" and read the help text under \"Status\"\n2. As a visitor, look for the condition on the home page, in search and on its category page\n3. Open its page link directly\n4. Try to start a visit by direct link or request",
+        "Test Data": "Condition: Pink eye (Infections & Allergies, Coming soon)",
+        "Expected Result": "1. The help text reads \"Coming soon opens a notify-me page.\"\n2. Wherever Pink eye is listed, selecting it opens the notify-me page, not a visit start\n3. The direct link opens the notify-me page\n4. No visit can be started by any route"
+      }
+    },
+    {
+      "id": "TS-CAT-007",
+      "decision": "REWRITE",
+      "reason": "The app gives each condition its own questionnaire automatically under its category, with no link control, and the Conditions list shows the intake type rather than a CIF name/version.",
+      "old": {
+        "Test Scenario": "Verify that each condition is linked to one questionnaire and the Conditions list shows the linked intake and its version",
+        "Pre-Conditions": "Published questionnaires exist",
+        "Test Steps": "1. Link a condition to a questionnaire and save\n2. Read the Conditions list",
+        "Test Data": "UTI → UTI CIF v3",
+        "Expected Result": "1. Only one questionnaire can be linked\n2. The list shows the intake and version"
+      },
+      "set": {
+        "Test Scenario": "Verify that each condition has exactly one questionnaire of its own under its category and the Conditions list shows its intake type",
+        "Pre-Conditions": "Condition \"Pink eye\" exists in category Infections & Allergies",
+        "Test Steps": "1. Open Configuration › Questionnaires › Infections & Allergies and read the Pink eye row\n2. Select \"Open\" on Pink eye\n3. Open Configuration › Conditions › \"Edit Pink eye\" and look for a control to link a different questionnaire\n4. Read the Intake column of the Pink eye row in Configuration › Conditions",
+        "Test Data": "Pink eye (Infections & Allergies)",
+        "Expected Result": "1. Pink eye is listed once, with its Questions, Outcomes and Version (\"Not published\" until its first publish)\n2. The questionnaire editor opens with breadcrumb Questionnaires › Infections & Allergies › Pink eye and a version badge\n3. There is no control to link another questionnaire; the condition keeps its own one\n4. The Intake column shows \"Standard\""
+      }
+    },
+    {
+      "id": "TS-CAT-008",
+      "decision": "REWRITE",
+      "reason": "The app has no remapping between CIF versions; the per-condition questionnaire is versioned by Publish, so the scenario tests that new visits get the latest published version.",
+      "old": {
+        "Test Scenario": "Verify that a patient who starts a condition's visit gets that condition's published questionnaire, and remapping changes it for new visits",
+        "Pre-Conditions": "UTI linked to CIF v3",
+        "Test Steps": "1. As a patient, start a UTI visit\n2. Remap UTI to CIF v4 and publish\n3. Start another UTI visit",
+        "Test Data": "CIF v3 → v4",
+        "Expected Result": "1. The first visit gets v3\n2. The second visit gets v4"
+      },
+      "set": {
+        "Test Scenario": "Verify that a patient who starts a condition's visit gets that condition's latest published questionnaire, and publishing a new version changes it for new visits",
+        "Pre-Conditions": "Pink eye is Live and its questionnaire (Configuration › Questionnaires › Infections & Allergies › \"Open\" Pink eye) is published with the health question \"How long have your eye symptoms lasted?\"",
+        "Test Steps": "1. As a patient, start a Pink eye visit and read the health question\n2. In Configuration › Questionnaires › Infections & Allergies › \"Open\" Pink eye, change the \"Help text\" of that question and select \"Publish\"\n3. As another patient, start a Pink eye visit and read the same question",
+        "Test Data": "New help text \"Count from the first day your eye felt gritty or sticky\"; patients Maya Thornton and Hannah Kowalski (synthetic)",
+        "Expected Result": "1. The first visit shows the question without the new help text\n2. Publish succeeds and the version badge moves to the next published version\n3. The second visit shows the new help text"
+      }
+    },
+    {
+      "id": "TS-CAT-078",
+      "decision": "REWRITE",
+      "reason": "The app has no return questionnaire or mapping screen; the return flow is the per-condition \"Simplified return visit within N months\" setting (\"Returning patients get the shorter questionnaire.\").",
+      "old": {
+        "Test Scenario": "Verify that the return questionnaire is one shared return engine with condition-specific variable blocks, not a separate form per condition",
+        "Pre-Conditions": "UTI and Yeast infection set for simplified return",
+        "Test Steps": "1. Open the questionnaire mapping for UTI and for Yeast infection\n2. Read the return questionnaire each one maps to\n3. Start a return visit for each as a returning patient and compare the questions",
+        "Test Data": "Returning patients: Maya Thornton (UTI 3 months ago), Hannah Kowalski (yeast infection 4 months ago)",
+        "Expected Result": "1. Both conditions map to the same return engine; no separate return form exists per condition\n2. Each return visit shows the shared return questions plus its own condition block\n3. The UTI block never appears on the yeast return visit, and the reverse"
+      },
+      "set": {
+        "Test Scenario": "Verify that the \"Simplified return visit within N months\" setting gives returning patients the shorter questionnaire with only their own condition's questions, and no separate return form exists per condition",
+        "Pre-Conditions": "UTI and Yeast infection exist and are Live, each with \"Simplified return visit within 6 months\" set under \"Visit rules\" and published",
+        "Test Steps": "1. Open Configuration › Conditions › \"Edit UTI\" › \"Visit rules\" and read \"Simplified return visit within N months\"; repeat for Yeast infection\n2. Look in Configuration › Questionnaires for a separate return questionnaire for UTI or Yeast infection\n3. As Maya Thornton, start a UTI visit\n4. As Hannah Kowalski, start a yeast infection visit\n5. As Rosa Delgado, start a UTI visit",
+        "Test Data": "Returning patients: Maya Thornton (UTI 3 months ago), Hannah Kowalski (yeast infection 4 months ago), Rosa Delgado (UTI 8 months ago); window 6 months",
+        "Expected Result": "1. Both show 6 months with the help text \"Returning patients get the shorter questionnaire.\"\n2. No separate return questionnaire exists per condition\n3. Maya gets the shorter questionnaire with UTI questions only\n4. Hannah gets the shorter questionnaire with yeast infection questions only; no UTI question appears\n5. Rosa, outside the window, gets the full UTI questionnaire"
+      }
+    },
+    {
+      "id": "TS-CAT-047",
+      "decision": "REWRITE",
+      "reason": "The condition editor has Save draft / Publish with no Preview and shows the fixed help text \"changes are proposed to Dr. Perez\"; no recorded client decision forbids that text.",
+      "old": {
+        "Test Scenario": "Verify that the Super Admin publishes clinical wording edits through draft, preview and publish with no separate approval step",
+        "Pre-Conditions": "Signed in as Super Admin; a condition description edit is saved as a draft",
+        "Test Steps": "1. Edit clinical wording in the description and save the draft\n2. Preview the condition page\n3. Publish\n4. Open the condition page on the website\n5. As the Physician and as Staff, open the condition editor",
+        "Test Data": "Edited clinical sentence",
+        "Expected Result": "1. The draft is not shown on the website and the preview shows the edited wording\n2. Publish needs no approval step and the website shows the new wording at once\n3. No \"proposed to Dr. Perez\" label or approval request appears\n4. The Physician and Staff cannot edit or publish condition content"
+      },
+      "set": {
+        "Test Scenario": "Verify that the Super Admin edits a condition's clinical wording in \"Description\" and publishes it through Save draft and Publish with no separate approval step",
+        "Pre-Conditions": "Signed in as Super Admin; Pink eye is Live",
+        "Test Steps": "1. Open Configuration › Conditions › \"Edit Pink eye\" › \"Patient-facing content\" and read the help text under \"Description\"\n2. Edit the clinical wording in \"Description\" and select \"Save draft\"\n3. Open the Pink eye page on the website\n4. Reopen \"Edit Pink eye\" and select \"Publish\"\n5. Open the Pink eye page on the website again\n6. As the Physician and as Staff, open Configuration › Conditions",
+        "Test Data": "New description: \"Pink eye (conjunctivitis) causes redness, itching and discharge in one or both eyes.\"",
+        "Expected Result": "1. The help text reads \"Clinical wording is stored exactly as supplied; changes are proposed to Dr. Perez.\"\n2. The draft saves\n3. The website still shows the old wording\n4. Publish completes with no approval request and the footer shows \"Published <today's date>\"\n5. The website shows the new wording\n6. The Physician and Staff cannot edit or publish condition content"
+      }
+    },
+    {
+      "id": "TS-CAT-011",
+      "decision": "REWRITE",
+      "reason": "\"Visit rules\" has only the \"Clinical photos required\" switch (no minimum count, per-view label, guidance or sample image fields) and no recorded client decision requires those fields.",
+      "old": {
+        "Test Scenario": "Verify that the condition editor's Clinical photos section sets photos required on or off, the minimum count, and a label, guidance and optional sample image for each view",
+        "Pre-Conditions": "Condition editor open",
+        "Test Steps": "1. Open the Clinical photos section of a new condition and read the starting text\n2. Turn on photos required\n3. Set a minimum of 2 photos with a label and guidance for each view and attach a sample image to one\n4. Save and publish",
+        "Test Data": "Cold sores: \"Close-up of lip\", \"Side view\"",
+        "Expected Result": "1. The section starts with the condition's CIF v7 photo text\n2. Required, minimum count, labels, guidance and the sample image all save\n3. The patient photo step shows the 2 views with their labels, guidance and the sample image"
+      },
+      "set": {
+        "Test Scenario": "Verify that the \"Clinical photos required\" switch in the condition editor adds or removes the photo step, with per-view instructions, in the patient intake",
+        "Pre-Conditions": "Pink eye is Live; condition editor open",
+        "Test Steps": "1. Open Configuration › Conditions › \"Edit Pink eye\" › \"Visit rules\" and read the \"Clinical photos required\" help text\n2. Turn on \"Clinical photos required\" and select \"Publish\"\n3. As a patient, start a Pink eye visit and go through the intake\n4. Turn off \"Clinical photos required\" and select \"Publish\"\n5. As another patient, start a Pink eye visit",
+        "Test Data": "Pink eye (Infections & Allergies); patients Maya Thornton and Hannah Kowalski (synthetic)",
+        "Expected Result": "1. The help text reads \"Adds the photo step, with per-view instructions, to the intake.\"\n2. The setting publishes\n3. The intake includes the photo step with per-view instructions\n4. The setting publishes\n5. The intake has no photo step"
+      }
+    },
+    {
+      "id": "TS-CAT-054",
+      "decision": "REWRITE",
+      "reason": "The app models recurrence as one \"Recurrence limit\" (N visits in N months; beyond it: explanation and referral, no charge) and the CIF cross-visit flag levels are still not physician-approved (cif-gdoc-sync-2026-12-01.md), so no recorded decision contradicts it.",
+      "old": {
+        "Test Scenario": "Verify that the CIF v7 recurrence values are loaded as editable flags per condition, not as hard stops",
+        "Pre-Conditions": "Fresh configuration; Super Admin signed in",
+        "Test Steps": "1. Open the recurrence setting of BV, yeast infection, cold sores, gout, menstrual cramps and UTI\n2. Change one value and publish\n3. Start a visit for a patient above one Yellow threshold",
+        "Test Data": "BV 3rd visit/12 mo → Red; yeast ≥2 previous episodes/12 mo → Red (1 → Yellow); cold sores 3rd/12 mo → Yellow; gout 2nd/12 mo → Yellow; menstrual cramps 3rd/6 mo → Yellow; UTI \"3 or more UTIs\" → Red (CIF v7)",
+        "Expected Result": "1. Each condition shows the CIF v7 value and flag level, and each value is editable per condition\n2. A Yellow recurrence lets the visit continue and reaches the queue with a yellow flag\n3. No recurrence value stops the visit before the questionnaire starts"
+      },
+      "set": {
+        "Test Scenario": "Verify that each condition's \"Recurrence limit\" is editable and a patient beyond it gets an explanation and referral with no charge",
+        "Pre-Conditions": "Super Admin signed in; Pink eye is Live",
+        "Test Steps": "1. Open Configuration › Conditions › \"Edit Pink eye\" › \"Visit rules\" and read \"Recurrence limit\"\n2. Set it to 3 visits in 12 months and select \"Publish\"\n3. Reopen \"Edit Pink eye\" and read the value\n4. As Priya Nair, start a Pink eye visit\n5. As Daniel Okafor, start a Pink eye visit",
+        "Test Data": "Limit 3 visits in 12 months; Priya Nair (2 Pink eye visits in the last 12 months); Daniel Okafor (3 Pink eye visits in the last 12 months)",
+        "Expected Result": "1. \"Recurrence limit\" shows N visits in N months with the help text \"Beyond this: explanation and referral, no charge.\"\n2. The change publishes\n3. The value shows 3 visits in 12 months\n4. Priya's visit continues normally\n5. Daniel sees an explanation and a referral and is not charged"
+      }
+    },
+    {
+      "id": "TS-CAT-016",
+      "decision": "REWRITE",
+      "reason": "The Add medication dialog has NDC rows, Name/Strength/Form, Dispense (not Quantity), Role and no condition link or ScriptSure look-up; conditions are linked from the condition editor.",
+      "old": {
+        "Test Scenario": "Verify that the user can add a medication by NDC with its strength, form, directions, quantity, refills, duration, first-line role and conditions, linked to the ScriptSure medication",
+        "Pre-Conditions": "Signed in as Super Admin",
+        "Test Steps": "1. Add a medication by NDC\n2. Fill every field and link UTI\n3. Save\n4. Open it in the library",
+        "Test Data": "NDC 00000-0000-00 (synthetic); nitrofurantoin 100 mg capsule; 1 cap BID; qty 10; refills 0; 5 days; first-line",
+        "Expected Result": "1. All fields save\n2. It is linked to the ScriptSure medication by NDC"
+      },
+      "set": {
+        "Test Scenario": "Verify that the user can add a medication by NDC with its name, strength, form, default directions, dispense, refills, duration and First-line role, and link it to a condition from the condition editor",
+        "Pre-Conditions": "Signed in as Super Admin; condition UTI exists",
+        "Test Steps": "1. Open Configuration › Medication library › \"Add medication\"\n2. Under NDC enter Variant, NDC and Labeler\n3. Fill \"Name\", \"Strength\", \"Form\", \"Default directions\", \"Dispense\", \"Refills\", \"Duration\" and set \"Role\" to \"First-line\"\n4. Select \"Add medication\"\n5. In Configuration › Conditions › \"Edit UTI\" › \"Medications shown on the website\" select \"Add medication\", pick it and select \"Publish\"\n6. Open it in the Medication library",
+        "Test Data": "Variant 100 mg; NDC 00000-0000-00 (synthetic); Labeler Northfield Pharma (synthetic); Name nitrofurantoin; Strength 100 mg; Form Capsule; Default directions \"1 capsule twice daily\"; Dispense 10; Refills 0; Duration 5 days; Role First-line",
+        "Expected Result": "1. The Add medication dialog opens\n2. The NDC row accepts Variant, NDC and Labeler\n3. Name, Strength and Form (required) and the other fields accept the values\n4. The medication is added to the library\n5. It shows in UTI's medications table (Medication · Form · Strength) and publishes\n6. All entered values are saved"
+      }
+    },
+    {
+      "id": "TS-CAT-061",
+      "decision": "REWRITE",
+      "reason": "Restrictions are set per answer option in the questionnaire editor (\"+ Restrict medication\", action \"Hide\"), the Questionnaire-tab design the client approved (config-screens-decisions-2026-11-23.md); no grey-out action or allergy/pregnancy/weight types exist.",
+      "old": {
+        "Test Scenario": "Verify that each restriction type applies its rule's action: the medication is greyed out with a reason, or hidden with no reason",
+        "Pre-Conditions": "Restrictions configured on a medication",
+        "Test Steps": "1. Start visits as patients matching an allergy, pregnancy, breastfeeding, weight and question-answer restriction\n2. Read the medication list each time",
+        "Test Data": "Restricted: nitrofurantoin; patients with each matching answer",
+        "Expected Result": "1. Each medication is greyed out or hidden as its rule's action says\n2. A greyed-out medication shows its reason\n3. A hidden medication is not shown and no reason is given"
+      },
+      "set": {
+        "Test Scenario": "Verify that a medication restricted on a questionnaire answer option is hidden, with no reason, from a patient who picks that answer",
+        "Pre-Conditions": "Configuration › Questionnaires › Infections & Allergies › \"Open\" Pink eye: health question \"Are you allergic to sulfa drugs?\" with answer option \"Yes\" set to \"+ Restrict medication\" sulfacetamide sodium 10% ophthalmic solution (Hide); the medication is in the Medication library and in Pink eye's \"Medications shown on the website\"; published",
+        "Test Steps": "1. In the Pink eye questionnaire editor, open \"+ Restrict medication\" on the \"Yes\" option and read the action choices\n2. As a patient, start a Pink eye visit, answer \"Yes\" and read the medication list\n3. As another patient, start a Pink eye visit, answer \"No\" and read the medication list",
+        "Test Data": "Restricted: sulfacetamide sodium 10% ophthalmic solution; patients Maya Thornton (Yes) and Hannah Kowalski (No)",
+        "Expected Result": "1. \"Select medication\" lists library medications and the action is \"Hide\"\n2. The medication is not shown and no reason is given\n3. The medication is shown"
+      }
+    },
+    {
+      "id": "TS-CAT-065",
+      "decision": "KEEP_DATA",
+      "reason": "Only seed data is missing: QA has one category (Infections & Allergies) while the client set seven (config-screens-decisions-2026-11-23.md, questions-sheet-triage-2026-12-01.md); seed the seven named categories on QA before running.",
+      "old": {}
+    },
+    {
+      "id": "TS-CAT-075",
+      "decision": "REWRITE",
+      "reason": "The condition editor has only a \"Status\" select with no scheduled activation/deactivation time, and no recorded client decision requires scheduling, so the scenario tests that a Status change takes effect on publish.",
+      "old": {
+        "Test Scenario": "Verify that a condition becoming active or inactive takes effect at the right moment in practice time",
+        "Pre-Conditions": "Condition with a future activation or deactivation time set",
+        "Test Steps": "1. Set a condition to activate at a specific future time in practice time\n2. Check the public website one minute before that time\n3. Check it at the time itself and one minute after\n4. Repeat for a deactivation set just before midnight",
+        "Test Data": "An activation time and a deactivation just before midnight, practice time",
+        "Expected Result": "1. Before the time the condition is not offered and after it is\n2. The change happens at the stated practice-local moment, not an hour either side\n3. A change set just before midnight takes effect on the correct day"
+      },
+      "set": {
+        "Test Scenario": "Verify that a condition's Status change takes effect on the website when it is published, not when the draft is saved",
+        "Pre-Conditions": "Pink eye is Coming soon and published",
+        "Test Steps": "1. Open Configuration › Conditions › \"Edit Pink eye\" › \"Listing & pricing\" and look for an activation or deactivation date or time\n2. Set \"Status\" to \"Live\" and select \"Save draft\"\n3. As a visitor, check Pink eye on the website\n4. Select \"Publish\" and check the website again\n5. Set \"Status\" to \"Archived\", select \"Publish\" and check the website\n6. In Configuration › Conditions select the \"Archived\" chip",
+        "Test Data": "Pink eye (Infections & Allergies): Coming soon → Live → Archived",
+        "Expected Result": "1. Only the Status select (Live / Coming soon / Archived) is shown; there is no date or time field\n2. The draft saves\n3. The website still shows Pink eye as Coming soon\n4. Pink eye is offered and a visit can be started\n5. Pink eye is no longer offered\n6. Pink eye is listed under Archived"
+      }
+    }
+  ]
+}

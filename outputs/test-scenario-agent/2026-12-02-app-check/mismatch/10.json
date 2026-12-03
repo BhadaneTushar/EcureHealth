@@ -1,0 +1,41 @@
+{
+  "tab": "10 Intake Form Builder",
+  "rows": [
+    {
+      "id": "TS-FRM-004",
+      "decision": "KEEP_DEFECT",
+      "reason": "The editor offers Red flag without a referral urgency (ER / Urgent Care / PCP / Redirect) and Red flag \"Proceeds\" instead of sending the patient to referral, contradicting cif-gdoc-sync-2026-12-01.md (CIF v7 urgency levels) and config-screens-decisions-2026-11-23.md (any red goes to the referral screen); the Green-as-default vs no-outcome difference is design-only and can be reworded once the defect is settled.",
+      "old": {
+        "Test Scenario": "Verify that each answer option can carry an outcome and an option with no outcome continues the questionnaire",
+        "Pre-Conditions": "Questionnaire draft open",
+        "Test Steps": "1. Set an outcome on one option\n2. Leave another option with no outcome\n3. Preview and pick each option",
+        "Test Data": "Outcomes: Hard stop, Red flag (ER / Urgent Care / PCP / Redirect), Yellow flag, Green flag, Allergy flag",
+        "Expected Result": "1. The option with an outcome triggers it\n2. The option with no outcome continues to the next question\n3. The outcomes offered are Hard stop (state, age, sex), Red flag with a referral urgency (ER, Urgent Care, PCP or Redirect), Yellow flag, Green flag and Allergy flag; there is no advisory or exit outcome"
+      }
+    },
+    {
+      "id": "TS-FRM-016",
+      "decision": "KEEP_DEFECT",
+      "reason": "No referral urgency can be set on any outcome, so highest-urgency ranking cannot be configured, contradicting the CIF v7 ER / Urgent Care / PCP / Redirect levels recorded in cif-gdoc-sync-2026-12-01.md.",
+      "old": {
+        "Test Scenario": "Verify that the highest urgency decides the recommendation when several hard-stop / red-flag outcomes are triggered",
+        "Pre-Conditions": "Five options configured: A = Urgent Care, B = ER, C = Urgent Care, D = PCP, E = Redirect",
+        "Test Steps": "1. Answer to trigger A only 2. Answer to trigger A and C 3. Answer to trigger A and B 4. Answer to trigger A and D 5. Answer to trigger D and E",
+        "Test Data": "Condition: UTI test questionnaire",
+        "Expected Result": "1. A only → Urgent Care 2. A and C → Urgent Care 3. A and B → ER 4. A and D → Urgent Care 5. D and E → PCP (a Redirect never outranks a real referral)"
+      }
+    },
+    {
+      "id": "TS-FRM-033",
+      "decision": "KEEP_DEFECT",
+      "reason": "Red flag has no referral urgency choice and the only level list (Rejection library \"Level of care\") includes Specialist and OB/GYN and lacks Redirect, contradicting the CIF v7 four levels in cif-gdoc-sync-2026-12-01.md and the red-flag-to-referral decision in config-screens-decisions-2026-11-23.md.",
+      "old": {
+        "Test Scenario": "Verify that a red-flag answer's referral urgency offers exactly ER, Urgent Care, PCP and Redirect",
+        "Pre-Conditions": "Super Admin signed in; a draft questionnaire open",
+        "Test Steps": "1. Mark an answer as a red flag 2. Open the referral urgency choice 3. Read the options",
+        "Test Data": "Condition: Period Delay test questionnaire",
+        "Expected Result": "Exactly four levels: ER, Urgent Care, PCP, Redirect; no OB/GYN level and no design-only outcome such as Recommended care or Emergency screen (CIF v7 Legend)"
+      }
+    }
+  ]
+}

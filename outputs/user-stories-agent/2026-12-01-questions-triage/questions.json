@@ -1,0 +1,347 @@
+[
+ [
+  "Userstory ID",
+  "Questions"
+ ],
+ [
+  "ECURA-26",
+  "1. On a wrong email or password, should the provider sign-in show the same message as patients, \"Email or password is incorrect.\", without saying which field was wrong?\n2. Does resetting the password end the 15-minute lockout early? Can a Super Admin unlock a locked account manually?\n3. Should Staff be able to see prescribing actions at all after sign-in? (Full role permissions are pending Erica's write-up, A9.)",
+  "1"
+ ],
+ [
+  "ECURA-29",
+  "1. Do provider users follow the same password rule as patients (min 8 chars, 1 capital, 1 number, 1 symbol)?\n2. Is the provider reset link valid for 60 minutes and single-use, with the message \"This link has expired. Request a new one.\"?\n3. What is the exact confirmation message shown after a reset request (it is the same whether or not the account exists)?"
+ ],
+ [
+  "ECURA-32",
+  "1. How long does an invitation link stay valid?\n2. Is the second factor (2FA) set up during this activation step? If so, with which method?\n3. What is the invitation email wording, and who is the sender (name and address)?\n4. What is the no-reply sender address on Ecura's domain for provider invitations (sender name \"Ecura Health\", per the approved Q3 answer)?"
+ ],
+ [
+  "ECURA-35",
+  "1. What is the provider idle timeout: 30 minutes (SRS) or 4 hours (EMR Dev Spec §7.1)?\n2. Is a warning shown before the timeout (e.g. 2 min before), and can the user extend the session?\n3. What happens to unsaved work (chart note, prescription edit, message draft) when the session times out?"
+ ],
+ [
+  "ECURA-38",
+  "1. Where does Change password sit in the Provider Portal (the design has no account screen; the header has \"Profile & licensure\")?\n2. Must the user enter the current password and/or a 2FA code before changing it?\n3. Are other active sessions signed out after a password change?"
+ ],
+ [
+  "ECURA-41",
+  "1. What is the second-factor method for provider users: SMS code, email code or authenticator app?\n2. Is the code valid for 10 minutes, and is the wrong-code message \"That code isn't right.\"?\n3. Is re-authentication (2FA prompt) required before approving a prescription (EMR Dev Spec §7.1)? Which story owns it?"
+ ],
+ [
+  "ECURA-44",
+  "1. Which fields are mandatory when adding a new condition?\n2. Can a new condition that needs new hard-stop / red-flag logic be added without a Thinkitive code change (MOM 2026-10-26 KD 17, A23)?\n3. Can an Archived condition be restored back to Live or Coming soon?"
+ ],
+ [
+  "ECURA-47",
+  "1. What is the price of the work/school note add-on, and when is it charged (A21)?\n2. Does a price change apply only to visits started after the change, or also to visits already in progress or submitted?"
+ ],
+ [
+  "ECURA-50",
+  "1. Must a Live condition have a published questionnaire? What should happen if it does not?\n2. How is the return (simplified) questionnaire mapped: one shared return engine with condition-specific blocks, or one per condition?\n3. What does \"Standard\" mean in the design's intake column for some conditions?"
+ ],
+ [
+  "ECURA-53",
+  "1. Do edits to clinical wording in the description need Dr. Perez's approval before they are published (the design says they are \"proposed to Dr. Perez\")?\n2. What message appears if someone tries to add a controlled (Schedule II–V) medication here?"
+ ],
+ [
+  "ECURA-56",
+  "1. The design has only an on/off switch for clinical photos. Where are the photo count, view labels and guidance text edited?\n2. Which conditions have a recurrence limit, and what are the values? The CIF gives only soft flags (e.g. UTI 3+ and yeast 4+ in 12 months).\n3. Is the recurrence count taken from Ecura's own prior visits or from the patient's answer to the CIF frequency question?"
+ ],
+ [
+  "ECURA-59",
+  "1. How should duplicate search terms be handled on the same condition (blocked, ignored, warning)?\n2. Can the same term point to several conditions? If so, what does the website search show?\n3. Are there limits on the length of a search term or on the number of search terms per condition?"
+ ],
+ [
+  "ECURA-62",
+  "1. What does \"Look up by NDC\" query (ScriptSure or another source), and which fields does it fill in automatically?\n2. How should a missing or discontinued NDC be handled when adding a medication or for an existing one (O12)?\n3. Do medication changes apply to new visits only? Do open visits keep their snapshot?\n4. Can a deactivated medication be reactivated later, and does it come back with its earlier restrictions and settings?"
+ ],
+ [
+  "ECURA-65",
+  "1. Can a category or subcategory be removed or hidden? What happens to its conditions?\n2. Does \"Musculoskeletal & Joints\" stay? The design omits it (OQ-PA-02).\n3. Does a \"Notes\" category exist (it is in the design)?"
+ ],
+ [
+  "ECURA-68",
+  "1. What is the final outcome list: hard stop, red, yellow, advisory, redirect, exit (story); hard stop, red, yellow, green (10-29 call); or Green, Hard stop, Recommended care, Urgent care, Emergency screen (design)?\n2. Can the client add new hard-stop / red-flag logic without a code change? (Client asked: \"Can I create my own questions and add Hard-stops?\")\n3. What is the format of show-if rules: one condition or several, and can AND/OR be combined?\n4. Which questionnaire steps are built-in and locked, and are the \"Allergy checklist\" and \"Conditional\" question types shown in the design wanted?"
+ ],
+ [
+  "ECURA-71",
+  "1. Does the preview run the show-if rules and outcomes, or only show the questions?\n2. Can an older version be viewed in full, and can it be restored or rolled back?"
+ ],
+ [
+  "ECURA-74",
+  "1. Can hard-stop rules be edited without a release (KD 17 vs the accepted configurable design, A12 open)?\n2. Can condition-specific age bands (e.g. ED 30–65) be set here, or is age only 18+?\n3. Every CIF state message says \"not currently available in Alaska\". What is the final wording with the visitor's state inserted?"
+ ],
+ [
+  "ECURA-77",
+  "1. The design offers outcomes Green / Hard stop / Recommended care / Urgent care / Emergency screen with no yellow flag. Will the design be changed to follow CIF v7 (red/yellow with ER / Urgent Care / PCP / Redirect)?\n2. Can a provider approve a red-flag visit after a patient's \"genuine mistake\" message (A13)?\n3. How is the linked rejection message used when the system declines at submit, versus the physician releasing a pre-filled rejection (conflict #2)?"
+ ],
+ [
+  "ECURA-83",
+  "1. When an allergy rule and a pregnancy rule both apply to the same option, is it hidden with no grey reason (OQ-s4-17)?\n2. What are the weight ranges (design shows Under 40 kg / Over 120 kg), and does a weight restriction hide or grey out the option?\n3. Do restriction changes apply to new visits only, with open visits keeping their snapshot?"
+ ],
+ [
+  "ECURA-86",
+  "1. When will Dr. Perez send the updated restricted-state list (A7)?\n2. Does the launch list drive anything other than website text (e.g. the Dashboard \"Launch states\" switch)?\n3. What is the warning and its text when a published list leaves no allowed state?"
+ ],
+ [
+  "ECURA-89",
+  "1. Who can edit rejection messages, and is a draft/publish step needed (the design shows wording as read-only, \"proposed to Dr. Perez\")?\n2. Every message says \"you may reply to this message\", which conflicts with the no-free-text messaging rule. What is the final wording?\n3. The library header says 50 conditions but has 46 sections. Birth Control, Emergency Contraception, ED, Performance Anxiety, Tickbite Prophylaxis and Work Note have none. What text is used for these?\n4. The rejection library must have attorney review before launch: which reviewed version will be loaded at go-live, and by when?"
+ ],
+ [
+  "ECURA-92",
+  "1. Is an auto-sent reply still escalated to the physician (O7) against the \"4 h: auto-reply only\" routes?\n2. What are \"per-course variants\", and how is a variant chosen at send time?\n3. When a consent text changes, must existing patients agree again to the new version?\n4. Which story owns the editors for legal pages, consents and AVS templates (the FAQ editor is already raised under ECURA-95)?\n5. The design shows only message templates: will editors for legal pages, consents and AVS templates be designed (design gap)?\n6. Does the system block a note that names a drug, dosage or quantity, or is this only a writing guideline?"
+ ],
+ [
+  "ECURA-95",
+  "1. Can an earlier FAQ version be restored?\n2. The FAQ editor is not in the design. Will it be designed (design gap)?\n3. Apart from the review-hours and states answers, who supplies and approves the remaining FAQ wording, and by when?"
+ ],
+ [
+  "ECURA-98",
+  "1. How does the system know a medication is scheduled: from the ScriptSure record linked by NDC, or a manual flag?\n2. Are lorazepam (Pharmacy Toolkit, Flight Anxiety) and the benzodiazepine mentions (Rejection Library) removed (conflict #8)?\n3. Is \"Controlled substances can't be added.\" the approved message?"
+ ],
+ [
+  "ECURA-101",
+  "1. What is the final list of profile fields and which are required? The design has photo, board certification and bio, and no NPI field.\n2. Does the per-approval signature pad (Draw / Type) replace or use the stored signature image (EPIC-DEC-US-019)?\n3. Can a clinician change their own NPI, or only the Super Admin?\n4. Which file types and maximum file size are accepted for the signature image?\n5. When a clinician's profile changes, do documents already issued keep the details they were issued with, and is the change recorded in the audit log under Configuration?"
+ ],
+ [
+  "ECURA-104",
+  "1. What are the practice profile fields? There is no practice profile screen in the design.\n2. Who can edit the practice profile: Provider (story) or Super Admin only (MOM 2026-11-02 §13)?\n3. Are the fax number and practice contact details held in the practice profile rather than the physician profile?"
+ ],
+ [
+  "ECURA-107",
+  "1. Adding a second Physician conflicts with \"One physician reviews every case\" (Req Summary L41). Which applies?\n2. When a Physician is disabled, do their open visits move to another clinician? Who decides?\n3. Is more than one Super Admin allowed? Is there a Nurse Practitioner role?\n4. Can a disabled user be re-enabled, and if so do they get their earlier role back?\n5. Are user invites, role changes and disables recorded in the audit log under the Configuration category?"
+ ],
+ [
+  "ECURA-110",
+  "1. What is the role model for future physicians who are not Super Admin (OQ-w5-14)? When will Erica's permissions write-up (A9) be ready?\n2. Exactly which patient fields can Staff see? Can Staff see messages, payments or the condition name?\n3. Does a Physician see every patient or only assigned patients (EMR Dev Spec §7.1)?\n4. Refunds are approved by the Super Admin only: does a Physician who is not the Super Admin still see refund requests for their assigned patients in the visit queue?\n5. Are permissions fixed per role, or set per user with the five switches shown in the design (design only)?"
+ ],
+ [
+  "ECURA-113",
+  "1. How is {review_eta} calculated (e.g. next opening time + 2 hours, or queue position)?\n2. Are 1am and 7am inclusive ends of the review hours (OQ-w4-24)?"
+ ],
+ [
+  "ECURA-119",
+  "1. Does an expired licence automatically stop counting as licensed for eligibility and prescription transmit?\n2. How many days before expiry does a licence show as \"expiring\"?\n3. Does the Super Admin manage licences for other Physicians?\n4. Is the per-licence \"Public\" switch (\"show on the public credentials page\") in the design wanted, or are all valid licensed states shown automatically?"
+ ],
+ [
+  "ECURA-122",
+  "1. What is the full list of configurable limits and timers? Candidates: message window (7 days), unreviewed-visit expiry, session timeouts (physician 4 h, patient 2 h).\n2. Does a change apply to visits already running (e.g. a clarification already sent), or only to new ones?\n3. Who can change them: Provider (story) or Super Admin (MOM 2026-11-02 §13)?\n4. What are the allowed minimum and maximum values for each configurable limit and timer?\n5. Should the audit entry for a limit or timer change also hold the old and new values?"
+ ],
+ [
+  "ECURA-128",
+  "1. What is the final condition list and count: 52 (Dr. Perez's medication list) or 45 / 50 / 51 (earlier sources)?\n2. Does search also match medication names and symptoms, or only condition names and synonyms?\n3. Is \"Musculoskeletal & Joints\" shown? The design hides it as \"being finalised\".\n4. Which suggestion chips are shown with the search box?"
+ ],
+ [
+  "ECURA-132",
+  "1. What is the exact wording of \"the visit fee does not include medication cost\" (confirmed only in the 2026-08-23 call)?\n2. What is the work/school note add-on price?"
+ ],
+ [
+  "ECURA-137",
+  "1. Should the sex-at-birth question be asked on every condition, or only where it is used? The design asks it on Rosacea.\n2. Is the date of birth of an under-18 visitor stored (O4)?\n3. Which state question wording do we build: \"What state are you located in right now?\" (E-1106-10) or \"Which state are you physically in right now?\" (design)?"
+ ],
+ [
+  "ECURA-140",
+  "1. Is the \"Change my answer\" option in the design allowed, given that the stop is categorical?\n2. Are condition-specific age bands needed (e.g. ED 30–65)?"
+ ],
+ [
+  "ECURA-141",
+  "1. What is stored when an existing patient is stopped on a return visit (state hard stop)?\n2. What happens when a returning patient whose sex was never asked chooses a sex-specific condition?"
+ ],
+ [
+  "ECURA-143",
+  "1. When will the legal texts (Privacy, Terms, HIPAA Notice) arrive from Dr. Perez's lawyers (A20)? What placeholder is used until then?\n2. Which contact details are shown on the Contact page (phone, email, address, hours, contact form)?"
+ ],
+ [
+  "ECURA-149",
+  "1. What are the visit-type label values shown to the patient (OQ-s5-08)?\n2. Is the New Visit / Work or School Note choice shown to signed-in patients in the portal as well as on the website?"
+ ],
+ [
+  "ECURA-150",
+  "1. For eligibility stops, is primary care plus at least two nearby urgent cares recommended (2026-10-29 call)? Questions Sheet R33 says eligibility exclusions should not auto-generate an urgent-care referral.\n2. What is the source of nearby urgent care locations (API/provider)? What is shown when location access is denied (O10)?"
+ ],
+ [
+  "ECURA-153",
+  "1. Which intake time is shown: 1–3 minutes (prototype, 10-26 call) or 3–5 minutes (design)?\n2. The design says \"no account needed\", but an account is created at eligibility. What is the correct copy?\n3. Has the client approved the other figures in the comparison table (urgent care and typical telemedicine)?\n4. Has the client approved the remaining FAQ text on this page?"
+ ],
+ [
+  "ECURA-158",
+  "1. Are licence numbers, NPI, licence expiry dates and launch-state badges shown on the credentials page?\n2. Are expired licences hidden from the public page automatically?"
+ ],
+ [
+  "ECURA-159",
+  "1. Where does the \"who it is for\" text come from (CIF scope statements)? Who approves it?\n2. What does a visitor see when opening the URL of a Coming soon or Archived condition directly?"
+ ],
+ [
+  "ECURA-161",
+  "1. What is the final sub-category list per category?\n2. Does a category index page exist?"
+ ],
+ [
+  "ECURA-167",
+  "1. What are the base supply options: 30, 60 or 90 days (Refill CIF), or 30 and 90 (design)?\n2. Is methimazole/PTU also an exclusion for hypothyroidism (story ECURA-338 lists it; no client source does)?"
+ ],
+ [
+  "ECURA-168",
+  "1. What is the exact placement and wording of the after-hours warning (OQ-PA-09, OQ-s3-13)?\n2. Does the fee shown change by visit type (the work/school note add-on amount is open)?"
+ ],
+ [
+  "ECURA-208",
+  "1. What is the patient 2FA method (SMS, email or app)? Is it set up at account activation (O5, A22)?\n2. The Requirements Summary says patient 2FA is optional; this AC says mandatory. Please confirm mandatory.\n3. Are \"Email or password is incorrect.\" and \"Activate your account using the code we emailed you.\" approved by Dr. Perez?"
+ ],
+ [
+  "ECURA-209",
+  "1. Are the password rule and \"Passwords don't match.\" approved by Dr. Perez?\n2. Are the 60-minute link validity and \"This link has expired. Request a new one.\" approved?\n3. What is the exact confirmation message after a reset request?"
+ ],
+ [
+  "ECURA-211",
+  "1. What happens when a new DOB makes the patient under 18? Must a DOB change update the eligibility result stored from the website (O4)?\n2. Do saved changes apply only to the next visit or also to an open visit (design says \"Changes apply to your next visit.\")?\n3. Can the patient edit sex assigned at birth?"
+ ],
+ [
+  "ECURA-217",
+  "1. Is a warning shown before the 2-hour timeout, and can the patient extend the session?\n2. Are answers in an unfinished visit kept when the session times out (EPIC-PORTAL-US-013)?"
+ ],
+ [
+  "ECURA-218",
+  "1. Must the current password (or a 2FA code) be entered before changing the password?\n2. Are other signed-in sessions ended after a password change?"
+ ],
+ [
+  "ECURA-220",
+  "1. Is the password rule (8+ chars, capital, number, symbol) approved by Dr. Perez?\n2. Is 2FA set up at activation (O5, A22)?\n3. Are the 6-digit code and \"That code isn't right. Check your email and try again.\" approved?"
+ ],
+ [
+  "ECURA-226",
+  "1. Is the home address taken at account creation (story/SRS) or before payment after the visit is verified (2026-10-29 decision, EPIC-FUL-US-008)?\n2. Is the duplicate-email message approved?"
+ ],
+ [
+  "ECURA-227",
+  "1. How does a patient who closed the page or lost the email reach the code screen again (e.g. from Sign in by entering the email)?\n2. Does a resent code make the earlier code invalid? Is there a limit on resends?\n3. Can Staff also resend the activation (EPIC-USR-US-004)? Does it send the same email?\n4. How does a patient who typed a wrong email at sign-up correct it, given the activation code goes to that email?"
+ ],
+ [
+  "ECURA-228",
+  "1. Does a standalone work or school note visit ask for ID and selfie? The 10-29 call says yes; the client work-note HTML has no ID upload.\n2. Is the verification method final (ID + selfie), or may it change (A32)?\n3. What is the re-verification period: 2 years (EMR Dev Spec) or 12 months (SRS)?\n4. Is the back of the ID required? The 2026-10-29 call mentions ID front and selfie only; the story, SRS and design add ID back.\n5. Which file types, maximum size and ID types are accepted: JPG/PNG/HEIC up to 10 MB with driver's licence, passport or state ID (SRS), or JPG/PNG/PDF up to 10 MB with \"other reliable forms of ID\" (prototypes/design)?\n6. Is the \"Federal telemedicine law requires identity verification…\" text approved after compliance review, together with the upload instruction wording?"
+ ],
+ [
+  "ECURA-238",
+  "1. The home address is collected before payment. If the pharmacy step comes first, a first-visit patient who denies location has no address. What is the fallback and the screen order?\n2. Is the physician flagged when the pharmacy is in a different state from the patient's current state? Is a pharmacy in a state the physician cannot prescribe into blocked?\n3. What is the search radius (5 or 10 miles) and the sort order of results?"
+ ],
+ [
+  "ECURA-239",
+  "1. Is the pharmacy saved as preferred when the option is not ticked (e.g. on a first visit)?\n2. What happens if the preferred pharmacy is no longer active in ScriptSure?"
+ ],
+ [
+  "ECURA-242",
+  "1. Is the pharmacy change self-service until approval (SRS/design), or a patient request that Dr. Perez honours before sending (2026-11-02 decision)?\n2. Is the physician notified when the patient changes the pharmacy on a waiting visit?"
+ ],
+ [
+  "ECURA-245",
+  "1. What does \"after the visit is verified\" mean: screening pass or ID verification? What is the exact screen order (O3)?\n2. Do returning patients with an address on file skip this step or confirm it?"
+ ],
+ [
+  "ECURA-250",
+  "1. The story allows exactly one option, but the CIF allows combinations for some conditions (Angular cheilitis, Facial Acne max 2, yeast oral + topical). Which rule applies per condition?\n2. What should be shown if a listed medication's NDC is missing or discontinued in ScriptSure (O12)?\n3. Is the treatment-step acknowledgement wording (\"I understand my physician may change the medication I selected…\") approved?"
+ ],
+ [
+  "ECURA-251",
+  "1. Who supplies and approves the medication information text for every option (Medication Master List v7)? Is it complete for all options?\n2. Is the medication information panel shown for add-on therapies too?"
+ ],
+ [
+  "ECURA-253",
+  "1. How is the severity of a penicillin reaction asked? Is reaction type captured for other allergies?\n2. Is the allergy prompt wording approved by Dr. Perez?"
+ ],
+ [
+  "ECURA-259",
+  "1. When an option is both hidden for medical safety and matches an allergy, is it hidden with no grey label (OQ-s4-17)?\n2. Is the summary-line wording \"2 options are unavailable based on your answers\" approved (OQ-s4-13)?"
+ ],
+ [
+  "ECURA-260",
+  "1. What is the maximum number of add-ons: one (Req Summary), as configured (SRS) or up to two prescriptions per visit (EMR Dev Spec)?\n2. If the physician declines the add-on but approves the main medication, is the patient notified?"
+ ],
+ [
+  "ECURA-263",
+  "1. What is the message wording and recommended level of care? Does the CIF v7 referral-urgency column apply (E-1106-11)?\n2. Is the draft visit record kept when no safe option is left (OQ-s4-22)?"
+ ],
+ [
+  "ECURA-268",
+  "1. When will the legal consent forms arrive from the lawyers (A20)? What is the final list and wording?\n2. Is a single \"agree to all\" control allowed (10-26 stepper) when the CIF says \"Required to select all\"?\n3. Where is the optional SMS consent collected: on this step, or elsewhere (EPIC-NOTIF-US-006)?\n4. What is the wording of the prior-authorization policy disclosure (\"Our patients are informed of this policy at registration\"), and does it belong on this consent step?"
+ ],
+ [
+  "ECURA-269",
+  "1. Is a separate review screen shown before final submission, or does the payment step submit the visit (OQ-PB-16)?\n2. Can the patient go back from review to change the pharmacy or card?\n3. Are the blocking-message wording and step names approved?"
+ ],
+ [
+  "ECURA-275",
+  "1. The CIF legend says a Hard Stop answer must end the questionnaire immediately. Confirm no CIF answer ends the questionnaire mid-form (apart from the emergency screen).\n2. The per-condition pain rows are marked \"NEW — needs physician approval\" (20 of 20). When will they be approved?\n3. 32 of 36 cross-visit \"System\" rules are \"NEW — needs physician approval\". When will they be approved?\n5. CIF v7 says no hint text appears under any question: is the physician-note box the only exception?\n6. Is the National Library of Medicine Clinical Tables conditions lookup approved as the third-party source for condition suggestions?\n7. Are the SRS additions \"Question n of N\", saving answers on each Continue and \"None of the above\" clearing other choices confirmed? (Resume of an unfinished visit is settled: ECURA-217 Q2.)\n8. Until Dr. Perez designs the shorter follow-up questionnaire for returning acute patients (O6, A32), do they answer the full CIF again?"
+ ],
+ [
+  "ECURA-276",
+  "1. Is a mid-questionnaire 911 screen wanted at all, and for which answers? Dr. Perez wants red flags hidden until submit; the prototypes, PRD and Refill CIF show a 911 screen mid-form.\n2. Which answers are emergency-level per condition?\n3. Does the visit end at the emergency screen, or does the patient still reach the In-Person Care Recommendation at Emergency level?\n4. If a mid-form emergency screen is kept, what is its exact wording for all conditions? Only the HTN prototype gives text (\"Please seek emergency care now\" / \"Call 911 or go to your nearest emergency room immediately.\")."
+ ],
+ [
+  "ECURA-278",
+  "1. What happens on \"No\" to \"diagnosed by a licensed physician\": hard stop (prototype), silent red flag (SRS) or red flag with referral at submit (10-26)?\n2. Do dropdowns replace the Refill CIF free text for medication name and dose?\n3. Is the \"Other (not listed)\" option kept? If chosen, is it a red flag or the C2 \"Medication not available for refill\" message?"
+ ],
+ [
+  "ECURA-284",
+  "1. Are all three photos required? The client HTN prototype made the label photo optional.\n2. What are the slot labels? Are the same labels used for hyperlipidemia and hypothyroidism (SRS Open Issue 7)?\n3. Which file rules apply: PRD (JPEG/PNG, 10 MB, min 1080 px, blur rejection) or SRS (JPG/PNG/HEIC, 10 MB)?"
+ ],
+ [
+  "ECURA-285",
+  "1. What are the BP numeric ranges and the \"elevated\" and \"severely elevated\" thresholds: 200/150 red flag (10-26), 180/110 911 screen (PRD), 150/95 yellow (SRS)?\n2. Is a lab report upload required, optional, or only for the HTN BMP (BMP upload unlocks a 90-day supply)?\n3. When labs are overdue, is \"one refill cycle\" (lipids) / \"one final refill cycle\" (TSH) a physician judgement only, or does the system limit the supply?"
+ ],
+ [
+  "ECURA-287",
+  "1. Is the two-per-12-months limit enforced automatically before the visit, decided by the physician (C3 template), or both?\n2. Is the 12-month window rolling or a calendar year (SRS Open Issue 5)?\n3. Do only approved refills count, excluding referred, rejected and expired visits?\n4. Is the refill-limit message one per condition (HTN: \"your primary care physician\"; HLD/thyroid: \"your prescribing physician (or endocrinologist)\"), and is a visit record created when the limit stops a visit?"
+ ],
+ [
+  "ECURA-293",
+  "1. Which conditions have a recurrence threshold, and what is it? The CIF has only soft flags (yeast 4+, UTI 3+); the yeast prototype makes 4+ a red flag.\n2. Is the count taken from Ecura's own prior visits or from the patient's answer to the CIF frequency question?\n3. Does the check run when the visit starts or at submit?"
+ ],
+ [
+  "ECURA-302",
+  "1. The PRD lists lice, scabies, shingles and nail fungus as photo conditions, but their CIFs have no photo question. Do they need photos?\n2. Which file rules apply: PRD (JPEG/PNG, 10 MB, min 1080 px, blur rejection) or SRS (JPG/PNG/HEIC, 10 MB)?\n3. The Eyelash CIF calls the photo optional but marks it Required. Which is correct?"
+ ],
+ [
+  "ECURA-303",
+  "1. Is ID + selfie required for a standalone note visit? The 10-29 call says yes; the prototype has none; the SRS skips it \"unless configured\".\n2. Dr. Perez said no proof of illness is required. Is the condition + two-symptom questionnaire from the client HTML still required?\n3. Is \"up to 5 days from the visit submission date\" the same as the 5-consecutive-day maximum (PRD, client HTML), or a separate window?"
+ ],
+ [
+  "ECURA-305",
+  "1. What is the add-on price (\"like $15\" was an example; $54.99 total in the design is an example) (O6, A21)?\n2. Is the note charge taken only when the visit is approved and a prescription issued (R5)? Is it charged if the physician approves the prescription but declines the note?\n3. Is the note question also asked on return visits and on refill visits?\n4. Do the General / Clinical format choice and the note template (EPIC-INTAKE-US-009) also apply to an add-on note?\n5. When will the add-on note provider flow be shown (view the request, write the note; patient views and downloads it) (A2)?"
+ ],
+ [
+  "ECURA-311",
+  "1. Confirm that the Requirements Summary rule (red-flag patient \"told the visit is under review\", physician releases the rejection) is replaced by an automatic decline at submit.\n2. 117 of 325 red-flag rows in CIF v7 have no Referral Urgency. Which level do they get?\n3. Confirm that non-urgent red flags use the PCP level, not Urgent Care."
+ ],
+ [
+  "ECURA-312",
+  "1. What is the exact screen order after screening: photos, ID, pharmacy, home address, card (O3)?\n2. Is the submit error \"We couldn't submit your answers. Please try again.\" (answers kept) approved?\n3. Where does the consents step sit in the order photos > ID > home address > pharmacy > card?"
+ ],
+ [
+  "ECURA-315",
+  "1. What is the exact notice wording (11-02 demo text approved \"just like that\")?\n2. Where does \"starting a visit\" happen: the website eligibility step or the portal questionnaire?\n3. Review hours are 7am–1am ET every day: how is a day when the physician is away shown to patients (A3 \"Closed day or physician away\")?"
+ ],
+ [
+  "ECURA-320",
+  "1. What are the exact thresholds: off the medication for more than about 6 months, last fill more than 12 months ago?\n2. Is the SRS error \"Enter a date in the past.\" for a future last-prescribed date approved?"
+ ],
+ [
+  "ECURA-321",
+  "1. Should HTN chest pain (\"Escalate / 911\") and HLD dark urine (\"Seek in-person care today\") show the emergency screen mid-form instead of waiting for submit?\n2. Are thyroid palpitations a yellow flag (SRS) or Refer — In-Person (Refill CIF Physician Decision Guide)?"
+ ],
+ [
+  "ECURA-323",
+  "1. What are the supply options: 30/60/90 days for all three conditions (Refill CIF), or 30 days with 90 only after a BMP upload (SRS Open Issue 6)?\n2. Are the SRS bridge acknowledgement wording and the two-per-12-months acknowledgement approved?"
+ ],
+ [
+  "ECURA-329",
+  "1. Do notes added to an acute visit (EPIC-INTAKE-US-011) count toward these limits?\n2. Is the SRS acknowledgement checkbox (\"Please confirm you understand these limits.\") needed?"
+ ],
+ [
+  "ECURA-330",
+  "1. Does the note appear on the same visit and not as a separate record (A2)?\n2. What does the visit show when the prescription is approved but the note is declined, or the note is not yet issued when the prescription is sent?\n3. When is the note charge taken: on note issue (SRS) or as part of the visit total (11-02)?"
+ ],
+ [
+  "ECURA-80",
+  "1. How many symptoms count as \"multiple symptoms\" in Refill CIF Form 3 §1?"
+ ]
+]

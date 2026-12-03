@@ -89,10 +89,31 @@ async function login(page, role, { picker, email, password } = {}) {
   const pickerText = env.LOGIN_PICKER_TEXT;
   const pickerEl = pickerText ? page.getByText(pickerText).first() : null;
   const timeout = kit.config().navTimeout;
+  // Second-factor sign-in code screen (e.g. 6-digit code). The code comes from automation/.env (LOGIN_OTP or
+  // TEST_ADMIN_OTP) or the process env — never hardcoded, never logged.
+  const otpEl = page
+    .locator(env.LOGIN_OTP_SELECTOR || 'input[autocomplete=one-time-code], input[inputmode=numeric], input[maxlength="1"], input[maxlength="6"]')
+    .filter({ visible: true });
   await Promise.race([
     page.waitForURL(() => landed(page), { timeout }),
     pickerEl ? pickerEl.waitFor({ timeout }) : new Promise(() => {}),
+    otpEl.first().waitFor({ timeout }),
   ]).catch(() => {});
+  if (!landed(page) && (await otpEl.count())) {
+    const code = env.LOGIN_OTP || env.TEST_ADMIN_OTP;
+    if (!code) throw new KitError(C.TEST_DATA_FAILURE, 'Sign-in code screen shown but LOGIN_OTP / TEST_ADMIN_OTP is not set');
+    if ((await otpEl.count()) === 1) await otpEl.first().fill(code);
+    else {
+      await otpEl.first().click();
+      await page.keyboard.type(code);
+    }
+    const verify = page.getByRole('button', { name: /verify|continue|sign ?in|submit|confirm/i }).first();
+    if (await verify.isEnabled().catch(() => false)) await verify.click().catch(() => {});
+    await Promise.race([
+      page.waitForURL(() => landed(page), { timeout }),
+      pickerEl ? pickerEl.waitFor({ timeout }) : new Promise(() => {}),
+    ]).catch(() => {});
+  }
   if (pickerEl && (await pickerEl.isVisible().catch(() => false))) {
     if (picker) await page.getByText(picker, { exact: true }).last().click();
     await page.getByRole('button', { name: env.LOGIN_PICKER_CONTINUE || 'Continue' }).click();

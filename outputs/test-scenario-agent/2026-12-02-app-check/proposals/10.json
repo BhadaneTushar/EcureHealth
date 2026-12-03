@@ -1,0 +1,376 @@
+{
+  "tab": "10 Intake Form Builder",
+  "summary": {
+    "OK": 0,
+    "UPDATE_STEPS": 7,
+    "MISMATCH": 3,
+    "NOT_BUILT": 10,
+    "CANNOT_VERIFY": 14,
+    "NEW": 4
+  },
+  "rows": [
+    {
+      "id": "TS-FRM-001",
+      "sheetRow": 3,
+      "verdict": "UPDATE_STEPS",
+      "note": "Editor exists: section select + \"Add question\", per-step move up/down and delete (bin). Questions are grouped by section (Eligibility / Health questions / Treatment / ID, pharmacy & payment / Review). Only condition on QA is Pink eye (UTI not configured). Save not exercised (read-only).",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; questionnaire editor open via Configuration › Questionnaires › \"Infections & Allergies\" › Pink eye › Open",
+        "Test Steps": "1. In the Questions panel, choose \"Health questions\" in the section select and select \"Add question\"\n2. In the Edit panel, change its \"Question text\"\n3. Use move up on the new question so it sits above \"What was your biological sex assigned at birth?\"\n4. Delete a different editable question with the bin icon\n5. Select \"Save draft\", leave the editor and select Open again",
+        "Test Data": "Condition: Pink eye (Infections & Allergies); question \"How long have you had symptoms?\""
+      }
+    },
+    {
+      "id": "TS-FRM-002",
+      "sheetRow": 4,
+      "verdict": "UPDATE_STEPS",
+      "note": "Fields are \"Question text\", \"Help text\", \"Short review label\", \"Answer type\" (Single choice / Multiple choice), \"Add option\" and per-option delete. Expected label \"helper text\" corrected to \"Help text\".",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; questionnaire editor open via Configuration › Questionnaires › \"Infections & Allergies\" › Pink eye › Open",
+        "Test Steps": "1. Select \"Add question\" and fill \"Question text\", \"Help text\" and \"Short review label\"\n2. Set \"Answer type\" to \"Single choice\" and use \"Add option\" to add three options\n3. Change \"Answer type\" to \"Multiple choice\" and delete one option\n4. Select \"Save draft\" and reopen the questionnaire",
+        "Expected Result": "1. All fields are saved\n2. Single choice and Multiple choice are both available\n3. Options can be added and removed\n4. Help text can be left empty"
+      }
+    },
+    {
+      "id": "TS-FRM-015",
+      "sheetRow": 5,
+      "verdict": "UPDATE_STEPS",
+      "note": "Built-in steps are shown locked in the step list: Let's start with you, state, date of birth, Drug allergies, Medication history, Treatment preference, Review & confirm, Verify your identity, pharmacy, work/school note, Pay for your visit (answers OQ-w3-20 as built). Category list shows \"0 + 5 built-in\" for the same questionnaire while 11 locked steps appear in the editor - see new TS-FRM-039.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; questionnaire editor open via Configuration › Questionnaires › \"Infections & Allergies\" › Pink eye › Open",
+        "Test Steps": "1. Read the steps listed under each section in the Questions panel\n2. Select a built-in step (e.g. \"Drug allergies\") and try to edit its text, move it or delete it",
+        "Test Data": "Condition: Pink eye (Infections & Allergies)"
+      }
+    },
+    {
+      "id": "TS-FRM-003",
+      "sheetRow": 6,
+      "verdict": "NOT_BUILT",
+      "note": "No show-if / conditional logic control in the questionnaire editor on QA."
+    },
+    {
+      "id": "TS-FRM-034",
+      "sheetRow": 7,
+      "verdict": "NOT_BUILT",
+      "note": "No show-if rules (AND/OR, age, prior visits) in the editor on QA."
+    },
+    {
+      "id": "TS-FRM-004",
+      "sheetRow": 8,
+      "verdict": "MISMATCH",
+      "note": "App offers exactly four per-option outcomes: \"Green, no flag\" (Proceeds normally), \"Yellow flag\", \"Red flag\" (Proceeds; flagged for priority physician review), \"Hard stop\" (visit ends, patient sees a referral). No \"no outcome\" state (Green is the default), no Allergy flag, no Hard stop sub-type (state/age/sex) and no referral urgency on Red flag. Scenario expects Red flag to carry ER/Urgent Care/PCP/Redirect. Bug vs requirement change to decide.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; questionnaire editor open via Configuration › Questionnaires › \"Infections & Allergies\" › Pink eye › Open",
+        "Test Steps": "1. Select an editable question and open its \"Answer options\"\n2. Set one option's outcome to \"Hard stop\"\n3. Leave another option on \"Green, no flag\"\n4. Open the outcome list and read the choices\n5. Switch to \"Patient preview\" and pick each option"
+      }
+    },
+    {
+      "id": "TS-FRM-016",
+      "sheetRow": 9,
+      "verdict": "MISMATCH",
+      "note": "No referral urgency level can be set on any outcome in the editor, so urgency ranking cannot be configured. Levels of care exist only in Configuration › Rejection library (\"Level of care\": Emergency department / Urgent care / Primary care / Specialist / OB/GYN; no Redirect). Decide where urgency lives."
+    },
+    {
+      "id": "TS-FRM-033",
+      "sheetRow": 10,
+      "verdict": "MISMATCH",
+      "note": "\"Red flag\" has no referral urgency choice in the editor (\"Proceeds; flagged for priority physician review\"). The only level list is Rejection library \"Level of care\" with Emergency department / Urgent care / Primary care / Specialist / OB/GYN - includes OB/GYN and Specialist, lacks Redirect, contrary to the expected CIF v7 four levels.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; questionnaire editor open via Configuration › Questionnaires › \"Infections & Allergies\" › Pink eye › Open",
+        "Test Steps": "1. Select an editable question and set an answer option's outcome to \"Red flag\"\n2. Look for a referral urgency choice on the option\n3. Read the options offered"
+      }
+    },
+    {
+      "id": "TS-FRM-017",
+      "sheetRow": 11,
+      "verdict": "NOT_BUILT",
+      "note": "\"Yellow flag\" outcome exists (\"Proceeds; the physician sees a caution\") but Visit queue and Case review are shell-only on QA, and the patient website is out of scope here."
+    },
+    {
+      "id": "TS-FRM-005",
+      "sheetRow": 12,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Patient-side message is on the website. Also: the \"Hard stop\" option in the editor has no patient message field (\"The visit ends and the patient sees a referral\"); where the configured message comes from is unclear (Rejection library \"Message to patient\"?).",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; an answer option set to \"Hard stop\" in Configuration › Questionnaires › \"Infections & Allergies\" › Pink eye › Open and published; patient message configured"
+      }
+    },
+    {
+      "id": "TS-FRM-018",
+      "sheetRow": 13,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs Save draft / Publish (blocked in read-only run). \"Remove every flag\" = set every option to \"Green, no flag\".",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; questionnaire editor open via Configuration › Questionnaires › \"Infections & Allergies\" › Pink eye › Open",
+        "Test Steps": "1. Set every answer option of every editable question to \"Green, no flag\"\n2. Select \"Save draft\", then \"Publish\"\n3. Check the condition's Status in Configuration › Conditions",
+        "Test Data": "Condition: Pink eye (Infections & Allergies)"
+      }
+    },
+    {
+      "id": "TS-FRM-006",
+      "sheetRow": 14,
+      "verdict": "NOT_BUILT",
+      "note": "No photo-question type in the editor. Photos are only a switch in Configuration › Conditions › Edit › \"Clinical photos required\" (\"Adds the photo step, with per-view instructions, to the intake\"); no label/instruction fields seen."
+    },
+    {
+      "id": "TS-FRM-008",
+      "sheetRow": 15,
+      "verdict": "CANNOT_VERIFY",
+      "note": "QA has only the Super Admin account. Note: Team & access › Add user has a per-user permission \"Edit catalogue & questionnaires\", so access looks permission-based rather than Super-Admin-only - confirm requirement.",
+      "set": {
+        "Test Steps": "1. Sign in as Super Admin and open Configuration › Questionnaires › a category › Open\n2. Sign in as the physician and try to open or edit the same questionnaire\n3. Sign in as staff and try the same"
+      }
+    },
+    {
+      "id": "TS-FRM-019",
+      "sheetRow": 16,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs physician/staff accounts and API. Direct link is /configuration/questionnaires/<categoryId>/<conditionId>.",
+      "set": {
+        "Test Steps": "1. As the physician, open the editor by direct link /configuration/questionnaires/<categoryId>/<conditionId>\n2. Send a questionnaire update through the request (API, endpoint TBD)\n3. Repeat as staff"
+      }
+    },
+    {
+      "id": "TS-FRM-020",
+      "sheetRow": 17,
+      "verdict": "UPDATE_STEPS",
+      "note": "\"Question text\" field and \"Patient preview\" toggle exist.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; questionnaire editor open via Configuration › Questionnaires › \"Infections & Allergies\" › Pink eye › Open",
+        "Test Steps": "1. Select \"Add question\" and enter the text in \"Question text\"\n2. Select \"Save draft\" and reopen the questionnaire\n3. Switch to \"Patient preview\" and read the question"
+      }
+    },
+    {
+      "id": "TS-FRM-021",
+      "sheetRow": 18,
+      "verdict": "UPDATE_STEPS",
+      "note": "\"Question text\" field and \"Patient preview\" toggle exist.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; questionnaire editor open via Configuration › Questionnaires › \"Infections & Allergies\" › Pink eye › Open",
+        "Test Steps": "1. Select \"Add question\" and enter the script-shaped text in \"Question text\"\n2. Select \"Save draft\"\n3. Switch to \"Patient preview\" and read the question"
+      }
+    },
+    {
+      "id": "TS-FRM-009",
+      "sheetRow": 20,
+      "verdict": "UPDATE_STEPS",
+      "note": "Preview is the \"Edit / Patient preview\" toggle in the editor right panel.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; questionnaire editor open via Configuration › Questionnaires › \"Infections & Allergies\" › Pink eye › Open; the draft has changes",
+        "Test Steps": "1. Switch the right panel from \"Edit\" to \"Patient preview\"\n2. Select each step in the Questions panel and read the preview",
+        "Test Data": "Condition: Pink eye (Infections & Allergies) draft"
+      }
+    },
+    {
+      "id": "TS-FRM-010",
+      "sheetRow": 21,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Visit queue is shell-only and DB/API checks needed. Preview entry point is \"Patient preview\".",
+      "set": {
+        "Test Steps": "1. In the editor, switch to \"Patient preview\" and answer every question\n2. Check the physician Visit queue\n3. Check stored visits and answers (DB/API)"
+      }
+    },
+    {
+      "id": "TS-FRM-022",
+      "sheetRow": 22,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs a published questionnaire and the patient website.",
+      "set": {
+        "Test Steps": "1. In Configuration › Questionnaires › \"Infections & Allergies\" › Pink eye › Open, change a question and select \"Save draft\"\n2. As a patient, start a new visit for that condition"
+      }
+    },
+    {
+      "id": "TS-FRM-011",
+      "sheetRow": 23,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs Publish and patient website. Version is shown as the editor badge (e.g. \"Draft v0.1\") and the \"Version\" column on the category list (\"Not published\" before first publish).",
+      "set": {
+        "Test Steps": "1. Note the version badge in the editor and the \"Version\" column in Configuration › Questionnaires › category\n2. Select \"Publish\"\n3. Re-read the \"Version\" column\n4. As a patient, start a new visit"
+      }
+    },
+    {
+      "id": "TS-FRM-013",
+      "sheetRow": 24,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs a patient visit in progress on the website and a publish."
+    },
+    {
+      "id": "TS-FRM-023",
+      "sheetRow": 25,
+      "verdict": "NOT_BUILT",
+      "note": "Opening the submitted visit needs Case review, which is shell-only on QA."
+    },
+    {
+      "id": "TS-FRM-012",
+      "sheetRow": 26,
+      "verdict": "NOT_BUILT",
+      "note": "No version history list in the questionnaire editor on QA (only \"Last change / Updated by / Updated on\" columns on the category list)."
+    },
+    {
+      "id": "TS-FRM-035",
+      "sheetRow": 27,
+      "verdict": "NOT_BUILT",
+      "note": "No version history or Restore in the questionnaire editor."
+    },
+    {
+      "id": "TS-FRM-014",
+      "sheetRow": 28,
+      "verdict": "NOT_BUILT",
+      "note": "Configuration › Audit log shows \"This tab is not built yet.\""
+    },
+    {
+      "id": "TS-FRM-024",
+      "sheetRow": 29,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs Publish. No version history yet; the \"Version\" column on the category list can show the result instead.",
+      "set": {
+        "Test Steps": "1. In Configuration › Questionnaires › \"Infections & Allergies\" › Pink eye › Open, select \"Publish\" twice quickly\n2. Read the \"Version\" column in Configuration › Questionnaires › category (version history once built)"
+      }
+    },
+    {
+      "id": "TS-FRM-025",
+      "sheetRow": 31,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs Publish. Every questionnaire starts with locked built-in steps plus a default question (\"What was your biological sex assigned at birth?\"), so \"no questions\" = all editable questions deleted.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; questionnaire editor open via Configuration › Questionnaires › \"Infections & Allergies\" › Pink eye › Open",
+        "Test Steps": "1. Delete every editable question with the bin icon (built-in steps remain) and select \"Publish\"\n2. Read the message shown\n3. Select \"Add question\", complete one question and select \"Publish\"\n4. Add questions up to the maximum allowed and select \"Publish\"\n5. Try to add one question beyond the maximum"
+      }
+    },
+    {
+      "id": "TS-FRM-026",
+      "sheetRow": 32,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs save/publish and patient website; field limit not observed.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; questionnaire editor open via Configuration › Questionnaires › \"Infections & Allergies\" › Pink eye › Open",
+        "Test Steps": "1. Enter \"Question text\" of exactly the maximum allowed length and select \"Save draft\"\n2. Switch to \"Patient preview\" and read the question\n3. Select \"Publish\" and open it as a patient\n4. Enter \"Question text\" one character over the maximum"
+      }
+    },
+    {
+      "id": "TS-FRM-027",
+      "sheetRow": 33,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs Save draft. Options are managed with \"Add option\" and per-option delete under \"Answer options\".",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; questionnaire editor open via Configuration › Questionnaires › \"Infections & Allergies\" › Pink eye › Open",
+        "Test Steps": "1. Select \"Add question\", set \"Answer type\" to \"Multiple choice\", keep one answer option and select \"Save draft\"\n2. Select \"Add option\" for a second option and select \"Save draft\"\n3. Add options up to the maximum allowed and select \"Save draft\"\n4. Try \"Add option\" one beyond the maximum"
+      }
+    },
+    {
+      "id": "TS-FRM-028",
+      "sheetRow": 34,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs Save draft and re-sign-in. Show-if rules are not built, so use questions + answer outcomes until they are. Editor shows \"Draft v0.1\" badge and \"Unsaved changes\".",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; questionnaire editor open via Configuration › Questionnaires › \"Infections & Allergies\" › Pink eye › Open",
+        "Test Steps": "1. Add several questions with answer outcomes (show-if rules once built)\n2. Select \"Save draft\" and sign out via Profile menu › Sign out without publishing\n3. Sign in again and open the same questionnaire\n4. Note whether the questions and outcomes are held, then finish and select \"Publish\"",
+        "Test Data": "Condition: Pink eye (Infections & Allergies); a part-built questionnaire with questions and answer outcomes"
+      }
+    },
+    {
+      "id": "TS-FRM-029",
+      "sheetRow": 35,
+      "verdict": "UPDATE_STEPS",
+      "note": "Add question / Question text exist; publish/patient part needs the website.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; questionnaire editor open via Configuration › Questionnaires › \"Infections & Allergies\" › Pink eye › Open; one question added",
+        "Test Steps": "1. Select \"Add question\" and note its \"Question text\"\n2. Select \"Add question\" again and enter identical \"Question text\"\n3. Note whether a duplicate is flagged\n4. Select \"Publish\" and open the questionnaire as a patient",
+        "Test Data": "\"How long have you had symptoms?\" added twice to the Pink eye questionnaire"
+      }
+    },
+    {
+      "id": "TS-FRM-030",
+      "sheetRow": 36,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs Publish. \"Required setting\" made concrete as a blank answer option text.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; questionnaire editor open via Configuration › Questionnaires › \"Infections & Allergies\" › Pink eye › Open",
+        "Test Steps": "1. Complete the questionnaire but leave one answer option's text blank\n2. Select \"Publish\" and read the message\n3. Note whether the blank field is named\n4. Fill it in and select \"Publish\"",
+        "Test Data": "Pink eye questionnaire complete except one blank answer option"
+      }
+    },
+    {
+      "id": "TS-FRM-031",
+      "sheetRow": 37,
+      "verdict": "NOT_BUILT",
+      "note": "Needs version history (not in editor) and Case review (shell-only)."
+    },
+    {
+      "id": "TS-FRM-032",
+      "sheetRow": 38,
+      "verdict": "NOT_BUILT",
+      "note": "No version history in the editor; only \"Updated on\" on the category list."
+    }
+  ],
+  "new": [
+    {
+      "after": "TS-FRM-029",
+      "why": "Section select + \"Add question\", per-section step counts, move up/down",
+      "row": {
+        "Scenario ID": "TS-FRM-036",
+        "Sub-Module": "Build Questionnaire",
+        "Test Type": "Functional",
+        "Test Scenario": "Verify that Add question places the new question in the section chosen in the section select and the section and step counts update",
+        "Pre-Conditions": "Signed in as Super Admin; questionnaire editor open via Configuration › Questionnaires › \"Infections & Allergies\" › Pink eye › Open",
+        "Test Steps": "1. Read the step count in the Questions heading and under each section\n2. Choose \"Treatment\" in the section select and select \"Add question\"\n3. Read where the new question appears and the counts\n4. Move the new question up until it reaches the top of the section",
+        "Test Data": "Condition: Pink eye (Infections & Allergies); question \"Which eye is affected?\"",
+        "Expected Result": "1. Counts match the steps listed\n2. The new question is added under \"Treatment\"\n3. The Treatment count and the total step count each increase by one\n4. The question cannot move above a locked built-in step or out of its section",
+        "Priority": "P2",
+        "Automation Feasibility": "Automatable",
+        "Milestone": "M1"
+      }
+    },
+    {
+      "after": "TS-FRM-029",
+      "why": "\"Unsaved changes\" indicator and leave-page guard in the questionnaire editor",
+      "row": {
+        "Scenario ID": "TS-FRM-037",
+        "Sub-Module": "Build Questionnaire",
+        "Test Type": "Functional",
+        "Test Scenario": "Verify that the questionnaire editor shows Unsaved changes after an edit and warns before leaving without saving",
+        "Pre-Conditions": "Signed in as Super Admin; questionnaire editor open via Configuration › Questionnaires › \"Infections & Allergies\" › Pink eye › Open",
+        "Test Steps": "1. Change the \"Question text\" of an editable question\n2. Read the header next to the version badge\n3. Select the \"Questionnaires\" breadcrumb\n4. Cancel the leave-page prompt\n5. Select \"Save draft\" and select the breadcrumb again",
+        "Test Data": "Condition: Pink eye; new text \"How long has your eye been red?\"",
+        "Expected Result": "1. The edit is shown in the editor\n2. \"Unsaved changes\" is shown\n3. A leave-page prompt blocks navigation\n4. The editor stays open with the edit intact\n5. After saving, navigation happens with no prompt",
+        "Priority": "P2",
+        "Automation Feasibility": "Automatable",
+        "Milestone": "M1"
+      }
+    },
+    {
+      "after": "TS-FRM-029",
+      "why": "Questionnaires › category condition list (Questions \"0 + 5 built-in\", Outcomes, Version \"Not published\", Open, breadcrumb)",
+      "row": {
+        "Scenario ID": "TS-FRM-039",
+        "Sub-Module": "Build Questionnaire",
+        "Test Type": "Functional",
+        "Test Scenario": "Verify that a category's questionnaire list shows each condition's question count, outcomes and version correctly and Open leads to its editor",
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Questionnaires open",
+        "Test Steps": "1. Select the \"Infections & Allergies\" category row\n2. Read the Pink eye row: Concern, Questions, Outcomes, Version, Last change, Updated by, Updated on\n3. Select \"Open\"\n4. Count the editable questions and locked built-in steps in the Questions panel\n5. Select the category in the breadcrumb",
+        "Test Data": "Category: Infections & Allergies; condition: Pink eye (never published)",
+        "Expected Result": "1. The category's conditions are listed with Add condition available\n2. Version shows \"Not published\" for a never-published questionnaire\n3. The editor opens with breadcrumb Questionnaires › Infections & Allergies › Pink eye\n4. The Questions count on the list matches the editable questions and built-in steps in the editor\n5. The breadcrumb returns to the category list",
+        "Priority": "P2",
+        "Automation Feasibility": "Automatable",
+        "Milestone": "M1"
+      }
+    },
+    {
+      "after": "TS-FRM-027",
+      "why": "\"+ Restrict medication\" (Select medication; Hide) on an answer option",
+      "row": {
+        "Scenario ID": "TS-FRM-038",
+        "Sub-Module": "Answer Outcomes",
+        "Test Type": "Functional",
+        "Test Scenario": "Verify that an answer option can restrict a medication chosen from the Medication library and nothing can be chosen while the library is empty",
+        "Pre-Conditions": "Signed in as Super Admin; questionnaire editor open via Configuration › Questionnaires › \"Infections & Allergies\" › Pink eye › Open; Configuration › Medication library holds Ofloxacin 0.3% ophthalmic solution",
+        "Test Steps": "1. Select an editable question and, on an answer option, select \"+ Restrict medication\"\n2. Open \"Select medication\" and choose Ofloxacin 0.3% ophthalmic solution\n3. Select \"Hide\" and read the option\n4. With an empty Medication library, repeat step 1 and open \"Select medication\"",
+        "Test Data": "Medication: Ofloxacin 0.3% ophthalmic solution; option \"Yes, I wear contact lenses\"",
+        "Expected Result": "1. A medication restriction is added to the option\n2. Only Medication library entries are offered\n3. The restriction is collapsed or removed and the option keeps its outcome\n4. No medication can be chosen and an empty message is shown",
+        "Priority": "P2",
+        "Automation Feasibility": "Automatable",
+        "Milestone": "M1"
+      }
+    }
+  ]
+}

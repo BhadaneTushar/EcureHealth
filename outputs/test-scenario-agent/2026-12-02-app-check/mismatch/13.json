@@ -1,0 +1,348 @@
+{
+  "tab": "13 Rules Configurations",
+  "rows": [
+    {
+      "id": "TS-RUL-001",
+      "decision": "REWRITE",
+      "reason": "The app keeps state stops in Eligibility, age in a locked built-in step and sex as a \"Hard stop\" answer outcome instead of a per-condition hard-stop screen, and no client decision requires that screen.",
+      "old": {
+        "Test Scenario": "Verify that for each condition the user can see and set which hard stops apply: state, age (18+) and sex assigned at birth",
+        "Pre-Conditions": "Super Admin signed in",
+        "Test Steps": "1. Open hard-stop rules for UTI\n2. Read the state, age and sex hard stops\n3. Open the same for Acne\n4. Save a change and read it back",
+        "Test Data": "Conditions: UTI, Acne",
+        "Expected Result": "1. The state hard stop applies to every condition and links to Eligibility lists\n2. The age hard stop is 18+\n3. UTI shows the sex hard stop (female); Acne shows none"
+      },
+      "set": {
+        "Test Scenario": "Verify that the hard stops for a condition are set where the app keeps them: state in Configuration › Eligibility, age in the locked built-in step \"What is your date of birth?\", and sex through the \"Hard stop\" outcome on \"What was your biological sex assigned at birth?\"",
+        "Pre-Conditions": "Super Admin signed in; condition Pink eye exists in category Infections & Allergies",
+        "Test Steps": "1. Open Configuration › Questionnaires, select Infections & Allergies and select Open on the Pink eye row\n2. Select the built-in step \"What is your date of birth?\"\n3. Select \"What was your biological sex assigned at birth?\" and open the outcome list of an answer option\n4. Set the outcome of the \"Male\" option to \"Hard stop\", select Save draft, leave and reopen the questionnaire\n5. Open Configuration › Eligibility and read Async-restricted states and Per-condition state blocks\n6. On the website, start a Pink eye visit with a date of birth under 18",
+        "Test Data": "Condition: Pink eye (Infections & Allergies); answer option: Male; under-18 visitor: Noah Castillo, DOB 2010-04-12",
+        "Expected Result": "1. The questionnaire editor opens for Pink eye\n2. The step is built-in and locked: it cannot be edited, moved or deleted\n3. The outcomes offered are Green, no flag; Yellow flag; Red flag; Hard stop (\"The visit ends and the patient sees a referral\")\n4. The \"Male\" option still shows \"Hard stop\" after reopening\n5. Async-restricted states reads \"Hard stop at step 1, before any clinical question or payment\" and applies to every condition; Per-condition state blocks lets a rule be added for Pink eye\n6. The visit ends at the date-of-birth step because the patient is under 18"
+      }
+    },
+    {
+      "id": "TS-RUL-002",
+      "decision": "KEEP_DEFECT",
+      "reason": "The app has no editable message per hard stop (a Hard stop outcome only ends the visit with a referral), so the CIF v7 verbatim age-stop text cannot be configured or shown; CIF v7 is the governing client source (cif-gdoc-sync-2026-12-01.md) and stop messages are still being defined by the client (unlicensed-state-hard-stop.md).",
+      "old": {
+        "Test Scenario": "Verify that each hard stop has its own editable message and the website shows the message of the stop that fired",
+        "Pre-Conditions": "Super Admin signed in; UTI rules open",
+        "Test Steps": "1. Read the starting age message\n2. Edit the sex-stop message and publish\n3. Trigger the age stop and the sex stop on the website",
+        "Test Data": "Age text: \"Ecura Health services are available to patients 18 years of age and older only. Please see your pediatrician or primary care physician for treatment.\"",
+        "Expected Result": "1. The starting age message is the CIF text verbatim\n2. The age stop shows the age message\n3. The sex stop shows the edited sex message"
+      }
+    },
+    {
+      "id": "TS-RUL-003",
+      "decision": "REWRITE",
+      "reason": "Questionnaire draft and publish exist but there is no hard-stop message field, so the draft-then-publish check is moved to the Hard stop answer outcome.",
+      "old": {
+        "Test Scenario": "Verify that hard-stop changes saved as a draft do not apply until published, then apply to new eligibility checks",
+        "Pre-Conditions": "Super Admin signed in",
+        "Test Steps": "1. Edit the sex-stop message and save as draft\n2. Trigger the stop on the website\n3. Publish\n4. Trigger it again",
+        "Test Data": "Edited message: \"This service is for patients assigned female at birth.\"",
+        "Expected Result": "1. Draft: the website still shows the published message\n2. After publish: the website shows the new message"
+      },
+      "set": {
+        "Test Scenario": "Verify that a hard-stop outcome saved as a draft does not apply on the website until the questionnaire is published, then applies to new eligibility checks",
+        "Pre-Conditions": "Super Admin signed in; Pink eye questionnaire published with the \"Male\" option of \"What was your biological sex assigned at birth?\" set to \"Green, no flag\"",
+        "Test Steps": "1. Open Configuration › Questionnaires › Infections & Allergies › Pink eye, set the outcome of the \"Male\" option to \"Hard stop\" and select Save draft\n2. On the website, start a Pink eye visit and answer \"Male\"\n3. In the questionnaire editor select Publish\n4. On the website, start a new Pink eye visit and answer \"Male\"",
+        "Test Data": "Condition: Pink eye; answer: Male; patient: Daniel Okafor, DOB 1988-03-14, daniel.okafor@example.com",
+        "Expected Result": "1. The change is saved as a draft and the published version is unchanged\n2. The visit continues past the question under the published version\n3. The new version is published\n4. The visit ends and the patient sees the referral"
+      }
+    },
+    {
+      "id": "TS-RUL-030",
+      "decision": "KEEP_DEFECT",
+      "reason": "Depends on the per-stop hard-stop message that the app lacks (see TS-RUL-002, cif-gdoc-sync-2026-12-01.md); keep it for when that field is built.",
+      "old": {
+        "Test Scenario": "Verify that script or HTML typed into a hard-stop message is shown as plain text on the website",
+        "Pre-Conditions": "Super Admin editing a hard-stop message",
+        "Test Steps": "1. Enter script-shaped text in the age message and publish\n2. Trigger the age stop",
+        "Test Data": "Message: Please see your doctor <script>alert(1)</script>",
+        "Expected Result": "1. The website shows the text literally and nothing runs\n2. Or the entry is refused"
+      }
+    },
+    {
+      "id": "TS-RUL-004",
+      "decision": "KEEP_DEFECT",
+      "reason": "A red-flag answer has no urgency, physician note or linked referral message, yet the client requires red flags to send the patient to a referral screen (config-screens-decisions-2026-11-23.md) with CIF urgency levels ER / Urgent Care / PCP / Redirect (cif-gdoc-sync-2026-12-01.md); the scenario's Urgent Care / Emergency list should also be aligned to those four levels.",
+      "old": {
+        "Test Scenario": "Verify that the user can mark an answer option as a red flag with a physician note, an urgency of Urgent Care or Emergency, and a linked rejection message",
+        "Pre-Conditions": "Super Admin editing the UTI questionnaire",
+        "Test Steps": "1. Mark an answer option as a red flag\n2. Enter the physician note\n3. Set urgency Urgent Care, then Emergency\n4. Link a rejection message from the library\n5. Save",
+        "Test Data": "Answer: \"Fever over 101°F with back pain\"; note \"Possible pyelonephritis\"",
+        "Expected Result": "1. The option is saved as a red flag\n2. The note, urgency and linked message are saved\n3. Urgency offers only Urgent Care and Emergency"
+      }
+    },
+    {
+      "id": "TS-RUL-006",
+      "decision": "KEEP_DEFECT",
+      "reason": "The app defines Red flag as \"Proceeds; flagged for priority physician review\", which contradicts Dr. Perez's decision that any red flag sends the patient to the referral screen on Submit, uncharged, with the visit saved and flagged for the provider (config-screens-decisions-2026-11-23.md).",
+      "old": {
+        "Test Scenario": "Verify that a red flag makes the system decline the submitted visit with the In-Person Care Recommendation, and the visit stays visible to the provider",
+        "Pre-Conditions": "Published UTI rules with one yellow and one red flag",
+        "Test Steps": "1. Submit a visit with only the yellow answer\n2. Submit a visit with the red answer\n3. Open both as the Physician",
+        "Test Data": "Patients: Mei Tanaka (yellow), Jonas Weber (red)",
+        "Expected Result": "1. Yellow: visit continues to the provider\n2. Red: system declines and shows the In-Person Care Recommendation\n3. The red-flag visit stays visible to the provider"
+      }
+    },
+    {
+      "id": "TS-RUL-009",
+      "decision": "KEEP_DEFECT",
+      "reason": "Only \"+ Restrict medication\" with \"Hide\" exists, with no allergy-group restriction or greyed-with-reason display, contradicting the approved Questionnaire-tab restriction design and the shared allergy question ask (config-screens-decisions-2026-11-23.md; restriction types confirmed by Dr. Perez email E-1106-02).",
+      "old": {
+        "Test Scenario": "Verify that an allergy restriction names the allergy group and the medications it rules out, and they show grayed with the reason for a matching patient",
+        "Pre-Conditions": "Super Admin; UTI medication list",
+        "Test Steps": "1. Add restriction Penicillins: Amoxicillin, Amoxicillin-Clavulanate, Penicillin V with a reason\n2. Publish\n3. As a patient reporting a penicillin allergy, reach medication selection\n4. Try to select Amoxicillin",
+        "Test Data": "Patient: Iris Navarro, allergy Penicillin",
+        "Expected Result": "1. The three medications show grayed with the reason\n2. They stay visible and cannot be selected"
+      }
+    },
+    {
+      "id": "TS-RUL-010",
+      "decision": "KEEP_DEFECT",
+      "reason": "No restriction types (Allergy, Breastfeeding, Pregnant, Weight range, Answer) exist, contradicting the approved restriction design and the pregnancy/breastfeeding and medication-level restriction asks (config-screens-decisions-2026-11-23.md).",
+      "old": {
+        "Test Scenario": "Verify each restriction type: Allergy, Breastfeeding, Pregnant, Weight range and Answer to a question",
+        "Pre-Conditions": "One restriction of each type published",
+        "Test Steps": "1. Trigger each restriction as a matching patient\n2. Repeat as a patient matching none",
+        "Test Data": "Answer restriction: Kidney disease: Yes → Nitrofurantoin; patient Sofia Marquez",
+        "Expected Result": "1. Each matching patient sees the ruled-out medication grayed with its short reason\n2. A patient matching none sees all medications available"
+      }
+    },
+    {
+      "id": "TS-RUL-066",
+      "decision": "KEEP_DEFECT",
+      "reason": "Grey-out with a reason is not available (only \"Hide\"), so hide-over-grey precedence from the approved restriction design cannot be set up (config-screens-decisions-2026-11-23.md).",
+      "old": {
+        "Test Scenario": "Verify that an option both hidden by one rule and greyed out by another is hidden with no reason shown",
+        "Pre-Conditions": "Birth Control: pregnancy rule hides an option; the same option is greyed out by a matching allergy",
+        "Test Steps": "1. Start a Birth Control visit as a patient who is pregnant and has the matching allergy on file\n2. Read the medication options",
+        "Test Data": "Patient: Leah Montgomery, DOB 1993-05-17, sex at birth Female, currently in Ohio, leah.montgomery@example.com, (614) 555-0163; pregnant: Yes; allergy on file matching the option",
+        "Expected Result": "1. The option is not shown at all\n2. No \"Allergy on file\" label or other reason is shown for it"
+      }
+    },
+    {
+      "id": "TS-RUL-038",
+      "decision": "KEEP_DEFECT",
+      "reason": "There is no weight or BMI restriction and no number answer type, so the CIF v7 Birth Control safety rule (weight ≥198 lb or BMI ≥30 → hide patch) cannot be configured (cif-gdoc-sync-2026-12-01.md; config-screens-decisions-2026-11-23.md).",
+      "old": {
+        "Test Scenario": "Verify that a weight or BMI rule applies the action its CIF row sets, with no global weight ranges",
+        "Pre-Conditions": "Birth Control rule published: weight ≥198 lb or BMI ≥30 → hide patch (CIF v7)",
+        "Test Steps": "1. Start Birth Control visits at 197 lb (BMI 29.9), 198 lb (BMI 29.9) and 180 lb (BMI 30.0)\n2. Read the options each time\n3. Open the restriction editor and look for global weight ranges",
+        "Test Data": "Patient: Clara Whitfield, DOB 1995-08-21, sex at birth Female, clara.whitfield@example.com; weights 197, 198 and 180 lb",
+        "Expected Result": "1. At 197 lb with BMI 29.9 the patch is offered\n2. At 198 lb, and at BMI 30.0, the patch is hidden with no reason shown\n3. No \"Under 40 kg / Over 120 kg\" range is offered in the editor"
+      }
+    },
+    {
+      "id": "TS-RUL-040",
+      "decision": "KEEP_DEFECT",
+      "reason": "An allergy restriction cannot be added and greyed-with-reason is not an available action, contradicting the approved restriction design (config-screens-decisions-2026-11-23.md); draft and publish of restrictions do exist.",
+      "old": {
+        "Test Scenario": "Verify that restriction changes take effect only after they are saved and published, and are read from configuration",
+        "Pre-Conditions": "Super Admin",
+        "Test Steps": "1. Add a new allergy restriction and save without publishing\n2. Check as a matching patient\n3. Publish\n4. Check again",
+        "Test Data": "Restriction: Sulfonamides → Trimethoprim-Sulfamethoxazole; patient Owen Price",
+        "Expected Result": "1. Before publish: medication available\n2. After publish: medication greyed out with reason for a new visit\n3. A visit already started before the publish keeps the options it began with"
+      }
+    },
+    {
+      "id": "TS-RUL-041",
+      "decision": "KEEP_DATA",
+      "reason": "Async-restricted states shows \"0 states\" on QA; the 15 starting states (AK, AZ, AR, DE, IN, KS, KY, MN, MS, NM, NY, RI, TN, VT, WV) need to be seeded and published in Configuration › Eligibility.",
+      "old": {
+        "Test Scenario": "Verify that the starting restricted list is AK, AZ, AR, DE, IN, KS, KY, MN, MS, NM, NY, RI, TN, VT, WV",
+        "Pre-Conditions": "Fresh configuration",
+        "Test Steps": "1. Read the restricted list\n2. Start eligibility from AZ (listed) and from OH (not listed)",
+        "Test Data": "Visitors: Ella Grant (AZ), Ethan Cole (OH)",
+        "Expected Result": "1. The list holds exactly the 15 states\n2. AZ is stopped; OH passes the restricted-state check"
+      }
+    },
+    {
+      "id": "TS-RUL-056",
+      "decision": "KEEP_DATA",
+      "reason": "The Eligibility tab on QA has never been published (\"Draft v0.1\"), so the precondition \"at its published version\" is not met; publish a version first, then recheck Publish and Add rule enablement.",
+      "old": {
+        "Test Scenario": "Verify that Eligibility-tab actions stay unavailable until there is something to save or add",
+        "Pre-Conditions": "Super Admin; Eligibility tab at its published version",
+        "Test Steps": "1. Open Configuration › Eligibility without changing anything\n2. Check Save draft and Publish\n3. Under per-condition state blocks, check Add rule before and after choosing a condition\n4. Under physician licensed states, check Add licence before and after choosing a state\n5. Add one restricted state and check Save draft and Publish again",
+        "Test Data": "Condition: Erectile Dysfunction; licensed state to add: Oregon; restricted state to add: Iowa",
+        "Expected Result": "1. With no change, Save draft and Publish are unavailable and the tab shows the published version\n2. Add rule becomes available only after a condition is chosen\n3. Add licence becomes available only after a state is chosen\n4. After a list change, Save draft and Publish become available"
+      }
+    },
+    {
+      "id": "TS-RUL-046",
+      "decision": "KEEP_DATA",
+      "reason": "The QA Rejection library holds only Pink eye with 0 reasons; the Rejection Response Library (46 sections, 271 rows) must be loaded.",
+      "old": {
+        "Test Scenario": "Verify that the library is loaded from Dr. Perez's Rejection Response Library verbatim (46 condition sections, 271 rejection rows)",
+        "Pre-Conditions": "Fresh configuration; source library available",
+        "Test Steps": "1. Count the conditions and messages in the library\n2. Compare a sample of messages word for word with the source",
+        "Test Data": "Source: Rejection Response Library",
+        "Expected Result": "1. 46 condition sections and 271 rows are present\n2. Sampled wording matches the source exactly"
+      }
+    },
+    {
+      "id": "TS-RUL-067",
+      "decision": "REWRITE",
+      "reason": "The Rejection library saves reasons directly with an \"Active\" switch instead of a draft-then-publish flow, and no client decision requires drafts for this library.",
+      "old": {
+        "Test Scenario": "Verify that a rejection library edit is used only after the Super Admin publishes it and a physician's per-case edit never changes the library",
+        "Pre-Conditions": "Super Admin and Physician accounts; a UTI rejection message exists",
+        "Test Steps": "1. As the Super Admin, edit the UTI message and save as draft\n2. As the Physician, reject a UTI visit with that reason and read the pre-fill\n3. Publish the draft\n4. Reject another UTI visit, change the pre-filled text and send\n5. Reopen the library entry",
+        "Test Data": "Patients: Grace Holloway, DOB 1984-09-02, grace.holloway@example.com; Paul Stein, DOB 1979-12-11, paul.stein@example.com",
+        "Expected Result": "1. The draft is not pre-filled before publish\n2. After publish the new wording is pre-filled\n3. The per-case change reaches the patient but the library entry keeps the published wording\n4. No \"proposed to Dr. Perez\" read-only state is shown"
+      },
+      "set": {
+        "Test Scenario": "Verify that a rejection reason saved in the Rejection library is offered to the Physician at once, an inactive reason is not offered, and a physician's per-case edit never changes the library",
+        "Pre-Conditions": "Super Admin and Physician accounts; an active Pink eye reason exists in Configuration › Rejection library; two Pink eye visits submitted",
+        "Test Steps": "1. As the Super Admin, open Configuration › Rejection library, change Message to patient on the Pink eye reason and select Save\n2. As the Physician, reject the first Pink eye visit with that reason and read the pre-filled message\n3. Change the pre-filled text and send\n4. As the Super Admin, reopen the reason in the library\n5. Turn Active off, select Save, then as the Physician start rejecting the second Pink eye visit",
+        "Expected Result": "1. The reason saves directly with the new wording (no draft step)\n2. The new wording is pre-filled\n3. The per-case text reaches the patient\n4. The library entry keeps the saved wording, and no \"proposed to Dr. Perez\" read-only state is shown\n5. The inactive reason is not offered"
+      }
+    },
+    {
+      "id": "TS-RUL-047",
+      "decision": "REWRITE",
+      "reason": "The New reason dialog has no Preview (Message to patient is a plain text box), so the check becomes save versus cancel of the message.",
+      "old": {
+        "Test Scenario": "Verify that the user can preview a library message before saving",
+        "Pre-Conditions": "Super Admin editing a message",
+        "Test Steps": "1. Change the wording\n2. Open preview\n3. Close preview without saving",
+        "Test Data": "Edited wording (synthetic)",
+        "Expected Result": "1. The preview shows the edited wording\n2. Closing without saving keeps the stored wording"
+      },
+      "set": {
+        "Test Scenario": "Verify that a rejection reason and its Message to patient are stored only when the user selects Save, and Cancel stores nothing",
+        "Pre-Conditions": "Super Admin signed in; condition Pink eye exists",
+        "Test Steps": "1. Open Configuration › Rejection library and select New reason\n2. Fill every field and select Cancel\n3. Select New reason again, fill every field and select Save\n4. Find the reason with Search reasons or messages and read its Message to patient",
+        "Test Data": "Condition: Pink eye; Reason: Possible corneal involvement; Code: PE-01; Category: Safety concern; Level of care: Urgent care; Message to patient: \"Your symptoms need an in-person eye exam today. Please visit an urgent care clinic.\"",
+        "Expected Result": "1. The dialog shows Condition, Reason, Code, Category, Level of care, Message to patient and Active\n2. Nothing is added and the Pink eye count is unchanged\n3. The reason appears under Pink eye and the count rises by 1\n4. Message to patient shows the wording exactly as entered"
+      }
+    },
+    {
+      "id": "TS-RUL-049",
+      "decision": "REWRITE",
+      "reason": "Messaging › Content libraries filters by All conditions and All topics with Search library entries and has no library or type filter.",
+      "old": {
+        "Test Scenario": "Verify that content libraries list every item with library, type, conditions, updated by and when, filtered by library and condition and searchable",
+        "Pre-Conditions": "Content libraries loaded",
+        "Test Steps": "1. Open content libraries\n2. Filter by Auto-response templates, then by UTI\n3. Search a phrase",
+        "Test Data": "Library: Auto-response templates; condition UTI",
+        "Expected Result": "1. Each item shows library, type, conditions, updated by and when\n2. Filters narrow correctly\n3. Search returns only matching items"
+      },
+      "set": {
+        "Test Scenario": "Verify that Configuration › Messaging › Content libraries lists templates with their Sends as type and can be filtered by condition and topic and searched",
+        "Pre-Conditions": "Super Admin signed in; at least two templates saved in Configuration › Messaging › Content libraries, one for Pink eye",
+        "Test Steps": "1. Open Configuration › Messaging › Content libraries\n2. Choose Pink eye in All conditions\n3. Choose a topic in All topics\n4. Type a phrase from one template in Search library entries\n5. Clear the filters and the search",
+        "Test Data": "Condition: Pink eye; search phrase: \"eye drops\"",
+        "Expected Result": "1. Each template shows its title and Sends as type\n2. Only Pink eye templates remain\n3. Only templates for that topic remain\n4. Only templates containing the phrase remain\n5. All templates show again"
+      }
+    },
+    {
+      "id": "TS-RUL-018",
+      "decision": "REWRITE",
+      "reason": "There is no nine-library selector; content lives in Messaging templates (Sends as Automatic reply / Holding message / Emergency screen), Rejection library, Pharmacy notes and FAQ.",
+      "old": {
+        "Test Scenario": "Verify that the libraries offered are auto-response templates, rejection messages, referral messages, in-form notices, pharmacy notes, FAQs, legal pages, consents and AVS templates, and an item in each available editor can be edited",
+        "Pre-Conditions": "Super Admin",
+        "Test Steps": "1. Read the library filter options\n2. Edit and save one referral message, one in-form notice and one pharmacy note\n3. Check each on the patient or prescription side",
+        "Test Data": "One item per library (synthetic edits)",
+        "Expected Result": "1. All nine libraries are listed\n2. Each edited item saves and shows where it is used\n3. FAQ, legal, consent and AVS editors recorded as design gap (OQ-w5-47)"
+      },
+      "set": {
+        "Test Scenario": "Verify that patient-facing content is maintained in Configuration › Messaging › Content libraries (Sends as Automatic reply, Holding message, Emergency screen), Rejection library, Pharmacy notes and FAQ, and an item in each available editor can be edited and saved",
+        "Test Steps": "1. Open Configuration › Messaging › Content libraries, select New template and read the Sends as options\n2. Save one template of each Sends as type\n3. In Configuration › Rejection library, save one Pink eye reason with New reason\n4. In Configuration › FAQ, save one question with New question\n5. Open Configuration › Pharmacy notes and save one pharmacy note\n6. Check each saved item where it is used on the patient or prescription side",
+        "Test Data": "One synthetic item per editor; condition Pink eye",
+        "Expected Result": "1. Sends as offers Automatic reply, Holding message and Emergency screen\n2. Each template saves and is listed\n3. The reason saves under Pink eye\n4. The question saves in the FAQ draft\n5. The pharmacy note saves\n6. Each item shows where it is used; referral messages, in-form notices, legal pages, consents and AVS templates have no editor and stay recorded as a design gap (OQ-w5-47)"
+      }
+    },
+    {
+      "id": "TS-RUL-017",
+      "decision": "REWRITE",
+      "reason": "The New template dialog has Title, Sends as, Message (Edit / Preview) and Insert variable only, with no trigger reason or conditions field.",
+      "old": {
+        "Test Scenario": "Verify that an auto-response template with title, trigger reason, type, conditions, body and variables is sent with every variable filled",
+        "Pre-Conditions": "Super Admin",
+        "Test Steps": "1. Create a template with type \"sent automatically\", conditions UTI, and variables {patient_name} and {pharmacy_name}\n2. Save\n3. Trigger it as a UTI patient\n4. Read the reply",
+        "Test Data": "Patient: Mei Tanaka; pharmacy Riverside Pharmacy",
+        "Expected Result": "1. The template saves with all fields\n2. The reply shows Mei Tanaka and Riverside Pharmacy in place of the variables\n3. No placeholder text reaches the patient"
+      },
+      "set": {
+        "Test Scenario": "Verify that an \"Automatic reply\" template with a title, message and inserted variables is sent with every variable filled",
+        "Test Steps": "1. Open Configuration › Messaging › Content libraries and select New template\n2. Enter the Title and choose Sends as \"Automatic reply\"\n3. Type the Message and use Insert variable to add the patient name and the pharmacy name\n4. Select Preview, then Save\n5. Trigger the reply as a Pink eye patient and read it",
+        "Test Data": "Title: Prescription sent; message: \"Hi [patient name], your prescription was sent to [pharmacy name].\"; patient Mei Tanaka; pharmacy Riverside Pharmacy",
+        "Expected Result": "1. The New template dialog shows Title, Sends as and Message\n2. The values are accepted\n3. Both variables appear in the message\n4. Preview shows sample values and the template saves and is listed\n5. The reply shows Mei Tanaka and Riverside Pharmacy in place of the variables and no placeholder text reaches the patient"
+      }
+    },
+    {
+      "id": "TS-RUL-019",
+      "decision": "REWRITE",
+      "reason": "Templates have an Edit / Preview toggle but no version history (only FAQ has Version history), and no client decision requires template history.",
+      "old": {
+        "Test Scenario": "Verify that the user can preview an item as the patient sees it with sample values, and each save is in version history with earlier versions viewable",
+        "Pre-Conditions": "Super Admin editing a template",
+        "Test Steps": "1. Open preview\n2. Save the change\n3. Open version history\n4. Open the earlier version",
+        "Test Data": "Template with {patient_name}",
+        "Expected Result": "1. The preview shows sample values in place of variables\n2. Version history lists the save with who and when\n3. The earlier version can be viewed"
+      },
+      "set": {
+        "Test Scenario": "Verify that the user can preview a template as the patient sees it with sample values, and the saved wording is shown when the template is reopened",
+        "Pre-Conditions": "Super Admin signed in; a template with the patient name variable exists in Configuration › Messaging › Content libraries",
+        "Test Steps": "1. Open Configuration › Messaging › Content libraries and open the template\n2. Change the Message wording and select Preview\n3. Select Edit, then Save\n4. Reopen the template",
+        "Test Data": "Template with the patient name variable; edited wording: \"Hi [patient name], a physician is reviewing your visit now.\"",
+        "Expected Result": "1. The template opens in Edit with its saved message\n2. Preview shows the edited wording with a sample value in place of the variable\n3. The template saves\n4. The edited wording is shown"
+      }
+    },
+    {
+      "id": "TS-RUL-055",
+      "decision": "KEEP_DATA",
+      "reason": "The QA Medication library is empty and only Pink eye exists; Flight Anxiety, the condition medication lists and the Rejection Response Library must be loaded before the controlled-substance check can run.",
+      "old": {
+        "Test Scenario": "Verify that no starting medication list contains a controlled substance and none is offered to a patient or prescribed",
+        "Pre-Conditions": "Fresh configuration",
+        "Test Steps": "1. Export or read every condition medication list\n2. Compare against DEA Schedules II–V\n3. Check Flight Anxiety and other anxiety conditions in the patient medication step and the Physician order\n4. Search the Rejection Library for benzodiazepine mentions",
+        "Test Data": "Lists: all conditions; watch-items lorazepam, benzodiazepines",
+        "Expected Result": "1. No list contains a scheduled medication; lorazepam is in no list\n2. Flight Anxiety offers non-controlled options (hydroxyzine, propranolol)\n3. No controlled medication is offered to the patient or available in the order\n4. The Rejection Library has no benzodiazepine mention"
+      }
+    },
+    {
+      "id": "TS-RUL-060",
+      "decision": "REWRITE",
+      "reason": "No rule screen offers a future effective time (Publish applies at once) and no client decision requires scheduled rule changes, so the timing check moves to the moment of Publish.",
+      "old": {
+        "Test Scenario": "Verify that a rule change takes effect at the right moment in practice time",
+        "Pre-Conditions": "Rule configured to change at a specific future time",
+        "Test Steps": "1. Set a hard stop to take effect at a specific future time in practice time\n2. Submit a visit one minute before that time and note the outcome\n3. Submit one at the time itself and one a minute after\n4. Repeat for a change set just before midnight",
+        "Test Data": "A rule change at a known time and one just before midnight, practice time",
+        "Expected Result": "1. Before the time the old rule applies and after it the new rule applies\n2. The change happens at the stated practice-local moment, not an hour either side\n3. A change set just before midnight takes effect on the correct day"
+      },
+      "set": {
+        "Test Scenario": "Verify that a published hard-stop change applies from the moment of Publish: a visit started before Publish keeps the old rule and a visit started after uses the new rule",
+        "Pre-Conditions": "Super Admin signed in; Pink eye questionnaire published with the \"Male\" option of \"What was your biological sex assigned at birth?\" set to \"Green, no flag\"",
+        "Test Steps": "1. On the website, start a Pink eye visit and stop before the sex question\n2. Open Configuration › Questionnaires › Infections & Allergies › Pink eye, set the \"Male\" option to \"Hard stop\" and select Publish\n3. Continue the visit from step 1 and answer \"Male\"\n4. Start a new Pink eye visit and answer \"Male\"\n5. Look for an effective date or time when publishing",
+        "Test Data": "Patients: Lucas Brennan, DOB 1990-07-22 (started before Publish); Amir Haddad, DOB 1986-11-05 (started after)",
+        "Expected Result": "1. The visit is in progress\n2. The new version is published at once\n3. The visit started before Publish continues under the old rule\n4. The new visit ends with the referral\n5. No future effective time is offered; Publish applies immediately"
+      }
+    },
+    {
+      "id": "TS-RUL-062",
+      "decision": "REWRITE",
+      "reason": "Each answer option holds exactly one outcome, so a flag and a hard stop cannot share an answer; the check moves to outcomes on different questions.",
+      "old": {
+        "Test Scenario": "Verify that two overlapping rules on the same condition resolve predictably rather than fighting each other",
+        "Pre-Conditions": "Two rules configured on the same condition and the same answer",
+        "Test Steps": "1. Configure one rule that flags a condition and another that hard-stops it on the same answer\n2. Submit a visit that triggers both\n3. Note which outcome is applied\n4. Repeat with two flag rules whose thresholds overlap",
+        "Test Data": "A flag rule and a hard stop on the same answer, plus two overlapping flag rules",
+        "Expected Result": "1. The outcome is consistent every time and follows the confirmed precedence\n2. The stricter rule is never silently ignored\n3. Two overlapping flag rules do not raise the same flag twice (precedence to be confirmed with the client)"
+      },
+      "set": {
+        "Test Scenario": "Verify that outcomes on different questions resolve predictably when one visit triggers more than one: Hard stop over Red flag over Yellow flag",
+        "Pre-Conditions": "Super Admin signed in; Pink eye questionnaire published with a \"Hard stop\" answer on one question, a \"Red flag\" answer on a second and a \"Yellow flag\" answer on a third",
+        "Test Steps": "1. In Configuration › Questionnaires › Infections & Allergies › Pink eye, open an answer option's outcome list\n2. Submit a visit that triggers the Hard stop and the Red flag answers\n3. Submit a visit that triggers the Red flag and the Yellow flag answers\n4. Repeat steps 2 and 3 twice",
+        "Test Data": "Condition: Pink eye; Hard stop: \"Severe eye pain or vision changes\" = Yes; Red flag: \"Do you wear contact lenses?\" = Yes; Yellow flag: \"Symptoms for more than 7 days\" = Yes",
+        "Expected Result": "1. Each answer option holds exactly one outcome\n2. The hard stop applies and the visit ends with the referral\n3. The red-flag outcome applies and the flag is raised once, not once per answer\n4. The outcome is the same every time and the stricter outcome is never silently ignored"
+      }
+    }
+  ]
+}

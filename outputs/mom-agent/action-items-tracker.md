@@ -1,9 +1,23 @@
 # Ecura Health — Action Items Tracker
 
-**Updated:** 2026-10-30
+**Updated:** 2026-12-03
 **Google Doc:** tab "Action Items" in Doc "MOM"
 
-54 items: 33 To do, 4 In progress, 17 Done. "Status to confirm" means no transcript shows the outcome.
+65 items: 43 To do, 5 In progress, 17 Done. "Status to confirm" means no transcript shows the outcome.
+
+## 2 December 2026
+
+- **To do** | **Pranali Tanpure:** Send Erica the provider-portal (dev) URL and admin credentials. Due: After this call
+- **To do** | **Erica Perez:** Create the upgraded Twilio account ($20), buy a mobile number and share the credentials with the team.
+- **To do** | **Erica Perez:** Explore the developed features on dev and send feedback or change requests.
+- **To do** | **Pooja Wagh:** Share the data-migration list (entities, source and key) with Erica.
+- **To do** | **Erica Perez:** Review the data-migration list and confirm the sources and keys. Due: After the list is shared
+- **To do** | **Thinkitive dev team:** Change licensed states to per-physician (Eligibility screen and public website).
+- **To do** | **Thinkitive dev team:** Add the email / SMS / both notification preference to the patient profile.
+- **To do** | **Pooja Wagh / dev team:** Assess sub-questions per answer option for all conditions and confirm with Erica.
+- **To do** | **Pranali Tanpure:** Email Erica the Excel sheet of open questions. Due: After this call
+- **In progress** | **Erica Perez:** ScriptSure quote meeting and onboarding (~2 weeks on ScriptSure's side).
+- **To do** | **Pranali Tanpure:** Hold the next call. Due: Thursday 2026-12-10
 
 ## 29 October 2026
 

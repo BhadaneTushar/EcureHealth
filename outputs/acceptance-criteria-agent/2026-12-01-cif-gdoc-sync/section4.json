@@ -1,0 +1,92 @@
+{
+"jira": {
+ "ECURA-275": [
+  {"op":"insertAfter","match":"The patient cannot continue past a required question without answering it.","with":[
+   "Whenever a patient reports pain on any question, \"How would you rate your pain?\" appears directly below it as a row of 11 buttons from 0 (no pain) to 10 (worst pain imaginable). [Confirmed — CIF v7 Adaptive Interview Engine]",
+   "What the pain score does is set per condition in the CIF (typically 9–10 rejects and 7–8 is a Yellow Flag where pain is a warning sign; 9–10 is a Yellow Flag where pain is expected; information only for gout). Pain that points to a different diagnosis still rejects without a rating. [Needs Clarification — the per-condition pain rows are marked \"NEW — needs physician approval\" in CIF v7 (20 of 20)]",
+   "For each past treatment selected, the patient is asked \"How did [treatment] work for you?\": It cleared my symptoms / It helped partly / No change / It caused side effects. The answers drive the ordering and greying of options (EPIC-MED-US-005). [Confirmed — CIF v7 Adaptive Interview Engine]",
+   "When a medical condition the patient listed matches a condition this CIF checks for, and the patient did not select it on the CIF checklist, the patient is asked \"You listed [condition]. Is this correct?\". Yes → the checklist answer is treated as selected and its rule applies; No → no change. If the confirmed answer opens a follow-up on an earlier page, Continue takes the patient back there with the note \"Based on the medical history you entered, we need one more answer here.\" [Confirmed — CIF v7 Adaptive Interview Engine]",
+   "Questions marked \"System\" in the CIF are answered automatically from the patient's Ecura record and are not shown (for example a prior Ecura visit for the same condition in the past 3 months gives a Yellow Flag). [Needs Clarification — 32 of the 36 cross-visit rules in CIF v7 are marked \"NEW — needs physician approval\"; the other 4 automate an existing rule]"]},
+  {"op":"replace","match":"CIF v7 — Complete CIF (Dr. Perez GDoc, shared 2026-12-01), Adaptive Interview Engine (medical conditions","with":["CIF v7 — Complete CIF (Dr. Perez GDoc, shared 2026-12-01), Adaptive Interview Engine (medical conditions, past treatments, note to physician, pain rating, consistency checks); each CIF's \"System — … (cross-visit)\" rows"]}
+ ],
+ "ECURA-253": [
+  {"op":"insertAfter","match":"The patient can confirm the saved lists or change them","with":[
+   "At the top of the allergy step a returning patient sees: \"Your profile lists these allergies: [list]. Is this still accurate?\" with \"Yes\" or \"I need to update my allergies\"; the second opens the list for editing. [Confirmed — CIF v7 Adaptive Interview Engine]",
+   "At the top of the medication step a returning patient sees: \"Your profile lists these medications: [list]. Is this still accurate?\" with \"Yes\" or \"I need to update my medications\". [Confirmed — CIF v7 Adaptive Interview Engine]",
+   "At the top of the medical history section a returning patient sees: \"Your profile lists these medical conditions: [list]. Is this still accurate?\" and can remove or add conditions; \"No medical conditions\" is pre-selected if the profile has none. [Confirmed — CIF v7 Adaptive Interview Engine]",
+   "When a medication on the confirmed list matches an interaction keyword in the CIF (WARFARIN, QT, POTASSIUM, ESTROGEN, NSAID, SEDATION), the patient is asked \"You listed [drug]. Are you currently taking it?\". Yes → the matching rule applies; \"No, I've stopped it\" → the drug is removed from the active list for this visit. [Confirmed — CIF v7 Adaptive Interview Engine]",
+   "Updates to allergies, medications and medical conditions are saved to the profile after submission. [Confirmed — CIF v7 Adaptive Interview Engine]"]},
+  {"op":"insertAfterLast","with":["CIF v7 — Complete CIF (Dr. Perez GDoc, shared 2026-12-01), Adaptive Interview Engine (allergies, medications and medical history on file; interacting medication confirmation)"]}
+ ],
+ "ECURA-141": [
+  {"op":"insertAfter","match":"Age eligibility (18+) is calculated from the stored date of birth","with":[
+   "A returning patient with a verified date of birth sees it displayed as \"Date of birth on file: [date]\" and cannot change it in the visit; the sex used for CIF rules comes from the verified profile and the question is skipped. Corrections are made only through Ecura support with ID verification. [Confirmed — CIF v7 Adaptive Interview Engine]"]},
+  {"op":"insertAfter","match":"A new visit started from the portal does not ask again for information already stored","with":[
+   "In conditions that use height or weight, a returning patient sees \"Height on file: [x]\" with an \"Update height\" link (saved to the profile, no support request) and \"We have your weight as [y] lb from [date]. Is this still accurate?\" (Yes / I need to update my weight). A weight older than 6 months is not shown and must be entered again; BMI and weight rules re-run on the confirmed weight. [Confirmed — CIF v7 Adaptive Interview Engine]"]},
+  {"op":"insertAfterLast","with":["CIF v7 — Complete CIF (Dr. Perez GDoc, shared 2026-12-01), Adaptive Interview Engine (returning-patient date of birth, sex, height and weight)"]}
+ ],
+ "ECURA-302": [
+  {"op":"summary","with":"As a Patient, I should be able to upload photos of my condition once my questionnaire is accepted, so that the Physician can assess it visually."},
+  {"op":"replace","match":"[Needs Clarification — the CIF Library routes to photo upload inside the questionnaire","with":["Photos are requested only after the questionnaire is accepted (after \"Analyze questionnaire for acceptance or rejection\"), before identity verification, pharmacy and payment. [Confirmed — CIF v7 Adaptive Interview Engine]"]},
+  {"op":"insertAfter","match":"The patient cannot continue until all required photos are uploaded.","with":[
+   "Each uploaded photo is checked automatically; if it is too dark, blurry, or does not show skin or the requested area, the patient is asked to retake it. [Confirmed — CIF v7 Adaptive Interview Engine]",
+   "The patient cannot continue until an acceptable photo is uploaded or they confirm they cannot take a better one; that confirmation gives the visit a Yellow Flag. [Confirmed — CIF v7 Adaptive Interview Engine]"]},
+  {"op":"insertAfterLast","with":["CIF v7 — Complete CIF (Dr. Perez GDoc, shared 2026-12-01), Adaptive Interview Engine (photo step and photo quality check)"]}
+ ],
+ "ECURA-268": [
+  {"op":"insertAfter","match":"Under \"Please confirm before submitting\" the patient must tick all of","with":[
+   "The required statements also include: \"I understand my physician may send me follow-up questions through my patient portal, and that my visit will be paused until I respond.\" [Confirmed — CIF v7 Adaptive Interview Engine]"]},
+  {"op":"insertAfterLast","with":["CIF v7 — Complete CIF (Dr. Perez GDoc, shared 2026-12-01), Adaptive Interview Engine (added confirmation statement)"]}
+ ],
+ "ECURA-449": [
+  {"op":"insertAfter","match":"[Needs Clarification — which medication details the confirmation shows","with":[
+   "The End of Visit Summary includes the condition's \"Personalized Notes\" from the CIF, each shown only when its condition applies (for example \"Take your dentures out at night and clean them daily…\" only when the patient answered No to taking dentures out at night). [Confirmed — CIF v7, End of Visit Summary of each CIF]",
+   "[Needs Clarification — many Personalized Notes depend on rows marked \"NEW — needs physician approval\" in CIF v7; show only notes whose rule is approved?]"]},
+  {"op":"insertAfterLast","with":["CIF v7 — Complete CIF (Dr. Perez GDoc, shared 2026-12-01), End of Visit Summary — Personalized Notes (45 conditions)"]}
+ ],
+ "ECURA-372": [
+  {"op":"replace","match":"Each red-flag answer shows the rule that triggered it and its urgency (Urgent Care or Emergency).","with":["Each red-flag answer shows the rule that triggered it and its urgency (ER, Urgent Care, PCP or Redirect). [Confirmed — CIF v7 Legend \"Referral Urgency\"]"]},
+  {"op":"insertAfter","match":"Every flag on the visit is shown; none is hidden.","with":["Allergy Flags are shown in their own Allergy Review section (EPIC-CASE-US-012) and anxiety/depression screening scores in their own panel (EPIC-CASE-US-013)."]},
+  {"op":"insertAfterLast","with":["CIF v7 — Complete CIF (Dr. Perez GDoc, shared 2026-12-01), Legend (Referral Urgency, Allergy Flag)"]}
+ ]
+},
+"newStories": [
+ {"legacy":"EPIC-CASE-US-012","epic":"ECURA-14","portal":"Provider Portal","category":"Red Flag Alerts","capability":"Allergy review",
+  "summary":"As a Provider, I should be able to see the patient's reported medication allergies in a dedicated Allergy Review section, with the treatment options each one affects, so that I can confirm the safe choices quickly.",
+  "ac":[["AC-EPIC-CASE-US-012.1 — Allergy Flag",[
+    "An answer reporting an allergy or possible allergy to a medication, ingredient or related drug class raises an Allergy Flag, a flag type separate from hard stop, red, yellow and green. [Confirmed — CIF v7 Legend]",
+    "An Allergy Flag does not stop the visit; the patient continues to payment unless the allergy leaves no safe medication option (EPIC-MED-US-008). [Confirmed — CIF v7 Legend]",
+    "The patient never sees the Allergy Flag."]],
+   ["AC-EPIC-CASE-US-012.2 — Allergy Review section",[
+    "Allergy Flags are shown in a dedicated Allergy Review section of the case, in dark purple text on a light purple highlight. [Confirmed — CIF v7 Legend]",
+    "Each entry shows the medication or drug class the patient reported and the treatment options it affects. [Confirmed — CIF v7 Legend]",
+    "A case with no reported allergies shows the section with \"No known drug allergies\".",
+    "[Needs Clarification — the 2026-11-03 design has no Allergy Review section; CIF v7 tallies hard stops, red and yellow flags separately — are Allergy Flags tallied too?]"]]],
+  "sources":["CIF v7 — Complete CIF (Dr. Perez GDoc, shared 2026-12-01), Legend \"Allergy Flag\""]},
+ {"legacy":"EPIC-INTAKE-US-022","epic":"ECURA-274","portal":"Patient Portal","category":"Dynamic Questionnaire","capability":"Anxiety and depression screen",
+  "summary":"As a Patient, I should be able to answer a short anxiety or depression screen when I report a history of either, so that the Physician knows whether online treatment is safe for me.",
+  "ac":[["AC-EPIC-INTAKE-US-022.1 — When the screen is asked",[
+    "The GAD-2 anxiety screen appears directly below a CIF question about a history of anxiety or panic disorder when the patient selects it. [Confirmed — CIF v7 Adaptive Interview Engine]",
+    "The PHQ-2 depression screen appears directly below a CIF question about depression (history, treatment or antidepressant use) when the answer is yes. If both are selected, both screens are asked. [Confirmed — CIF v7 Adaptive Interview Engine]"]],
+   ["AC-EPIC-INTAKE-US-022.2 — Questions and scoring",[
+    "GAD-2 asks about the last 2 weeks: feeling nervous, anxious, or on edge; not being able to stop or control worrying. PHQ-2 asks about the last 2 weeks: little interest or pleasure in doing things; feeling down, depressed, or hopeless. [Confirmed — CIF v7 Adaptive Interview Engine]",
+    "Each question is scored 0 (not at all) to 3 (nearly every day); the system adds the two answers into a total of 0–6. [Confirmed — CIF v7 Adaptive Interview Engine]",
+    "[Needs Clarification — the labels for scores 1 and 2 are not given in CIF v7 (the standard tool uses \"Several days\" and \"More than half the days\")]"]],
+   ["AC-EPIC-INTAKE-US-022.3 — Outcome",[
+    "A total of 3 or more on either screen is a Red Flag: the visit is rejected with the anxiety or depression message and the 988 line. [Confirmed — CIF v7 Adaptive Interview Engine]",
+    "A total below 3 continues the visit; the CIF's own anxiety or depression rules (for example \"well controlled?\" or a Yellow Flag) still apply. [Confirmed — CIF v7 Adaptive Interview Engine]",
+    "The patient never sees the score or whether it was positive.",
+    "[Needs Clarification — the wording of the anxiety and depression rejection messages, and the referral urgency for a positive screen, are not in CIF v7]"]]],
+  "sources":["CIF v7 — Complete CIF (Dr. Perez GDoc, shared 2026-12-01), Adaptive Interview Engine (GAD-2, PHQ-2); used in Flight Anxiety, Performance Anxiety, Smoking Cessation, Rosacea, Nausea/Vomiting, Excessive Sweating, Male Pattern Baldness"]},
+ {"legacy":"EPIC-CASE-US-013","epic":"ECURA-14","portal":"Provider Portal","category":"Complete Patient View","capability":"Screening scores",
+  "summary":"As a Provider, I should be able to see each anxiety or depression screening score on the case, so that I can judge the patient's mental-health risk at a glance.",
+  "ac":[["AC-EPIC-CASE-US-013.1 — Scores on the case",[
+    "For every GAD-2 or PHQ-2 screen asked, the case shows the tool name, the total out of 6, positive (3 or more) or negative, and each question with the patient's answer and points. [Confirmed — CIF v7 Adaptive Interview Engine]",
+    "Scores are shown for every outcome, including rejected visits. [Confirmed — CIF v7 Adaptive Interview Engine]",
+    "A visit where no screen was asked shows no screening panel."]],
+   ["AC-EPIC-CASE-US-013.2 — Storage and privacy",[
+    "The scores are saved in the visit record and the interview path. [Confirmed — CIF v7 Adaptive Interview Engine]",
+    "Scores are never shown to the patient. [Confirmed — CIF v7 Adaptive Interview Engine]"]]],
+  "sources":["CIF v7 — Complete CIF (Dr. Perez GDoc, shared 2026-12-01), Adaptive Interview Engine (\"Screening scores shown to the physician\")"]}
+]
+}
