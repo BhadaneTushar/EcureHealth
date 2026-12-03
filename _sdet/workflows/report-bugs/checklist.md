@@ -81,6 +81,7 @@ FAIL/BLOCKED items. Any FAIL → fix it before delivery, or deliver with the FAI
 ### Jira Pre-Flight Checklist (verify ALL before API call)
 - [ ] Summary uses `Feature Name || Description` format (NOT `[MODULE]` brackets)
 - [ ] Description is ADF JSON with `strong`+`em` headings (NOT `heading` nodes or plain text)
+- [ ] Description has only the template sections: NO Bug Details block (Bug ID, Classification, Reproduction, Severity, Priority, Type, Portal, Module, Page, Environment, Story, AC, Duplicate Check)
 - [ ] Expected Result bullets have green text color `#006644`
 - [ ] Actual Result bullets have red text color `#ff5630`
 - [ ] Sections separated by `rule` nodes

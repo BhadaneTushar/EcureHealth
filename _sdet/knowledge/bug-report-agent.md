@@ -7,6 +7,9 @@
 
 - Jira Summary MUST use `Feature Name || Description` format — never `[MODULE]` brackets
 - Jira description MUST be ADF JSON — never plain text or markdown
+- Jira description MUST NOT contain the local report's Bug Details block (Bug ID, Classification, Reproduction,
+  Severity, Priority, Type, Portal, Module, Page, Environment, Linked User Story, AC, Duplicate Check). It starts
+  at "Bug summary" and holds only the jira-filing.md template sections
 - Issue link type MUST be `Causes` — never `Blocks` or `Relates`
 - Environment field MUST be set — never leave null
 - Sprint MUST be assigned — never skip sprint assignment
@@ -73,6 +76,7 @@
 ## Anti-Patterns
 
 - **DO NOT** use `heading` nodes for section titles in ADF — use `paragraph` with `strong` + `em` marks
+- **DO NOT** paste the Bug Details table (classification, severity, traceability, duplicate check, etc.) into the Jira description — it belongs in the local report only
 - **DO NOT** use `[MODULE]` bracket format for Jira Summary — use `Feature Name || Description`
 - **DO NOT** use `Blocks` link type for user story links — always use `Causes`
 - **DO NOT** leave Environment field null — always set it
