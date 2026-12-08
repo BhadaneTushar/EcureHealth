@@ -9,7 +9,7 @@
 manifest:
   version: "4.1.0"
   module: "sdet"
-  total_agents: 55
+  total_agents: 56
 
 agents:
   # === ORCHESTRATION (coordinator — runs the agents below one approved step at a time) ===
@@ -206,6 +206,18 @@ agents:
     status: "core"
     model_tier: "sonnet"
     description: "Fetches bug data from Jira and generates dashboard reports with status/priority metrics"
+
+  # === BUG COUNT AGENT ===
+  - id: "bug-count-agent"
+    name: "Counter"
+    icon: "🔢"
+    title: "QA Bug Count Reporter"
+    file: "_sdet/agents/bug-count-agent.yaml"
+    command: "/bug-count-agent"
+    type: "reporting-documentation"
+    status: "experimental"
+    model_tier: "haiku"
+    description: "Posts the open bug count to Google Chat on demand and by weekday timer"
 
   # === DOCUMENTATION AGENT ===
   - id: "release-note-agent"
@@ -671,7 +683,7 @@ categories:
     description: "UI/API automation, performance testing, and data-layer validation"
   reporting-documentation:
     icon: "📊"
-    agents: ["bug-report-agent", "jira-bug-tracker-agent", "release-note-agent", "root-cause-agent", "test-summary-agent", "demo-video-agent"]
+    agents: ["bug-report-agent", "jira-bug-tracker-agent", "bug-count-agent", "release-note-agent", "root-cause-agent", "test-summary-agent", "demo-video-agent"]
     description: "Bug reporting, RCA, execution/summary reports, dashboards, and documentation"
   quality-compliance:
     icon: "🛡"
