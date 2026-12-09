@@ -1,0 +1,755 @@
+{
+  "tab": "09 Settings",
+  "summary": {
+    "OK": 0,
+    "UPDATE_STEPS": 2,
+    "MISMATCH": 12,
+    "NOT_BUILT": 36,
+    "CANNOT_VERIFY": 26,
+    "NEW": 11
+  },
+  "rows": [
+    {
+      "id": "TS-SET-001",
+      "sheetRow": 3,
+      "verdict": "MISMATCH",
+      "note": "Header menu has no \"Profile & licensure\"; profile menu › Account opens a page with only \"Sign-in & security\" › Change password. No name, credentials or NPI on any self-service screen. Decide: defect (profile not built) or scenario change."
+    },
+    {
+      "id": "TS-SET-002",
+      "sheetRow": 4,
+      "verdict": "NOT_BUILT",
+      "note": "Profile & licensure is not built: the profile menu (initials, name, role) offers only Account, Team & users and Sign out; Account shows only \"Sign-in & security\" › Change password (no name, credentials, NPI, signature or licences). Case review (/cases/<id>), Visit queue and Messages are shells with a heading only on QA, so visits cannot be decided and no prescription or note is issued."
+    },
+    {
+      "id": "TS-SET-071",
+      "sheetRow": 5,
+      "verdict": "NOT_BUILT",
+      "note": "Profile & licensure is not built: the profile menu (initials, name, role) offers only Account, Team & users and Sign out; Account shows only \"Sign-in & security\" › Change password (no name, credentials, NPI, signature or licences). Team & access rows open nothing, so no NPI edit is offered there either (consistent with expected step 1); server-side refusal not checkable read-only."
+    },
+    {
+      "id": "TS-SET-003",
+      "sheetRow": 6,
+      "verdict": "MISMATCH",
+      "note": "Signature upload exists only in Configuration › Team & access › Add user (Role & licensure › Signature › Upload signature) by the Super Admin, not on a physician profile. Notes cannot be issued (Case review not built). Decide whether the physician must manage their own signature.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; a visit with a work note request is ready to approve",
+        "Test Steps": "1. Open Configuration › Team & access and select \"Add user\"\n2. Select User type \"Provider\" and fill Contact details and Role & licensure\n3. Under Signature select \"Upload signature\" and choose the image\n4. Select \"Send invite\"\n5. Approve the visit with the work note as that physician\n6. Download the issued note and read the signature area\n7. Upload a different signature for the physician and issue another note"
+      }
+    },
+    {
+      "id": "TS-SET-004",
+      "sheetRow": 7,
+      "verdict": "CANNOT_VERIFY",
+      "note": "NPI field exists in Add user (Role & licensure › NPI, placeholder \"10 digits\"); refusal on \"Send invite\" needs a save, which read-only exploration blocks.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Team & access › Add user dialog open with User type \"Provider\"; another Physician already holds NPI 1234567893",
+        "Test Steps": "1. Fill First name, Last name, Work email, Mobile, Credentials and a Licensed state\n2. Leave NPI empty and select \"Send invite\"\n3. Enter a 9-digit NPI and select \"Send invite\"\n4. Enter letters in NPI and select \"Send invite\"\n5. Enter the NPI another Physician holds and select \"Send invite\"\n6. Enter a new 10-digit NPI and select \"Send invite\""
+      }
+    },
+    {
+      "id": "TS-SET-029",
+      "sheetRow": 8,
+      "verdict": "NOT_BUILT",
+      "note": "Profile & licensure is not built: the profile menu (initials, name, role) offers only Account, Team & users and Sign out; Account shows only \"Sign-in & security\" › Change password (no name, credentials, NPI, signature or licences)."
+    },
+    {
+      "id": "TS-SET-030",
+      "sheetRow": 9,
+      "verdict": "NOT_BUILT",
+      "note": "Case review (/cases/<id>), Visit queue and Messages are shells with a heading only on QA, so visits cannot be decided and no prescription or note is issued. Licences are kept in Configuration › Eligibility › Physician licensed states."
+    },
+    {
+      "id": "TS-SET-031",
+      "sheetRow": 10,
+      "verdict": "MISMATCH",
+      "note": "Signature upload is only in the Add user dialog (Signature › Upload signature), not on a physician profile; file rules still TBD (OQ-w5-02).",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Team & access › Add user dialog open with User type \"Provider\"",
+        "Test Steps": "1. Under Signature select \"Upload signature\" and choose a PDF\n2. Choose a very large image\n3. Choose a zero-byte file\n4. Read the result each time"
+      }
+    },
+    {
+      "id": "TS-SET-032",
+      "sheetRow": 11,
+      "verdict": "NOT_BUILT",
+      "note": "Profile & licensure is not built: the profile menu (initials, name, role) offers only Account, Team & users and Sign out; Account shows only \"Sign-in & security\" › Change password (no name, credentials, NPI, signature or licences). Script-text in Credentials can be checked through Add user instead once saving is allowed."
+    },
+    {
+      "id": "TS-SET-033",
+      "sheetRow": 12,
+      "verdict": "NOT_BUILT",
+      "note": "Profile & licensure is not built: the profile menu (initials, name, role) offers only Account, Team & users and Sign out; Account shows only \"Sign-in & security\" › Change password (no name, credentials, NPI, signature or licences)."
+    },
+    {
+      "id": "TS-SET-034",
+      "sheetRow": 13,
+      "verdict": "NOT_BUILT",
+      "note": "Profile & licensure is not built: the profile menu (initials, name, role) offers only Account, Team & users and Sign out; Account shows only \"Sign-in & security\" › Change password (no name, credentials, NPI, signature or licences)."
+    },
+    {
+      "id": "TS-SET-005",
+      "sheetRow": 15,
+      "verdict": "MISMATCH",
+      "note": "Configuration › Practice › \"Practice profile\" has Legal name, Website, Email, Phone, Fax, Street address, City, State, ZIP with Cancel / Save. No display name, logo or business hours (review hours are on the Review hours tab). Fields are empty on QA. Decide: missing fields (defect) or scenario change.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; practice profile saved with a phone number",
+        "Test Steps": "1. Open Configuration › Practice\n2. Read the Practice profile fields\n3. Change Phone and select \"Save\"\n4. Refresh the page and read Phone",
+        "Test Data": "Fields: Legal name, Website, Email, Phone, Fax, Street address, City, State, ZIP\nChange: Phone (860) 555-0110 → (860) 555-0175"
+      }
+    },
+    {
+      "id": "TS-SET-006",
+      "sheetRow": 16,
+      "verdict": "NOT_BUILT",
+      "note": "Case review (/cases/<id>), Visit queue and Messages are shells with a heading only on QA, so visits cannot be decided and no prescription or note is issued. Practice details are edited in Configuration › Practice."
+    },
+    {
+      "id": "TS-SET-035",
+      "sheetRow": 17,
+      "verdict": "NOT_BUILT",
+      "note": "Case review (/cases/<id>), Visit queue and Messages are shells with a heading only on QA, so visits cannot be decided and no prescription or note is issued. Fax is on Configuration › Practice."
+    },
+    {
+      "id": "TS-SET-036",
+      "sheetRow": 18,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs Physician and Staff accounts (QA has only Super Admin) and a save; Audit log tab is \"This tab is not built yet.\"",
+      "set": {
+        "Test Steps": "1. As each role, open Configuration › Practice, change Phone and select \"Save\"\n2. Send the save request directly as each role"
+      }
+    },
+    {
+      "id": "TS-SET-037",
+      "sheetRow": 20,
+      "verdict": "UPDATE_STEPS",
+      "note": "Filter chips All / Providers / Staff and \"Search name or email\" exist; columns Member, Role, Credentials / NPI, Licensed states, Access, Status, Last active. QA team currently has 3 Invited members, so the precondition data must be seeded.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Team & access\n2. Read the Role and Status columns for each member\n3. Select the \"All\" chip, then \"Providers\", then \"Staff\"\n4. Type a member's last name in \"Search name or email\""
+      }
+    },
+    {
+      "id": "TS-SET-038",
+      "sheetRow": 21,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs Physician and Staff accounts. Team & access is reachable from Configuration › Team & access and from profile menu › Team & users.",
+      "set": {
+        "Test Steps": "1. As the Super Admin, open profile menu › Team & users and then Configuration › Team & access\n2. As the Physician, look for Team & users in the profile menu and Team & access in Configuration, then open the Team & access link directly\n3. Repeat as Staff\n4. Send the team-list request directly as Staff"
+      }
+    },
+    {
+      "id": "TS-SET-007",
+      "sheetRow": 22,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Add user dialog exists (\"They get an email invite to set a password and sign in to the physician portal.\"); sending invites and email cannot be checked read-only. Provider Role is fixed to \"Physician (MD/DO)\".",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Team & access open",
+        "Test Steps": "1. Select \"Add user\" and choose User type \"Provider\"\n2. Fill First name, Last name, Work email, Mobile, Credentials, NPI and Licensed states\n3. Select \"Send invite\"\n4. Select \"Add user\", choose User type \"Staff\", fill Contact details and select \"Send invite\"\n5. Open each invite email and set a password\n6. Sign in as each new user"
+      }
+    },
+    {
+      "id": "TS-SET-039",
+      "sheetRow": 23,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Fields exist (NPI, Licensed states under Role & licensure); refusal on \"Send invite\" needs a save.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Team & access › Add user dialog open",
+        "Test Steps": "1. Choose User type \"Provider\", fill Contact details and Credentials, leave NPI empty and select \"Send invite\"\n2. Enter the NPI, leave Licensed states empty and select \"Send invite\"\n3. Add a licensed state and select \"Send invite\"\n4. Choose User type \"Staff\", fill Contact details only and select \"Send invite\""
+      }
+    },
+    {
+      "id": "TS-SET-040",
+      "sheetRow": 24,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Validation fires on \"Send invite\"; save blocked read-only. A User type is always selected and the Provider Role is fixed, so the \"no role\" case may not be reachable.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Team & access › Add user dialog open; marcus.bell@example.com already exists",
+        "Test Steps": "1. Leave First name empty and select \"Send invite\"\n2. Enter Work email \"marcus.bell@\" and select \"Send invite\"\n3. Enter the existing Work email and select \"Send invite\"\n4. Check whether the form can be sent without a User type or Role"
+      }
+    },
+    {
+      "id": "TS-SET-041",
+      "sheetRow": 25,
+      "verdict": "UPDATE_STEPS",
+      "note": "The choice is \"User type\": Provider (\"Reviews visits and prescribes. Needs an NPI and state licences.\") / Staff; for Provider the Role select is fixed to \"Physician (MD/DO)\". No NP/PA or Super Admin option seen.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Team & access › Add user dialog open",
+        "Test Steps": "1. Read the User type options\n2. Select \"Provider\" and open the Role select under Role & licensure\n3. Read the Role options",
+        "Expected Result": "1. The User type options are Provider and Staff; the Provider Role is Physician (MD/DO); there is no Nurse Practitioner or PA role\n2. Super Admin is not offered as an invite role; the practice has one Super Admin"
+      }
+    },
+    {
+      "id": "TS-SET-008",
+      "sheetRow": 26,
+      "verdict": "MISMATCH",
+      "note": "Team & access rows have no row action and clicking a row opens nothing; there is no edit-user or change-role screen. Decide: defect or not yet in scope."
+    },
+    {
+      "id": "TS-SET-009",
+      "sheetRow": 27,
+      "verdict": "MISMATCH",
+      "note": "No disable/deactivate action exists on Team & access (rows open nothing; Status shows only \"Invited\"). Decide: defect or not yet in scope."
+    },
+    {
+      "id": "TS-SET-072",
+      "sheetRow": 28,
+      "verdict": "MISMATCH",
+      "note": "No disable action on Team & access, and Visit queue is a shell. Depends on TS-SET-008/009 decision."
+    },
+    {
+      "id": "TS-SET-042",
+      "sheetRow": 29,
+      "verdict": "MISMATCH",
+      "note": "No disable action on Team & access; Messages and Audit log not built. Depends on TS-SET-009 decision."
+    },
+    {
+      "id": "TS-SET-010",
+      "sheetRow": 30,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs Physician and Staff accounts. On QA, profile menu › Account shows only Change password (no role or status controls), consistent with expected step 1.",
+      "set": {
+        "Test Steps": "1. Sign in as the Physician and open profile menu › Account; look for role and status controls\n2. Send a role-change request for their own account directly\n3. Repeat as Staff"
+      }
+    },
+    {
+      "id": "TS-SET-043",
+      "sheetRow": 31,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs \"Send invite\" and the invite email.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Team & access › Add user dialog open",
+        "Test Steps": "1. Choose User type \"Staff\", enter the script-shaped First name and select \"Send invite\"\n2. Read the Member column in Team & access\n3. Open the invite email"
+      }
+    },
+    {
+      "id": "TS-SET-011",
+      "sheetRow": 33,
+      "verdict": "NOT_BUILT",
+      "note": "Case review (/cases/<id>), Visit queue and Messages are shells with a heading only on QA, so visits cannot be decided and no prescription or note is issued."
+    },
+    {
+      "id": "TS-SET-012",
+      "sheetRow": 34,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs a Physician account. Questionnaires exist (Configuration › Questionnaires › <category> › Open); Dashboard is a heading-only shell; no ledger screen exists anywhere in the portal.",
+      "set": {
+        "Test Steps": "1. As Super Admin, open Configuration › Questionnaires › a category › Open, then Dashboard; look for a ledger\n2. As the Physician, try each from the menu and by direct link\n3. As the Physician, send a questionnaire save request directly"
+      }
+    },
+    {
+      "id": "TS-SET-044",
+      "sheetRow": 35,
+      "verdict": "NOT_BUILT",
+      "note": "Case review (/cases/<id>), Visit queue and Messages are shells with a heading only on QA, so visits cannot be decided and no prescription or note is issued."
+    },
+    {
+      "id": "TS-SET-013",
+      "sheetRow": 36,
+      "verdict": "NOT_BUILT",
+      "note": "Patients list exists (read-only), but a row opens Case review, which is a shell; no patient record edit, pharmacy change or resend activation is available."
+    },
+    {
+      "id": "TS-SET-073",
+      "sheetRow": 37,
+      "verdict": "NOT_BUILT",
+      "note": "Messages is a heading-only shell; no payments or refund screen exists on QA."
+    },
+    {
+      "id": "TS-SET-014",
+      "sheetRow": 38,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Direct requests by Physician/Staff need those accounts; no ledger exists on QA."
+    },
+    {
+      "id": "TS-SET-015",
+      "sheetRow": 40,
+      "verdict": "MISMATCH",
+      "note": "Configuration › Review hours › Weekly hours has Opens / Closes selects (Closes marked \"Next day\"), Review days Sun–Sat toggles and shows current time in ET. No timezone setting (ET fixed) and no Save button on the tab. Initial value 7am–1am, 7 days a week. Decide whether a timezone setting is required.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; review hours never changed",
+        "Test Steps": "1. Open Configuration › Review hours and read Weekly hours and \"Shown to patients\"\n2. Set Opens \"7am\" and Closes \"1am\" (Next day)\n3. Turn Review days Sun and Sat off, leaving Mon–Fri on\n4. Refresh the page and read Weekly hours back"
+      }
+    },
+    {
+      "id": "TS-SET-045",
+      "sheetRow": 41,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Patient-side visit submission and confirmations; not visible in the provider portal."
+    },
+    {
+      "id": "TS-SET-046",
+      "sheetRow": 42,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Patient-side visit submission; not visible in the provider portal."
+    },
+    {
+      "id": "TS-SET-016",
+      "sheetRow": 43,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Add closure dialog exists; the A3 reply is patient-side and saving is blocked read-only.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Review hours and select \"Add closure\"\n2. Select Dates \"Date range\", pick 24–26 Dec, keep Hours \"Closed all day\", enter the Internal reason and select \"Add closure\"\n3. Submit a visit as a patient on 25 Dec\n4. Read the confirmation shown and emailed"
+      }
+    },
+    {
+      "id": "TS-SET-047",
+      "sheetRow": 44,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Patient-side texts. The field is labelled \"Internal reason\" (Optional)."
+    },
+    {
+      "id": "TS-SET-048",
+      "sheetRow": 45,
+      "verdict": "CANNOT_VERIFY",
+      "note": "No closures exist on QA, so the remove action on a closure under Closures › Upcoming could not be seen.",
+      "set": {
+        "Test Steps": "1. In Configuration › Review hours › Closures › Upcoming, remove the 24–26 Dec closure\n2. Submit a visit in review hours on 25 Dec\n3. Read the confirmation"
+      }
+    },
+    {
+      "id": "TS-SET-049",
+      "sheetRow": 46,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Dialog uses a calendar picker for \"Date range\"; whether an end before the start can be picked needs a save attempt.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Review hours › Add closure dialog open",
+        "Test Steps": "1. Select Dates \"Date range\"\n2. Pick 26 Dec first, then 24 Dec\n3. Select \"Add closure\""
+      }
+    },
+    {
+      "id": "TS-SET-017",
+      "sheetRow": 47,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Patient-side confirmation. \"Shown to patients\" ETA reads \"typically within 2 hours\".",
+      "set": {
+        "Test Steps": "1. Submit a visit at 8:00pm ET and read the confirmation\n2. Open Configuration › Review hours and set Closes to \"6pm\"\n3. Submit another visit at 8:00pm ET\n4. Compare the confirmations"
+      }
+    },
+    {
+      "id": "TS-SET-050",
+      "sheetRow": 48,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Patient messaging; Messages is a shell on QA."
+    },
+    {
+      "id": "TS-SET-051",
+      "sheetRow": 49,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Patient-side intake behaviour."
+    },
+    {
+      "id": "TS-SET-052",
+      "sheetRow": 50,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Patient template output. Templates live in Configuration › Messaging › Content libraries (Insert variable).",
+      "set": {
+        "Test Steps": "1. Trigger the template and read the hours shown\n2. Open Configuration › Review hours and set Opens \"8am\" and Closes \"11pm\"\n3. Trigger it again"
+      }
+    },
+    {
+      "id": "TS-SET-018",
+      "sheetRow": 52,
+      "verdict": "NOT_BUILT",
+      "note": "Patients list exists (read-only), but a row opens Case review, which is a shell; no patient record edit, pharmacy change or resend activation is available."
+    },
+    {
+      "id": "TS-SET-053",
+      "sheetRow": 53,
+      "verdict": "NOT_BUILT",
+      "note": "Patients list exists (read-only), but a row opens Case review, which is a shell; no patient record edit, pharmacy change or resend activation is available."
+    },
+    {
+      "id": "TS-SET-054",
+      "sheetRow": 54,
+      "verdict": "NOT_BUILT",
+      "note": "Patients list exists (read-only), but a row opens Case review, which is a shell; no patient record edit, pharmacy change or resend activation is available."
+    },
+    {
+      "id": "TS-SET-019",
+      "sheetRow": 55,
+      "verdict": "NOT_BUILT",
+      "note": "Patients list exists (read-only), but a row opens Case review, which is a shell; no patient record edit, pharmacy change or resend activation is available."
+    },
+    {
+      "id": "TS-SET-055",
+      "sheetRow": 56,
+      "verdict": "NOT_BUILT",
+      "note": "Patients list exists (read-only), but a row opens Case review, which is a shell; no patient record edit, pharmacy change or resend activation is available."
+    },
+    {
+      "id": "TS-SET-020",
+      "sheetRow": 57,
+      "verdict": "NOT_BUILT",
+      "note": "Patients list exists (read-only), but a row opens Case review, which is a shell; no patient record edit, pharmacy change or resend activation is available. Audit log tab is \"This tab is not built yet.\""
+    },
+    {
+      "id": "TS-SET-056",
+      "sheetRow": 58,
+      "verdict": "NOT_BUILT",
+      "note": "Patients list exists (read-only), but a row opens Case review, which is a shell; no patient record edit, pharmacy change or resend activation is available."
+    },
+    {
+      "id": "TS-SET-021",
+      "sheetRow": 60,
+      "verdict": "MISMATCH",
+      "note": "Licences are in Configuration › Eligibility › Physician licensed states (per physician): \"Add a licensed state…\" + \"Add licence\" adds a state only; table State · Licence no. · Expires with a bin (remove). New rows show Licence no. \"—\" and Expires \"Pending verification\". No field for licence number, status or expiry, and no edit or renew action. Decide: defect or scenario change.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Eligibility › Physician licensed states for the physician\n2. Choose a state in \"Add a licensed state…\" and select \"Add licence\"\n3. Look for a way to enter the licence number, status and expiry, and to edit or renew it\n4. Select the bin on the row to remove it\n5. Select \"Publish\" and refresh after each step"
+      }
+    },
+    {
+      "id": "TS-SET-076",
+      "sheetRow": 61,
+      "verdict": "NOT_BUILT",
+      "note": "Profile & licensure is not built: the profile menu (initials, name, role) offers only Account, Team & users and Sign out; Account shows only \"Sign-in & security\" › Change password (no name, credentials, NPI, signature or licences)."
+    },
+    {
+      "id": "TS-SET-057",
+      "sheetRow": 62,
+      "verdict": "NOT_BUILT",
+      "note": "Profile & licensure is not built: the profile menu (initials, name, role) offers only Account, Team & users and Sign out; Account shows only \"Sign-in & security\" › Change password (no name, credentials, NPI, signature or licences). Licences exist only in Configuration › Eligibility › Physician licensed states."
+    },
+    {
+      "id": "TS-SET-022",
+      "sheetRow": 63,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs licences with expiry dates; QA licence shows \"Pending verification\" and the card header shows \"1 pending · 1 state\", no expiring count seen.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Eligibility › Physician licensed states\n2. Read the Expires value and badge on each licence\n3. Read the counts in the card header"
+      }
+    },
+    {
+      "id": "TS-SET-075",
+      "sheetRow": 64,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Timer-based reminders; no alerts/notifications UI exists on QA."
+    },
+    {
+      "id": "TS-SET-023",
+      "sheetRow": 65,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Patient-side eligibility and public page.",
+      "set": {
+        "Test Steps": "1. Start eligibility from Oregon and note the result\n2. In Configuration › Eligibility › Physician licensed states add Oregon with \"Add licence\" and select \"Publish\"\n3. Read the public credentials page\n4. Start a new eligibility check from Oregon\n5. Remove the licence with the bin, select \"Publish\" and repeat"
+      }
+    },
+    {
+      "id": "TS-SET-024",
+      "sheetRow": 66,
+      "verdict": "NOT_BUILT",
+      "note": "Case review (/cases/<id>), Visit queue and Messages are shells with a heading only on QA, so visits cannot be decided and no prescription or note is issued."
+    },
+    {
+      "id": "TS-SET-074",
+      "sheetRow": 67,
+      "verdict": "NOT_BUILT",
+      "note": "Case review (/cases/<id>), Visit queue and Messages are shells with a heading only on QA, so visits cannot be decided and no prescription or note is issued. Licence expiry cannot be entered on QA (Expires shows \"Pending verification\")."
+    },
+    {
+      "id": "TS-SET-058",
+      "sheetRow": 68,
+      "verdict": "MISMATCH",
+      "note": "Add licence takes only a state; there are no licence number, status or expiry inputs, so the missing/past-expiry cases cannot be entered. Same root as TS-SET-021.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Eligibility › Physician licensed states open",
+        "Test Steps": "1. Select \"Add licence\" with no state chosen\n2. Add a state and look for the Licence no. entry\n3. Look for the Expires entry\n4. Try to enter an expiry date in the past"
+      }
+    },
+    {
+      "id": "TS-SET-025",
+      "sheetRow": 70,
+      "verdict": "NOT_BUILT",
+      "note": "No limits and timers screen exists: the Configuration tabs are Conditions, Questionnaires, Eligibility, Review hours, Messaging, Rejection library, Pharmacy notes, FAQ, Medication library, Practice, Team & access, Audit log."
+    },
+    {
+      "id": "TS-SET-026",
+      "sheetRow": 71,
+      "verdict": "NOT_BUILT",
+      "note": "No limits and timers screen exists: the Configuration tabs are Conditions, Questionnaires, Eligibility, Review hours, Messaging, Rejection library, Pharmacy notes, FAQ, Medication library, Practice, Team & access, Audit log."
+    },
+    {
+      "id": "TS-SET-059",
+      "sheetRow": 72,
+      "verdict": "NOT_BUILT",
+      "note": "No limits and timers screen exists: the Configuration tabs are Conditions, Questionnaires, Eligibility, Review hours, Messaging, Rejection library, Pharmacy notes, FAQ, Medication library, Practice, Team & access, Audit log."
+    },
+    {
+      "id": "TS-SET-060",
+      "sheetRow": 73,
+      "verdict": "NOT_BUILT",
+      "note": "No limits and timers screen exists: the Configuration tabs are Conditions, Questionnaires, Eligibility, Review hours, Messaging, Rejection library, Pharmacy notes, FAQ, Medication library, Practice, Team & access, Audit log."
+    },
+    {
+      "id": "TS-SET-027",
+      "sheetRow": 74,
+      "verdict": "NOT_BUILT",
+      "note": "No limits and timers screen exists: the Configuration tabs are Conditions, Questionnaires, Eligibility, Review hours, Messaging, Rejection library, Pharmacy notes, FAQ, Medication library, Practice, Team & access, Audit log."
+    },
+    {
+      "id": "TS-SET-028",
+      "sheetRow": 75,
+      "verdict": "NOT_BUILT",
+      "note": "No limits and timers screen exists: the Configuration tabs are Conditions, Questionnaires, Eligibility, Review hours, Messaging, Rejection library, Pharmacy notes, FAQ, Medication library, Practice, Team & access, Audit log."
+    },
+    {
+      "id": "TS-SET-061",
+      "sheetRow": 76,
+      "verdict": "NOT_BUILT",
+      "note": "No limits and timers screen exists: the Configuration tabs are Conditions, Questionnaires, Eligibility, Review hours, Messaging, Rejection library, Pharmacy notes, FAQ, Medication library, Practice, Team & access, Audit log. Audit log tab is \"This tab is not built yet.\""
+    },
+    {
+      "id": "TS-SET-062",
+      "sheetRow": 78,
+      "verdict": "NOT_BUILT",
+      "note": "No limits and timers screen exists: the Configuration tabs are Conditions, Questionnaires, Eligibility, Review hours, Messaging, Rejection library, Pharmacy notes, FAQ, Medication library, Practice, Team & access, Audit log."
+    },
+    {
+      "id": "TS-SET-063",
+      "sheetRow": 79,
+      "verdict": "NOT_BUILT",
+      "note": "No limits and timers screen exists: the Configuration tabs are Conditions, Questionnaires, Eligibility, Review hours, Messaging, Rejection library, Pharmacy notes, FAQ, Medication library, Practice, Team & access, Audit log."
+    },
+    {
+      "id": "TS-SET-064",
+      "sheetRow": 80,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs \"Send invite\" and email. No resend-invite action was seen on Team & access.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; one user already invited (Status \"Invited\" in Configuration › Team & access)",
+        "Test Steps": "1. Select \"Add user\", fill the form with a new Work email and select \"Send invite\"\n2. Select \"Add user\" again with the same Work email and select \"Send invite\"\n3. Read the message shown and count the members in Team & access\n4. Activate from the first invitation and check whether the second still works"
+      }
+    },
+    {
+      "id": "TS-SET-065",
+      "sheetRow": 81,
+      "verdict": "NOT_BUILT",
+      "note": "Profile & licensure is not built: the profile menu (initials, name, role) offers only Account, Team & users and Sign out; Account shows only \"Sign-in & security\" › Change password (no name, credentials, NPI, signature or licences). Practice fields are in Configuration › Practice."
+    },
+    {
+      "id": "TS-SET-066",
+      "sheetRow": 82,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Routing outcome needs visit submission. Opens/Closes selects exist.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Review hours open",
+        "Test Steps": "1. In Weekly hours set Opens and Closes to the same time\n2. Note what is shown on the calendar and in \"Shown to patients\"\n3. Set Opens \"10pm\" and Closes \"6am\" (Next day)\n4. Submit a visit at 2:00 am and check how it is handled"
+      }
+    },
+    {
+      "id": "TS-SET-067",
+      "sheetRow": 83,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs visit submission and a DST date.",
+      "set": {
+        "Test Steps": "1. In Configuration › Review hours set Opens \"9am\" and Closes \"5pm\"\n2. Submit visits at 8:55 am and 9:05 am practice time and note how each is handled\n3. Repeat on the March daylight saving change date\n4. Repeat on a day added under Add closure"
+      }
+    },
+    {
+      "id": "TS-SET-068",
+      "sheetRow": 84,
+      "verdict": "MISMATCH",
+      "note": "No role-permissions page exists. Permissions are per user: Add user › Permissions checkboxes (Review & decide visits, Message patients, View patient records, Edit catalogue & questionnaires, Manage team & billing). Decide: scenario rewrite to per-user permissions or missing role screen."
+    },
+    {
+      "id": "TS-SET-069",
+      "sheetRow": 85,
+      "verdict": "NOT_BUILT",
+      "note": "No licence document upload exists on the Physician licensed states rows (only State, Licence no., Expires, remove)."
+    },
+    {
+      "id": "TS-SET-070",
+      "sheetRow": 86,
+      "verdict": "NOT_BUILT",
+      "note": "No limits and timers screen exists: the Configuration tabs are Conditions, Questionnaires, Eligibility, Review hours, Messaging, Rejection library, Pharmacy notes, FAQ, Medication library, Practice, Team & access, Audit log."
+    }
+  ],
+  "new": [
+    {
+      "after": "TS-SET-036",
+      "row": {
+        "Scenario ID": "TS-SET-077",
+        "Sub-Module": "Practice Profile",
+        "Test Type": "Functional",
+        "Test Scenario": "Verify that the practice profile Save stays disabled until a field changes and Cancel restores the saved values",
+        "Pre-Conditions": "Signed in as Super Admin; practice profile saved",
+        "Test Steps": "1. Open Configuration › Practice\n2. Read the state of \"Save\"\n3. Change Legal name\n4. Select \"Cancel\"\n5. Read Legal name and \"Save\"",
+        "Test Data": "Legal name: Riverbend Telehealth PLLC → Riverbend Virtual Care PLLC (not saved)",
+        "Expected Result": "1. \"Save\" is disabled with no changes\n2. \"Save\" becomes enabled after the edit\n3. \"Cancel\" restores the saved Legal name\n4. \"Save\" is disabled again",
+        "Priority": "P3",
+        "Automation Feasibility": "Automatable",
+        "Milestone": "M1"
+      },
+      "why": "Practice profile Cancel / Save buttons (Save disabled when unchanged)"
+    },
+    {
+      "after": "TS-SET-077",
+      "row": {
+        "Scenario ID": "TS-SET-078",
+        "Sub-Module": "Practice Profile",
+        "Test Type": "Functional",
+        "Test Scenario": "Verify that the practice profile refuses a malformed Email, Phone, Fax, Website or ZIP",
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Practice open",
+        "Test Steps": "1. Enter an Email without a domain and select \"Save\"\n2. Enter a Phone with letters and select \"Save\"\n3. Enter a Fax with 7 digits and select \"Save\"\n4. Enter a Website without a domain and select \"Save\"\n5. Enter a 4-digit ZIP and select \"Save\"",
+        "Test Data": "Email: frontdesk@; Phone: (614) 555-ABCD; Fax: 555-0199; Website: riverbend; ZIP: 4321",
+        "Expected Result": "1. Each malformed value is refused with a field message\n2. Nothing is saved while any field is invalid\n3. The previously saved values are unchanged after a refresh",
+        "Priority": "P2",
+        "Automation Feasibility": "Automatable",
+        "Milestone": "M1"
+      },
+      "why": "Practice profile Email, Phone, Fax, Website, ZIP fields"
+    },
+    {
+      "after": "TS-SET-064",
+      "row": {
+        "Scenario ID": "TS-SET-079",
+        "Sub-Module": "Team & Access",
+        "Test Type": "Functional",
+        "Test Scenario": "Verify that the Add user dialog asks for Role, Credentials, NPI, Licensed states and Signature only when User type is Provider",
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Team & access open",
+        "Test Steps": "1. Select \"Add user\"\n2. Select User type \"Provider\" and read the Role & licensure section\n3. Select User type \"Staff\" and read the form\n4. Select \"Cancel\"",
+        "Test Data": "—",
+        "Expected Result": "1. Provider shows Role \"Physician (MD/DO)\" (fixed), Credentials (\"MD or DO\"), NPI (\"10 digits\"), Licensed states and Signature › Upload signature\n2. Staff does not ask for NPI, Licensed states or a signature\n3. \"Cancel\" closes the dialog and no member is added",
+        "Priority": "P2",
+        "Automation Feasibility": "Automatable",
+        "Milestone": "M1"
+      },
+      "why": "Add user › User type Provider / Staff and Role & licensure section"
+    },
+    {
+      "after": "TS-SET-079",
+      "row": {
+        "Scenario ID": "TS-SET-080",
+        "Sub-Module": "Team & Access",
+        "Test Type": "Functional",
+        "Test Scenario": "Verify that the Add user Permissions checkboxes can be set per user and the invited member's Access column shows them",
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Team & access › Add user dialog open",
+        "Test Steps": "1. Choose User type \"Staff\" and fill Contact details\n2. Under Permissions tick \"Message patients\" and \"View patient records\" only\n3. Select \"Send invite\"\n4. Read the new member's Access column",
+        "Test Data": "Staff: Priya Raman, priya.raman@example.com, (614) 555-0142",
+        "Expected Result": "1. The five permissions are listed: Review & decide visits, Message patients, View patient records, Edit catalogue & questionnaires, Manage team & billing\n2. Only the ticked permissions are saved\n3. The Access column shows the granted permissions instead of \"—\"",
+        "Priority": "P2",
+        "Automation Feasibility": "Partially Automatable",
+        "Milestone": "M1"
+      },
+      "why": "Add user › Permissions checkboxes and Team & access Access column"
+    },
+    {
+      "after": "TS-SET-080",
+      "row": {
+        "Scenario ID": "TS-SET-081",
+        "Sub-Module": "Team & Access",
+        "Test Type": "Functional",
+        "Test Scenario": "Verify that the profile menu offers Account, Team & users and Sign out and each opens the right screen",
+        "Pre-Conditions": "Signed in as Super Admin",
+        "Test Steps": "1. Select the profile button (initials, name, role) in the header\n2. Select \"Account\"\n3. Open the profile menu and select \"Team & users\"\n4. Open the profile menu and select \"Sign out\"",
+        "Test Data": "—",
+        "Expected Result": "1. The menu shows Account, Team & users and Sign out\n2. Account opens with \"Sign-in & security\" and \"Change password\"\n3. Team & users opens Configuration › Team & access\n4. Sign out returns to the Sign in screen",
+        "Priority": "P3",
+        "Automation Feasibility": "Automatable",
+        "Milestone": "M1"
+      },
+      "why": "Header profile menu items"
+    },
+    {
+      "after": "TS-SET-067",
+      "row": {
+        "Scenario ID": "TS-SET-082",
+        "Sub-Module": "Review Hours",
+        "Test Type": "Functional",
+        "Test Scenario": "Verify that the review hours calendar moves between months, returns with Today and shows the legend",
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Review hours open",
+        "Test Steps": "1. Select \"Next month\"\n2. Select \"Previous month\" twice\n3. Select \"Today\"\n4. Read the legend under the calendar",
+        "Test Data": "—",
+        "Expected Result": "1. The calendar shows the next month with hours on each review day\n2. The calendar shows the previous month\n3. Today returns to the current month with today highlighted\n4. The legend shows Usual hours, Closed, Reduced hours and Day off",
+        "Priority": "P3",
+        "Automation Feasibility": "Automatable",
+        "Milestone": "M1"
+      },
+      "why": "Review hours month calendar, Today button, legend"
+    },
+    {
+      "after": "TS-SET-082",
+      "row": {
+        "Scenario ID": "TS-SET-083",
+        "Sub-Module": "Review Hours",
+        "Test Type": "Functional",
+        "Test Scenario": "Verify that changing Opens, Closes or Review days updates the calendar and the \"Shown to patients\" hours",
+        "Pre-Conditions": "Signed in as Super Admin; review hours 7am–1am, 7 days a week",
+        "Test Steps": "1. In Weekly hours set Closes to \"11pm\"\n2. Read the calendar days and \"Shown to patients\" Hours\n3. Turn the \"Sun\" review day off\n4. Read the Sundays on the calendar and \"Shown to patients\" Hours\n5. Restore Closes \"1am\" and \"Sun\"",
+        "Test Data": "Hours 7am–1am → 7am–11pm; Sunday off",
+        "Expected Result": "1. Each review day on the calendar shows 7am – 11pm\n2. \"Shown to patients\" Hours reads 7am–11pm ET\n3. Sundays show as Day off\n4. \"Shown to patients\" no longer says 7 days a week\n5. The restored values show 7am–1am ET, 7 days a week",
+        "Priority": "P2",
+        "Automation Feasibility": "Automatable",
+        "Milestone": "M1"
+      },
+      "why": "Weekly hours Opens / Closes / Review days and \"Shown to patients\" panel"
+    },
+    {
+      "after": "TS-SET-049",
+      "row": {
+        "Scenario ID": "TS-SET-084",
+        "Sub-Module": "Closed Days",
+        "Test Type": "Functional",
+        "Test Scenario": "Verify that a single-day closure with Reduced hours shows as Reduced hours on the calendar and under Closures › Upcoming",
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Review hours open; no upcoming closures",
+        "Test Steps": "1. Select \"Add closure\"\n2. Keep Dates \"Single day\" and pick 31 Dec\n3. Select Hours \"Reduced hours\" and set the reduced hours\n4. Enter Internal reason and select \"Add closure\"\n5. Read 31 Dec on the calendar and Closures › Upcoming",
+        "Test Data": "31 Dec 2026, reduced hours 7am – 3pm, Internal reason \"New Year's Eve early close\"",
+        "Expected Result": "1. The dialog asks for the reduced hours when Reduced hours is selected\n2. The closure is added\n3. 31 Dec shows the reduced hours in the Reduced hours style\n4. Upcoming count becomes 1 and the closure is listed",
+        "Priority": "P2",
+        "Automation Feasibility": "Automatable",
+        "Milestone": "M1"
+      },
+      "why": "Add closure › Hours \"Reduced hours\", calendar legend, Upcoming tab count"
+    },
+    {
+      "after": "TS-SET-084",
+      "row": {
+        "Scenario ID": "TS-SET-085",
+        "Sub-Module": "Closed Days",
+        "Test Type": "Functional",
+        "Test Scenario": "Verify that a repeating closure is shown on every repeated date and Upcoming / Past list closures by date",
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Review hours open",
+        "Test Steps": "1. Select \"Add closure\", pick a single day and choose a Repeat option other than \"Does not repeat\"\n2. Select \"Add closure\"\n3. Move through the next months on the calendar\n4. Read Closures › Upcoming and Closures › Past",
+        "Test Data": "25 Dec 2026, Closed all day, repeats yearly",
+        "Expected Result": "1. The repeat options are listed under Repeat\n2. The closure shows as Closed on each repeated date\n3. Upcoming lists the future closures with the correct count; Past lists only closures already ended",
+        "Priority": "P3",
+        "Automation Feasibility": "Partially Automatable",
+        "Milestone": "M1"
+      },
+      "why": "Add closure › Repeat select, Closures Upcoming / Past tabs"
+    },
+    {
+      "after": "TS-SET-085",
+      "row": {
+        "Scenario ID": "TS-SET-086",
+        "Sub-Module": "Closed Days",
+        "Test Type": "Functional",
+        "Test Scenario": "Verify that Add closure is refused without a date and Cancel adds no closure",
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Review hours › Add closure dialog open",
+        "Test Steps": "1. Leave Date as \"Pick a date\" and select \"Add closure\"\n2. Select Dates \"Date range\" and pick only a start date, then select \"Add closure\"\n3. Select \"Cancel\"\n4. Read Closures › Upcoming",
+        "Test Data": "Start date 24 Dec 2026, no end date",
+        "Expected Result": "1. A closure without a date is refused with a message\n2. A range without an end date is refused\n3. \"Cancel\" closes the dialog\n4. No closure is added; the Upcoming count is unchanged",
+        "Priority": "P3",
+        "Automation Feasibility": "Automatable",
+        "Milestone": "M1"
+      },
+      "why": "Add closure dialog Date / Date range required fields, Cancel"
+    },
+    {
+      "after": "TS-SET-069",
+      "row": {
+        "Scenario ID": "TS-SET-087",
+        "Sub-Module": "Licences",
+        "Test Type": "Functional",
+        "Test Scenario": "Verify that a licensed state added for a physician shows as Pending verification and updates the card counts until removed",
+        "Pre-Conditions": "Signed in as Super Admin; a physician with 1 licensed state exists",
+        "Test Steps": "1. Open Configuration › Eligibility › Physician licensed states\n2. Choose Ohio in \"Add a licensed state…\" and select \"Add licence\"\n3. Read the new row and the counts in the card header\n4. Select the bin on the Ohio row\n5. Read the counts again",
+        "Test Data": "State: Ohio (OH)",
+        "Expected Result": "1. \"Add licence\" stays unavailable until a state is chosen\n2. The Ohio row shows Licence no. \"—\" and Expires \"Pending verification\"\n3. The header shows 2 pending · 2 states\n4. After removal the row is gone and the counts return to 1 pending · 1 state",
+        "Priority": "P2",
+        "Automation Feasibility": "Automatable",
+        "Milestone": "M1"
+      },
+      "why": "Physician licensed states Add licence, Pending verification, pending/state counts, remove"
+    }
+  ]
+}

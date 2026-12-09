@@ -1,0 +1,83 @@
+{
+  "tab": "14 Provider Onboarding",
+  "rows": [
+    {
+      "id": "TS-AUT-004",
+      "decision": "KEEP_DEFECT",
+      "reason": "Disabling a provider account is approved AC (outputs/acceptance-criteria-agent/AC-ECURA-25-2026-11-17.md: \"The Super Admin can disable a user; a disabled user can no longer sign in\") and a HIPAA access-termination must-have, but Configuration › Team & access rows have no disable action, so this is a defect, not a scenario change.",
+      "old": {
+        "Test Scenario": "Verify that a disabled provider account cannot sign in",
+        "Pre-Conditions": "A physician account exists and is then disabled by the Super Admin",
+        "Test Steps": "1. Confirm the account can sign in, then sign out\n2. Disable the account as the Super Admin\n3. Try to sign in with the correct email and password\n4. Read the result",
+        "Test Data": "Account: Dr. Owen Castillo, owen.castillo@example.com — active, then disabled",
+        "Expected Result": "1. The disabled account cannot sign in with the correct password\n2. The second-factor step is not reached\n3. No patient data is reachable\n4. Whether a session already open is ended when the account is disabled is TBD (OQ-w6-03)"
+      },
+      "set": {}
+    },
+    {
+      "id": "TS-AUT-032",
+      "decision": "KEEP_DEFECT",
+      "reason": "Resending an invitation is approved AC (outputs/acceptance-criteria-agent/AC-ECURA-25-2026-11-17.md: \"The Super Admin can resend an invitation\"), but Configuration › Team & access has no Resend invite action, so an expired invitee cannot onboard; defect, not a scenario change.",
+      "old": {
+        "Test Scenario": "Verify that the Super Admin can resend an invitation and the invitee can then set a password",
+        "Pre-Conditions": "An invitation has expired",
+        "Test Steps": "1. Open Team & access as the Super Admin\n2. Resend the invitation\n3. Open the new email and set a password\n4. Check the account status",
+        "Test Data": "Invitee: priya.nair@example.com",
+        "Expected Result": "1. A new invitation email arrives\n2. The new link sets the password\n3. The account becomes Active\n4. Whether the earlier link stops working is TBD (OQ-w6-10)"
+      },
+      "set": {}
+    },
+    {
+      "id": "TS-AUT-019",
+      "decision": "KEEP_ENV",
+      "reason": "QA accepts any 6-digit sign-in code until SES is set up, so the wrong-code check cannot be exercised on QA; keep the scenario and run it once SES is live.",
+      "old": {
+        "Test Scenario": "Verify that a wrong second-factor code does not complete sign-in and the user can try again",
+        "Pre-Conditions": "A physician is on the second-factor screen",
+        "Test Steps": "1. Enter a wrong code and submit\n2. Read the message\n3. Open a portal page directly\n4. Enter the correct code",
+        "Test Data": "Wrong code: 000000",
+        "Expected Result": "1. The wrong code does not complete sign-in\n2. A portal page opened directly shows the sign-in page and no data\n3. The user can try again and the correct code completes sign-in\n4. The message says the code is wrong (not expired) and offers a new code; attempt limit TBD (OQ-w6-15)"
+      },
+      "set": {}
+    },
+    {
+      "id": "TS-AUT-039",
+      "decision": "KEEP_ENV",
+      "reason": "Code expiry cannot be tested while QA accepts any 6-digit sign-in code (SES stub); keep the scenario and confirm the expired message and a request-new-code control once SES is live (none seen on the sign-in code step today).",
+      "old": {
+        "Test Scenario": "Verify that an expired second-factor code does not complete sign-in",
+        "Pre-Conditions": "A physician has received a code and waited past its expiry",
+        "Test Steps": "1. Wait past the code expiry\n2. Enter the code\n3. Read the result\n4. Request a new code and enter it",
+        "Test Data": "Expiry: 15 minutes",
+        "Expected Result": "1. The expired code does not complete sign-in\n2. The message says the code has expired (not wrong)\n3. A new code can be requested and completes sign-in"
+      },
+      "set": {}
+    },
+    {
+      "id": "TS-AUT-042",
+      "decision": "KEEP_ENV",
+      "reason": "The wrong-code lock (5 attempts / 15-minute lock, memory/no-rate-limiting-scope.md) cannot apply while QA accepts any 6-digit code (SES stub); keep the scenario and run it once SES is live.",
+      "old": {
+        "Test Scenario": "Verify that wrong second-factor codes are allowed up to the stated limit and then locked",
+        "Pre-Conditions": "Provider on the second-factor screen",
+        "Test Steps": "1. Enter a wrong code one time fewer than the limit and note the messages\n2. Enter a wrong code to reach exactly the limit\n3. Enter the correct code and note the outcome\n4. Wait past the lock period and enter the correct code again",
+        "Test Data": "Wrong codes 000000, 111111, 222222 and the real code",
+        "Expected Result": "1. Attempts are allowed up to the limit, and at the limit the account locks with a clear message\n2. The correct code is refused while locked\n3. After the lock period the correct code works, so a code cannot be guessed by repeated tries"
+      },
+      "set": {}
+    },
+    {
+      "id": "TS-AUT-043",
+      "decision": "KEEP_ENV",
+      "reason": "Code expiry boundary cannot be tested while QA accepts any 6-digit sign-in code (SES stub); keep the scenario and run it once SES is live.",
+      "old": {
+        "Test Scenario": "Verify that a second-factor code is accepted right up to its expiry moment and refused after it",
+        "Pre-Conditions": "Provider on the second-factor screen with a code just sent",
+        "Test Steps": "1. Request a code and note the time\n2. Enter it one minute before the stated expiry\n3. Request a new code and let it reach exactly its expiry\n4. Enter it and read the message, then enter it again a minute later",
+        "Test Data": "Code valid 15 minutes: one code used at 14 minutes, one at and after 15 minutes",
+        "Expected Result": "1. The code works before expiry\n2. From the expiry moment onward it is refused with a clear message\n3. A new code can always be requested, so the provider is never locked out of their own portal"
+      },
+      "set": {}
+    }
+  ]
+}

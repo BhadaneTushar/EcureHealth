@@ -35,16 +35,16 @@
 
 ### Local copies (`project-docs/`, `outputs/`)
 
-| Path                                                                        | Contents                                                                                                                                  |
-| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `project-docs/client-documents/01-governing/`                               | 00-START-HERE, Requirements Summary, Requirements from Dr Erica                                                                           |
-| `project-docs/client-documents/02-specifications/`                          | EMR Dev Spec, CIF Library (PDF, 349 pp), Messaging System Reference, Rejection Response Library, Pharmacy Toolkit                         |
-| `project-docs/client-documents/03-prototypes/`                              | 21 HTML prototypes (`INDEX.md`). `ecura-ccm-htn` and `ecura-phase3-dashboard` are Phase 3 — context only, do not test against            |
-| `project-docs/client-documents/04-client-vision/`                           | 2025 vision brief, patient-journey drawio, "Quickselect Care" pptx — background only                                                      |
-| `project-docs/client-documents/digests/`                                    | Text digests of every client document; `00-index.md` lists the 15 ranked conflicts and gaps                                               |
-| `project-docs/ba-workflows/`                                                | PRD (PDF + `prd-text.txt`), Visit Flow (HTML + `visit-flow-steps.txt`); README lists where both differ from the 26-Oct call               |
-| `project-docs/transcripts/`                                                 | 5 Ecura calls: 18-Aug, 22-Aug, 23-Aug (phase-1 scoping), 4-Sep (feature list/costing), kick-off                                          |
-| `outputs/mom-agent/date-mom/MOM-2026-10-26-discovery-workflow-confirmation.md` | Latest client decisions (KD 1–27), feature change tracking, action items A1–A14, open items O1–O11                                      |
+| Path                                                                           | Contents                                                                                                                      |
+| ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| `project-docs/client-documents/01-governing/`                                  | 00-START-HERE, Requirements Summary, Requirements from Dr Erica                                                               |
+| `project-docs/client-documents/02-specifications/`                             | EMR Dev Spec, CIF Library (PDF, 349 pp), Messaging System Reference, Rejection Response Library, Pharmacy Toolkit             |
+| `project-docs/client-documents/03-prototypes/`                                 | 21 HTML prototypes (`INDEX.md`). `ecura-ccm-htn` and `ecura-phase3-dashboard` are Phase 3 — context only, do not test against |
+| `project-docs/client-documents/04-client-vision/`                              | 2025 vision brief, patient-journey drawio, "Quickselect Care" pptx — background only                                          |
+| `project-docs/client-documents/digests/`                                       | Text digests of every client document; `00-index.md` lists the 15 ranked conflicts and gaps                                   |
+| `project-docs/ba-workflows/`                                                   | PRD (PDF + `prd-text.txt`), Visit Flow (HTML + `visit-flow-steps.txt`); README lists where both differ from the 26-Oct call   |
+| `project-docs/transcripts/`                                                    | 5 Ecura calls: 18-Aug, 22-Aug, 23-Aug (phase-1 scoping), 4-Sep (feature list/costing), kick-off                               |
+| `outputs/mom-agent/date-mom/MOM-2026-10-26-discovery-workflow-confirmation.md` | Latest client decisions (KD 1–27), feature change tracking, action items A1–A14, open items O1–O11                            |
 
 - **Not Ecura material — do not use as a source**: `project-docs/Existing-MoM/` (2025-10-27, 2025-11-11), `outputs/mom-agent/date-mom/MOM-2026-10-09-team-discussion.md`, and everything in `outputs/mom-agent/feature-mom/` belong to another client.
 
@@ -61,14 +61,19 @@
 
 ## URLs & Environments
 
-| Environment | URL                   | Notes                                                          |
-| ----------- | --------------------- | -------------------------------------------------------------- |
-| Local       | http://localhost:3000 | Development                                                    |
-| Dev         | [TBD]                 | Development                                                    |
-| QA          | [TBD]                 | Testing (QA test environment)                                  |
-| Staging     | [TBD]                 | Pre-production — client-facing, no writes without confirmation |
-| Production  | [TBD]                 | Live (read-only for testing)                                   |
-| API Base    | [TBD]                 | Backend API                                                    |
+| Environment           | URL                                                  | Notes                                                                         |
+| --------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Local                 | http://localhost:3000                                | Development                                                                   |
+| Dev — Website         | https://site.dev.ecurahealth.com                     | Public website (dev)                                                          |
+| Dev — Patient Portal  | https://patient.dev.ecurahealth.com                  | Patient portal (dev)                                                          |
+| Dev — Provider Portal | https://provider.dev.ecurahealth.com                 | Provider portal incl. Super Admin (dev)                                       |
+| QA — Website          | https://site.qa.ecurahealth.com                      | Public website (`WEBSITE_URL`) — **QA test environment** (since 2026-12-02)   |
+| QA — Patient Portal   | https://patient.qa.ecurahealth.com                   | Patient portal (`PATIENT_PORTAL_URL`)                                         |
+| QA — Provider Portal  | https://provider.qa.ecurahealth.com                  | Provider portal incl. Super Admin (`PROVIDER_PORTAL_URL`, default `BASE_URL`) |
+| Staging               | [TBD]                                                | Pre-production — client-facing, no writes without confirmation                |
+| Production            | [TBD]                                                | Live (read-only for testing)                                                  |
+| QA — API Base         | https://api.qa.ecurahealth.com                       | Backend API (`API_BASE_URL`), bearer-token auth                               |
+| QA — API Docs         | https://api.qa.ecurahealth.com/swagger-ui/index.html | Swagger UI; OpenAPI 3.1 JSON at `/v3/api-docs` (118 paths, 153 ops)           |
 
 - Public marketing domain: www.ecurahealth.com. `guides.ecurahealth.com` is a separate WordPress site, out of scope.
 - **Deployed branch** (what QA runs): [TBD]
@@ -77,11 +82,12 @@
 
 > NEVER put real passwords in this file — reference `.env` keys and keep values in `automation/.env` (never committed).
 
-| Role          | Email                         | Password                         | Notes                                                        |
-| ------------- | ----------------------------- | -------------------------------- | ------------------------------------------------------------ |
-| Physician     | `process.env.PHYSICIAN_EMAIL` | `process.env.PHYSICIAN_PASSWORD` | Reviews and signs every case; MFA required                   |
-| Administrator | `process.env.ADMIN_EMAIL`     | `process.env.ADMIN_PASSWORD`     | Catalogue, users, reports, refunds; cannot sign or prescribe |
-| Patient       | `process.env.PATIENT_EMAIL`   | `process.env.PATIENT_PASSWORD`   | Adult (18+) in an allowed state                              |
+| Role          | Email                          | Password                          | Notes                                                                                                        |
+| ------------- | ------------------------------ | --------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Super Admin   | `process.env.TEST_ADMIN_EMAIL` | `process.env.TEST_ADMIN_PASSWORD` | Provider Portal (QA); sign-in code: any 6 digits until SES is set up (`TEST_ADMIN_OTP`); runner role `admin` |
+| Physician     | `process.env.PHYSICIAN_EMAIL`  | `process.env.PHYSICIAN_PASSWORD`  | Reviews and signs every case; MFA required                                                                   |
+| Administrator | `process.env.ADMIN_EMAIL`      | `process.env.ADMIN_PASSWORD`      | Catalogue, users, reports, refunds; cannot sign or prescribe                                                 |
+| Patient       | `process.env.PATIENT_EMAIL`    | `process.env.PATIENT_PASSWORD`    | Adult (18+) in an allowed state                                                                              |
 
 ## Portals
 
@@ -173,21 +179,21 @@
 
 > Do not build or test these as final. Full detail: `project-docs/client-documents/digests/00-index.md` (conflicts 1–15) and the 26-Oct MOM (O1–O11). Next review: 29-Oct-2026 call.
 
-| Topic | Open question | Ref |
-| --- | --- | --- |
-| Questionnaire location | Website or Patient Portal after account creation; where the card is entered | O1 |
-| Refill limit | Does "twice a year" apply to acute repeats or chronic refills | O2 |
-| Drop-off capture | Follow up abandoned visits vs no data stored on hard stop | O3 |
-| Rejection SMS | Names the rejection, or generic "log in for details" | O4 |
-| Identity method | ID + selfie (call) vs ID only (Dev Spec, prototypes) | O5, conflict #5 |
-| Two-condition visits | Feasibility, cap (2 vs 3), reduced price | O7, O8 |
-| ID / card timing | "Approved" = questionnaire pass (collect) vs provider approval (charge) | O9 |
-| Messaging | 7 days vs 7 weeks; thread lock vs window; customizable replies | O10, O11, conflict #1 |
-| Red-flag handling | Referral at submit vs queue pre-marked "Ineligible" | conflict #2 |
-| CIF flag classes | Most CIF stops are unclassified; "soft flag"/"soft redirect" undefined | conflict #3 |
-| Condition count | 44–52 depending on source; ED and Work Note have no CIF | conflict #4 |
-| Controlled substances | Pharmacy Toolkit lists lorazepam for Flight Anxiety | conflict #8 |
-| PRD §12 | 6 scope items, 14 client questions, 7 technical/commercial unknowns | PRD §12 |
+| Topic                  | Open question                                                               | Ref                   |
+| ---------------------- | --------------------------------------------------------------------------- | --------------------- |
+| Questionnaire location | Website or Patient Portal after account creation; where the card is entered | O1                    |
+| Refill limit           | Does "twice a year" apply to acute repeats or chronic refills               | O2                    |
+| Drop-off capture       | Follow up abandoned visits vs no data stored on hard stop                   | O3                    |
+| Rejection SMS          | Names the rejection, or generic "log in for details"                        | O4                    |
+| Identity method        | ID + selfie (call) vs ID only (Dev Spec, prototypes)                        | O5, conflict #5       |
+| Two-condition visits   | Feasibility, cap (2 vs 3), reduced price                                    | O7, O8                |
+| ID / card timing       | "Approved" = questionnaire pass (collect) vs provider approval (charge)     | O9                    |
+| Messaging              | 7 days vs 7 weeks; thread lock vs window; customizable replies              | O10, O11, conflict #1 |
+| Red-flag handling      | Referral at submit vs queue pre-marked "Ineligible"                         | conflict #2           |
+| CIF flag classes       | Most CIF stops are unclassified; "soft flag"/"soft redirect" undefined      | conflict #3           |
+| Condition count        | 44–52 depending on source; ED and Work Note have no CIF                     | conflict #4           |
+| Controlled substances  | Pharmacy Toolkit lists lorazepam for Flight Anxiety                         | conflict #8           |
+| PRD §12                | 6 scope items, 14 client questions, 7 technical/commercial unknowns         | PRD §12               |
 
 ## Jira / Project Management
 
@@ -213,7 +219,7 @@
 
 - Command: `/scenario-runner-agent <Google Sheet URL with #gid=> [tab]`
 - Scenario workbook: [TBD] (one tab per module; Google Sheets only, read and written through the local `.gdrive-mcp` OAuth)
-- Environment: [QA URL — TBD] only · timezone Asia/Kolkata · UI-only verdicts
+- Environment: QA only (site / patient / provider `.qa.ecurahealth.com`, see URLs & Environments) · timezone Asia/Kolkata · UI-only verdicts
 - Helpers: `automation/scripts/scenario-runner/sheet.js` (sheet I/O, verified writes, approved step updates), `session.js` (role logins from `automation/.env`), `kit.js` (readiness, diagnosis, bounded retry, evidence), `results.js`, `steps.js`, `report.js`, `failed-json.js`
 - Runner settings (`automation/.env`, optional): `RUNNER_READY_SELECTOR`, `RUNNER_LOADING_SELECTOR`, `RUNNER_APP_ERROR_TEXT`, `RUNNER_READY_TIMEOUT` (15000), `RUNNER_CHECK_TIMEOUT` (8000), `RUNNER_NAV_TIMEOUT` (30000), `RUNNER_MAX_RETRIES` (1 = one retry, 0 = none; hard cap 1), `RUNNER_TRACE` (off | on-failure)
 - App notes (role accounts, readiness indicators, routes, quirks): `automation/scripts/scenario-runner/APP-NOTES.md`

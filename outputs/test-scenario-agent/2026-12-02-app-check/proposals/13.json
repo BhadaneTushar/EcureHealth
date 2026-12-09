@@ -1,0 +1,653 @@
+{
+  "tab": "13 Rules Configurations",
+  "summary": {
+    "OK": 0,
+    "UPDATE_STEPS": 1,
+    "MISMATCH": 23,
+    "NOT_BUILT": 16,
+    "CANNOT_VERIFY": 29,
+    "NEW": 7
+  },
+  "rows": [
+    {
+      "id": "TS-RUL-001",
+      "sheetRow": 3,
+      "verdict": "MISMATCH",
+      "note": "QA has no per-condition hard-stop rules screen. State stops live in Configuration › Eligibility; age is the locked built-in step \"What is your date of birth?\" with no visible 18+ setting; sex is the editable question \"What was your biological sex assigned at birth?\" whose option outcome can be set to \"Hard stop\". Decide: build a hard-stop view, or rewrite the scenario to match this model.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Questionnaires and select the category that holds UTI\n2. On the UTI row select Open\n3. Select \"What was your biological sex assigned at birth?\" and read the outcome of each answer option\n4. Select the built-in step \"What is your date of birth?\" and look for an age setting\n5. Open Configuration › Eligibility and read Async-restricted states\n6. Repeat steps 1–3 for Acne"
+      }
+    },
+    {
+      "id": "TS-RUL-025",
+      "sheetRow": 4,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Patient-website behaviour. The sex hard stop is set as the \"Hard stop\" outcome on answer options of \"What was your biological sex assigned at birth?\" in each questionnaire.",
+      "set": {
+        "Pre-Conditions": "Published questionnaires for UTI, Yeast infection, Bacterial vaginosis and Erectile dysfunction, with the \"Hard stop\" outcome set on the excluded option of \"What was your biological sex assigned at birth?\" (Configuration › Questionnaires)"
+      }
+    },
+    {
+      "id": "TS-RUL-026",
+      "sheetRow": 5,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Patient website. The age check comes from the locked built-in step \"What is your date of birth?\". The 18+ value is not shown anywhere in the portal."
+    },
+    {
+      "id": "TS-RUL-002",
+      "sheetRow": 6,
+      "verdict": "MISMATCH",
+      "note": "No hard-stop message editor exists. Answer options only offer the outcome \"Hard stop\" (\"The visit ends and the patient sees a referral\"), with no message field. Built-in age and state steps are locked. Decide: missing feature or scenario change."
+    },
+    {
+      "id": "TS-RUL-027",
+      "sheetRow": 7,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Patient website message. Async-restricted states has no message text field, so no editable state message was seen."
+    },
+    {
+      "id": "TS-RUL-003",
+      "sheetRow": 8,
+      "verdict": "MISMATCH",
+      "note": "No hard-stop message field exists (see TS-RUL-002). Draft and publish do exist in the questionnaire editor (\"Draft v0.1\", Save draft, Publish) and on Eligibility."
+    },
+    {
+      "id": "TS-RUL-028",
+      "sheetRow": 9,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs a patient-site run and a database check. The Visit queue is not built on QA. Step 2 can check the Patients list.",
+      "set": {
+        "Test Steps": "1. Complete eligibility on the website as a 16-year-old\n2. Open Patients and search \"Lucas Ferreira\" in Search patients\n3. Use the header Search patients (Ctrl K) for the email\n4. Check the database for the visitor"
+      }
+    },
+    {
+      "id": "TS-RUL-029",
+      "sheetRow": 10,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Patient-website return-visit flow. The \"Simplified return visit\" switch is under Conditions › Edit › Visit rules."
+    },
+    {
+      "id": "TS-RUL-030",
+      "sheetRow": 11,
+      "verdict": "MISMATCH",
+      "note": "Depends on a hard-stop message field, which does not exist (see TS-RUL-002). Keep the scenario until that is decided."
+    },
+    {
+      "id": "TS-RUL-024",
+      "sheetRow": 12,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Only the Super Admin account exists on QA. Hard stops and flags are set as answer-option outcomes in the questionnaire editor.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Questionnaires and select the category that holds UTI\n2. On the UTI row select Open\n3. As Super Admin, set one answer option's outcome to \"Hard stop\" and another to \"Red flag\", then Save draft and Publish\n4. Sign in as the Physician and try the same through Configuration › Questionnaires\n5. As the Physician, send the save and publish requests directly\n6. Repeat steps 4–5 as Staff"
+      }
+    },
+    {
+      "id": "TS-RUL-004",
+      "sheetRow": 14,
+      "verdict": "MISMATCH",
+      "note": "The answer option outcome offers \"Green, no flag\", \"Yellow flag\", \"Red flag\" and \"Hard stop\" only. No physician note, no urgency (Urgent Care / Emergency) and no linked rejection message. The only \"Level of care\" field is on Rejection library reasons.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Questionnaires and select the category that holds UTI\n2. On the UTI row select Open\n3. Select a question and, under Answer options, set the outcome of \"Fever over 101°F with back pain\" to \"Red flag\"\n4. Look for a physician note field\n5. Look for an urgency choice (Urgent Care / Emergency)\n6. Look for a link to a Rejection library message\n7. Select Save draft"
+      }
+    },
+    {
+      "id": "TS-RUL-005",
+      "sheetRow": 15,
+      "verdict": "NOT_BUILT",
+      "note": "\"Yellow flag\" (\"Proceeds; the physician sees a caution\") can be set, but Case review (/cases/<id>) is not built. No physician-note field exists on the option (see TS-RUL-004)."
+    },
+    {
+      "id": "TS-RUL-006",
+      "sheetRow": 16,
+      "verdict": "MISMATCH",
+      "note": "In the app, \"Red flag\" means \"Proceeds; flagged for priority physician review\". Only \"Hard stop\" ends the visit with a referral. The scenario expects a red flag to decline the visit with the In-Person Care Recommendation. Case review is not built either."
+    },
+    {
+      "id": "TS-RUL-008",
+      "sheetRow": 17,
+      "verdict": "NOT_BUILT",
+      "note": "Case review is not built, so the flag list and highlight cannot be seen. Urgent Care / Emergency red-flag levels also do not exist (see TS-RUL-004)."
+    },
+    {
+      "id": "TS-RUL-031",
+      "sheetRow": 18,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs the patient website and its network responses."
+    },
+    {
+      "id": "TS-RUL-032",
+      "sheetRow": 19,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Publishing is blocked in read-only exploration. Questionnaire Publish exists. The steps now use the editor path. Seasonal Allergies is not on QA (only Pink eye was seen).",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; questionnaire whose answer options all have the outcome \"Green, no flag\"",
+        "Test Steps": "1. Open Configuration › Questionnaires and select the category that holds Seasonal Allergies\n2. On the Seasonal Allergies row select Open\n3. Confirm every answer option outcome is \"Green, no flag\"\n4. Select Publish\n5. Submit a visit for that condition on the website"
+      }
+    },
+    {
+      "id": "TS-RUL-033",
+      "sheetRow": 20,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs saving, publishing and patient visits. The editor shows \"Draft v0.1\", Save draft and Publish. The version numbers in Pre-Conditions are illustrative.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Questionnaires and select the category that holds UTI\n2. On the UTI row select Open\n3. Set an answer option's outcome to \"Yellow flag\" and select Save draft\n4. Start and submit a visit choosing that answer\n5. Select Publish\n6. Start and submit a new visit with the same answer"
+      }
+    },
+    {
+      "id": "TS-RUL-007",
+      "sheetRow": 22,
+      "verdict": "NOT_BUILT",
+      "note": "Count-based flags were not seen in the questionnaire editor."
+    },
+    {
+      "id": "TS-RUL-034",
+      "sheetRow": 23,
+      "verdict": "NOT_BUILT",
+      "note": "Count-based flags were not seen."
+    },
+    {
+      "id": "TS-RUL-035",
+      "sheetRow": 24,
+      "verdict": "NOT_BUILT",
+      "note": "Count-based flags were not seen, and Case review is not built."
+    },
+    {
+      "id": "TS-RUL-036",
+      "sheetRow": 25,
+      "verdict": "NOT_BUILT",
+      "note": "Count-based flags were not seen. No threshold field exists."
+    },
+    {
+      "id": "TS-RUL-037",
+      "sheetRow": 26,
+      "verdict": "NOT_BUILT",
+      "note": "Count-based flags were not seen."
+    },
+    {
+      "id": "TS-RUL-009",
+      "sheetRow": 28,
+      "verdict": "MISMATCH",
+      "note": "Restrictions exist only as \"+ Restrict medication\" on an answer option (Select medication; action \"Hide\"). There is no allergy-group restriction and no greyed-with-reason display. The built-in \"Drug allergies\" step is locked."
+    },
+    {
+      "id": "TS-RUL-010",
+      "sheetRow": 29,
+      "verdict": "MISMATCH",
+      "note": "No restriction types (Allergy, Breastfeeding, Pregnant, Weight range, Answer) exist. Only an answer-option \"+ Restrict medication\" with \"Hide\" is available."
+    },
+    {
+      "id": "TS-RUL-066",
+      "sheetRow": 30,
+      "verdict": "MISMATCH",
+      "note": "Grey-out with a reason is not available. The only restriction action is \"Hide\", so hidden-plus-greyed precedence cannot be set up."
+    },
+    {
+      "id": "TS-RUL-038",
+      "sheetRow": 31,
+      "verdict": "MISMATCH",
+      "note": "No weight or BMI restriction type exists and no number answer type exists. Only \"Hide\" via \"+ Restrict medication\" on a choice option. The editor does show no \"Under 40 kg / Over 120 kg\" global ranges (step 3 holds)."
+    },
+    {
+      "id": "TS-RUL-039",
+      "sheetRow": 32,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Patient website. A pregnancy hard stop can be set as the \"Hard stop\" outcome on the pregnancy answer option.",
+      "set": {
+        "Pre-Conditions": "Published questionnaire whose pregnancy question has the \"Yes\" option set to the \"Hard stop\" outcome (Configuration › Questionnaires)"
+      }
+    },
+    {
+      "id": "TS-RUL-011",
+      "sheetRow": 33,
+      "verdict": "NOT_BUILT",
+      "note": "Case review and Edit Rx are not built on QA. Allergy mapping also does not exist (see TS-RUL-009)."
+    },
+    {
+      "id": "TS-RUL-040",
+      "sheetRow": 34,
+      "verdict": "MISMATCH",
+      "note": "No allergy restriction can be added (only \"Hide\" on a non-built-in answer option), and the expected \"greyed out with reason\" is not an available action. Restrictions do follow the questionnaire draft and publish."
+    },
+    {
+      "id": "TS-RUL-012",
+      "sheetRow": 36,
+      "verdict": "CANNOT_VERIFY",
+      "note": "The patient-website check needs publishing. The steps now use the real Eligibility labels.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Eligibility\n2. In Async-restricted states, add \"Iowa (IA)\" and select Publish\n3. Start eligibility on the website from Iowa\n4. Remove Iowa from Async-restricted states and select Publish\n5. Start eligibility again"
+      }
+    },
+    {
+      "id": "TS-RUL-041",
+      "sheetRow": 37,
+      "verdict": "MISMATCH",
+      "note": "Configuration › Eligibility › Async-restricted states shows \"0 states\" on QA, not the 15 expected starting states. This is a seed-data defect or a scenario change.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Eligibility\n2. Read the count and states under Async-restricted states\n3. Start eligibility on the website from AZ (listed) and from OH (not listed)"
+      }
+    },
+    {
+      "id": "TS-RUL-013",
+      "sheetRow": 38,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs publishing and the website. Labels updated.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Eligibility\n2. Under Per-condition state blocks, choose \"UTI\" in Choose a condition and select Add rule\n3. Add Alabama to the rule and select Publish\n4. Start UTI from Alabama on the website\n5. Start Acne from Alabama\n6. Remove the rule and select Publish"
+      }
+    },
+    {
+      "id": "TS-RUL-014",
+      "sheetRow": 39,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs publishing and the website. The tab states \"Where the practice markets. Never changes who can be seen.\"",
+      "set": {
+        "Test Steps": "1. Open Configuration › Eligibility\n2. In Launch & marketing states, add Wisconsin and select Publish\n3. Read Async-restricted states\n4. Remove Ohio from Launch & marketing states and select Publish\n5. Start eligibility on the website from Ohio"
+      }
+    },
+    {
+      "id": "TS-RUL-042",
+      "sheetRow": 40,
+      "verdict": "CANNOT_VERIFY",
+      "note": "The tab shows \"Draft v0.1 · One version covers every list on this tab\". Saving and the website check are not possible read-only.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Eligibility\n2. Add Iowa to Async-restricted states\n3. Under Per-condition state blocks, choose UTI, select Add rule and add Alabama\n4. Select Save draft\n5. Check the website\n6. Select Publish\n7. Reopen the tab, read the version badge and check the website"
+      }
+    },
+    {
+      "id": "TS-RUL-056",
+      "sheetRow": 41,
+      "verdict": "MISMATCH",
+      "note": "On QA, with no change, Save draft is disabled but Publish is enabled (tab at \"Draft v0.1\", never published). Add rule also appears enabled before a condition is chosen. Confirm whether this is a defect once a version is published.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Eligibility without changing anything\n2. Check Save draft and Publish\n3. Under Per-condition state blocks, check Add rule before and after choosing a condition in Choose a condition\n4. Under Physician licensed states, check Add licence before and after choosing a state in \"Add a licensed state…\"\n5. Add one state to Async-restricted states and check Save draft and Publish again"
+      }
+    },
+    {
+      "id": "TS-RUL-043",
+      "sheetRow": 42,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Patient website. Licences are listed under Configuration › Eligibility › Physician licensed states (QA: Janhavi Supekar, Alabama, Pending verification).",
+      "set": {
+        "Pre-Conditions": "Configuration › Eligibility › Physician licensed states lists only OH and MI for the only physician; Oregon is not in Async-restricted states"
+      }
+    },
+    {
+      "id": "TS-RUL-044",
+      "sheetRow": 43,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Only the Super Admin account exists on QA.",
+      "set": {
+        "Test Steps": "1. As each role, open Configuration › Eligibility, change Async-restricted states and select Publish\n2. As Staff, send the publish request directly"
+      }
+    },
+    {
+      "id": "TS-RUL-045",
+      "sheetRow": 45,
+      "verdict": "UPDATE_STEPS",
+      "note": "Condition filtering is the left-hand condition list (with counts), not a dropdown. The other filters are \"All categories\" and a Status filter. QA has only \"Pink eye\" with 0 reasons, so \"updated by / when\" could not be seen and UTI is not on QA.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Rejection library\n2. Select UTI in the condition list on the left\n3. Type \"in-person evaluation\" in Search reasons or messages",
+        "Expected Result": "1. Each reason shows condition, reason, message, updated by and when\n2. Selecting UTI shows only UTI reasons\n3. The search returns only matching reasons"
+      }
+    },
+    {
+      "id": "TS-RUL-068",
+      "sheetRow": 46,
+      "verdict": "CANNOT_VERIFY",
+      "note": "The library is empty on QA (Pink eye, 0 reasons), and the patient portal is needed. Step 1 label updated.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Rejection library and type \"you may reply\" in Search reasons or messages\n2. Read the closing sentence of each message\n3. Reject a visit and read the message in the patient portal"
+      }
+    },
+    {
+      "id": "TS-RUL-046",
+      "sheetRow": 47,
+      "verdict": "MISMATCH",
+      "note": "QA Rejection library holds 1 condition (Pink eye) with 0 reasons, not 46 sections / 271 rows. Seed data has not been loaded.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Rejection library\n2. Count the conditions in the left list and the reasons under each\n3. Compare a sample of messages word for word with the source"
+      }
+    },
+    {
+      "id": "TS-RUL-015",
+      "sheetRow": 48,
+      "verdict": "NOT_BUILT",
+      "note": "Adding a reason exists (New reason), but rejecting a visit needs Case review, which is not built."
+    },
+    {
+      "id": "TS-RUL-016",
+      "sheetRow": 49,
+      "verdict": "NOT_BUILT",
+      "note": "Case review (reject) and patient Messages are not built."
+    },
+    {
+      "id": "TS-RUL-067",
+      "sheetRow": 50,
+      "verdict": "MISMATCH",
+      "note": "The Rejection library has no Save draft / Publish. The New reason dialog saves directly (Save), with an \"Active\" switch. The scenario expects a draft-then-publish flow. Rejecting is not built either."
+    },
+    {
+      "id": "TS-RUL-047",
+      "sheetRow": 51,
+      "verdict": "MISMATCH",
+      "note": "The New reason dialog has no Preview. \"Message to patient\" is a plain text box (only templates in Messaging have Edit / Preview)."
+    },
+    {
+      "id": "TS-RUL-048",
+      "sheetRow": 52,
+      "verdict": "NOT_BUILT",
+      "note": "The reason can be saved, but the pre-fill and patient message need Case review and patient Messages, which are not built."
+    },
+    {
+      "id": "TS-RUL-049",
+      "sheetRow": 54,
+      "verdict": "MISMATCH",
+      "note": "Messaging › Content libraries has no library or type filter. The filters are Search title or text, All conditions and All topics. The template type is \"Sends as\" (Automatic reply / Holding message / Emergency screen). The list is empty (\"No templates yet\").",
+      "set": {
+        "Test Steps": "1. Open Configuration › Messaging › Content libraries\n2. Look for a library filter, then choose UTI in All conditions\n3. Type a phrase in Search title or text"
+      }
+    },
+    {
+      "id": "TS-RUL-018",
+      "sheetRow": 55,
+      "verdict": "MISMATCH",
+      "note": "No nine-library selector exists. Messaging templates \"Sends as\" Automatic reply / Holding message / Emergency screen. Rejection library and FAQ are separate tabs. Pharmacy notes shows \"This tab is not built yet\". No referral, in-form notice, legal, consent or AVS editors were seen.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Messaging › Content libraries and read the filters and the New template \"Sends as\" options\n2. Open the Rejection library, Pharmacy notes and FAQ tabs\n3. Edit and save one item in each available editor\n4. Check each on the patient or prescription side"
+      }
+    },
+    {
+      "id": "TS-RUL-017",
+      "sheetRow": 56,
+      "verdict": "MISMATCH",
+      "note": "The New template dialog has Title, Sends as, Message (Edit / Preview) and Insert variable only. It has no trigger reason and no conditions field. The scenario expects both.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Messaging › Content libraries and select New template\n2. Enter a Title, choose Sends as \"Automatic reply\"\n3. In Message, use Insert variable to add the patient name and pharmacy name variables\n4. Look for trigger reason and conditions fields\n5. Select Save\n6. Trigger it as a UTI patient and read the reply"
+      }
+    },
+    {
+      "id": "TS-RUL-050",
+      "sheetRow": 57,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Saving is blocked read-only. Steps now use the real dialog.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Messaging › Content libraries and select New template\n2. Enter a Title and type {patient_nickname} in Message\n3. Select Save\n4. Replace it with {Patient_Name} and select Save"
+      }
+    },
+    {
+      "id": "TS-RUL-069",
+      "sheetRow": 58,
+      "verdict": "CANNOT_VERIFY",
+      "note": "The New template dialog has one Message body and no variant selector (step 1 holds). Course details need approved visits.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Messaging › Content libraries and open \"Treatment started\"\n2. Look for variants\n3. Approve a 3-day course visit and a 7-day course visit\n4. Read the message each patient receives"
+      }
+    },
+    {
+      "id": "TS-RUL-051",
+      "sheetRow": 59,
+      "verdict": "NOT_BUILT",
+      "note": "Configuration › Pharmacy notes shows \"This tab is not built yet.\""
+    },
+    {
+      "id": "TS-RUL-019",
+      "sheetRow": 60,
+      "verdict": "MISMATCH",
+      "note": "The template dialog has an Edit / Preview toggle, but no version history was seen for templates (only FAQ has Version history).",
+      "set": {
+        "Test Steps": "1. Open Configuration › Messaging › Content libraries and open a template\n2. Select Preview\n3. Select Save\n4. Look for version history and open the earlier version"
+      }
+    },
+    {
+      "id": "TS-RUL-052",
+      "sheetRow": 61,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs sent messages. Patient Messages are not built. Path updated.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Messaging › Content libraries, edit the template and select Save\n2. Trigger it again\n3. Reopen the earlier reply"
+      }
+    },
+    {
+      "id": "TS-RUL-053",
+      "sheetRow": 62,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs saving and the patient portal or email. Path updated.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Messaging › Content libraries, select New template and save a Message containing the script-shaped text\n2. Trigger the template\n3. Open the reply in the patient portal and email"
+      }
+    },
+    {
+      "id": "TS-RUL-021",
+      "sheetRow": 63,
+      "verdict": "NOT_BUILT",
+      "note": "Configuration › Audit log shows \"This tab is not built yet.\""
+    },
+    {
+      "id": "TS-RUL-020",
+      "sheetRow": 65,
+      "verdict": "CANNOT_VERIFY",
+      "note": "The FAQ tab has Draft v0.1, Preview, Version history, New question, Save draft and Publish. QA has \"No questions yet\" and nothing published, so the pre-condition is not met. Saving and the website are not testable read-only.",
+      "set": {
+        "Test Steps": "1. Open Configuration › FAQ and read the version badge\n2. Edit a question's Answer and select Save draft\n3. Open the website FAQ\n4. Select Publish and reopen the website FAQ"
+      }
+    },
+    {
+      "id": "TS-RUL-054",
+      "sheetRow": 66,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Preview and Version history buttons exist. Restoring could not be seen because no versions exist.",
+      "set": {
+        "Test Steps": "1. Open Configuration › FAQ, edit an answer and select Preview\n2. Select Publish\n3. Select Version history\n4. Restore version 1"
+      }
+    },
+    {
+      "id": "TS-RUL-022",
+      "sheetRow": 68,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Saving is blocked. The Add medication dialog has no schedule field (Name*, Strength*, Form*, NDC rows…). The Conditions medication panel states \"Scheduled drugs (Schedules II–V) are blocked in every phase.\"",
+      "set": {
+        "Test Steps": "1. Open Configuration › Medication library and select Add medication\n2. Enter Name, Strength and Form for each Schedule II–V medication and select Add medication\n3. Open Configuration › Conditions, select Edit on a condition, and under Medications shown on the website select Add medication and search each\n4. Add nitrofurantoin through Add medication"
+      }
+    },
+    {
+      "id": "TS-RUL-023",
+      "sheetRow": 69,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Direct API requests (writes are blocked during exploration)."
+    },
+    {
+      "id": "TS-RUL-055",
+      "sheetRow": 70,
+      "verdict": "MISMATCH",
+      "note": "The QA Medication library is empty (\"No medications yet\") and only Pink eye exists as a condition. Flight Anxiety and its non-controlled options are not loaded, and the patient medication step and Physician order are not built. Seed data is missing."
+    },
+    {
+      "id": "TS-RUL-057",
+      "sheetRow": 72,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Patient website. There is no visible \"minimum age\" setting: \"What is your date of birth?\" is a locked built-in step.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Questionnaires, open a questionnaire and select the built-in step \"What is your date of birth?\" to look for the minimum age\n2. Start a visit as a patient one day short of 18 and note the outcome\n3. Repeat as a patient whose birthday is today\n4. Repeat as a patient one day past the birthday"
+      }
+    },
+    {
+      "id": "TS-RUL-058",
+      "sheetRow": 73,
+      "verdict": "NOT_BUILT",
+      "note": "Count-based flags were not seen."
+    },
+    {
+      "id": "TS-RUL-059",
+      "sheetRow": 74,
+      "verdict": "NOT_BUILT",
+      "note": "Answer type offers only Single choice and Multiple choice. No number answer type exists, so a numeric flag rule cannot be set up."
+    },
+    {
+      "id": "TS-RUL-060",
+      "sheetRow": 75,
+      "verdict": "MISMATCH",
+      "note": "No rule screen offers a future effective time. Publish (questionnaire or Eligibility) applies at once. Decide whether scheduled rule changes are required."
+    },
+    {
+      "id": "TS-RUL-061",
+      "sheetRow": 76,
+      "verdict": "CANNOT_VERIFY",
+      "note": "No count-based look-back rule exists. The closest UI is Conditions › Edit › Visit rules › \"Recurrence limit N visits in N months\". Testing it needs seeded visits and time travel. Decide whether to retarget the scenario to the recurrence limit.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; a condition with \"Recurrence limit N visits in N months\" on (Configuration › Conditions › Edit <condition> › Visit rules)",
+        "Test Steps": "1. Open Configuration › Conditions and select Edit on the condition\n2. Under Visit rules, note the Recurrence limit values\n3. Seed visits dated just inside and just outside the window\n4. Submit a new visit and check which prior visits were counted\n5. Repeat with the window spanning both daylight saving change dates"
+      }
+    },
+    {
+      "id": "TS-RUL-062",
+      "sheetRow": 77,
+      "verdict": "MISMATCH",
+      "note": "Each answer option holds exactly one outcome, so a flag and a hard stop cannot be set on the same answer. Only conflicts across different questions are possible. Decide whether the scenario should test cross-question precedence instead."
+    },
+    {
+      "id": "TS-RUL-063",
+      "sheetRow": 78,
+      "verdict": "NOT_BUILT",
+      "note": "Rejecting a visit (Case review) is not built. The length limit of Reason / Message to patient can be checked once saving is allowed."
+    },
+    {
+      "id": "TS-RUL-064",
+      "sheetRow": 79,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs saving. In the app, \"activating\" a rule means publishing the questionnaire (Save draft vs Publish).",
+      "set": {
+        "Test Steps": "1. Open Configuration › Questionnaires and select the category that holds UTI\n2. On the UTI row select Open\n3. Set an answer option's outcome to \"Red flag\" and select Save draft (do not Publish)\n4. Sign out from the Profile menu › Sign out\n5. Submit a visit that would trigger the flag if it were live\n6. Sign in again, reopen the questionnaire and read the saved outcome"
+      }
+    },
+    {
+      "id": "TS-RUL-065",
+      "sheetRow": 80,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Publishing is blocked read-only. The app has a restricted list (Async-restricted states), not a permitted list, so the steps use it.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Eligibility\n2. Add all 50 states to Async-restricted states and select Publish\n3. Check the published list and an eligibility check from Ohio\n4. Remove every state from Async-restricted states and select Publish\n5. Repeat the eligibility check from several states"
+      }
+    }
+  ],
+  "new": [
+    {
+      "after": "TS-RUL-048",
+      "row": {
+        "Scenario ID": "TS-RUL-070",
+        "Sub-Module": "Rejection Library",
+        "Test Type": "UI",
+        "Test Scenario": "Verify that the New reason dialog offers the agreed Category and Level of care options and the Code field cannot be typed in",
+        "Pre-Conditions": "Signed in as Super Admin",
+        "Test Steps": "1. Open Configuration › Rejection library\n2. Select New reason\n3. Open the Category list\n4. Open the Level of care list\n5. Try to type in Code",
+        "Test Data": "Condition: Pink eye",
+        "Expected Result": "1. The New reason dialog opens with Condition, Reason, Code, Category, Level of care, Message to patient and Active\n2. The dialog stays open\n3. Category lists Safety concern, Prescribing limitation, Clinical judgment, Informational and Administrative\n4. Level of care lists Emergency department, Urgent care, Primary care, Specialist and OB/GYN\n5. Code is read-only",
+        "Priority": "P2",
+        "Automation Feasibility": "Automatable",
+        "Milestone": "M1"
+      },
+      "why": "New reason dialog: Category and Level of care options, read-only Code"
+    },
+    {
+      "after": "TS-RUL-070",
+      "row": {
+        "Scenario ID": "TS-RUL-071",
+        "Sub-Module": "Rejection Library",
+        "Test Type": "Negative",
+        "Test Scenario": "Verify that a rejection reason cannot be saved without a Reason or a Message to patient",
+        "Pre-Conditions": "Signed in as Super Admin; New reason dialog open",
+        "Test Steps": "1. Leave Reason and Message to patient empty and select Save\n2. Enter Reason only and select Save\n3. Clear Reason, enter Message to patient only and select Save\n4. Select Cancel",
+        "Test Data": "Reason: \"Symptoms need in-person exam\"; Message: \"Your symptoms need an in-person exam. Please visit an urgent care clinic today.\"",
+        "Expected Result": "1. Save is refused and each empty required field is marked\n2. Save is refused while Message to patient is empty\n3. Save is refused while Reason is empty\n4. Cancel closes the dialog and nothing is added (the condition count is unchanged)",
+        "Priority": "P2",
+        "Automation Feasibility": "Automatable",
+        "Milestone": "M1"
+      },
+      "why": "New reason dialog: required-field validation and Cancel"
+    },
+    {
+      "after": "TS-RUL-071",
+      "row": {
+        "Scenario ID": "TS-RUL-072",
+        "Sub-Module": "Rejection Library",
+        "Test Type": "Functional",
+        "Test Scenario": "Verify that an inactive rejection reason stays in the library, is separated by the Status filter and is not offered when rejecting",
+        "Pre-Conditions": "Signed in as Super Admin; two Pink eye reasons, one with Active on and one with Active off",
+        "Test Steps": "1. Open Configuration › Rejection library and select Pink eye\n2. Set the Status filter to each value in turn\n3. Set All categories to Safety concern\n4. As the Physician, reject a Pink eye visit and read the reasons offered",
+        "Test Data": "Reasons: \"Vision change reported\" (Active), \"Contact lens wearer\" (inactive); category Safety concern",
+        "Expected Result": "1. Both reasons are listed under Pink eye with the count 2\n2. The Status filter shows only the reasons matching its value\n3. The category filter shows only Safety concern reasons\n4. Only the active reason is offered when rejecting",
+        "Priority": "P2",
+        "Automation Feasibility": "Partially Automatable",
+        "Milestone": "M1"
+      },
+      "why": "Rejection library Active switch, Status filter and All categories filter"
+    },
+    {
+      "after": "TS-RUL-053",
+      "row": {
+        "Scenario ID": "TS-RUL-073",
+        "Sub-Module": "Content Libraries",
+        "Test Type": "Functional",
+        "Test Scenario": "Verify that a new template needs a Title and a Message before Save is available and offers the three Sends as types",
+        "Pre-Conditions": "Signed in as Super Admin",
+        "Test Steps": "1. Open Configuration › Messaging › Content libraries and select New template\n2. Check Save with the dialog empty\n3. Open Sends as\n4. Enter a Title only and check Save\n5. Enter a Message and check Save\n6. Select Cancel",
+        "Test Data": "Title: \"Pharmacy delay notice\"; Message: \"Your prescription is being processed at your pharmacy.\"",
+        "Expected Result": "1. The New template dialog opens\n2. Save is unavailable while Title and Message are empty\n3. Sends as lists Automatic reply, Holding message and Emergency screen\n4. Save stays unavailable with only a Title\n5. Save becomes available once both are filled\n6. Cancel closes the dialog and \"No templates yet\" is still shown",
+        "Priority": "P2",
+        "Automation Feasibility": "Automatable",
+        "Milestone": "M1"
+      },
+      "why": "New template dialog: Save enablement and Sends as options"
+    },
+    {
+      "after": "TS-RUL-073",
+      "row": {
+        "Scenario ID": "TS-RUL-074",
+        "Sub-Module": "Content Libraries",
+        "Test Type": "Functional",
+        "Test Scenario": "Verify that a message topic needs a Label and appears in Message routing once saved",
+        "Pre-Conditions": "Signed in as Super Admin; no topics yet",
+        "Test Steps": "1. Open Configuration › Messaging › Message routing\n2. Select New topic and select Save with Label empty\n3. Enter a Label and a Hint and select Save\n4. Search the label in Search topics and sub-options",
+        "Test Data": "Label: \"Prescription question\"; Hint: \"Questions about your medication, dose or pharmacy\"",
+        "Expected Result": "1. \"No topics yet — Add the first topic patients can pick when they message you.\" is shown\n2. Save is refused while Label is empty\n3. The topic is saved and listed with its hint\n4. The search finds the topic",
+        "Priority": "P2",
+        "Automation Feasibility": "Automatable",
+        "Milestone": "M1"
+      },
+      "why": "Message routing: New topic dialog (Label*, Hint), empty state, search"
+    },
+    {
+      "after": "TS-RUL-054",
+      "row": {
+        "Scenario ID": "TS-RUL-075",
+        "Sub-Module": "FAQ",
+        "Test Type": "Integration",
+        "Test Scenario": "Verify that a Live value inserted in an FAQ answer shows the current setting and updates when the setting changes",
+        "Pre-Conditions": "Signed in as Super Admin; Review hours Opens 7am and Closes 1am ET",
+        "Test Steps": "1. Open Configuration › FAQ and select New question\n2. Enter a Question and Answer, then insert Opening time and Closing time from Live value\n3. Select Save, then Preview\n4. Change Opens in Configuration › Review hours › Weekly hours and save\n5. Preview the FAQ again",
+        "Test Data": "Question: \"When are visits reviewed?\"; Live values: Opening time, Closing time; new opening time 8am",
+        "Expected Result": "1. The New question dialog opens\n2. Live value lists Review window, Review days, Opening time, Closing time and Launch states\n3. Preview shows 7am and 1am in place of the live values\n4. The new opening time is saved\n5. Preview shows 8am with no FAQ edit",
+        "Priority": "P2",
+        "Automation Feasibility": "Partially Automatable",
+        "Milestone": "M1"
+      },
+      "why": "FAQ New question: Live value insert"
+    },
+    {
+      "after": "TS-RUL-056",
+      "row": {
+        "Scenario ID": "TS-RUL-076",
+        "Sub-Module": "State Lists",
+        "Test Type": "UI",
+        "Test Scenario": "Verify that the Async-restricted states picker lists all 50 states by name and code, updates the count and does not add the same state twice",
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Eligibility open with 0 restricted states",
+        "Test Steps": "1. Open the Async-restricted states picker and read the options\n2. Type \"Io\" and choose Iowa\n3. Read the count badge and Save draft\n4. Try to add Iowa again\n5. Remove Iowa",
+        "Test Data": "States: Iowa (IA)",
+        "Expected Result": "1. The picker lists 50 states, each with name and code\n2. Iowa is added to the list\n3. The badge changes from \"0 states\" to show 1 state and Save draft becomes available\n4. Iowa cannot be added a second time\n5. The badge returns to \"0 states\"",
+        "Priority": "P3",
+        "Automation Feasibility": "Automatable",
+        "Milestone": "M1"
+      },
+      "why": "Eligibility Async-restricted states picker and count badge"
+    }
+  ]
+}

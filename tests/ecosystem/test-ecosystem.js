@@ -45,8 +45,8 @@ const agents = registry.list();
 const ids = new Set(agents.map((a) => a.id));
 
 check(
-  'A1 registry discovers 55 agents (54 + orchestrator)',
-  agents.length === 55,
+  'A1 registry discovers 56 agents (55 + orchestrator)',
+  agents.length === 56,
   `got ${agents.length}`
 );
 const unreachable = agents.filter((a) => !a.yaml_exists || !a.wrapper_exists).map((a) => a.id);

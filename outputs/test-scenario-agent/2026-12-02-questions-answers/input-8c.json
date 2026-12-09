@@ -1,0 +1,246 @@
+[
+ {
+  "key": "ECURA-462",
+  "summary": "As a Patient, I should be able to leave an unfinished visit and return to the exact step later, so that I do not lose my progress.",
+  "removed": [
+   "[Needs Clarification — how long an unfinished visit is kept before it expires (SRS proposes 14 days, configurable; no client source) and the message shown when an expired one is opened.]",
+   "[Needs Clarification — whether the current-state question is re-asked when a patient resumes on a later day.]",
+   "[Needs Clarification — whether Ecura follows up patients who drop off mid-process (10-26 O3, drop-off capture still open).]"
+  ],
+  "added": [
+   "The patient re-confirms the current state on every resume.",
+   "An unfinished visit is kept for 14 days and then expires.",
+   "Opening an expired visit shows \"This visit expired because it wasn't finished. Please start a new visit.\"",
+   "No automated follow-up is sent to patients who drop off mid-process at launch."
+  ],
+  "currentAC": "## AC-EPIC-PORTAL-US-013.1 — Save and resume\nA visit left before submission is saved with the answers already given.\nPortal home shows the unfinished visit with the steps that remain.\nResuming opens the exact step where the patient stopped, with earlier answers kept.\nThe patient re-confirms the current state on every resume.\nAn unfinished visit is never charged and never reaches the Physician's queue.\nNothing is saved for a visitor who stopped at an eligibility hard stop (no account exists).\n## AC-EPIC-PORTAL-US-013.2 — Expiry of an unfinished visit\nAn unfinished visit is kept for 14 days and then expires.\nOpening an expired visit shows \"This visit expired because it wasn't finished. Please start a new visit.\"\nNo automated follow-up is sent to patients who drop off mid-process at launch.\n## Source documents\nSRS — Phase 1 (30-Oct-2026) US-4.9; US-4.9 (detail); US-4.9\nMOM — 2026-10-26 §3 [00:05:00–00:10:00]; 2026-10-26 O3; 2026-10-29 A26\nReq Summary — §2 L150\nQuestions Sheet — R5"
+ },
+ {
+  "key": "ECURA-463",
+  "summary": "As a Patient, I should be able to receive text updates about my visit status, so that I know when to check my portal.",
+  "removed": [
+   "A text is also sent when the prescription is changed and when the card is charged.",
+   "[Needs Clarification — which other events send a text (visit expiring soon, payment failed, new message reply, refund outcome)?]"
+  ],
+  "added": [
+   "A text is also sent when a prescription is corrected after transmission and when the card is charged.",
+   "A text is also sent for the 24-hour and 48-hour clarification reminders, a failed payment, a new Physician reply and a refund outcome.",
+   "These texts count toward the limit of 3 texts in any 24-hour period and contain no details."
+  ],
+  "currentAC": "## AC-EPIC-NOTIF-US-002.1 — Visit status texts\nThe patient receives a text when the visit is approved and the prescription sent, not approved, referred, or when the Physician asks a follow-up question.\nA text is also sent when a prescription is corrected after transmission and when the card is charged.\nA text is sent only if the patient has given SMS consent (see EPIC-NOTIF-US-006).\nA text is also sent for the 24-hour and 48-hour clarification reminders, a failed payment, a new Physician reply and a refund outcome.\nThese texts count toward the limit of 3 texts in any 24-hour period and contain no details.\n## AC-EPIC-NOTIF-US-002.2 — No PHI in texts\nText content is limited to a visit status notice and the portal URL; it never contains a condition, medication, pharmacy or other health detail.\nApproved text: \"Your Ecura Health visit is complete. Your prescription has been sent to your pharmacy. Log in to your portal for details. ecurahealth.com/portal\"\nClarification text: \"Your Ecura Health physician has a follow-up question about your visit. Log in to your portal to respond.\"\nReferred text: \"Your Ecura Health visit has been reviewed. Your physician recommends an in-person evaluation. Log in to your portal for details.\"\nNot approved text: \"Your Ecura Health visit has been reviewed. We were unable to approve your request at this time. Log in to your portal for details and next steps.\" [Confirmed — Dev Spec §3.4]\n## AC-EPIC-NOTIF-US-002.3 — Sending limits and opt-out\nNo more than 3 texts are sent to a patient in any 24-hour period across all triggers.\nA STOP reply is honoured immediately and no further texts are sent.\n## Source documents\nSRS — Phase 1 (30-Oct-2026) US-10.1; US-10.1 event table\nMOM — 2026-08-23 [00:27:40], [00:22:28], [00:47:04]; 2026-10-29 §1 [00:00:00] (Twilio); 2026-10-26 O4\nEMR Dev Spec — §2 sms_consent; §3.4; §6.3\nPRD — §11.1"
+ },
+ {
+  "key": "ECURA-464",
+  "summary": "As a Patient, I should be able to receive email confirmations of key visit events, so that I have a record outside the portal.",
+  "removed": [
+   "[Needs Clarification — the approved email amount for a visit with a note add-on]",
+   "[Needs Clarification — use the built visit-status email wording or the Part B wording (Dr. Perez open item)?]"
+  ],
+  "added": [
+   "For a visit with a note add-on, the approved email shows each charged item and the total: visit $39.99, work/school note $14.99, total $54.98.",
+   "A note that was not issued is not listed in the email.",
+   "Visit-status emails use the Part B wording."
+  ],
+  "currentAC": "## AC-EPIC-NOTIF-US-003.1 — Visit event emails\nThe patient receives an email when the visit is submitted during review hours (B1), after hours (A2) or on a closed day (A3).\nThe patient receives an email when the visit is approved (B2), more information is needed (B3), not approved (B4), referred for in-person care (B5), expiring soon (B6) and expired (B7).\nEach email includes the {visit_link} (or {conditions_link} for B7) and never shows an unfilled variable.\nSubmission emails state \"You won't be charged unless your physician approves your visit.\"; the approved email states \"Your card has been charged $39.99 for this visit.\"\nThe approved email for a refill visit also states $39.99.\nFor a visit with a note add-on, the approved email shows each charged item and the total: visit $39.99, work/school note $14.99, total $54.98.\nA note that was not issued is not listed in the email.\n## AC-EPIC-NOTIF-US-003.2 — Health details in email\nEmails may name the condition, medication and pharmacy, as the B-templates do; the no-PHI rule applies to SMS. [Confirmed — New Auto-Response Templates B4]\nThe after-visit summary PDF is attached to the approval email and is also viewable and downloadable from the visit in the portal. [Confirmed — Requirements Summary]\nVisit-status emails use the Part B wording.\n## Source documents\nSRS — Phase 1 (30-Oct-2026) US-10.1; Epic 10\nNew Auto-Response Templates — pp. 2–7; p2 open items\nMOM — 2026-10-29 §1 [00:00:00] (email via AWS SES)\nRequirements Summary — L247\nPRD — §7.2"
+ },
+ {
+  "key": "ECURA-465",
+  "summary": "As a Patient, I should be able to be notified once my prescription is sent to the pharmacy and see the final medication, dosage, instructions and precautions, so that I know what was prescribed even if it differs from what I chose.",
+  "removed": [
+   "AC-EPIC-NOTIF-US-005.3 — Medication changed",
+   "The patient is notified when the medication was changed from their selection.",
+   "[Needs Clarification — does the changed-medication notice say the medication changed, or only \"log in for details\", given SMS and email carry no PHI (DP 59)?]"
+  ],
+  "added": [
+   "AC-EPIC-NOTIF-US-005.3 — Prescription corrections",
+   "There is no separate \"medication changed\" notice; the patient receives the usual prescription-sent notice and sees the final medication in the portal."
+  ],
+  "currentAC": "## AC-EPIC-NOTIF-US-005.1 — Notice when the prescription is sent\nWhen the visit is approved and the prescription is transmitted, the patient receives a notification (SMS per EPIC-NOTIF-US-002, email per EPIC-NOTIF-US-003).\nNo notification says the prescription was sent before transmission succeeds.\n## AC-EPIC-NOTIF-US-005.2 — Final prescription in the portal\nThe portal shows the final prescribed medication, dosage, instructions and relevant precautions for the visit.\nWhere the Physician changed the patient's chosen medication, the portal shows the final prescribed medication, not the patient's original choice.\nNo patient confirmation is required before a routine medication change is sent.\n## AC-EPIC-NOTIF-US-005.3 — Prescription corrections\nWhen a prescription is corrected after transmission, the patient receives the SMS \"Your Ecura Health prescription has been updated. A new prescription has been sent to your pharmacy. Log in to your portal for details.\" [Confirmed — client prototype]\nThere is no separate \"medication changed\" notice; the patient receives the usual prescription-sent notice and sees the final medication in the portal.\n## Source documents\nPatient Portal row — 53 client comment\nMOM — 2025-08-28 (Pre-discovery) §6 [00:08:49 – 00:09:42]; 2026-08-26 (Phase 1 scoping) §12 [00:22:12 – 00:22:36]; 2026-08-23 [00:22:28]\nPRD — §7.5\nQuestions Sheet — (Dr. Perez answers) §7 Edit Rx Q2; R30 (§7 Edit Rx Q2); R30; R29\nNew Auto-Response Templates — B2 p4\nEMR Dev Spec — §6.1 (failed transmission not approved)"
+ },
+ {
+  "key": "ECURA-466",
+  "summary": "As a Patient, I should be able to give or withdraw my SMS consent and choose my email notification preferences, so that I control how I am contacted.",
+  "removed": [
+   "[Needs Clarification — which emails are still sent when email updates are off (e.g. approval, payment failed, receipts)?]"
+  ],
+  "added": [
+   "When email updates are off, visit and account emails are still sent (decisions, payment failed, receipts, refunds, security).",
+   "No reminder or news emails are sent when email updates are off."
+  ],
+  "currentAC": "## AC-EPIC-NOTIF-US-006.1 — Give SMS consent\nSMS consent is off by default; no text is sent until the patient gives consent.\nOne consent question asks whether the patient wants text messages.\nA patient who declines texts still receives email notifications.\nThe SMS consent question is asked in notification preferences at account activation and is optional; the patient can change it later in the profile.\nA patient who chooses SMS for 2FA must turn SMS consent on.\n## AC-EPIC-NOTIF-US-006.2 — Change preferences in settings\nThe Notifications section of the account lets the patient turn text updates and email updates on or off.\nTurning text updates off stops texts; a STOP reply also withdraws SMS consent immediately.\nThe current consent and preference values are saved to the patient record.\nWhen email updates are off, visit and account emails are still sent (decisions, payment failed, receipts, refunds, security).\nNo reminder or news emails are sent when email updates are off.\n## Source documents\necura-patient-portal.html — (Notifications)\nEMR Dev Spec — §2 (sms_consent), §6.3; §2; §6.3\nPRD — §11.1\nSRS — Phase 1 (30-Oct-2026) US-8.11; US-8.11 (required email notices)\nMOM — 2026-10-29 §10 [00:30:00]; 2026-10-29 §10 decision [00:30:00]"
+ },
+ {
+  "key": "ECURA-467",
+  "summary": "As a Patient who sends a message outside review hours, I should receive an automatic reply saying when it will be reviewed, and never see a blank placeholder or wording claiming my message was handled without a physician, so that replies are safe.",
+  "removed": [
+   "[Needs Clarification — what is sent when a value is missing: drop the sentence, use alternative wording, or route to physician review]"
+  ],
+  "added": [
+   "When a variable value is missing, the sentence that holds the missing value is dropped."
+  ],
+  "currentAC": "## User story\nAs a Patient who sends a message outside review hours, I should receive an automatic reply stating when it will be reviewed, and never see an unfilled placeholder or wording that says my message was handled without a physician, so that automated replies are safe and accurate.\n## AC-EPIC-MSG-US-017.1 — After-Hours Reply\nA message sent outside review hours that routes to the physician queue receives an automatic reply stating the review hours and the next opening time.\nThe reply states that the message is saved and will be among the first reviewed when the practice reopens.\nThe reply tells the patient to seek urgent care, or call 911, if symptoms worsen before then.\nOn a day marked closed in the provider configuration, the closed-day reply is sent instead.\nThe 7am–1am ET review hours apply 7 days a week.\n## AC-EPIC-MSG-US-017.2 — No Unfilled Placeholders\nNo patient-facing message ever displays an unfilled variable placeholder (Messaging System Reference §2: \"No patient-facing UI should ever display unfilled variable placeholders\").\nWhen a variable value is missing, the sentence that holds the missing value is dropped.\n## AC-EPIC-MSG-US-017.3 — Prohibited Wording\nNo patient-facing message, and no internal documentation, uses the phrases \"Automatically resolved\", \"No physician review required\", \"No physician involvement\" or \"System handled without physician\" (Messaging System Reference §5, prohibited language).\nEvery automatic reply is consistent with the physician of record being notified of the determination and remaining accountable for it.\nThe Dev Spec field `auto_resolved` is renamed (for example `intake_routed`) with the description \"Answered by an intake-routed template; physician notified\". [Confirmed — Messaging Reference §5]\n## AC-EPIC-MSG-US-017.4 — Source of the Times\nThe review hours and next opening time quoted in the reply are read from the review-hours settings (EPIC-CFG-US-016), not hard-coded.\nA message sent between 1am and 7am ET receives the after-hours reply rather than the standard holding message.\n## Source documents\nLive design — /portal/messages?new=1&visit=EH-20260112-0218&topic=something-else&reason=other&step=review&now=03:00&demo=patient\nNew Auto-Response Templates — A1 p2 — \"Message received after hours\", variables {reopen_time}, {review_hours}"
+ },
+ {
+  "key": "ECURA-468",
+  "summary": "As a Patient, I should be able to report a medication I did not list or have started since my visit, and ask for my records to be sent to another clinician, so that the Physician reviews the change and records requests are handled.",
+  "removed": [
+   "The medication is chosen from a predefined list rather than typed as free text.",
+   "[Needs Clarification — whether the list is the condition's interaction list or a wider formulary. EMR Dev Spec: \"Patient reports new medication from a predefined interaction list\"]",
+   "[Needs Clarification — no records-request screen exists in the design (\"Account deletion / records request: not present\"). Confirm what the patient supplies (receiving clinician, fax or address) and who fulfils the request]",
+   "[Needs Clarification — which of the five topics (rx_status, side_effect, not_improving, medication_question, general) each sub-option sits under]"
+  ],
+  "added": [
+   "The patient can report any medication, using the same search-with-suggestions as the intake medication step.",
+   "For a records request the patient supplies the receiving clinician name, practice, fax or address, and which visit(s).",
+   "The Super Admin sends the records; Staff cannot see clinical data.",
+   "Every records request is recorded in the audit log.",
+   "The \"New medication\" sub-option sits under the Medication question topic.",
+   "The \"Send my records\" sub-option sits under the General topic."
+  ],
+  "currentAC": "## User story\nAs a Patient, I should be able to report a medication I did not list or have started since my visit, and ask for my records to be sent to another clinician, through message sub-options, so that the Physician reviews the change and records requests are handled.\n## AC-EPIC-MSG-US-019.1 — Report a Medication\nUnder a message topic the patient can report a medication they did not list at intake, or have started since their visit.\nThe patient can report any medication, using the same search-with-suggestions as the intake medication step.\nThe report routes to the physician for review; it is not answered automatically.\nThe reported medication is recorded on the visit so the physician sees it at review.\n## AC-EPIC-MSG-US-019.2 — Request Records\nThe patient can ask for their records to be sent to another clinician by selecting a \"Send my records\" sub-option.\nSelecting it routes the request to the practice; records are never sent automatically.\nFor a records request the patient supplies the receiving clinician name, practice, fax or address, and which visit(s).\nThe Super Admin sends the records; Staff cannot see clinical data.\nEvery records request is recorded in the audit log.\n## AC-EPIC-MSG-US-019.3 — Inside the Structured Flow\nBoth options appear as sub-options under a message topic, with no free-text message box, consistent with EPIC-MSG-US-007.\nThe optional detail field stays capped at 300 characters.\nBoth are available only while the visit's 7-day messaging window is open.\nThe \"New medication\" sub-option sits under the Medication question topic.\nThe \"Send my records\" sub-option sits under the General topic.\n## Source documents\nLive design — /portal/messages?new=1&visit=EH-20260112-0218&topic=update-medications&demo=patient\nCorrections to the Auto-Response Template Library — p1 — \"select “Update my medications”\""
+ },
+ {
+  "key": "ECURA-469",
+  "summary": "As a Patient, I should receive at most three SMS in any 24 hours, with further updates and failed texts sent by email, so that I am kept informed without being spammed.",
+  "removed": [
+   "[Needs Clarification — whether the 24 hours is a rolling window or a calendar day]",
+   "An update that would exceed the cap is not dropped silently: it is held, or sent by email instead.",
+   "[Needs Clarification — which of the two applies, and whether any message type (for example an emergency notice or prescription-sent confirmation) is exempt from the cap]",
+   "A failed SMS delivery is retried.",
+   "[Needs Clarification — no document specifies SMS retry behaviour: how many attempts, at what interval, and what happens after the final failure. The \"retries once automatically\" rule in the Dev Spec is for e-prescription transmission, not SMS]"
+  ],
+  "added": [
+   "The 24-hour period is a rolling window.",
+   "2FA codes are exempt from the cap, because they are security messages, not notifications.",
+   "An update that would exceed the cap is not dropped or held; it is sent by email instead.",
+   "A failed SMS is not retried: it is marked Failed and the update is sent by email right away."
+  ],
+  "currentAC": "## AC-EPIC-NOTIF-US-007.1 — Daily Cap\nNo more than 3 SMS are sent to a patient in any 24-hour period, counted across all triggers (EMR Dev Spec §6.3).\nThe 24-hour period is a rolling window.\n2FA codes are exempt from the cap, because they are security messages, not notifications.\nThe cap applies per patient, not per visit.\n## AC-EPIC-NOTIF-US-007.2 — When the Cap Is Reached\nAn update that would exceed the cap is not dropped or held; it is sent by email instead.\n## AC-EPIC-NOTIF-US-007.3 — Consent and Opt-Out\nNo SMS is sent unless the patient's SMS consent is TRUE; the field defaults to FALSE (EMR Dev Spec §2).\nA STOP reply is honoured immediately and no further SMS is sent (EMR Dev Spec §6.3).\nA patient without SMS consent still receives the same updates by email and in the portal.\n## AC-EPIC-NOTIF-US-007.4 — Failed Deliveries\nA failed SMS is not retried: it is marked Failed and the update is sent by email right away.\nDelivery status and SMS content are written to the SMS log and retained for at least 1 year (EMR Dev Spec §7).\n## Source documents\nLive design — marked NA in the feature list (no design screen)\nEMR Dev Spec — §6.3 — \"Do not send more than 3 SMS to a patient in a 24-hour period across all triggers\""
+ },
+ {
+  "key": "ECURA-471",
+  "summary": "As a Patient whose visit was declined with a request to resubmit, I should be able to start a new visit without the declined visit counting toward my condition's recurrence limit, so that I am not blocked for following the Physician's instruction.",
+  "removed": [
+   "[Needs Clarification — the Rejection Response Library has no decline reason meaning \"please resubmit\". Confirm how the provider signals this: a new decline reason, or a flag on the existing decline dialog]",
+   "AC-EPIC-RET-US-005.2 — Recurrence Limit Not Charged",
+   "A resubmitted visit does not count toward the condition's recurrence threshold (Requirements Summary, Recurrence limits).",
+   "The patient is not shown the recurrence redirect (EPIC-RET-US-003) as a result of a resubmission.",
+   "[Needs Clarification — whether the original declined visit also stops counting, or only the resubmission is exempt]"
+  ],
+  "added": [
+   "The decline dialog has an \"Ask the patient to resubmit\" checkbox.",
+   "When the checkbox is selected, the decline message to the patient includes an added line and a Start new visit link.",
+   "AC-EPIC-RET-US-005.2 — Recurrence Limit",
+   "Declined visits never count toward the condition's recurrence threshold, including the original declined visit.",
+   "A resubmitted visit counts toward the threshold only if it is approved.",
+   "The patient is not shown the recurrence redirect (EPIC-RET-US-003) on a resubmission because of the declined visit."
+  ],
+  "currentAC": "## AC-EPIC-RET-US-005.1 — When It Applies\nWhen a provider declines a visit and asks the patient to resubmit, the visit is marked so the follow-up visit is recognised as a resubmission.\nThe decline dialog has an \"Ask the patient to resubmit\" checkbox.\nWhen the checkbox is selected, the decline message to the patient includes an added line and a Start new visit link.\n## AC-EPIC-RET-US-005.2 — Recurrence Limit\nDeclined visits never count toward the condition's recurrence threshold, including the original declined visit.\nA resubmitted visit counts toward the threshold only if it is approved.\nThe patient is not shown the recurrence redirect (EPIC-RET-US-003) on a resubmission because of the declined visit.\n## AC-EPIC-RET-US-005.3 — Payment\nThe declined visit was not charged.\nThe resubmitted visit is charged the full fee, only on approval; there is no discounted return-visit pricing. [Confirmed — Requirements Summary]\n## Source documents\nLive design — marked NA in the feature list (no design screen)\nCIF Library — recurrence limits per condition (the limit itself; the resubmit exemption is not stated in any document)"
+ },
+ {
+  "key": "ECURA-475",
+  "summary": "As a Patient, I should have all my health information encrypted in transit (TLS 1.2 or higher with HSTS) and at rest in the database and file storage, so that my data cannot be read if intercepted or stolen.",
+  "removed": [
+   "[Needs Clarification — whether a plain-HTTP request is redirected to HTTPS or refused; the HSTS max-age and whether subdomains are included]",
+   "[Needs Clarification — the encryption standard: SRS states AES-256 (design footer also shows \"256-bit encryption\"); EMR Dev Spec allows SSE-S3 or SSE-KMS. Confirm the required algorithm and key management (provider-managed or customer-managed keys)]",
+   "[Needs Clarification — the platform must run on HIPAA-eligible infrastructure with an executed BAA before launch (Requirements Summary §6); confirm whether that is verified under this story or a separate story]"
+  ],
+  "added": [
+   "A plain-HTTP request for a web page is redirected (301) to HTTPS.",
+   "The API refuses HTTP requests.",
+   "The HSTS header uses a max-age of one year and includeSubDomains.",
+   "Uploaded files are encrypted with AES-256 using SSE-KMS with AWS-managed keys.",
+   "The database is encrypted with RDS storage encryption.",
+   "The BAA for HIPAA-eligible infrastructure is a pre-launch deliverable and is not tested in this story."
+  ],
+  "currentAC": "## AC-EPIC-NFR-US-002.1 — Encryption in Transit\nEvery website, Patient Portal, provider portal and API endpoint is served over HTTPS with TLS 1.2 or higher; connections offering only TLS 1.1 or lower are refused.\nNo endpoint in production serves content over plain HTTP.\nEvery HTTPS response carries a Strict-Transport-Security (HSTS) header.\nConnections from the application to the database use SSL.\nA plain-HTTP request for a web page is redirected (301) to HTTPS.\nThe API refuses HTTP requests.\nThe HSTS header uses a max-age of one year and includeSubDomains.\n## AC-EPIC-NFR-US-002.2 — Encryption at Rest\nAll PHI stored in the database is encrypted at rest (database or storage-level encryption enabled).\nAll uploaded files (ID, selfie, clinical photos, prescription bottle photos, lab documents) are stored with server-side encryption enabled.\nDatabase backups and the read replica are encrypted.\nUploaded files are encrypted with AES-256 using SSE-KMS with AWS-managed keys.\nThe database is encrypted with RDS storage encryption.\nThe BAA for HIPAA-eligible infrastructure is a pre-launch deliverable and is not tested in this story.\n## Source documents\nEMR Dev Spec — §7.1 (doc-text L405); §7.1 (doc-text L404), §8.4 Database and File storage (L455–L456)\nRequirements Summary — §6 Cross-cutting (L363)\nSRS — NFR p66 (srs-text L2097); NFR p66 only"
+ },
+ {
+  "key": "ECURA-476",
+  "summary": "As a Patient, I should have my uploaded ID, selfie, photos and lab documents stored encrypted, served only through links that expire within 15 minutes, not deletable from the interface after submission and kept for 7 years, so that they stay private.",
+  "removed": [
+   "As a Patient, I should have my uploaded ID, selfie, photos and lab documents stored encrypted, served only through links that expire within 15 minutes, never deletable from the user interface and kept for at least 7 years, so that my documents stay private and available.",
+   "No screen in the Patient Portal or provider portal offers a delete action for a stored document.",
+   "[Needs Clarification — the Patient Portal AC let the patient \"retake or delete\" a photo during upload (AC-EPIC-IDV-US-001.2, AC-EPIC-INTAKE-US-007.2, AC-EPIC-FUL-US-007.3). Confirm that removing a photo before the visit is submitted is allowed and that the rule applies once the document is saved to the record]",
+   "[Needs Clarification — whether the 7 years run from upload or from the last patient contact (as for medical records); the EMR Dev Spec names only ID documents and lab uploads — confirm selfie, clinical and bottle photos follow the same rule; what happens after the period]"
+  ],
+  "added": [
+   "As a Patient, I should have my uploaded ID, selfie, photos and lab documents stored encrypted, served only through links that expire within 15 minutes, never deletable from the user interface after submission and kept for at least 7 years, so that my documents stay private and available.",
+   "Before the visit is submitted, the patient can retake or remove a photo.",
+   "After submission, no screen in the Patient Portal or provider portal offers a delete action for a stored document.",
+   "The 7 years run from the last patient contact, as for medical records.",
+   "All patient uploads, including selfie, clinical photos and prescription bottle photos, follow the same retention rule as ID and lab uploads.",
+   "Nothing is deleted automatically after the retention period."
+  ],
+  "currentAC": "## User story\nAs a Patient, I should have my uploaded ID, selfie, photos and lab documents stored encrypted, served only through links that expire within 15 minutes, never deletable from the user interface after submission and kept for at least 7 years, so that my documents stay private and available.\n## AC-EPIC-NFR-US-003.1 — Private Encrypted Storage\nUploaded ID (front and back), selfie, clinical photos, prescription bottle photos and lab documents are stored in private file storage with server-side encryption.\nNo uploaded document is reachable through a public URL; a request for a stored file without a valid signed link is refused.\n## AC-EPIC-NFR-US-003.2 — Expiring Links\nA document is shown or downloaded only through a signed link generated for the signed-in user who is allowed to see it.\nA signed link stops working 15 minutes after it is generated; opening it after that returns an access error, not the file.\nEach view or download of an ID document or lab document is logged in the audit log (see EPIC-AUDIT-US-001).\n## AC-EPIC-NFR-US-003.3 — No Deletion from the UI\nBefore the visit is submitted, the patient can retake or remove a photo.\nAfter submission, no screen in the Patient Portal or provider portal offers a delete action for a stored document.\nFile storage keeps earlier versions of each document (versioning enabled), so an overwritten file can be recovered.\nWhen a patient replaces their ID or selfie at re-verification, the earlier one is kept as a prior version. [Confirmed — Dev Spec §7.2]\n## AC-EPIC-NFR-US-003.4 — Retention\nStored documents are kept for at least 7 years.\nThe 7 years run from the last patient contact, as for medical records.\nAll patient uploads, including selfie, clinical photos and prescription bottle photos, follow the same retention rule as ID and lab uploads.\nNothing is deleted automatically after the retention period.\n## Source documents\nEMR Dev Spec — §8.4 File storage (doc-text L456), §6.5 (encrypted S3 URL); §8.4 File storage (L456); §7.1 Audit logging (L407); §7.2 Uploaded documents (L414); §7.2 (L414)\nSRS — NFR p66 \"files in private storage\"; NFR p66\nPRD — p20 §11.2 (via coverage audit REQ-BA-154)"
+ },
+ {
+  "key": "ECURA-477",
+  "summary": "As a Patient, I should have my card details handled only by the payment processor as a token, never stored by Ecura, so that my payment data is never exposed.",
+  "removed": [
+   "[Needs Clarification — PCI scope: SRS states PCI SAQ A (processor-hosted fields only); confirm with the chosen processor (vendor pending, MOM 2026-11-02 O1)]"
+  ],
+  "added": [
+   "PCI scope is SAQ A, using Stripe's hosted card fields."
+  ],
+  "currentAC": "## AC-EPIC-NFR-US-004.1 — Card Entry Through the Processor\nCard number, expiry and CVC are entered only in the payment processor's secure fields, in the Patient Portal and when a provider enters a card for a patient (EPIC-PAY-US-008).\nCard number and CVC are never sent to or through Ecura servers.\nThe payment screen states \"Encrypted and processed securely. Ecura Health does not store your card number.\" [Confirmed — client prototype]\n## AC-EPIC-NFR-US-004.2 — What Ecura Stores\nEcura stores only the processor token for a card, with card brand, last 4 digits and expiry (and billing ZIP if collected).\nNo Ecura database table, log, audit entry or export contains a full card number or CVC.\nScreens that show a saved card show only brand, last 4 digits and expiry.\n## AC-EPIC-NFR-US-004.3 — Charges Use the Token\nCharges and refunds are made by the processor against the stored token; Ecura keeps its own record of each charge amount and processor payment reference.\nPCI scope is SAQ A, using Stripe's hosted card fields.\nThere is no authorization hold at submission; the saved card is charged only on approval. [Confirmed — Requirements Summary]\n## Source documents\nSRS — US-5.4 p28–29 (srs-text L940–L955, Thinkitive SRS); US-5.4 entity Payment Method; NFR p66 Payments\nEMR Dev Spec — §6.2 (doc-text L376); §6.2 Revenue reporting (doc-text L380)\nprototypes — digest L740 (client prototype copy)\nRequirements Summary — §6 Payment\nPRD — L372 \"Tokenised; card numbers never stored\"\nMOM — 2026-11-02 §10, O1"
+ },
+ {
+  "key": "ECURA-479",
+  "summary": "As a Super Admin, I should have medical records and chart notes kept for at least 7 years from the last patient contact with soft delete only, and SMS content and delivery logs kept for at least 1 year, so that Ecura meets record-keeping law.",
+  "removed": [
+   "[Needs Clarification — some states require longer than 7 years (EMR Dev Spec §7.2); which states and periods apply, and whether the longest period is used for all patients]",
+   "[Needs Clarification — what happens when the period ends (kept, archived or purged) and who approves it]",
+   "[Needs Clarification — whether an inactive patient can still sign in or be found in patient search]",
+   "[Needs Clarification — EMR Dev Spec notes that TCPA may require longer than 1 year; confirm the period]"
+  ],
+  "added": [
+   "[Needs Clarification — Dr. Perez (with counsel) to confirm the retention periods per launch state, and whether the longest applies to all patients]",
+   "Nothing is deleted automatically when the retention period ends.",
+   "An inactive patient cannot sign in.",
+   "An inactive patient's record stays findable in patient search by permitted roles.",
+   "[Needs Clarification — Dr. Perez (with counsel) to confirm how long SMS content and delivery logs are kept (at least 1 year)]"
+  ],
+  "currentAC": "## AC-EPIC-NFR-US-006.1 — Medical Records and Chart Notes\nMedical records (patient record, visits, questionnaire responses, chart notes, prescriptions) are kept for at least 7 years from the patient's last contact.\nA patient's last-contact date is recorded so the retention period can be calculated.\nSigned chart notes stay locked; retention does not allow them to be edited.\n[Needs Clarification — Dr. Perez (with counsel) to confirm the retention periods per launch state, and whether the longest applies to all patients]\nNothing is deleted automatically when the retention period ends.\n## AC-EPIC-NFR-US-006.2 — Soft Delete Only\nNo user, including the Super Admin, can permanently delete a patient record from the UI.\nRemoving a patient sets the record inactive; the medical record stays stored and readable by permitted roles.\nAn inactive patient cannot sign in.\nAn inactive patient's record stays findable in patient search by permitted roles.\n## AC-EPIC-NFR-US-006.3 — SMS Logs\nThe exact content and delivery status of every SMS sent are stored.\nSMS logs are kept for at least 1 year.\n[Needs Clarification — Dr. Perez (with counsel) to confirm how long SMS content and delivery logs are kept (at least 1 year)]\n## AC-EPIC-NFR-US-006.4 — Hard-Stopped Visitors\nNo record is created for a visitor who hits a hard stop, so nothing is retained for them.\n## Source documents\nEMR Dev Spec — §7.2 Medical records (doc-text L412), §7.4 chart notes locked; §7.2 (L412); §7.2 SMS logs (L415), §6.3 Delivery (L384)\nSRS — Open Issues p67 \"kept per state law\"; p67 \"deleted accounts keep the medical record\"\nMOM — 2026-10-26 §3 [00:05:00–00:10:00]"
+ },
+ {
+  "key": "ECURA-480",
+  "summary": "As a Patient, I should be able to use the website and Patient Portal on a phone from 375 px wide, with camera capture for ID, selfie, bottle and clinical photos, and as a Provider use the key review screens on a phone.",
+  "removed": [
+   "[Needs Clarification — 375 px is from the Thinkitive SRS; Dr. Perez asked for \"mobile friendly\" / \"mobile-first\" without a width. Confirm 375 px as the minimum and the tablet and desktop widths to test]",
+   "[Needs Clarification — which provider portal screens are the \"key review screens\" that must work on a phone (dev feedback 2026-11-04); Dr. Perez's vision says \"patients and I\" use it on phones or tablets]"
+  ],
+  "added": [
+   "375 px is the minimum viewport width.",
+   "Tablet and desktop layouts are tested at 768 px (tablet), 1024 px and 1440 px (desktop).",
+   "The provider portal screens that must work on a phone are the queue, case review, Approve / Decline / Refer / Clarify, and the message inbox."
+  ],
+  "currentAC": "## User story\nAs a Patient, I should be able to use the website and Patient Portal on a phone from 375 px wide, with camera capture for ID, selfie, bottle and clinical photos, and as a Provider use the key review screens on a phone, so that visits can be completed anywhere.\n## AC-EPIC-NFR-US-007.1 — Website and Patient Portal on a Phone\nEvery website and Patient Portal screen renders correctly and every action can be completed at a viewport width of 375 px, as well as on tablet and desktop.\nA patient can complete the whole visit on a phone: eligibility, account creation, questionnaire, uploads, pharmacy, card, submit, messages and payments.\n375 px is the minimum viewport width.\nTablet and desktop layouts are tested at 768 px (tablet), 1024 px and 1440 px (desktop).\n## AC-EPIC-NFR-US-007.2 — Camera Capture\nOn a phone, each upload for ID front, ID back, selfie, prescription bottle photos and clinical photos offers the device camera as well as choosing a file.\nA photo taken with the camera goes through the same preview and retake steps as an uploaded file (EPIC-IDV-US-001, EPIC-INTAKE-US-007, EPIC-FUL-US-007).\n## AC-EPIC-NFR-US-007.3 — Provider Screens on a Phone\nA provider can sign in to the provider portal on a phone.\nThe provider portal screens that must work on a phone are the queue, case review, Approve / Decline / Refer / Clarify, and the message inbox.\n## Source documents\nTranscript — 18 August (Erica Perez) — 01-18-aug L335 (Dr. Perez \"mobile friendly\")\nEMR Dev Spec — §8.4 Frontend (doc-text L457)\nSRS — NFR p66 and US-1.1 AC4 (375 px, Thinkitive SRS); NFR p66 Mobile; NFR p66\nPRD — §11.2 (via coverage audit REQ-BA-149)"
+ },
+ {
+  "key": "ECURA-481",
+  "summary": "As a Patient, I should be able to use the website and portal to WCAG 2.1 AA on the latest two versions of Chrome, Safari, Edge and Firefox and on iOS Safari and Android Chrome, so that the service is usable by everyone.",
+  "removed": [
+   "Website and Patient Portal screens meet the WCAG 2.1 Level A and AA success criteria.",
+   "[Needs Clarification — WCAG 2.1 AA is from the Thinkitive SRS only; confirm with Dr. Perez, whether the provider portal is in scope, and whether an accessibility audit report is a deliverable]",
+   "The website and Patient Portal work on iOS Safari and Android Chrome.",
+   "[Needs Clarification — the browser list is from the Thinkitive SRS only; which iOS and Android versions; what an unsupported browser shows]"
+  ],
+  "added": [
+   "Website, Patient Portal and provider portal screens meet the WCAG 2.1 Level A and AA success criteria.",
+   "Accessibility is checked with automated (axe) tests and a manual keyboard and screen-reader check; an accessibility audit report is not a deliverable.",
+   "The website and Patient Portal work on Safari on iOS 16 or later and Chrome on Android 12 or later.",
+   "Only the listed browsers are supported; an unsupported browser shows no special message."
+  ],
+  "currentAC": "## AC-EPIC-NFR-US-008.1 — WCAG 2.1 AA\nWebsite, Patient Portal and provider portal screens meet the WCAG 2.1 Level A and AA success criteria.\nEvery flow (eligibility, account, questionnaire, uploads, pharmacy, payment, messages) can be completed with a keyboard only and with a screen reader.\nForm fields have labels, errors are announced in text, and images that carry meaning have text alternatives.\nAccessibility is checked with automated (axe) tests and a manual keyboard and screen-reader check; an accessibility audit report is not a deliverable.\n## AC-EPIC-NFR-US-008.2 — Supported Browsers\nThe website and portals work on the latest two versions of Chrome, Safari, Edge and Firefox on desktop.\nThe website and Patient Portal work on Safari on iOS 16 or later and Chrome on Android 12 or later.\nOnly the listed browsers are supported; an unsupported browser shows no special message.\n## Source documents\nSRS — NFR p66 Accessibility (srs-text L2114, Thinkitive SRS); NFR p66 Browsers (srs-text L2115–L2116)"
+ },
+ {
+  "key": "ECURA-485",
+  "summary": "As a Provider, I should be able to see the patient's reported medication allergies in a dedicated Allergy Review section, with the treatment options each one affects, so that I can confirm the safe choices quickly.",
+  "removed": [],
+  "added": [
+   "An allergy is not a flag outcome and is not tallied with hard stops, red flags and yellow flags; it only greys the affected options. [Confirmed — CIF v7.2 New Visit \"Rule types\"]"
+  ],
+  "currentAC": "## AC-EPIC-CASE-US-012.1 — Allergy Greying\nAn allergy on file greys the matching treatment options, which stay visible with the label \"Allergy on file\" and cannot be selected; there is no separate Allergy Flag outcome. [Confirmed — CIF v7.2 New Visit \"Rule types\" (HIDES / GREYS), Standard intake Q6]\nAn allergy is not a flag outcome and is not tallied with hard stops, red flags and yellow flags; it only greys the affected options. [Confirmed — CIF v7.2 New Visit \"Rule types\"]\nAn allergy does not stop the visit. If no safe option is left, that is a Red Flag with the care level Primary care provider within 1 to 3 days (EPIC-MED-US-008). [Confirmed — CIF v7.2 New Visit L12, L62]\n## AC-EPIC-CASE-US-012.2 — Allergy Review section\nThe patient's reported allergies are shown in a dedicated Allergy Review section of the case, in dark purple text on a light purple highlight. [Confirmed — CIF v7 Legend]\nEach entry shows the medication or drug class the patient reported and the treatment options it affects. [Confirmed — CIF v7 Legend]\nA case with no reported allergies shows the section with \"No known drug allergies\".\n## Source documents\nCIF v7 — Complete CIF (Dr. Perez GDoc, shared 2026-12-01), Legend \"Allergy Flag\""
+ }
+]

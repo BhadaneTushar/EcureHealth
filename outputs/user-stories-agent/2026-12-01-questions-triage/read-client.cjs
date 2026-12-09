@@ -1,0 +1,4 @@
+const fs=require('fs'),path=require('path');const GD=path.resolve(__dirname,'../../../.gdrive-mcp');const {google:g}=require(GD+'/node_modules/googleapis');const k=JSON.parse(fs.readFileSync(GD+'/gcp-oauth.keys.json'));const c=k.installed||k.web;const auth=new g.auth.OAuth2(c.client_id,c.client_secret);auth.setCredentials(JSON.parse(fs.readFileSync(GD+'/.gdrive-server-credentials.json')));
+const sh=g.sheets({version:'v4',auth});(async()=>{const r=await sh.spreadsheets.values.get({spreadsheetId:'1CL2nt8cN8SGHpnaktleZG3-kWHKFn1BSGiaGJGjTNWw',range:"'02-12-2026'!A1:D80"});
+fs.writeFileSync(path.join(__dirname,'client-sheet-2026-12-07.json'),JSON.stringify(r.data.values,null,1));
+r.data.values.forEach((x,i)=>console.log(i+1,'|',(x[0]||''),'|',(x[1]||'').slice(0,160).replace(/\n/g,' '),'\n   ANS:',(x[2]||'').replace(/\n/g,' / '),x[3]?'\n   CMT: '+x[3].replace(/\n/g,' / '):''));})().catch(e=>{console.error(e.message);process.exit(1)});

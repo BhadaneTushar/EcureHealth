@@ -1,0 +1,166 @@
+{
+ "jira": {
+  "ECURA-86": [
+   {
+    "op": "summary",
+    "with": "As a Provider, I should be able to maintain the restricted-state list, per-condition blocks and launch-state list, so that patients are accepted only from the states Ecura Health currently serves."
+   },
+   {
+    "op": "replace",
+    "match": "The user can maintain the launch and marketing state list separately",
+    "with": [
+     "The user can maintain the launch-state list separately from the restricted list. It is one list, called launch states; there is no separate marketing-state list. [Confirmed — Dr. Perez, call 2026-12-02 [00:35:00]]"
+    ]
+   },
+   {
+    "op": "replace",
+    "match": "Changing the launch list never changes who can be seen.",
+    "with": [
+     "Launch states are the states where Ecura Health can see patients now: the business is qualified to operate there, not only the physician licensed. A state is added to the list when Ecura Health is accepted in it. [Confirmed — Dr. Perez, call 2026-12-02 [00:40:00]]",
+     "A visitor whose current state is not on the published launch-state list is stopped at the website eligibility step, even when the state is not restricted and a physician is licensed there (e.g. Alabama). [Confirmed — Dr. Perez, call 2026-12-02 [00:35:00]–[00:45:00]; supersedes Requirements Summary L416]"
+    ]
+   },
+   {
+    "op": "replace",
+    "match": "The launch list drives only marketing and website text",
+    "with": [
+     "The launch list also drives the website states text (e.g. the FAQ \"states served\").",
+     "[Needs Clarification — the stop message for a state that is not a launch state, and whether it uses the same referral page as the restricted-state stop.]"
+    ]
+   },
+   {
+    "op": "replace",
+    "match": "A visitor whose current state is not one the physician is licensed in is also stopped",
+    "with": [
+     "A visitor whose current state is not one any active physician is licensed in is also stopped. Licensed states are kept per physician (EPIC-CFG-US-018 / ECURA-119). [Confirmed — Dr. Perez, call 2026-12-02 [00:30:00]]",
+     "The Eligibility tab shows the physician licensed states per physician, read-only, not as one combined list. [Confirmed — Dr. Perez, call 2026-12-02 [00:30:00]]",
+     "[Needs Clarification — with more than one physician, confirm that a state passes the licence check when at least one active physician is licensed there; at launch Dr. Perez is the only physician.]"
+    ]
+   },
+   {
+    "op": "append",
+    "match": "MOM — 2026-10-26 (Discovery / workflow confirmation) §13 (A7)",
+    "text": "; 2026-12-02 (Weekly update) §14 [00:30:00], §16 [00:35:00]–[00:45:00]"
+   }
+  ],
+  "ECURA-137": [
+   {
+    "op": "replace",
+    "match": "The state is checked against two lists",
+    "with": [
+     [
+      "The state is checked against the async-restricted states (15), that condition’s own extra state blocks and the launch-state list, all maintained in ",
+      {
+       "text": "ECURA-86",
+       "link": "https://thinkitive-ecura.atlassian.net/browse/ECURA-86"
+      },
+      ", and against the physicians' licensed states (",
+      {
+       "text": "ECURA-119",
+       "link": "https://thinkitive-ecura.atlassian.net/browse/ECURA-119"
+      },
+      "). The visitor passes only when the state is a launch state, is not restricted or blocked for the condition, and an active physician is licensed there. Today Erectile Dysfunction is additionally blocked in SC. [Confirmed — Dr. Perez, call 2026-12-02 [00:30:00]–[00:45:00]]"
+     ]
+    ],
+    "allowLinks": true
+   },
+   {
+    "op": "append",
+    "match": "MOM — 2026-10-26 L54; 2026-11-02 §9 [00:30:00]",
+    "text": "; 2026-12-02 (Weekly update) §14, §16"
+   }
+  ],
+  "ECURA-140": [
+   {
+    "op": "replace",
+    "match": "As a Visitor, I should be able to be stopped on the website when I am physically in",
+    "with": [
+     "As a Visitor, I should be able to be stopped on the website when I am physically in a restricted, blocked or unlicensed state or in a state Ecura Health does not serve yet, my date of birth shows I am under 18, or my sex at birth does not fit a sex-specific condition, so that I am only offered care that applies to me and is legal where I am."
+    ]
+   },
+   {
+    "op": "replace",
+    "match": "When the visitor's current state is not one the physician is licensed in",
+    "with": [
+     "When the visitor's current state is not one any active physician is licensed in, the visit stops as a hard stop. Licensed states are kept per physician. [Confirmed — Dr. Perez, call 2026-12-02 [00:30:00]]",
+     "When the visitor's current state is not on the launch-state list, the visit stops as a hard stop, even if the state is not restricted and a physician is licensed there. [Confirmed — Dr. Perez, call 2026-12-02 [00:35:00]–[00:45:00]]",
+     "[Needs Clarification — the stop message for a state that is not a launch state; and, with more than one physician, that a state passes the licence check when at least one active physician is licensed there.]"
+    ]
+   },
+   {
+    "op": "replace",
+    "match": "An admin can change the restricted-state list, per-condition state rules and physician licence states",
+    "with": [
+     "An admin can change the restricted-state list, per-condition state rules, the launch-state list and each physician's licence states without a code release, and the website applies the change to new eligibility checks."
+    ]
+   },
+   {
+    "op": "append",
+    "match": "MOM — 2026-10-29 (Integrations and design flow review) §10",
+    "text": "; 2026-12-02 (Weekly update) §14, §16"
+   }
+  ],
+  "ECURA-119": [
+   {
+    "op": "replace",
+    "match": "The licence list is one record, shown both in Profile & licensure",
+    "with": [
+     "Each physician has their own licence list. It is one record per physician, shown in that physician's Profile & licensure and in Configuration → Eligibility, where the licensed states are listed per physician (not as one combined list); a change in one place shows in the other. [Confirmed — Dr. Perez, call 2026-12-02 [00:30:00]]"
+    ]
+   },
+   {
+    "op": "replace",
+    "match": "A visitor whose current state is not a state the physician is licensed in",
+    "with": [
+     "A visitor whose current state is not a state any active physician is licensed in is stopped at the website eligibility step (hard stop).",
+     "[Needs Clarification — with more than one physician, confirm that a state passes when at least one active physician is licensed there; at launch Dr. Perez is the only physician.]"
+    ]
+   },
+   {
+    "op": "replace",
+    "match": "The public credentials page lists the licensed states from this record",
+    "with": [
+     "The public website lists each physician's licensed states from these records (EPIC-WEB-US-011 / ECURA-158). [Confirmed — Dr. Perez, call 2026-12-02 [00:30:00]]"
+    ]
+   },
+   {
+    "op": "append",
+    "match": "MOM — 2026-10-29 §13 (physician license states)",
+    "text": "; 2026-12-02 (Weekly update) §14 [00:30:00]"
+   }
+  ],
+  "ECURA-158": [
+   {
+    "op": "summary",
+    "with": "As a Visitor, I should be able to see each physician's credentials and the states they are licensed in, so that I can trust who reviews my visit."
+   },
+   {
+    "op": "replace",
+    "match": "The Physician Credentials page shows the physician's name, title, specialty and bio.",
+    "with": [
+     "The Physician Credentials page shows each physician's name, title, specialty and bio."
+    ]
+   },
+   {
+    "op": "replace",
+    "match": "The page lists the states the physician is licensed in",
+    "with": [
+     "The page lists, for each physician, the states that physician is licensed in, taken from that physician's configured licence states; a change in that configuration appears on the page without a code release. [Confirmed — Dr. Perez, call 2026-12-02 [00:30:00]]",
+     "[Needs Clarification — how the page lays out more than one physician (one profile each, or a selector); at launch Dr. Perez is the only physician.]"
+    ]
+   },
+   {
+    "op": "replace",
+    "match": "The page shows the physician's board certification, NPI",
+    "with": [
+     "The page shows each physician's board certification, NPI and licensed states as \"Licensed in\" state badges."
+    ]
+   },
+   {
+    "op": "append",
+    "match": "MOM — 2026-10-29 [00:05:00]; 2026-10-29 L251",
+    "text": "; 2026-12-02 (Weekly update) §14 [00:30:00]"
+   }
+  ]
+ }
+}

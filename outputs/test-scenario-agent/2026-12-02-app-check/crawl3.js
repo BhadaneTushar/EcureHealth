@@ -1,0 +1,18 @@
+const fs=require('fs'),path=require('path');const A=path.resolve(__dirname,'../../../automation');
+const {chromium}=require(A+'/node_modules/playwright');const BASE='https://provider.qa.ecurahealth.com';
+const txt=async p=>(await p.locator('[role=dialog],[role=menu]').last().innerText().catch(async()=>await p.locator('main').innerText())).replace(/[\u200b]/g,'').replace(/\n+/g,' ⏎ ').slice(0,3000);
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({storageState:__dirname+'/.auth-state.json',viewport:{width:1440,height:900}});const p=await ctx.newPage();
+ await p.route(/api\.qa\.ecurahealth\.com/,r=>['GET','HEAD','OPTIONS'].includes(r.request().method())?r.continue():r.abort());
+ const o={};
+ await p.goto(BASE+'/configuration/questionnaires/a9b2fa09-4832-41cb-a231-3436c6ce4d67');await p.waitForTimeout(8000);
+ await p.getByRole('button',{name:/open/i}).first().click().catch(()=>p.getByText('Pink eye').first().click());await p.waitForTimeout(8000);
+ o.qEditorUrl=new URL(p.url()).pathname;o.qEditor=(await p.locator('main').innerText()).replace(/[\u200b]/g,'').replace(/\n+/g,' ⏎ ').slice(0,4000);
+ o.qEditorButtons=[...new Set(await p.locator('main button').allInnerTexts())].map(s=>s.trim()).filter(Boolean);
+ await p.screenshot({path:__dirname+'/shots/e_questionnaire_editor.png',fullPage:true});
+ await p.getByRole('button',{name:/super admin/i}).first().click().catch(()=>{});await p.waitForTimeout(1500);
+ o.profileMenu=await p.getByRole('menuitem').allInnerTexts().catch(()=>[]);await p.keyboard.press('Escape');
+ await p.keyboard.press('Control+k');await p.waitForTimeout(1500);await p.keyboard.type('Adams');await p.waitForTimeout(3000);
+ o.search=await txt(p);await p.screenshot({path:__dirname+'/shots/e_search.png'});await p.keyboard.press('Escape');
+ await p.goto(BASE+'/patients');await p.waitForTimeout(8000);
+ const cb=p.locator('main [role=combobox]').first();await cb.click().catch(()=>{});await p.waitForTimeout(1000);o.patientsFilter=await p.getByRole('option').allInnerTexts().catch(()=>[]);
+ fs.writeFileSync(__dirname+'/inventory3.json',JSON.stringify(o,null,1));console.log(JSON.stringify(o,null,1).slice(0,6000));await b.close();})();

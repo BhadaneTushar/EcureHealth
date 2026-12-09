@@ -1,0 +1,18 @@
+BUG-AUTH-001 — Auth API || Refresh token still accepted after it has been rotated
+QA API: https://api.qa.ecurahealth.com   Account: Super Admin test account (TEST_ADMIN_EMAIL)   Tokens redacted.
+
+Run 2026-12-03 13:05 UTC (direct API calls, Node fetch)
+1 POST /api/v1/auth/login              HTTP 200  code=TWO_FACTOR_CODE_SENT  requestId=bcf0d522-52b0-4018-9c5c-f47bf00f935d
+2 POST /api/v1/auth/login/verify-code  HTTP 200  code=OK                    requestId=8c930d04-a289-4713-8193-6125d3f4cd6c  -> refresh token A
+3 POST /api/v1/auth/refresh {A}        HTTP 200  code=OK                    requestId=b47babd4-ae15-4ce5-a012-99696520ea31  -> refresh token B (B != A)
+4 POST /api/v1/auth/refresh {A}        HTTP 200  code=OK                    requestId=4b952b07-4680-4088-8a34-575880cb3fa1  -> new token pair   EXPECTED 401
+5 POST /api/v1/auth/refresh {A}        HTTP 200  code=OK                    requestId=ad00aebd-f7cd-4d70-a92f-23595a6ba9d3  -> new token pair   EXPECTED 401
+Cleanup: all issued refresh tokens logged out.
+
+Run 2026-12-03 ~12:46 UTC (first probe): refresh with A after rotation -> HTTP 200 code=OK (same result).
+
+Control (works correctly): after POST /api/v1/auth/logout, refresh with the logged-out token -> HTTP 401 INVALID_CREDENTIALS;
+GET /api/v1/auth/me with the old access token -> HTTP 401 UNAUTHORIZED.
+
+Automated: automation/tests/api/auth.api.spec.js
+  "should reject a refresh token with 401 when it was already used for a refresh" — fails on the 401 assertion (marked test.fail()).

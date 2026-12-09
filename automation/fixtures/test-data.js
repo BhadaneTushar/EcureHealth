@@ -44,6 +44,28 @@ const TestData = {
     });
   },
 
+  /**
+   * Credentials for an account that does not exist (reserved example.com domain).
+   * Use for failed-login tests so shared accounts never reach the lockout limit.
+   * @returns {{ email: string, password: string }}
+   */
+  unregisteredCredentials() {
+    const firstName = faker.person.firstName();
+    const lastName = faker.person.lastName();
+    return {
+      email: faker.internet.email({ firstName, lastName, provider: 'example.com' }).toLowerCase(),
+      password: faker.internet.password({ length: 14, memorable: false, prefix: 'Aa1!' }),
+    };
+  },
+
+  /**
+   * A well-formed 6-digit verification code (not a real one).
+   * @returns {string}
+   */
+  verificationCode() {
+    return faker.string.numeric({ length: 6, allowLeadingZeros: true });
+  },
+
   // ─── Authentication Data ──────────────────────────────────────
 
   /**

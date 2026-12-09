@@ -1,0 +1,462 @@
+{
+  "tab": "14 Provider Onboarding",
+  "summary": {
+    "OK": 0,
+    "UPDATE_STEPS": 8,
+    "MISMATCH": 6,
+    "NOT_BUILT": 3,
+    "CANNOT_VERIFY": 33,
+    "NEW": 3
+  },
+  "rows": [
+    {
+      "id": "TS-AUT-022",
+      "sheetRow": 3,
+      "verdict": "UPDATE_STEPS",
+      "note": "Sign-in page built: Email*, Password*, \"Forgot password?\" link, \"Sign in\" button; link opens \"Reset your password\".",
+      "set": {
+        "Test Steps": "1. Open the Provider Portal sign-in page (heading \"Provider portal\")\n2. Read the fields, links and buttons shown\n3. Select \"Forgot password?\"",
+        "Expected Result": "1. An \"Email\" field (required) is shown\n2. A \"Password\" field (required) is shown\n3. A \"Forgot password?\" link is shown and opens the \"Reset your password\" page (EPIC-AUTH-US-003)"
+      }
+    },
+    {
+      "id": "TS-AUT-001",
+      "sheetRow": 4,
+      "verdict": "UPDATE_STEPS",
+      "note": "Second factor is the \"sign-in code\" step (one 6-digit input); after the code the app lands on Dashboard, which answers OQ-w6-01 (ER item 4 left for the user to update).",
+      "set": {
+        "Test Steps": "1. Open the Provider Portal sign-in page (heading \"Provider portal\")\n2. Enter the correct email in \"Email\" and the password in \"Password\"\n3. Select \"Sign in\"\n4. Read the next screen (sign-in code step)\n5. Check the address bar"
+      }
+    },
+    {
+      "id": "TS-AUT-003",
+      "sheetRow": 5,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Sign-in submission was blocked during read-only exploration; the error text \"Email or password is incorrect.\" was not seen.",
+      "set": {
+        "Test Steps": "1. Open the Provider Portal sign-in page (heading \"Provider portal\")\n2. Enter the correct email in \"Email\", a wrong password in \"Password\" and select \"Sign in\"\n3. Read the message\n4. Enter an email with no account and any password and select \"Sign in\"\n5. Read the message\n6. Compare the two messages"
+      }
+    },
+    {
+      "id": "TS-AUT-023",
+      "sheetRow": 6,
+      "verdict": "UPDATE_STEPS",
+      "note": "Blank submit shows \"Enter your email.\" / \"Enter your password.\"; ER item 3 TBD filled with the observed messages (spaces-only case still to confirm).",
+      "set": {
+        "Test Steps": "1. Open the Provider Portal sign-in page (heading \"Provider portal\")\n2. Leave \"Email\" and \"Password\" blank and select \"Sign in\"\n3. Enter only the email and select \"Sign in\"\n4. Clear it, enter only the password and select \"Sign in\"\n5. Enter spaces in both fields and select \"Sign in\"",
+        "Expected Result": "1. None of the attempts signs the user in\n2. The sign-in code step is not reached\n3. A blank Email shows \"Enter your email.\" and a blank Password shows \"Enter your password.\"; message for spaces-only input to confirm (OQ-w6-02)"
+      }
+    },
+    {
+      "id": "TS-AUT-004",
+      "sheetRow": 7,
+      "verdict": "MISMATCH",
+      "note": "Configuration › Team & access rows have no actions (no disable/deactivate, no edit), so the Super Admin cannot disable an account as step 2 expects. Bug or scope change?",
+      "set": {
+        "Test Steps": "1. Confirm the account can sign in, then sign out from the profile menu › \"Sign out\"\n2. As the Super Admin, open Configuration › Team & access and disable the account\n3. Try to sign in with the correct email and password\n4. Read the result"
+      }
+    },
+    {
+      "id": "TS-AUT-024",
+      "sheetRow": 8,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Sign-in submission blocked in read-only run; fields exist.",
+      "set": {
+        "Test Steps": "1. Open the Provider Portal sign-in page (heading \"Provider portal\")\n2. Enter script-shaped text in \"Email\" and select \"Sign in\"\n3. Enter SQL-shaped text in \"Email\" and \"Password\" and select \"Sign in\"\n4. Read the page"
+      }
+    },
+    {
+      "id": "TS-AUT-025",
+      "sheetRow": 9,
+      "verdict": "NOT_BUILT",
+      "note": "Configuration › Audit log shows \"This tab is not built yet.\""
+    },
+    {
+      "id": "TS-AUT-026",
+      "sheetRow": 10,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Lockout needs repeated failed sign-ins and a 15-minute timer; not observable read-only."
+    },
+    {
+      "id": "TS-AUT-027",
+      "sheetRow": 11,
+      "verdict": "UPDATE_STEPS",
+      "note": "Sign out is in the profile menu (button with initials, name and role) alongside \"Account\" and \"Team & users\".",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin",
+        "Test Steps": "1. Select the profile button (initials, name and role) at the top right of the header\n2. Read the menu items\n3. Select \"Sign out\"",
+        "Test Data": "Super Admin (project-context Test Credentials)",
+        "Expected Result": "1. The profile menu offers \"Account\", \"Team & users\" and \"Sign out\"\n2. Selecting \"Sign out\" shows the sign-in page"
+      }
+    },
+    {
+      "id": "TS-AUT-005",
+      "sheetRow": 12,
+      "verdict": "UPDATE_STEPS",
+      "note": "Case review (/cases/<id>) is a shell, but Patients lists patient data and rows open Case review; steps rewritten to the real path.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin with Patients open",
+        "Test Steps": "1. Open Patients from the top nav\n2. Select a patient row (opens Case review) and note the address\n3. Open the profile menu and select \"Sign out\"\n4. Press the browser Back button several times\n5. Paste the Case review address and the Patients address directly\n6. Repeat step 5 in a private browsing window",
+        "Test Data": "Patient: any row in Patients (synthetic @example.com data)"
+      }
+    },
+    {
+      "id": "TS-AUT-002",
+      "sheetRow": 13,
+      "verdict": "CANNOT_VERIFY",
+      "note": "QA has only the Super Admin account. No Analytics or Ledger item exists in the top nav even for Super Admin (Dashboard · Visit queue · Messages · Patients · Configuration; Dashboard is a shell).",
+      "set": {
+        "Test Steps": "1. Sign in as the physician\n2. Read the top nav (Dashboard, Visit queue, Messages, Patients, Configuration) and the profile menu for analytics or ledger entries\n3. Paste the analytics and ledger addresses directly\n4. Sign in as the Super Admin and repeat"
+      }
+    },
+    {
+      "id": "TS-AUT-006",
+      "sheetRow": 15,
+      "verdict": "CANNOT_VERIFY",
+      "note": "\"Forgot password?\" opens \"Reset your password\" (Email, \"Send reset link\", \"Back to sign in\"); submitting and the email were not observable read-only.",
+      "set": {
+        "Test Steps": "1. Open the sign-in page and select \"Forgot password?\"\n2. Enter the physician email in \"Email\" and select \"Send reset link\"\n3. Read the confirmation\n4. Open the mailbox and read the email",
+        "Expected Result": "1. \"Reset your password\" asks for the email address\n2. The confirmation reads \"If an account exists for this email, we've sent a password reset link.\"\n3. A reset email with a link arrives"
+      }
+    },
+    {
+      "id": "TS-AUT-007",
+      "sheetRow": 16,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs submitted reset requests and mailboxes.",
+      "set": {
+        "Test Steps": "1. On \"Reset your password\", enter the existing email and select \"Send reset link\"; read the confirmation\n2. Select \"Back to sign in\", then \"Forgot password?\" again\n3. Enter the email with no account and select \"Send reset link\"; read the confirmation\n4. Compare the two\n5. Check both mailboxes"
+      }
+    },
+    {
+      "id": "TS-AUT-028",
+      "sheetRow": 17,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs emails; also no disable action exists in Team & access to create a disabled account (see TS-AUT-004).",
+      "set": {
+        "Test Steps": "1. On \"Reset your password\", request a reset for the disabled account with \"Send reset link\"\n2. Request a reset for the invited account (Status \"Invited\" in Configuration › Team & access)\n3. Read the confirmation each time\n4. Check both mailboxes"
+      }
+    },
+    {
+      "id": "TS-AUT-029",
+      "sheetRow": 18,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Reset-link set-password screen needs an emailed link; not reachable read-only."
+    },
+    {
+      "id": "TS-AUT-030",
+      "sheetRow": 19,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs a completed reset."
+    },
+    {
+      "id": "TS-AUT-008",
+      "sheetRow": 20,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs emailed links and a 60-minute timer."
+    },
+    {
+      "id": "TS-AUT-050",
+      "sheetRow": 21,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs emailed links."
+    },
+    {
+      "id": "TS-AUT-031",
+      "sheetRow": 22,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Saving passwords is blocked read-only; change-password entry point is Profile menu › Account › Sign-in & security › \"Change password\".",
+      "set": {
+        "Pre-Conditions": "A set-password screen is open: reset link, invitation link, or Profile menu › Account › Sign-in & security › \"Change password\""
+      }
+    },
+    {
+      "id": "TS-AUT-009",
+      "sheetRow": 24,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Invite exists (Configuration › Team & access › \"Add user\" › \"Send invite\"); email, set-password and Invited→Active not observable. Note the dialog text says \"physician portal\" while sign-in says \"Provider portal\".",
+      "set": {
+        "Test Steps": "1. As the Super Admin, open Configuration › Team & access and select \"Add user\"\n2. Choose User type \"Provider\", fill First name, Last name, Work email, Mobile, Role \"Physician (MD/DO)\", Credentials, NPI and Licensed states, then select \"Send invite\"\n3. Open the invitation email and select the link\n4. Set and confirm a password, then set up the second factor\n5. Check the Status column for the user in Configuration › Team & access\n6. Sign in with the new password"
+      }
+    },
+    {
+      "id": "TS-AUT-051",
+      "sheetRow": 25,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Activation flow needs the invitation email. No code-channel (email/SMS) preference is visible anywhere on QA (Account has only Change password; sign-in code step has a single input).",
+      "set": {
+        "Test Steps": "1. Open the invitation link and set and confirm a password\n2. Read the next screen\n3. Before finishing, check the Status column for the user in Configuration › Team & access as the Super Admin\n4. Choose email or SMS for codes and enter the code sent\n5. Check the Status column again"
+      }
+    },
+    {
+      "id": "TS-AUT-010",
+      "sheetRow": 26,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Invitation set-password screen needs the email link."
+    },
+    {
+      "id": "TS-AUT-011",
+      "sheetRow": 27,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs an expired invitation (24 h)."
+    },
+    {
+      "id": "TS-AUT-032",
+      "sheetRow": 28,
+      "verdict": "MISMATCH",
+      "note": "No \"Resend invite\" action in Configuration › Team & access: rows open nothing and have no row actions, so an expired invitation cannot be resent. Bug or scope change?",
+      "set": {
+        "Test Steps": "1. As the Super Admin, open Configuration › Team & access\n2. Find the user with Status \"Invited\" and resend the invitation\n3. Open the new email and set a password\n4. Check the Status column"
+      }
+    },
+    {
+      "id": "TS-AUT-033",
+      "sheetRow": 29,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs a used invitation link."
+    },
+    {
+      "id": "TS-AUT-012",
+      "sheetRow": 31,
+      "verdict": "CANNOT_VERIFY",
+      "note": "4-hour idle timer; Case review is a shell, so use Patients for on-screen patient data.",
+      "set": {
+        "Pre-Conditions": "A physician is signed in with Patients open (or a patient's Case review opened from Patients)"
+      }
+    },
+    {
+      "id": "TS-AUT-013",
+      "sheetRow": 32,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs a timed-out session.",
+      "set": {
+        "Pre-Conditions": "A provider session has timed out with Patients (or a patient's Case review) on screen"
+      }
+    },
+    {
+      "id": "TS-AUT-034",
+      "sheetRow": 33,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Idle-timer boundary; not observable read-only."
+    },
+    {
+      "id": "TS-AUT-035",
+      "sheetRow": 34,
+      "verdict": "NOT_BUILT",
+      "note": "Case review is a shell (\"Case review\" heading only); no chart note or prescription editing exists yet."
+    },
+    {
+      "id": "TS-AUT-015",
+      "sheetRow": 36,
+      "verdict": "UPDATE_STEPS",
+      "note": "No \"Profile & licensure\" exists: Change password is at Profile menu › Account › Sign-in & security › \"Change password\" (Account has nothing else). ER item 4 label fixed. Saving not verified.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin",
+        "Test Steps": "1. Open the profile menu and select \"Account\"\n2. Under Sign-in & security, select \"Change password\"\n3. Enter the current password, then enter and confirm a new password\n4. Save\n5. Sign in with the old password\n6. Sign in with the new password",
+        "Test Data": "Super Admin; Old: Harbor#2026; New: Harbor#2027",
+        "Expected Result": "1. The change saves and the user is signed out\n2. The old password is refused\n3. The new password reaches the sign-in code step\n4. Change password is under Account › Sign-in & security, opened from the profile menu"
+      }
+    },
+    {
+      "id": "TS-AUT-052",
+      "sheetRow": 37,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs a saved password change and two sessions.",
+      "set": {
+        "Test Steps": "1. On browser A, open the profile menu › \"Account\" › \"Change password\" and change the password\n2. Check browser A\n3. On browser B, open any portal page\n4. Sign in again with the new password and the code"
+      }
+    },
+    {
+      "id": "TS-AUT-017",
+      "sheetRow": 38,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Save blocked read-only; entry point corrected.",
+      "set": {
+        "Pre-Conditions": "Signed in; Profile menu › Account › Sign-in & security › \"Change password\" is open"
+      }
+    },
+    {
+      "id": "TS-AUT-016",
+      "sheetRow": 39,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Change-password form fields beyond the button were not captured; save blocked.",
+      "set": {
+        "Test Steps": "1. Open the profile menu › \"Account\" and select \"Change password\"\n2. Note whether the current password is asked for\n3. Note whether a second-factor code is asked for\n4. Try to change without it"
+      }
+    },
+    {
+      "id": "TS-AUT-036",
+      "sheetRow": 40,
+      "verdict": "NOT_BUILT",
+      "note": "Configuration › Audit log shows \"This tab is not built yet.\""
+    },
+    {
+      "id": "TS-AUT-018",
+      "sheetRow": 42,
+      "verdict": "UPDATE_STEPS",
+      "note": "Sign-in code step (one 6-digit input) appears after the password. QA accepts any 6 digits on the sign-in code step until SES is set up, so the code is not actually checked.",
+      "set": {
+        "Test Steps": "1. On the sign-in page enter the correct email and password and select \"Sign in\"\n2. Note whether the sign-in code step is shown\n3. Paste a portal address (e.g. Patients) before entering the code\n4. Enter the correct 6-digit code"
+      }
+    },
+    {
+      "id": "TS-AUT-053",
+      "sheetRow": 43,
+      "verdict": "CANNOT_VERIFY",
+      "note": "No email/SMS code preference visible on QA (Account, Add user dialog); codes not delivered on QA until SES is set up."
+    },
+    {
+      "id": "TS-AUT-037",
+      "sheetRow": 44,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Only Super Admin exists on QA; Super Admin does get the sign-in code step."
+    },
+    {
+      "id": "TS-AUT-038",
+      "sheetRow": 45,
+      "verdict": "UPDATE_STEPS",
+      "note": "\"Settings\" is \"Configuration\" in the app; checked as Super Admin: Account has only Change password, no 2FA toggle in Configuration tabs or the Add user dialog. Physician part needs that role.",
+      "set": {
+        "Test Steps": "1. As the Super Admin, open the profile menu › \"Account\" and read Sign-in & security\n2. Open each Configuration tab (Conditions to Audit log) and look for a second-factor setting\n3. Open Configuration › Team & access › \"Add user\" and read every section\n4. As the physician, open the profile menu › \"Account\"\n5. Search for any option to disable the second factor"
+      }
+    },
+    {
+      "id": "TS-AUT-019",
+      "sheetRow": 46,
+      "verdict": "MISMATCH",
+      "note": "QA accepts any 6 digits on the sign-in code step until SES is set up, so the code is not actually checked, so a wrong code like 000000 completes sign-in on QA. Environment limitation or defect; confirm the code is checked once SES is live.",
+      "set": {
+        "Test Steps": "1. Sign in with email and password to reach the sign-in code step\n2. Enter a wrong 6-digit code and submit\n3. Read the message\n4. Open a portal page directly\n5. Enter the correct code"
+      }
+    },
+    {
+      "id": "TS-AUT-039",
+      "sheetRow": 47,
+      "verdict": "MISMATCH",
+      "note": "QA accepts any 6 digits on the sign-in code step until SES is set up, so the code is not actually checked; no expiry or \"request a new code\" control was seen on the sign-in code step."
+    },
+    {
+      "id": "TS-AUT-040",
+      "sheetRow": 49,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs invitation set-password screen."
+    },
+    {
+      "id": "TS-AUT-041",
+      "sheetRow": 50,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs emailed links and timers."
+    },
+    {
+      "id": "TS-AUT-042",
+      "sheetRow": 51,
+      "verdict": "MISMATCH",
+      "note": "QA accepts any 6 digits on the sign-in code step until SES is set up, so the code is not actually checked, so no wrong-code limit or lock can apply on QA."
+    },
+    {
+      "id": "TS-AUT-043",
+      "sheetRow": 52,
+      "verdict": "MISMATCH",
+      "note": "QA accepts any 6 digits on the sign-in code step until SES is set up, so the code is not actually checked; code expiry cannot be tested on QA."
+    },
+    {
+      "id": "TS-AUT-044",
+      "sheetRow": 53,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Idle timer; Case review is a shell, so use Patients.",
+      "set": {
+        "Pre-Conditions": "Provider signed in with Patients open",
+        "Test Steps": "1. Sign in and open Patients, then select a patient row\n2. Leave the browser untouched until one minute before the stated timeout, then select a control\n3. Confirm the session is still active\n4. Leave it untouched past the timeout and select a control\n5. Press Back several times"
+      }
+    },
+    {
+      "id": "TS-AUT-045",
+      "sheetRow": 54,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs a used invitation and a submitted second invite (overlaps TS-SET-064).",
+      "set": {
+        "Test Steps": "1. Set a password from an invitation and sign in\n2. Open the same invitation link again and attempt to set another password\n3. As the Super Admin, open Configuration › Team & access › \"Add user\" and invite the same Work email again\n4. Count the rows for that person in Configuration › Team & access"
+      }
+    },
+    {
+      "id": "TS-AUT-046",
+      "sheetRow": 55,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs the invitation flow."
+    },
+    {
+      "id": "TS-AUT-047",
+      "sheetRow": 56,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs emailed links and timers."
+    },
+    {
+      "id": "TS-AUT-048",
+      "sheetRow": 57,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Lockout needs failed sign-ins and a timer."
+    },
+    {
+      "id": "TS-AUT-049",
+      "sheetRow": 58,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Consistent so far: Team & access rows have no actions (so no unlock). Reset and lock not observable read-only.",
+      "set": {
+        "Test Steps": "1. As the Super Admin, open Configuration › Team & access, find the locked user and look for an unlock action on the row\n2. As the locked provider, select \"Forgot password?\", request a reset with \"Send reset link\" and set a new password from the link\n3. Sign in with the new password before the 15 minutes have passed"
+      }
+    }
+  ],
+  "new": [
+    {
+      "after": "TS-AUT-047",
+      "row": {
+        "Scenario ID": "TS-AUT-054",
+        "Sub-Module": "Forgot Password",
+        "Test Type": "UI",
+        "Test Scenario": "Verify that the Reset your password page refuses a blank email and returns to sign-in from Back to sign in",
+        "Pre-Conditions": "The Provider Portal is reachable; no one is signed in",
+        "Test Steps": "1. Open the sign-in page and select \"Forgot password?\"\n2. Read the heading, field and buttons\n3. Leave \"Email\" blank and select \"Send reset link\"\n4. Select \"Back to sign in\"",
+        "Test Data": "Email: blank",
+        "Expected Result": "1. \"Reset your password\" opens\n2. An \"Email\" field, a \"Send reset link\" button and a \"Back to sign in\" link are shown\n3. No reset is requested and a message asks for the email\n4. The sign-in page is shown",
+        "Priority": "P3",
+        "Automation Feasibility": "Automatable",
+        "Milestone": "M1"
+      },
+      "why": "Reset your password page: Email, Send reset link, Back to sign in"
+    },
+    {
+      "after": "TS-AUT-043",
+      "row": {
+        "Scenario ID": "TS-AUT-055",
+        "Sub-Module": "Two-Factor",
+        "Test Type": "Functional",
+        "Test Scenario": "Verify that the sign-in code step accepts only a 6-digit numeric code",
+        "Pre-Conditions": "A Super Admin has entered the correct email and password and is on the sign-in code step",
+        "Test Steps": "1. Enter 5 digits and submit\n2. Enter letters and symbols\n3. Enter 7 digits\n4. Enter 6 digits and submit",
+        "Test Data": "Codes: 48213, ab#12x, 4821305, 482130",
+        "Expected Result": "1. A 5-digit code is not submitted and sign-in does not complete\n2. Letters and symbols are not accepted in the field\n3. No more than 6 digits are kept\n4. A 6-digit code is submitted",
+        "Priority": "P2",
+        "Automation Feasibility": "Automatable",
+        "Milestone": "M1"
+      },
+      "why": "Sign-in code step: single 6-digit code input"
+    },
+    {
+      "after": "TS-AUT-049",
+      "row": {
+        "Scenario ID": "TS-AUT-056",
+        "Sub-Module": "Sign In",
+        "Test Type": "Functional",
+        "Test Scenario": "Verify that completing the sign-in code lands the user on Dashboard with a welcome message",
+        "Pre-Conditions": "An active Super Admin account exists; no one is signed in",
+        "Test Steps": "1. Open the sign-in page and enter the email and password\n2. Select \"Sign in\"\n3. Enter the 6-digit sign-in code\n4. Read the page and the toast",
+        "Test Data": "Super Admin (project-context Test Credentials)",
+        "Expected Result": "1. The sign-in code step is shown after the password\n2. Dashboard opens after the code\n3. A toast \"Welcome back, <name>\" is shown\n4. The top nav shows Dashboard, Visit queue, Messages, Patients and Configuration",
+        "Priority": "P2",
+        "Automation Feasibility": "Automatable",
+        "Milestone": "M1"
+      },
+      "why": "Post-login landing (/dashboard) and \"Welcome back, <name>\" toast; resolves OQ-w6-01"
+    }
+  ]
+}

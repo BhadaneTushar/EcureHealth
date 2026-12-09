@@ -70,6 +70,10 @@ Then read `GOOGLE_CHAT_WEBHOOK_URL` from `automation/config/qa-retest-config.jso
 it), send once, and report delivered only on HTTP 2xx. No webhook configured → say so; do not retry.
 Never include credentials, tokens, the webhook URL or real PHI/PII in a message.
 
+**One approved exception (2026-12-08):** the weekday timer of `bug-count-agent`
+(`bug-count.js --send --scheduled`) sends without asking — only that message format, only to the space
+behind `BUG_COUNT_CHAT_WEBHOOK_URL`. Agent calls still need approval.
+
 ### Input Sources (consistent across agents)
 When an agent needs input from a previous phase, follow this priority:
 1. **Check files first** — look in the relevant `outputs/` directory

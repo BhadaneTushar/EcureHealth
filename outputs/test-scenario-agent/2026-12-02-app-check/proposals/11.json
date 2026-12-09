@@ -1,0 +1,797 @@
+{
+  "tab": "11 Condition Catalogue",
+  "summary": {
+    "OK": 1,
+    "UPDATE_STEPS": 5,
+    "MISMATCH": 13,
+    "NOT_BUILT": 11,
+    "CANNOT_VERIFY": 50,
+    "NEW": 6
+  },
+  "rows": [
+    {
+      "id": "TS-CAT-001",
+      "sheetRow": 3,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Add condition dialog (Condition name, Category) and editor Save draft / Publish exist; saving and website check not verifiable read-only.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Conditions and select \"Add condition\"\n2. Enter \"Condition name\" and choose \"Category\", then select \"Add condition\"\n3. In the condition editor select \"Save draft\"\n4. Check the website\n5. Select \"Publish\" and check the website again"
+      }
+    },
+    {
+      "id": "TS-CAT-077",
+      "sheetRow": 4,
+      "verdict": "MISMATCH",
+      "note": "Built differently: state blocks live in Configuration › Eligibility › \"Per-condition state blocks\"; age/sex are built-in questionnaire steps; flags are per answer option (Green, no flag / Yellow flag / Red flag / Hard stop). In the app \"Red flag\" = \"Proceeds; flagged for priority physician review\" and gives no Urgent Care referral; only \"Hard stop\" ends the visit with a referral. Decide: scenario change or defect.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Eligibility › \"Per-condition state blocks\", choose \"Pink eye\", add New York and select \"Add rule\"; select \"Publish\"\n2. Open Configuration › Questionnaires › Infections & Allergies › \"Open\" on Pink eye\n3. On a health question, set one answer option to \"Red flag\" and another to \"Yellow flag\"\n4. Select \"Publish\"\n5. As a visitor, start a visit from a restricted state\n6. As an eligible patient, submit the questionnaire with the red-flag answer"
+      }
+    },
+    {
+      "id": "TS-CAT-002",
+      "sheetRow": 5,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Editor has Condition name, Save draft, Publish; website effect not verifiable read-only.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Conditions › \"Edit Yeast infection\"\n2. Under \"Listing & pricing\" change \"Condition name\"\n3. Select \"Save draft\" and check the website\n4. Select \"Publish\" and check the website"
+      }
+    },
+    {
+      "id": "TS-CAT-003",
+      "sheetRow": 6,
+      "verdict": "NOT_BUILT",
+      "note": "Case review (/cases/<id>) is a heading-only shell on QA, and the condition editor shows no history (only \"Published <date>\"). Archiving is possible via Status = Archived."
+    },
+    {
+      "id": "TS-CAT-025",
+      "sheetRow": 7,
+      "verdict": "MISMATCH",
+      "note": "Columns match (Condition · Category · Medications · Intake · Status · Price · Actions), but the Intake column shows \"Standard\" (Pink eye, Coming soon), which this scenario says must never be shown; Medications shows \"—\" when none. Decide: defect or scenario change.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Conditions\n2. Read each row"
+      }
+    },
+    {
+      "id": "TS-CAT-026",
+      "sheetRow": 8,
+      "verdict": "UPDATE_STEPS",
+      "note": "Search conditions, \"All categories\" filter and status chips All / Live / Coming soon / Archived exist. Synonym search and column sorting not confirmed during exploration.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Conditions\n2. In \"Search conditions\" enter a name, then a search synonym\n3. Choose a category in \"All categories\"\n4. Select each status chip: \"All\", \"Live\", \"Coming soon\", \"Archived\"\n5. Sort by a column header"
+      }
+    },
+    {
+      "id": "TS-CAT-027",
+      "sheetRow": 9,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Website behaviour; not verifiable from the portal.",
+      "set": {
+        "Pre-Conditions": "UTI set to Status \"Live\" and published (Configuration › Conditions › \"Edit UTI\")"
+      }
+    },
+    {
+      "id": "TS-CAT-028",
+      "sheetRow": 10,
+      "verdict": "MISMATCH",
+      "note": "Editor help text under Status says \"Coming soon opens a notify-me page.\" but the scenario expects no Coming soon label and no notify-me page. Website side not verifiable. Decide: scenario change or defect.",
+      "set": {
+        "Pre-Conditions": "Hair loss set to Status \"Coming soon\" and published (Configuration › Conditions › \"Edit Hair loss\" › \"Listing & pricing\")"
+      }
+    },
+    {
+      "id": "TS-CAT-029",
+      "sheetRow": 11,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Website behaviour; Archived is a Status option in the editor.",
+      "set": {
+        "Pre-Conditions": "Cold sores set to Status \"Archived\" and published (Configuration › Conditions › \"Edit Cold sores\" › \"Listing & pricing\")"
+      }
+    },
+    {
+      "id": "TS-CAT-030",
+      "sheetRow": 12,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Status select exists; publish and website not verifiable read-only.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Conditions › \"Edit <condition>\"\n2. Under \"Listing & pricing\" set \"Status\" to \"Live\"\n3. Select \"Publish\"\n4. Check the website"
+      }
+    },
+    {
+      "id": "TS-CAT-031",
+      "sheetRow": 13,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Status select offers Live / Coming soon / Archived; transitions need saving.",
+      "set": {
+        "Test Steps": "1. In Configuration › Conditions › \"Edit <condition>\" › \"Listing & pricing\", set \"Status\" Live → Coming soon → Live, selecting \"Publish\" each time\n2. Set \"Status\" Live → Archived and select \"Publish\"\n3. Set the archived condition to \"Coming soon\", select \"Save draft\" then \"Publish\"\n4. Set it to \"Live\" and select \"Publish\""
+      }
+    },
+    {
+      "id": "TS-CAT-032",
+      "sheetRow": 14,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Add condition dialog has only Condition name and Category (no subcategory). The editor has no questionnaire-link field; each condition has its own questionnaire under Configuration › Questionnaires (Version \"Not published\" until published). Publish validation needs saving.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Conditions › \"Add condition\", leave \"Condition name\" empty and select \"Add condition\"\n2. Enter a name, leave \"Category\" empty and select \"Add condition\"\n3. Enter name and category and select \"Add condition\"; in the editor select \"Save draft\"\n4. Set \"Status\" to \"Live\" and select \"Publish\" with no Price, no published questionnaire (Configuration › Questionnaires) and no medication under \"Medications shown on the website\"\n5. Add the price, publish the questionnaire, add a medication, then select \"Publish\""
+      }
+    },
+    {
+      "id": "TS-CAT-033",
+      "sheetRow": 15,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs saving.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Conditions › \"Add condition\"\n2. Enter each name in \"Condition name\", choose a category and select \"Add condition\": spaces only; 200 characters; \"Skin – rash & itch's\"; an existing name"
+      }
+    },
+    {
+      "id": "TS-CAT-034",
+      "sheetRow": 16,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs two sessions and saving.",
+      "set": {
+        "Test Steps": "1. In both sessions open Configuration › Conditions › \"Edit <condition>\"\n2. Both change \"Description\"\n3. Both select \"Save draft\""
+      }
+    },
+    {
+      "id": "TS-CAT-004",
+      "sheetRow": 18,
+      "verdict": "UPDATE_STEPS",
+      "note": "Price field exists under \"Listing & pricing\" with help text \"Charged only if the physician approves.\"; $39.99 seen. Only one condition (Pink eye) exists on QA.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Conditions › \"Edit UTI\"\n2. Under \"Listing & pricing\" read \"Price\"\n3. Change \"Price\" and select \"Save draft\""
+      }
+    },
+    {
+      "id": "TS-CAT-005",
+      "sheetRow": 19,
+      "verdict": "NOT_BUILT",
+      "note": "Visit approval and charging need Case review, which is a heading-only shell on QA.",
+      "set": {
+        "Test Steps": "1. Start and submit a visit\n2. In Configuration › Conditions › \"Edit UTI\" change \"Price\" to 44.99 and select \"Publish\"\n3. Approve the visit and read the charge\n4. Start a new visit for the same condition and read the price shown"
+      }
+    },
+    {
+      "id": "TS-CAT-006",
+      "sheetRow": 20,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Price field ($) exists; validation needs saving.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Conditions › \"Edit <condition>\"\n2. In \"Price\" enter 0.00, then -5, then \"abc\", then 39.999\n3. Select \"Save draft\" each time"
+      }
+    },
+    {
+      "id": "TS-CAT-035",
+      "sheetRow": 21,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Website/visit flow. Editor help text \"Charged only if the physician approves.\" matches."
+    },
+    {
+      "id": "TS-CAT-036",
+      "sheetRow": 22,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Website check.",
+      "set": {
+        "Test Steps": "1. In Configuration › Conditions › \"Edit Cold sores\" change \"Price\" and select \"Publish\"\n2. Reload the condition page as a visitor"
+      }
+    },
+    {
+      "id": "TS-CAT-037",
+      "sheetRow": 23,
+      "verdict": "UPDATE_STEPS",
+      "note": "\"Listing & pricing\" has a single \"Price\" field; no tier or return-visit price seen (consistent). The returning-patient step needs the patient flow.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Conditions › \"Edit UTI\"\n2. Check \"Listing & pricing\" and \"Visit rules\" for any tier or return-visit price field\n3. As the returning patient, start a visit and read the price"
+      }
+    },
+    {
+      "id": "TS-CAT-038",
+      "sheetRow": 24,
+      "verdict": "NOT_BUILT",
+      "note": "No refill conditions or work/school note add-on price exist in Configuration on QA (only the built-in questionnaire step \"Do you need a work or school note with your prescription?\")."
+    },
+    {
+      "id": "TS-CAT-007",
+      "sheetRow": 26,
+      "verdict": "MISMATCH",
+      "note": "No control to link a condition to a questionnaire: each condition automatically has its own questionnaire under Configuration › Questionnaires › <category> (Version \"Not published\"), and the Conditions list Intake column shows \"Standard\", not a CIF name/version. Decide: scenario change or defect.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Questionnaires › <category> and read the condition's Version\n2. Open Configuration › Conditions and read the Intake column"
+      }
+    },
+    {
+      "id": "TS-CAT-008",
+      "sheetRow": 27,
+      "verdict": "MISMATCH",
+      "note": "No remapping between CIF versions: the questionnaire is per condition with its own version (Draft v0.1, then Publish). Re-word as \"publish a new questionnaire version\" or raise as defect.",
+      "set": {
+        "Test Steps": "1. As a patient, start a UTI visit\n2. In Configuration › Questionnaires › <category> › \"Open\" UTI, change a question and select \"Publish\"\n3. Start another UTI visit"
+      }
+    },
+    {
+      "id": "TS-CAT-039",
+      "sheetRow": 28,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Linking is in the condition editor (\"Medications shown on the website\" › \"Add medication\"); patient flow not verifiable.",
+      "set": {
+        "Pre-Conditions": "Configuration › Conditions › \"Edit UTI\" › \"Medications shown on the website\" lists nitrofurantoin and fosfomycin; published"
+      }
+    },
+    {
+      "id": "TS-CAT-040",
+      "sheetRow": 29,
+      "verdict": "UPDATE_STEPS",
+      "note": "\"Add medication\" in the condition editor picks from the Medication library only (\"No medications found.\" when empty); no ScriptSure catalogue search seen.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; medications exist in Configuration › Medication library",
+        "Test Steps": "1. Open Configuration › Conditions › \"Edit <condition>\"\n2. Under \"Medications shown on the website\" select \"Add medication\"\n3. Search for a medication not in the library"
+      }
+    },
+    {
+      "id": "TS-CAT-041",
+      "sheetRow": 30,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Patient flow.",
+      "set": {
+        "Pre-Conditions": "Configuration › Conditions › \"Edit UTI\" › \"Visit rules\": \"Simplified return visit within\" 12 months; published"
+      }
+    },
+    {
+      "id": "TS-CAT-078",
+      "sheetRow": 31,
+      "verdict": "MISMATCH",
+      "note": "No return questionnaire or \"questionnaire mapping\" is visible in Conditions or Questionnaires; the editor only has \"Simplified return visit within N months\" (\"Returning patients get the shorter questionnaire.\"). Where the shared return engine is configured is not shown on QA.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Questionnaires › <category> for UTI and for Yeast infection and look for a return questionnaire\n2. Start a return visit for each as a returning patient and compare the questions"
+      }
+    },
+    {
+      "id": "TS-CAT-042",
+      "sheetRow": 32,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs publishing; the questionnaire's published state shows in Configuration › Questionnaires › <category> (Version column).",
+      "set": {
+        "Test Steps": "1. In Configuration › Conditions › \"Edit Motion sickness\" set \"Status\" to \"Live\" and select \"Publish\"\n2. Set \"Status\" to \"Coming soon\" and select \"Save draft\"\n3. Publish its questionnaire in Configuration › Questionnaires, then set \"Live\" and select \"Publish\""
+      }
+    },
+    {
+      "id": "TS-CAT-009",
+      "sheetRow": 34,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Description field exists under \"Patient-facing content\"; website check not verifiable.",
+      "set": {
+        "Test Steps": "1. In Configuration › Conditions › \"Edit UTI\" › \"Patient-facing content\" edit \"Description\"\n2. Select \"Publish\"\n3. Open the condition page as a visitor"
+      }
+    },
+    {
+      "id": "TS-CAT-010",
+      "sheetRow": 35,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Editor shows \"Scheduled drugs (Schedules II–V) are blocked in every phase.\"; the add attempt needs saving and the error message was not observed.",
+      "set": {
+        "Test Steps": "1. In Configuration › Conditions › \"Edit <condition>\" › \"Medications shown on the website\" select \"Add medication\" and pick alprazolam 0.5 mg\n2. In Configuration › Medication library select \"Add medication\", enter alprazolam 0.5 mg and select \"Add medication\""
+      }
+    },
+    {
+      "id": "TS-CAT-043",
+      "sheetRow": 36,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Medication table (Medication · Form · Strength) is empty on QA, so hide/reorder row controls could not be seen.",
+      "set": {
+        "Test Steps": "1. In Configuration › Conditions › \"Edit UTI\" › \"Medications shown on the website\", hide one medication\n2. Reorder the other two\n3. Select \"Publish\" and open the condition page"
+      }
+    },
+    {
+      "id": "TS-CAT-044",
+      "sheetRow": 37,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Website page; the editor table columns (Medication · Form · Strength) match."
+    },
+    {
+      "id": "TS-CAT-045",
+      "sheetRow": 38,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Website; editor note \"Visible before signup, intake or payment; never moves behind an account.\" matches."
+    },
+    {
+      "id": "TS-CAT-046",
+      "sheetRow": 39,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs publish and website.",
+      "set": {
+        "Test Steps": "1. In Configuration › Conditions › \"Edit <condition>\" › \"Patient-facing content\" enter the text in \"Description\" and select \"Publish\"\n2. Open the condition page"
+      }
+    },
+    {
+      "id": "TS-CAT-047",
+      "sheetRow": 40,
+      "verdict": "MISMATCH",
+      "note": "Description help text reads \"Clinical wording is stored exactly as supplied; changes are proposed to Dr. Perez.\" but the scenario expects no \"proposed to Dr. Perez\" label. Also the condition editor has no Preview (footer: Save draft / Publish only). Decide: defect or scenario change.",
+      "set": {
+        "Test Steps": "1. In Configuration › Conditions › \"Edit <condition>\" › \"Patient-facing content\" edit the clinical wording in \"Description\" and select \"Save draft\"\n2. Look for a preview of the condition page\n3. Select \"Publish\"\n4. Open the condition page on the website\n5. As the Physician and as Staff, open Configuration › Conditions"
+      }
+    },
+    {
+      "id": "TS-CAT-011",
+      "sheetRow": 42,
+      "verdict": "MISMATCH",
+      "note": "\"Visit rules\" has only a \"Clinical photos required\" switch (\"Adds the photo step, with per-view instructions, to the intake.\"); no minimum count, per-view label, guidance or sample image fields in the condition editor, and no photo question type in the questionnaire editor.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Conditions › \"Edit Cold sores\" › \"Visit rules\"\n2. Turn on \"Clinical photos required\"\n3. Look for minimum count, per-view label, guidance and sample image\n4. Select \"Save draft\" and \"Publish\""
+      }
+    },
+    {
+      "id": "TS-CAT-012",
+      "sheetRow": 43,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Field \"Simplified return visit within N months\" exists; saving not verifiable.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Conditions › \"Edit UTI\" › \"Visit rules\"\n2. Enter 12 in \"Simplified return visit within … months\"\n3. Select \"Save draft\", then \"Publish\""
+      }
+    },
+    {
+      "id": "TS-CAT-013",
+      "sheetRow": 44,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Field \"Recurrence limit N visits in N months\" exists; saving not verifiable.",
+      "set": {
+        "Test Steps": "1. In Configuration › Conditions › \"Edit UTI\" › \"Visit rules\" set \"Recurrence limit\" 3 visits in 12 months and select \"Save draft\"\n2. In Configuration › Conditions › \"Edit Acne\" clear \"Recurrence limit\" and select \"Save draft\""
+      }
+    },
+    {
+      "id": "TS-CAT-048",
+      "sheetRow": 45,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Patient flow. Photo count and per-view labels are not configurable in the editor (see TS-CAT-011).",
+      "set": {
+        "Pre-Conditions": "Cold sores: \"Clinical photos required\" on; UTI: off (Configuration › Conditions › Edit › \"Visit rules\"); both published"
+      }
+    },
+    {
+      "id": "TS-CAT-049",
+      "sheetRow": 46,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Patient flow.",
+      "set": {
+        "Pre-Conditions": "Configuration › Conditions › \"Edit UTI\" › \"Visit rules\": \"Simplified return visit within\" 12 months; published"
+      }
+    },
+    {
+      "id": "TS-CAT-050",
+      "sheetRow": 47,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Patient flow. The recurrence limit has no flag-level choice; help text says \"Beyond this: explanation and referral, no charge.\"",
+      "set": {
+        "Pre-Conditions": "Configuration › Conditions › \"Edit BV\" › \"Visit rules\": \"Recurrence limit\" 2 visits in 12 months; published"
+      }
+    },
+    {
+      "id": "TS-CAT-051",
+      "sheetRow": 48,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Patient flow.",
+      "set": {
+        "Pre-Conditions": "Configuration › Conditions › \"Edit Acne\" › \"Visit rules\": \"Recurrence limit\" left empty; published"
+      }
+    },
+    {
+      "id": "TS-CAT-052",
+      "sheetRow": 49,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs saving. No photo-count field exists (only the \"Clinical photos required\" switch).",
+      "set": {
+        "Test Steps": "1. Open Configuration › Conditions › \"Edit <condition>\" › \"Visit rules\"\n2. Enter 0, -1 and \"abc\" in \"Simplified return visit within … months\" and in both \"Recurrence limit\" fields\n3. Select \"Save draft\" each time"
+      }
+    },
+    {
+      "id": "TS-CAT-053",
+      "sheetRow": 50,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs publish and patient flow. Photo count is not configurable, so the rule change uses the \"Clinical photos required\" switch.",
+      "set": {
+        "Test Steps": "1. In Configuration › Conditions › \"Edit Cold sores\" › \"Visit rules\" turn off \"Clinical photos required\" and select \"Publish\"\n2. Start a new visit\n3. Continue the visit already in progress",
+        "Test Data": "Cold sores: \"Clinical photos required\" on → off"
+      }
+    },
+    {
+      "id": "TS-CAT-054",
+      "sheetRow": 51,
+      "verdict": "MISMATCH",
+      "note": "\"Recurrence limit\" is only N visits in N months with \"Beyond this: explanation and referral, no charge.\" There is no Yellow/Red flag level per condition, and exceeding it reads as a stop/referral rather than an editable flag. Decide: defect or scenario change.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Conditions › \"Edit\" for BV, yeast infection, cold sores, gout, menstrual cramps and UTI and read \"Recurrence limit\" under \"Visit rules\"\n2. Change one value and select \"Publish\"\n3. Start a visit for a patient above one Yellow threshold"
+      }
+    },
+    {
+      "id": "TS-CAT-079",
+      "sheetRow": 52,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Patient flow."
+    },
+    {
+      "id": "TS-CAT-014",
+      "sheetRow": 54,
+      "verdict": "CANNOT_VERIFY",
+      "note": "\"Search synonyms\" + \"Add\" exists under \"Patient-facing content\"; website search not verifiable.",
+      "set": {
+        "Test Steps": "1. In Configuration › Conditions › \"Edit UTI\" › \"Patient-facing content\" type the term in \"Search synonyms\", select \"Add\", then \"Publish\"\n2. As a visitor, search the word"
+      }
+    },
+    {
+      "id": "TS-CAT-015",
+      "sheetRow": 55,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs publish and website.",
+      "set": {
+        "Test Steps": "1. In Configuration › Conditions › \"Edit UTI\" › \"Search synonyms\" remove the term and select \"Publish\"\n2. Search for it on the website"
+      }
+    },
+    {
+      "id": "TS-CAT-055",
+      "sheetRow": 56,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs saving and website.",
+      "set": {
+        "Test Steps": "1. In Configuration › Conditions › \"Edit <condition>\" › \"Search synonyms\" add the term and select \"Save draft\"\n2. Search for it on the website\n3. Select \"Publish\" and search again"
+      }
+    },
+    {
+      "id": "TS-CAT-056",
+      "sheetRow": 57,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs saving and website.",
+      "set": {
+        "Test Steps": "1. In Configuration › Conditions › \"Edit Yeast infection\" › \"Search synonyms\" add \"itching\"\n2. Add \"Itching \" (other case, trailing space) again\n3. In Configuration › Conditions › \"Edit Eczema\" add \"itching\" and select \"Publish\"\n4. Search \"itching\" on the website"
+      }
+    },
+    {
+      "id": "TS-CAT-057",
+      "sheetRow": 58,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs publish and website.",
+      "set": {
+        "Test Steps": "1. In Configuration › Conditions › \"Edit <condition>\" › \"Search synonyms\" add the term and select \"Publish\"\n2. Search the website for it"
+      }
+    },
+    {
+      "id": "TS-CAT-016",
+      "sheetRow": 60,
+      "verdict": "MISMATCH",
+      "note": "Add medication dialog has NDC rows (Variant, NDC, Labeler, \"Add NDC\"), Name*, Strength*, Form*, Default directions, Dispense, Refills, Duration, Role (First-line / Alternative / Add-on), Sent with, OTC, Brand only, Notes, but no field to link conditions (linking is done from the condition editor) and no visible ScriptSure link/look-up. \"Quantity\" is labelled \"Dispense\".",
+      "set": {
+        "Test Steps": "1. Open Configuration › Medication library › \"Add medication\"\n2. Under NDC enter Variant, NDC and Labeler\n3. Fill \"Name\", \"Strength\", \"Form\", \"Default directions\", \"Dispense\", \"Refills\", \"Duration\" and set \"Role\" to \"First-line\"\n4. Select \"Add medication\"\n5. In Configuration › Conditions › \"Edit UTI\" › \"Medications shown on the website\" add it\n6. Open it in the library",
+        "Test Data": "NDC 00000-0000-00 (synthetic); Name nitrofurantoin; Strength 100 mg; Form Capsule; directions \"1 capsule twice daily\"; Dispense 10; Refills 0; Duration 5 days; Role First-line"
+      }
+    },
+    {
+      "id": "TS-CAT-067",
+      "sheetRow": 61,
+      "verdict": "OK",
+      "note": "Navigation and labels match; Name is marked \"Name*\". Strength* and Form* are also required (new TS-CAT-084)."
+    },
+    {
+      "id": "TS-CAT-017",
+      "sheetRow": 62,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Library is empty on QA, so no row edit action or medication reorder control was seen.",
+      "set": {
+        "Test Steps": "1. In Configuration › Medication library open a medication, change \"Default directions\" and save\n2. In Configuration › Conditions › \"Edit <condition>\" › \"Medications shown on the website\" reorder the medications and select \"Publish\"\n3. Start a visit for the condition"
+      }
+    },
+    {
+      "id": "TS-CAT-018",
+      "sheetRow": 63,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Linking is done per condition (condition editor › \"Medications shown on the website\" › \"Add medication\"), not from the medication; patient flow not verifiable.",
+      "set": {
+        "Test Steps": "1. In Configuration › Conditions › \"Edit UTI\" › \"Medications shown on the website\" select \"Add medication\" and pick fosfomycin 3 g; select \"Publish\"\n2. Repeat for Cystitis\n3. Start a visit for each"
+      }
+    },
+    {
+      "id": "TS-CAT-019",
+      "sheetRow": 64,
+      "verdict": "NOT_BUILT",
+      "note": "Physician pre-filled order needs Case review, a heading-only shell on QA. No deactivate control seen in the Medication library."
+    },
+    {
+      "id": "TS-CAT-058",
+      "sheetRow": 65,
+      "verdict": "CANNOT_VERIFY",
+      "note": "No Active/status field in the Add medication dialog and the library is empty, so a deactivate control was not seen.",
+      "set": {
+        "Test Steps": "1. In Configuration › Medication library deactivate cephalexin 500 mg\n2. Start a UTI visit"
+      }
+    },
+    {
+      "id": "TS-CAT-080",
+      "sheetRow": 66,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Patient flow; step 4 (Physician order) needs Case review, not built on QA."
+    },
+    {
+      "id": "TS-CAT-059",
+      "sheetRow": 67,
+      "verdict": "CANNOT_VERIFY",
+      "note": "\"Search medications\" exists, but the library is empty so list columns could not be read; the dialog has no separate brand-name field (only a \"Brand only\" checkbox).",
+      "set": {
+        "Test Steps": "1. Open Configuration › Medication library\n2. In \"Search medications\" search a brand name, then a generic name"
+      }
+    },
+    {
+      "id": "TS-CAT-060",
+      "sheetRow": 68,
+      "verdict": "CANNOT_VERIFY",
+      "note": "NDC rows (Variant, NDC, Labeler, \"Open\") are entered manually; no auto-fill look-up was observed.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Medication library › \"Add medication\"\n2. Enter a valid NDC in the NDC row\n3. Enter an unknown NDC\n4. Enter a discontinued NDC"
+      }
+    },
+    {
+      "id": "TS-CAT-061",
+      "sheetRow": 69,
+      "verdict": "MISMATCH",
+      "note": "The only restriction seen is per answer option in the questionnaire editor: \"+ Restrict medication\" with \"Select medication\" and action \"Hide\". No grey-out-with-reason action and no allergy/pregnancy/breastfeeding/weight restriction types seen.",
+      "set": {
+        "Pre-Conditions": "Configuration › Questionnaires › <category> › \"Open\" <condition>: an answer option has \"Restrict medication\" set for nitrofurantoin; published"
+      }
+    },
+    {
+      "id": "TS-CAT-062",
+      "sheetRow": 70,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Fields are \"Dispense\", \"Refills\" (number) and \"Duration\"; saving not verifiable.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Medication library › \"Add medication\"\n2. Enter 0, -1 and \"abc\" in \"Dispense\", \"Refills\" and \"Duration\"\n3. Select \"Add medication\" each time"
+      }
+    },
+    {
+      "id": "TS-CAT-063",
+      "sheetRow": 71,
+      "verdict": "NOT_BUILT",
+      "note": "Opening a submitted visit needs Case review (heading-only shell); no deactivate/reactivate control seen in the library."
+    },
+    {
+      "id": "TS-CAT-020",
+      "sheetRow": 73,
+      "verdict": "UPDATE_STEPS",
+      "note": "Categories live under Configuration › Questionnaires: list Category · Conditions · Last change · Updated by · Updated on; \"Add category\" and \"Rename <category>\" dialogs.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Questionnaires and select \"Add category\"\n2. Enter \"Category name\" and save\n3. Select \"Rename <category>\" and save the new name\n4. Read the Categories list"
+      }
+    },
+    {
+      "id": "TS-CAT-021",
+      "sheetRow": 74,
+      "verdict": "NOT_BUILT",
+      "note": "No subcategory or second-level subgroup controls on QA (Categories list has Add category / Rename only; Category is a flat select)."
+    },
+    {
+      "id": "TS-CAT-022",
+      "sheetRow": 75,
+      "verdict": "NOT_BUILT",
+      "note": "Categories have only a \"Rename\" action; no hide, show or delete actions on QA."
+    },
+    {
+      "id": "TS-CAT-064",
+      "sheetRow": 76,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Category select in \"Listing & pricing\"; publish and website not verifiable. No subcategory exists.",
+      "set": {
+        "Test Steps": "1. In Configuration › Conditions › \"Edit Cold sores\" › \"Listing & pricing\" change \"Category\" and select \"Publish\"\n2. Browse both categories on the website"
+      }
+    },
+    {
+      "id": "TS-CAT-065",
+      "sheetRow": 77,
+      "verdict": "MISMATCH",
+      "note": "QA has only one category, \"Infections & Allergies\" (Configuration › Questionnaires › Categories; also the only option in \"All categories\"). The seven named categories are not seeded. Decide: seed data gap or defect.",
+      "set": {
+        "Test Steps": "1. Open Configuration › Questionnaires and read the Categories list\n2. Open Configuration › Conditions and open the \"All categories\" filter"
+      }
+    },
+    {
+      "id": "TS-CAT-023",
+      "sheetRow": 79,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs physician and staff accounts; QA has only Super Admin.",
+      "set": {
+        "Test Steps": "1. As each role, open Configuration › Conditions\n2. As physician and staff, try to save a change by direct request"
+      }
+    },
+    {
+      "id": "TS-CAT-024",
+      "sheetRow": 80,
+      "verdict": "NOT_BUILT",
+      "note": "Configuration › Audit log shows \"This tab is not built yet.\""
+    },
+    {
+      "id": "TS-CAT-066",
+      "sheetRow": 81,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs session timeout and saving.",
+      "set": {
+        "Test Steps": "1. In Configuration › Conditions › \"Edit <condition>\" edit \"Description\" without saving\n2. Let the session expire\n3. Sign in again and open the condition"
+      }
+    },
+    {
+      "id": "TS-CAT-068",
+      "sheetRow": 83,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs saving; the price lives in the condition editor, not a separate pricing page.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Conditions › \"Edit <condition>\" open at \"Listing & pricing\"",
+        "Test Steps": "1. Set \"Price\" one cent below the lowest allowed value and select \"Save draft\"\n2. Set it to exactly the lowest allowed value and save\n3. Set it to exactly the highest allowed value and save\n4. Set it one cent above the highest and save\n5. Set it to zero and to a negative value"
+      }
+    },
+    {
+      "id": "TS-CAT-069",
+      "sheetRow": 84,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs saving and website.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Conditions open",
+        "Test Steps": "1. Select \"Add condition\", enter a \"Condition name\" of exactly the maximum length, choose a category and select \"Add condition\"\n2. Reopen it with \"Edit\" and read the saved name\n3. Open the public website and read how the condition appears\n4. Try a name one character over the maximum"
+      }
+    },
+    {
+      "id": "TS-CAT-070",
+      "sheetRow": 85,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs saving and website; \"deactivate\" = Status \"Archived\" in the editor.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin on a test environment",
+        "Test Steps": "1. Set every condition's \"Status\" to \"Archived\" and publish; open Configuration › Conditions and the public website\n2. Set exactly one condition to \"Live\" and publish; reload both\n3. Set the full set to \"Live\" and publish; reload both\n4. Compare the website list with the Conditions list each time"
+      }
+    },
+    {
+      "id": "TS-CAT-071",
+      "sheetRow": 86,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs saving.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; at least one condition exists in Configuration › Conditions",
+        "Test Steps": "1. Note the name of an existing condition\n2. Select \"Add condition\", enter the identical \"Condition name\", choose a category and select \"Add condition\"\n3. Read the message shown\n4. Repeat with the name in another letter case and with a trailing space"
+      }
+    },
+    {
+      "id": "TS-CAT-072",
+      "sheetRow": 87,
+      "verdict": "NOT_BUILT",
+      "note": "The condition editor has no condition image upload field on QA."
+    },
+    {
+      "id": "TS-CAT-073",
+      "sheetRow": 88,
+      "verdict": "NOT_BUILT",
+      "note": "The condition editor has no condition image upload field on QA."
+    },
+    {
+      "id": "TS-CAT-074",
+      "sheetRow": 89,
+      "verdict": "CANNOT_VERIFY",
+      "note": "Needs saving and website.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin",
+        "Test Steps": "1. Open Configuration › Conditions › \"Add condition\", enter name and category and select \"Add condition\"\n2. Fill only some editor fields and select \"Save draft\"; do not publish\n3. Sign out and look for the condition on the website\n4. Sign in, open the condition with \"Edit\", finish it and select \"Publish\""
+      }
+    },
+    {
+      "id": "TS-CAT-075",
+      "sheetRow": 90,
+      "verdict": "MISMATCH",
+      "note": "The condition editor has only a \"Status\" select; there is no scheduled activation/deactivation date or time. Decide: scenario change or missing feature."
+    },
+    {
+      "id": "TS-CAT-076",
+      "sheetRow": 91,
+      "verdict": "NOT_BUILT",
+      "note": "The Physician medication selector needs Case review, a heading-only shell on QA. Admin side: condition editor › \"Medications shown on the website\" shows \"No prescription medications for this visit type.\" when empty.",
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Conditions › \"Edit <condition>\" open at \"Medications shown on the website\""
+      }
+    }
+  ],
+  "new": [
+    {
+      "after": "TS-CAT-065",
+      "row": {
+        "Scenario ID": "TS-CAT-081",
+        "Sub-Module": "Categories",
+        "Test Type": "Functional",
+        "Test Scenario": "Verify that a new category can be created from the Add condition dialog and is then available everywhere categories are listed",
+        "Pre-Conditions": "Signed in as Super Admin",
+        "Test Steps": "1. Open Configuration › Conditions › \"Add condition\"\n2. Open \"Category\" and choose \"Add new category\"\n3. Enter the category name and confirm\n4. Enter \"Condition name\" and select \"Add condition\"\n5. Open the \"All categories\" filter and Configuration › Questionnaires",
+        "Test Data": "Category: \"Eye & Vision\"; condition: \"Dry eye\"",
+        "Expected Result": "1. The new category is created and selected for the condition\n2. The condition saves under it\n3. The category appears in the \"All categories\" filter and in the Questionnaires Categories list with 1 condition",
+        "Priority": "P2",
+        "Automation Feasibility": "Automatable",
+        "Milestone": "M1"
+      },
+      "why": "Category select option \"Add new category\" in the Add condition dialog"
+    },
+    {
+      "after": "TS-CAT-081",
+      "row": {
+        "Scenario ID": "TS-CAT-082",
+        "Sub-Module": "Categories",
+        "Test Type": "Functional",
+        "Test Scenario": "Verify that a category cannot be added or renamed with an empty or duplicate name",
+        "Pre-Conditions": "Signed in as Super Admin; category \"Infections & Allergies\" exists",
+        "Test Steps": "1. Open Configuration › Questionnaires › \"Add category\"\n2. Leave \"Category name\" empty and save\n3. Enter \"Infections & Allergies\" and save\n4. Enter \" infections & allergies \" and save\n5. Select \"Rename Infections & Allergies\", clear the name and save",
+        "Test Data": "Existing: \"Infections & Allergies\"",
+        "Expected Result": "1. An empty name is refused\n2. An exact duplicate is refused\n3. A case or spacing variant is treated as a duplicate\n4. Rename to an empty name is refused and the original name is kept",
+        "Priority": "P3",
+        "Automation Feasibility": "Automatable",
+        "Milestone": "M1"
+      },
+      "why": "Add category / Rename category dialogs (Category name)"
+    },
+    {
+      "after": "TS-CAT-079",
+      "row": {
+        "Scenario ID": "TS-CAT-083",
+        "Sub-Module": "Visit Rules",
+        "Test Type": "Functional",
+        "Test Scenario": "Verify that a recurrence limit with only one of its two values filled is refused",
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Conditions › \"Edit UTI\" open at \"Visit rules\"",
+        "Test Steps": "1. In \"Recurrence limit\" enter 3 visits and leave months empty; select \"Save draft\"\n2. Clear visits, enter 12 months; select \"Save draft\"\n3. Enter 3 visits in 12 months; select \"Save draft\"",
+        "Test Data": "UTI: 3 visits; 12 months",
+        "Expected Result": "1. Visits without months is refused and the empty field is pointed out\n2. Months without visits is refused\n3. A complete limit saves",
+        "Priority": "P2",
+        "Automation Feasibility": "Automatable",
+        "Milestone": "M1"
+      },
+      "why": "\"Recurrence limit N visits in N months\" pair of inputs"
+    },
+    {
+      "after": "TS-CAT-076",
+      "row": {
+        "Scenario ID": "TS-CAT-084",
+        "Sub-Module": "Medication Library",
+        "Test Type": "Functional",
+        "Test Scenario": "Verify that a medication cannot be saved without Strength or Form",
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Medication library",
+        "Test Steps": "1. Select \"Add medication\"\n2. Enter \"Name\", leave \"Strength\" empty, choose a \"Form\" and select \"Add medication\"\n3. Enter \"Strength\", clear \"Form\" and select \"Add medication\"\n4. Fill both and select \"Add medication\"",
+        "Test Data": "Name: Fluconazole; Strength: 150 mg; Form: Tablet",
+        "Expected Result": "1. \"Strength*\" and \"Form*\" are marked required\n2. Without Strength the medication is not saved and the field is pointed out\n3. Without Form it is not saved and the field is pointed out\n4. With both it saves and appears in the library",
+        "Priority": "P2",
+        "Automation Feasibility": "Automatable",
+        "Milestone": "M1"
+      },
+      "why": "Required \"Strength*\" and \"Form*\" in the Add medication dialog"
+    },
+    {
+      "after": "TS-CAT-084",
+      "row": {
+        "Scenario ID": "TS-CAT-085",
+        "Sub-Module": "Medication Library",
+        "Test Type": "Functional",
+        "Test Scenario": "Verify that a medication can hold several NDC rows and a row can be removed before saving",
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Medication library",
+        "Test Steps": "1. Select \"Add medication\"\n2. Fill the first NDC row (Variant, NDC, Labeler)\n3. Select \"Add NDC\" and fill a second row\n4. Select \"Remove NDC\" on the second row\n5. Add a second row again, fill Name, Strength and Form, and select \"Add medication\"\n6. Open the saved medication",
+        "Test Data": "Variant 1: 30-count bottle, NDC 00000-0001-30, Labeler Northbridge Pharma; Variant 2: 90-count bottle, NDC 00000-0001-90 (synthetic)",
+        "Expected Result": "1. Each NDC row has Variant, NDC and Labeler\n2. \"Add NDC\" adds a row and \"Remove NDC\" removes only that row\n3. Both saved NDC rows are kept on the medication",
+        "Priority": "P2",
+        "Automation Feasibility": "Automatable",
+        "Milestone": "M1"
+      },
+      "why": "NDC rows with \"Add NDC\" / \"Remove NDC\" in the Add medication dialog"
+    },
+    {
+      "after": "TS-CAT-085",
+      "row": {
+        "Scenario ID": "TS-CAT-086",
+        "Sub-Module": "Medication Library",
+        "Test Type": "Functional",
+        "Test Scenario": "Verify the empty states when the medication library has no medications",
+        "Pre-Conditions": "Signed in as Super Admin; the Medication library is empty",
+        "Test Steps": "1. Open Configuration › Medication library\n2. Open Configuration › Conditions › \"Edit <condition>\"\n3. Read \"Medications shown on the website\"\n4. Select \"Add medication\" and search",
+        "Test Data": "Condition: Pink eye",
+        "Expected Result": "1. The library shows \"No medications yet\"\n2. The condition table shows \"No prescription medications for this visit type.\"\n3. The picker shows \"No medications found.\" and nothing can be added",
+        "Priority": "P3",
+        "Automation Feasibility": "Automatable",
+        "Milestone": "M1"
+      },
+      "why": "Empty states: \"No medications yet\", \"No prescription medications for this visit type.\", \"No medications found.\""
+    }
+  ]
+}

@@ -1,0 +1,1180 @@
+[
+ {
+  "key": "ECURA-116",
+  "summary": "As Staff, I should be able to update a patient's contact details and pharmacy and resend their activation, so that I can help patients who call the clinic.",
+  "status": "Ready to Work",
+  "epic": "Settings",
+  "nc": [
+   "[Needs Clarification — which contact fields Staff may edit (mobile, email, home address); whether changing the email changes the patient's sign-in; whether the patient is notified]",
+   "[Needs Clarification — whether Staff pick from the same ScriptSure-registered pharmacy list the patient sees]",
+   "[Needs Clarification — whether this sends the same email and code as the patient's own Resend code (EPIC-AUTH-US-016) and makes the earlier code invalid]"
+  ]
+ },
+ {
+  "key": "ECURA-341",
+  "summary": "As a Provider, I should be able to see all pending cases ordered oldest first by submission time, with the visit type (acute, refill or note) shown on each case, so that I review cases in order and know which flow each one followed.",
+  "status": "Backlog",
+  "epic": "Patient Queue Management",
+  "nc": [
+   "[Needs Clarification — EMR Dev Spec §3.1 surfaces urgent flags to the top of the oldest-first order; the Requirements Summary sorts by submission time only. Confirm whether flagged visits are pinned to the top by default or only when the user sorts by Flags]",
+   "[Needs Clarification — whether an acute or refill visit with a work/school note added in the intake (MOM 2026-11-02 §6) shows any note indicator, or only its own visit type]",
+   "[Needs Clarification — EMR Dev Spec §3.1 lists filters by status, condition category and urgency; the design has sort and search only. Confirm whether filters are required]"
+  ]
+ },
+ {
+  "key": "ECURA-344",
+  "summary": "As a Provider or Staff, I should be able to view a list of all patients, search for any patient by name, date of birth, email or phone, and open a patient's case, so that I can open records outside the active queue.",
+  "status": "Backlog",
+  "epic": "Patient Queue Management",
+  "nc": [
+   "[Needs Clarification — partial-match rules and the date-of-birth format accepted in search]",
+   "[Needs Clarification — the design has no separate patient page; confirm how the user opens an earlier visit (for example from the Visit History tab)]",
+   "[Needs Clarification — Staff \"probably shouldn't have access to… questioners\" (MOM 2026-11-02 §13); confirm what a Staff user sees when opening a case. Detailed permissions pending Erica's write-up (A9)]"
+  ]
+ },
+ {
+  "key": "ECURA-345",
+  "summary": "As a Provider, I should be able to see red- and yellow-flagged cases highlighted in the queue, with every flag shown and the highest severity driving the highlight, so that I address clinically concerning visits first.",
+  "status": "Backlog",
+  "epic": "Patient Queue Management",
+  "nc": [
+   "[Needs Clarification — the design shows one flag marker per queue row; confirm how several flags are shown in the row (each flag, or a count)]",
+   "[Needs Clarification — whether a red-flagged case can appear in Pending review at all (only if a red-flag visit is reopened under the pending override, EPIC-DEC-US-021, MOM 2026-11-02 A13)]"
+  ]
+ },
+ {
+  "key": "ECURA-348",
+  "summary": "As a Provider, I should be able to view the queue in tabs for pending review, awaiting clarification, referred, declined and completed visits and refund requests, so that I can work each type of case efficiently.",
+  "status": "Backlog",
+  "epic": "Patient Queue Management",
+  "nc": [
+   "[Needs Clarification — which tab lists visits closed as \"Closed – No Patient Response\"]",
+   "[Needs Clarification — refund roles: Questions Sheet R6 says refunds are approved and initiated only by an authorised administrator, while this Refunds tab sits in the Physician's visit queue (MOM 2026-11-02 §3; user decision 2026-11-03). Confirm which roles see the Refunds tab and can approve refunds]",
+   "[Needs Clarification — the call agreed requested, refunded and declined views (MOM 2026-11-02 §3); the design shows Requested, Refunded and All. Confirm the filters]",
+   "[Needs Clarification — which tab lists escalated or flagged visits; Escalate / Flag \"does not automatically resolve the visit\" (EMR Dev Spec §3.3)]"
+  ]
+ },
+ {
+  "key": "ECURA-351",
+  "summary": "As a Provider, I should be able to see the current status of each visit, so that I can pick up the cases that need my action next.",
+  "status": "Backlog",
+  "epic": "Patient Queue Management",
+  "nc": [
+   "[Needs Clarification — the status sets differ: Requirements Summary \"pending → in review → complete or referred\"; EMR Dev Spec \"submitted | under_review | approved | rejected | referred | clarification_requested | escalated | expired\"; Questions Sheet \"Closed – No Patient Response\"; design tab names. Confirm the final status list and labels]",
+   "[Needs Clarification — Concurrent Review: with more than one Physician now in Phase 1 (MOM 2026-11-02 §13), whether a case opened by one user shows as \"in review\" to others, and whether two users can decide the same case]"
+  ]
+ },
+ {
+  "key": "ECURA-353",
+  "summary": "As a Provider, I should see a confirmation of what the system did after each decision and move straight to the next case, with the queue updating without a page reload, so that I work cases without losing my place.",
+  "status": "Backlog",
+  "epic": "Patient Queue Management",
+  "nc": [
+   "[Needs Clarification — the exact failure messages; and transmission failure handling: EMR Dev Spec says the patient is not charged and the system retries once, but the charge now happens first (MOM 2026-11-02 §4) and Questions Sheet R5 refunds unresolved transmission failures]",
+   "[Needs Clarification — which visit is \"next\" (the next oldest in Pending review, or the next row in the user's current sort)]",
+   "[Needs Clarification — refresh method and interval; EMR Dev Spec: \"websocket or polling at 30-second intervals\"]"
+  ]
+ },
+ {
+  "key": "ECURA-357",
+  "summary": "As a Provider, I should be able to see the patient's demographics, identity verification state, current state and visit details in one case header, so that I know who and where the patient is before I decide.",
+  "status": "Backlog",
+  "epic": "Patient Chart Review",
+  "nc": [
+   "[Needs Clarification — the 2026-10-29 visit detail listed time in queue and pharmacy; the 2026-11-03 header has neither (pharmacy is in the side panel) and the wait-time story EPIC-QUEUE-US-004 is Removed. Confirm whether time in queue is shown]"
+  ]
+ },
+ {
+  "key": "ECURA-360",
+  "summary": "As a Provider or Staff, I should be able to see a patient's facesheet with their overview, visits, prescriptions, messages and payments, so that I have the patient's context in one place.",
+  "status": "Backlog",
+  "epic": "Patient Chart Review",
+  "nc": [
+   "[Needs Clarification — the design has no separate facesheet page; a Patients row opens the latest case and the Visit History tab plays this role. Confirm the facesheet location]",
+   "[Needs Clarification — Payments: the design has no payments view on the case, and a Physician cannot see the ledger (MOM 2026-11-02 §13). Confirm whether per-patient payments are shown and to which roles]",
+   "[Needs Clarification — Erica said Staff \"probably shouldn't have access to… questioners\" (MOM 2026-11-02 §13, A9; transcript 2026-11-02 L303); confirm that a Staff user does not see the patient's questionnaire answers, and the exact facesheet fields Staff can see; detailed permissions pending Erica's write-up (A9)]"
+  ]
+ },
+ {
+  "key": "ECURA-363",
+  "summary": "As a Provider, I should be able to read all of the patient's intake answers in one formatted view, so that I can review the questionnaire quickly.",
+  "status": "Backlog",
+  "epic": "Patient Chart Review",
+  "nc": [
+   "[Needs Clarification — Role Access: Staff \"probably shouldn't have access to… questioners\" (MOM 2026-11-02 §13); confirm the Intake Form tab is hidden from Staff. Detailed permissions pending A9]"
+  ]
+ },
+ {
+  "key": "ECURA-366",
+  "summary": "As a Provider, I should be able to see the patient's medication history and allergies, so that I prescribe safely.",
+  "status": "Backlog",
+  "epic": "Patient Chart Review",
+  "nc": [
+   "[Needs Clarification — History Scope: whether the record carries allergies and medications forward from earlier visits or shows only this visit's answers; the EMR Dev Spec stores them as free text on the patient]"
+  ]
+ },
+ {
+  "key": "ECURA-369",
+  "summary": "As a Provider, I should be able to see the patient's previous Ecura visits, so that I keep continuity of care.",
+  "status": "Backlog",
+  "epic": "Patient Chart Review",
+  "nc": [
+   "[Needs Clarification — the final outcome labels; the Requirements Summary uses plain-language outcomes (treated / clarification requested / referred) for the patient's history, the design shows \"Referred\" and \"In queue\"]",
+   "[Needs Clarification — Open a Previous Visit: whether the user can open a previous visit's full case from the list; the design has no link]"
+  ]
+ },
+ {
+  "key": "ECURA-372",
+  "summary": "As a Provider, I should be able to see red- and yellow-flagged answers highlighted in the case, each with the clinician note that explains the flag, so that I know what to weigh without searching for it.",
+  "status": "Backlog",
+  "epic": "Patient Chart Review",
+  "nc": [
+   "[Needs Clarification — Note Source: the 2026-11-03 design shows the rule title and urgency but no clinician note; most CIF rules have no flag class or clinician note yet (CIF update A6 open). Confirm the note text source for each flag]"
+  ]
+ },
+ {
+  "key": "ECURA-375",
+  "summary": "As a Provider, I should be able to view and zoom every photo and document the patient uploaded for a visit, so that I can assess visible conditions and all clinical media sits with the chart.",
+  "status": "Backlog",
+  "epic": "Patient Chart Review",
+  "nc": [
+   "[Needs Clarification — where refill proof-of-use label photos (EPIC-INTAKE-US-007) are shown; not observed in the design]",
+   "[Needs Clarification — no source names a non-image document upload; confirm whether \"documents\" (for example PDF) are accepted and how they open]"
+  ]
+ },
+ {
+  "key": "ECURA-378",
+  "summary": "As a Provider, I should be able to see a Physician Brief at the top of case review showing the patient-reported condition, the treatment selected by patient, what the rules cannot assess and a link to each source answer, so that I can decide safely.",
+  "status": "Backlog",
+  "epic": "Patient Chart Review",
+  "nc": [
+   "[Needs Clarification — open decisions: (1) shown on all cases or only on zero-flag cases; (2) pinned above all tabs or inside the Intake tab. Ecura asked for Thinkitive's recommendation. The 2026-11-03 design has no brief]",
+   "[Needs Clarification — who writes the \"Rules cannot assess\" content for each condition, and where it is configured]"
+  ]
+ },
+ {
+  "key": "ECURA-379",
+  "summary": "As a Provider, I should be able to see which consents the patient has given and when, including whether they agreed to text messages, so that I can confirm the visit is properly consented before I prescribe.",
+  "status": "Backlog",
+  "epic": "Patient Chart Review",
+  "nc": [
+   "[Needs Clarification — Consent Before Prescribing: the final consent list is pending the client's legal forms (MOM 2026-10-29 A6, carried as 2026-11-02 A20); the design shows HIPAA, Telemedicine and SMS notification consent]",
+   "[Needs Clarification — Consent Before Prescribing: whether approval is blocked when a required consent is missing; no source states it]"
+  ]
+ },
+ {
+  "key": "ECURA-380",
+  "summary": "As a Provider, I should be able to approve a visit and send its prescription in one action, so that straightforward cases close quickly.",
+  "status": "Backlog",
+  "epic": "Visit Actions",
+  "nc": [
+   "[Needs Clarification — refill visit price: $39.99 (Dev Spec; design charges $39.99 on a refill case, Lisinopril) vs $49.99 (Requirements Summary L67); confirm the refill price, and the add-on note amount (see EPIC-DEC-US-019)]",
+   "[Needs Clarification — whether Staff users can see or use Approve & Prescribe; detailed permissions pending Erica's write-up (A9)]"
+  ]
+ },
+ {
+  "key": "ECURA-381",
+  "summary": "As a Provider, I should be able to see clearly when a patient's card is declined at approval, with no prescription sent and the visit left open to me, so that I can let the patient fix their payment without losing the review I have already done.",
+  "status": "Backlog",
+  "epic": "Visit Actions",
+  "nc": [
+   "[Needs Clarification — which queue tab holds the visit while payment is pending (the design lists it under Completed), and how long it stays open before it closes]",
+   "[Needs Clarification — whether the failed charge is retried automatically, and whether the acknowledgment must be ticked again before the payment is re-run]",
+   "[Needs Clarification — the design has a \"Card details updated\" queue badge but no control on the case to charge the updated card]"
+  ]
+ },
+ {
+  "key": "ECURA-382",
+  "summary": "As a Provider, I should be able to reject a visit with one or more reasons, using a pre-filled Rejection Response Library message I can edit, so that the visit moves to Declined, the patient is not charged and is told it was not approved.",
+  "status": "Backlog",
+  "epic": "Visit Actions",
+  "nc": [
+   "[Needs Clarification — whether at least one reason is mandatory (the client prototype allows none and records \"No reason specified\")]",
+   "[Needs Clarification — the 2026-11-03 design has no editable message in the Reject dialog; confirm where the Provider sees and edits it]",
+   "[Needs Clarification — the library reasons are per condition (e.g. \"Duplicate therapy\", \"Drug-drug interaction — no substitution\") and differ from the 10 generic reasons; confirm how a generic reason maps to a library message, and what is used when several reasons are selected]",
+   "[Needs Clarification — every library message ends \"you may reply to this message\", which conflicts with structured-only messaging (Rejection Response Library digest obs. 1)]",
+   "[Needs Clarification — rejection SMS wording (MOM 2026-10-26 O4): Dev Spec \"Your Ecura Health visit has been reviewed. We were unable to approve your request at this time. Log in to your portal for details and next steps.\" vs a generic \"log in for details\" text]"
+  ]
+ },
+ {
+  "key": "ECURA-383",
+  "summary": "As a Provider, I should be able to refer a patient to in-person care at a chosen level, using a pre-filled message and note I can edit, so that the patient gets the right next step securely.",
+  "status": "Backlog",
+  "epic": "Visit Actions",
+  "nc": [
+   "[Needs Clarification — allowed levels in the physician Refer dialog. CIF v7 sets the intake red-flag levels as ER / Urgent Care / PCP / Redirect, with pregnancy usually \"PCP (or OB/midwife)\" and no separate OB/GYN level. Confirm the dialog uses the same levels (Redirect likely does not apply to a physician referral); the design still offers Urgent Care / Emergency / Emergency — call 911 / OB/GYN, and the Req Summary also lists specialist.]",
+   "[Needs Clarification — the design has no pre-filled or editable message in the Refer dialog; confirm the source text (New Auto-Response Templates B5 or the standard In-Person Care Recommendation)]",
+   "[Needs Clarification — the referral email text; and whether the physician referral also produces the downloadable In-Person Care Recommendation PDF (EPIC-REF-US-004)]"
+  ]
+ },
+ {
+  "key": "ECURA-384",
+  "summary": "As a Provider, I should be able to complete the acknowledgment checklist before I can record any decision, so that every decision follows my own review of the case.",
+  "status": "Backlog",
+  "epic": "Visit Actions",
+  "nc": [
+   "[Needs Clarification — the requirement says \"checklist\"; the design and prototype use one checkbox. Confirm one statement or several items]",
+   "[Needs Clarification — the Dev Spec requires this exact wording including \"pregnancy status\"; the design and client prototype omit \"pregnancy status\". Confirm the final text]"
+  ]
+ },
+ {
+  "key": "ECURA-385",
+  "summary": "As a Provider, I should be able to have the chart note drafted from the intake answers and my decision, with the CIF internal note for each red-flag answer, and sign it when I decide, so that the visit record is complete and locked.",
+  "status": "Backlog",
+  "epic": "Visit Actions",
+  "nc": [
+   "[Needs Clarification — the CIF Library classifies very few answers as red flags and the data model has no field for these notes (CIF digest obs. 1; Dev Spec digest L43); confirm the list of red-flag notes per condition]",
+   "[Needs Clarification — how the note is signed: stored signature image (EPIC-USR-US-001) or a per-decision Draw / Type signature (design shows it only for note approvals)]",
+   "[Needs Clarification — whether a clarification request or an escalation saves the note without locking it]"
+  ]
+ },
+ {
+  "key": "ECURA-386",
+  "summary": "As a Provider, I should be able to add to a signed chart note as a free text",
+  "status": "Backlog",
+  "epic": "Visit Actions",
+  "nc": [
+   "[Needs Clarification — Addendum Record: whether each addendum shows its author and time, whether addenda are signed, whether they can be edited or deleted once saved, any length limit, and whether they appear in the audit log; no source states these]",
+   "[Needs Clarification — Addendum Record: whether Staff can add addenda; detailed permissions pending (A9)]"
+  ]
+ },
+ {
+  "key": "ECURA-387",
+  "summary": "As a Provider, I should be able to review a work or school note request and issue a signed, locked PDF note built from the standard Ecura note template to the patient's portal, so that the patient has valid documentation.",
+  "status": "Backlog",
+  "epic": "Visit Actions",
+  "nc": [
+   "[Needs Clarification — the provider note flow has not been shown to the client (MOM 2026-11-02 A2); confirm whether the Provider can change the dates or content before issuing]",
+   "[Needs Clarification — the add-on note price is not set (design +$15.00 / $54.99 total are examples; MOM 2026-11-02 O6, A21), and whether the add-on is charged when the prescription is approved but the note is not]",
+   "[Needs Clarification — whether an issued note can be corrected or reissued]"
+  ]
+ },
+ {
+  "key": "ECURA-388",
+  "summary": "As a Provider, I should be able to decline a work or school note request with a reason and an editable message, so that the patient is told the note was not issued and is not charged.",
+  "status": "Backlog",
+  "epic": "Visit Actions",
+  "nc": [
+   "[Needs Clarification — the decline reasons and message text: the Rejection Response Library has no Work Note section and no prototype or design shows a note-decline screen]",
+   "[Needs Clarification — for a note added to an acute visit, whether the Provider can decline the note while approving the prescription, and whether the add-on charge is then dropped]"
+  ]
+ },
+ {
+  "key": "ECURA-389",
+  "summary": "As a Provider, I should be able to have a visit closed automatically as 'Closed – No Patient Response' when the patient does not answer my clarification request within 72 hours, so that no prescription is issued and the patient is not charged.",
+  "status": "Backlog",
+  "epic": "Visit Actions",
+  "nc": [
+   "[Needs Clarification — which queue tab shows closed visits (the design lists the outcome on the Dashboard only); and whether a reply arriving after closure is blocked or starts a new visit]"
+  ]
+ },
+ {
+  "key": "ECURA-390",
+  "summary": "As a Provider, I should be able to override an automatic red-flag referral when the patient's reopen message shows a genuine mistake, confirming the override and having it recorded in the audit log, so that patients are not wrongly turned away.",
+  "status": "Backlog",
+  "epic": "Visit Actions",
+  "nc": [
+   "[Needs Clarification — no source states whether the Provider must review red-flag visits that have no reopen request; confirm]",
+   "[Needs Clarification — the client has not confirmed the override (\"very limited option… to be considered\"); confirm it is in scope, which red flags may be overridden, and that the patient message is the only route]",
+   "[Needs Clarification — whether Staff can see reopen requests; whether the Physician role may override or only the Super Admin (A9)]"
+  ]
+ },
+ {
+  "key": "ECURA-391",
+  "summary": "As a Provider, I should be able to see key queue metrics at the top of the Visit queue, so that I can see my workload at a glance.",
+  "status": "Backlog",
+  "epic": "Dashboard",
+  "nc": [
+   "[Needs Clarification — the 2026-10-29 call decided to remove the queue KPIs (A11, carried as 2026-11-02 A22, open); the 2026-11-03 design still shows them. Confirm whether the tiles stay or this story becomes Covered by EPIC-RPT-US-002]",
+   "[Needs Clarification — which flags count as Flagged (red only, or red and yellow); whether \"Rejected\" includes referrals and declines; which time zone defines \"today\"; whether Revenue today is net of refunds]",
+   "[Needs Clarification — Role Visibility: Physicians cannot see analytics or the ledger (MOM 2026-11-02 §13). Confirm whether a Physician sees the Revenue today tile; detailed permissions pending Erica's write-up (A9)]"
+  ]
+ },
+ {
+  "key": "ECURA-392",
+  "summary": "As a Provider, I should be able to see how many visits came in, how much money was taken and how many I approved, for today, the last week, month or three months, compared against the same period before, so that I can tell whether things are improving.",
+  "status": "Backlog",
+  "epic": "Dashboard",
+  "nc": [
+   "[Needs Clarification — whether Staff can see the Dashboard; detailed permissions pending Erica's write-up (A9). The story actor \"Provider\" conflicts with the Physician restriction]",
+   "[Needs Clarification — 30 days and \"Current\" are in the design but not in the call (today, 7, 90 days); what \"Current\" means; which time zone defines a day]",
+   "[Needs Clarification — approval rate denominator (all submitted, or decided visits only); whether Revenue is net of refunds; whether visits referred at intake count as submitted]",
+   "[Needs Clarification — the design offers five layouts (KPI grid, Operations, Revenue, Bento, Report); confirm whether all ship or one is chosen]"
+  ]
+ },
+ {
+  "key": "ECURA-393",
+  "summary": "As a Provider, I should be able to see how my visits ended, where the money came from, which conditions and states bring me the most work, and how much messaging the system handled itself, so that I understand what sits behind the headline numbers.",
+  "status": "Backlog",
+  "epic": "Dashboard",
+  "nc": [
+   "[Needs Clarification — the design adds \"Clarification requested\" and \"Closed – No Patient Response\"; confirm they are outcomes on the Dashboard]",
+   "[Needs Clarification — whether refunds are deducted from revenue by visit type]",
+   "[Needs Clarification — how many conditions are listed]",
+   "[Needs Clarification — Launch states list pending from the client (A7); whether the state is the eligibility state given at visit start]"
+  ]
+ },
+ {
+  "key": "ECURA-394",
+  "summary": "As a Provider, I should be able to see visits referred at triage in my Referred list with all their answers, so that I keep clinical oversight without delaying the patient's referral.",
+  "status": "Backlog",
+  "epic": "Rejection and Referral Workflow",
+  "nc": [
+   "[Needs Clarification — a provider override after a \"genuine mistake\" message is a \"very limited option\" still to be decided (MOM 2026-11-02 O2, A13); the design offers Reopen visit and Decline. Covered by EPIC-DEC-US-021 once decided]",
+   "[Needs Clarification — Recurrence-Limit Visits: the design lists a recurrence-limit visit under Declined with a red flag; the Requirements Summary says a recurrence limit redirects to in-person care with a referral. Confirm which tab]"
+  ]
+ },
+ {
+  "key": "ECURA-395",
+  "summary": "As a Provider, I should be able to see every referral issued to a patient, so that I have a record of care routed outside Ecura.",
+  "status": "Backlog",
+  "epic": "Rejection and Referral Workflow",
+  "nc": [
+   "[Needs Clarification — whether a per-patient list or filter of referrals is needed beyond the Visit History tab]",
+   "[Needs Clarification — whether the provider can open the patient-facing In-Person Care Recommendation (PDF) from the case]",
+   "[Needs Clarification — levels for provider-decided referrals follow EPIC-DEC-US-012 (ECURA-383), still open; the design shows Urgent Care, Emergency, Emergency — call 911, OB/GYN, with Primary care and Specialist in queue data. Whether a Redirect is listed as a referral at all, since the patient is sent to another Ecura visit rather than outside care.]"
+  ]
+ },
+ {
+  "key": "ECURA-396",
+  "summary": "As a Provider, I should be able to see an alert when a medication I am prescribing interacts with the patient's current medications, so that I avoid harmful combinations.",
+  "status": "Backlog",
+  "epic": "Clinical Decision Support",
+  "nc": [
+   "[Needs Clarification — the source of interaction checking (a drug-interaction database, the e-prescribing vendor, or only the CIF rules) and which severities are shown; no source states it]",
+   "[Needs Clarification — whether a severe interaction blocks approval or only warns]"
+  ]
+ },
+ {
+  "key": "ECURA-397",
+  "summary": "As a Provider, I should be able to see a medicine greyed out when a medication conflicts with the patient's reported allergies, so that I do not prescribe an unsafe option.",
+  "status": "Backlog",
+  "epic": "Clinical Decision Support",
+  "nc": [
+   "[Needs Clarification — the client prototype only labels contraindicated alternatives and lets the physician pick them; confirm whether the Provider can override a grayed option]"
+  ]
+ },
+ {
+  "key": "ECURA-398",
+  "summary": "As a Provider, I should be able to see greyed out medicines in case of pregnancy or a conflicting condition, so that I do not prescribe an unsafe option.",
+  "status": "Backlog",
+  "epic": "Clinical Decision Support",
+  "nc": [
+   "[Needs Clarification — the pregnancy gray-out list per condition is pending from Erica (MOM 2026-11-02 A6), and some conditions are being relaxed (MOM 2026-10-26 §13)]",
+   "[Needs Clarification — which conditions contraindicate which medications; only the CIF Library can define this, and it must not be inferred across conditions]"
+  ]
+ },
+ {
+  "key": "ECURA-399",
+  "summary": "As a Provider, I should be able to see the recommended dose for the patient's age when it applies, so that I prescribe the right amount.",
+  "status": "Backlog",
+  "epic": "Clinical Decision Support",
+  "nc": [
+   "[Needs Clarification — Age-Specific Dose: sources say the dose is \"the same for all the patients… a standard guideline\" and weight-based options are separate medication choices; no source gives an age-based dose. All patients are 18+. Confirm whether any condition needs an age-specific dose, and the rule]"
+  ]
+ },
+ {
+  "key": "ECURA-400",
+  "summary": "As a Provider, I should be able to see refill-specific flags (high blood pressure, abnormal TSH, overdue labs, a last fill too long ago, reported chest pain) on a refill case, so that I can judge whether a bridge prescription is safe.",
+  "status": "Backlog",
+  "epic": "Clinical Decision Support",
+  "nc": [
+   "[Needs Clarification — how long is \"a last fill too long ago\": the 26-Oct call gives about 6 months (no restart) and \"e.g. a year\" (red flag); no number is confirmed]",
+   "[Needs Clarification — Flag Behaviour: the Dev Spec makes these flags informational and overridable by the physician; the 26-Oct call makes very high BP, a last fill too long ago and chest pain or shortness of breath red flags with a referral at submit, and red flags now auto-decline (MOM 2026-11-02 §9). Confirm which refill flags reach the Provider and which decline the visit]",
+   "[Needs Clarification — Flag Behaviour: the call example 200/150 differs from the Dev Spec thresholds 150/95 and 180/110]"
+  ]
+ },
+ {
+  "key": "ECURA-401",
+  "summary": "As a Provider, I can issue prescription only twice in a year for a similar condition",
+  "status": "Backlog",
+  "epic": "Clinical Decision Support",
+  "nc": [
+   "[Needs Clarification — whether the limit is enforced by the system before the visit (EPIC-RET-US-001), blocked at approval, or left to the Provider (New Auto-Response Templates C3 is physician-triggered)]",
+   "[Needs Clarification — the calls set the twice-a-year limit for bridge refills only; acute patients \"could come back as many times as they want\". Confirm whether the limit also applies to acute conditions, and what \"similar condition\" means]",
+   "[Needs Clarification — rolling 12 months or calendar year; whether only approved prescriptions count (see EPIC-RET-US-001)]",
+   "[Needs Clarification — the \"too soon\" interval is not defined (per condition, global, or physician judgement)]"
+  ]
+ },
+ {
+  "key": "ECURA-402",
+  "summary": "As a Provider, I should be able to review a lab result the patient entered or uploaded, add a note, confirm it and mark older results superseded, so that refill decisions rest on verified values.",
+  "status": "Backlog",
+  "epic": "Clinical Decision Support",
+  "nc": [
+   "[Needs Clarification — the Refill CIF asks only for self-reported lab dates and status with no upload; the Dev Spec lists \"Lab upload\". Confirm whether Phase 1 refills include a lab upload]",
+   "[Needs Clarification — \"mark older results superseded\" and the confirmed/verified status have no source; confirm they are wanted]"
+  ]
+ },
+ {
+  "key": "ECURA-403",
+  "summary": "As a Provider, I should be able to see the patient's selected medication pre-filled in the order, so that I do not re-enter it.",
+  "status": "Backlog",
+  "epic": "Prescription Management",
+  "nc": [
+   "[Needs Clarification — what the order shows when the patient chose \"Let my physician choose\" (no pre-fill, or a default medication)?]",
+   "[Needs Clarification — NDC IDs are still to be supplied by Erica (MOM 2026-11-02 A6); what is shown if a listed medication has no NDC or is discontinued in ScriptSure (O12)?]"
+  ]
+ },
+ {
+  "key": "ECURA-404",
+  "summary": "As a Provider, I should be able to change the medication, strength, directions, quantity or duration before the prescription is transmitted, so that the prescription fits the patient.",
+  "status": "Backlog",
+  "epic": "Prescription Management",
+  "nc": [
+   "[Needs Clarification — the story allows editing strength, directions, quantity and duration; the design and the client prototype only allow choosing another listed medication (no free-text dose or sig), and a 2025-08-28 note says dose is a standard guideline. Confirm which fields are editable and any limits.]",
+   "[Needs Clarification — can the clinician prescribe a medication that is not on the condition's list (off-list substitute)?]",
+   "[Needs Clarification — in the design, \"Confirm & send updated prescription\" approves and transmits in one step; confirm whether editing should return to the order for a separate Approve & Prescribe.]"
+  ]
+ },
+ {
+  "key": "ECURA-405",
+  "summary": "As a Provider, I should be able to change the patient's selected medication during review without their confirmation, including one outside the condition's list, with a reason recorded and the patient notified, so that I keep final clinical authority.",
+  "status": "Backlog",
+  "epic": "Prescription Management",
+  "nc": [
+   "[Needs Clarification — is requesting clarification required or optional for a material change? Questions Sheet R30 words it as an ability (\"should be able to request clarification\"); confirm the system does not enforce it.]"
+  ]
+ },
+ {
+  "key": "ECURA-406",
+  "summary": "As a Provider, I should be able to see the patient's selected pharmacy with its address and contact details, so that the prescription goes to the right place.",
+  "status": "Backlog",
+  "epic": "Prescription Management",
+  "nc": [
+   "[Needs Clarification — whether the pharmacy's fax number is shown to the clinician (the 2026-10-29 call relies on pharmacy faxes for stock-out/rejection, A24 open).]"
+  ]
+ },
+ {
+  "key": "ECURA-407",
+  "summary": "As a Provider, I should be able to send the prescription electronically to the selected pharmacy when I approve and the visit fee is charged successfully, so that the patient can collect it without delay.",
+  "status": "Backlog",
+  "epic": "Prescription Management",
+  "nc": [
+   "[Needs Clarification — the EMR Dev Spec requires re-authentication before approving a prescription and a licensure check before transmission (§7.1, §7.4); confirm both apply in Phase 1.]"
+  ]
+ },
+ {
+  "key": "ECURA-408",
+  "summary": "As a Provider, I should be able to see each prescription's transmission status and time, so that I can confirm the pharmacy received it.",
+  "status": "Backlog",
+  "epic": "Prescription Management",
+  "nc": [
+   "[Needs Clarification — the full status list (e.g. failed, cancelled, replaced) and the wording; which statuses the e-prescribing vendor returns.]",
+   "[Needs Clarification — Pickup Tracking: Erica asked for delivery/pickup tracking (\"that would be great\"); it depends on what the eRx vendor provides (DP 41). Confirm whether Phase 1 shows a picked-up status.]"
+  ]
+ },
+ {
+  "key": "ECURA-409",
+  "summary": "As a Provider, I should be able to see a failed transmission retried once automatically and then resend it, change the pharmacy or cancel the prescription, so that the patient still gets the medication or the visit closes cleanly.",
+  "status": "Backlog",
+  "epic": "Prescription Management",
+  "nc": [
+   "[Needs Clarification — EMR Dev Spec §6.1 says a failed transmission is retried once automatically; §6.1 assumes transmit-then-charge, which the calls override (charge first). Confirm the automatic retry applies under charge-first.]",
+   "[Needs Clarification — how the clinician is alerted to a failure (queue badge, notification), and whether the patient is told about the failure.]",
+   "[Needs Clarification — does cancelling refund automatically, or does it create a refund for an authorized administrator to approve (Questions Sheet R6)? What visit status/outcome is recorded after cancel (\"closes cleanly\")?]",
+   "[Needs Clarification — EMR Dev Spec §6.1 says a failed transmission leaves the visit not approved and not charged; this conflicts with charge-before-transmit (MOM 2026-11-02). Confirm the latest call governs.]"
+  ]
+ },
+ {
+  "key": "ECURA-410",
+  "summary": "As a Provider, I should be able to maintain the pharmacy note for each condition within 210 characters, never naming a drug, dose or quantity, so that every prescription carries compliant pharmacy text.",
+  "status": "Backlog",
+  "epic": "Prescription Management",
+  "nc": [
+   "[Needs Clarification — Requirements Summary L344 says notes are \"hard-coded per condition\"; L365 requires pharmacy note text per condition to be editable by Ecura. Confirm editable in Configuration.]",
+   "[Needs Clarification — who can edit it: the Super Admin holds all configuration (MOM 2026-11-02 §13); confirm a Physician cannot; detailed permissions pending (A9).]",
+   "[Needs Clarification — does the 210-character limit include the auto-added statute and universal footer?]",
+   "[Needs Clarification — should the system block a note that names a drug, dose or quantity, or is this a guideline for the editor? The Pharmacy Toolkit's substitution note template names drugs, which conflicts with this rule.]",
+   "[Needs Clarification — the statute text per state and the exact footer wording have not been supplied.]"
+  ]
+ },
+ {
+  "key": "ECURA-411",
+  "summary": "As a Provider, I should be able to correct a transmitted prescription by cancelling it and issuing a replacement, with the pharmacy notified and the change documented, so that a sent prescription is never locked against correction.",
+  "status": "Backlog",
+  "epic": "Prescription Management",
+  "nc": [
+   "[Needs Clarification — chart notes are locked after approval (EMR Dev Spec §7.4); how is the correction documented on the chart (addendum or note update) (DP 56)?]",
+   "[Needs Clarification — Open Points: whether the eRx vendor supports cancellation messages; whether any extra charge or refund applies to a correction (DP 56).]",
+   "[Needs Clarification — Open Points: is the patient notified of the correction, and with what wording (AC-EPIC-NOTIF-US-005.3)? The client prototype uses the SMS \"Your Ecura Health prescription has been updated. A new prescription has been sent to your pharmacy. Log in to your portal for details.\"]",
+   "[Needs Clarification — Open Points: can a correction send the replacement to a different pharmacy? The 2026-11-02 call makes a post-submission pharmacy change a pharmacy transfer.]"
+  ]
+ },
+ {
+  "key": "ECURA-412",
+  "summary": "As a Provider, I should be able to change the patient's pharmacy during review, up until the prescription is transmitted, so that I can act on a patient's request without delaying their visit.",
+  "status": "Backlog",
+  "epic": "Prescription Management",
+  "nc": [
+   "[Needs Clarification — the patient's request reaches the clinician as a \"change pharmacy\" message (no auto-reply); the SRS and design also let the patient change it self-service until approval (AC-EPIC-FUL-US-004.1). Confirm request vs self-service.]",
+   "[Needs Clarification — the search area for the clinician's list: patient's current location, home address or a typed address (the patient-side rule is current location, ≈5–10 miles, home-address fallback).]"
+  ]
+ },
+ {
+  "key": "ECURA-413",
+  "summary": "As a Provider, I should be able to approve a treatment option made of two prescriptions and have both sent together, with a pharmacy note on the continuation, so that the pharmacy fills them as one course and not as a duplicate.",
+  "status": "Backlog",
+  "epic": "Prescription Management",
+  "nc": []
+ },
+ {
+  "key": "ECURA-416",
+  "summary": "As a Provider, I should be able to work physician-review and reopened threads in a structured inbox with search, quick filters, unread markers, category tags and reference numbers, with the visit context beside them, so that no patient concern is missed.",
+  "status": "Backlog",
+  "epic": "Messaging",
+  "nc": [
+   "[Needs Clarification — sort order of the inbox (oldest first, priority first) and which topics are marked Priority (Messaging System Reference marks rash \"ESCALATE (PRIORITY)\").]",
+   "[Needs Clarification — whether Staff can see the inbox; detailed permissions pending Erica's write-up (A9).]"
+  ]
+ },
+ {
+  "key": "ECURA-417",
+  "summary": "As a Provider, I should be able to reply to a thread from a template or with my own text, so that I answer common questions consistently.",
+  "status": "Backlog",
+  "epic": "Messaging",
+  "nc": [
+   "[Needs Clarification — any length limit on a clinician reply (the 300-character limit is stated for the patient's detail field only).]"
+  ]
+ },
+ {
+  "key": "ECURA-418",
+  "summary": "As a Provider, I should be able to resolve a thread once it is dealt with, so that my inbox shows only open concerns while the patient can still reopen it within the messaging window.",
+  "status": "Backlog",
+  "epic": "Messaging",
+  "nc": [
+   "[Needs Clarification — the story notes say resolving without a reply needs a reason; no client source states it and the design shows only \"Resolved without a reply\". Confirm whether a reason is required and its options.]",
+   "[Needs Clarification — the 7-day window start: visit approval (2026-10-26) or submission (2026-10-29, O2).]"
+  ]
+ },
+ {
+  "key": "ECURA-419",
+  "summary": "As a Provider, I should be able to send the patient a structured clarification request, so that I get the missing information before I decide.",
+  "status": "Backlog",
+  "epic": "Messaging",
+  "nc": [
+   "[Needs Clarification — what a \"structured\" request contains (preset question types, free text, photo request), the maximum number of questions, and how many clarification rounds a visit allows (DP 19).]",
+   "[Needs Clarification — channel: SMS vs portal for the request (Q9).]"
+  ]
+ },
+ {
+  "key": "ECURA-420",
+  "summary": "As a Provider, I should be able to have each patient message checked first for an emergency, then answered automatically when a matching template exists, and otherwise routed to me, so that I can manage message volume as a solo physician.",
+  "status": "Backlog",
+  "epic": "Messaging",
+  "nc": [
+   "[Needs Clarification — \"4 hours\" counted from visit submission (2026-11-02 call) or from prescription sent time (Messaging System Reference U-1)? Not improving: \"< 24 hours\" (call) vs \"Day 1–2\" (Messaging System Reference).]",
+   "[Needs Clarification — orange/red urine with Pyridium: auto-reply per Messaging System Reference §1, or physician review per the 2026-11-02 call (\"side effects does not have auto response\")?]",
+   "[Needs Clarification — Physician Accountability: does every auto-replied message also reach the clinician's queue (\"it still gets escalated to the physician\", 2026-11-02) or only a notification (Messaging System Reference \"Physician notified\"), given the New Auto-Response Templates say AUTO-SEND needs \"No physician action\" (O7)?]",
+   "[Needs Clarification — Physician Accountability: Erica's autoresponder document from the 2026-11-02 call is still pending (A7); confirm it matches the Messaging System Reference, Corrections and New Auto-Response Templates.]"
+  ]
+ },
+ {
+  "key": "ECURA-421",
+  "summary": "As a Provider, I should be able to configure, per condition, the sub-options a patient can pick under each message topic and the outcome each answer leads to (automatic reply, physician review or emergency screen), so that messages are routed correctly.",
+  "status": "Backlog",
+  "epic": "Messaging",
+  "nc": [
+   "[Needs Clarification — the topic list is not final (EMR Dev Spec names 5 topics; the 10-29 call said \"to be shortlisted\").]",
+   "[Needs Clarification — the design shows template type, Auto-send switch, applies-to conditions and trigger in Content libraries, but no per-condition sub-option/outcome editor. Confirm the editor.]",
+   "[Needs Clarification — Control of Changes: who can configure routing: the Super Admin holds all configuration (MOM 2026-11-02 §13); confirm a Physician cannot (A9).]",
+   "[Needs Clarification — Control of Changes: on 2026-10-26 Thinkitive said new hard-stop/red-flag logic needs a code change (KD 17); confirm whether emergency outcomes are configurable, and whether routing changes are versioned and audit-logged (the Messaging System Reference requires an annual review of routing logic).]"
+  ]
+ },
+ {
+  "key": "ECURA-422",
+  "summary": "As a Provider, I should be able to see every emergency event a patient reaches in intake or messaging recorded on the visit and flagged at the top of my queue, so that I can follow up at my next review.",
+  "status": "Backlog",
+  "epic": "Messaging",
+  "nc": [
+   "[Needs Clarification — condition hard stops in intake create no visit and store nothing (Critical Rules); confirm that only submitted (red-flag) visits record intake emergency events.]",
+   "[Needs Clarification — is the 988 self-harm stop also recorded and flagged?]",
+   "[Needs Clarification — the design holds the prescription on an emergency-reported case (Issue refund / Send prescription); no source or story states this. Confirm.]"
+  ]
+ },
+ {
+  "key": "ECURA-423",
+  "summary": "As a Provider, I should be able to see every automatic reply the system sent on my behalf and follow up on or correct any of them, so that I remain accountable for every clinical message that leaves the platform.",
+  "status": "Backlog",
+  "epic": "Messaging",
+  "nc": [
+   "[Needs Clarification — the Messaging System Reference says the clinician is notified of every automatic determination, but whether an auto-sent reply is also escalated to the physician is open (MOM 2026-11-02 O7) against the \"4 h: auto-reply only\" routes (EPIC-MSG-US-011.3); confirm]",
+   "[Needs Clarification — how a sent auto-reply is \"corrected\": a follow-up correction message, or editing the stored reply? The design has no correct action yet.]",
+   "[Needs Clarification — how the sample is drawn and how a review is recorded.]"
+  ]
+ },
+ {
+  "key": "ECURA-424",
+  "summary": "As a Provider, I should be able to have the system message the patient on its own at each stage of their visit — received, approved, more info needed, not approved, referred, expiring and expired — so that patients always know where things stand.",
+  "status": "Backlog",
+  "epic": "Messaging",
+  "nc": [
+   "[Needs Clarification — channel per stage (the templates say \"We'll email you\"; the EMR Dev Spec defines SMS texts); and whether Thinkitive's own status emails replace these (template open item).]",
+   "[Needs Clarification — B6 is one template; confirm it is used for both the 24-hour and 48-hour reminders. How long an unreviewed visit waits before it expires (template open item).]"
+  ]
+ },
+ {
+  "key": "ECURA-425",
+  "summary": "As a Provider, I should be able to have each automatic message fill in its own details — name, condition, medication, pharmacy, reopening time, expected decision time and visit link — worked out from my review hours, so that no patient sees a blank gap.",
+  "status": "Backlog",
+  "epic": "Messaging",
+  "nc": [
+   "[Needs Clarification — which days the 7am–1am ET review hours apply, and Erica's actual hours (template open item; MOM 2026-11-02 O8).]",
+   "[Needs Clarification — what is sent when a value is missing (e.g. no reference number — \"if there is one\"): drop the sentence, use alternative text, or route to physician review?]"
+  ]
+ },
+ {
+  "key": "ECURA-426",
+  "summary": "As a Provider, I should be able to send a new prescription in reply to a patient's message while the visit's 7-day messaging window is open, so that the patient gets a change of treatment without starting a new visit.",
+  "status": "Backlog",
+  "epic": "Messaging",
+  "nc": []
+ },
+ {
+  "key": "ECURA-427",
+  "summary": "As a Provider, I should be able to see the payment status of each visit, so that I know which visits have been charged.",
+  "status": "Backlog",
+  "epic": "Payments",
+  "nc": [
+   "[Needs Clarification — the full list of payment status values on the provider side (patient side uses Charged, Not charged yet, No charge, Payment failed, Refunded, Refund declined)]"
+  ]
+ },
+ {
+  "key": "ECURA-428",
+  "summary": "As a Provider, I should be able to review refund requests in the visit queue's Refund section and approve a full refund or decline it with a message to the patient, so that the patient does not pay for a service they did not receive.",
+  "status": "Backlog",
+  "epic": "Payments",
+  "nc": [
+   "[Needs Clarification — partial refunds are pending Dr. Perez (A11); refunds are full amount for now]",
+   "[Needs Clarification — other qualifying reasons (Questions Sheet R5 also names unresolved transmission failures and other delivery errors); whether a duplicate-visit refund is also limited to 48 hours (O5)]",
+   "[Needs Clarification — which roles can decide refunds: Questions Sheet R6 says an authorised administrator; the ledger is Super Admin only; billing permissions pending (A9)]"
+  ]
+ },
+ {
+  "key": "ECURA-429",
+  "summary": "As a Provider, I should be able to view all transactions and refunds, so that I can reconcile revenue.",
+  "status": "Backlog",
+  "epic": "Payments",
+  "nc": [
+   "[Needs Clarification — Erica excluded only the Physician from the ledger (MOM 2026-11-02 §13); confirm whether Staff can open it. Detailed permissions pending A9]",
+   "[Needs Clarification — the story actor \"Provider\" conflicts with the Physician ledger restriction (MOM 2026-11-02 §13)]",
+   "[Needs Clarification — the columns (date, visit, amount, card, status), whether failed charges are listed, and any export are not stated; the design has no transaction history screen]",
+   "[Needs Clarification — reconciliation: whether totals (charged, refunded, net) are shown for the selected range and must match the Dashboard revenue figures]"
+  ]
+ },
+ {
+  "key": "ECURA-430",
+  "summary": "As Staff or a Provider, I should be able to enter a patient's card in secure fields in the Provider Portal when the patient calls the clinic, so that the patient can complete the visit.",
+  "status": "Backlog",
+  "epic": "Payments",
+  "nc": [
+   "[Needs Clarification — payment vendor pending (A3); provider-side card entry prototype in progress (A26); what the portal user sees of the card after saving (patient side shows brand, last 4 and expiry, SRS only)]",
+   "[Needs Clarification — whether the entered card becomes the default card, and whether the patient is notified]"
+  ]
+ },
+ {
+  "key": "ECURA-431",
+  "summary": "As a Provider, I should be able to charge a patient's updated card after a failed payment and then send the prescription, so that the visit completes without the patient starting again.",
+  "status": "Backlog",
+  "epic": "Payments",
+  "nc": [
+   "[Needs Clarification — how long a visit with a failed payment stays open; whether the charge is the original amount]"
+  ]
+ },
+ {
+  "key": "ECURA-432",
+  "summary": "As a Provider, I should be able to refund a charged visit myself with a reason and internal note, so that a known error is corrected without waiting for the patient.",
+  "status": "Backlog",
+  "epic": "Payments",
+  "nc": [
+   "[Needs Clarification — the reason list (design shows a list including Duplicate charge; Questions Sheet R5 names duplicate charges, unresolved transmission failures and errors preventing delivery)]",
+   "[Needs Clarification — the design dialog has an amount field; MOM 2026-11-02 says full amount for now; partial refunds pending (A11)]",
+   "[Needs Clarification — whether the patient is notified, and which roles may issue it (Questions Sheet R6: authorised administrator)]"
+  ]
+ },
+ {
+  "key": "ECURA-433",
+  "summary": "As a System, I should record an audit entry for every view or change of patient data, clinical decision, prescription, charge, refund, sign-in and configuration change, so that all activity can be traced.",
+  "status": "Backlog",
+  "epic": "Audit Logs",
+  "nc": [
+   "[Needs Clarification — whether failed sign-in attempts are also recorded.]",
+   "[Needs Clarification — whether the previous/new values of a PHI field are stored in full in the audit log.]",
+   "[Needs Clarification — the category of sign-in events (the design files \"Signed out\" under Record access) and of patient-data changes.]"
+  ]
+ },
+ {
+  "key": "ECURA-434",
+  "summary": "As a Provider, I should be able to view, filter and export the audit log and see the previous and new value of each change, so that I can trace who did what and share it for compliance review.",
+  "status": "Backlog",
+  "epic": "Audit Logs",
+  "nc": [
+   "[Needs Clarification — the date-range options other than \"Last 30 days\"; design only.]",
+   "[Needs Clarification — not in the 2026-11-03 design (design gap).]",
+   "[Needs Clarification — the export format (CSV per PRD §9.7 for reports); export is not in the 2026-11-03 design.]",
+   "[Needs Clarification — whether a Physician or Staff can view the full log or only their own entries; permissions pending A9.]"
+  ]
+ },
+ {
+  "key": "ECURA-435",
+  "summary": "As a Provider, I should be able to see a visit's audit trail of patient input, system auto-populated items and my acknowledgment, changes and decision, so that I can confirm how the visit was handled.",
+  "status": "Backlog",
+  "epic": "Audit Logs",
+  "nc": [
+   "[Needs Clarification — not in the 2026-11-03 provider design; where the trail is shown on the case, and whether it is the audit log filtered to the visit.]"
+  ]
+ },
+ {
+  "key": "ECURA-436",
+  "summary": "As a System, I should keep audit entries append-only for at least 6 years, block every user from editing or deleting them, and limit audit log access to permitted roles, so that the audit trail can be trusted.",
+  "status": "Backlog",
+  "epic": "Audit Logs",
+  "nc": [
+   "[Needs Clarification — the EMR Dev Spec §7.2 says audit logs are kept permanently; confirm the retention policy (at least 6 years, or permanent).]",
+   "[Needs Clarification — which roles are permitted; permissions pending Erica's write-up (A9).]"
+  ]
+ },
+ {
+  "key": "ECURA-440",
+  "summary": "As a Patient, I should be able to send a message about a visit within its 7-day messaging window by choosing a topic and reason, with an optional short detail of up to 300 characters and no free-text field, and be told when the window has closed.",
+  "status": "Backlog",
+  "epic": "Structured Messaging",
+  "nc": [
+   "[Needs Clarification — the final topic and sub-option list: the EMR Dev Spec names 5 topic categories; the 27-Oct templates add sub-options such as \"Update my medications\", \"Billing problem\", \"Cancel my visit\", \"Need a different medication\" and \"Send my records\"; the 10-29 call said the templates are \"to be shortlisted\".]",
+   "[Needs Clarification — the 7-day start point: 2026-10-26 says 7 days from visit approval; 2026-10-29 says messaging opens at submission of payment and questionnaire \"for up to one week\" (10-29 O2).]",
+   "[Needs Clarification — review-time target for follow-up messages is \"[to be decided]\".]"
+  ]
+ },
+ {
+  "key": "ECURA-441",
+  "summary": "As a Patient, I should be able to search and filter my messages, read replies, mark a thread resolved and reopen a concern that was not solved within the messaging window, so that I can still get help in a structured way.",
+  "status": "Backlog",
+  "epic": "Structured Messaging",
+  "nc": [
+   "[Needs Clarification — which fields search matches (visit, condition, topic, reference number)?]",
+   "[Needs Clarification — the four reason options are not listed in any source.]"
+  ]
+ },
+ {
+  "key": "ECURA-442",
+  "summary": "As a Patient, I should be able to see a full-screen 911 alert, or the 988 line for thoughts of self-harm, when I select a serious symptom in a message, so that I get help right away instead of waiting for a reply.",
+  "status": "Backlog",
+  "epic": "Structured Messaging",
+  "nc": [
+   "[Needs Clarification — does the same logging and flag apply to the 988 self-harm stop?]"
+  ]
+ },
+ {
+  "key": "ECURA-443",
+  "summary": "As a Patient, I should be able to save my credit or debit card during the visit without being charged, so that I am charged only if the Physician approves my visit.",
+  "status": "Backlog",
+  "epic": "Payment Processing",
+  "nc": [
+   "[Needs Clarification — card capture point and screen order: 11-02 says a payment option before questionnaire submission was \"removed\", while the work-note flow in the same call still collects the card before the waiting screen (11-02 O3).]",
+   "[Needs Clarification — EMR Dev Spec creates a Stripe PaymentIntent at submission with status requires_capture (an authorization hold); the 10-29 call and SRS say the card is saved, not charged, with no pre-authorization hold. Hold or no hold?]",
+   "[Needs Clarification — payment vendor: Stripe is the client's first choice; final decision pending (11-02 O1).]",
+   "[Needs Clarification — refill visit price: $49.99 in the Requirements Summary vs $39.99 in the Dev Spec and design]"
+  ]
+ },
+ {
+  "key": "ECURA-444",
+  "summary": "As a Patient, I should be able to view, search and filter my payments and download a standard Ecura Health receipt for each one, including $0 visits and refunds, so that I can see I was charged only for approved care.",
+  "status": "Backlog",
+  "epic": "Payment Processing",
+  "nc": [
+   "[Needs Clarification — the payments list and search include the visit/condition and medication, while the receipt must not show the condition; may the list show them (DP 60)?]",
+   "[Needs Clarification — is a receipt produced for $0 visits, or only a $0 history entry?]"
+  ]
+ },
+ {
+  "key": "ECURA-445",
+  "summary": "As a Patient, I should be able to add a card, set a default card and delete a card in my account, so that the right card is used for my visits.",
+  "status": "Backlog",
+  "epic": "Payment Processing",
+  "nc": [
+   "[Needs Clarification — the card details shown (brand, last 4, expiry) come from the Thinkitive SRS only; confirm with Dr. Perez]",
+   "[Needs Clarification — if the patient deletes the default card while other cards remain, which card becomes the default?]",
+   "[Needs Clarification — \"This card is used for an open visit. Add another card first.\" come from the Thinkitive SRS only; confirm with Dr. Perez]"
+  ]
+ },
+ {
+  "key": "ECURA-446",
+  "summary": "As a Patient, I should be able to be told when my payment fails that my prescription was not sent, and update my card or pay from my portal, so that my care is not blocked by a card problem.",
+  "status": "Backlog",
+  "epic": "Payment Processing",
+  "nc": [
+   "[Needs Clarification — is the failed charge retried automatically before the patient is alerted (SRS assumes one retry)?]",
+   "[Needs Clarification — how long a visit with a failed payment stays open before it closes, and its status meanwhile.]"
+  ]
+ },
+ {
+  "key": "ECURA-447",
+  "summary": "As a Patient, I should be able to request a full refund from my visit in the portal within 48 hours of approval, choosing a reason such as a duplicate visit or an undelivered prescription, so that I am not charged for care I did not receive.",
+  "status": "Backlog",
+  "epic": "Payment Processing",
+  "nc": [
+   "[Needs Clarification — other qualifying reasons: Questions Sheet also lists unresolved prescription transmission failures and other errors that prevent delivery; Dr. Perez to send further scenarios.]",
+   "[Needs Clarification — confirm the 48 hours start at visit approval, and whether a duplicate-visit refund is also limited to 48 hours (11-02 O5).]"
+  ]
+ },
+ {
+  "key": "ECURA-448",
+  "summary": "As a Patient, I should be able to see my visit status, my identity verification status and expected review time in real time, with a timeline of what has happened and an explanation of its pharmacy status, so that I know where my visit stands.",
+  "status": "Backlog",
+  "epic": "Visit Management",
+  "nc": [
+   "[Needs Clarification — the auto-response template B7 calls this state \"Visit expired\" and also uses it when the patient \"didn't complete required steps\"; confirm one patient-facing label and whether an unreviewed visit can also expire (expiry period is Dr. Perez's open item, DP 53).]",
+   "[Needs Clarification — actual review hours and days: templates say 7am to 1am ET, but the hours and the days they apply are unconfirmed (MOM 11-02 O8; templates open item p2).]",
+   "[Needs Clarification — the full list of timeline events is not defined by any client source (e.g. pharmacy change, payment failed, refund requested).]",
+   "[Needs Clarification — the list of pharmacy status values and their patient-facing explanations (SRS proposes Waiting for approval, Sent, Received by pharmacy, Failed, Cancelled).]"
+  ]
+ },
+ {
+  "key": "ECURA-449",
+  "summary": "As a Patient, I should be able to see a confirmation when I submit my visit, with my selected medication's information, how my prescription will reach my pharmacy and when the Physician will review it, so that I know what happens next.",
+  "status": "Backlog",
+  "epic": "Visit Management",
+  "nc": [
+   "[Needs Clarification — which medication details the confirmation shows (name only, strength, directions?) and that the selection is a preference the Physician may change.]",
+   "[Needs Clarification — many Personalized Notes depend on rows marked \"NEW — needs physician approval\" in CIF v7; show only notes whose rule is approved?]",
+   "[Needs Clarification — whether Thinkitive's built visit-status emails or the Part B template wording is used (templates open item p2, DP 55).]"
+  ]
+ },
+ {
+  "key": "ECURA-450",
+  "summary": "As a Patient, I should be able to view my past visits with the condition, date, visit type and outcome, and search and filter them, so that I can refer back to the care I received.",
+  "status": "Backlog",
+  "epic": "Visit Management",
+  "nc": [
+   "[Needs Clarification — the design shows \"Visit type: New visit\"; confirm Acute / Refill (and whether Work/School Note is a third type).]",
+   "[Needs Clarification — the filter values (design: All, In progress, Treated, Not treated) and which fields search matches (condition, date, visit ID?); no client source defines search.]"
+  ]
+ },
+ {
+  "key": "ECURA-451",
+  "summary": "As a Patient, I should be able to view and download a Prescription",
+  "status": "Backlog",
+  "epic": "Visit Management",
+  "nc": [
+   "[Needs Clarification — the full AVS field list: the template ecura-avs-template-generic.html is named in the Req Summary but is not in the repo.]"
+  ]
+ },
+ {
+  "key": "ECURA-452",
+  "summary": "As a Patient, I should be able to answer the Physician's clarification request in my portal and be reminded before it closes, so that my visit can continue to a decision.",
+  "status": "Backlog",
+  "epic": "Visit Management",
+  "nc": [
+   "[Needs Clarification — whether the patient can attach a new photo to a clarification reply (SRS only).]",
+   "[Needs Clarification — the templates provide one \"expiring soon\" message (B6); confirm whether B6 is used for both the 24-hour and 48-hour reminders.]"
+  ]
+ },
+ {
+  "key": "ECURA-453",
+  "summary": "As a Patient, I should be able to view a referral page for a visit that was not approved or was referred, with the next step, the Physician's note and $0 charged, so that I know where to get in-person care.",
+  "status": "Backlog",
+  "epic": "Visit Management",
+  "nc": [
+   "[Needs Clarification — fallback when the patient denies location access, and the data source for urgent cares (MOM 11-02 O10).]",
+   "[Needs Clarification — the design offers a \"Specialist\" next step; the client templates give only urgent care / emergency room (B5) and primary care / urgent care (B4). Confirm the allowed levels.]",
+   "[Needs Clarification — Req Summary says the portal page shows \"the clinical reason\"; Questions Sheet R33 says the referral must NOT disclose the specific red flag, response or exclusion criteria. Confirm what reason text, if any, appears for physician declines and referrals.]"
+  ]
+ },
+ {
+  "key": "ECURA-454",
+  "summary": "As a Patient, I should be able to download my In-Person Care Recommendation as a PDF from my portal, so that I can take it with me when I seek care.",
+  "status": "Backlog",
+  "epic": "Visit Management",
+  "nc": [
+   "[Needs Clarification — Req Summary says \"referrals are pages, not files\" and the AVS is the only PDF; Questions Sheet R33 (newer, higher) requires a portal PDF. Confirm the PDF replaces the page-only rule, and whether physician referrals/declines (EPIC-REF-US-002) also get the PDF.]",
+   "[Needs Clarification — when the only red flags triggered are Redirects (start a different Ecura visit), is an In-Person Care Recommendation PDF produced, or does the patient see a redirect to the other condition instead?]"
+  ]
+ },
+ {
+  "key": "ECURA-455",
+  "summary": "As a Patient, I should be able to start a new visit from my portal without re-entering information already on file, so that I can get care for another issue quickly.",
+  "status": "Backlog",
+  "epic": "Visit Management",
+  "nc": [
+   "[Needs Clarification — the exact list of fields reused versus re-confirmed (allergies, current medications, pharmacy, card, ID).]",
+   "[Needs Clarification — whether a patient may start a new visit for a condition that already has an open visit.]"
+  ]
+ },
+ {
+  "key": "ECURA-456",
+  "summary": "As a Patient, I should be able to view, search and filter my current and past prescriptions with their pharmacy status, as read-only records with no refill request or download, so that I know what to collect and when I need a refill visit.",
+  "status": "Backlog",
+  "epic": "Visit Management",
+  "nc": [
+   "[Needs Clarification — filter values (design: All, Current, Past) and which fields search matches; no client source defines prescription search.]",
+   "[Needs Clarification — Req Summary/PRD say no refill button on this screen (\"refills are new visits\"); MOM 10-29 shows \"Start a refill visit\" on the visit card for eligible conditions and the design puts it on Prescriptions. Confirm whether a \"Start a refill visit\" link may appear here.]"
+  ]
+ },
+ {
+  "key": "ECURA-457",
+  "summary": "As a Patient, I should be able to view the consents I gave, each with its date, so that I have a record of what I agreed to.",
+  "status": "Backlog",
+  "epic": "Visit Management",
+  "nc": [
+   "[Needs Clarification — the final consent list: forms are still with Dr. Perez's lawyers (placeholders until then); the client prototype shows HIPAA consent, Telemedicine consent and SMS opt-in.]",
+   "[Needs Clarification — whether the patient can download the signed form, and whether a consent can be withdrawn or updated from the portal (prototype: \"Contact support to update consent records\").]"
+  ]
+ },
+ {
+  "key": "ECURA-458",
+  "summary": "As a Patient, I should be able to cancel my visit before the Physician decides, so that I am not charged for care I no longer need.",
+  "status": "Backlog",
+  "epic": "Visit Management",
+  "nc": [
+   "[Needs Clarification — whether patients may cancel a waiting visit (Discussion Point 54); these AC apply only if allowed.]",
+   "[Needs Clarification — whether \"Cancel my visit\" is a button on the visit or a structured message topic, and whether a confirmation step is shown.]"
+  ]
+ },
+ {
+  "key": "ECURA-459",
+  "summary": "As a Patient, I should be able to keep using my portal after my visit and messaging window end, so that I can see my records and start new visits.",
+  "status": "Backlog",
+  "epic": "Visit Management",
+  "nc": [
+   "[Needs Clarification — when the one-week window starts: visit approval (10-26) or submission of payment and questionnaire (10-29) (MOM 10-29 O2); covered by EPIC-MSG stories.]"
+  ]
+ },
+ {
+  "key": "ECURA-460",
+  "summary": "As a Patient, I should be able to download my approved note from the portal, so that I can give it to my employer or school.",
+  "status": "Backlog",
+  "epic": "Visit Management",
+  "nc": [
+   "[Needs Clarification — the provider flow (view request, write note, patient views/downloads) has not been shown (MOM 11-02 A2).]",
+   "[Needs Clarification — SRS says the card is charged when the note is issued; MOM 11-02 says the note charge is added to the visit total at intake. Confirm when the note fee is charged and whether it is charged if the visit itself is not approved.]",
+   "[Needs Clarification — the note fee: the add-on price is not set (MOM 11-02 O6, A21); the client prototype shows $39.99 for a standalone note visit.]",
+   "[Needs Clarification — whether an issued note can be corrected or reissued (SRS: \"Issued notes can't be changed\"; no client source).]"
+  ]
+ },
+ {
+  "key": "ECURA-461",
+  "summary": "As a Patient, I should be able to see my active or unfinished visit and recent records when I sign in, so that I see what needs my attention first.",
+  "status": "Backlog",
+  "epic": "Visit Management",
+  "nc": [
+   "[Needs Clarification — the message shown when the patient has no visits yet, and how many recent prescriptions and visits Home lists.]"
+  ]
+ },
+ {
+  "key": "ECURA-462",
+  "summary": "As a Patient, I should be able to leave an unfinished visit and return to the exact step later, so that I do not lose my progress.",
+  "status": "Backlog",
+  "epic": "Visit Management",
+  "nc": [
+   "[Needs Clarification — how long an unfinished visit is kept before it expires (SRS proposes 14 days, configurable; no client source) and the message shown when an expired one is opened.]",
+   "[Needs Clarification — whether the current-state question is re-asked when a patient resumes on a later day.]",
+   "[Needs Clarification — whether Ecura follows up patients who drop off mid-process (10-26 O3, drop-off capture still open).]"
+  ]
+ },
+ {
+  "key": "ECURA-463",
+  "summary": "As a Patient, I should be able to receive text updates about my visit status, so that I know when to check my portal.",
+  "status": "Backlog",
+  "epic": "Communication & Notifications",
+  "nc": [
+   "[Needs Clarification — which other events send a text (visit expiring soon, payment failed, new message reply, refund outcome)?]",
+   "[Needs Clarification — rejection text: the EMR Dev Spec says \"We were unable to approve your request at this time. Log in to your portal for details and next steps.\"; on 10-26 Dr. Perez suggested a generic \"log in for details\" notice for HIPAA reasons (10-26 O4). Which wording?]"
+  ]
+ },
+ {
+  "key": "ECURA-464",
+  "summary": "As a Patient, I should be able to receive email confirmations of key visit events, so that I have a record outside the portal.",
+  "status": "Backlog",
+  "epic": "Communication & Notifications",
+  "nc": [
+   "[Needs Clarification — the approved email amount for refill visits ($49.99 vs $39.99) and for a visit with a note add-on]",
+   "[Needs Clarification — the B-templates name {condition_name}, {medication_name} and {pharmacy_name}; the SRS rule is that email carries no condition or medication names, with details behind sign-in (DP 55). May emails name them?]",
+   "[Needs Clarification — the after-visit summary PDF is to be \"attached to the approval notification\"; is it attached to the email, or linked in the portal only?]",
+   "[Needs Clarification — use the built visit-status email wording or the Part B wording (Dr. Perez open item)?]"
+  ]
+ },
+ {
+  "key": "ECURA-465",
+  "summary": "As a Patient, I should be able to be notified once my prescription is sent to the pharmacy and see the final medication, dosage, instructions and precautions, so that I know what was prescribed even if it differs from what I chose.",
+  "status": "Backlog",
+  "epic": "Communication & Notifications",
+  "nc": [
+   "[Needs Clarification — when a prescription is corrected after transmission (original canceled, replacement issued), is the patient notified, and with what wording?]",
+   "[Needs Clarification — does the changed-medication notice say the medication changed, or only \"log in for details\", given SMS and email carry no PHI (DP 59)?]"
+  ]
+ },
+ {
+  "key": "ECURA-466",
+  "summary": "As a Patient, I should be able to give or withdraw my SMS consent and choose my email notification preferences, so that I control how I am contacted.",
+  "status": "Backlog",
+  "epic": "Communication & Notifications",
+  "nc": [
+   "[Needs Clarification — where the consent question is asked (account creation, intake consents or settings) and whether it is required to continue.]",
+   "[Needs Clarification — which emails are still sent when email updates are off (e.g. approval, payment failed, receipts)?]"
+  ]
+ },
+ {
+  "key": "ECURA-467",
+  "summary": "As a Patient who sends a message outside review hours, I should receive an automatic reply saying when it will be reviewed, and never see a blank placeholder or wording claiming my message was handled without a physician, so that replies are safe.",
+  "status": "Backlog",
+  "epic": "Structured Messaging",
+  "nc": [
+   "[Needs Clarification — which days the 7am–1am ET review hours apply (New Auto-Response Templates, open item page 2)]",
+   "[Needs Clarification — what is sent when a value is missing: drop the sentence, use alternative wording, or route to physician review]",
+   "[Needs Clarification — EMR Dev Spec §2 MESSAGES defines a field `auto_resolved` described as \"Whether autoresponder handled without physician\", which is itself prohibited wording. Confirm the field or its description is corrected]"
+  ]
+ },
+ {
+  "key": "ECURA-468",
+  "summary": "As a Patient, I should be able to report a medication I did not list or have started since my visit, and ask for my records to be sent to another clinician, so that the Physician reviews the change and records requests are handled.",
+  "status": "Backlog",
+  "epic": "Structured Messaging",
+  "nc": [
+   "[Needs Clarification — whether the list is the condition's interaction list or a wider formulary. EMR Dev Spec: \"Patient reports new medication from a predefined interaction list\"]",
+   "[Needs Clarification — no records-request screen exists in the design (\"Account deletion / records request: not present\"). Confirm what the patient supplies (receiving clinician, fax or address) and who fulfils the request]",
+   "[Needs Clarification — which of the five topics (rx_status, side_effect, not_improving, medication_question, general) each sub-option sits under]"
+  ]
+ },
+ {
+  "key": "ECURA-469",
+  "summary": "As a Patient, I should receive at most three SMS in any 24 hours, with further updates held or sent by email, and have failed deliveries retried, so that I am kept informed without being spammed.",
+  "status": "Backlog",
+  "epic": "Communication & Notifications",
+  "nc": [
+   "[Needs Clarification — whether the 24 hours is a rolling window or a calendar day]",
+   "[Needs Clarification — which of the two applies, and whether any message type (for example an emergency notice or prescription-sent confirmation) is exempt from the cap]",
+   "[Needs Clarification — no document specifies SMS retry behaviour: how many attempts, at what interval, and what happens after the final failure. The \"retries once automatically\" rule in the Dev Spec is for e-prescription transmission, not SMS]"
+  ]
+ },
+ {
+  "key": "ECURA-470",
+  "summary": "As a returning Patient with a prior visit for the same condition inside the look-back period, I should be able to answer a shorter follow-up questionnaire with my allergies and medications pre-filled, so that I do not repeat the full intake.",
+  "status": "Backlog",
+  "epic": "Condition Selection & Assessment",
+  "nc": [
+   "[Needs Clarification — no document states a default look-back period]",
+   "[Needs Clarification — which other answers are pre-filled, and whether changing a pre-filled answer re-runs the flag rules]"
+  ]
+ },
+ {
+  "key": "ECURA-471",
+  "summary": "As a Patient whose visit was declined with a request to resubmit, I should be able to start the new visit without it counting toward my condition's recurrence limit, so that I am not blocked for following the Physician's instruction.",
+  "status": "Backlog",
+  "epic": "Condition Selection & Assessment",
+  "nc": [
+   "[Needs Clarification — the Rejection Response Library has no decline reason meaning \"please resubmit\". Confirm how the provider signals this: a new decline reason, or a flag on the existing decline dialog]",
+   "[Needs Clarification — whether the original declined visit also stops counting, or only the resubmission is exempt]",
+   "[Needs Clarification — whether the resubmitted visit is charged the full fee, or treated as a continuation of the original visit at no extra charge]"
+  ]
+ },
+ {
+  "key": "ECURA-473",
+  "summary": "As a Patient starting a bridge refill, I should be able to see which medications Ecura cannot refill for my condition and why, before I answer any question, so that I do not start a visit that cannot be completed.",
+  "status": "Backlog",
+  "epic": "Condition Selection & Assessment",
+  "nc": [
+   "[Needs Clarification — methimazole and PTU are named in the story as hypothyroidism exclusions but appear in no supplied document. Confirm the full exclusion list for each of the three refill conditions]"
+  ]
+ },
+ {
+  "key": "ECURA-475",
+  "summary": "As a Patient, I should have all my health information encrypted in transit (TLS 1.2 or higher with HSTS) and at rest in the database and file storage, so that my data cannot be read if intercepted or stolen.",
+  "status": "Backlog",
+  "epic": "Platform & Non-Functional",
+  "nc": [
+   "[Needs Clarification — whether a plain-HTTP request is redirected to HTTPS or refused; the HSTS max-age and whether subdomains are included]",
+   "[Needs Clarification — the encryption standard: SRS states AES-256 (design footer also shows \"256-bit encryption\"); EMR Dev Spec allows SSE-S3 or SSE-KMS. Confirm the required algorithm and key management (provider-managed or customer-managed keys)]",
+   "[Needs Clarification — the platform must run on HIPAA-eligible infrastructure with an executed BAA before launch (Requirements Summary §6); confirm whether that is verified under this story or a separate story]"
+  ]
+ },
+ {
+  "key": "ECURA-476",
+  "summary": "As a Patient, I should have my uploaded ID, selfie, photos and lab documents stored encrypted, served only through links that expire within 15 minutes, never deletable from the interface and kept for 7 years, so that they stay private.",
+  "status": "Backlog",
+  "epic": "Platform & Non-Functional",
+  "nc": [
+   "[Needs Clarification — the Patient Portal AC let the patient \"retake or delete\" a photo during upload (AC-EPIC-IDV-US-001.2, AC-EPIC-INTAKE-US-007.2, AC-EPIC-FUL-US-007.3). Confirm that removing a photo before the visit is submitted is allowed and that the rule applies once the document is saved to the record]",
+   "[Needs Clarification — when a patient replaces ID or selfie at re-verification (after 2 years), whether the earlier ID is kept as a prior version]",
+   "[Needs Clarification — whether the 7 years run from upload or from the last patient contact (as for medical records); the EMR Dev Spec names only ID documents and lab uploads — confirm selfie, clinical and bottle photos follow the same rule; what happens after the period]"
+  ]
+ },
+ {
+  "key": "ECURA-477",
+  "summary": "As a Patient, I should have my card details handled only by the payment processor as a token, never stored by Ecura, so that my payment data is never exposed.",
+  "status": "Backlog",
+  "epic": "Platform & Non-Functional",
+  "nc": [
+   "[Needs Clarification — the exact copy; the client prototypes use \"Encrypted and processed securely. Ecura Health does not store your card number.\"]",
+   "[Needs Clarification — PCI scope: SRS states PCI SAQ A (processor-hosted fields only); confirm with the chosen processor (vendor pending, MOM 2026-11-02 O1)]",
+   "[Needs Clarification — EMR Dev Spec creates a PaymentIntent with status requires_capture at CIF submission (an authorization hold); project-context and the calls say no hold that reads as a charge. Hold or no hold? (open in Patient Portal AC-EPIC-PAY-US-005.1)]"
+  ]
+ },
+ {
+  "key": "ECURA-478",
+  "summary": "As a Patient, I should be able to reach only my own records, with every permission enforced on the server and admin access logged, so that no other user can read my data through the interface or the API.",
+  "status": "Backlog",
+  "epic": "Platform & Non-Functional",
+  "nc": [
+   "[Needs Clarification — role permissions: Physician cannot modify questionnaires or see analytics or the ledger; Staff \"probably shouldn't have access to… questioners\" (not confirmed); the full list is pending Erica's write-up (MOM 2026-11-02 A9, O9; see EPIC-USR-US-005)]",
+   "[Needs Clarification — Physician Scope: EMR Dev Spec: \"Physicians can only access patients assigned to them\"; MOM 2026-11-02 §13: a second Physician has the same clinical access as Erica. Confirm whether Physicians see all patients or only assigned ones, and how a patient is assigned]"
+  ]
+ },
+ {
+  "key": "ECURA-479",
+  "summary": "As a Super Admin, I should have medical records and chart notes kept for at least 7 years from the last patient contact with soft delete only, and SMS content and delivery logs kept for at least 1 year, so that Ecura meets record-keeping law.",
+  "status": "Backlog",
+  "epic": "Platform & Non-Functional",
+  "nc": [
+   "[Needs Clarification — some states require longer than 7 years (EMR Dev Spec §7.2); which states and periods apply, and whether the longest period is used for all patients]",
+   "[Needs Clarification — what happens when the period ends (kept, archived or purged) and who approves it]",
+   "[Needs Clarification — whether an inactive patient can still sign in or be found in patient search]",
+   "[Needs Clarification — EMR Dev Spec notes that TCPA may require longer than 1 year; confirm the period]"
+  ]
+ },
+ {
+  "key": "ECURA-480",
+  "summary": "As a Patient, I should be able to use the website and Patient Portal on a phone from 375 px wide, with camera capture for ID, selfie, bottle and clinical photos, and as a Provider use the key review screens on a phone.",
+  "status": "Backlog",
+  "epic": "Platform & Non-Functional",
+  "nc": [
+   "[Needs Clarification — 375 px is from the Thinkitive SRS; Dr. Perez asked for \"mobile friendly\" / \"mobile-first\" without a width. Confirm 375 px as the minimum and the tablet and desktop widths to test]",
+   "[Needs Clarification — which provider portal screens are the \"key review screens\" that must work on a phone (dev feedback 2026-11-04); Dr. Perez's vision says \"patients and I\" use it on phones or tablets]"
+  ]
+ },
+ {
+  "key": "ECURA-481",
+  "summary": "As a Patient, I should be able to use the website and portal to WCAG 2.1 AA on the latest two versions of Chrome, Safari, Edge and Firefox and on iOS Safari and Android Chrome, so that the service is usable by everyone.",
+  "status": "Backlog",
+  "epic": "Platform & Non-Functional",
+  "nc": [
+   "[Needs Clarification — WCAG 2.1 AA is from the Thinkitive SRS only; confirm with Dr. Perez, whether the provider portal is in scope, and whether an accessibility audit report is a deliverable]",
+   "[Needs Clarification — the browser list is from the Thinkitive SRS only; which iOS and Android versions; what an unsupported browser shows]"
+  ]
+ },
+ {
+  "key": "ECURA-482",
+  "summary": "As a Patient, I should be able to answer a short anxiety or depression screen when I report a history of either, so that the Physician knows whether online treatment is safe for me.",
+  "status": "Backlog",
+  "epic": "Condition Selection & Assessment",
+  "nc": [
+   "[Needs Clarification — the labels for scores 1 and 2 are not given in CIF v7 (the standard tool uses \"Several days\" and \"More than half the days\")]",
+   "[Needs Clarification — the wording of the anxiety and depression rejection messages, and the referral urgency for a positive screen, are not in CIF v7]"
+  ]
+ },
+ {
+  "key": "ECURA-485",
+  "summary": "As a Provider, I should be able to see the patient's reported medication allergies in a dedicated Allergy Review section, with the treatment options each one affects, so that I can confirm the safe choices quickly.",
+  "status": "Backlog",
+  "epic": "Patient Chart Review",
+  "nc": [
+   "[Needs Clarification — the 2026-11-03 design has no Allergy Review section; CIF v7 tallies hard stops, red and yellow flags separately — are Allergy Flags tallied too?]"
+  ]
+ },
+ {
+  "key": "ECURA-487",
+  "summary": "As a Provider, I should be able to see each anxiety or depression screening score on the case, so that I can judge the patient's mental-health risk at a glance.",
+  "status": "Backlog",
+  "epic": "Patient Chart Review",
+  "nc": []
+ }
+]

@@ -284,6 +284,23 @@ class BaseApi {
     return body;
   }
 
+  /**
+   * Assert the ApiResponse error envelope: { timestamp, code, message, requestId } with no data.
+   * @param {import('@playwright/test').APIResponse} response
+   * @param {number} expectedStatus — e.g., 400, 401
+   * @param {string} expectedCode — the envelope's `code`, e.g., 'VALIDATION_FAILED'
+   * @returns {Promise<any>} — parsed error body
+   */
+  async expectApiError(response, expectedStatus, expectedCode) {
+    expect(response.status()).toBe(expectedStatus);
+    const body = await response.json();
+    expect(body.code).toBe(expectedCode);
+    expect(typeof body.message).toBe('string');
+    expect(typeof body.requestId).toBe('string');
+    expect(body.data).toBeUndefined();
+    return body;
+  }
+
   // ─── CRUD Helpers ─────────────────────────────────────────────
 
   /**

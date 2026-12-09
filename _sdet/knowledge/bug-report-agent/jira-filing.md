@@ -52,6 +52,7 @@ Before creating the Jira issue, mentally verify each item. If any fails, fix it 
 
 - [ ] **Summary** uses `Feature Name || Description` format (e.g., `Sub-Organizations || Contract rows not clickable`). NOT `[SubOrg]` or `[MODULE]` bracket format.
 - [ ] **Description** is built as ADF JSON (not plain text, not markdown). Every section heading uses `strong` + `em` marks. Expected Result bullets use green `#006644`. Actual Result bullets use red `#ff5630`. Sections separated by `rule` nodes.
+- [ ] **Description content** holds only the ADF template sections below. It has NO Bug Details block (see "Never in the Jira description").
 - [ ] **Issue Link** type is `Causes` (not `Blocks`, not `Relates`). inwardIssue = user story key, outwardIssue = bug key.
 - [ ] **Environment** field is set to `QA`, `Staging`, or `Production` (not null).
 - [ ] **Screenshot** file exists at `outputs/bug-report-agent/screenshots/BUG-{MODULE}-{NNN}.png`, passed Step 4 Validate, and will be attached after issue creation (never a `capture-debug/` file). If the report says `Not captured` / `NOT_VISUAL`, tell the user before creating — attach the log/response evidence instead.
@@ -79,6 +80,14 @@ Before creating the Jira issue, mentally verify each item. If any fails, fix it 
 | Technical Analysis | Description | Include in description body |
 | Evidence | Attachments | **ALWAYS** attach screenshots, videos, logs as Jira attachments |
 | Suggested Fix | Description | Include in description body |
+
+**Never in the Jira description — the local report's Bug Details block:**
+- Do NOT add a table, list or paragraph of: Bug ID, Classification, Reproduction status, Severity, Priority,
+  Type, Portal, Module, Page / Feature, Environment, Sprint, Linked User Story, Acceptance Criterion, Duplicate
+  Check, Quality Gate or Jira Filing Status.
+- These fields stay in the local Markdown/DOCX report only. Jira carries Priority, Environment and Sprint in its
+  own fields and the story as an issue link. Severity and the rest are not repeated in Jira.
+- The description starts directly with the **Bug summary** section of the template below.
 
 **IMPORTANT — Do NOT use Labels:**
 - Do NOT add labels for portal, module, type, or any other field

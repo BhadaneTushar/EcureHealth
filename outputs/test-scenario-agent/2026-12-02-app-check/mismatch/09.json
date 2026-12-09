@@ -1,0 +1,203 @@
+{
+  "tab": "09 Settings",
+  "rows": [
+    {
+      "id": "TS-SET-001",
+      "decision": "REWRITE",
+      "reason": "No self-service profile is built: profile menu › Account shows only Sign-in & security › Change password, and name, credentials and NPI are held on the Team & access list set by the Super Admin; no client decision requires physician self-editing.",
+      "old": {
+        "Test Scenario": "Verify that the physician can open their own profile from the header menu, edit name and credentials, and see the NPI read-only",
+        "Pre-Conditions": "Physician account exists and is signed in",
+        "Test Steps": "1. Open the header menu and select Profile & licensure\n2. Read the name, credentials and NPI fields\n3. Change the name and credentials and select Save changes\n4. Try to edit the NPI\n5. Refresh the page and read the values back",
+        "Test Data": "Physician: Dr. Nadia Okafor, MD → Dr. Nadia Okafor-Reyes, MD, FAAFP; NPI 1234567893",
+        "Expected Result": "1. Profile & licensure opens from the header menu\n2. Name and credentials are editable; the NPI is shown read-only\n3. Save changes stores the edits\n4. The saved values are still shown after a refresh"
+      },
+      "set": {
+        "Test Scenario": "Verify that the physician can open their own Account page from the profile menu, that it offers only Sign-in & security › Change password, and that their name, credentials and NPI cannot be edited by the physician",
+        "Pre-Conditions": "Physician Janhavi Supekar has an account and is signed in",
+        "Test Steps": "1. Select the profile button (initials, name and role) in the header\n2. Select \"Account\"\n3. Read the sections and actions on the Account page\n4. Look for any field to edit name, credentials or NPI\n5. As Super Admin, open Configuration › Team & access and read Janhavi Supekar's Member and Credentials / NPI columns",
+        "Test Data": "Physician: Janhavi Supekar (existing QA physician)",
+        "Expected Result": "1. The profile menu opens with Account, Team & users and Sign out\n2. The Account page (/account) opens\n3. Only the section Sign-in & security with Password › \"Change password\" is shown\n4. No editable name, credentials or NPI field is offered to the physician\n5. The name, credentials and NPI are shown in the Team & access list"
+      }
+    },
+    {
+      "id": "TS-SET-003",
+      "decision": "REWRITE",
+      "reason": "The signature is uploaded by the Super Admin in Configuration › Team & access › Add user (Role & licensure › Signature › Upload signature), not on a physician profile; replacing it later is not possible because no edit-user screen exists (see TS-SET-008).",
+      "old": {
+        "Test Scenario": "Verify that the uploaded signature image is the one placed in the Physician Signature Image field of work/school notes",
+        "Pre-Conditions": "Physician signed in; a visit with a work note request is ready to approve",
+        "Test Steps": "1. Open Profile & licensure and upload a signature image\n2. Save the profile\n3. Approve the visit with the work note\n4. Download the issued note and read the signature area\n5. Upload a different signature and issue another note",
+        "Test Data": "Signature images: signature-a.png, signature-b.png (synthetic)",
+        "Expected Result": "1. The signature image uploads and is stored on the profile\n2. The issued note shows the stored image in the Physician Signature Image field\n3. A note issued after replacing the image shows the new image"
+      },
+      "set": {
+        "Test Scenario": "Verify that the signature image uploaded for a physician in Team & access › Add user is the one placed in the Physician Signature Image field of work/school notes",
+        "Pre-Conditions": "Signed in as Super Admin; a visit with a work note request is ready to approve",
+        "Test Steps": "1. Open Configuration › Team & access and select \"Add user\"\n2. Select User type \"Provider\" and fill Contact details and Role & licensure\n3. Under Signature select \"Upload signature\" and choose signature-a.png\n4. Select \"Send invite\"\n5. Sign in as the new physician and approve the visit with the work note\n6. Download the issued note and read the signature area",
+        "Test Data": "Provider: Dr. Elena Marsh, elena.marsh@example.com, (617) 555-0142, Physician (MD/DO), MD, NPI 1588667638, licensed state MA\nSignature image: signature-a.png (synthetic)",
+        "Expected Result": "1. The Add user dialog opens\n2. Provider is selected and the Role & licensure fields accept the values\n3. signature-a.png is attached under Signature\n4. The invite is sent and the physician is listed in Team & access\n5. The visit is approved with the work note\n6. The issued note shows signature-a.png in the Physician Signature Image field"
+      }
+    },
+    {
+      "id": "TS-SET-031",
+      "decision": "REWRITE",
+      "reason": "Signature upload exists only in the Add user dialog (Role & licensure › Signature › Upload signature), not on a physician profile; file rules stay TBD (OQ-w5-02).",
+      "old": {
+        "Test Scenario": "Verify how the signature upload handles an unsupported file type and an oversized image",
+        "Pre-Conditions": "Physician is editing Profile & licensure",
+        "Test Steps": "1. Upload a PDF as the signature\n2. Upload a very large image\n3. Upload a zero-byte file\n4. Read the result each time",
+        "Test Data": "Files: signature.pdf, signature-25mb.png, empty.png",
+        "Expected Result": "1. Each result is recorded against the agreed file rules (types and size TBD — OQ-w5-02)\n2. A rejected file does not replace the stored signature\n3. No note is issued with a broken signature image"
+      },
+      "set": {
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Team & access › Add user dialog open with User type \"Provider\"",
+        "Test Steps": "1. Under Signature select \"Upload signature\" and choose signature.pdf\n2. Choose signature-25mb.png\n3. Choose empty.png\n4. Read the result each time",
+        "Expected Result": "1. Each result is recorded against the agreed file rules (types and size TBD — OQ-w5-02)\n2. A rejected file is not attached to the user under Signature\n3. The invite cannot be sent with a broken signature image"
+      }
+    },
+    {
+      "id": "TS-SET-005",
+      "decision": "REWRITE",
+      "reason": "Configuration › Practice › Practice profile holds Legal name, Website, Email, Phone, Fax, Street address, City, State, ZIP with Cancel / Save; display name and logo are not in the design and review hours live on the Review hours tab, with no client decision requiring them here.",
+      "old": {
+        "Test Scenario": "Verify that an authorised user can open the practice profile and edit its details",
+        "Pre-Conditions": "Super Admin signed in; practice profile exists",
+        "Test Steps": "1. Open the practice profile\n2. Read the details shown\n3. Change one detail and save\n4. Refresh and read it back",
+        "Test Data": "Fields: practice legal name, display name, logo, address, phone, fax, support email, website, business/review hours (7am–1am ET)\nChange: practice phone (860) 555-0110 → (860) 555-0175",
+        "Expected Result": "1. The practice profile opens\n2. The detail can be changed and saved\n3. The saved value is shown after a refresh"
+      },
+      "set": {
+        "Test Scenario": "Verify that the Super Admin can open Configuration › Practice and edit and save the Practice profile details",
+        "Pre-Conditions": "Signed in as Super Admin; Practice profile saved with a phone number",
+        "Test Steps": "1. Open Configuration › Practice\n2. Read the Practice profile fields\n3. Change Phone and select \"Save\"\n4. Refresh the page and read Phone",
+        "Test Data": "Fields: Legal name, Website, Email, Phone, Fax, Street address, City, State, ZIP\nChange: Phone (860) 555-0110 → (860) 555-0175",
+        "Expected Result": "1. The Practice profile opens\n2. Legal name, Website, Email, Phone, Fax, Street address, City, State (select) and ZIP are shown with Cancel and Save\n3. The new phone is saved\n4. Phone reads (860) 555-0175 after the refresh"
+      }
+    },
+    {
+      "id": "TS-SET-008",
+      "decision": "KEEP_DEFECT",
+      "reason": "Team & access rows open nothing and there is no edit-user or change-role action, so a user's access cannot be modified after the invite; access modification is a must-have HIPAA access-control rule (45 CFR 164.308(a)(4)), so this is a defect, not a scenario change.",
+      "old": {
+        "Test Scenario": "Verify that the Super Admin can edit a user's details and change the user's role, and the user's access follows the new role",
+        "Pre-Conditions": "Staff user Marcus Bell exists",
+        "Test Steps": "1. Open Team & access and open Marcus Bell\n2. Change the mobile and save\n3. Change the role from Staff to Physician (adding NPI and licensed state) and save\n4. Sign in as Marcus Bell and check what he can reach",
+        "Test Data": "Mobile (312) 555-0163 → (312) 555-0190; role Staff → Physician, NPI 1306849450, state OH",
+        "Expected Result": "1. The details are saved\n2. The new role is saved and shown in the team list\n3. The user's access matches the new role on next sign-in"
+      }
+    },
+    {
+      "id": "TS-SET-009",
+      "decision": "KEEP_DEFECT",
+      "reason": "No disable/deactivate action exists on Team & access (Status shows only \"Invited\"), so a leaving user's access cannot be terminated; access termination is a must-have HIPAA security rule (45 CFR 164.308(a)(3)(ii)(C)).",
+      "old": {
+        "Test Scenario": "Verify that a disabled user can no longer sign in to the provider portal",
+        "Pre-Conditions": "Staff user Rosa Delgado is active and can sign in",
+        "Test Steps": "1. Confirm Rosa Delgado can sign in, then sign out\n2. As Super Admin, disable Rosa Delgado\n3. Try to sign in as Rosa Delgado with the correct password",
+        "Test Data": "Staff: Rosa Delgado, rosa.delgado@example.com",
+        "Expected Result": "1. Active → Disabled is saved and shown in the team list\n2. The correct password no longer signs her in\n3. What happens to an already open session is recorded (not stated — OQ-w5-12)"
+      }
+    },
+    {
+      "id": "TS-SET-072",
+      "decision": "KEEP_DEFECT",
+      "reason": "Depends on the missing disable action (TS-SET-009, must-have HIPAA access termination) and the Visit queue is only a shell; keep the scenario and log the defect.",
+      "old": {
+        "Test Scenario": "Verify that disabling a Physician returns their open visits to the Super Admin's queue automatically",
+        "Pre-Conditions": "A second Physician has 2 open visits assigned; the Super Admin is signed in",
+        "Test Steps": "1. As the Super Admin, disable the Physician\n2. Open the Super Admin's visit queue\n3. Open each of the 2 visits",
+        "Test Data": "Physician: Dr. Lucas Bennett, lucas.bennett@example.com; patients Maya Thornton, DOB 1991-04-12, maya.thornton@example.com and Jordan Ellis, DOB 1994-03-30, jordan.ellis@example.com",
+        "Expected Result": "1. Both visits are in the Super Admin's queue with no manual step\n2. Their answers and history are unchanged\n3. The Super Admin can decide them; no physician-to-physician transfer is offered"
+      }
+    },
+    {
+      "id": "TS-SET-042",
+      "decision": "KEEP_DEFECT",
+      "reason": "Depends on the missing disable action (TS-SET-009, must-have HIPAA access termination); Messages and Audit log are not built yet; keep the scenario.",
+      "old": {
+        "Test Scenario": "Verify that disabling a user keeps the user's history (visits decided, messages, audit entries) attributed to them",
+        "Pre-Conditions": "Physician Dr. Samuel Brandt has decided visits, sent messages and has audit entries",
+        "Test Steps": "1. Note visits, messages and audit entries attributed to Dr. Brandt\n2. Disable Dr. Brandt\n3. Reopen the same visits, messages and audit entries",
+        "Test Data": "Physician: Dr. Samuel Brandt; 3 decided visits, 2 sent messages",
+        "Expected Result": "1. The visits still show Dr. Brandt as decider\n2. The messages still show Dr. Brandt as sender\n3. The audit entries still name Dr. Brandt"
+      }
+    },
+    {
+      "id": "TS-SET-015",
+      "decision": "REWRITE",
+      "reason": "Configuration › Review hours › Weekly hours uses Opens / Closes selects (Closes marked \"Next day\") and Review days Sun–Sat toggles with time fixed to ET (no timezone setting, no Save button); no client decision requires a timezone setting.",
+      "old": {
+        "Test Scenario": "Verify that the user can set review hours (from, to, days, timezone), including hours that end after midnight, and the initial value is 7am to 1am ET",
+        "Pre-Conditions": "Authorised user signed in; review hours never changed",
+        "Test Steps": "1. Open review hours and read the initial value\n2. Set 7am to 1am (next day) ET on Monday–Friday and save\n3. Refresh and read it back",
+        "Test Data": "Hours 07:00–01:00 (next day) ET, Mon–Fri",
+        "Expected Result": "1. The initial review hours read 7am to 1am ET\n2. Hours ending after midnight are accepted and shown as next day\n3. From, to, days and timezone persist after a refresh"
+      },
+      "set": {
+        "Test Scenario": "Verify that the user can set review hours (Opens, Closes, Review days) in ET, including hours that end after midnight, and the initial value is 7am to 1am ET, 7 days a week",
+        "Pre-Conditions": "Signed in as Super Admin; review hours never changed",
+        "Test Steps": "1. Open Configuration › Review hours and read Weekly hours and \"Shown to patients\"\n2. Set Opens \"7am\" and Closes \"1am\" (Next day)\n3. Turn Review days Sun and Sat off, leaving Mon–Fri on\n4. Refresh the page and read Weekly hours and \"Shown to patients\" back",
+        "Test Data": "Opens 7am, Closes 1am (Next day), ET; Review days Mon–Fri",
+        "Expected Result": "1. Weekly hours read 7am to 1am with all 7 Review days on, the current time is shown in ET, and \"Shown to patients\" reads \"7am–1am ET, 7 days a week\"\n2. 1am is accepted as a Closes time and marked \"Next day\"\n3. Sun and Sat show off and Mon–Fri on\n4. Opens, Closes and Review days persist after the refresh and \"Shown to patients\" reflects Mon–Fri"
+      }
+    },
+    {
+      "id": "TS-SET-021",
+      "decision": "REWRITE",
+      "reason": "Licences are per physician in Configuration › Eligibility › Physician licensed states: \"Add licence\" takes only a state and the row shows Licence no. \"—\" and Expires \"Pending verification\" (filled by verification, not typed), with a bin to remove; this matches the per-physician licensed-states decision (unlicensed-state-hard-stop.md).",
+      "old": {
+        "Test Scenario": "Verify that the Super Admin can add a licence with state, licence number, status and expiry date for any physician, and edit, renew or remove it",
+        "Pre-Conditions": "Super Admin signed in; Physician Dr. Nadia Okafor exists",
+        "Test Steps": "1. Add a licence with state, number, status and expiry\n2. Edit its expiry date\n3. Remove it\n4. Refresh after each step",
+        "Test Data": "Licence: Michigan, 4301098765, Active, expires 2028-06-30",
+        "Expected Result": "1. The licence is added with all four fields\n2. The edit is saved\n3. The removed licence no longer shows"
+      },
+      "set": {
+        "Test Scenario": "Verify that the Super Admin can add a licensed state for a physician in Configuration › Eligibility › Physician licensed states, see it as pending verification, and remove it",
+        "Pre-Conditions": "Signed in as Super Admin; physician Janhavi Supekar exists",
+        "Test Steps": "1. Open Configuration › Eligibility › Physician licensed states for Janhavi Supekar\n2. Choose Michigan in \"Add a licensed state…\" and select \"Add licence\"\n3. Read the new row's State, Licence no. and Expires\n4. Select \"Publish\" and refresh the page\n5. Select the bin on the Michigan row, select \"Publish\" and refresh the page",
+        "Test Data": "Physician: Janhavi Supekar; state Michigan (MI)",
+        "Expected Result": "1. Janhavi Supekar's licensed states are listed with the pending and state counts\n2. A Michigan row is added and the state count goes up by 1\n3. The row shows State Michigan, Licence no. \"—\" and Expires \"Pending verification\"\n4. The Michigan row is still shown after the refresh\n5. The Michigan row is removed and stays removed after the refresh"
+      }
+    },
+    {
+      "id": "TS-SET-058",
+      "decision": "REWRITE",
+      "reason": "Add licence takes only a state (Licence no. and Expires are set by verification and show \"—\" / \"Pending verification\"), so the missing-number and missing/past-expiry entry cases cannot be entered; the scenario now checks the no-state case and that a pending licence is not treated as licensed.",
+      "old": {
+        "Test Scenario": "Verify how a licence with a missing state, number or expiry date, or a past expiry date, is handled on save",
+        "Pre-Conditions": "Physician adding a licence",
+        "Test Steps": "1. Save with no state\n2. Save with no number\n3. Save with no expiry date\n4. Save with an expiry date in the past",
+        "Test Data": "Licence: Michigan, 4301098765, Active, 2024-01-31",
+        "Expected Result": "1. Each case is handled per the agreed rule (TBD — OQ-w5-26)\n2. An incomplete licence does not make a state count as licensed"
+      },
+      "set": {
+        "Test Scenario": "Verify how Add licence handles no state chosen, and that a newly added licence stays pending verification and does not make the state count as licensed",
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Eligibility › Physician licensed states open for Janhavi Supekar",
+        "Test Steps": "1. Select \"Add licence\" with no state chosen\n2. Choose Michigan in \"Add a licensed state…\" and select \"Add licence\"\n3. Read the row's Licence no. and Expires\n4. Read the physician's pending count",
+        "Test Data": "Physician: Janhavi Supekar; state Michigan (MI)",
+        "Expected Result": "1. No row is added without a state (exact handling per the agreed rule, TBD — OQ-w5-26)\n2. A Michigan row is added\n3. Licence no. shows \"—\" and Expires shows \"Pending verification\"\n4. The pending count includes Michigan; a pending licence does not make Michigan count as licensed"
+      }
+    },
+    {
+      "id": "TS-SET-068",
+      "decision": "REWRITE",
+      "reason": "There is no role-permissions page; permissions are set per user in Configuration › Team & access › Add user › Permissions checkboxes, so the all-off / all-on check is done on two users.",
+      "old": {
+        "Test Scenario": "Verify that a role with every permission removed and a role with every permission granted both behave correctly",
+        "Pre-Conditions": "Super admin signed in with the role permissions page open",
+        "Test Steps": "1. Remove every permission from a test role and save\n2. Sign in as a user with that role and note what is reachable\n3. Grant every permission to the role and save\n4. Sign in again and confirm what is reachable",
+        "Test Data": "A test role with all permissions off, then all on",
+        "Expected Result": "1. With no permissions the user can sign in but reaches nothing beyond a clear no-permission message, with no blank or broken screens\n2. With every permission the user reaches everything the role allows\n3. Neither state leaves the account unusable or over-privileged by accident"
+      },
+      "set": {
+        "Test Scenario": "Verify that a user invited with every Permission unchecked and a user invited with every Permission checked both behave correctly",
+        "Pre-Conditions": "Signed in as Super Admin; Configuration › Team & access open",
+        "Test Steps": "1. Select \"Add user\", choose User type \"Staff\", fill Contact details, uncheck every Permission and select \"Send invite\"\n2. Accept the invite, sign in as that user and note what is reachable\n3. Select \"Add user\", choose User type \"Provider\", fill Contact details and Role & licensure, check every Permission and select \"Send invite\"\n4. Accept the invite, sign in as that user and note what is reachable",
+        "Test Data": "Permissions: Review & decide visits, Message patients, View patient records, Edit catalogue & questionnaires, Manage team & billing\nAll off: Staff Priya Raman, priya.raman@example.com, (312) 555-0127\nAll on: Provider Dr. Owen Hart, owen.hart@example.com, (617) 555-0188, Physician (MD/DO), MD, NPI 1497758544, licensed state MA",
+        "Expected Result": "1. The Staff user is invited with no Permissions\n2. The user can sign in but reaches nothing beyond a clear no-permission message, with no blank or broken screens\n3. The Provider is invited with all five Permissions\n4. The user reaches everything the five Permissions allow, and neither user is left unusable or over-privileged by accident"
+      }
+    }
+  ]
+}
