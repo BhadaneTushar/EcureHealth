@@ -1,0 +1,199 @@
+{
+  "source": "1BIIMzz35yZv-DSY4zYb4KH1vLFELw5PfBEYcyx9Dy6E → tab \"03 Location & Pharmacy\"",
+  "totals": "Pass 14 · Fail 7 · Unable to Execute 21 · Invalid 0 · Not run 0",
+  "failed": [
+    {
+      "id": "TS-FUL-004",
+      "title": "Searching by pharmacy name, ZIP code or a different address refreshes both list and map",
+      "moduleTypePriority": "Search pharmacy / P2",
+      "userStory": null,
+      "role": "Patient",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://patient.qa.ecurahealth.com/visit (title \"Patient portal · Ecura Health\")",
+      "consoleErrors": "none",
+      "failedRequests": "none",
+      "httpErrors": "none",
+      "results": "`outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/results.json` (id TS-FUL-004)",
+      "steps": [
+        "Signed in as a patient whose questionnaire was accepted; continue past the ID step to the pharmacy step \"Where should we send your prescription?\"",
+        "Search ZIP 33132, then ZIP 33131",
+        "Try to search by the name \"Bayside\" in the only search field"
+      ],
+      "expected": "search by name, ZIP or address",
+      "actual": "the step has 1 search field (ZIP code, digits only): typing \"Bayside\" leaves it \"\"; there is no name or address search",
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-004-a1-searching-by-pharmacy-name-or-a-differen.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-004-a1-searching-by-pharmacy-name-or-a-differen.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "None found (ECURA bugs searched 2026-12-07)"
+    },
+    {
+      "id": "TS-FUL-009",
+      "title": "Ticking \"Save as my preferred pharmacy\" stores the chosen pharmacy on the patient record",
+      "moduleTypePriority": "Preferred pharmacy / P2",
+      "userStory": null,
+      "role": "Patient",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://patient.qa.ecurahealth.com/visit (title \"Patient portal · Ecura Health\")",
+      "consoleErrors": "none",
+      "failedRequests": "none",
+      "httpErrors": "none",
+      "results": "`outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/results.json` (id TS-FUL-009)",
+      "steps": [
+        "Signed in as a patient whose questionnaire was accepted; continue past the ID step to the pharmacy step \"Where should we send your prescription?\"",
+        "Enter ZIP 33132, select Find pharmacies and choose the pharmacy; look for \"Save as my preferred pharmacy\""
+      ],
+      "expected": "\"Save as my preferred pharmacy\" option",
+      "actual": "the pharmacy step has no \"Save as my preferred pharmacy\" option (the save request always sends saveAsPreferred: false)",
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-009-a1-save-as-my-preferred-pharmacy-can-be-tic.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-009-a1-save-as-my-preferred-pharmacy-can-be-tic.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "None found (ECURA bugs searched 2026-12-07)"
+    },
+    {
+      "id": "TS-FUL-019",
+      "title": "First-visit patient is asked for the home address after the questionnaire is accepted at Submit and after the ID step, before the pharmacy and card steps",
+      "moduleTypePriority": "Home address / P2",
+      "userStory": null,
+      "role": "Patient",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://patient.qa.ecurahealth.com/visit (title \"Patient portal · Ecura Health\")",
+      "consoleErrors": "none",
+      "failedRequests": "none",
+      "httpErrors": "none",
+      "results": "`outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/results.json` (id TS-FUL-019)",
+      "steps": [
+        "First-visit patient whose questionnaire was accepted at Submit; continue into \"ID, pharmacy & payment\"",
+        "Go Back to the first step, then walk forward with Continue through every step, noting each step title"
+      ],
+      "expected": "order: photos → ID → home address → pharmacy → consents → card",
+      "actual": "steps shown: Step 1 of 4: Verify your identity → Step 2 of 4: Where should we send your prescription? → Step 3 of 4: Do you need a work or school note with your prescription? → Step 4 of 4: Pay for your visit. No home address step anywhere in the visit",
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-019-a1-home-address-is-asked-once-after-id-and-.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-019-a1-home-address-is-asked-once-after-id-and-.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "None found (ECURA bugs searched 2026-12-07)"
+    },
+    {
+      "id": "TS-FUL-065",
+      "title": "Every pharmacy result shows its name, full address and distance",
+      "moduleTypePriority": "Find pharmacy / P2",
+      "userStory": null,
+      "role": "Patient",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://patient.qa.ecurahealth.com/visit (title \"Patient portal · Ecura Health\")",
+      "consoleErrors": "none",
+      "failedRequests": "none",
+      "httpErrors": "none",
+      "results": "`outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/results.json` (id TS-FUL-065)",
+      "steps": [
+        "Signed in as a patient whose questionnaire was accepted; continue past the ID step to the pharmacy step \"Where should we send your prescription?\"",
+        "Enter ZIP 33132 and select Find pharmacies"
+      ],
+      "expected": "name, full address and distance on each result",
+      "actual": "result shows \"Bayside Pharmacy 100 Biscayne Blvd, Miami, FL 33132\" — name and address, no distance (the search returns distanceMiles: null)",
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-065-a1-every-result-shows-a-name-a-full-address.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-065-a1-every-result-shows-a-name-a-full-address.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "None found (ECURA bugs searched 2026-12-07)"
+    },
+    {
+      "id": "TS-FUL-069",
+      "title": "A pharmacy chosen without ticking \"Save as my preferred pharmacy\" is saved as preferred only on a first visit with no preferred pharmacy yet",
+      "moduleTypePriority": "Preferred pharmacy / P3",
+      "userStory": null,
+      "role": "Patient",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://patient.qa.ecurahealth.com/account (title \"Patient portal · Ecura Health\")",
+      "consoleErrors": "Failed to load resource: the server responded with a status of 401 (); Failed to load resource: the server responded with a status of 401 ()",
+      "failedRequests": "none",
+      "httpErrors": "401 GET https://api.qa.ecurahealth.com/api/v1/patient/visits; 401 GET https://api.qa.ecurahealth.com/api/v1/public/review-hours",
+      "results": "`outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/results.json` (id TS-FUL-069)",
+      "steps": [
+        "First-visit patient with no preferred pharmacy chose Bayside Pharmacy on the visit (no \"Save as my preferred pharmacy\" option exists to tick); open Settings > Pharmacy"
+      ],
+      "expected": "the first-visit pharmacy is saved as preferred",
+      "actual": "visit pharmacy: Bayside Pharmacy, Miami FL; preferred pharmacy on record: none; Settings > Pharmacy shows: \"Choose No preferred pharmacy yet.\"",
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-069-a1-on-a-first-visit-the-chosen-pharmacy-bec.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-069-a1-on-a-first-visit-the-chosen-pharmacy-bec.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "None found (ECURA bugs searched 2026-12-07)"
+    },
+    {
+      "id": "TS-FUL-078",
+      "title": "Only a five-digit ZIP code searches for a pharmacy, with four and six digits refused",
+      "moduleTypePriority": "Pharmacy search / P1",
+      "userStory": null,
+      "role": "Patient",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://patient.qa.ecurahealth.com/visit (title \"Patient portal · Ecura Health\")",
+      "consoleErrors": "none",
+      "failedRequests": "none",
+      "httpErrors": "none",
+      "results": "`outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/results.json` (id TS-FUL-078)",
+      "steps": [
+        "Signed in as a patient whose questionnaire was accepted; continue past the ID step to the pharmacy step \"Where should we send your prescription?\"",
+        "Enter \"3314\" in ZIP code and try Find pharmacies",
+        "Enter \"33145\" in ZIP code and try Find pharmacies",
+        "Enter \"331450\" in ZIP code and try Find pharmacies",
+        "Enter \"3314\" and look for the format explanation"
+      ],
+      "expected": "a validation message explaining the format",
+      "actual": "no validation message is shown for a 4-digit ZIP: Find pharmacies is only disabled; the placeholder \"e.g. 06510\" is the only format hint",
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-078-a1-four-and-six-digits-are-refused-with-the.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-078-a1-four-and-six-digits-are-refused-with-the.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "None found (ECURA bugs searched 2026-12-07)"
+    },
+    {
+      "id": "TS-FUL-080",
+      "title": "A search returning nothing, exactly one result, or more results than fit on screen each behave correctly",
+      "moduleTypePriority": "Pharmacy search / P1",
+      "userStory": null,
+      "role": "Patient",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://patient.qa.ecurahealth.com/visit (title \"Patient portal · Ecura Health\")",
+      "consoleErrors": "none",
+      "failedRequests": "none",
+      "httpErrors": "none",
+      "results": "`outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/results.json` (id TS-FUL-080)",
+      "steps": [
+        "Signed in as a patient whose questionnaire was accepted; continue past the ID step to the pharmacy step \"Where should we send your prescription?\"",
+        "Enter ZIP 35203 and select Find pharmacies",
+        "Enter ZIP 33132 (one pharmacy), select Find pharmacies and choose it"
+      ],
+      "expected": "message naming the next action",
+      "actual": "message: \"No pharmacies found in 35203.\" (names no next action)",
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-080-a1-no-results-shows-a-helpful-message-namin.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-080-a1-no-results-shows-a-helpful-message-namin.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "None found (ECURA bugs searched 2026-12-07)"
+    }
+  ]
+}

@@ -1,0 +1,531 @@
+{
+  "source": "1BIIMzz35yZv-DSY4zYb4KH1vLFELw5PfBEYcyx9Dy6E → tab \"02 Account & Identity\"",
+  "totals": "Pass 66 · Fail 19 · Unable to Execute 41 · Invalid 0 · Not run 0",
+  "failed": [
+    {
+      "id": "TS-AUTH-005",
+      "title": "A Pending activation account has no password yet, so signing in with its email and any password gets the generic error and no hint that the account exists",
+      "moduleTypePriority": "Sign in / P2",
+      "userStory": null,
+      "role": "Patient",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://patient.qa.ecurahealth.com/sign-in (title \"Patient portal · Ecura Health\")",
+      "consoleErrors": "Failed to load resource: the server responded with a status of 403 ()",
+      "failedRequests": "none",
+      "httpErrors": "403 POST https://api.qa.ecurahealth.com/api/v1/auth/login",
+      "results": "`outputs/scenario-runner-agent/02-account-identity-2026-12-07/results.json` (id TS-AUTH-005)",
+      "steps": [
+        "Open the sign-in page",
+        "Enter the email of a Pending activation account with any password and select Sign in",
+        "Open the sign-in page again"
+      ],
+      "expected": "same \"Email or password is incorrect.\" as an unregistered email",
+      "actual": "403 ACCOUNT_NOT_ACTIVATED | Activate your account Enter the 6-digit code we sent to <user>+ecura-w1207b1206. Activation code Verify code Resend code in 30s Back to sign in",
+      "evidence": [
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-005-a1-pending-activation-email-with-any-passwo.png",
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-005-a1-pending-activation-email-with-any-passwo.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "None found (ECURA bugs searched 2026-12-07)"
+    },
+    {
+      "id": "TS-AUTH-027",
+      "title": "New email is saved only after the code sent to it is entered, and sign-in then uses the new email",
+      "moduleTypePriority": "Change email / P1",
+      "userStory": null,
+      "role": "Patient",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://patient.qa.ecurahealth.com/account (title \"Patient portal · Ecura Health\")",
+      "consoleErrors": "none",
+      "failedRequests": "none",
+      "httpErrors": "none",
+      "results": "`outputs/scenario-runner-agent/02-account-identity-2026-12-07/results.json` (id TS-AUTH-027)",
+      "steps": [
+        "Signed in; open Settings > Profile and select Edit"
+      ],
+      "expected": "a way to change the email",
+      "actual": "Email address is a disabled (read-only) field in Edit personal information; “change email” controls in Settings: 0",
+      "evidence": [
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-027-a1-the-patient-can-change-the-email-saved-a.png",
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-027-a1-the-patient-can-change-the-email-saved-a.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "None found (ECURA bugs searched 2026-12-07)"
+    },
+    {
+      "id": "TS-AUTH-088",
+      "title": "Account creation has a required checkbox acknowledging the prior-authorization policy, and the account cannot be created until it is ticked",
+      "moduleTypePriority": "Create account / P1",
+      "userStory": null,
+      "role": "Visitor (signed out)",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "2",
+      "pageUrl": "https://site.qa.ecurahealth.com/visit/5c245b42-4d26-4bfd-9eb6-d2a4bb1a2ee6 (title \"Online visit · Ecura Health\")",
+      "consoleErrors": "none",
+      "failedRequests": "none",
+      "httpErrors": "none",
+      "results": "`outputs/scenario-runner-agent/02-account-identity-2026-12-07/results.json` (id TS-AUTH-088)",
+      "steps": [
+        "Open the UTI eligibility form (the only account-creation screen on QA) and fill it"
+      ],
+      "expected": "required checkbox stating Ecura Health does not complete prior authorization requests",
+      "actual": "checkboxes on the form: 0; \"prior authorization\" text on the form: no; Check eligibility is enabled without any acknowledgement: true",
+      "evidence": [
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-088-a1-locator-or-automation-failure.png",
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-088-a1-locator-or-automation-failure.aria.yml",
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-088-a2-a-required-prior-authorization-acknowled.png",
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-088-a2-a-required-prior-authorization-acknowled.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "ECURA-504 (Review by QA) - Prior-authorization acknowledgement checkbox is missing on account creation; still reproduced on QA 2026-12-07"
+    },
+    {
+      "id": "TS-AUTH-047",
+      "title": "Eligibility submit with an email that already has an account is refused with the duplicate-email message",
+      "moduleTypePriority": "Create account / P1",
+      "userStory": null,
+      "role": "Visitor (signed out)",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://site.qa.ecurahealth.com/visit/5c245b42-4d26-4bfd-9eb6-d2a4bb1a2ee6 (title \"Online visit · Ecura Health\")",
+      "consoleErrors": "Failed to load resource: the server responded with a status of 409 ()",
+      "failedRequests": "none",
+      "httpErrors": "409 POST https://api.qa.ecurahealth.com/api/v1/auth/patients/register",
+      "results": "`outputs/scenario-runner-agent/02-account-identity-2026-12-07/results.json` (id TS-AUTH-047)",
+      "steps": [
+        "Open the UTI eligibility form and fill it with the email of an existing patient account",
+        "Select Check eligibility"
+      ],
+      "expected": "both links shown",
+      "actual": "Sign in link: no; Reset password link: no (the message is plain text)",
+      "evidence": [
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-047-a1-sign-in-and-reset-password-links-are-off.png",
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-047-a1-sign-in-and-reset-password-links-are-off.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "None found (ECURA bugs searched 2026-12-07)"
+    },
+    {
+      "id": "TS-WEB-054",
+      "title": "After the password is set the patient sets up the second factor (email or SMS code), then the account becomes Active and the chosen condition's questionnaire opens",
+      "moduleTypePriority": "Activation / P1",
+      "userStory": null,
+      "role": "Patient",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://patient.qa.ecurahealth.com/visit (title \"Patient portal · Ecura Health\")",
+      "consoleErrors": "none",
+      "failedRequests": "none",
+      "httpErrors": "none",
+      "results": "`outputs/scenario-runner-agent/02-account-identity-2026-12-07/results.json` (id TS-WEB-054)",
+      "steps": [
+        "Set the password",
+        "Choose SMS for sign-in codes and enter the code sent",
+        "Check sign-in state and page shown",
+        "Check the account status"
+      ],
+      "expected": "second-factor step after the password step",
+      "actual": "no second-factor step: straight after Set password & continue the patient is signed in on /visit (Health questions UTI $39.99 Charged only if approved)",
+      "evidence": [
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-web-054-a1-a-second-factor-set-up-step-email-and-sm.png",
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-web-054-a1-a-second-factor-set-up-step-email-and-sm.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "None found (ECURA bugs searched 2026-12-07)"
+    },
+    {
+      "id": "TS-WEB-056",
+      "title": "Double-clicking \"Set password & continue\" activates once with no error",
+      "moduleTypePriority": "Set password / P3",
+      "userStory": null,
+      "role": "Patient (pending activation)",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://patient.qa.ecurahealth.com/visit (title \"Patient portal · Ecura Health\")",
+      "consoleErrors": "Failed to load resource: the server responded with a status of 400 ()",
+      "failedRequests": "none",
+      "httpErrors": "400 POST https://api.qa.ecurahealth.com/api/v1/auth/activation/complete",
+      "results": "`outputs/scenario-runner-agent/02-account-identity-2026-12-07/results.json` (id TS-WEB-056)",
+      "steps": [
+        "Open the activation link, enter the emailed code and select Verify code",
+        "Enter Harbor#2026 in both fields and double-click Set password & continue"
+      ],
+      "expected": "activated once; questionnaire opens once; no error shown",
+      "actual": "activation requests: 400, 200; now on /visit; notifications shown: “That code isn't right. Check your email and try again.” and “Welcome, Daniel”",
+      "evidence": [
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-web-056-a1-double-clicking-set-password-continue-ac.png",
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-web-056-a1-double-clicking-set-password-continue-ac.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "None found (ECURA bugs searched 2026-12-07)"
+    },
+    {
+      "id": "TS-AUTH-049",
+      "title": "Resend code is disabled until 60 seconds after the last code was sent",
+      "moduleTypePriority": "Resend code / P2",
+      "userStory": null,
+      "role": "Patient (pending activation)",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://patient.qa.ecurahealth.com/activate (title \"Patient portal · Ecura Health\")",
+      "consoleErrors": "none",
+      "failedRequests": "none",
+      "httpErrors": "none",
+      "results": "`outputs/scenario-runner-agent/02-account-identity-2026-12-07/results.json` (id TS-AUTH-049)",
+      "steps": [
+        "Open the activation link of a Pending activation account",
+        "Watch Resend code until it becomes enabled"
+      ],
+      "expected": "disabled for 60 s (countdown from 60s), enabled at 60 s",
+      "actual": "first shown as \"Resend code in 30s\" (disabled: true); became \"Resend code\" (enabled: true) about 30 s after the screen opened",
+      "evidence": [
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-049-a1-resend-code-is-disabled-with-a-countdown.png",
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-049-a1-resend-code-is-disabled-with-a-countdown.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "None found (ECURA bugs searched 2026-12-07)"
+    },
+    {
+      "id": "TS-AUTH-086",
+      "title": "\"Wrong email? Change it\" on the code screen sends a new code to the corrected email and the old code stops working",
+      "moduleTypePriority": "Activation / P2",
+      "userStory": null,
+      "role": "Patient (pending activation)",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://patient.qa.ecurahealth.com/activate (title \"Patient portal · Ecura Health\")",
+      "consoleErrors": "none",
+      "failedRequests": "none",
+      "httpErrors": "none",
+      "results": "`outputs/scenario-runner-agent/02-account-identity-2026-12-07/results.json` (id TS-AUTH-086)",
+      "steps": [
+        "Open the activation code screen of a Pending activation account"
+      ],
+      "expected": "\"Wrong email? Change it\" control",
+      "actual": "no such control; the code screen has only: Ecura Health home | Verify code | Resend code in 30s",
+      "evidence": [
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-086-a1-wrong-email-change-it-is-offered-on-the-.png",
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-086-a1-wrong-email-change-it-is-offered-on-the-.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "None found (ECURA bugs searched 2026-12-07)"
+    },
+    {
+      "id": "TS-AUTH-083",
+      "title": "Resend code works up to 5 times per hour; a 6th request within the hour sends no code",
+      "moduleTypePriority": "Resend code / P2",
+      "userStory": null,
+      "role": "Patient (pending activation)",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://patient.qa.ecurahealth.com/activate (title \"Patient portal · Ecura Health\")",
+      "consoleErrors": "none",
+      "failedRequests": "none",
+      "httpErrors": "none",
+      "results": "`outputs/scenario-runner-agent/02-account-identity-2026-12-07/results.json` (id TS-AUTH-083)",
+      "steps": [
+        "For one Pending activation account request Resend code 8 times, 33 to 66 seconds apart (13:43–13:54 UTC), then open its activation code screen",
+        "On the code screen wait for Resend code and select it"
+      ],
+      "expected": "a clear message that the limit is reached",
+      "actual": "resend → 200 CODE_SENT; the screen shows no limit message, only the countdown again: Verify code Resend code in 29s",
+      "evidence": [
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-083-a1-the-6th-request-shows-a-clear-message.png",
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-083-a1-the-6th-request-shows-a-clear-message.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "None found (ECURA bugs searched 2026-12-07)"
+    },
+    {
+      "id": "TS-AUTH-053",
+      "title": "Sign-in page shows the Email field, the Password field, the Forgot password link and the \"Resend activation code\" link, each labelled",
+      "moduleTypePriority": "Sign in / P2",
+      "userStory": null,
+      "role": "Patient",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://patient.qa.ecurahealth.com/sign-in (title \"Patient portal · Ecura Health\")",
+      "consoleErrors": "none",
+      "failedRequests": "none",
+      "httpErrors": "none",
+      "results": "`outputs/scenario-runner-agent/02-account-identity-2026-12-07/results.json` (id TS-AUTH-053)",
+      "steps": [
+        "Open the patient portal sign-in page"
+      ],
+      "expected": "\"Resend activation code\" link on Sign in",
+      "actual": "no \"Resend activation code\" link on the page; controls: | Forgot password? | | Sign in",
+      "evidence": [
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-053-a1-resend-activation-code-link-is-present.png",
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-053-a1-resend-activation-code-link-is-present.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "None found (ECURA bugs searched 2026-12-07)"
+    },
+    {
+      "id": "TS-AUTH-057",
+      "title": "Date of birth can be corrected only through Ecura support; a corrected date that makes the patient under 18 is a hard stop at the next submission",
+      "moduleTypePriority": "Profile / P1",
+      "userStory": null,
+      "role": "Patient",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://patient.qa.ecurahealth.com/account (title \"Patient portal · Ecura Health\")",
+      "consoleErrors": "Failed to load resource: the server responded with a status of 400 ()",
+      "failedRequests": "none",
+      "httpErrors": "400 PUT https://api.qa.ecurahealth.com/api/v1/patient/profile",
+      "results": "`outputs/scenario-runner-agent/02-account-identity-2026-12-07/results.json` (id TS-AUTH-057)",
+      "steps": [
+        "Open Settings > Profile and select Edit",
+        "Change Date of birth to 1991-04-13 and select Save changes",
+        "Select Edit, enter a date of birth 17 years ago and select Save changes",
+        "Set Date of birth back to 1991-04-12 and save"
+      ],
+      "expected": "patient cannot edit date of birth",
+      "actual": "the dialog has an editable “Date of birth” field; changing it to 1991-04-13 and Save changes → 200 UPDATED saved=true; Profile then shows “Apr 13, 1991”",
+      "evidence": [
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-057-a1-date-of-birth-can-be-corrected-only-thro.png",
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-057-a1-date-of-birth-can-be-corrected-only-thro.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "None found (ECURA bugs searched 2026-12-07)"
+    },
+    {
+      "id": "TS-AUTH-058",
+      "title": "Sex assigned at birth is read-only in Profile",
+      "moduleTypePriority": "Profile / P2",
+      "userStory": null,
+      "role": "Patient",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://patient.qa.ecurahealth.com/account (title \"Patient portal · Ecura Health\")",
+      "consoleErrors": "none",
+      "failedRequests": "none",
+      "httpErrors": "none",
+      "results": "`outputs/scenario-runner-agent/02-account-identity-2026-12-07/results.json` (id TS-AUTH-058)",
+      "steps": [
+        "Open Settings > Profile and select Edit",
+        "Change Sex assigned at birth to Male and select Save changes",
+        "Set Sex assigned at birth back to Female and save"
+      ],
+      "expected": "read-only field, no edit control",
+      "actual": "the Edit personal information dialog has an enabled “Sex assigned at birth” drop-down; choosing Male and Save changes → 200 UPDATED saved=true; Profile then shows “Male”",
+      "evidence": [
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-058-a1-sex-assigned-at-birth-is-read-only-with-.png",
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-058-a1-sex-assigned-at-birth-is-read-only-with-.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "None found (ECURA bugs searched 2026-12-07)"
+    },
+    {
+      "id": "TS-AUTH-060",
+      "title": "A patient who does not know the current password is routed to Forgot password and regains access",
+      "moduleTypePriority": "Change password / P3",
+      "userStory": null,
+      "role": "Patient",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://patient.qa.ecurahealth.com/account (title \"Patient portal · Ecura Health\")",
+      "consoleErrors": "none",
+      "failedRequests": "none",
+      "httpErrors": "none",
+      "results": "`outputs/scenario-runner-agent/02-account-identity-2026-12-07/results.json` (id TS-AUTH-060)",
+      "steps": [
+        "Signed in; open Settings > Sign-in & security and select Change",
+        "Leave Current password empty, enter a valid new password twice and select Update password"
+      ],
+      "expected": "a Forgot password route from Change password",
+      "actual": "the Change password dialog has no Forgot password link or hint; the only route is to log out and use Forgot password? on the sign-in page",
+      "evidence": [
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-060-a1-forgot-password-is-offered-as-the-route.png",
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-060-a1-forgot-password-is-offered-as-the-route.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "None found (ECURA bugs searched 2026-12-07)"
+    },
+    {
+      "id": "TS-AUTH-062",
+      "title": "Answers in an unfinished visit are kept as a draft on idle timeout and restored after the next sign-in",
+      "moduleTypePriority": "Idle timeout / P2",
+      "userStory": null,
+      "role": "Patient",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://patient.qa.ecurahealth.com/visit (title \"Patient portal · Ecura Health\")",
+      "consoleErrors": "none",
+      "failedRequests": "GET https://api.qa.ecurahealth.com/api/v1/public/review-hours — net::ERR_ABORTED",
+      "httpErrors": "none",
+      "results": "`outputs/scenario-runner-agent/02-account-identity-2026-12-07/results.json` (id TS-AUTH-062)",
+      "steps": [
+        "Sign in as a patient with an unfinished first visit: enter the email and password and select Sign in",
+        "Enter the emailed code and select Verify",
+        "Answer the first questions of the assessment",
+        "Leave the assessment idle for 2 hours",
+        "Sign in again: enter the email and password and select Sign in",
+        "Enter the emailed code and select Verify",
+        "Look at the assessment",
+        "Go Back through the answered questions"
+      ],
+      "expected": "a current-state confirmation on resuming",
+      "actual": "no state question is shown on resuming; the assessment opens directly on the health questions",
+      "evidence": [
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-062-a1-the-patient-re-confirms-the-current-stat.png",
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-062-a1-the-patient-re-confirms-the-current-stat.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "None found (ECURA bugs searched 2026-12-07)"
+    },
+    {
+      "id": "TS-AUTH-064",
+      "title": "A patient who closed the activation page or lost the email gets a new code through \"Resend activation code\" on Sign in",
+      "moduleTypePriority": "Activation / P3",
+      "userStory": null,
+      "role": "Patient",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://patient.qa.ecurahealth.com/sign-in (title \"Patient portal · Ecura Health\")",
+      "consoleErrors": "none",
+      "failedRequests": "none",
+      "httpErrors": "none",
+      "results": "`outputs/scenario-runner-agent/02-account-identity-2026-12-07/results.json` (id TS-AUTH-064)",
+      "steps": [
+        "Open the patient portal sign-in page"
+      ],
+      "expected": "\"Resend activation code\" link",
+      "actual": "no \"Resend activation code\" link; the page offers only Email, Password, Forgot password? and Sign in",
+      "evidence": [
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-064-a1-resend-activation-code-is-offered-on-sig.png",
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-064-a1-resend-activation-code-is-offered-on-sig.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "None found (ECURA bugs searched 2026-12-07)"
+    },
+    {
+      "id": "TS-AUTH-085",
+      "title": "\"Resend activation code\" shows the same message for a pending, an active and an unknown email, and sends a code only to the pending account",
+      "moduleTypePriority": "Activation / P1",
+      "userStory": null,
+      "role": "Patient",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://patient.qa.ecurahealth.com/sign-in (title \"Patient portal · Ecura Health\")",
+      "consoleErrors": "Failed to load resource: the server responded with a status of 403 (); Failed to load resource: the server responded with a status of 401 ()",
+      "failedRequests": "none",
+      "httpErrors": "403 POST https://api.qa.ecurahealth.com/api/v1/auth/login; 401 POST https://api.qa.ecurahealth.com/api/v1/auth/login",
+      "results": "`outputs/scenario-runner-agent/02-account-identity-2026-12-07/results.json` (id TS-AUTH-085)",
+      "steps": [
+        "Open the patient portal sign-in page",
+        "Enter the pending email with any password and select Sign in",
+        "Enter the unknown email with any password and select Sign in"
+      ],
+      "expected": "\"Resend activation code\" link",
+      "actual": "no \"Resend activation code\" link; the page offers only Email, Password, Forgot password? and Sign in",
+      "evidence": [
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-085-a1-resend-activation-code-is-offered-on-sig.png",
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-085-a1-resend-activation-code-is-offered-on-sig.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "None found (ECURA bugs searched 2026-12-07)"
+    },
+    {
+      "id": "TS-AUTH-066",
+      "title": "A date of birth in the future is refused, while today's date is accepted",
+      "moduleTypePriority": "Create account / P1",
+      "userStory": null,
+      "role": "Visitor (signed out)",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://site.qa.ecurahealth.com/visit/5c245b42-4d26-4bfd-9eb6-d2a4bb1a2ee6 (title \"Online visit · Ecura Health\")",
+      "consoleErrors": "none",
+      "failedRequests": "none",
+      "httpErrors": "none",
+      "results": "`outputs/scenario-runner-agent/02-account-identity-2026-12-07/results.json` (id TS-AUTH-066)",
+      "steps": [
+        "Open the UTI eligibility form and open the date-of-birth picker",
+        "In the picker go to tomorrow's date",
+        "In the picker go to today's date"
+      ],
+      "expected": "today can be chosen",
+      "actual": "today's date is disabled in the calendar; the latest selectable date is yesterday",
+      "evidence": [
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-066-a1-today-s-date-is-accepted.png",
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-066-a1-today-s-date-is-accepted.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "None found (ECURA bugs searched 2026-12-07)"
+    },
+    {
+      "id": "TS-AUTH-067",
+      "title": "An implausibly old date of birth is refused or warned rather than silently saved",
+      "moduleTypePriority": "Create account / P2",
+      "userStory": null,
+      "role": "Visitor (signed out)",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://site.qa.ecurahealth.com/visit/5c245b42-4d26-4bfd-9eb6-d2a4bb1a2ee6 (title \"Online visit · Ecura Health\")",
+      "consoleErrors": "none",
+      "failedRequests": "none",
+      "httpErrors": "none",
+      "results": "`outputs/scenario-runner-agent/02-account-identity-2026-12-07/results.json` (id TS-AUTH-067)",
+      "steps": [
+        "Open the UTI eligibility form",
+        "Open the date-of-birth picker and look at the earliest year offered",
+        "Fill the form with date of birth 1906-12-07 (120 years old) and select Check eligibility"
+      ],
+      "expected": "refused or warned",
+      "actual": "accepted with no warning: the eligible screen is shown and an account is created for a 120-year-old (date of birth 1906-12-07)",
+      "evidence": [
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-067-a1-a-date-of-birth-120-years-ago-is-refused.png",
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-067-a1-a-date-of-birth-120-years-ago-is-refused.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "None found (ECURA bugs searched 2026-12-07)"
+    },
+    {
+      "id": "TS-AUTH-076",
+      "title": "Signing up with an email that already has an account shows only the approved duplicate-email message and reveals no other account details",
+      "moduleTypePriority": "Create account / P1",
+      "userStory": null,
+      "role": "Visitor (signed out)",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://site.qa.ecurahealth.com/visit/5c245b42-4d26-4bfd-9eb6-d2a4bb1a2ee6 (title \"Online visit · Ecura Health\")",
+      "consoleErrors": "Failed to load resource: the server responded with a status of 409 ()",
+      "failedRequests": "none",
+      "httpErrors": "409 POST https://api.qa.ecurahealth.com/api/v1/auth/patients/register",
+      "results": "`outputs/scenario-runner-agent/02-account-identity-2026-12-07/results.json` (id TS-AUTH-076)",
+      "steps": [
+        "Open the UTI eligibility form and fill it with the email of an existing patient account",
+        "Select Check eligibility"
+      ],
+      "expected": "both links shown",
+      "actual": "Sign in link: no; Reset password link: no (the message is plain text)",
+      "evidence": [
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-076-a1-sign-in-and-reset-password-links-are-off.png",
+        "outputs/scenario-runner-agent/02-account-identity-2026-12-07/evidence/ts-auth-076-a1-sign-in-and-reset-password-links-are-off.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "None found (ECURA bugs searched 2026-12-07)"
+    }
+  ]
+}

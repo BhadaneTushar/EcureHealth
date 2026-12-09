@@ -1,0 +1,18 @@
+const fs=require('fs'),path=require('path');
+const GD=path.resolve(__dirname,'../../../.gdrive-mcp');const {google:g}=require(GD+'/node_modules/googleapis');const k=JSON.parse(fs.readFileSync(GD+'/gcp-oauth.keys.json'));const c=k.installed||k.web;const auth=new g.auth.OAuth2(c.client_id,c.client_secret);auth.setCredentials(JSON.parse(fs.readFileSync(GD+'/.gdrive-server-credentials.json')));
+const sh=g.sheets({version:'v4',auth}),ID='1_f84ywG77nxDPNBlXyrcqcAyKoe8jM6EQLn1Ykufse0',S1=0,S2=2035205507;
+const read=async t=>(await sh.spreadsheets.values.get({spreadsheetId:ID,range:`'${t}'!A1:C400`})).data.values||[];
+(async()=>{const a=await read('Sprint 1'),b=await read('Sprint 2');
+const m=await sh.spreadsheets.get({spreadsheetId:ID,fields:'sheets.properties'});const grid=m.data.sheets.find(s=>s.properties.sheetId===S1).properties.gridProperties;
+const start=a.length,n=b.length-1,reqs=[];
+if(grid.rowCount<start+n)reqs.push({appendDimension:{sheetId:S1,dimension:'ROWS',length:start+n-grid.rowCount}});
+reqs.push({copyPaste:{source:{sheetId:S2,startRowIndex:1,endRowIndex:1+n,startColumnIndex:0,endColumnIndex:3},destination:{sheetId:S1,startRowIndex:start,endRowIndex:start+n,startColumnIndex:0,endColumnIndex:3},pasteType:'PASTE_NORMAL'}});
+reqs.push({updateSheetProperties:{properties:{sheetId:S1,title:'Open Questions'},fields:'title'}});
+await sh.spreadsheets.batchUpdate({spreadsheetId:ID,requestBody:{requests:reqs}});
+const after=await read('Open Questions');const want=a.concat(b.slice(1));
+const norm=x=>JSON.stringify(x.map(r=>[r[0]||'',r[1]||'',r[2]||'']));
+if(norm(after)!==norm(want))throw new Error('merge verify failed; Sprint 2 tab NOT deleted');
+console.log('merged and verified:',after.length-1,'rows');
+await sh.spreadsheets.batchUpdate({spreadsheetId:ID,requestBody:{requests:[{deleteSheet:{sheetId:S2}}]}});
+const t=await sh.spreadsheets.get({spreadsheetId:ID,fields:'sheets.properties.title'});console.log('tabs now:',t.data.sheets.map(s=>s.properties.title).join(', '));
+})().catch(e=>{console.error(e.message);process.exit(1)});

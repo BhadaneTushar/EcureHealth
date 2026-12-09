@@ -1,33 +1,127 @@
 {
   "source": "1O7KNr1OaNoEkKSlcdYcAoadCO593L2InAqiBPC03BEU → tab \"14 Provider Onboarding\"",
-  "totals": "Pass 9 · Fail 1 · Unable to Execute 40 · Invalid 0 · Not run 0",
+  "totals": "Pass 31 · Fail 4 · Unable to Execute 15 · Invalid 0 · Not run 0",
   "failed": [
     {
-      "id": "TS-AUT-006",
-      "title": "Verify that a provider can request a password reset link by email from the sign-in page",
-      "moduleTypePriority": "Forgot Password / P1",
+      "id": "TS-AUT-009",
+      "title": "Verify that an invited user can set a password from the invitation and the account changes from Invited to Active",
+      "moduleTypePriority": "Set Password / P1",
       "userStory": null,
-      "role": "Logged out",
+      "role": "Super Admin + invitee (Physician, Dr. Priya Nair, +ecura-phys1203b)",
       "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
       "attempts": "1",
-      "pageUrl": "https://provider.qa.ecurahealth.com/forgot-password (title \"Provider portal · Ecura Health\")",
+      "pageUrl": "https://provider.qa.ecurahealth.com/sign-in (title \"Provider portal · Ecura Health\")",
       "consoleErrors": "none",
       "failedRequests": "none",
       "httpErrors": "none",
-      "results": "`outputs/scenario-runner-agent/14-provider-onboarding-2026-12-03/results.json` (id TS-AUT-006)",
+      "results": "`outputs/scenario-runner-agent/14-provider-onboarding-2026-12-03/results.json` (id TS-AUT-009)",
       "steps": [
-        "Open the sign-in page and select Forgot password?",
-        "Enter amelia.hart@example.com and select Send reset link"
+        "Invitation already sent from Team & access → Add user (Provider) at 13:54 UTC",
+        "Select the link in the invitation email",
+        "Set and confirm a password, select Continue",
+        "Check the account status in Team & access",
+        "Sign in with the new password"
       ],
-      "expected": "If an account exists for this email, we've sent a password reset link.",
-      "actual": "If an account exists for amelia.hart@example.com, we've sent a link to reset your password.",
+      "expected": "From \"Ecura Health\"; subject \"You're invited to the Ecura Health Provider Portal\"; body names inviter and role, has Set password, says link expires in 24 hours",
+      "actual": "Email (Gmail message 1a23c2f76876ee2a) received Thu, 3 Dec 2026 13:54:32 +0000 from Ecura Health QA <no-reply@dev.ecurahealth.com>, subject \"You're invited to the Ecura Health Provider Portal\". Mismatches: sender name \"Ecura Health QA\"; body does not name the inviter; body does not name the role; expiry text \"expires in 7 days\"",
       "evidence": [
-        "outputs/scenario-runner-agent/14-provider-onboarding-2026-12-03/evidence/ts-aut-006-a1-confirmation-text.png",
-        "outputs/scenario-runner-agent/14-provider-onboarding-2026-12-03/evidence/ts-aut-006-a1-confirmation-text.aria.yml"
+        "outputs/scenario-runner-agent/14-provider-onboarding-2026-12-03/evidence/ts-aut-009-a1-invitation-email-from-ecura-health-subje.png",
+        "outputs/scenario-runner-agent/14-provider-onboarding-2026-12-03/evidence/ts-aut-009-a1-invitation-email-from-ecura-health-subje.aria.yml"
       ],
       "related": null,
       "note": null,
-      "jira": "No existing bug found (JQL text \"reset link\" in ECURA, read-only). Parent story: ECURA-29 (Provider/Staff password reset by email)."
+      "jira": "none found (JQL: project=ECURA AND issuetype=Bug, auth/password/invite terms, 2026-12-03)"
+    },
+    {
+      "id": "TS-AUT-051",
+      "title": "Verify that the second factor is set up during activation, right after the password, and the account becomes Active only after both",
+      "moduleTypePriority": "Set Password / P1",
+      "userStory": null,
+      "role": "Super Admin + invitee (Physician, Dr. Rosa Delgado, +ecura-phys1203a)",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://provider.qa.ecurahealth.com/sign-in (title \"Provider portal · Ecura Health\")",
+      "consoleErrors": "none",
+      "failedRequests": "none",
+      "httpErrors": "none",
+      "results": "`outputs/scenario-runner-agent/14-provider-onboarding-2026-12-03/results.json` (id TS-AUT-051)",
+      "steps": [
+        "Team & access → Add user (Provider)",
+        "Send invite",
+        "Open the invitation link",
+        "Set and confirm a password, select Continue",
+        "Check status in Team & access (Super Admin)"
+      ],
+      "expected": "Second-factor setup screen (choose email or SMS for codes)",
+      "actual": "Next screen: heading \"Sign in\" at https://provider.qa.ecurahealth.com/sign-in — no second-factor setup step",
+      "evidence": [
+        "outputs/scenario-runner-agent/14-provider-onboarding-2026-12-03/evidence/ts-aut-051-a1-second-factor-setup-opens-right-after-th.png",
+        "outputs/scenario-runner-agent/14-provider-onboarding-2026-12-03/evidence/ts-aut-051-a1-second-factor-setup-opens-right-after-th.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "none found (JQL: project=ECURA AND issuetype=Bug, auth/password/invite terms, 2026-12-03)"
+    },
+    {
+      "id": "TS-AUT-015",
+      "title": "Verify that a signed-in provider can change the password and then sign in only with the new one",
+      "moduleTypePriority": "Change Password / P1",
+      "userStory": null,
+      "role": "Physician (Dr. Priya Nair, +ecura-phys1203b)",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://provider.qa.ecurahealth.com/account (title \"Provider portal · Ecura Health\")",
+      "consoleErrors": "none",
+      "failedRequests": "none",
+      "httpErrors": "none",
+      "results": "`outputs/scenario-runner-agent/14-provider-onboarding-2026-12-03/results.json` (id TS-AUT-015)",
+      "steps": [
+        "Header menu → Account",
+        "Open the Sign-in & security tab",
+        "Change password",
+        "Update password",
+        "Sign in with the old password",
+        "Sign in with the new password"
+      ],
+      "expected": "The change saves and the user is signed out",
+      "actual": "\"Password changed\" is shown but the user stays signed in on /account (not signed out)",
+      "evidence": [
+        "outputs/scenario-runner-agent/14-provider-onboarding-2026-12-03/evidence/ts-aut-015-a1-change-password-is-a-section-under-profi.png",
+        "outputs/scenario-runner-agent/14-provider-onboarding-2026-12-03/evidence/ts-aut-015-a1-change-password-is-a-section-under-profi.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "none found (JQL: project=ECURA AND issuetype=Bug, auth/password/invite terms, 2026-12-03)"
+    },
+    {
+      "id": "TS-AUT-052",
+      "title": "Verify that a password change signs out all of the user's sessions, including the current one",
+      "moduleTypePriority": "Change Password / P1",
+      "userStory": null,
+      "role": "Staff (Leah Morgan, +ecura-staff1203) — two browser sessions",
+      "diagnosis": "APPLICATION_FAILURE (held-for-full-wait)",
+      "attempts": "1",
+      "pageUrl": "https://provider.qa.ecurahealth.com/account (title \"Provider portal · Ecura Health\")",
+      "consoleErrors": "none",
+      "failedRequests": "none",
+      "httpErrors": "none",
+      "results": "`outputs/scenario-runner-agent/14-provider-onboarding-2026-12-03/results.json` (id TS-AUT-052)",
+      "steps": [
+        "Browser A: confirm signed in (open Patients)",
+        "Browser B: confirm signed in (open Patients)",
+        "On browser A, change the password (Update password)",
+        "On browser B, open the Patients page",
+        "Sign in again (fresh browser) with the new password and emailed code"
+      ],
+      "expected": "Browser A shows the sign-in page",
+      "actual": "A still at https://provider.qa.ecurahealth.com/account (portal shown); dialog closed=false; message=\"Password changed\"",
+      "evidence": [
+        "outputs/scenario-runner-agent/14-provider-onboarding-2026-12-03/evidence/ts-aut-052-a1-browser-a-is-signed-out-right-after-the-.png",
+        "outputs/scenario-runner-agent/14-provider-onboarding-2026-12-03/evidence/ts-aut-052-a1-browser-a-is-signed-out-right-after-the-.aria.yml"
+      ],
+      "related": null,
+      "note": null,
+      "jira": "none for this defect; related: ECURA-491 (refresh token still accepted after rotation, Backlog)"
     }
   ]
 }

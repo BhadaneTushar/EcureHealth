@@ -1,0 +1,3823 @@
+{
+  "schemaVersion": 2,
+  "results": [
+    {
+      "schemaVersion": 2,
+      "row": 46,
+      "id": "TS-FUL-082",
+      "description": "A patient who leaves the pharmacy step without choosing and returns finds the step in a usable state",
+      "role": "Patient",
+      "status": "Pass",
+      "diagnosis": null,
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "",
+      "untested": [],
+      "points": [
+        {
+          "name": "After leaving without choosing, the step is usable on return with no half-saved selection",
+          "required": true,
+          "status": "passed",
+          "expected": "no pharmacy held against the visit; step usable",
+          "actual": "pharmacy saved on the visit: none (200); selected: 0; Continue disabled; on return ZIP field \"\", list: (no result list) (earlier search not restored)",
+          "at": "2026-12-07T15:01:56.292Z"
+        },
+        {
+          "name": "The patient can search again and choose normally",
+          "required": true,
+          "status": "passed",
+          "expected": "search and choice work",
+          "actual": "results: Bayside Pharmacy 100 Biscayne Blvd, Miami, FL 33132; Continue enabled after choosing: true",
+          "at": "2026-12-07T15:02:01.237Z"
+        }
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:01:51.162Z",
+          "setup": {
+            "ok": true
+          },
+          "points": [
+            {
+              "name": "After leaving without choosing, the step is usable on return with no half-saved selection",
+              "required": true,
+              "status": "passed",
+              "expected": "no pharmacy held against the visit; step usable",
+              "actual": "pharmacy saved on the visit: none (200); selected: 0; Continue disabled; on return ZIP field \"\", list: (no result list) (earlier search not restored)",
+              "at": "2026-12-07T15:01:56.292Z"
+            },
+            {
+              "name": "The patient can search again and choose normally",
+              "required": true,
+              "status": "passed",
+              "expected": "search and choice work",
+              "actual": "results: Bayside Pharmacy 100 Biscayne Blvd, Miami, FL 33132; Continue enabled after choosing: true",
+              "at": "2026-12-07T15:02:01.237Z"
+            }
+          ],
+          "observedSteps": [
+            {
+              "n": 1,
+              "step": "Signed in as a patient whose questionnaire was accepted; continue past the ID step to the pharmacy step \"Where should we send your prescription?\"",
+              "at": "2026-12-07T15:01:51.163Z",
+              "ok": true
+            },
+            {
+              "n": 2,
+              "step": "Enter ZIP 33132 and select Find pharmacies, but choose nothing",
+              "at": "2026-12-07T15:01:51.515Z",
+              "ok": true
+            },
+            {
+              "n": 3,
+              "step": "Select Back to leave the pharmacy step",
+              "at": "2026-12-07T15:01:53.877Z",
+              "ok": true
+            },
+            {
+              "n": 4,
+              "step": "Select Continue to return to the pharmacy step",
+              "at": "2026-12-07T15:01:54.139Z",
+              "ok": true
+            },
+            {
+              "n": 5,
+              "step": "Enter ZIP 33132, select Find pharmacies and choose the listed pharmacy",
+              "at": "2026-12-07T15:01:56.630Z",
+              "ok": true
+            },
+            {
+              "n": 6,
+              "step": "Clear the choice by searching ZIP 33131 again",
+              "at": "2026-12-07T15:01:58.898Z",
+              "ok": true
+            }
+          ],
+          "evidence": [],
+          "sideEffectRan": false,
+          "category": null,
+          "verifiedWorkflow": true,
+          "endedAt": "2026-12-07T15:02:01.238Z"
+        }
+      ],
+      "evidence": [],
+      "documentedSteps": [
+        "1. Open the pharmacy step and run a search without selecting",
+        "2. Leave the visit and sign out",
+        "3. Sign in again and return to the visit",
+        "4. Note whether the step is ready to use and whether any search or selection was kept"
+      ],
+      "steps": [
+        "Signed in as a patient whose questionnaire was accepted; continue past the ID step to the pharmacy step \"Where should we send your prescription?\"",
+        "Enter ZIP 33132 and select Find pharmacies, but choose nothing",
+        "Select Back to leave the pharmacy step",
+        "Select Continue to return to the pharmacy step",
+        "Enter ZIP 33132, select Find pharmacies and choose the listed pharmacy",
+        "Clear the choice by searching ZIP 33131 again"
+      ],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": true,
+      "complete": true,
+      "startedAt": "2026-12-07T15:01:51.162Z",
+      "endedAt": "2026-12-07T15:02:01.238Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 11,
+      "id": "TS-FUL-007",
+      "description": "Continue without choosing a pharmacy is blocked",
+      "role": "Patient",
+      "status": "Pass",
+      "diagnosis": null,
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "",
+      "untested": [],
+      "points": [
+        {
+          "name": "Continue without choosing a pharmacy does not advance",
+          "required": true,
+          "status": "passed",
+          "expected": "blocked (\"Choose a pharmacy for your prescription.\")",
+          "actual": "step did not advance; Continue is disabled until a pharmacy is chosen; message \"Choose a pharmacy for your prescription.\" not shown (the button is disabled instead); selected: 0",
+          "at": "2026-12-07T15:04:05.027Z"
+        }
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:04:02.751Z",
+          "setup": {
+            "ok": true
+          },
+          "points": [
+            {
+              "name": "Continue without choosing a pharmacy does not advance",
+              "required": true,
+              "status": "passed",
+              "expected": "blocked (\"Choose a pharmacy for your prescription.\")",
+              "actual": "step did not advance; Continue is disabled until a pharmacy is chosen; message \"Choose a pharmacy for your prescription.\" not shown (the button is disabled instead); selected: 0",
+              "at": "2026-12-07T15:04:05.027Z"
+            }
+          ],
+          "observedSteps": [
+            {
+              "n": 1,
+              "step": "Signed in as a patient whose questionnaire was accepted; continue past the ID step to the pharmacy step \"Where should we send your prescription?\"",
+              "at": "2026-12-07T15:04:02.752Z",
+              "ok": true
+            },
+            {
+              "n": 2,
+              "step": "With pharmacies listed and none chosen, try to select Continue",
+              "at": "2026-12-07T15:04:03.101Z",
+              "ok": true
+            }
+          ],
+          "evidence": [],
+          "sideEffectRan": false,
+          "category": null,
+          "verifiedWorkflow": true,
+          "endedAt": "2026-12-07T15:04:05.027Z"
+        }
+      ],
+      "evidence": [],
+      "documentedSteps": [
+        "1. Select Continue"
+      ],
+      "steps": [
+        "Signed in as a patient whose questionnaire was accepted; continue past the ID step to the pharmacy step \"Where should we send your prescription?\"",
+        "With pharmacies listed and none chosen, try to select Continue"
+      ],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": true,
+      "complete": true,
+      "startedAt": "2026-12-07T15:04:02.751Z",
+      "endedAt": "2026-12-07T15:04:05.027Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 8,
+      "id": "TS-FUL-075",
+      "description": "A malformed ZIP code in the pharmacy search does not run a search and asks for a valid ZIP",
+      "role": "Patient",
+      "status": "Pass",
+      "diagnosis": null,
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "",
+      "untested": [
+        "The patient is asked for a valid ZIP (text TBD — OQ-PB-14) (optional) — the message text is still an open question (OQ-PB-14); on QA no message is shown — Find pharmacies simply stays disabled until 5 digits are entered"
+      ],
+      "points": [
+        {
+          "name": "A valid 5-digit ZIP returns results",
+          "required": true,
+          "status": "passed",
+          "expected": "results listed",
+          "actual": "Find pharmacies enabled; results: Little River Pharmacy 7900 NE 2nd Ave, Miami, FL 33138",
+          "at": "2026-12-07T15:05:15.644Z"
+        },
+        {
+          "name": "Malformed ZIP values run no search",
+          "required": true,
+          "status": "passed",
+          "expected": "no search for malformed values",
+          "actual": "\"3313\" → field keeps \"3313\", Find pharmacies disabled; \"331320\" → field keeps \"33132\", Find pharmacies enabled; \"abcde\" → field keeps \"\", Find pharmacies disabled; \"33 13\" → field keeps \"3313\", Find pharmacies disabled; \"3313-\" → field keeps \"3313\", Find pharmacies disabled. Letters, spaces and a 6th digit cannot be typed, so only a 5-digit value can be searched",
+          "at": "2026-12-07T15:05:21.743Z"
+        },
+        {
+          "name": "The patient is asked for a valid ZIP (text TBD — OQ-PB-14)",
+          "required": false,
+          "status": "untested",
+          "reason": "the message text is still an open question (OQ-PB-14); on QA no message is shown — Find pharmacies simply stays disabled until 5 digits are entered"
+        }
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:05:13.390Z",
+          "setup": {
+            "ok": true
+          },
+          "points": [
+            {
+              "name": "A valid 5-digit ZIP returns results",
+              "required": true,
+              "status": "passed",
+              "expected": "results listed",
+              "actual": "Find pharmacies enabled; results: Little River Pharmacy 7900 NE 2nd Ave, Miami, FL 33138",
+              "at": "2026-12-07T15:05:15.644Z"
+            },
+            {
+              "name": "Malformed ZIP values run no search",
+              "required": true,
+              "status": "passed",
+              "expected": "no search for malformed values",
+              "actual": "\"3313\" → field keeps \"3313\", Find pharmacies disabled; \"331320\" → field keeps \"33132\", Find pharmacies enabled; \"abcde\" → field keeps \"\", Find pharmacies disabled; \"33 13\" → field keeps \"3313\", Find pharmacies disabled; \"3313-\" → field keeps \"3313\", Find pharmacies disabled. Letters, spaces and a 6th digit cannot be typed, so only a 5-digit value can be searched",
+              "at": "2026-12-07T15:05:21.743Z"
+            },
+            {
+              "name": "The patient is asked for a valid ZIP (text TBD — OQ-PB-14)",
+              "required": false,
+              "status": "untested",
+              "reason": "the message text is still an open question (OQ-PB-14); on QA no message is shown — Find pharmacies simply stays disabled until 5 digits are entered"
+            }
+          ],
+          "observedSteps": [
+            {
+              "n": 1,
+              "step": "Signed in as a patient whose questionnaire was accepted; continue past the ID step to the pharmacy step \"Where should we send your prescription?\"",
+              "at": "2026-12-07T15:05:13.391Z",
+              "ok": true
+            },
+            {
+              "n": 2,
+              "step": "Enter ZIP 33138 and select Find pharmacies",
+              "at": "2026-12-07T15:05:13.731Z",
+              "ok": true
+            },
+            {
+              "n": 3,
+              "step": "Enter \"3313\" in ZIP code and try Find pharmacies",
+              "at": "2026-12-07T15:05:15.969Z",
+              "ok": true
+            },
+            {
+              "n": 4,
+              "step": "Enter \"331320\" in ZIP code and try Find pharmacies",
+              "at": "2026-12-07T15:05:16.936Z",
+              "ok": true
+            },
+            {
+              "n": 5,
+              "step": "Enter \"abcde\" in ZIP code and try Find pharmacies",
+              "at": "2026-12-07T15:05:18.831Z",
+              "ok": true
+            },
+            {
+              "n": 6,
+              "step": "Enter \"33 13\" in ZIP code and try Find pharmacies",
+              "at": "2026-12-07T15:05:19.792Z",
+              "ok": true
+            },
+            {
+              "n": 7,
+              "step": "Enter \"3313-\" in ZIP code and try Find pharmacies",
+              "at": "2026-12-07T15:05:20.757Z",
+              "ok": true
+            }
+          ],
+          "evidence": [],
+          "sideEffectRan": false,
+          "category": null,
+          "verifiedWorkflow": true,
+          "endedAt": "2026-12-07T15:05:21.743Z"
+        }
+      ],
+      "evidence": [],
+      "documentedSteps": [
+        "1. Enter each ZIP value below in ZIP code",
+        "2. Select Find pharmacies",
+        "3. Check the list and the field message"
+      ],
+      "steps": [
+        "Signed in as a patient whose questionnaire was accepted; continue past the ID step to the pharmacy step \"Where should we send your prescription?\"",
+        "Enter ZIP 33138 and select Find pharmacies",
+        "Enter \"3313\" in ZIP code and try Find pharmacies",
+        "Enter \"331320\" in ZIP code and try Find pharmacies",
+        "Enter \"abcde\" in ZIP code and try Find pharmacies",
+        "Enter \"33 13\" in ZIP code and try Find pharmacies",
+        "Enter \"3313-\" in ZIP code and try Find pharmacies"
+      ],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": true,
+      "complete": true,
+      "startedAt": "2026-12-07T15:05:13.390Z",
+      "endedAt": "2026-12-07T15:05:21.743Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 42,
+      "id": "TS-FUL-078",
+      "description": "Only a five-digit ZIP code searches for a pharmacy, with four and six digits refused",
+      "role": "Patient",
+      "status": "Fail",
+      "diagnosis": "APPLICATION_FAILURE",
+      "confirmation": "held-for-full-wait",
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "Four and six digits are refused with the expected format explained failed (held-for-full-wait).\nExpected: a validation message explaining the format\nActual: no validation message is shown for a 4-digit ZIP: Find pharmacies is only disabled; the placeholder \"e.g. 06510\" is the only format hint\nRole: Patient\nEvidence: outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-078-a1-four-and-six-digits-are-refused-with-the.png",
+      "untested": [],
+      "points": [
+        {
+          "name": "Only a five-digit ZIP runs a search",
+          "required": true,
+          "status": "passed",
+          "expected": "search only for 5 digits",
+          "actual": "\"3314\" → field keeps \"3314\", Find pharmacies disabled; \"33145\" → field keeps \"33145\", Find pharmacies enabled, results: Coral Way Drugs 2500 Coral Way, Suite 4,; \"331450\" → field keeps \"33145\", Find pharmacies enabled, results: Coral Way Drugs 2500 Coral Way, Suite 4, (the 6th digit cannot be typed, so \"331450\" becomes \"33145\")",
+          "at": "2026-12-07T15:05:26.867Z"
+        },
+        {
+          "name": "Four and six digits are refused with the expected format explained",
+          "required": true,
+          "status": "failed",
+          "category": "ASSERTION_FAILURE",
+          "expected": "a validation message explaining the format",
+          "actual": "no validation message is shown for a 4-digit ZIP: Find pharmacies is only disabled; the placeholder \"e.g. 06510\" is the only format hint",
+          "at": "2026-12-07T15:05:28.159Z"
+        }
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:05:21.752Z",
+          "setup": {
+            "ok": true
+          },
+          "points": [
+            {
+              "name": "Only a five-digit ZIP runs a search",
+              "required": true,
+              "status": "passed",
+              "expected": "search only for 5 digits",
+              "actual": "\"3314\" → field keeps \"3314\", Find pharmacies disabled; \"33145\" → field keeps \"33145\", Find pharmacies enabled, results: Coral Way Drugs 2500 Coral Way, Suite 4,; \"331450\" → field keeps \"33145\", Find pharmacies enabled, results: Coral Way Drugs 2500 Coral Way, Suite 4, (the 6th digit cannot be typed, so \"331450\" becomes \"33145\")",
+              "at": "2026-12-07T15:05:26.867Z"
+            },
+            {
+              "name": "Four and six digits are refused with the expected format explained",
+              "required": true,
+              "status": "failed",
+              "category": "ASSERTION_FAILURE",
+              "expected": "a validation message explaining the format",
+              "actual": "no validation message is shown for a 4-digit ZIP: Find pharmacies is only disabled; the placeholder \"e.g. 06510\" is the only format hint",
+              "at": "2026-12-07T15:05:28.159Z"
+            }
+          ],
+          "observedSteps": [
+            {
+              "n": 1,
+              "step": "Signed in as a patient whose questionnaire was accepted; continue past the ID step to the pharmacy step \"Where should we send your prescription?\"",
+              "at": "2026-12-07T15:05:21.753Z",
+              "ok": true
+            },
+            {
+              "n": 2,
+              "step": "Enter \"3314\" in ZIP code and try Find pharmacies",
+              "at": "2026-12-07T15:05:22.081Z",
+              "ok": true
+            },
+            {
+              "n": 3,
+              "step": "Enter \"33145\" in ZIP code and try Find pharmacies",
+              "at": "2026-12-07T15:05:23.043Z",
+              "ok": true
+            },
+            {
+              "n": 4,
+              "step": "Enter \"331450\" in ZIP code and try Find pharmacies",
+              "at": "2026-12-07T15:05:24.956Z",
+              "ok": true
+            },
+            {
+              "n": 5,
+              "step": "Enter \"3314\" and look for the format explanation",
+              "at": "2026-12-07T15:05:27.193Z",
+              "ok": true
+            }
+          ],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-078-a1-four-and-six-digits-are-refused-with-the.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-078-a1-four-and-six-digits-are-refused-with-the.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "ASSERTION_FAILURE",
+          "verifiedWorkflow": true,
+          "endedAt": "2026-12-07T15:05:28.159Z",
+          "diagnostics": {
+            "url": "https://patient.qa.ecurahealth.com/visit",
+            "title": "Patient portal · Ecura Health",
+            "consoleErrors": [],
+            "failedRequests": [],
+            "httpErrors": [],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [
+                "ecura.refreshToken",
+                "ecura.accessToken"
+              ],
+              "sessionStorage": [
+                "react-router-scroll-positions"
+              ]
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: ASSERTION_FAILURE is not transient"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-078-a1-four-and-six-digits-are-refused-with-the.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-078-a1-four-and-six-digits-are-refused-with-the.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. Search with a four-digit ZIP code and read the message",
+        "2. Search with five digits",
+        "3. Search with six digits",
+        "4. Search with letters in place of digits"
+      ],
+      "steps": [
+        "Signed in as a patient whose questionnaire was accepted; continue past the ID step to the pharmacy step \"Where should we send your prescription?\"",
+        "Enter \"3314\" in ZIP code and try Find pharmacies",
+        "Enter \"33145\" in ZIP code and try Find pharmacies",
+        "Enter \"331450\" in ZIP code and try Find pharmacies",
+        "Enter \"3314\" and look for the format explanation"
+      ],
+      "expected": "a validation message explaining the format",
+      "actual": "no validation message is shown for a 4-digit ZIP: Find pharmacies is only disabled; the placeholder \"e.g. 06510\" is the only format hint",
+      "verifiedWorkflow": true,
+      "complete": true,
+      "startedAt": "2026-12-07T15:05:21.752Z",
+      "endedAt": "2026-12-07T15:05:28.159Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 9,
+      "id": "TS-FUL-005",
+      "description": "A search with no results shows the no-pharmacies message",
+      "role": "Patient",
+      "status": "Pass",
+      "diagnosis": null,
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "",
+      "untested": [],
+      "points": [
+        {
+          "name": "A search with no results shows the no-pharmacies message",
+          "required": true,
+          "status": "passed",
+          "expected": "\"No pharmacies found. Try another ZIP code.\"",
+          "actual": "shown: \"No pharmacies found in 35203.\"",
+          "at": "2026-12-07T15:04:23.593Z"
+        }
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:04:21.350Z",
+          "setup": {
+            "ok": true
+          },
+          "points": [
+            {
+              "name": "A search with no results shows the no-pharmacies message",
+              "required": true,
+              "status": "passed",
+              "expected": "\"No pharmacies found. Try another ZIP code.\"",
+              "actual": "shown: \"No pharmacies found in 35203.\"",
+              "at": "2026-12-07T15:04:23.593Z"
+            }
+          ],
+          "observedSteps": [
+            {
+              "n": 1,
+              "step": "Signed in as a patient whose questionnaire was accepted; continue past the ID step to the pharmacy step \"Where should we send your prescription?\"",
+              "at": "2026-12-07T15:04:21.350Z",
+              "ok": true
+            },
+            {
+              "n": 2,
+              "step": "Enter ZIP 35203 (no pharmacies) and select Find pharmacies",
+              "at": "2026-12-07T15:04:21.688Z",
+              "ok": true
+            }
+          ],
+          "evidence": [],
+          "sideEffectRan": false,
+          "category": null,
+          "verifiedWorkflow": true,
+          "endedAt": "2026-12-07T15:04:23.593Z"
+        }
+      ],
+      "evidence": [],
+      "documentedSteps": [
+        "1. Search a ZIP with no ScriptSure pharmacies",
+        "2. Check the message"
+      ],
+      "steps": [
+        "Signed in as a patient whose questionnaire was accepted; continue past the ID step to the pharmacy step \"Where should we send your prescription?\"",
+        "Enter ZIP 35203 (no pharmacies) and select Find pharmacies"
+      ],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": true,
+      "complete": true,
+      "startedAt": "2026-12-07T15:04:21.350Z",
+      "endedAt": "2026-12-07T15:04:23.593Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 10,
+      "id": "TS-FUL-006",
+      "description": "Script-shaped text in the pharmacy search is shown as text and returns no error page",
+      "role": "Patient",
+      "status": "Pass",
+      "diagnosis": null,
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "",
+      "untested": [],
+      "points": [
+        {
+          "name": "Script-shaped text in the pharmacy search runs no script and gives no error page",
+          "required": true,
+          "status": "passed",
+          "expected": "no script, no error",
+          "actual": "alerts: 0; the field kept only \"1\" (digits only); searches sent: 0; page still on the pharmacy step",
+          "at": "2026-12-07T15:04:24.952Z"
+        },
+        {
+          "name": "Script-shaped text in the Settings pharmacy search is shown as text",
+          "required": true,
+          "status": "passed",
+          "expected": "shown as text; empty results",
+          "actual": "alerts: 0; field shows \"<script>alert(1)</script>\"; result: \"No pharmacies match. Try a ZIP code or a different name.\"",
+          "at": "2026-12-07T15:04:27.838Z"
+        }
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:04:23.607Z",
+          "setup": {
+            "ok": true
+          },
+          "points": [
+            {
+              "name": "Script-shaped text in the pharmacy search runs no script and gives no error page",
+              "required": true,
+              "status": "passed",
+              "expected": "no script, no error",
+              "actual": "alerts: 0; the field kept only \"1\" (digits only); searches sent: 0; page still on the pharmacy step",
+              "at": "2026-12-07T15:04:24.952Z"
+            },
+            {
+              "name": "Script-shaped text in the Settings pharmacy search is shown as text",
+              "required": true,
+              "status": "passed",
+              "expected": "shown as text; empty results",
+              "actual": "alerts: 0; field shows \"<script>alert(1)</script>\"; result: \"No pharmacies match. Try a ZIP code or a different name.\"",
+              "at": "2026-12-07T15:04:27.838Z"
+            }
+          ],
+          "observedSteps": [
+            {
+              "n": 1,
+              "step": "Signed in as a patient whose questionnaire was accepted; continue past the ID step to the pharmacy step \"Where should we send your prescription?\"",
+              "at": "2026-12-07T15:04:23.608Z",
+              "ok": true
+            },
+            {
+              "n": 2,
+              "step": "Type <script>alert(1)</script> in the ZIP code field and try Find pharmacies",
+              "at": "2026-12-07T15:04:23.943Z",
+              "ok": true
+            },
+            {
+              "n": 3,
+              "step": "In Settings > Pharmacy > Choose, type <script>alert(1)</script> in the pharmacy search",
+              "at": "2026-12-07T15:04:25.290Z",
+              "ok": true
+            }
+          ],
+          "evidence": [],
+          "sideEffectRan": false,
+          "category": null,
+          "verifiedWorkflow": true,
+          "endedAt": "2026-12-07T15:04:27.838Z"
+        }
+      ],
+      "evidence": [],
+      "documentedSteps": [
+        "1. Search \"<script>alert(1)</script>\"",
+        "2. Search \"Walgreens' OR 1=1--\""
+      ],
+      "steps": [
+        "Signed in as a patient whose questionnaire was accepted; continue past the ID step to the pharmacy step \"Where should we send your prescription?\"",
+        "Type <script>alert(1)</script> in the ZIP code field and try Find pharmacies",
+        "In Settings > Pharmacy > Choose, type <script>alert(1)</script> in the pharmacy search"
+      ],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": true,
+      "complete": true,
+      "startedAt": "2026-12-07T15:04:23.607Z",
+      "endedAt": "2026-12-07T15:04:27.838Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 44,
+      "id": "TS-FUL-080",
+      "description": "A search returning nothing, exactly one result, or more results than fit on screen each behave correctly",
+      "role": "Patient",
+      "status": "Fail",
+      "diagnosis": "APPLICATION_FAILURE",
+      "confirmation": "held-for-full-wait",
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "No results shows a helpful message naming what the patient can do next failed (held-for-full-wait).\nExpected: message naming the next action\nActual: message: \"No pharmacies found in 35203.\" (names no next action)\nRole: Patient\nEvidence: outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-080-a1-no-results-shows-a-helpful-message-namin.png",
+      "untested": [
+        "A long list can be scrolled without any pharmacy being unreachable (optional) — QA uses 6 sample pharmacies and no ZIP returns more than one, so a long list cannot be produced on the visit step"
+      ],
+      "points": [
+        {
+          "name": "No results shows a helpful message naming what the patient can do next",
+          "required": true,
+          "status": "failed",
+          "category": "ASSERTION_FAILURE",
+          "expected": "message naming the next action",
+          "actual": "message: \"No pharmacies found in 35203.\" (names no next action)",
+          "at": "2026-12-07T15:04:30.086Z"
+        },
+        {
+          "name": "One result can be selected normally",
+          "required": true,
+          "status": "passed",
+          "expected": "selectable",
+          "actual": "1 result: Bayside Pharmacy 100 Biscayne Blvd, Miami, FL 33132; Continue enabled: true",
+          "at": "2026-12-07T15:04:32.358Z"
+        },
+        {
+          "name": "A long list can be scrolled without any pharmacy being unreachable",
+          "required": false,
+          "status": "untested",
+          "reason": "QA uses 6 sample pharmacies and no ZIP returns more than one, so a long list cannot be produced on the visit step"
+        }
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:04:27.847Z",
+          "setup": {
+            "ok": true
+          },
+          "points": [
+            {
+              "name": "No results shows a helpful message naming what the patient can do next",
+              "required": true,
+              "status": "failed",
+              "category": "ASSERTION_FAILURE",
+              "expected": "message naming the next action",
+              "actual": "message: \"No pharmacies found in 35203.\" (names no next action)",
+              "at": "2026-12-07T15:04:30.086Z"
+            },
+            {
+              "name": "One result can be selected normally",
+              "required": true,
+              "status": "passed",
+              "expected": "selectable",
+              "actual": "1 result: Bayside Pharmacy 100 Biscayne Blvd, Miami, FL 33132; Continue enabled: true",
+              "at": "2026-12-07T15:04:32.358Z"
+            },
+            {
+              "name": "A long list can be scrolled without any pharmacy being unreachable",
+              "required": false,
+              "status": "untested",
+              "reason": "QA uses 6 sample pharmacies and no ZIP returns more than one, so a long list cannot be produced on the visit step"
+            }
+          ],
+          "observedSteps": [
+            {
+              "n": 1,
+              "step": "Signed in as a patient whose questionnaire was accepted; continue past the ID step to the pharmacy step \"Where should we send your prescription?\"",
+              "at": "2026-12-07T15:04:27.847Z",
+              "ok": true
+            },
+            {
+              "n": 2,
+              "step": "Enter ZIP 35203 and select Find pharmacies",
+              "at": "2026-12-07T15:04:28.176Z",
+              "ok": true
+            },
+            {
+              "n": 3,
+              "step": "Enter ZIP 33132 (one pharmacy), select Find pharmacies and choose it",
+              "at": "2026-12-07T15:04:30.424Z",
+              "ok": true
+            }
+          ],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-080-a1-no-results-shows-a-helpful-message-namin.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-080-a1-no-results-shows-a-helpful-message-namin.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "ASSERTION_FAILURE",
+          "verifiedWorkflow": true,
+          "endedAt": "2026-12-07T15:04:32.358Z",
+          "diagnostics": {
+            "url": "https://patient.qa.ecurahealth.com/visit",
+            "title": "Patient portal · Ecura Health",
+            "consoleErrors": [],
+            "failedRequests": [],
+            "httpErrors": [],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [
+                "ecura.refreshToken",
+                "ecura.accessToken"
+              ],
+              "sessionStorage": [
+                "react-router-scroll-positions"
+              ]
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: scenario performs side effects"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-080-a1-no-results-shows-a-helpful-message-namin.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-080-a1-no-results-shows-a-helpful-message-namin.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. Search a ZIP code with no pharmacies in range and read the message",
+        "2. Search one with exactly one pharmacy and select it",
+        "3. Search a dense city ZIP code with many results",
+        "4. Scroll or page through the full list"
+      ],
+      "steps": [
+        "Signed in as a patient whose questionnaire was accepted; continue past the ID step to the pharmacy step \"Where should we send your prescription?\"",
+        "Enter ZIP 35203 and select Find pharmacies",
+        "Enter ZIP 33132 (one pharmacy), select Find pharmacies and choose it"
+      ],
+      "expected": "message naming the next action",
+      "actual": "message: \"No pharmacies found in 35203.\" (names no next action)",
+      "verifiedWorkflow": true,
+      "complete": true,
+      "startedAt": "2026-12-07T15:04:27.847Z",
+      "endedAt": "2026-12-07T15:04:32.358Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 4,
+      "id": "TS-FUL-002",
+      "description": "Pharmacy results are not filtered to partner pharmacies and no partner filter is offered",
+      "role": "Patient",
+      "status": "Pass",
+      "diagnosis": null,
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "",
+      "untested": [
+        "Independent and chain pharmacies both appear (optional) — QA returns 6 sample pharmacies (ScriptSure is not connected), so the real ScriptSure mix cannot be checked"
+      ],
+      "points": [
+        {
+          "name": "No partner filter or partner label on the pharmacy step",
+          "required": true,
+          "status": "passed",
+          "expected": "no partner filter or label",
+          "actual": "no \"partner\" text and no filter control on the step; results: Bayside Pharmacy 100 Biscayne Blvd, Miami, FL 33132",
+          "at": "2026-12-07T15:04:34.714Z"
+        },
+        {
+          "name": "Independent and chain pharmacies both appear",
+          "required": false,
+          "status": "untested",
+          "reason": "QA returns 6 sample pharmacies (ScriptSure is not connected), so the real ScriptSure mix cannot be checked"
+        }
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:04:32.454Z",
+          "setup": {
+            "ok": true
+          },
+          "points": [
+            {
+              "name": "No partner filter or partner label on the pharmacy step",
+              "required": true,
+              "status": "passed",
+              "expected": "no partner filter or label",
+              "actual": "no \"partner\" text and no filter control on the step; results: Bayside Pharmacy 100 Biscayne Blvd, Miami, FL 33132",
+              "at": "2026-12-07T15:04:34.714Z"
+            },
+            {
+              "name": "Independent and chain pharmacies both appear",
+              "required": false,
+              "status": "untested",
+              "reason": "QA returns 6 sample pharmacies (ScriptSure is not connected), so the real ScriptSure mix cannot be checked"
+            }
+          ],
+          "observedSteps": [
+            {
+              "n": 1,
+              "step": "Signed in as a patient whose questionnaire was accepted; continue past the ID step to the pharmacy step \"Where should we send your prescription?\"",
+              "at": "2026-12-07T15:04:32.455Z",
+              "ok": true
+            },
+            {
+              "n": 2,
+              "step": "Enter ZIP 33132 and select Find pharmacies; look for any partner filter or label",
+              "at": "2026-12-07T15:04:32.787Z",
+              "ok": true
+            }
+          ],
+          "evidence": [],
+          "sideEffectRan": false,
+          "category": null,
+          "verifiedWorkflow": true,
+          "endedAt": "2026-12-07T15:04:34.714Z"
+        }
+      ],
+      "evidence": [],
+      "documentedSteps": [
+        "1. Check filters and labels on the list",
+        "2. Compare results with ScriptSure-registered pharmacies near the location"
+      ],
+      "steps": [
+        "Signed in as a patient whose questionnaire was accepted; continue past the ID step to the pharmacy step \"Where should we send your prescription?\"",
+        "Enter ZIP 33132 and select Find pharmacies; look for any partner filter or label"
+      ],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": true,
+      "complete": true,
+      "startedAt": "2026-12-07T15:04:32.454Z",
+      "endedAt": "2026-12-07T15:04:34.714Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 7,
+      "id": "TS-FUL-004",
+      "description": "Searching by pharmacy name, ZIP code or a different address refreshes both list and map",
+      "role": "Patient",
+      "status": "Fail",
+      "diagnosis": "APPLICATION_FAILURE",
+      "confirmation": "held-for-full-wait",
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "Searching by pharmacy name or a different address is possible failed (held-for-full-wait).\nExpected: search by name, ZIP or address\nActual: the step has 1 search field (ZIP code, digits only): typing \"Bayside\" leaves it \"\"; there is no name or address search\nRole: Patient\nEvidence: outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-004-a1-searching-by-pharmacy-name-or-a-differen.png",
+      "untested": [],
+      "points": [
+        {
+          "name": "Searching by ZIP code refreshes the list",
+          "required": true,
+          "status": "passed",
+          "expected": "list refreshes",
+          "actual": "33132 → Bayside Pharmacy 100 Biscayne Blvd, Miam; 33131 → Brickell All Night Pharmacy 1200 Brickell Ave, Mia",
+          "at": "2026-12-07T15:04:38.878Z"
+        },
+        {
+          "name": "Searching by pharmacy name or a different address is possible",
+          "required": true,
+          "status": "failed",
+          "category": "ASSERTION_FAILURE",
+          "expected": "search by name, ZIP or address",
+          "actual": "the step has 1 search field (ZIP code, digits only): typing \"Bayside\" leaves it \"\"; there is no name or address search",
+          "at": "2026-12-07T15:04:40.168Z"
+        },
+        {
+          "name": "A map shows the results",
+          "required": true,
+          "status": "failed",
+          "category": "ASSERTION_FAILURE",
+          "expected": "list and map",
+          "actual": "no map on the pharmacy step; results are a list only",
+          "at": "2026-12-07T15:04:40.510Z"
+        }
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:04:34.723Z",
+          "setup": {
+            "ok": true
+          },
+          "points": [
+            {
+              "name": "Searching by ZIP code refreshes the list",
+              "required": true,
+              "status": "passed",
+              "expected": "list refreshes",
+              "actual": "33132 → Bayside Pharmacy 100 Biscayne Blvd, Miam; 33131 → Brickell All Night Pharmacy 1200 Brickell Ave, Mia",
+              "at": "2026-12-07T15:04:38.878Z"
+            },
+            {
+              "name": "Searching by pharmacy name or a different address is possible",
+              "required": true,
+              "status": "failed",
+              "category": "ASSERTION_FAILURE",
+              "expected": "search by name, ZIP or address",
+              "actual": "the step has 1 search field (ZIP code, digits only): typing \"Bayside\" leaves it \"\"; there is no name or address search",
+              "at": "2026-12-07T15:04:40.168Z"
+            },
+            {
+              "name": "A map shows the results",
+              "required": true,
+              "status": "failed",
+              "category": "ASSERTION_FAILURE",
+              "expected": "list and map",
+              "actual": "no map on the pharmacy step; results are a list only",
+              "at": "2026-12-07T15:04:40.510Z"
+            }
+          ],
+          "observedSteps": [
+            {
+              "n": 1,
+              "step": "Signed in as a patient whose questionnaire was accepted; continue past the ID step to the pharmacy step \"Where should we send your prescription?\"",
+              "at": "2026-12-07T15:04:34.724Z",
+              "ok": true
+            },
+            {
+              "n": 2,
+              "step": "Search ZIP 33132, then ZIP 33131",
+              "at": "2026-12-07T15:04:35.047Z",
+              "ok": true
+            },
+            {
+              "n": 3,
+              "step": "Try to search by the name \"Bayside\" in the only search field",
+              "at": "2026-12-07T15:04:39.204Z",
+              "ok": true
+            }
+          ],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-004-a1-searching-by-pharmacy-name-or-a-differen.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-004-a1-searching-by-pharmacy-name-or-a-differen.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "ASSERTION_FAILURE",
+          "verifiedWorkflow": true,
+          "endedAt": "2026-12-07T15:04:40.510Z",
+          "diagnostics": {
+            "url": "https://patient.qa.ecurahealth.com/visit",
+            "title": "Patient portal · Ecura Health",
+            "consoleErrors": [],
+            "failedRequests": [],
+            "httpErrors": [],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [
+                "ecura.refreshToken",
+                "ecura.accessToken"
+              ],
+              "sessionStorage": [
+                "react-router-scroll-positions"
+              ]
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: ASSERTION_FAILURE is not transient"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-004-a1-searching-by-pharmacy-name-or-a-differen.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-004-a1-searching-by-pharmacy-name-or-a-differen.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. Enter a ZIP code and select Find pharmacies",
+        "2. Search by a pharmacy name (where offered)",
+        "3. Search by a different street address (where offered)"
+      ],
+      "steps": [
+        "Signed in as a patient whose questionnaire was accepted; continue past the ID step to the pharmacy step \"Where should we send your prescription?\"",
+        "Search ZIP 33132, then ZIP 33131",
+        "Try to search by the name \"Bayside\" in the only search field"
+      ],
+      "expected": "search by name, ZIP or address",
+      "actual": "the step has 1 search field (ZIP code, digits only): typing \"Bayside\" leaves it \"\"; there is no name or address search",
+      "verifiedWorkflow": true,
+      "complete": true,
+      "startedAt": "2026-12-07T15:04:34.723Z",
+      "endedAt": "2026-12-07T15:04:40.510Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 33,
+      "id": "TS-FUL-065",
+      "description": "Every pharmacy result shows its name, full address and distance",
+      "role": "Patient",
+      "status": "Fail",
+      "diagnosis": "APPLICATION_FAILURE",
+      "confirmation": "held-for-full-wait",
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "Every result shows a name, a full address and a distance failed (held-for-full-wait).\nExpected: name, full address and distance on each result\nActual: result shows \"Bayside Pharmacy 100 Biscayne Blvd, Miami, FL 33132\" — name and address, no distance (the search returns distanceMiles: null)\nRole: Patient\nEvidence: outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-065-a1-every-result-shows-a-name-a-full-address.png",
+      "untested": [],
+      "points": [
+        {
+          "name": "Every result shows a name, a full address and a distance",
+          "required": true,
+          "status": "failed",
+          "category": "ASSERTION_FAILURE",
+          "expected": "name, full address and distance on each result",
+          "actual": "result shows \"Bayside Pharmacy 100 Biscayne Blvd, Miami, FL 33132\" — name and address, no distance (the search returns distanceMiles: null)",
+          "at": "2026-12-07T15:04:43.545Z"
+        }
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:04:40.601Z",
+          "setup": {
+            "ok": true
+          },
+          "points": [
+            {
+              "name": "Every result shows a name, a full address and a distance",
+              "required": true,
+              "status": "failed",
+              "category": "ASSERTION_FAILURE",
+              "expected": "name, full address and distance on each result",
+              "actual": "result shows \"Bayside Pharmacy 100 Biscayne Blvd, Miami, FL 33132\" — name and address, no distance (the search returns distanceMiles: null)",
+              "at": "2026-12-07T15:04:43.545Z"
+            }
+          ],
+          "observedSteps": [
+            {
+              "n": 1,
+              "step": "Signed in as a patient whose questionnaire was accepted; continue past the ID step to the pharmacy step \"Where should we send your prescription?\"",
+              "at": "2026-12-07T15:04:40.602Z",
+              "ok": true
+            },
+            {
+              "n": 2,
+              "step": "Enter ZIP 33132 and select Find pharmacies",
+              "at": "2026-12-07T15:04:40.932Z",
+              "ok": true
+            }
+          ],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-065-a1-every-result-shows-a-name-a-full-address.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-065-a1-every-result-shows-a-name-a-full-address.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "ASSERTION_FAILURE",
+          "verifiedWorkflow": true,
+          "endedAt": "2026-12-07T15:04:43.545Z",
+          "diagnostics": {
+            "url": "https://patient.qa.ecurahealth.com/visit",
+            "title": "Patient portal · Ecura Health",
+            "consoleErrors": [],
+            "failedRequests": [],
+            "httpErrors": [],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [
+                "ecura.refreshToken",
+                "ecura.accessToken"
+              ],
+              "sessionStorage": [
+                "react-router-scroll-positions"
+              ]
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: ASSERTION_FAILURE is not transient"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-065-a1-every-result-shows-a-name-a-full-address.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-065-a1-every-result-shows-a-name-a-full-address.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. Allow location and load the nearby results",
+        "2. Read the fields shown on the first five results",
+        "3. Check none is missing a field"
+      ],
+      "steps": [
+        "Signed in as a patient whose questionnaire was accepted; continue past the ID step to the pharmacy step \"Where should we send your prescription?\"",
+        "Enter ZIP 33132 and select Find pharmacies"
+      ],
+      "expected": "name, full address and distance on each result",
+      "actual": "result shows \"Bayside Pharmacy 100 Biscayne Blvd, Miami, FL 33132\" — name and address, no distance (the search returns distanceMiles: null)",
+      "verifiedWorkflow": true,
+      "complete": true,
+      "startedAt": "2026-12-07T15:04:40.601Z",
+      "endedAt": "2026-12-07T15:04:43.545Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 13,
+      "id": "TS-FUL-009",
+      "description": "Ticking \"Save as my preferred pharmacy\" stores the chosen pharmacy on the patient record",
+      "role": "Patient",
+      "status": "Fail",
+      "diagnosis": "APPLICATION_FAILURE",
+      "confirmation": "held-for-full-wait",
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "\"Save as my preferred pharmacy\" can be ticked when choosing a pharmacy failed (held-for-full-wait).\nExpected: \"Save as my preferred pharmacy\" option\nActual: the pharmacy step has no \"Save as my preferred pharmacy\" option (the save request always sends saveAsPreferred: false)\nRole: Patient\nEvidence: outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-009-a1-save-as-my-preferred-pharmacy-can-be-tic.png",
+      "untested": [],
+      "points": [
+        {
+          "name": "\"Save as my preferred pharmacy\" can be ticked when choosing a pharmacy",
+          "required": true,
+          "status": "failed",
+          "category": "ASSERTION_FAILURE",
+          "expected": "\"Save as my preferred pharmacy\" option",
+          "actual": "the pharmacy step has no \"Save as my preferred pharmacy\" option (the save request always sends saveAsPreferred: false)",
+          "at": "2026-12-07T15:04:46.402Z"
+        }
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:04:43.651Z",
+          "setup": {
+            "ok": true
+          },
+          "points": [
+            {
+              "name": "\"Save as my preferred pharmacy\" can be ticked when choosing a pharmacy",
+              "required": true,
+              "status": "failed",
+              "category": "ASSERTION_FAILURE",
+              "expected": "\"Save as my preferred pharmacy\" option",
+              "actual": "the pharmacy step has no \"Save as my preferred pharmacy\" option (the save request always sends saveAsPreferred: false)",
+              "at": "2026-12-07T15:04:46.402Z"
+            }
+          ],
+          "observedSteps": [
+            {
+              "n": 1,
+              "step": "Signed in as a patient whose questionnaire was accepted; continue past the ID step to the pharmacy step \"Where should we send your prescription?\"",
+              "at": "2026-12-07T15:04:43.652Z",
+              "ok": true
+            },
+            {
+              "n": 2,
+              "step": "Enter ZIP 33132, select Find pharmacies and choose the pharmacy; look for \"Save as my preferred pharmacy\"",
+              "at": "2026-12-07T15:04:43.988Z",
+              "ok": true
+            }
+          ],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-009-a1-save-as-my-preferred-pharmacy-can-be-tic.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-009-a1-save-as-my-preferred-pharmacy-can-be-tic.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "ASSERTION_FAILURE",
+          "verifiedWorkflow": true,
+          "endedAt": "2026-12-07T15:04:46.403Z",
+          "diagnostics": {
+            "url": "https://patient.qa.ecurahealth.com/visit",
+            "title": "Patient portal · Ecura Health",
+            "consoleErrors": [],
+            "failedRequests": [],
+            "httpErrors": [],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [
+                "ecura.refreshToken",
+                "ecura.accessToken"
+              ],
+              "sessionStorage": [
+                "react-router-scroll-positions"
+              ]
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: ASSERTION_FAILURE is not transient"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-009-a1-save-as-my-preferred-pharmacy-can-be-tic.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-009-a1-save-as-my-preferred-pharmacy-can-be-tic.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. Choose a pharmacy",
+        "2. Tick \"Save as my preferred pharmacy\"",
+        "3. Continue",
+        "4. Open Account > Pharmacy"
+      ],
+      "steps": [
+        "Signed in as a patient whose questionnaire was accepted; continue past the ID step to the pharmacy step \"Where should we send your prescription?\"",
+        "Enter ZIP 33132, select Find pharmacies and choose the pharmacy; look for \"Save as my preferred pharmacy\""
+      ],
+      "expected": "\"Save as my preferred pharmacy\" option",
+      "actual": "the pharmacy step has no \"Save as my preferred pharmacy\" option (the save request always sends saveAsPreferred: false)",
+      "verifiedWorkflow": true,
+      "complete": true,
+      "startedAt": "2026-12-07T15:04:43.651Z",
+      "endedAt": "2026-12-07T15:04:46.403Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 12,
+      "id": "TS-FUL-008",
+      "description": "Exactly one pharmacy is saved per visit; choosing a second replaces the first on the Physician's case and prescription",
+      "role": "Patient",
+      "status": "Pass",
+      "diagnosis": null,
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "",
+      "untested": [
+        "Only pharmacy B is on the Physician's case and the prescription (optional) — the Provider Portal case review and prescription screens are not built on QA"
+      ],
+      "points": [
+        {
+          "name": "Choosing a second pharmacy replaces the first on the visit",
+          "required": true,
+          "status": "passed",
+          "expected": "only pharmacy B on the visit",
+          "actual": "after the first choice the visit holds: Bayside Pharmacy, Miami FL; after the second: Brickell All Night Pharmacy, Miami FL (one pharmacy per visit)",
+          "at": "2026-12-07T15:06:30.131Z"
+        },
+        {
+          "name": "Only pharmacy B is on the Physician's case and the prescription",
+          "required": false,
+          "status": "untested",
+          "reason": "the Provider Portal case review and prescription screens are not built on QA"
+        }
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:06:26.516Z",
+          "setup": {
+            "ok": true
+          },
+          "points": [
+            {
+              "name": "Choosing a second pharmacy replaces the first on the visit",
+              "required": true,
+              "status": "passed",
+              "expected": "only pharmacy B on the visit",
+              "actual": "after the first choice the visit holds: Bayside Pharmacy, Miami FL; after the second: Brickell All Night Pharmacy, Miami FL (one pharmacy per visit)",
+              "at": "2026-12-07T15:06:30.131Z"
+            },
+            {
+              "name": "Only pharmacy B is on the Physician's case and the prescription",
+              "required": false,
+              "status": "untested",
+              "reason": "the Provider Portal case review and prescription screens are not built on QA"
+            }
+          ],
+          "observedSteps": [
+            {
+              "n": 1,
+              "step": "Signed in on a first visit (Facial Acne) at the pharmacy step",
+              "at": "2026-12-07T15:06:26.516Z",
+              "ok": true
+            },
+            {
+              "n": 2,
+              "step": "Search ZIP 33132, choose Bayside Pharmacy and select Continue",
+              "at": "2026-12-07T15:06:26.855Z",
+              "ok": true
+            },
+            {
+              "n": 3,
+              "step": "Select Back, search ZIP 33131, choose Brickell All Night Pharmacy and select Continue",
+              "at": "2026-12-07T15:06:28.580Z",
+              "ok": true
+            }
+          ],
+          "evidence": [],
+          "sideEffectRan": false,
+          "category": null,
+          "verifiedWorkflow": true,
+          "endedAt": "2026-12-07T15:06:30.131Z"
+        }
+      ],
+      "evidence": [],
+      "documentedSteps": [
+        "1. Choose pharmacy A, then pharmacy B",
+        "2. Continue and submit the visit",
+        "3. Open the case in Provider Portal",
+        "4. Check the prescription pharmacy after approval"
+      ],
+      "steps": [
+        "Signed in on a first visit (Facial Acne) at the pharmacy step",
+        "Search ZIP 33132, choose Bayside Pharmacy and select Continue",
+        "Select Back, search ZIP 33131, choose Brickell All Night Pharmacy and select Continue"
+      ],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": true,
+      "complete": true,
+      "startedAt": "2026-12-07T15:06:26.516Z",
+      "endedAt": "2026-12-07T15:06:30.131Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 36,
+      "id": "TS-FUL-068",
+      "description": "A pharmacy in a different state from the patient's current state can be selected and is flagged to the Physician, not blocked",
+      "role": "Patient",
+      "status": "Pass",
+      "diagnosis": null,
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "",
+      "untested": [
+        "The Physician sees \"Pharmacy outside patient's current state\" on review (optional) — the Provider Portal case review screen is not built on QA"
+      ],
+      "points": [
+        {
+          "name": "Pharmacies in another state are listed with no state filter and the selection is not blocked",
+          "required": true,
+          "status": "passed",
+          "expected": "out-of-state pharmacy selectable",
+          "actual": "patient passed eligibility in a QA launch state (Alabama/Alaska); the visit holds Brickell All Night Pharmacy, Miami FL; a search returns pharmacies in FL, NY with no state filter on the step",
+          "at": "2026-12-07T15:06:31.009Z"
+        },
+        {
+          "name": "The Physician sees \"Pharmacy outside patient's current state\" on review",
+          "required": false,
+          "status": "untested",
+          "reason": "the Provider Portal case review screen is not built on QA"
+        }
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:06:30.142Z",
+          "setup": {
+            "ok": true
+          },
+          "points": [
+            {
+              "name": "Pharmacies in another state are listed with no state filter and the selection is not blocked",
+              "required": true,
+              "status": "passed",
+              "expected": "out-of-state pharmacy selectable",
+              "actual": "patient passed eligibility in a QA launch state (Alabama/Alaska); the visit holds Brickell All Night Pharmacy, Miami FL; a search returns pharmacies in FL, NY with no state filter on the step",
+              "at": "2026-12-07T15:06:31.009Z"
+            },
+            {
+              "name": "The Physician sees \"Pharmacy outside patient's current state\" on review",
+              "required": false,
+              "status": "untested",
+              "reason": "the Provider Portal case review screen is not built on QA"
+            }
+          ],
+          "observedSteps": [],
+          "evidence": [],
+          "sideEffectRan": false,
+          "category": null,
+          "verifiedWorkflow": true,
+          "endedAt": "2026-12-07T15:06:31.009Z"
+        }
+      ],
+      "evidence": [],
+      "documentedSteps": [
+        "1. Set the current state to Florida during eligibility",
+        "2. On the pharmacy step search ZIP 31601",
+        "3. Select a Georgia pharmacy and submit",
+        "4. Open the case in the Provider Portal"
+      ],
+      "steps": [],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": true,
+      "complete": true,
+      "startedAt": "2026-12-07T15:06:30.142Z",
+      "endedAt": "2026-12-07T15:06:31.009Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 37,
+      "id": "TS-FUL-069",
+      "description": "A pharmacy chosen without ticking \"Save as my preferred pharmacy\" is saved as preferred only on a first visit with no preferred pharmacy yet",
+      "role": "Patient",
+      "status": "Fail",
+      "diagnosis": "APPLICATION_FAILURE",
+      "confirmation": "held-for-full-wait",
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "On a first visit the chosen pharmacy becomes the preferred pharmacy failed (held-for-full-wait).\nExpected: the first-visit pharmacy is saved as preferred\nActual: visit pharmacy: Bayside Pharmacy, Miami FL; preferred pharmacy on record: none; Settings > Pharmacy shows: \"Choose No preferred pharmacy yet.\"\nRole: Patient\nEvidence: outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-069-a1-on-a-first-visit-the-chosen-pharmacy-bec.png",
+      "untested": [
+        "A returning patient's preferred pharmacy stays when the option is not ticked (optional) — a second visit cannot be started on QA (New visit is a placeholder)"
+      ],
+      "points": [
+        {
+          "name": "On a first visit the chosen pharmacy becomes the preferred pharmacy",
+          "required": true,
+          "status": "failed",
+          "category": "ASSERTION_FAILURE",
+          "expected": "the first-visit pharmacy is saved as preferred",
+          "actual": "visit pharmacy: Bayside Pharmacy, Miami FL; preferred pharmacy on record: none; Settings > Pharmacy shows: \"Choose No preferred pharmacy yet.\"",
+          "at": "2026-12-07T15:06:36.763Z"
+        },
+        {
+          "name": "A returning patient's preferred pharmacy stays when the option is not ticked",
+          "required": false,
+          "status": "untested",
+          "reason": "a second visit cannot be started on QA (New visit is a placeholder)"
+        }
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:06:31.019Z",
+          "setup": {
+            "ok": true
+          },
+          "points": [
+            {
+              "name": "On a first visit the chosen pharmacy becomes the preferred pharmacy",
+              "required": true,
+              "status": "failed",
+              "category": "ASSERTION_FAILURE",
+              "expected": "the first-visit pharmacy is saved as preferred",
+              "actual": "visit pharmacy: Bayside Pharmacy, Miami FL; preferred pharmacy on record: none; Settings > Pharmacy shows: \"Choose No preferred pharmacy yet.\"",
+              "at": "2026-12-07T15:06:36.763Z"
+            },
+            {
+              "name": "A returning patient's preferred pharmacy stays when the option is not ticked",
+              "required": false,
+              "status": "untested",
+              "reason": "a second visit cannot be started on QA (New visit is a placeholder)"
+            }
+          ],
+          "observedSteps": [
+            {
+              "n": 1,
+              "step": "First-visit patient with no preferred pharmacy chose Bayside Pharmacy on the visit (no \"Save as my preferred pharmacy\" option exists to tick); open Settings > Pharmacy",
+              "at": "2026-12-07T15:06:31.019Z",
+              "ok": true
+            }
+          ],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-069-a1-on-a-first-visit-the-chosen-pharmacy-bec.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-069-a1-on-a-first-visit-the-chosen-pharmacy-bec.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "ASSERTION_FAILURE",
+          "verifiedWorkflow": true,
+          "endedAt": "2026-12-07T15:06:36.763Z",
+          "diagnostics": {
+            "url": "https://patient.qa.ecurahealth.com/account",
+            "title": "Patient portal · Ecura Health",
+            "consoleErrors": [
+              "Failed to load resource: the server responded with a status of 401 ()",
+              "Failed to load resource: the server responded with a status of 401 ()"
+            ],
+            "failedRequests": [],
+            "httpErrors": [
+              "401 GET https://api.qa.ecurahealth.com/api/v1/patient/visits",
+              "401 GET https://api.qa.ecurahealth.com/api/v1/public/review-hours"
+            ],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [
+                "ecura.refreshToken",
+                "ecura.accessToken"
+              ],
+              "sessionStorage": [
+                "react-router-scroll-positions"
+              ]
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: scenario performs side effects"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-069-a1-on-a-first-visit-the-chosen-pharmacy-bec.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-069-a1-on-a-first-visit-the-chosen-pharmacy-bec.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. As the first-visit patient select a pharmacy, leave the save option unticked and submit",
+        "2. Open Account > Pharmacy",
+        "3. As the returning patient select a different pharmacy, leave the option unticked and submit",
+        "4. Open Account > Pharmacy"
+      ],
+      "steps": [
+        "First-visit patient with no preferred pharmacy chose Bayside Pharmacy on the visit (no \"Save as my preferred pharmacy\" option exists to tick); open Settings > Pharmacy"
+      ],
+      "expected": "the first-visit pharmacy is saved as preferred",
+      "actual": "visit pharmacy: Bayside Pharmacy, Miami FL; preferred pharmacy on record: none; Settings > Pharmacy shows: \"Choose No preferred pharmacy yet.\"",
+      "verifiedWorkflow": true,
+      "complete": true,
+      "startedAt": "2026-12-07T15:06:31.019Z",
+      "endedAt": "2026-12-07T15:06:36.763Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 17,
+      "id": "TS-FUL-012",
+      "description": "Account > Pharmacy shows the preferred pharmacy and lets the patient change it",
+      "role": "Patient",
+      "status": "Pass",
+      "diagnosis": null,
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "",
+      "untested": [],
+      "points": [
+        {
+          "name": "A preferred pharmacy can be chosen and is shown after reload",
+          "required": true,
+          "status": "passed",
+          "expected": "saved and shown after reload",
+          "actual": "save → 200; shown: \"Change Bayside Pharmacy 100 Biscayne Blvd, Miami, FL 33132 (305) 555-0101\"; after reload: \"Change Bayside Pharmacy 100 Biscayne Blvd, Miami, FL 33132 (305) 555-0101\"",
+          "at": "2026-12-07T15:06:49.194Z"
+        },
+        {
+          "name": "The patient can change it and the new one is shown after reload",
+          "required": true,
+          "status": "passed",
+          "expected": "new preferred pharmacy saved",
+          "actual": "save → 200; after reload: \"Change Coral Way Drugs 2500 Coral Way, Suite 4, Miami, FL 33145 (305) 555-0102\"; record: Coral Way Drugs",
+          "at": "2026-12-07T15:07:00.497Z"
+        }
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:06:37.245Z",
+          "setup": {
+            "ok": true
+          },
+          "points": [
+            {
+              "name": "A preferred pharmacy can be chosen and is shown after reload",
+              "required": true,
+              "status": "passed",
+              "expected": "saved and shown after reload",
+              "actual": "save → 200; shown: \"Change Bayside Pharmacy 100 Biscayne Blvd, Miami, FL 33132 (305) 555-0101\"; after reload: \"Change Bayside Pharmacy 100 Biscayne Blvd, Miami, FL 33132 (305) 555-0101\"",
+              "at": "2026-12-07T15:06:49.194Z"
+            },
+            {
+              "name": "The patient can change it and the new one is shown after reload",
+              "required": true,
+              "status": "passed",
+              "expected": "new preferred pharmacy saved",
+              "actual": "save → 200; after reload: \"Change Coral Way Drugs 2500 Coral Way, Suite 4, Miami, FL 33145 (305) 555-0102\"; record: Coral Way Drugs",
+              "at": "2026-12-07T15:07:00.497Z"
+            }
+          ],
+          "observedSteps": [
+            {
+              "n": 1,
+              "step": "Signed in; open Settings > Pharmacy and select Choose",
+              "at": "2026-12-07T15:06:37.246Z",
+              "ok": true
+            },
+            {
+              "n": 2,
+              "step": "Search \"Bayside\", choose Bayside Pharmacy and select Save pharmacy",
+              "at": "2026-12-07T15:06:41.423Z",
+              "ok": true
+            },
+            {
+              "n": 3,
+              "step": "Reload the page",
+              "at": "2026-12-07T15:06:45.967Z",
+              "ok": true
+            },
+            {
+              "n": 4,
+              "step": "Select Change, search \"Coral\", choose Coral Way Drugs and select Save pharmacy",
+              "at": "2026-12-07T15:06:49.537Z",
+              "ok": true
+            },
+            {
+              "n": 5,
+              "step": "Reload the page",
+              "at": "2026-12-07T15:06:56.559Z",
+              "ok": true
+            }
+          ],
+          "evidence": [],
+          "sideEffectRan": false,
+          "category": null,
+          "verifiedWorkflow": true,
+          "endedAt": "2026-12-07T15:07:00.497Z"
+        }
+      ],
+      "evidence": [],
+      "documentedSteps": [
+        "1. Open Account › Pharmacy",
+        "2. Select Change; in \"Choose your preferred pharmacy\" pick another pharmacy from Pharmacies near you",
+        "3. Select Save pharmacy",
+        "4. Reload"
+      ],
+      "steps": [
+        "Signed in; open Settings > Pharmacy and select Choose",
+        "Search \"Bayside\", choose Bayside Pharmacy and select Save pharmacy",
+        "Reload the page",
+        "Select Change, search \"Coral\", choose Coral Way Drugs and select Save pharmacy",
+        "Reload the page"
+      ],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": true,
+      "complete": true,
+      "startedAt": "2026-12-07T15:06:37.245Z",
+      "endedAt": "2026-12-07T15:07:00.497Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 18,
+      "id": "TS-FUL-076",
+      "description": "Cancelling or closing the preferred-pharmacy change keeps the saved preferred pharmacy",
+      "role": "Patient",
+      "status": "Pass",
+      "diagnosis": null,
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "",
+      "untested": [],
+      "points": [
+        {
+          "name": "Cancel keeps the saved preferred pharmacy",
+          "required": true,
+          "status": "passed",
+          "expected": "unchanged",
+          "actual": "shown: \"Change Coral Way Drugs 2500 Coral Way, Suite 4, Miami, FL 33145 (305) 555-0102\"; record: Coral Way Drugs",
+          "at": "2026-12-07T15:07:10.740Z"
+        },
+        {
+          "name": "Close keeps the saved preferred pharmacy, also after reload",
+          "required": true,
+          "status": "passed",
+          "expected": "unchanged after reload",
+          "actual": "after reload shown: \"Change Coral Way Drugs 2500 Coral Way, Suite 4, Miami, FL 33145 (305) 555-0102\"; record: Coral Way Drugs",
+          "at": "2026-12-07T15:07:20.541Z"
+        }
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:07:00.525Z",
+          "setup": {
+            "ok": true
+          },
+          "points": [
+            {
+              "name": "Cancel keeps the saved preferred pharmacy",
+              "required": true,
+              "status": "passed",
+              "expected": "unchanged",
+              "actual": "shown: \"Change Coral Way Drugs 2500 Coral Way, Suite 4, Miami, FL 33145 (305) 555-0102\"; record: Coral Way Drugs",
+              "at": "2026-12-07T15:07:10.740Z"
+            },
+            {
+              "name": "Close keeps the saved preferred pharmacy, also after reload",
+              "required": true,
+              "status": "passed",
+              "expected": "unchanged after reload",
+              "actual": "after reload shown: \"Change Coral Way Drugs 2500 Coral Way, Suite 4, Miami, FL 33145 (305) 555-0102\"; record: Coral Way Drugs",
+              "at": "2026-12-07T15:07:20.541Z"
+            }
+          ],
+          "observedSteps": [
+            {
+              "n": 1,
+              "step": "Signed in with Coral Way Drugs as preferred pharmacy; open Settings > Pharmacy",
+              "at": "2026-12-07T15:07:00.525Z",
+              "ok": true
+            },
+            {
+              "n": 2,
+              "step": "Select Change, choose Little River Pharmacy and select Cancel",
+              "at": "2026-12-07T15:07:03.657Z",
+              "ok": true
+            },
+            {
+              "n": 3,
+              "step": "Select Change, choose Little River Pharmacy and select Close (X)",
+              "at": "2026-12-07T15:07:11.076Z",
+              "ok": true
+            },
+            {
+              "n": 4,
+              "step": "Reload the page",
+              "at": "2026-12-07T15:07:16.618Z",
+              "ok": true
+            }
+          ],
+          "evidence": [],
+          "sideEffectRan": false,
+          "category": null,
+          "verifiedWorkflow": true,
+          "endedAt": "2026-12-07T15:07:20.541Z"
+        }
+      ],
+      "evidence": [],
+      "documentedSteps": [
+        "1. Open Account › Pharmacy › Change",
+        "2. Pick a different pharmacy",
+        "3. Select Cancel (then repeat with Close)",
+        "4. Reload Account › Pharmacy"
+      ],
+      "steps": [
+        "Signed in with Coral Way Drugs as preferred pharmacy; open Settings > Pharmacy",
+        "Select Change, choose Little River Pharmacy and select Cancel",
+        "Select Change, choose Little River Pharmacy and select Close (X)",
+        "Reload the page"
+      ],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": true,
+      "complete": true,
+      "startedAt": "2026-12-07T15:07:00.525Z",
+      "endedAt": "2026-12-07T15:07:20.541Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 45,
+      "id": "TS-FUL-081",
+      "description": "Selecting the pharmacy already saved does not create a second identical entry on the patient record",
+      "role": "Patient",
+      "status": "Pass",
+      "diagnosis": null,
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "",
+      "untested": [],
+      "points": [
+        {
+          "name": "Reselecting the saved pharmacy is treated as no change and holds one entry",
+          "required": true,
+          "status": "passed",
+          "expected": "one entry; no duplicate",
+          "actual": "Change opens with \"Coral Way Drugs 2500 Coral Way, Suite 4, Miami, FL 33145\" preselected and Save pharmacy disabled; after choosing it again Save pharmacy is disabled; save requests sent: 0; Settings > Pharmacy lists Coral Way Drugs 1 time; the record holds one preferred pharmacy (Coral Way Drugs)",
+          "at": "2026-12-07T15:09:52.439Z"
+        }
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:09:40.743Z",
+          "setup": {
+            "ok": true
+          },
+          "points": [
+            {
+              "name": "Reselecting the saved pharmacy is treated as no change and holds one entry",
+              "required": true,
+              "status": "passed",
+              "expected": "one entry; no duplicate",
+              "actual": "Change opens with \"Coral Way Drugs 2500 Coral Way, Suite 4, Miami, FL 33145\" preselected and Save pharmacy disabled; after choosing it again Save pharmacy is disabled; save requests sent: 0; Settings > Pharmacy lists Coral Way Drugs 1 time; the record holds one preferred pharmacy (Coral Way Drugs)",
+              "at": "2026-12-07T15:09:52.439Z"
+            }
+          ],
+          "observedSteps": [
+            {
+              "n": 1,
+              "step": "Signed in with Coral Way Drugs as preferred pharmacy; open Settings > Pharmacy",
+              "at": "2026-12-07T15:09:40.744Z",
+              "ok": true
+            },
+            {
+              "n": 2,
+              "step": "Select Change",
+              "at": "2026-12-07T15:09:44.346Z",
+              "ok": true
+            },
+            {
+              "n": 3,
+              "step": "Open the pharmacy search, type \"Coral\" and choose Coral Way Drugs again",
+              "at": "2026-12-07T15:09:44.589Z",
+              "ok": true
+            },
+            {
+              "n": 4,
+              "step": "Try Save pharmacy",
+              "at": "2026-12-07T15:09:48.095Z",
+              "ok": true
+            },
+            {
+              "n": 5,
+              "step": "Reload the page",
+              "at": "2026-12-07T15:09:48.459Z",
+              "ok": true
+            }
+          ],
+          "evidence": [],
+          "sideEffectRan": false,
+          "category": null,
+          "verifiedWorkflow": true,
+          "endedAt": "2026-12-07T15:09:52.439Z"
+        }
+      ],
+      "evidence": [],
+      "documentedSteps": [
+        "1. Note the pharmacy saved on the patient record",
+        "2. Search for and select the same pharmacy again",
+        "3. Save and reopen the pharmacy section",
+        "4. Count the entries held against the patient"
+      ],
+      "steps": [
+        "Signed in with Coral Way Drugs as preferred pharmacy; open Settings > Pharmacy",
+        "Select Change",
+        "Open the pharmacy search, type \"Coral\" and choose Coral Way Drugs again",
+        "Try Save pharmacy",
+        "Reload the page"
+      ],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": true,
+      "complete": true,
+      "startedAt": "2026-12-07T15:09:40.743Z",
+      "endedAt": "2026-12-07T15:09:52.439Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 19,
+      "id": "TS-FUL-013",
+      "description": "Changing the preferred pharmacy in Account does not change the pharmacy on an already-submitted visit",
+      "role": "Patient",
+      "status": "Pass",
+      "diagnosis": null,
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "",
+      "untested": [
+        "The Physician's case still shows the original pharmacy (optional) — the Provider Portal case screen is not built on QA; the patient Visit details page shows sample data"
+      ],
+      "points": [
+        {
+          "name": "Changing the preferred pharmacy leaves the submitted visit's pharmacy unchanged",
+          "required": true,
+          "status": "passed",
+          "expected": "visit still shows the original pharmacy",
+          "actual": "preferred pharmacy now Hudson Street Pharmacy (save → 200); the visit record held Bayside Pharmacy, Miami FL before and Bayside Pharmacy, Miami FL after",
+          "at": "2026-12-07T15:08:10.533Z"
+        },
+        {
+          "name": "The Physician's case still shows the original pharmacy",
+          "required": false,
+          "status": "untested",
+          "reason": "the Provider Portal case screen is not built on QA; the patient Visit details page shows sample data"
+        }
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:07:59.625Z",
+          "setup": {
+            "ok": true
+          },
+          "points": [
+            {
+              "name": "Changing the preferred pharmacy leaves the submitted visit's pharmacy unchanged",
+              "required": true,
+              "status": "passed",
+              "expected": "visit still shows the original pharmacy",
+              "actual": "preferred pharmacy now Hudson Street Pharmacy (save → 200); the visit record held Bayside Pharmacy, Miami FL before and Bayside Pharmacy, Miami FL after",
+              "at": "2026-12-07T15:08:10.533Z"
+            },
+            {
+              "name": "The Physician's case still shows the original pharmacy",
+              "required": false,
+              "status": "untested",
+              "reason": "the Provider Portal case screen is not built on QA; the patient Visit details page shows sample data"
+            }
+          ],
+          "observedSteps": [
+            {
+              "n": 1,
+              "step": "Patient whose submitted visit holds Bayside Pharmacy; open Settings > Pharmacy",
+              "at": "2026-12-07T15:07:59.626Z",
+              "ok": true
+            },
+            {
+              "n": 2,
+              "step": "Select Choose, pick Hudson Street Pharmacy and select Save pharmacy",
+              "at": "2026-12-07T15:08:03.165Z",
+              "ok": true
+            }
+          ],
+          "evidence": [],
+          "sideEffectRan": false,
+          "category": null,
+          "verifiedWorkflow": true,
+          "endedAt": "2026-12-07T15:08:10.533Z"
+        }
+      ],
+      "evidence": [],
+      "documentedSteps": [
+        "1. Change preferred to Riverside Pharmacy in Account",
+        "2. Open the submitted visit",
+        "3. Open the case in Provider Portal"
+      ],
+      "steps": [
+        "Patient whose submitted visit holds Bayside Pharmacy; open Settings > Pharmacy",
+        "Select Choose, pick Hudson Street Pharmacy and select Save pharmacy"
+      ],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": true,
+      "complete": true,
+      "startedAt": "2026-12-07T15:07:59.625Z",
+      "endedAt": "2026-12-07T15:08:10.533Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 24,
+      "id": "TS-FUL-018",
+      "description": "A patient cannot change the pharmacy on another patient's visit by changing the visit ID",
+      "role": "Patient",
+      "status": "Pass",
+      "diagnosis": null,
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "",
+      "untested": [],
+      "points": [
+        {
+          "name": "Changing the pharmacy on another patient's visit by its visit ID is refused",
+          "required": true,
+          "status": "passed",
+          "expected": "refused",
+          "actual": "patient route → 404 NOT_FOUND; staff route → 403 ACCESS_DENIED; read → 404 NOT_FOUND",
+          "at": "2026-12-07T15:08:12.166Z"
+        },
+        {
+          "name": "Patient A's pharmacy is unchanged",
+          "required": true,
+          "status": "passed",
+          "expected": "unchanged",
+          "actual": "patient A's visit still holds Bayside Pharmacy, Miami FL",
+          "at": "2026-12-07T15:08:12.783Z"
+        }
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:08:10.543Z",
+          "setup": {
+            "ok": true
+          },
+          "points": [
+            {
+              "name": "Changing the pharmacy on another patient's visit by its visit ID is refused",
+              "required": true,
+              "status": "passed",
+              "expected": "refused",
+              "actual": "patient route → 404 NOT_FOUND; staff route → 403 ACCESS_DENIED; read → 404 NOT_FOUND",
+              "at": "2026-12-07T15:08:12.166Z"
+            },
+            {
+              "name": "Patient A's pharmacy is unchanged",
+              "required": true,
+              "status": "passed",
+              "expected": "unchanged",
+              "actual": "patient A's visit still holds Bayside Pharmacy, Miami FL",
+              "at": "2026-12-07T15:08:12.783Z"
+            }
+          ],
+          "observedSteps": [
+            {
+              "n": 1,
+              "step": "Signed in as patient B; patient A's visit holds Bayside Pharmacy",
+              "at": "2026-12-07T15:08:10.544Z",
+              "ok": true
+            },
+            {
+              "n": 2,
+              "step": "As patient B send the save-pharmacy request with patient A's visit ID (patient route)",
+              "at": "2026-12-07T15:08:10.880Z",
+              "ok": true
+            },
+            {
+              "n": 3,
+              "step": "Repeat on the staff route with patient A's visit ID",
+              "at": "2026-12-07T15:08:11.161Z",
+              "ok": true
+            },
+            {
+              "n": 4,
+              "step": "As patient B try to read patient A's visit pharmacy",
+              "at": "2026-12-07T15:08:11.901Z",
+              "ok": true
+            }
+          ],
+          "evidence": [],
+          "sideEffectRan": false,
+          "category": null,
+          "verifiedWorkflow": true,
+          "endedAt": "2026-12-07T15:08:12.783Z"
+        }
+      ],
+      "evidence": [],
+      "documentedSteps": [
+        "1. Sign in as patient B",
+        "2. Send a pharmacy change for patient A's visit ID (UI link and API, endpoint TBD)"
+      ],
+      "steps": [
+        "Signed in as patient B; patient A's visit holds Bayside Pharmacy",
+        "As patient B send the save-pharmacy request with patient A's visit ID (patient route)",
+        "Repeat on the staff route with patient A's visit ID",
+        "As patient B try to read patient A's visit pharmacy"
+      ],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": true,
+      "complete": true,
+      "startedAt": "2026-12-07T15:08:10.543Z",
+      "endedAt": "2026-12-07T15:08:12.783Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 25,
+      "id": "TS-FUL-019",
+      "description": "First-visit patient is asked for the home address after the questionnaire is accepted at Submit and after the ID step, before the pharmacy and card steps",
+      "role": "Patient",
+      "status": "Fail",
+      "diagnosis": "APPLICATION_FAILURE",
+      "confirmation": "held-for-full-wait",
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "Home address is asked once after ID and before the pharmacy step failed (held-for-full-wait).\nExpected: order: photos → ID → home address → pharmacy → consents → card\nActual: steps shown: Step 1 of 4: Verify your identity → Step 2 of 4: Where should we send your prescription? → Step 3 of 4: Do you need a work or school note with your prescription? → Step 4 of 4: Pay for your visit. No home address step anywhere in the visit\nRole: Patient\nEvidence: outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-019-a1-home-address-is-asked-once-after-id-and-.png",
+      "untested": [],
+      "points": [
+        {
+          "name": "Home address is asked once after ID and before the pharmacy step",
+          "required": true,
+          "status": "failed",
+          "category": "ASSERTION_FAILURE",
+          "expected": "order: photos → ID → home address → pharmacy → consents → card",
+          "actual": "steps shown: Step 1 of 4: Verify your identity → Step 2 of 4: Where should we send your prescription? → Step 3 of 4: Do you need a work or school note with your prescription? → Step 4 of 4: Pay for your visit. No home address step anywhere in the visit",
+          "at": "2026-12-07T15:10:32.361Z"
+        }
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:10:25.490Z",
+          "setup": {
+            "ok": true
+          },
+          "points": [
+            {
+              "name": "Home address is asked once after ID and before the pharmacy step",
+              "required": true,
+              "status": "failed",
+              "category": "ASSERTION_FAILURE",
+              "expected": "order: photos → ID → home address → pharmacy → consents → card",
+              "actual": "steps shown: Step 1 of 4: Verify your identity → Step 2 of 4: Where should we send your prescription? → Step 3 of 4: Do you need a work or school note with your prescription? → Step 4 of 4: Pay for your visit. No home address step anywhere in the visit",
+              "at": "2026-12-07T15:10:32.361Z"
+            }
+          ],
+          "observedSteps": [
+            {
+              "n": 1,
+              "step": "First-visit patient whose questionnaire was accepted at Submit; continue into \"ID, pharmacy & payment\"",
+              "at": "2026-12-07T15:10:25.491Z",
+              "ok": true
+            },
+            {
+              "n": 2,
+              "step": "Go Back to the first step, then walk forward with Continue through every step, noting each step title",
+              "at": "2026-12-07T15:10:25.860Z",
+              "ok": true
+            }
+          ],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-019-a1-home-address-is-asked-once-after-id-and-.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-019-a1-home-address-is-asked-once-after-id-and-.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "ASSERTION_FAILURE",
+          "verifiedWorkflow": true,
+          "endedAt": "2026-12-07T15:10:32.361Z",
+          "diagnostics": {
+            "url": "https://patient.qa.ecurahealth.com/visit",
+            "title": "Patient portal · Ecura Health",
+            "consoleErrors": [],
+            "failedRequests": [],
+            "httpErrors": [],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [
+                "ecura.refreshToken",
+                "ecura.accessToken"
+              ],
+              "sessionStorage": [
+                "react-router-scroll-positions"
+              ]
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: ASSERTION_FAILURE is not transient"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-019-a1-home-address-is-asked-once-after-id-and-.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-019-a1-home-address-is-asked-once-after-id-and-.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. Go through the visit up to payment",
+        "2. Note where the home address step appears"
+      ],
+      "steps": [
+        "First-visit patient whose questionnaire was accepted at Submit; continue into \"ID, pharmacy & payment\"",
+        "Go Back to the first step, then walk forward with Continue through every step, noting each step title"
+      ],
+      "expected": "order: photos → ID → home address → pharmacy → consents → card",
+      "actual": "steps shown: Step 1 of 4: Verify your identity → Step 2 of 4: Where should we send your prescription? → Step 3 of 4: Do you need a work or school note with your prescription? → Step 4 of 4: Pay for your visit. No home address step anywhere in the visit",
+      "verifiedWorkflow": true,
+      "complete": true,
+      "startedAt": "2026-12-07T15:10:25.490Z",
+      "endedAt": "2026-12-07T15:10:32.361Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 26,
+      "id": "TS-FUL-020",
+      "description": "Home address is not asked on the website eligibility form, at activation or on portal entry",
+      "role": "Patient",
+      "status": "Pass",
+      "diagnosis": null,
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "",
+      "untested": [],
+      "points": [
+        {
+          "name": "No home-address field on the website eligibility form",
+          "required": true,
+          "status": "passed",
+          "expected": "no home-address field",
+          "actual": "fields: Legal first name, Legal last name, Email address, Mobile number, What state are you located in right now?, Select your date of birth, text",
+          "at": "2026-12-07T15:10:35.525Z"
+        },
+        {
+          "name": "No home-address field at activation",
+          "required": true,
+          "status": "passed",
+          "expected": "no home-address field",
+          "actual": "Create your password step fields: New password*, Confirm password*; the code step has only Activation code",
+          "at": "2026-12-07T15:10:35.889Z"
+        },
+        {
+          "name": "No home-address field on portal entry",
+          "required": true,
+          "status": "passed",
+          "expected": "no home-address prompt",
+          "actual": "after sign-in the patient lands on the questionnaire (/visit) or portal home (/) with no address prompt (seen on every sign-in in this run)",
+          "at": "2026-12-07T15:10:36.224Z"
+        }
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:10:32.596Z",
+          "setup": {
+            "ok": true
+          },
+          "points": [
+            {
+              "name": "No home-address field on the website eligibility form",
+              "required": true,
+              "status": "passed",
+              "expected": "no home-address field",
+              "actual": "fields: Legal first name, Legal last name, Email address, Mobile number, What state are you located in right now?, Select your date of birth, text",
+              "at": "2026-12-07T15:10:35.525Z"
+            },
+            {
+              "name": "No home-address field at activation",
+              "required": true,
+              "status": "passed",
+              "expected": "no home-address field",
+              "actual": "Create your password step fields: New password*, Confirm password*; the code step has only Activation code",
+              "at": "2026-12-07T15:10:35.889Z"
+            },
+            {
+              "name": "No home-address field on portal entry",
+              "required": true,
+              "status": "passed",
+              "expected": "no home-address prompt",
+              "actual": "after sign-in the patient lands on the questionnaire (/visit) or portal home (/) with no address prompt (seen on every sign-in in this run)",
+              "at": "2026-12-07T15:10:36.224Z"
+            }
+          ],
+          "observedSteps": [
+            {
+              "n": 1,
+              "step": "On the public website start a UTI visit and look at the eligibility form fields",
+              "at": "2026-12-07T15:10:32.935Z",
+              "ok": true
+            },
+            {
+              "n": 2,
+              "step": "On the activation link look at the code and Create your password steps",
+              "at": "2026-12-07T15:10:35.864Z",
+              "ok": true
+            }
+          ],
+          "evidence": [],
+          "sideEffectRan": false,
+          "category": null,
+          "verifiedWorkflow": true,
+          "endedAt": "2026-12-07T15:10:36.224Z"
+        }
+      ],
+      "evidence": [],
+      "documentedSteps": [
+        "1. Complete eligibility",
+        "2. Activate and set a password",
+        "3. Open the portal",
+        "4. Check none of these screens asks for a home address"
+      ],
+      "steps": [
+        "On the public website start a UTI visit and look at the eligibility form fields",
+        "On the activation link look at the code and Create your password steps"
+      ],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": true,
+      "complete": true,
+      "startedAt": "2026-12-07T15:10:32.596Z",
+      "endedAt": "2026-12-07T15:10:36.224Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 3,
+      "id": "TS-FUL-001",
+      "description": "With location allowed, the pharmacy step lists ScriptSure pharmacies near the device location in a list and on a map",
+      "role": "Patient",
+      "status": "Unable to Execute",
+      "diagnosis": "TEST_DATA_FAILURE",
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "Blocked (TEST_DATA_FAILURE): setup: the \"Check my nearest pharmacies\" button is always disabled on QA (device location is not connected), so location-based results cannot be produced",
+      "untested": [],
+      "points": [],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:10:36.307Z",
+          "setup": {
+            "ok": false,
+            "category": "TEST_DATA_FAILURE",
+            "reason": "the \"Check my nearest pharmacies\" button is always disabled on QA (device location is not connected), so location-based results cannot be produced"
+          },
+          "points": [],
+          "observedSteps": [],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-001-a1-test-data-failure.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-001-a1-test-data-failure.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "TEST_DATA_FAILURE",
+          "verifiedWorkflow": false,
+          "endedAt": "2026-12-07T15:10:36.308Z",
+          "diagnostics": {
+            "url": "about:blank",
+            "title": "",
+            "consoleErrors": [],
+            "failedRequests": [],
+            "httpErrors": [],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [],
+              "sessionStorage": []
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: TEST_DATA_FAILURE is not transient"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-001-a1-test-data-failure.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-001-a1-test-data-failure.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. On \"Where should we send your prescription?\" select Check my nearest pharmacies",
+        "2. Allow location when the browser asks",
+        "3. Check the list and map",
+        "4. Check each result's fields"
+      ],
+      "steps": [],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": false,
+      "complete": true,
+      "startedAt": "2026-12-07T15:10:36.307Z",
+      "endedAt": "2026-12-07T15:10:36.308Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 6,
+      "id": "TS-FUL-074",
+      "description": "While the device location is still being fetched, the pharmacy step shows a loading state and ZIP search stays usable",
+      "role": "Patient",
+      "status": "Unable to Execute",
+      "diagnosis": "TEST_DATA_FAILURE",
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "Blocked (TEST_DATA_FAILURE): setup: the \"Check my nearest pharmacies\" button is always disabled on QA (device location is not connected), so location-based results cannot be produced",
+      "untested": [],
+      "points": [],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:10:36.481Z",
+          "setup": {
+            "ok": false,
+            "category": "TEST_DATA_FAILURE",
+            "reason": "the \"Check my nearest pharmacies\" button is always disabled on QA (device location is not connected), so location-based results cannot be produced"
+          },
+          "points": [],
+          "observedSteps": [],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-074-a1-test-data-failure.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-074-a1-test-data-failure.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "TEST_DATA_FAILURE",
+          "verifiedWorkflow": false,
+          "endedAt": "2026-12-07T15:10:36.481Z",
+          "diagnostics": {
+            "url": "about:blank",
+            "title": "",
+            "consoleErrors": [],
+            "failedRequests": [],
+            "httpErrors": [],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [],
+              "sessionStorage": []
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: TEST_DATA_FAILURE is not transient"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-074-a1-test-data-failure.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-074-a1-test-data-failure.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. Select Check my nearest pharmacies",
+        "2. Leave the browser location prompt pending",
+        "3. Enter a ZIP and select Find pharmacies",
+        "4. Allow location afterwards"
+      ],
+      "steps": [],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": false,
+      "complete": true,
+      "startedAt": "2026-12-07T15:10:36.481Z",
+      "endedAt": "2026-12-07T15:10:36.481Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 5,
+      "id": "TS-FUL-003",
+      "description": "With location denied, the pharmacy list uses the home address on file",
+      "role": "Patient",
+      "status": "Unable to Execute",
+      "diagnosis": "TEST_DATA_FAILURE",
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "Blocked (TEST_DATA_FAILURE): setup: the \"Check my nearest pharmacies\" button is always disabled on QA (device location is not connected), so location-based results cannot be produced; also blocked by TS-FUL-019: the visit has no home address step on QA (steps are ID → pharmacy → note → payment)",
+      "untested": [],
+      "points": [],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:10:36.641Z",
+          "setup": {
+            "ok": false,
+            "category": "TEST_DATA_FAILURE",
+            "reason": "the \"Check my nearest pharmacies\" button is always disabled on QA (device location is not connected), so location-based results cannot be produced; also blocked by TS-FUL-019: the visit has no home address step on QA (steps are ID → pharmacy → note → payment)"
+          },
+          "points": [],
+          "observedSteps": [],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-003-a1-test-data-failure.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-003-a1-test-data-failure.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "TEST_DATA_FAILURE",
+          "verifiedWorkflow": false,
+          "endedAt": "2026-12-07T15:10:36.642Z",
+          "diagnostics": {
+            "url": "about:blank",
+            "title": "",
+            "consoleErrors": [],
+            "failedRequests": [],
+            "httpErrors": [],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [],
+              "sessionStorage": []
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: TEST_DATA_FAILURE is not transient"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-003-a1-test-data-failure.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-003-a1-test-data-failure.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. Deny location",
+        "2. Reach the pharmacy step",
+        "3. Check the area of the results"
+      ],
+      "steps": [],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": false,
+      "complete": true,
+      "startedAt": "2026-12-07T15:10:36.641Z",
+      "endedAt": "2026-12-07T15:10:36.642Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 34,
+      "id": "TS-FUL-066",
+      "description": "Nearby results fall within 10 miles and are listed nearest first, also for a searched ZIP",
+      "role": "Patient",
+      "status": "Unable to Execute",
+      "diagnosis": "TEST_DATA_FAILURE",
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "Blocked (TEST_DATA_FAILURE): setup: QA returns 6 fixed sample pharmacies with no distance (ScriptSure is not connected), so distance and radius rules cannot be checked; the \"Check my nearest pharmacies\" button is always disabled on QA (device location is not connected), so location-based results cannot be produced",
+      "untested": [],
+      "points": [],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:10:36.808Z",
+          "setup": {
+            "ok": false,
+            "category": "TEST_DATA_FAILURE",
+            "reason": "QA returns 6 fixed sample pharmacies with no distance (ScriptSure is not connected), so distance and radius rules cannot be checked; the \"Check my nearest pharmacies\" button is always disabled on QA (device location is not connected), so location-based results cannot be produced"
+          },
+          "points": [],
+          "observedSteps": [],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-066-a1-test-data-failure.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-066-a1-test-data-failure.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "TEST_DATA_FAILURE",
+          "verifiedWorkflow": false,
+          "endedAt": "2026-12-07T15:10:36.808Z",
+          "diagnostics": {
+            "url": "about:blank",
+            "title": "",
+            "consoleErrors": [],
+            "failedRequests": [],
+            "httpErrors": [],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [],
+              "sessionStorage": []
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: TEST_DATA_FAILURE is not transient"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-066-a1-test-data-failure.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-066-a1-test-data-failure.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. Load the nearby results",
+        "2. Note the distance of the first and last result",
+        "3. Check the ordering across the full list",
+        "4. Search ZIP 43017 and check the same rules"
+      ],
+      "steps": [],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": false,
+      "complete": true,
+      "startedAt": "2026-12-07T15:10:36.808Z",
+      "endedAt": "2026-12-07T15:10:36.808Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 43,
+      "id": "TS-FUL-079",
+      "description": "A pharmacy exactly at the edge of the search radius is listed, and one beyond it is not",
+      "role": "Patient",
+      "status": "Unable to Execute",
+      "diagnosis": "TEST_DATA_FAILURE",
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "Blocked (TEST_DATA_FAILURE): setup: QA returns 6 fixed sample pharmacies with no distance (ScriptSure is not connected), so distance and radius rules cannot be checked",
+      "untested": [],
+      "points": [],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:10:36.978Z",
+          "setup": {
+            "ok": false,
+            "category": "TEST_DATA_FAILURE",
+            "reason": "QA returns 6 fixed sample pharmacies with no distance (ScriptSure is not connected), so distance and radius rules cannot be checked"
+          },
+          "points": [],
+          "observedSteps": [],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-079-a1-test-data-failure.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-079-a1-test-data-failure.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "TEST_DATA_FAILURE",
+          "verifiedWorkflow": false,
+          "endedAt": "2026-12-07T15:10:36.979Z",
+          "diagnostics": {
+            "url": "about:blank",
+            "title": "",
+            "consoleErrors": [],
+            "failedRequests": [],
+            "httpErrors": [],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [],
+              "sessionStorage": []
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: TEST_DATA_FAILURE is not transient"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-079-a1-test-data-failure.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-079-a1-test-data-failure.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. Search a ZIP code with a pharmacy just inside the stated radius",
+        "2. Note whether it is listed",
+        "3. Repeat for one at exactly the radius",
+        "4. Repeat for one just beyond it"
+      ],
+      "steps": [],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": false,
+      "complete": true,
+      "startedAt": "2026-12-07T15:10:36.978Z",
+      "endedAt": "2026-12-07T15:10:36.979Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 14,
+      "id": "TS-FUL-010",
+      "description": "On a later visit the preferred pharmacy is preselected and keeping it puts it on the visit",
+      "role": "Patient",
+      "status": "Unable to Execute",
+      "diagnosis": "TEST_DATA_FAILURE",
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "Blocked (TEST_DATA_FAILURE): setup: a second visit cannot be started on QA: the portal New visit page is a placeholder and the website refuses an email that already has an account",
+      "untested": [],
+      "points": [],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:10:37.138Z",
+          "setup": {
+            "ok": false,
+            "category": "TEST_DATA_FAILURE",
+            "reason": "a second visit cannot be started on QA: the portal New visit page is a placeholder and the website refuses an email that already has an account"
+          },
+          "points": [],
+          "observedSteps": [],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-010-a1-test-data-failure.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-010-a1-test-data-failure.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "TEST_DATA_FAILURE",
+          "verifiedWorkflow": false,
+          "endedAt": "2026-12-07T15:10:37.139Z",
+          "diagnostics": {
+            "url": "about:blank",
+            "title": "",
+            "consoleErrors": [],
+            "failedRequests": [],
+            "httpErrors": [],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [],
+              "sessionStorage": []
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: TEST_DATA_FAILURE is not transient"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-010-a1-test-data-failure.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-010-a1-test-data-failure.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. Start a new visit",
+        "2. Reach the pharmacy step",
+        "3. Keep the preselected pharmacy; continue"
+      ],
+      "steps": [],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": false,
+      "complete": true,
+      "startedAt": "2026-12-07T15:10:37.138Z",
+      "endedAt": "2026-12-07T15:10:37.139Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 15,
+      "id": "TS-FUL-095",
+      "description": "A preferred pharmacy that is no longer active in ScriptSure is not preselected; the patient must choose another and the old one is cleared",
+      "role": "Patient",
+      "status": "Unable to Execute",
+      "diagnosis": "TEST_DATA_FAILURE",
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "Blocked (TEST_DATA_FAILURE): setup: a second visit cannot be started on QA: the portal New visit page is a placeholder and the website refuses an email that already has an account; a pharmacy cannot be made inactive in the sample data",
+      "untested": [],
+      "points": [],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:10:37.308Z",
+          "setup": {
+            "ok": false,
+            "category": "TEST_DATA_FAILURE",
+            "reason": "a second visit cannot be started on QA: the portal New visit page is a placeholder and the website refuses an email that already has an account; a pharmacy cannot be made inactive in the sample data"
+          },
+          "points": [],
+          "observedSteps": [],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-095-a1-test-data-failure.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-095-a1-test-data-failure.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "TEST_DATA_FAILURE",
+          "verifiedWorkflow": false,
+          "endedAt": "2026-12-07T15:10:37.309Z",
+          "diagnostics": {
+            "url": "about:blank",
+            "title": "",
+            "consoleErrors": [],
+            "failedRequests": [],
+            "httpErrors": [],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [],
+              "sessionStorage": []
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: TEST_DATA_FAILURE is not transient"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-095-a1-test-data-failure.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-095-a1-test-data-failure.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. Start a new visit and reach the pharmacy step",
+        "2. Read the message",
+        "3. Try to continue without choosing",
+        "4. Choose another pharmacy and continue",
+        "5. Open Account > Pharmacy"
+      ],
+      "steps": [],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": false,
+      "complete": true,
+      "startedAt": "2026-12-07T15:10:37.308Z",
+      "endedAt": "2026-12-07T15:10:37.309Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 16,
+      "id": "TS-FUL-011",
+      "description": "On a later visit the patient replaces the preselected pharmacy with another for that visit",
+      "role": "Patient",
+      "status": "Unable to Execute",
+      "diagnosis": "TEST_DATA_FAILURE",
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "Blocked (TEST_DATA_FAILURE): setup: a second visit cannot be started on QA: the portal New visit page is a placeholder and the website refuses an email that already has an account",
+      "untested": [],
+      "points": [],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:10:37.487Z",
+          "setup": {
+            "ok": false,
+            "category": "TEST_DATA_FAILURE",
+            "reason": "a second visit cannot be started on QA: the portal New visit page is a placeholder and the website refuses an email that already has an account"
+          },
+          "points": [],
+          "observedSteps": [],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-011-a1-test-data-failure.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-011-a1-test-data-failure.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "TEST_DATA_FAILURE",
+          "verifiedWorkflow": false,
+          "endedAt": "2026-12-07T15:10:37.487Z",
+          "diagnostics": {
+            "url": "about:blank",
+            "title": "",
+            "consoleErrors": [],
+            "failedRequests": [],
+            "httpErrors": [],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [],
+              "sessionStorage": []
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: TEST_DATA_FAILURE is not transient"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-011-a1-test-data-failure.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-011-a1-test-data-failure.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. Start a new visit",
+        "2. Choose a different pharmacy",
+        "3. Continue and submit"
+      ],
+      "steps": [],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": false,
+      "complete": true,
+      "startedAt": "2026-12-07T15:10:37.487Z",
+      "endedAt": "2026-12-07T15:10:37.487Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 20,
+      "id": "TS-FUL-014",
+      "description": "After submission the patient cannot change the pharmacy and asks by message; the Physician changes it before sending",
+      "role": "Patient",
+      "status": "Unable to Execute",
+      "diagnosis": "TEST_DATA_FAILURE",
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "Blocked (TEST_DATA_FAILURE): setup: needs the Physician case review / prescription sending and patient messaging, which are not built on QA (Visit details, Messages and Prescriptions show sample data)",
+      "untested": [],
+      "points": [],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:10:37.666Z",
+          "setup": {
+            "ok": false,
+            "category": "TEST_DATA_FAILURE",
+            "reason": "needs the Physician case review / prescription sending and patient messaging, which are not built on QA (Visit details, Messages and Prescriptions show sample data)"
+          },
+          "points": [],
+          "observedSteps": [],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-014-a1-test-data-failure.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-014-a1-test-data-failure.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "TEST_DATA_FAILURE",
+          "verifiedWorkflow": false,
+          "endedAt": "2026-12-07T15:10:37.667Z",
+          "diagnostics": {
+            "url": "about:blank",
+            "title": "",
+            "consoleErrors": [],
+            "failedRequests": [],
+            "httpErrors": [],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [],
+              "sessionStorage": []
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: TEST_DATA_FAILURE is not transient"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-014-a1-test-data-failure.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-014-a1-test-data-failure.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. Open the submitted visit and look for a pharmacy change option",
+        "2. Send a message asking for Riverside Pharmacy",
+        "3. As the Physician, change the pharmacy and send the prescription",
+        "4. Check the visit, the case and the visit activity"
+      ],
+      "steps": [],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": false,
+      "complete": true,
+      "startedAt": "2026-12-07T15:10:37.666Z",
+      "endedAt": "2026-12-07T15:10:37.667Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 21,
+      "id": "TS-FUL-015",
+      "description": "After the prescription is sent, the change option is hidden and the patient is told to ask the pharmacy to transfer",
+      "role": "Patient",
+      "status": "Unable to Execute",
+      "diagnosis": "TEST_DATA_FAILURE",
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "Blocked (TEST_DATA_FAILURE): setup: needs the Physician case review / prescription sending and patient messaging, which are not built on QA (Visit details, Messages and Prescriptions show sample data)",
+      "untested": [],
+      "points": [],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:10:37.860Z",
+          "setup": {
+            "ok": false,
+            "category": "TEST_DATA_FAILURE",
+            "reason": "needs the Physician case review / prescription sending and patient messaging, which are not built on QA (Visit details, Messages and Prescriptions show sample data)"
+          },
+          "points": [],
+          "observedSteps": [],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-015-a1-test-data-failure.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-015-a1-test-data-failure.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "TEST_DATA_FAILURE",
+          "verifiedWorkflow": false,
+          "endedAt": "2026-12-07T15:10:37.861Z",
+          "diagnostics": {
+            "url": "about:blank",
+            "title": "",
+            "consoleErrors": [],
+            "failedRequests": [],
+            "httpErrors": [],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [],
+              "sessionStorage": []
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: TEST_DATA_FAILURE is not transient"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-015-a1-test-data-failure.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-015-a1-test-data-failure.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. Open the visit",
+        "2. Look for the pharmacy change option",
+        "3. Read the guidance"
+      ],
+      "steps": [],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": false,
+      "complete": true,
+      "startedAt": "2026-12-07T15:10:37.860Z",
+      "endedAt": "2026-12-07T15:10:37.861Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 22,
+      "id": "TS-FUL-016",
+      "description": "After the prescription is sent, a \"Change pharmacy\" message goes to the Physician with no automatic reply",
+      "role": "Patient",
+      "status": "Unable to Execute",
+      "diagnosis": "TEST_DATA_FAILURE",
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "Blocked (TEST_DATA_FAILURE): setup: needs the Physician case review / prescription sending and patient messaging, which are not built on QA (Visit details, Messages and Prescriptions show sample data)",
+      "untested": [],
+      "points": [],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:10:38.030Z",
+          "setup": {
+            "ok": false,
+            "category": "TEST_DATA_FAILURE",
+            "reason": "needs the Physician case review / prescription sending and patient messaging, which are not built on QA (Visit details, Messages and Prescriptions show sample data)"
+          },
+          "points": [],
+          "observedSteps": [],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-016-a1-test-data-failure.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-016-a1-test-data-failure.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "TEST_DATA_FAILURE",
+          "verifiedWorkflow": false,
+          "endedAt": "2026-12-07T15:10:38.030Z",
+          "diagnostics": {
+            "url": "about:blank",
+            "title": "",
+            "consoleErrors": [],
+            "failedRequests": [],
+            "httpErrors": [],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [],
+              "sessionStorage": []
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: TEST_DATA_FAILURE is not transient"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-016-a1-test-data-failure.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-016-a1-test-data-failure.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. Open Messages for the visit",
+        "2. Send a \"Change pharmacy\" message",
+        "3. Check for an automatic reply",
+        "4. Open the message in Provider Portal"
+      ],
+      "steps": [],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": false,
+      "complete": true,
+      "startedAt": "2026-12-07T15:10:38.030Z",
+      "endedAt": "2026-12-07T15:10:38.030Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 23,
+      "id": "TS-FUL-017",
+      "description": "A pharmacy change asked for by message just as the Physician sends the prescription leaves one consistent pharmacy on visit and prescription",
+      "role": "Patient",
+      "status": "Unable to Execute",
+      "diagnosis": "TEST_DATA_FAILURE",
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "Blocked (TEST_DATA_FAILURE): setup: needs the Physician case review / prescription sending and patient messaging, which are not built on QA (Visit details, Messages and Prescriptions show sample data)",
+      "untested": [],
+      "points": [],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:10:38.193Z",
+          "setup": {
+            "ok": false,
+            "category": "TEST_DATA_FAILURE",
+            "reason": "needs the Physician case review / prescription sending and patient messaging, which are not built on QA (Visit details, Messages and Prescriptions show sample data)"
+          },
+          "points": [],
+          "observedSteps": [],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-017-a1-test-data-failure.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-017-a1-test-data-failure.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "TEST_DATA_FAILURE",
+          "verifiedWorkflow": false,
+          "endedAt": "2026-12-07T15:10:38.193Z",
+          "diagnostics": {
+            "url": "about:blank",
+            "title": "",
+            "consoleErrors": [],
+            "failedRequests": [],
+            "httpErrors": [],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [],
+              "sessionStorage": []
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: TEST_DATA_FAILURE is not transient"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-017-a1-test-data-failure.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-017-a1-test-data-failure.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. Patient sends a \"Change pharmacy\" message on the waiting visit",
+        "2. At the same moment the Physician sends the prescription",
+        "3. Compare visit, case and prescription"
+      ],
+      "steps": [],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": false,
+      "complete": true,
+      "startedAt": "2026-12-07T15:10:38.193Z",
+      "endedAt": "2026-12-07T15:10:38.193Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 38,
+      "id": "TS-FUL-070",
+      "description": "A pharmacy change on a waiting visit is requested by message; the Physician gets no separate notification and sees it in the visit's messages on review",
+      "role": "Patient",
+      "status": "Unable to Execute",
+      "diagnosis": "TEST_DATA_FAILURE",
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "Blocked (TEST_DATA_FAILURE): setup: needs the Physician case review / prescription sending and patient messaging, which are not built on QA (Visit details, Messages and Prescriptions show sample data)",
+      "untested": [],
+      "points": [],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:10:38.378Z",
+          "setup": {
+            "ok": false,
+            "category": "TEST_DATA_FAILURE",
+            "reason": "needs the Physician case review / prescription sending and patient messaging, which are not built on QA (Visit details, Messages and Prescriptions show sample data)"
+          },
+          "points": [],
+          "observedSteps": [],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-070-a1-test-data-failure.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-070-a1-test-data-failure.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "TEST_DATA_FAILURE",
+          "verifiedWorkflow": false,
+          "endedAt": "2026-12-07T15:10:38.378Z",
+          "diagnostics": {
+            "url": "about:blank",
+            "title": "",
+            "consoleErrors": [],
+            "failedRequests": [],
+            "httpErrors": [],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [],
+              "sessionStorage": []
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: TEST_DATA_FAILURE is not transient"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-070-a1-test-data-failure.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-070-a1-test-data-failure.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. Open the waiting visit and look for a pharmacy change control",
+        "2. Send a message asking to change to pharmacy B",
+        "3. As Physician, check notifications and alerts",
+        "4. Open the case and its messages, change the pharmacy and approve"
+      ],
+      "steps": [],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": false,
+      "complete": true,
+      "startedAt": "2026-12-07T15:10:38.378Z",
+      "endedAt": "2026-12-07T15:10:38.378Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 39,
+      "id": "TS-FUL-071",
+      "description": "The patient cannot print or download the prescription itself to take to another pharmacy",
+      "role": "Patient",
+      "status": "Unable to Execute",
+      "diagnosis": "TEST_DATA_FAILURE",
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "Blocked (TEST_DATA_FAILURE): setup: the Prescriptions screens show sample data on QA and no prescription can be issued (Physician review is not built), so the real prescription view cannot be checked",
+      "untested": [],
+      "points": [],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:10:38.572Z",
+          "setup": {
+            "ok": false,
+            "category": "TEST_DATA_FAILURE",
+            "reason": "the Prescriptions screens show sample data on QA and no prescription can be issued (Physician review is not built), so the real prescription view cannot be checked"
+          },
+          "points": [],
+          "observedSteps": [],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-071-a1-test-data-failure.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-071-a1-test-data-failure.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "TEST_DATA_FAILURE",
+          "verifiedWorkflow": false,
+          "endedAt": "2026-12-07T15:10:38.573Z",
+          "diagnostics": {
+            "url": "about:blank",
+            "title": "",
+            "consoleErrors": [],
+            "failedRequests": [],
+            "httpErrors": [],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [],
+              "sessionStorage": []
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: TEST_DATA_FAILURE is not transient"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-071-a1-test-data-failure.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-071-a1-test-data-failure.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. Open the approved visit in the portal",
+        "2. Look for any print or download of the prescription",
+        "3. Use the browser print on the visit and prescription pages",
+        "4. Check what the output contains"
+      ],
+      "steps": [],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": false,
+      "complete": true,
+      "startedAt": "2026-12-07T15:10:38.572Z",
+      "endedAt": "2026-12-07T15:10:38.573Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 27,
+      "id": "TS-FUL-021",
+      "description": "Home-address ZIP accepts exactly 5 digits and rejects 4, 6, letters and blank",
+      "role": "Patient",
+      "status": "Unable to Execute",
+      "diagnosis": "TEST_DATA_FAILURE",
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "Blocked (TEST_DATA_FAILURE): setup: blocked by TS-FUL-019: the visit has no home address step on QA (steps are ID → pharmacy → note → payment)",
+      "untested": [],
+      "points": [],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:10:38.744Z",
+          "setup": {
+            "ok": false,
+            "category": "TEST_DATA_FAILURE",
+            "reason": "blocked by TS-FUL-019: the visit has no home address step on QA (steps are ID → pharmacy → note → payment)"
+          },
+          "points": [],
+          "observedSteps": [],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-021-a1-test-data-failure.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-021-a1-test-data-failure.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "TEST_DATA_FAILURE",
+          "verifiedWorkflow": false,
+          "endedAt": "2026-12-07T15:10:38.744Z",
+          "diagnostics": {
+            "url": "about:blank",
+            "title": "",
+            "consoleErrors": [],
+            "failedRequests": [],
+            "httpErrors": [],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [],
+              "sessionStorage": []
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: TEST_DATA_FAILURE is not transient"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-021-a1-test-data-failure.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-021-a1-test-data-failure.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. Enter each ZIP with a valid street and city",
+        "2. Submit"
+      ],
+      "steps": [],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": false,
+      "complete": true,
+      "startedAt": "2026-12-07T15:10:38.744Z",
+      "endedAt": "2026-12-07T15:10:38.744Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 28,
+      "id": "TS-FUL-022",
+      "description": "Street, city and ZIP are required; apartment can be left blank",
+      "role": "Patient",
+      "status": "Unable to Execute",
+      "diagnosis": "TEST_DATA_FAILURE",
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "Blocked (TEST_DATA_FAILURE): setup: blocked by TS-FUL-019: the visit has no home address step on QA (steps are ID → pharmacy → note → payment)",
+      "untested": [],
+      "points": [],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:10:38.925Z",
+          "setup": {
+            "ok": false,
+            "category": "TEST_DATA_FAILURE",
+            "reason": "blocked by TS-FUL-019: the visit has no home address step on QA (steps are ID → pharmacy → note → payment)"
+          },
+          "points": [],
+          "observedSteps": [],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-022-a1-test-data-failure.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-022-a1-test-data-failure.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "TEST_DATA_FAILURE",
+          "verifiedWorkflow": false,
+          "endedAt": "2026-12-07T15:10:38.926Z",
+          "diagnostics": {
+            "url": "about:blank",
+            "title": "",
+            "consoleErrors": [],
+            "failedRequests": [],
+            "httpErrors": [],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [],
+              "sessionStorage": []
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: TEST_DATA_FAILURE is not transient"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-022-a1-test-data-failure.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-022-a1-test-data-failure.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. Submit with street blank",
+        "2. With city blank",
+        "3. With apartment blank and the rest valid"
+      ],
+      "steps": [],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": false,
+      "complete": true,
+      "startedAt": "2026-12-07T15:10:38.925Z",
+      "endedAt": "2026-12-07T15:10:38.926Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 29,
+      "id": "TS-FUL-023",
+      "description": "Street names with apostrophes, hyphens and \"#\" apartment numbers are accepted and shown unchanged",
+      "role": "Patient",
+      "status": "Unable to Execute",
+      "diagnosis": "TEST_DATA_FAILURE",
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "Blocked (TEST_DATA_FAILURE): setup: blocked by TS-FUL-019: the visit has no home address step on QA (steps are ID → pharmacy → note → payment)",
+      "untested": [],
+      "points": [],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:10:39.092Z",
+          "setup": {
+            "ok": false,
+            "category": "TEST_DATA_FAILURE",
+            "reason": "blocked by TS-FUL-019: the visit has no home address step on QA (steps are ID → pharmacy → note → payment)"
+          },
+          "points": [],
+          "observedSteps": [],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-023-a1-test-data-failure.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-023-a1-test-data-failure.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "TEST_DATA_FAILURE",
+          "verifiedWorkflow": false,
+          "endedAt": "2026-12-07T15:10:39.093Z",
+          "diagnostics": {
+            "url": "about:blank",
+            "title": "",
+            "consoleErrors": [],
+            "failedRequests": [],
+            "httpErrors": [],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [],
+              "sessionStorage": []
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: TEST_DATA_FAILURE is not transient"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-023-a1-test-data-failure.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-023-a1-test-data-failure.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. Enter street \"48 O'Brien Ave\" and apartment \"#4-B\"",
+        "2. Submit; open Account > Profile"
+      ],
+      "steps": [],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": false,
+      "complete": true,
+      "startedAt": "2026-12-07T15:10:39.092Z",
+      "endedAt": "2026-12-07T15:10:39.093Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 30,
+      "id": "TS-FUL-024",
+      "description": "The home address entered in the visit is saved on the patient record and shown in Account > Profile",
+      "role": "Patient",
+      "status": "Unable to Execute",
+      "diagnosis": "TEST_DATA_FAILURE",
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "Blocked (TEST_DATA_FAILURE): setup: blocked by TS-FUL-019: the visit has no home address step on QA (steps are ID → pharmacy → note → payment)",
+      "untested": [],
+      "points": [],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:10:39.265Z",
+          "setup": {
+            "ok": false,
+            "category": "TEST_DATA_FAILURE",
+            "reason": "blocked by TS-FUL-019: the visit has no home address step on QA (steps are ID → pharmacy → note → payment)"
+          },
+          "points": [],
+          "observedSteps": [],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-024-a1-test-data-failure.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-024-a1-test-data-failure.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "TEST_DATA_FAILURE",
+          "verifiedWorkflow": false,
+          "endedAt": "2026-12-07T15:10:39.266Z",
+          "diagnostics": {
+            "url": "about:blank",
+            "title": "",
+            "consoleErrors": [],
+            "failedRequests": [],
+            "httpErrors": [],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [],
+              "sessionStorage": []
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: TEST_DATA_FAILURE is not transient"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-024-a1-test-data-failure.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-024-a1-test-data-failure.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. Open Account > Profile",
+        "2. Compare the address"
+      ],
+      "steps": [],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": false,
+      "complete": true,
+      "startedAt": "2026-12-07T15:10:39.265Z",
+      "endedAt": "2026-12-07T15:10:39.266Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 31,
+      "id": "TS-FUL-025",
+      "description": "A home address in a restricted state does not stop a patient who is currently in a served state",
+      "role": "Patient",
+      "status": "Unable to Execute",
+      "diagnosis": "TEST_DATA_FAILURE",
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "Blocked (TEST_DATA_FAILURE): setup: blocked by TS-FUL-019: the visit has no home address step on QA (steps are ID → pharmacy → note → payment)",
+      "untested": [],
+      "points": [],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:10:39.424Z",
+          "setup": {
+            "ok": false,
+            "category": "TEST_DATA_FAILURE",
+            "reason": "blocked by TS-FUL-019: the visit has no home address step on QA (steps are ID → pharmacy → note → payment)"
+          },
+          "points": [],
+          "observedSteps": [],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-025-a1-test-data-failure.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-025-a1-test-data-failure.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "TEST_DATA_FAILURE",
+          "verifiedWorkflow": false,
+          "endedAt": "2026-12-07T15:10:39.425Z",
+          "diagnostics": {
+            "url": "about:blank",
+            "title": "",
+            "consoleErrors": [],
+            "failedRequests": [],
+            "httpErrors": [],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [],
+              "sessionStorage": []
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: TEST_DATA_FAILURE is not transient"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-025-a1-test-data-failure.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-025-a1-test-data-failure.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. Start a new visit",
+        "2. Confirm current state Ohio",
+        "3. Continue"
+      ],
+      "steps": [],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": false,
+      "complete": true,
+      "startedAt": "2026-12-07T15:10:39.424Z",
+      "endedAt": "2026-12-07T15:10:39.425Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 35,
+      "id": "TS-FUL-067",
+      "description": "A first-visit patient who denies location gets results around the home-address ZIP entered at the step before, and can always type a ZIP",
+      "role": "Patient",
+      "status": "Unable to Execute",
+      "diagnosis": "TEST_DATA_FAILURE",
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "Blocked (TEST_DATA_FAILURE): setup: blocked by TS-FUL-019: the visit has no home address step on QA (steps are ID → pharmacy → note → payment)",
+      "untested": [],
+      "points": [],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:10:39.593Z",
+          "setup": {
+            "ok": false,
+            "category": "TEST_DATA_FAILURE",
+            "reason": "blocked by TS-FUL-019: the visit has no home address step on QA (steps are ID → pharmacy → note → payment)"
+          },
+          "points": [],
+          "observedSteps": [],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-067-a1-test-data-failure.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-067-a1-test-data-failure.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "TEST_DATA_FAILURE",
+          "verifiedWorkflow": false,
+          "endedAt": "2026-12-07T15:10:39.594Z",
+          "diagnostics": {
+            "url": "about:blank",
+            "title": "",
+            "consoleErrors": [],
+            "failedRequests": [],
+            "httpErrors": [],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [],
+              "sessionStorage": []
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: TEST_DATA_FAILURE is not transient"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-067-a1-test-data-failure.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-067-a1-test-data-failure.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. Enter the home address after the ID step",
+        "2. Reach the pharmacy step and deny the location permission",
+        "3. Check the area of the results",
+        "4. Type another ZIP, search and select a pharmacy"
+      ],
+      "steps": [],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": false,
+      "complete": true,
+      "startedAt": "2026-12-07T15:10:39.593Z",
+      "endedAt": "2026-12-07T15:10:39.594Z"
+    },
+    {
+      "schemaVersion": 2,
+      "row": 40,
+      "id": "TS-FUL-072",
+      "description": "A returning patient with an address on record confirms the prefilled address with one tap",
+      "role": "Patient",
+      "status": "Unable to Execute",
+      "diagnosis": "TEST_DATA_FAILURE",
+      "confirmation": null,
+      "flaky": false,
+      "needsReview": false,
+      "needsOtp": false,
+      "comment": "Blocked (TEST_DATA_FAILURE): setup: blocked by TS-FUL-019: the visit has no home address step on QA (steps are ID → pharmacy → note → payment); a second visit cannot be started on QA: the portal New visit page is a placeholder and the website refuses an email that already has an account",
+      "untested": [],
+      "points": [],
+      "attempts": [
+        {
+          "n": 1,
+          "startedAt": "2026-12-07T15:10:39.780Z",
+          "setup": {
+            "ok": false,
+            "category": "TEST_DATA_FAILURE",
+            "reason": "blocked by TS-FUL-019: the visit has no home address step on QA (steps are ID → pharmacy → note → payment); a second visit cannot be started on QA: the portal New visit page is a placeholder and the website refuses an email that already has an account"
+          },
+          "points": [],
+          "observedSteps": [],
+          "evidence": [
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-072-a1-test-data-failure.png",
+            "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-072-a1-test-data-failure.aria.yml"
+          ],
+          "sideEffectRan": false,
+          "category": "TEST_DATA_FAILURE",
+          "verifiedWorkflow": false,
+          "endedAt": "2026-12-07T15:10:39.781Z",
+          "diagnostics": {
+            "url": "about:blank",
+            "title": "",
+            "consoleErrors": [],
+            "failedRequests": [],
+            "httpErrors": [],
+            "session": {
+              "onLoginPage": false,
+              "cookies": [],
+              "localStorage": [],
+              "sessionStorage": []
+            }
+          },
+          "retry": {
+            "retry": false,
+            "reason": "not retried: TEST_DATA_FAILURE is not transient"
+          }
+        }
+      ],
+      "evidence": [
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-072-a1-test-data-failure.png",
+        "outputs/scenario-runner-agent/03-location-pharmacy-2026-12-07/evidence/ts-ful-072-a1-test-data-failure.aria.yml"
+      ],
+      "documentedSteps": [
+        "1. Sign in as a returning patient with an address on record",
+        "2. Start a new visit and reach the address step",
+        "3. Check the prefilled address and the Edit option",
+        "4. Continue with one tap"
+      ],
+      "steps": [],
+      "expected": "",
+      "actual": "",
+      "verifiedWorkflow": false,
+      "complete": true,
+      "startedAt": "2026-12-07T15:10:39.780Z",
+      "endedAt": "2026-12-07T15:10:39.781Z"
+    }
+  ],
+  "createdData": [
+    {
+      "type": "QA visits and pharmacy data changed in tab 03",
+      "visits": "questionnaires submitted for <user>+ecura-p1207b (UTI, pharmacy Bayside Pharmacy), +ecura-p1207c (UTI, Bayside Pharmacy), +ecura-w1207m1206 (Facial Acne, Brickell All Night Pharmacy)",
+      "preferredPharmacy": "+ecura-w1207k1206 → Coral Way Drugs; +ecura-p1207b → Hudson Street Pharmacy",
+      "note": "synthetic patients and sample pharmacies only",
+      "at": "2026-12-07T15:10:58.376Z"
+    }
+  ]
+}

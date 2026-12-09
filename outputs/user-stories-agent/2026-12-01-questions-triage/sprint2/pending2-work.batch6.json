@@ -1,0 +1,892 @@
+[
+ {
+  "key": "ECURA-116",
+  "summary": "As Staff, I should be able to update a patient's contact details and pharmacy and resend their activation, so that I can help patients who call the clinic.",
+  "ac": "## AC-EPIC-USR-US-004.1 — Update Contact Details\nA Staff user can open a patient record and edit the patient's contact details.\nSaved changes are shown on the patient record.\n[Needs Clarification — which contact fields Staff may edit (mobile, email, home address); whether changing the email changes the patient's sign-in; whether the patient is notified]\n## AC-EPIC-USR-US-004.2 — Update Pharmacy\nA Staff user can change the patient's pharmacy for a visit whose prescription has not been submitted.\nOnce the prescription is submitted, the pharmacy cannot be changed; the patient asks the pharmacy to transfer it.\n[Needs Clarification — whether Staff pick from the same ScriptSure-registered pharmacy list the patient sees]\n## AC-EPIC-USR-US-004.3 — Resend Activation\nA Staff user can resend the activation email to a patient who has not activated their account.\nIt sends the same activation email as the patient's own Resend code (EPIC-AUTH-US-016), with a new code; earlier codes stop working.\n## AC-EPIC-USR-US-004.4 — Audit\nEach change records who made it and when in the audit log.\nStaff see only the patient details their role allows (EPIC-USR-US-005 / ECURA-110).\nQuestionnaire answers are hidden from Staff. [Confirmed — Jira story text ECURA-110]\n## Source documents\nSRS — Phase 1 (30-Oct-2026) US-13.3\nMOM — 2026-11-02 §13; 2026-11-02 §5 [00:15:00]; 2026-11-02 §11 (ScriptSure list)\ntranscript — 2026-11-02 L303\nEMR Dev Spec — §2 AUDIT_LOG, §7.1",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. Which patient contact fields may Staff edit: mobile, email and home address?",
+    "answer": "1. Mobile, home address and preferred pharmacy. Email, name, DOB and sex at birth are read-only for Staff (the invitation/activation goes to the email; identity changes only through Ecura support with ID verification).",
+    "open": false
+   },
+   {
+    "q": 2,
+    "question": "2. If Staff change a patient's email, does it also change the email the patient signs in with?",
+    "answer": "2. Not applicable: Staff cannot change the email.",
+    "open": false
+   },
+   {
+    "q": 3,
+    "question": "3. Is the patient told when Staff change their contact details?",
+    "answer": "3. Yes. When Staff change contact details, an email goes to the patient: \"Your contact details were updated by Ecura Health. If you did not ask for this, contact support.\"",
+    "open": false
+   },
+   {
+    "q": 4,
+    "question": "4. Do Staff pick the pharmacy from the same ScriptSure-registered pharmacy list the patient sees?",
+    "answer": "4. Yes. Same ScriptSure pharmacy directory and search as the patient (10 miles, nearest first, any ZIP can be typed; same as ECURA-238).",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-341",
+  "summary": "As a Provider, I should be able to see all pending cases ordered oldest first by submission time, with the visit type (acute, refill or note) shown on each case, so that I review cases in order and know which flow each one followed.",
+  "ac": "## AC-EPIC-QUEUE-US-002.1 — Pending Review List\nThe Pending review tab lists every submitted visit that is waiting for a provider decision.\nThe list is ordered by submission time, oldest first.\nA hard-stopped encounter never appears in the queue.\nA visit referred at submit because of a red flag does not appear in Pending review; it appears in Referral issued (EPIC-DEC-US-004).\n[Needs Clarification — EMR Dev Spec §3.1 surfaces urgent flags to the top of the oldest-first order; the Requirements Summary sorts by submission time only. Confirm whether flagged visits are pinned to the top by default or only when the user sorts by Flags]\n## AC-EPIC-QUEUE-US-002.2 — Visit Type on Each Case\nEach row shows the visit type: Acute, Refill or Work note.\nA standalone work-note visit shows the type Work note.\n[Needs Clarification — whether an acute or refill visit with a work/school note added in the intake (MOM 2026-11-02 §6) shows any note indicator, or only its own visit type]\n## AC-EPIC-QUEUE-US-002.3 — Row Content, Sorting and Paging\nEach row shows the patient name, age and sex, First visit or Returning, the patient-reported condition with a summary line (symptoms, allergies, pharmacy), state, submitted time and flag.\nThe user can sort by Patient, Patient-reported condition, Visit Type, State, Submitted and Flags.\nThe user can choose 10, 25, 50 or 100 rows per page and move between pages.\nA search box filters the queue by patient, condition or visit ID.\n[Needs Clarification — EMR Dev Spec §3.1 lists filters by status, condition category and urgency; the design has sort and search only. Confirm whether filters are required]\n## Source documents\nRequirements Summary — §5 (Queue and case list); §5 \"Queue and case list\" L280, \"Flag rendering\" L309; §5 L280\nMOM — 2026-10-26 (Discovery / workflow confirmation) §9 (KD 11); 2026-11-02 §9 [00:25:00]; 2026-10-26 §9 [00:45:00]; 2026-10-29 §11 [00:35:00–00:40:00]; 2026-11-02 §6 [00:15:00]\nSRS — Phase 1 (30-Oct-2026) US-11.1\nQuestions Sheet — R33\nLive design — capture 2026-11-03 /physician (UI); only — design capture 2026-11-03 /physician",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. Should flagged visits be pinned to the top of the oldest-first queue by default (Dev Spec \"urgent flags surfaced to the top\") or appear only by submission time (Requirements Summary)?",
+    "answer": "1. Oldest first by submission time, no pinning; flagged visits are highlighted and the queue can be sorted by Flags. (Requirements Summary outranks Dev Spec)",
+    "open": false
+   },
+   {
+    "q": 2,
+    "question": "2. When an acute or refill visit has a work/school note added, does the queue row show a note indicator as well as the visit type?",
+    "answer": "2. Yes. The row shows the visit type plus a \"+ Note\" chip.",
+    "open": false
+   },
+   {
+    "q": 3,
+    "question": "3. Are queue filters required (Dev Spec: status, condition category, urgency), given the design has sort and search only?",
+    "answer": "3. Yes, two filters: condition category and flag (yellow / none); status is covered by the tabs.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-344",
+  "summary": "As a Provider or Staff, I should be able to view a list of all patients, search for any patient by name, date of birth, email or phone, and open a patient's case, so that I can open records outside the active queue.",
+  "ac": "## AC-EPIC-QUEUE-US-003.1 — Patients List\nThe Patients tab in the provider portal navigation lists every patient.\nEach row shows the patient (name, age and sex, email and phone), date of birth, state, latest visit (condition, date and number of earlier visits) and status.\nThe user can sort by Patient, Date of birth, State, Latest visit and Status.\nThe user can choose 10, 25, 50 or 100 rows per page and move between pages.\n## AC-EPIC-QUEUE-US-003.2 — Search\nThe user can search patients by name, date of birth, email or phone from the Patients page.\nA \"Search patients\" control in the header (shortcut ⌘K) is available on every provider page and searches by the same fields.\nSearch returns patients whether or not they have a visit in the active queue.\n[Needs Clarification — partial-match rules and the date-of-birth format accepted in search]\n## AC-EPIC-QUEUE-US-003.3 — Open a Patient's Case\nSelecting a patient opens that patient's latest case.\n[Needs Clarification — the design has no separate patient page; confirm how the user opens an earlier visit (for example from the Visit History tab)]\n## AC-EPIC-QUEUE-US-003.4 — Role Access\nSuper Admin and Physician users can view the Patients list, search and open cases.\nStaff users can view the Patients list and search to find patient information.\nA Staff user opening a case sees the patient's name, date of birth, phone, email, address, pharmacy, visit status and dates, condition name, admin and support messages and payment status.\nStaff do not see questionnaire answers, photos, ID images, prescriptions or clinical notes.\n## Source documents\nLive design — erica-khaki.vercel.app \"Search patients\"; capture 2026-11-03 /physician/patients (UI); capture 2026-11-03 /physician/patients and header \"Search by name, date of birth, email or phone\" (UI); only — 05-matrix-provider \"Patients\"\nSRS — Phase 1 (30-Oct-2026) US-13.3\nMOM — 2026-10-29 §13 \"Patient listing is also available\" [00:55:00]; 2026-11-02 §13 [00:45:00–01:00:00], O9, A9\ntranscript — 2026-10-29 L555; 2026-11-02 L303",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. What partial-match rules apply to patient search, and which date-of-birth format is accepted?",
+    "answer": "1. Name, email and phone match any part, case-insensitive (phone ignores spaces and dashes); date of birth must be a full date in MM/DD/YYYY.",
+    "open": false
+   },
+   {
+    "q": 2,
+    "question": "2. With no separate patient page in the design, how does the user open an earlier visit?",
+    "answer": "2. From the Visit History tab: each row opens that visit's case read-only.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-348",
+  "summary": "As a Provider, I should be able to view the queue in tabs for pending review, awaiting clarification, referred, declined and completed visits and refund requests, so that I can work each type of case efficiently.",
+  "ac": "## AC-EPIC-QUEUE-US-006.1 — Queue Tabs\nThe Visit queue has the tabs Pending review, Awaiting clarification, Referral issued, Declined, Completed and Refunds.\nEach tab lists only the visits (or refund requests) in that disposition.\nWhen a visit's disposition changes, it leaves its old tab and appears in the new one.\n## AC-EPIC-QUEUE-US-006.2 — Awaiting Clarification\nA visit is listed here after the provider sends a clarification request.\nEach row shows the time left before the request expires and the question sent.\nA request expires 72 hours after it was sent; an unanswered visit closes as \"Closed – No Patient Response\", with no prescription and no charge.\n[Needs Clarification — which tab lists visits closed as \"Closed – No Patient Response\"]\n## AC-EPIC-QUEUE-US-006.3 — Referral Issued and Declined\nReferral issued lists referred visits with the decision time and the level of care referred to; visits referred at intake are marked \"Screened at intake\".\nDeclined lists declined visits with the decision time and the reason.\nVisits in Referral issued and Declined were not charged.\n## AC-EPIC-QUEUE-US-006.4 — Completed\nCompleted lists decided visits with the decision time, outcome and prescription status (for example \"$39.99 charged\", \"Received by pharmacy\").\nA visit whose payment failed shows \"Payment failed · Waiting for approval\".\n## AC-EPIC-QUEUE-US-006.5 — Refunds\nThe Refunds tab lists refund requests with request ID, patient, visit, amount charged, reason, time and status.\nApproving or declining a refund is covered by EPIC-PAY-US-002.\nThe Super Admin sees the Refunds tab and approves or declines refunds.\nStaff can see refund requests but cannot approve or decline them.\nA Physician who is not a Super Admin does not see the Refunds tab.\n[Needs Clarification — the call agreed requested, refunded and declined views (MOM 2026-11-02 §3); the design shows Requested, Refunded and All. Confirm the filters]\n[Needs Clarification — which tab lists escalated or flagged visits; Escalate / Flag \"does not automatically resolve the visit\" (EMR Dev Spec §3.3)]\n## Source documents\nMOM — 2026-10-26 (Discovery / workflow confirmation) §16 (KD 20); 2026-10-29 §13 [00:50:00]; 2026-11-02 §3 [00:05:00]; 2026-10-26 §16 [01:35:00] KD 20 (\"Rejected queue\", renamed Declined); 2026-11-02 §4 [00:15:00]\nSRS — Phase 1 (30-Oct-2026) US-11.1\ntranscript — 2026-10-29 L517\nLive design — capture 2026-11-03 /physician tabs (UI); capture 2026-11-03 /physician?tab=refunds (UI)\nQuestions Sheet — R24; R33\nEMR Dev Spec — §2 `expires_at`, §3.3; §3.3 (digest L80)",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. Which tab lists visits closed as \"Closed – No Patient Response\"?",
+    "answer": "1. The Completed tab, which lists every closed visit with its outcome label (e.g. \"Closed – No Patient Response\").",
+    "open": false
+   },
+   {
+    "q": 3,
+    "question": "3. Should the refund filters be Requested, Refunded and Declined (call) or Requested, Refunded and All (design)?",
+    "answer": "3. Requested, Refunded, Declined and All.",
+    "open": false
+   },
+   {
+    "q": 4,
+    "question": "4. Which tab lists escalated or follow-up-flagged visits, given Escalate does not resolve the visit?",
+    "answer": "4. No Escalate action at launch (routing to a covering physician is deferred with multi-physician routing). A \"Follow up\" flag shows as a chip on the visit in whichever tab it sits.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-351",
+  "summary": "As a Provider, I should be able to see the current status of each visit, so that I can pick up the cases that need my action next.",
+  "ac": "## AC-EPIC-QUEUE-US-007.1 — Current Status Shown\nEach visit shows its current status in the queue, on its case and in the Patients list.\nThe status changes as soon as an action changes it (for example, sending a clarification shows \"Clarification requested\").\n[Needs Clarification — the status sets differ: Requirements Summary \"pending → in review → complete or referred\"; EMR Dev Spec \"submitted | under_review | approved | rejected | referred | clarification_requested | escalated | expired\"; Questions Sheet \"Closed – No Patient Response\"; design tab names. Confirm the final status list and labels]\n## AC-EPIC-QUEUE-US-007.2 — Action Badges\nA visit whose patient answered a clarification shows a \"Clarification received\" badge; opening the badge shows the questions and answers with the reply time.\nA visit whose patient updated their card after a failed payment shows a \"Card details updated\" badge with the card and amount.\nA visit where the patient reported an emergency shows an \"Emergency reported\" badge with the time.\nAt launch one Physician (Dr. Perez) decides every case and Staff cannot decide visits; concurrent review comes with multi-physician routing (deferred).\n## Source documents\nLive design — erica-khaki.vercel.app /physician (queue tabs)\nRequirements Summary — §5 L282\nEMR Dev Spec — §2 VISITS `status` (digest L34)\nQuestions Sheet — R24\nMOM — 2026-11-02 §7 [00:15:00]; 2026-11-02 §13 [00:45:00–01:00:00]\ntranscript — 2026-11-02 L118",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. What is the final visit status list and labels (Requirements Summary, Dev Spec, Questions Sheet and design all differ)?",
+    "answer": "1. Pending review, Awaiting clarification, Payment failed, Approved, Declined, Referred, Closed – No Patient Response, Expired. \"In review\" and \"Escalated\" are not used (only needed with several physicians, deferred).",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-353",
+  "summary": "As a Provider, I should see a confirmation of what the system did after each decision and move straight to the next case, with the queue updating without a page reload, so that I work cases without losing my place.",
+  "ac": "## User story\nAs a Provider, I should see a confirmation of what the system did after each decision (prescription sent, charge taken, messages sent) and move straight to the next case, with the queue updating without a page reload, so that I work cases without losing my place.\n## AC-EPIC-QUEUE-US-008.1 — Approval Confirmation\nAfter \"Approve & transmit prescription\", the system shows each step as it happens: card charged (with amount), prescription queued, sent to the named pharmacy, received by pharmacy, chart note signed and locked, after-visit summary generated, patient notified by text (no health details).\nThe card is charged before the prescription is sent.\nIf the payment fails, the confirmation shows that the prescription was not sent; the patient is alerted to update their payment method.\nIf the prescription transmission fails, the system retries once automatically; if it still fails, the Physician resends, changes the pharmacy or cancels.\nAn unresolved transmission failure is refunded in full ($39.99). [Confirmed — Questions Sheet R5]\n[Needs Clarification — the exact failure messages]\n## AC-EPIC-QUEUE-US-008.2 — Other Decision Confirmations\nAfter a rejection the system shows \"Visit rejected. Patient notified without health details.\" and \"No charge was made.\"\nAfter a referral the system shows \"Patient referred for in-person care.\" and \"No charge was made.\"\nAfter a clarification request the system shows \"Question sent to the patient.\" and that the visit \"Expires in about 72 hours. No charge if it expires.\"\n## AC-EPIC-QUEUE-US-008.3 — Next Case\nAfter a decision the user can choose Back to queue or Next case.\nNext case opens the next visit without returning to the queue.\n[Needs Clarification — which visit is \"next\" (the next oldest in Pending review, or the next row in the user's current sort)]\n## AC-EPIC-QUEUE-US-008.4 — Live Queue\nThe queue updates without a page reload when visits are added or decided.\nA decided visit leaves Pending review and appears in its new tab.\nThe queue updates live without a page reload, with polling every 30 seconds as a fallback. [Confirmed — Dev Spec §3.1]\n## Source documents\nMOM — 2026-11-02 §4 [00:10:00–00:15:00]; 2026-10-26 §16; 2026-10-29 §13 [00:50:00]\nEMR Dev Spec — §3.3 Approve & Prescribe (digest L75), transmission failure (digest L162); §3.1 (digest L64)\nQuestions Sheet — R5; R24\nLive design — only — case-actions log (Reject, Refer, Request Clarification); capture 2026-11-03 case \"Back to queue / Next case\" (UI)\ntranscript — 2026-10-29 L525",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. What are the exact messages when a decision partly fails (payment or transmission)?",
+    "answer": "1. Payment failed: \"Payment failed. The prescription was not sent. The patient has been asked to update their card.\" Transmission failed: \"The prescription could not be sent to the pharmacy. It will be retried once automatically.\"",
+    "open": false
+   },
+   {
+    "q": 3,
+    "question": "3. Which visit is \"next\" after a decision: the next oldest in Pending review or the next row in the current sort?",
+    "answer": "3. The next row in the user's current tab and sort (by default, the next oldest pending visit).",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-357",
+  "summary": "As a Provider, I should be able to see the patient's demographics, identity verification state, current state and visit details in one case header, so that I know who and where the patient is before I decide.",
+  "ac": "## AC-EPIC-CASE-US-001.1 — Demographics\nThe case header shows the case ID, patient name and initials, First visit or Returning, date of birth, age, sex and city with state.\nThe header is shown on every tab of the case.\n## AC-EPIC-CASE-US-001.2 — Identity Verification State\nThe header shows \"ID verified\" when the patient's identity has been verified, otherwise \"ID pending verification\".\nIdentity verification covers both the government ID and the selfie.\n## AC-EPIC-CASE-US-001.3 — Current State\nThe header shows the state the patient declared for this visit with its eligibility (for example \"CT — Eligible\").\nThe state is the patient's current physical location at the time of the visit, not the home address.\n## AC-EPIC-CASE-US-001.4 — Visit Details and Alerts\nThe header shows the visit ID.\nThe header shows a chip for each known drug allergy.\nWhen the patient reported an emergency, the header shows \"Emergency reported\" with the time.\n[Needs Clarification — the 2026-10-29 visit detail listed time in queue and pharmacy; the 2026-11-03 header has neither (pharmacy is in the side panel) and the wait-time story EPIC-QUEUE-US-004 is Removed. Confirm whether time in queue is shown]\n## Source documents\nLive design — erica-khaki.vercel.app /physician/cases (case header); capture 2026-11-03 /physician/cases (UI)\nMOM — 2026-10-29 §13 [00:50:00]; 2026-10-26 §5 [00:15:00] KD 8; 2026-10-26 §2 [00:05:00] KD 3; 2026-10-29 §13\ntranscript — 2026-10-29 L521; 2026-10-26 L108–109\nEMR Dev Spec — §2 `identity_verified`, §3.2 (digest L28, L67); §3.2 state eligibility badge; §3.2 drug allergy flags",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. Is time in queue shown in the case header, given the latest design has neither time in queue nor pharmacy there?",
+    "answer": "1. No. Time in queue stays in the queue row (Dev Spec queue fields); the case header shows the submission date and time.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-360",
+  "summary": "As a Provider or Staff, I should be able to see a patient's facesheet with their overview, visits, prescriptions, messages and payments, so that I have the patient's context in one place.",
+  "ac": "## AC-EPIC-CASE-US-002.1 — Overview\nThe facesheet shows the patient's overview: name, date of birth, age, sex, address, phone, email and preferred pharmacy.\n[Needs Clarification — the design has no separate facesheet page; a Patients row opens the latest case and the Visit History tab plays this role. Confirm the facesheet location]\n## AC-EPIC-CASE-US-002.2 — Visits, Prescriptions and Messages\nThe facesheet lists the patient's visits (EPIC-CASE-US-005).\nIt lists the medications prescribed via Ecura.\nIt lists the patient's message history with date, type, subject and resolution.\n[Needs Clarification — Payments: the design has no payments view on the case, and a Physician cannot see the ledger (MOM 2026-11-02 §13). Confirm whether per-patient payments are shown and to which roles]\n## AC-EPIC-CASE-US-002.4 — Staff Access\nA Staff user can see the patient information needed to act for the patient, for example to contact the pharmacy.\nA Staff user sees the patient's name, date of birth, phone, email, address, pharmacy, visit status and dates, condition name, admin messages and payment status.\nA Staff user does not see questionnaire answers, photos, ID images, prescriptions or clinical notes.\n## Source documents\nRequirements Summary — §5 (Physician Brief labels)\nPRD — §8.2\nSRS — Phase 1 (30-Oct-2026) US-13.3\nLive design — only — design capture 2026-11-03 /physician/cases side panel (UI); only — case \"Visit History\" tab (05-matrix-provider)\nEMR Dev Spec — §3.2 Visit History tab\nMOM — 2026-11-02 §13 [00:45:00–01:00:00], O9; 2026-11-02 §13, O9, A9\ntranscript — 2026-11-02 L303",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. With no separate facesheet page, where is the facesheet?",
+    "answer": "1. The Visit History tab, opened from the Patients list, is the facesheet: overview, visits, prescriptions, messages and payments.",
+    "open": false
+   },
+   {
+    "q": 2,
+    "question": "2. Are per-patient payments shown on the facesheet, and to which roles?",
+    "answer": "2. Payment status per visit is shown to all roles; amounts, receipts and refunds only to the Super Admin and Staff.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-369",
+  "summary": "As a Provider, I should be able to see the patient's previous Ecura visits, so that I keep continuity of care.",
+  "ac": "## AC-EPIC-CASE-US-005.1 — Visit List\nThe Visit History tab lists every Ecura visit of the patient with the total count.\nEach visit shows its date, condition, prescription issued, outcome and notes (including follow-up messages).\nThe current visit is marked \"Current visit\".\n## AC-EPIC-CASE-US-005.2 — Outcomes\nReferred and declined visits are listed as well as treated ones.\nOutcomes are shown in plain language: Treated, Clarification requested, Referred or Not treated; an open visit shows In review. [Confirmed — Requirements Summary]\n[Needs Clarification — Open a Previous Visit: whether the user can open a previous visit's full case from the list; the design has no link]\n## Source documents\nLive design — erica-khaki.vercel.app case tab \"History\"; capture 2026-11-03 (UI)\nMOM — 2026-10-29 §13 [00:50:00]\ntranscript — 2026-10-29 L521\nEMR Dev Spec — §3.2 Visit History tab\nRequirements Summary — §4 Patient portal \"Visit history\" L246",
+  "newAnswers": [
+   {
+    "q": 2,
+    "question": "2. Can the user open a previous visit's full case from the list?",
+    "answer": "2. Yes. Each row opens that visit read-only.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-375",
+  "summary": "As a Provider, I should be able to view and zoom every photo and document the patient uploaded for a visit, so that I can assess visible conditions and all clinical media sits with the chart.",
+  "ac": "## AC-EPIC-CASE-US-007.1 — Photos Tab\nThe Photos tab shows every clinical photo the patient uploaded for the visit, each with its label (for example Affected area, Close-up; Front, Left profile, Right profile).\nThe Photos tab also shows the identity document and selfie.\nThe Photos tab label shows the number of clinical photos.\n## AC-EPIC-CASE-US-007.2 — Zoom\nThe user can open each photo in a zoomed view.\n## AC-EPIC-CASE-US-007.3 — Media Kept with the Visit\nUploaded photos stay on the visit record and are viewable whenever the case is opened.\n[Needs Clarification — where refill proof-of-use label photos (EPIC-INTAKE-US-007) are shown; not observed in the design]\n[Needs Clarification — no source names a non-image document upload; confirm whether \"documents\" (for example PDF) are accepted and how they open]\n## Source documents\nLive design — erica-khaki.vercel.app case tab \"Photos\"; only — design capture 2026-11-03 /physician/cases \"Photos\" Zoom\nMOM — 2026-10-29 §13 [00:50:00]\ntranscript — 2026-10-29 L521\nEMR Dev Spec — §3.2 Photos tab",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. Where are refill proof-of-use label photos shown on the case?",
+    "answer": "1. In the Photos tab, in a \"Refill proof\" group above clinical photos.",
+    "open": false
+   },
+   {
+    "q": 2,
+    "question": "2. Are non-image documents (for example PDF) accepted, and how do they open?",
+    "answer": "2. No. Phase 1 accepts images only (JPG, PNG, HEIC, max 10 MB); \"documents\" means ID images.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-378",
+  "summary": "As a Provider, I should be able to see a Physician Brief at the top of case review showing the patient-reported condition, the treatment selected by patient, what the rules cannot assess and a link to each source answer, so that I can decide safely.",
+  "ac": "## User story\nAs a Provider, I should be able to see a Physician Brief at the top of case review showing the patient-reported condition, the treatment selected by patient, what the rules cannot assess, and a link to each source answer, so that I can make a safe decision quickly.\n## AC-EPIC-CASE-US-010.1 — Placement\nThe Physician Brief is a summary panel at the top of case review, above the full intake.\n[Needs Clarification — open decisions: (1) shown on all cases or only on zero-flag cases; (2) pinned above all tabs or inside the Intake tab. Ecura asked for Thinkitive's recommendation. The 2026-11-03 design has no brief]\n## AC-EPIC-CASE-US-010.2 — Labels\nThe patient's condition is labelled \"Patient-reported condition\", never \"Diagnosis\".\nThe medication is labelled \"Treatment selected by patient\", never \"Recommendation\".\n## AC-EPIC-CASE-US-010.3 — Rules Cannot Assess\nThe brief includes a \"Rules cannot assess\" row listing what the automated screening cannot assess (for example recurrence patterns, clinical gestalt, anything the structured intake cannot capture).\nA constraint already screened (for example an allergy checked against the selected medication) reads as resolved, not as an open warning; only a genuinely unresolved element (for example an unknown reaction type) stays flagged.\n[Needs Clarification — who writes the \"Rules cannot assess\" content for each condition, and where it is configured]\n## AC-EPIC-CASE-US-010.4 — Source Links\nEvery line in the brief links to its source answer in the full intake.\nSelecting a line scrolls to that answer and flashes it.\n## Source documents\nRequirements Summary — §5 (Physician Brief panel); §5 \"Physician Brief panel\" L288–305; §5 L290–293; §5 L296–299; §5 L302\nSRS — Phase 1 (30-Oct-2026) US-11.2",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. Should the Physician Brief show on all cases or only on zero-flag cases?",
+    "answer": "1. On all cases.",
+    "open": false
+   },
+   {
+    "q": 2,
+    "question": "2. Should the Physician Brief be pinned above all tabs or sit inside the Intake tab?",
+    "answer": "2. Pinned above all tabs.",
+    "open": false
+   },
+   {
+    "q": 3,
+    "question": "3. Who writes the \"Rules cannot assess\" content for each condition, and where is it configured?",
+    "answer": "3. The Super Admin, per condition in the condition editor (draft and publish), pre-filled with standard text: recurrence patterns, clinical gestalt, anything the structured intake cannot capture.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-379",
+  "summary": "As a Provider, I should be able to see which consents the patient has given and when, including whether they agreed to text messages, so that I can confirm the visit is properly consented before I prescribe.",
+  "ac": "## AC-EPIC-CASE-US-011.1 — Consent List\nThe Identity & consents group of the Intake Form lists each consent with its status and the date and time it was given (for example HIPAA consent \"Agreed <date> · <time>\").\nThe group also shows the legal name, date of birth with \"18+ confirmed\", the state at time of visit with \"Async permitted\", and the government ID status.\n## AC-EPIC-CASE-US-011.2 — Text Message Consent\nThe SMS notification consent shows whether the patient agreed to texts; a patient who did not agree is shown as \"Not consented\".\nNo SMS is sent to a patient whose SMS consent is not given.\n[Needs Clarification — Consent Before Prescribing: the final consent list is pending the client's legal forms (MOM 2026-10-29 A6, carried as 2026-11-02 A20); the design shows HIPAA, Telemedicine and SMS notification consent]\n[Needs Clarification — Consent Before Prescribing: whether approval is blocked when a required consent is missing; no source states it]\n## Source documents\nMOM — 2026-10-29 §8 [00:20:00], O11; 2026-10-29 §10 [00:30:00]; 2026-10-29 A6; 2026-11-02 A20\nEMR Dev Spec — §2 PATIENTS (digest L27)",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. What is the final list of consents, pending the client's legal forms?",
+    "answer": "1. Open: same as ECURA-143 Q1. Waiting on Dr. Perez for the final consent list with the legal texts.",
+    "open": true
+   },
+   {
+    "q": 2,
+    "question": "2. Is approval blocked when a required consent is missing?",
+    "answer": "2. Yes. Approve is disabled with \"Required consent missing: [name]\". In practice a visit cannot be submitted without all required consents.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-380",
+  "summary": "As a Provider, I should be able to approve a visit and send its prescription in one action, so that straightforward cases close quickly.",
+  "ac": "## AC-EPIC-DEC-US-009.1 — Approve Confirmation\nApprove & Prescribe is enabled only after the acknowledgment is ticked (EPIC-DEC-US-013).\nSelecting Approve & Prescribe opens a Confirm & approve dialog showing the prescription(s), the pharmacy and the amount that will be charged.\nThe Provider can cancel the dialog without any charge, prescription or status change.\nOne confirmation (Approve & transmit prescription) runs the whole approval; the Provider does not re-enter the prescription.\n## AC-EPIC-DEC-US-009.2 — Charge First, Then Transmit\nOn confirmation the patient's card on file is charged first.\nOnly when the charge succeeds is the e-prescription sent to the patient's selected pharmacy.\nIf the charge fails, no prescription is sent (EPIC-PAY-US-014).\nThe amount charged is the configured visit price for the visit type; a New Visit and a Bridge Refill visit are each charged $39.99.\n[Needs Clarification — the add-on note amount (see EPIC-DEC-US-019)]\n## AC-EPIC-DEC-US-009.3 — Outcome of Approval\nAfter a successful charge and transmission the visit moves to Completed and shows the prescription status (sent, received by pharmacy).\nThe chart note is saved, signed and locked (\"Signed and locked · addenda only\") (EPIC-DEC-US-014).\nA visit receipt is issued to the patient.\nThe patient is notified that the prescription was sent; the SMS reads \"Your Ecura Health visit is complete. Your prescription has been sent to your pharmacy. Log in to your portal for details. ecurahealth.com/portal\" and contains no condition, medication or clinical detail.\nThe patient's portal shows the final prescribed medication, dosage, instructions and relevant precautions.\nAfter approval the Provider can go back to the queue or open the next case.\n## AC-EPIC-DEC-US-009.4 — Approval Guards\nA visit that carries a red flag cannot be approved without the override confirmation (EPIC-DEC-US-021).\nStaff users do not see Approve & Prescribe; Staff cannot see prescriptions or take prescribing actions.\n## Source documents\nLive design — erica-khaki.vercel.app \"Approve & send prescription\"; capture 2026-11-03 case-actions \"Confirm & approve\" (UI); $39.99 on refill (UI); \"Sending prescription\" sequence (UI); capture 2026-11-03 EH-Q-1001 \"Approve despite the red flag?\" (design only)\nReq Summary — L328; §1 (Pricing), L67\nEMR Dev Spec — §3.2 (digest L71–72); §3.3, §3.4 (digest L75, L82)\nMOM — 2025-08-28 §6 [00:09:01]; 2026-10-29 §14 [01:05:00], transcript 2026-10-29 L637; 2026-11-02 §4 [00:10:00–00:15:00], transcript 2026-11-02 L100–107; 2026-10-29 §13 [00:45:00–01:00:00]; 2026-11-02 O2; 2026-11-02 §13 [00:45:00–01:00:00], A9, O9\nprototypes — digest ecura-physician-dashboard Approve steps\nQuestions Sheet — R30",
+  "newAnswers": [
+   {
+    "q": 2,
+    "question": "2. What is the add-on work/school note amount?",
+    "answer": "2. Open: same as ECURA-47 Q1. Add-on note price to be set by Dr. Perez.",
+    "open": true
+   }
+  ]
+ },
+ {
+  "key": "ECURA-381",
+  "summary": "As a Provider, I should be able to see clearly when a patient's card is declined at approval, with no prescription sent and the visit left open to me, so that I can let the patient fix their payment without losing the review I have already done.",
+  "ac": "## AC-EPIC-PAY-US-014.1 — Declined Charge Stops the Prescription\nWhen the charge at approval is declined, no e-prescription is sent to the pharmacy and none is shown to the patient as sent.\nThe approval result tells the Provider that the payment failed and the prescription was not sent.\nThe patient receives an alert that the prescription was not sent because the payment failed and asking them to update the payment method (EPIC-PAY-US-010).\n## AC-EPIC-PAY-US-014.2 — Visit Stays Open With the Review Kept\nThe visit is not closed; it stays available to the Provider with the review already done (intake, chart note, selected prescription and pharmacy).\nThe case shows a clear payment-failed state (design: \"Payment failed · Waiting for approval\").\nThe failed charge is recorded in the audit log under Billing & refunds.\n[Needs Clarification — which queue tab holds the visit while payment is pending (the design lists it under Completed), and how long it stays open before it closes]\n## AC-EPIC-PAY-US-014.3 — Recover and Send\nWhen the patient adds a new card in the portal, the Provider is shown that card details were updated and can run the payment from the provider portal.\nWhen the patient changes the payment method and pays from the patient portal, the Provider is notified and then proceeds with the prescription.\nOnce the payment succeeds, the prescription is sent and the visit completes as in EPIC-DEC-US-009.\n[Needs Clarification — whether the failed charge is retried automatically, and whether the acknowledgment must be ticked again before the payment is re-run]\n[Needs Clarification — the design has a \"Card details updated\" queue badge but no control on the case to charge the updated card]\n## Source documents\nMOM — 2026-11-02 §4 [00:10:00–00:15:00], KD 7; 2026-10-29 §14 [01:05:00]; 2026-11-02 §4 [00:15:00], KD 8\ntranscript — 2026-11-02 L104–107; 2026-11-02 L108–110\nLive design — capture 2026-11-03 /physician Completed tab \"Payment failed · Waiting for approval\", audit log \"Payment failed · Billing & refunds\" (design only); \"Card details updated\" badge (UI); audit 05-matrix-provider (no charge control)",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. Which queue tab holds a visit whose card was declined at approval?",
+    "answer": "1. Pending review, with a \"Payment failed\" badge.",
+    "open": false
+   },
+   {
+    "q": 2,
+    "question": "2. How long does a visit with a failed payment stay open before it closes?",
+    "answer": "2. 72 hours, then it closes as \"Closed – Payment not completed\" at $0 and the patient is told.",
+    "open": false
+   },
+   {
+    "q": 3,
+    "question": "3. Is the failed charge retried automatically?",
+    "answer": "3. No. The patient is asked to update the card; the charge runs again only when the physician re-runs it.",
+    "open": false
+   },
+   {
+    "q": 4,
+    "question": "4. Must the acknowledgment be ticked again before the payment is re-run?",
+    "answer": "4. Yes. The acknowledgment resets when the physician leaves the case and must be ticked again.",
+    "open": false
+   },
+   {
+    "q": 5,
+    "question": "5. The design has a \"Card details updated\" badge but no control to charge the updated card; what control should the case have?",
+    "answer": "5. Add a \"Charge updated card & send prescription\" button on the case, shown when the patient has updated the card (design gap).",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-382",
+  "summary": "As a Provider, I should be able to reject a visit with one or more reasons, using a pre-filled Rejection Response Library message I can edit, so that the visit moves to Declined, the patient is not charged and is told it was not approved.",
+  "ac": "## User story\nAs a Provider, I should be able to reject a visit with one or more reasons, using a pre-filled Rejection Response Library message I can edit, so that the visit moves to Declined, the patient is not charged and they are told in the portal that it was not approved.\n## AC-EPIC-DEC-US-011.1 — Select Rejection Reasons\nReject Visit opens \"Select rejection reason(s)\" with multi-select reasons: Drug interaction identified, Contraindication to requested Rx, Requires in-person evaluation, Poor photo quality, Incomplete or inconsistent intake, Red flag symptoms present, Suspected misuse or diversion, Outside scope of async care, Pregnancy — Rx not safe, State licensing issue.\nThe Provider can select one or more reasons.\nAn \"Internal chart note (not visible to patient)\" field is available.\n[Needs Clarification — whether at least one reason is mandatory (the client prototype allows none and records \"No reason specified\")]\n## AC-EPIC-DEC-US-011.2 — Pre-filled Patient Message\nThe patient message is pre-filled from the Rejection Response Library for the visit's condition and the selected reason.\nThe Provider can edit the message before releasing it.\nThe Reject dialog shows the patient message in an editable field pre-filled from the Rejection Response Library. [Confirmed — Requirements Summary]\n[Needs Clarification — the library reasons are per condition (e.g. \"Duplicate therapy\", \"Drug-drug interaction — no substitution\") and differ from the 10 generic reasons; confirm how a generic reason maps to a library message, and what is used when several reasons are selected]\nLibrary messages end with \"If you have questions, you can send me a message from your patient portal by choosing a message topic.\" in place of \"you may reply to this message\".\n## AC-EPIC-DEC-US-011.3 — Outcome of Rejection\nConfirm rejection — no charge to patient closes the review; the patient is not charged.\nThe visit moves to the Declined tab and shows the reasons, \"Message released to the patient\" and \"No charge was made\".\nThe rejection and its reason(s) are recorded in the chart and the audit log; the chart is signed and locked.\nThe patient's portal states that the visit was reviewed and not approved, with the released message and the referral page (EPIC-REF-US-002).\nNotifications carry no reason or clinical detail; the SMS directs the patient to the portal.\nThe rejection SMS reads \"Your Ecura Health visit has been reviewed. We were unable to approve your request at this time. Log in to your portal for details and next steps.\" [Confirmed — Dev Spec §3.4]\n## Source documents\nMOM — 2026-10-26 (Discovery / workflow confirmation) §16 (KD 20); 2026-10-26 §16 [01:35:00], KD 20; 2026-10-29 §13 (Declined tab); 2026-10-26 O4\nSRS — Phase 1 (30-Oct-2026) US-11.9\nLive design — erica-khaki.vercel.app \"Confirm and release\"; capture 2026-11-03 case-actions EH-Q-1001 Reject Visit (UI); gap (08-duplicates EPIC-DEC-US-011 NCL); \"Not approved — rejection released\" (UI)\nPrototypes — digest ecura-physician-dashboard Reject (L541–552)\nEMR Dev Spec — §3.3 \"preset grid\"; §3.3–3.4\nReq Summary — L153, L312\nRejection Response Library — digest \"How to use\"\nNew Auto-Response Templates — B4 p5 (via coverage audit REQ-MSG-205)",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. Is at least one rejection reason mandatory (the client prototype allows none)?",
+    "answer": "1. Yes. At least one reason is required.",
+    "open": false
+   },
+   {
+    "q": 3,
+    "question": "3. How do the generic reasons map to the per-condition library reasons, and which message is used when several reasons are selected?",
+    "answer": "3. Show the condition's own library reasons in the dialog instead of the generic list. The first reason selected pre-fills the message; other reasons are recorded but add no text.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-383",
+  "summary": "As a Provider, I should be able to refer a patient to in-person care at a chosen level, using a pre-filled message and note I can edit, so that the patient gets the right next step securely.",
+  "ac": "## AC-EPIC-DEC-US-012.1 — Choose the Level of Care\nRefer — In-Person opens \"Refer for in-person care\" with a required choice of recommended level of care.\nThe dialog shows the patient charge as \"$0.00 — no charge\" and the resulting status \"Referred — closed\".\nThe recommended levels of care are ER, Urgent Care and PCP; there is no Redirect, OB/GYN or Specialist level.\nFor a pregnancy referral the Provider chooses PCP and the message adds \"or OB/midwife\". [Confirmed — CIF v7 Legend]\n## AC-EPIC-DEC-US-012.2 — Pre-filled Message and Note\nThe patient message is pre-filled for the chosen level of care and can be edited by the Provider.\nThe Provider can add an optional clarifying note that the patient sees on the portal referral page.\nThe message and page never name the answer, red flag or exclusion criteria that led to the referral.\nThe message is pre-filled from New Auto-Response Template B5 for ER and Urgent Care and from the Template B4 wording for PCP. [Confirmed — New Auto-Response Templates]\n## AC-EPIC-DEC-US-012.3 — Outcome of Referral\nOn confirmation no prescription is issued and the patient is not charged.\nThe visit moves to the Referral issued tab with the level of care; the chart is signed and locked.\nThe patient sees the referral page in the portal, stating no charge was made (EPIC-REF-US-002).\nThe patient gets an SMS reading \"Your Ecura Health visit has been reviewed. Your physician recommends an in-person evaluation. Log in to your portal for details.\" and an email notification; neither carries clinical detail.\nThe referral email uses the Template B5 text. [Confirmed — New Auto-Response Templates]\n[Needs Clarification — whether the physician referral also produces the downloadable In-Person Care Recommendation PDF (EPIC-REF-US-004)]\n## AC-EPIC-DEC-US-012.4 — Scope\nThis action applies to physician decisions during review only; referrals at hard stops and red flags at submit are handled by the intake (EPIC-ELIG-US-001, EPIC-REF-US-003), so stopped patients do not complete a visit.\n## Source documents\nRequirements Summary — §2 (The referral page); §2; L150; L156\nPRD — §6.7; §7.5\nLive design — erica-khaki.vercel.app \"Refer for in-person care\" dialog; capture 2026-11-03 \"Refer for in-person care\" dialog (UI); gap (08-duplicates EPIC-DEC-US-012 NCL)\nEMR Dev Spec — §3.4; §3.3, §3.4 (digest L79, L85)\nQuestions Sheet — (Dr. Perez answers) Note: Referral Flow Clarification; R33 (Urgent Care / Emergency); R33\nprototypes — digest Refer card (L994)\nMOM — 2026-10-26 §4 [00:10:00]\nNew Auto-Response Templates — B5 p5–6 (via coverage audit REQ-MSG-206)\nCIF v7 — Complete CIF (Dr. Perez GDoc, shared 2026-12-01), Legend \"Referral Urgency\" (intake levels; physician levels not stated)",
+  "newAnswers": [
+   {
+    "q": 4,
+    "question": "4. Does a physician referral also produce the downloadable In-Person Care Recommendation PDF?",
+    "answer": "4. Yes. The same standardized PDF, showing the level the physician chose.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-385",
+  "summary": "As a Provider, I should be able to have the chart note drafted from the intake answers and my decision, with the CIF internal note for each red-flag answer, and sign it when I decide, so that the visit record is complete and locked.",
+  "ac": "## AC-EPIC-DEC-US-014.1 — Drafted Chart Note\nThe Chart Note tab shows a note auto-populated from the intake answers: date, visit type (Asynchronous telemedicine), platform (Ecura Health), patient age, sex and state, chief complaint as \"Patient-reported <condition>\", and history of present illness from the answers.\nThe note has editable fields for clinical assessment, decision-making rationale and treatment plan.\nThe Provider can edit the note (Edit note) and save it (Save to chart → \"Chart note saved\") before deciding.\nThe condition is labelled \"Patient-reported\", never \"Diagnosis\".\n## AC-EPIC-DEC-US-014.2 — Red-Flag Internal Note\nFor each red-flag answer, the pre-written clinical note from the CIF is added to \"Internal Physician Notes\" to document why the patient was not eligible.\nInternal notes are not visible to the patient.\nThe note text is the Clinical Notes text on each CIF v7 red-flag row; rows without a note are filled by Dr. Perez. [Confirmed — CIF v7 Legend]\n## AC-EPIC-DEC-US-014.3 — Decision Recorded and Note Signed\nWhen the Provider records a decision (approve, reject, refer), the decision is added to the note and the note is signed.\nA signed note shows \"Signed and locked · addenda only\" with the date and time and can no longer be edited (changes go through EPIC-DEC-US-017).\nThe note is signed with the Provider's stored signature image (EPIC-USR-US-001); there is no per-decision signature pad.\n[Needs Clarification — whether a clarification request or an escalation saves the note without locking it]\n## Source documents\nLive design — erica-khaki.vercel.app case tab \"Chart note\"; capture 2026-11-03 Chart Note tab (UI); capture 2026-11-03 \"Signed and locked · addenda only\" (UI)\nCIF Library — Legend p3 (RED FLAG: pre-written note auto-populated in \"Internal Physician Notes\"); Legend p3 (cif-library digest L124)\nReq Summary — L331; L290–293; L41 (signature on each case)\nEMR Dev Spec — §3.2 \"auto SOAP note\" (digest L70)\nMOM — 2026-10-29 §13 [00:50:00]",
+  "newAnswers": [
+   {
+    "q": 3,
+    "question": "3. Does a clarification request save the chart note without locking it?",
+    "answer": "3. Yes. It saves as a draft; the note locks only at the final decision.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-386",
+  "summary": "As a Provider, I should be able to add to a signed chart note as a free text",
+  "ac": "## AC-EPIC-DEC-US-017.1 — Add an Addendum\nA signed and locked chart note offers an option to add an addendum.\nThe addendum is free text entered by the Provider.\nSaving adds the addendum to the chart below the original note; the original signed note is unchanged.\n[Needs Clarification — Addendum Record: whether each addendum shows its author and time, whether addenda are signed, whether they can be edited or deleted once saved, any length limit, and whether they appear in the audit log; no source states these]\nStaff cannot add addenda; Staff cannot see clinical notes.\n## Source documents\nOriginal sheet — Provider Portal row 43\nLive design — capture 2026-11-03 \"Signed and locked · addenda only\" (label only, no addendum UI — 08-duplicates)\nMOM — 2026-11-02 A9",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. Does each addendum show its author and time, and is it signed?",
+    "answer": "1. Yes. Each addendum shows author, date and time and is signed with the stored signature image.",
+    "open": false
+   },
+   {
+    "q": 2,
+    "question": "2. Can an addendum be edited or deleted once saved?",
+    "answer": "2. No. Addenda are append-only; a mistake is fixed with another addendum.",
+    "open": false
+   },
+   {
+    "q": 3,
+    "question": "3. Is there a length limit for an addendum?",
+    "answer": "3. 2,000 characters.",
+    "open": false
+   },
+   {
+    "q": 4,
+    "question": "4. Are addenda recorded in the audit log?",
+    "answer": "4. Yes, with author, time and visit.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-387",
+  "summary": "As a Provider, I should be able to review a work or school note request and issue a signed, locked PDF note built from the standard Ecura note template to the patient's portal, so that the patient has valid documentation.",
+  "ac": "## AC-EPIC-DEC-US-019.1 — Review the Request\nA standalone note visit shows Approve & Issue Note in place of Approve & Prescribe.\nThe Provider sees a note preview with the note type (work or school), employer or school and ATTN when given, the absence dates, and for a Clinical note the condition, symptoms and symptom status.\nWhen a note was added to an acute visit, the Approve & Prescribe confirmation shows the note preview with the prescription.\n[Needs Clarification — the provider note flow has not been shown to the client (MOM 2026-11-02 A2); confirm whether the Provider can change the dates or content before issuing]\n## AC-EPIC-DEC-US-019.2 — Sign and Issue\nIssuing requires the Provider's signature; approve stays disabled until the note is signed.\nOn approval the card is charged, the chart note is signed, the note PDF is issued and the patient is notified.\nA standalone note visit is charged $39.99.\nThe note add-on is charged only when the note is issued; it is not charged when the prescription is approved but the note is not.\n[Needs Clarification — the add-on note price is not set (design +$15.00 / $54.99 total are examples; MOM 2026-11-02 O6, A21)]\n## AC-EPIC-DEC-US-019.3 — Note Content\nThe PDF follows the standard Ecura note template: title \"MEDICAL EXCUSE NOTE — WORK ABSENCE\" or \"— SCHOOL ABSENCE\", Note ID, Issued date (the approval date), patient full legal name and date of birth, submission date and absence dates.\nA General note omits Condition, Symptoms and Symptom Status; a Clinical note shows them.\nThe note shows the fixed Telehealth Disclosure, Scope Limitation and \"NOT FOR USE WITH\" text, the physician signature image, name, NPI and the licence for the patient's state.\nEmployer/School and ATTN rows are hidden when blank.\n## AC-EPIC-DEC-US-019.4 — Delivery and Lock\nThe issued note is placed on the visit in the patient's portal as a downloadable PDF (EPIC-INTAKE-US-018).\nThe issued note is locked and cannot be edited.\nNotifications say only that the note is ready and to log in.\n[Needs Clarification — whether an issued note can be corrected or reissued]\n## Source documents\nPRD — §6.7 (WORK NOTE)\necura-work-note.html — digest ecura-work-note.html \"Pricing / delivery\"\nSRS — Phase 1 (30-Oct-2026) US-7.3\nLive design — capture 2026-11-03 /physician/cases EH-Q-1038 and 05-matrix-provider \"Approve with note add-on\" (design only); \"Issuing note\" sequence (UI)\nMOM — 2026-11-02 §6 [00:15:00–00:30:00], A2; 2026-10-29 §11 [00:35:00], O6; 2026-11-02 O6, A21\nDeviation sheet — (coverage audit REQ-BA-286)",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. Can the Provider change the dates or content of a note before issuing it?",
+    "answer": "1. Yes, within the rules: dates may be shortened inside the patient's request (max 5 consecutive days, start up to 3 days before submission) and free-text fields edited; the template layout stays fixed.",
+    "open": false
+   },
+   {
+    "q": 2,
+    "question": "2. What is the add-on note price?",
+    "answer": "2. Open: same as ECURA-47 Q1. Add-on note price to be set by Dr. Perez.",
+    "open": true
+   },
+   {
+    "q": 4,
+    "question": "4. Can an issued note be corrected or reissued?",
+    "answer": "4. Yes, by voiding it and issuing a new version; the original stays on the record marked \"Replaced\".",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-388",
+  "summary": "As a Provider, I should be able to decline a work or school note request with a reason and an editable message, so that the patient is told the note was not issued and is not charged.",
+  "ac": "## AC-EPIC-DEC-US-022.1 — Decline the Request\nOn a work or school note request the Provider can decline the request instead of issuing the note.\nDeclining requires a reason.\nThe patient message is pre-filled and can be edited before it is released.\n[Needs Clarification — the decline reasons and message text: the Rejection Response Library has no Work Note section and no prototype or design shows a note-decline screen]\n## AC-EPIC-DEC-US-022.2 — Outcome\nNo note is issued and nothing is placed in the patient's portal as a note.\nA standalone note visit that is declined is not charged.\nThe patient is told in the portal that the note was not issued; notifications carry no health details.\nFor a note added to an acute visit, the Provider can decline the note while approving the prescription: the prescription is sent, the note shows \"Declined\" with the reason, and the note add-on is not charged.\n## Source documents\nDeviation sheet — (coverage audit REQ-BA-286)\nTranscript — 4 Sept (Erica Perez) — 04-04-sep [00:02:52–00:03:03] (approve / decline, via coverage audit REQ-CALLS-A-148)\nQuestions Sheet — R5\nReq Summary — L47\nMOM — 2026-11-02 A2 (provider flow not shown)",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. What are the note-decline reasons and message text, given the library has no Work Note section?",
+    "answer": "1. Reasons: Not enough information, Dates outside the allowed range, Note limit reached, Not appropriate for a note, Other. Message: \"Your physician reviewed your request and is unable to issue a work or school note for this visit. You have not been charged for the note.\" Dr. Perez approves the text.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-389",
+  "summary": "As a Provider, I should be able to have a visit closed automatically as 'Closed – No Patient Response' when the patient does not answer my clarification request within 72 hours, so that no prescription is issued and the patient is not charged.",
+  "ac": "## User story\nAs a Provider, I should be able to have a visit closed automatically as 'Closed – No Patient Response' when the patient has not answered my clarification request within 72 hours of it being sent, after reminders at 24 and 48 hours, so that no prescription is issued and the patient is not charged.\n## AC-EPIC-CLAR-US-002.1 — Timer\nThe 72-hour timer starts when the clarification request is sent.\nAfter sending, the case shows \"Clarification requested\" and \"Expires in about 72 hours. No charge if it expires.\"\nThe Awaiting clarification tab shows the time left and when the question was sent for each visit.\nA patient reply before 72 hours stops the timer and returns the visit to the Provider with a \"Clarification received\" badge.\n## AC-EPIC-CLAR-US-002.2 — Reminders\nIf there is no reply, the patient gets a reminder 24 hours after the request and a final reminder at 48 hours, stating the visit will close after 72 hours.\nReminders carry no clinical detail and direct the patient to the portal.\n## AC-EPIC-CLAR-US-002.3 — Automatic Close\nWith no reply at 72 hours, the system closes the visit as \"Closed – No Patient Response\" without Provider action.\nNo prescription is issued and the patient is not charged.\nThe patient receives the visit-expired message (New Auto-Response Templates B7) with a link to start a new visit.\nThe closed visit leaves the Awaiting clarification tab and keeps its outcome \"Closed – No Patient Response\" in the visit record.\n[Needs Clarification — which queue tab shows closed visits (the design lists the outcome on the Dashboard only); and whether a reply arriving after closure is blocked or starts a new visit]\n## Source documents\nQuestions Sheet — R24; R25\nEMR Dev Spec — §3.3 (digest L78, `expires_at` L42)\nMOM — 2026-11-02 §2, §7 [00:05:00, 00:15:00]\nLive design — capture 2026-11-03 Awaiting clarification tab and case-actions \"Expires in about 72 hours\" (UI); Dashboard outcome (UI)\nNew Auto-Response Templates — B6 p6 (via coverage audit REQ-MSG-207); B7 p6–7 (via coverage audit REQ-MSG-208)\nReq Summary — L47",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. Which queue tab shows visits closed for no response?",
+    "answer": "1. Completed, with the label \"Closed – No Patient Response\". Same as ECURA-348 Q1.",
+    "open": false
+   },
+   {
+    "q": 2,
+    "question": "2. Is a patient reply arriving after closure blocked, or does it start a new visit?",
+    "answer": "2. Blocked. The patient sees \"This visit has closed. Please start a new visit.\" with a Start a new visit button.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-391",
+  "summary": "As a Provider, I should be able to see key queue metrics at the top of the Visit queue, so that I can see my workload at a glance.",
+  "ac": "## AC-EPIC-QUEUE-US-001.1 — Queue KPI Tiles\nThe Visit queue shows KPI tiles above the queue tabs: Pending, Flagged, Approved today, Rejected today, Revenue today.\nEach tile shows the current count (or amount for Revenue today) for the signed-in user's practice.\n[Needs Clarification — the 2026-10-29 call decided to remove the queue KPIs (A11, carried as 2026-11-02 A22, open); the 2026-11-03 design still shows them. Confirm whether the tiles stay or this story becomes Covered by EPIC-RPT-US-002]\n## AC-EPIC-QUEUE-US-001.2 — Tile Values\nPending shows the number of visits in the Pending review tab.\nApproved today, Rejected today and Revenue today cover the current day only.\n[Needs Clarification — which flags count as Flagged (red only, or red and yellow); whether \"Rejected\" includes referrals and declines; which time zone defines \"today\"; whether Revenue today is net of refunds]\nA Physician does not see the Revenue today tile; only the Super Admin sees revenue.\n## Source documents\nLive design — erica-khaki.vercel.app /physician (KPI cards); capture 2026-11-03 /physician (UI); capture 2026-11-03 (UI)\nMOM — 2026-11-02 A22 (carried); 2026-11-02 §13 [00:45:00–01:00:00], O9",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. Do the queue KPI tiles stay, given the 2026-10-29 call decided to remove them but the latest design still shows them?",
+    "answer": "1. Remove them; this story becomes Covered by the Dashboard story.",
+    "open": false
+   },
+   {
+    "q": 2,
+    "question": "2. Which flags count as \"Flagged\" on the tiles?",
+    "answer": "2. Pending visits with a yellow flag (red-flag visits are not pending).",
+    "open": false
+   },
+   {
+    "q": 3,
+    "question": "3. Does \"Rejected\" include referrals and declines?",
+    "answer": "3. Declines only; referrals are counted separately.",
+    "open": false
+   },
+   {
+    "q": 4,
+    "question": "4. Which time zone defines \"today\"?",
+    "answer": "4. Eastern Time.",
+    "open": false
+   },
+   {
+    "q": 5,
+    "question": "5. Is \"Revenue today\" net of refunds?",
+    "answer": "5. Yes, net of refunds issued that day.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-392",
+  "summary": "As a Super Admin, I should be able to see how many visits came in, how much money was taken and how many were approved, for today, the last week, month or three months, compared with the period before, so that I can tell whether things are improving.",
+  "ac": "## User story\nAs a Super Admin, I should be able to see how many visits came in, how much money was taken and how many were approved, for today, the last week, month or three months, with each figure and the trend chart compared against the same period before, so that I can tell at a glance whether things are improving.\n## AC-EPIC-RPT-US-002.1 — Access\nThe Dashboard is a tab in the provider portal navigation, alongside Visit queue, Messages, Patients and Configuration.\nA Super Admin can open the Dashboard.\nA user with the Physician role cannot see the Dashboard or its figures.\nStaff cannot see the Dashboard; it is Super Admin only.\n## AC-EPIC-RPT-US-002.2 — Period Selector\nThe user can choose the period: Today, 7 days, 30 days, 90 days.\nChoosing a period refreshes every figure, chart and breakdown on the Dashboard for that period.\nToday shows the trend by hour; longer periods show it by day.\n[Needs Clarification — 30 days and \"Current\" are in the design but not in the call (today, 7, 90 days); what \"Current\" means; which time zone defines a day]\n## AC-EPIC-RPT-US-002.3 — Headline KPIs\nThe Dashboard shows three headline KPIs for the chosen period: Visits submitted, Revenue, Approval rate.\nVisits submitted counts visits submitted in the period.\nRevenue is the total charged in the period.\nApproval rate is shown as a percentage.\n[Needs Clarification — approval rate denominator (all submitted, or decided visits only); whether Revenue is net of refunds; whether visits referred at intake count as submitted]\n## AC-EPIC-RPT-US-002.4 — Previous-Period Comparison\nEach headline KPI shows its change against the previous period of the same length: percentage change for counts and amounts, percentage points for the approval rate.\nThe trend chart shows the selected KPI for this period and the previous period together, labelled \"This period\" and \"Previous period\".\nSelecting a headline KPI switches the trend chart to that KPI.\nThe Report layout lists each metric with This period, Previous period, Change and Trend.\n[Needs Clarification — the design offers five layouts (KPI grid, Operations, Revenue, Bento, Report); confirm whether all ship or one is chosen]\n## Source documents\nRequirements Summary — §6 (Administrative backend)\nSRS — Phase 1 (30-Oct-2026) US-15.1\nMOM — 2026-11-02 §13 [00:45:00–01:00:00], O9, A9; 2026-11-02 §7 [00:15:00–00:20:00]; 2026-11-02 §7\nLive design — capture 2026-11-03 nav (UI); capture 2026-11-03 /physician/dashboard (UI)\ntranscript — 2026-11-02 L122; L122",
+  "newAnswers": [
+   {
+    "q": 2,
+    "question": "2. Which periods are offered (call: today, 7, 90 days; design adds 30 days and \"Current\"), what does \"Current\" mean, and which time zone defines a day?",
+    "answer": "2. Today, 7 days, 30 days and 90 days; drop \"Current\". Days are Eastern Time.",
+    "open": false
+   },
+   {
+    "q": 3,
+    "question": "3. Is the approval rate based on all submitted visits or decided visits only?",
+    "answer": "3. Decided visits only (approved ÷ approved + declined + referred).",
+    "open": false
+   },
+   {
+    "q": 4,
+    "question": "4. Is Revenue net of refunds?",
+    "answer": "4. Yes, net of refunds. Same as ECURA-391 Q5.",
+    "open": false
+   },
+   {
+    "q": 5,
+    "question": "5. Do visits referred at intake (red flag at submit) count as submitted?",
+    "answer": "5. Yes. They are submitted visits with the outcome Referred.",
+    "open": false
+   },
+   {
+    "q": 6,
+    "question": "6. Do all five design layouts ship, or is one chosen?",
+    "answer": "6. One: the KPI grid.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-393",
+  "summary": "As a Provider, I should be able to see how my visits ended, where the money came from, which conditions and states bring me the most work, and how much messaging the system handled itself, so that I understand what sits behind the headline numbers.",
+  "ac": "## User story\nAs a Provider, I should be able to see how my visits ended, where the money came from, which conditions and which states bring me the most work, and how much of the messaging the system handled on its own, so that I can understand what sits behind the headline numbers without running a report.\n## AC-EPIC-RPT-US-003.1 — Outcomes\nFor the chosen period, the Dashboard shows each visit outcome with its count and percentage: Approved, Referred at intake, Referred by physician, Declined, Cancelled.\nThe outcome percentages are of visits in the period.\n[Needs Clarification — the design adds \"Clarification requested\" and \"Closed – No Patient Response\"; confirm they are outcomes on the Dashboard]\n## AC-EPIC-RPT-US-003.2 — Revenue by Visit Type\nRevenue for the period is broken down by visit type: Acute, Chronic medication refill, Work or school note, each with its amount and share.\nRefunds for the period are shown.\n[Needs Clarification — whether refunds are deducted from revenue by visit type]\n## AC-EPIC-RPT-US-003.3 — Top Conditions\nThe Dashboard lists the top conditions for the period, ranked by volume.\nA switch changes the ranking between visit count and revenue.\nEach condition shows its visits and approval rate.\n[Needs Clarification — how many conditions are listed]\n## AC-EPIC-RPT-US-003.4 — Visits by State\nThe Dashboard lists visits by patient state for the period, highest first.\nA switch shows Launch states or Other states.\n[Needs Clarification — Launch states list pending from the client (A7); whether the state is the eligibility state given at visit start]\n## AC-EPIC-RPT-US-003.5 — Message Stats\nThe Dashboard shows message stats for the period: Patient messages, Auto-sent replies, Sent for physician review, Needing a reply.\nThe share of patient messages answered by an auto-sent reply is shown as a percentage.\nSelecting Open messages opens the Messages screen.\n## Source documents\nRequirements Summary — §6\nMessaging System Reference — §5 (Physician audit)\nSRS — Phase 1 (30-Oct-2026) US-15.2\nMOM — 2026-11-02 §7\ntranscript — 2026-11-02 L122; L122; L123; L124",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. Are \"Clarification requested\" and \"Closed – No Patient Response\" outcomes on the Dashboard?",
+    "answer": "1. Yes, both.",
+    "open": false
+   },
+   {
+    "q": 2,
+    "question": "2. Are refunds deducted from revenue by visit type?",
+    "answer": "2. Yes. Revenue by visit type is net of refunds.",
+    "open": false
+   },
+   {
+    "q": 3,
+    "question": "3. How many conditions are listed in the top-conditions chart?",
+    "answer": "3. Top 10, with \"Other\" for the rest.",
+    "open": false
+   },
+   {
+    "q": 4,
+    "question": "4. Which state list does the states chart use, and is the state the eligibility state given at visit start?",
+    "answer": "4. No fixed list: it shows every state that has visits. The state is the eligibility state given at visit start.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-434",
+  "summary": "As a Provider, I should be able to view, filter and export the audit log and see the previous and new value of each change, so that I can trace who did what and share it for compliance review.",
+  "ac": "## AC-EPIC-AUDIT-US-004.1 — View the Log\nConfiguration → Audit log lists entries newest first, with time, user and role, action, category, record and details.\nThe record links to the patient, case or configuration item.\nSelecting an entry opens its details, including the entry ID.\nThe list is paginated with a rows-per-page choice.\n## AC-EPIC-AUDIT-US-004.2 — Filter and Search\nThe user can choose a date range (e.g., Last 30 days).\nCategory chips All, Case actions, Billing and refunds, Configuration and Record access filter the list, and each shows its count for the range.\nThe user can search by user, patient, case ID or action.\n[Needs Clarification — the date-range options other than \"Last 30 days\"; design only.]\n## AC-EPIC-AUDIT-US-004.3 — Previous and New Values\nFor a change entry, the details show the previous value and the new value of each changed field.\n[Needs Clarification — not in the 2026-11-03 design (design gap).]\n## AC-EPIC-AUDIT-US-004.4 — Export\nThe user can export the entries of the current filter for compliance review.\n[Needs Clarification — the export format (CSV per PRD §9.7 for reports); export is not in the 2026-11-03 design.]\n## AC-EPIC-AUDIT-US-004.5 — Access\nA Super Admin can view and export the audit log.\n[Needs Clarification — whether a Physician or Staff can view the full log or only their own entries; permissions pending A9.]\n## Source documents\nPRD — §9.7 (Reporting, QA & Audit); §9.7 (Reports export to CSV)\nMOM — 2026-08-26 (Phase 1 scoping) §20 [00:42:40 – 00:43:04]; 2026-11-02 §7 [00:20:00]; 2026-11-02 §7 (categories accepted); 2026-11-02 §13, A9\nSRS — Phase 1 (30-Oct-2026) §1.4; US-15.3 (\"Searchable by patient, user, date\"); US-15.3 entity (before/after values); US-15.3 (\"export for compliance\")\nLive design — /admin#audit (inventory.md L969–1014; 06-matrix-config row \"Audit log\", UI); (UI); gap 08-duplicates L62",
+  "newAnswers": [
+   {
+    "q": 2,
+    "question": "2. The previous/new value view is not in the latest design; should it be added?",
+    "answer": "2. Yes. Each change entry shows the previous and new value of every changed field (design gap: the design does not show it yet).",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-395",
+  "summary": "As a Provider, I should be able to see every referral issued to a patient, so that I have a record of care routed outside Ecura.",
+  "ac": "## AC-EPIC-DEC-US-008.1 — All Referrals\nThe Referral issued tab lists every referral: those screened at intake and those decided by a provider.\nEach row shows the patient, visit ID, First visit or Returning, state, decision time, level of care referred to and flag.\n## AC-EPIC-DEC-US-008.2 — Referrals for One Patient\nThe patient's Visit History tab lists each referred visit with the outcome \"Referred\".\n[Needs Clarification — whether a per-patient list or filter of referrals is needed beyond the Visit History tab]\n## AC-EPIC-DEC-US-008.3 — Referral Detail\nEach referral shows the recommended level of care and that no charge was made.\n[Needs Clarification — whether the provider can open the patient-facing In-Person Care Recommendation (PDF) from the case]\nReferrals screened at intake show the CIF v7 level: ER, Urgent Care, PCP or Redirect; a PCP referral for pregnancy shows \"PCP (or OB/midwife)\". [Confirmed — CIF v7 Legend \"Referral Urgency\"]\nProvider-decided referrals show ER, Urgent Care or PCP, the same levels as the Refer dialog (EPIC-DEC-US-012). [Confirmed — CIF v7 Legend]\n[Needs Clarification — whether a Redirect is listed as a referral at all, since the patient is sent to another Ecura visit rather than outside care]\n## Source documents\nLive design — erica-khaki.vercel.app queue tab \"Referral issued\"; capture 2026-11-03 /physician/cases \"Visit History\" (UI); \"Refer — In-Person\" dialog (05-matrix-provider)\nMOM — 2026-10-29 §13 [00:50:00]; 2026-10-29 §12 [00:40:00]\ntranscript — 2026-10-29 L517\nRequirements Summary — §4 \"Visit history\" L246; §2 L162\nQuestions Sheet — R33 (fields 7–8, urgency table, PDF)\nCIF v7 — Complete CIF (Dr. Perez GDoc, shared 2026-12-01), Legend \"Referral Urgency\"",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. Is a per-patient list or filter of referrals needed beyond the Visit History tab?",
+    "answer": "1. No. A \"Referred\" filter on the Visit History tab is enough.",
+    "open": false
+   },
+   {
+    "q": 2,
+    "question": "2. Can the provider open the patient-facing In-Person Care Recommendation PDF from the case?",
+    "answer": "2. Yes, read-only from the case.",
+    "open": false
+   },
+   {
+    "q": 4,
+    "question": "4. Is a Redirect (start a different Ecura visit) listed as a referral at all?",
+    "answer": "4. No. It is recorded as the outcome \"Redirected to [condition]\", not as a referral.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-396",
+  "summary": "As a Provider, I should be able to see an alert when a medication I am prescribing interacts with the patient's current medications, so that I avoid harmful combinations.",
+  "ac": "## AC-EPIC-CDS-US-001.1 — Current Medications Visible\nThe case shows the patient's reported current medications next to the medication being prescribed.\nWhere the CIF has a physician note for current medications (e.g. \"Review medication list for interactions…\"), that note is shown with the answer.\n## AC-EPIC-CDS-US-001.2 — Interaction Alert\nWhen the medication being prescribed, or an Edit Rx alternative, interacts with a reported current medication, an alert is shown before the Provider approves.\nThe Provider can reject the visit with the reason \"Drug interaction identified\".\nOn a refill visit, a newly reported interaction-risk medication raises the NEW_INTERACTION_MED flag (amber) (EPIC-CDS-US-005).\n[Needs Clarification — the source of interaction checking (a drug-interaction database, the e-prescribing vendor, or only the CIF rules) and which severities are shown; no source states it]\n[Needs Clarification — whether a severe interaction blocks approval or only warns]\n## Source documents\nOriginal sheet — Provider Portal row 45\nPrototypes — digest L666, L670, L1295 (CIF physician notes); digest Reject reasons L2091\nEMR Dev Spec — §3.2 (digest L67); §4.2 NEW_INTERACTION_MED (digest L114)\nRejection Response Library — \"Drug-drug interaction — no substitution\" rows\nLive design — audit 05-matrix-provider \"CDS alerts\" BLK",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. What is the source of drug-interaction checking, and which severities are shown?",
+    "answer": "1. The e-prescribing vendor's (ScriptSure) drug-interaction check plus the CIF interaction rules; show major and moderate interactions.",
+    "open": false
+   },
+   {
+    "q": 2,
+    "question": "2. Does a severe interaction block approval or only warn?",
+    "answer": "2. Warn only; the physician must acknowledge a major interaction with a reason before sending.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-397",
+  "summary": "As a Provider, I should be able to see a medicine greyed out when a medication conflicts with the patient's reported allergies, so that I do not prescribe an unsafe option.",
+  "ac": "## AC-EPIC-CDS-US-002.1 — Allergy Chips\nThe case header and Intake Form show the patient's reported drug allergies as chips (e.g. \"Sulfa allergy\").\nAn allergy already screened against the selected medication reads as resolved, not as an open warning; only an unresolved element (e.g. unknown reaction type) stays flagged.\n## AC-EPIC-CDS-US-002.2 — Grayed Medications\nIn the medication options the Provider can choose from (including Edit Rx alternatives), every medication contraindicated by a reported allergy is grayed out and cannot be selected.\nA grayed medication stays visible with a short reason (e.g. \"Sulfa allergy\", \"PCN allergy\").\nAllergy-to-medication mappings come from the CIF Library and are configurable, not hard-coded per form.\n[Needs Clarification — the client prototype only labels contraindicated alternatives and lets the physician pick them; confirm whether the Provider can override a grayed option]\n## Source documents\nOriginal sheet — Provider Portal row 46\nEMR Dev Spec — §3.2 (digest L67)\nReq Summary — L296; L133, L139–141\nLive design — capture 2026-11-03 case header allergy chips (UI)\nprototypes — digest Edit Rx alternatives (labelled, not blocked)\nMOM — 2026-11-02 §1 (drug/allergy cards)",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. Can the Provider override a greyed (allergy-conflict) medication?",
+    "answer": "1. No. A medication greyed out for an allergy conflict cannot be selected; there is no override.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-400",
+  "summary": "As a Provider, I should be able to see refill-specific flags (high blood pressure, abnormal TSH, overdue labs, a last fill too long ago, reported chest pain) on a refill case, so that I can judge whether a bridge prescription is safe.",
+  "ac": "## User story\nAs a Provider, I should be able to see refill-specific flags (elevated blood pressure, abnormal TSH, overdue labs, a last fill too long ago, and reported symptoms such as chest pain) on a refill case, so that I can judge whether a bridge prescription is safe.\n## AC-EPIC-CDS-US-005.1 — Flags on a Refill Case\nA refill case shows each triggered flag as a chip with its colour and label.\nBlood pressure: BP_ELEVATED (amber) when either reading is above 150/95; BP_CRITICAL (red, \"BP critical — review urgently\") when above 180/110.\nTSH: TSH_HIGH (red) when TSH is above 4.5; TSH_LOW (red) when below 0.3 mIU/L.\nLabs: LAB_OVERDUE (amber, \"Labs 12+ months old\") when the lab is older than 365 days; LAB_MISSING (red) when no lab is given.\nSymptoms and history: STATIN_MUSCLE_SX (red), STATIN_DARK_URINE (red, \"Dark urine — refer in-person\"), CARDIAC_EVENT (red, cardiac event in 12 months), PREGNANCY_DISCLOSED (amber), NEW_INTERACTION_MED (amber).\nAll triggered flags are shown; none is hidden behind another.\n## AC-EPIC-CDS-US-005.2 — Last Fill\nA refill case shows the last-prescribed date from the patient's proof of current use.\n[Needs Clarification — how long is \"a last fill too long ago\": the 26-Oct call gives about 6 months (no restart) and \"e.g. a year\" (red flag); no number is confirmed]\nA refill red flag works like any red flag: the patient sees the In-Person Care Recommendation at submit, the visit is saved and flagged, and the patient is not charged.\nThe other Dev Spec refill chips reach the Provider as yellow flags.\n[Needs Clarification — Flag Behaviour: the call example 200/150 differs from the Dev Spec thresholds 150/95 and 180/110]\n## Source documents\nPRD — §8.3\nEMR Dev Spec — §4.2; §4.2 (digest L100–116), §4.4 (L122–123); §4.2 vs MOM 2026-10-26 §6 [00:20:00] and MOM 2026-11-02 §9 [00:25:00]\nMOM — 2026-10-26 (Discovery / workflow confirmation) §6; 2026-10-26 §6 [00:20:00]",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. How long is \"a last fill too long ago\"?",
+    "answer": "1. Open: same as ECURA-320 Q1. Last-fill threshold from Dr. Perez.",
+    "open": true
+   },
+   {
+    "q": 3,
+    "question": "3. Which refill findings are red flags and which are yellow?",
+    "answer": "3. Open: Dr. Perez to mark each refill flag red or yellow (working split in AC: red = BP critical, TSH high/low, labs missing, statin muscle symptoms/dark urine, cardiac event; amber = BP elevated, labs overdue, pregnancy disclosed, new interacting medication). Tied to ECURA-285 Q1 and ECURA-320 Q1.",
+    "open": true
+   },
+   {
+    "q": 4,
+    "question": "4. Which BP thresholds apply (call 200/150 vs Dev Spec 150/95 and 180/110)?",
+    "answer": "4. Open: same as ECURA-285 Q1. Dev Spec values (amber >150/95, red >180/110) stay until Dr. Perez confirms.",
+    "open": true
+   }
+  ]
+ },
+ {
+  "key": "ECURA-401",
+  "summary": "As a Provider, I can issue prescription only twice in a year for a similar condition",
+  "ac": "## AC-EPIC-CDS-US-006.1 — Prior Ecura Prescriptions Visible\nThe case shows the patient's Ecura prescriptions for the same condition, with dates, in Visit History (\"Medications prescribed via Ecura\").\nThe case shows how many bridge refills for that condition were approved in the last 12 months.\n## AC-EPIC-CDS-US-006.2 — Twice-a-Year Limit\nFor a bridge refill condition (hypertension, hyperlipidemia, hypothyroidism), at most two refills for the same condition are issued in a year; a third is not issued.\nThe system stops a third bridge refill for the same condition at visit start (EPIC-RET-US-001); the Provider can still use New Auto-Response Template C3 for edge cases.\nThe limit applies to bridge refills only; \"similar condition\" means the same refill condition.\nAcute conditions use the CIF v7 recurrence flags instead of this limit.\nOnly approved refills count, over a rolling 12 months from each approved refill.\n## AC-EPIC-CDS-US-006.3 — Duplicate Therapy Alert\nWhen the patient has a recent Ecura prescription for the same condition, the case shows a duplicate-therapy alert, and the Provider can reject with the library's \"Duplicate therapy\" message for that condition.\n[Needs Clarification — the \"too soon\" interval is not defined (per condition, global, or physician judgement)]\n## Source documents\nRejection Response Library — (duplicate-therapy reason in 41 conditions: \"It is too soon to prescribe an additional course\"); digest (e.g. L65, L76, L110)\nLive design — capture 2026-11-03 Visit History tab \"Medications prescribed via Ecura\" (UI)\nMOM — 2026-10-29 §9 [00:20:00–00:25:00]; 2026-10-26 §7 [00:30:00–00:35:00], O2",
+  "newAnswers": [
+   {
+    "q": 4,
+    "question": "4. What is the \"too soon\" interval?",
+    "answer": "4. No separate interval. Refills use the 2-per-12-months limit; acute repeats use the CIF recurrence flags and the physician's \"Duplicate therapy\" reason.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-402",
+  "summary": "As a Provider, I should be able to review a lab result the patient entered or uploaded, add a note, confirm it and mark older results superseded, so that refill decisions rest on verified values.",
+  "ac": "## AC-EPIC-CDS-US-007.1 — See Reported Labs\nA refill case shows the lab answers the patient gave: lab type, date of the most recent test and whether results were described as normal (e.g. BMP for hypertension, lipid panel for hyperlipidemia, TSH for hypothyroidism).\nLabs older than 365 days are flagged LAB_OVERDUE; a missing lab is flagged LAB_MISSING (EPIC-CDS-US-005).\n\"Not done\" or \"I don't know\" answers are shown to the Provider and do not stop the visit.\n## AC-EPIC-CDS-US-007.2 — Review, Note and Confirm\nThe Provider can add a note to a lab result.\nThe Provider can mark a lab result as confirmed.\nFor hypertension the patient can optionally upload a BMP image, which unlocks the 90-day supply; other labs are self-reported. [Confirmed — Dr. Perez email 28-Oct]\n[Needs Clarification — \"mark older results superseded\" and the confirmed/verified status have no source; confirm they are wanted]\n## Source documents\nRefill CIF — Form 1 §4, Form 2 §3, Form 3 §4 (as cited in AC-EPIC-INTAKE-US-008.2)\nEMR Dev Spec — §4.2, §4.4 (digest L104–105, L122–123); §2 PATIENT_LABS (digest L44), §4.5 \"Lab upload\" (L126)",
+  "newAnswers": [
+   {
+    "q": 2,
+    "question": "2. Are \"mark older results superseded\" and a confirmed/verified status wanted?",
+    "answer": "2. Keep a \"Reviewed\" confirmation (Dev Spec: \"Physician reviews and confirms\"); drop \"superseded\". Results are listed newest first.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-403",
+  "summary": "As a Provider, I should be able to see the patient's selected medication pre-filled in the order, so that I do not re-enter it.",
+  "ac": "## AC-EPIC-ERX-US-001.1 — Pre-filled Order\nWhen the clinician opens a case, the order shows the medication the patient selected in intake, with its strength, directions and quantity/duration as listed for that medication in the condition's medication list.\nThe pre-filled order is shown under the label \"Treatment selected by patient\" (never \"Recommendation\").\nThe clinician does not have to re-enter any part of the selected medication to approve it.\nThe confirm-and-approve dialog repeats the prescription (medication, directions, quantity · duration) before transmission (design only).\n## AC-EPIC-ERX-US-001.2 — Source of the Order\nOnly medications from Erica's per-condition CIF list can be pre-filled; no controlled medication can appear.\nEach pre-filled medication is linked to its ScriptSure medication by NDC ID.\nWhere the patient also chose an add-on medication, it is pre-filled as a second prescription on the same visit.\n[Needs Clarification — what the order shows when the patient chose \"Let my physician choose\" (no pre-fill, or a default medication)?]\n[Needs Clarification — NDC IDs are still to be supplied by Erica (MOM 2026-11-02 A6); what is shown if a listed medication has no NDC or is discontinued in ScriptSure (O12)?]\n## Source documents\nOriginal sheet — Provider Portal row 50\nLive design — capture 2026-11-03 case EH-Q-1002 and \"Confirm & approve\" dialog (case-actions.json) (UI)\nMOM — 2026-11-02 §12 [00:35:00–00:45:00]\nEMR Dev Spec — §2 VISITS (digest L38)",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. What does the order show when the patient chose \"Let my physician choose\"?",
+    "answer": "1. No pre-fill. The physician must pick a medication from the condition's list before Approve is enabled.",
+    "open": false
+   },
+   {
+    "q": 2,
+    "question": "2. What is shown if a listed medication has no NDC or is discontinued in ScriptSure?",
+    "answer": "2. A medication without an NDC cannot be in the library, and a discontinued one is not offered in new visits (ECURA-62 Q2). If it was discontinued after the patient submitted, the pre-fill shows \"Discontinued – choose another medication\" and the physician must pick another before approving.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-404",
+  "summary": "As a Provider, I should be able to change the medication, strength, directions, quantity or duration before the prescription is transmitted, so that the prescription fits the patient.",
+  "ac": "## AC-EPIC-ERX-US-002.1 — Edit Before Transmission\nUntil the prescription is transmitted, the clinician can open Edit Rx on the case and change the order directly.\nEdit Rx lists the alternative medications for the condition, each with its directions and quantity, the patient's original choice marked \"Original selection\" (design only).\nThe confirm button stays disabled until a replacement is chosen (design only).\nOnce a prescription has been transmitted, direct editing is no longer offered; changes go through Correct prescription (EPIC-ERX-US-010).\n## AC-EPIC-ERX-US-002.2 — Edit Scope\nA changed medication can only be one from Erica's per-condition medication list; no controlled medication can be chosen.\nBefore transmission the clinician can edit the medication, strength (from the Medication Library), directions, quantity, refills and duration. [Confirmed — Dr. Perez, Questions Sheet R29; Dev Spec]\n[Needs Clarification — can the clinician prescribe a medication that is not on the condition's list (off-list substitute)?]\n## AC-EPIC-ERX-US-002.3 — Record of the Change\nThe original order is preserved and every change is recorded in the audit trail (who, what, when).\nThe change and its reason are recorded in the chart note.\n[Needs Clarification — in the design, \"Confirm & send updated prescription\" approves and transmits in one step; confirm whether editing should return to the order for a separate Approve & Prescribe.]\n## Source documents\nLive design — erica-khaki.vercel.app \"Order · Edit\"; capture 2026-11-03 \"Select alternative medication\" (case-actions.json) (UI); audit 08-duplicates L50\nQuestions Sheet — (Dr. Perez answers) §7 Edit Rx Q1; R29\nMOM — 2026-11-02 §12 [00:40:00]\nEMR Dev Spec — §2 AUDIT_LOG (digest L56)",
+  "newAnswers": [
+   {
+    "q": 2,
+    "question": "2. Can the clinician prescribe a medication that is not on the condition's list?",
+    "answer": "2. Yes, any non-controlled medication from the Medication Library, with a required reason. Allergy-greyed medications stay blocked (ECURA-397).",
+    "open": false
+   },
+   {
+    "q": 3,
+    "question": "3. Should editing return to the order for a separate Approve & Prescribe, or does \"Confirm & send updated prescription\" approve and send in one step?",
+    "answer": "3. One step: \"Confirm & send updated prescription\" approves and sends.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-406",
+  "summary": "As a Provider, I should be able to see the patient's selected pharmacy with its address and contact details, so that the prescription goes to the right place.",
+  "ac": "## AC-EPIC-ERX-US-004.1 — Pharmacy on the Case\nThe case shows the pharmacy the patient selected: name, street address and phone number.\nThe pharmacy card also shows opening hours (design only).\nThe pharmacy shown is a ScriptSure-registered pharmacy or a mail-order pharmacy chosen by the patient.\nThe confirm-and-approve dialog shows the pharmacy name, address and phone that the prescription will be sent to.\n## AC-EPIC-ERX-US-004.2 — Pharmacy Data\nThe pharmacy stored on the visit includes its name, address and NCPDP identifier.\nA pharmacy in a different state from the patient's declared state is flagged (EPIC-ERX-US-009).\n[Needs Clarification — whether the pharmacy's fax number is shown to the clinician (the 2026-10-29 call relies on pharmacy faxes for stock-out/rejection, A24 open).]\n## Source documents\nLive design — erica-khaki.vercel.app \"Pharmacy & patient\"; capture 2026-11-03 case EH-Q-1002 pharmacy card and \"Confirm & approve\" dialog (case-actions.json) (UI; hours design only)\nMOM — 2026-11-02 §11 [00:30:00–00:40:00]; 2026-10-29 §14 [01:05:00], O8\nEMR Dev Spec — §2 PATIENTS (digest L29)",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. Is the pharmacy's fax number shown to the clinician?",
+    "answer": "1. Yes, with address and phone, from the ScriptSure directory.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-408",
+  "summary": "As a Provider, I should be able to see each prescription's transmission status and time, so that I can confirm the pharmacy received it.",
+  "ac": "## AC-EPIC-ERX-US-006.1 — Status per Prescription\nEach prescription on a visit shows its current transmission status and the date and time of that status.\nThe send progress shows the steps: Card charged → Prescription queued → Sent to <pharmacy> → Received by pharmacy (design only).\nA received prescription shows its prescription (RX) number (design only).\n[Needs Clarification — the full status list (e.g. failed, cancelled, replaced) and the wording; which statuses the e-prescribing vendor returns.]\n[Needs Clarification — Pickup Tracking: Erica asked for delivery/pickup tracking (\"that would be great\"); it depends on what the eRx vendor provides (DP 41). Confirm whether Phase 1 shows a picked-up status.]\n## Source documents\nMOM — 2026-08-26 (Phase 1 scoping) §19 [00:34:16 – 00:34:40]; 2026-08-26 §19 [00:34:16–00:34:40]\nLive design — capture 2026-11-03 \"Sending prescription\" dialog (case-actions.json), 05-matrix-provider row \"Transmission status / failure retry\" (UI)",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. What is the full transmission status list and wording, and which statuses does the e-prescribing vendor return?",
+    "answer": "1. Pending, Sent, Received by pharmacy (if ScriptSure returns it), Failed, Cancelled, Replaced. Thinkitive to confirm which acknowledgements ScriptSure returns.",
+    "open": false
+   },
+   {
+    "q": 2,
+    "question": "2. Does Phase 1 show a picked-up status?",
+    "answer": "2. No, unless ScriptSure provides pickup data; then it is added later.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-409",
+  "summary": "As a Provider, I should be able to see a failed transmission retried once automatically and then resend it, change the pharmacy or cancel the prescription, so that the patient still gets the medication or the visit closes cleanly.",
+  "ac": "## AC-EPIC-ERX-US-007.1 — Automatic Retry\n[Needs Clarification — EMR Dev Spec §6.1 says a failed transmission is retried once automatically; §6.1 assumes transmit-then-charge, which the calls override (charge first). Confirm the automatic retry applies under charge-first.]\nIf transmission fails (after any automatic retry), the prescription shows a failed status on the case and the clinician is shown the failure.\nNo approval notice saying the prescription was sent goes to the patient until a transmission succeeds.\n## AC-EPIC-ERX-US-007.2 — Clinician Actions After Failure\nOn a failed prescription the clinician can Resend, Change pharmacy or Cancel the prescription.\nChange pharmacy lets the clinician choose another pharmacy and send the prescription there.\nEach action is recorded in the audit trail.\n[Needs Clarification — how the clinician is alerted to a failure (queue badge, notification), and whether the patient is told about the failure.]\n## AC-EPIC-ERX-US-007.3 — Cancel and Refund\nBecause the card is charged before transmission, a visit whose prescription is cancelled after an unresolved transmission failure qualifies for a full refund of the amount charged (the configured visit price).\n[Needs Clarification — does cancelling refund automatically, or does it create a refund for an authorized administrator to approve (Questions Sheet R6)? What visit status/outcome is recorded after cancel (\"closes cleanly\")?]\nThe latest call governs: the card is charged at approval, then the prescription is transmitted; an unresolved transmission failure is refunded in full. [Confirmed — Questions Sheet R5]\n## Source documents\nEMR Dev Spec — §6.1 (transmission failure); §6.1 (digest L162)\nSRS — Phase 1 (30-Oct-2026) US-12.2\nQuestions Sheet — (Dr. Perez answers) §1 Refund Q1; R5, R6\nLive design — audit 08-duplicates L52 (retry/resend not demonstrable)\nMOM — 2026-11-02 §4 (charge first)",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. Does the automatic retry apply now that the charge happens first?",
+    "answer": "1. No automatic retry. A failed transmission is flagged and the physician resends, changes the pharmacy or cancels; the charge stays in place while the physician acts.",
+    "open": false
+   },
+   {
+    "q": 2,
+    "question": "2. How is the clinician alerted to a failure, and is the patient told?",
+    "answer": "2. A red \"Transmission failed\" badge in the queue plus an email to the physician. The patient is told only if the prescription is cancelled (with the refund).",
+    "open": false
+   },
+   {
+    "q": 3,
+    "question": "3. Does cancelling refund automatically or create a refund for the administrator to approve?",
+    "answer": "3. It opens the refund pre-filled \"Unresolved transmission failure\" for the Super Admin to confirm (at launch the same person).",
+    "open": false
+   },
+   {
+    "q": 4,
+    "question": "4. What status is recorded after a cancel?",
+    "answer": "4. \"Cancelled – refunded\".",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-410",
+  "summary": "As a Provider, I should be able to maintain the pharmacy note for each condition within 210 characters, never naming a drug, dose or quantity, so that every prescription carries compliant pharmacy text.",
+  "ac": "## User story\nAs a Provider, I should be able to maintain the pharmacy note for each condition within 210 characters, never naming a drug, dose or quantity with the state telemedicine statute and universal footer added automatically, so that every prescription carries compliant pharmacy text.\n## AC-EPIC-ERX-US-008.1 — Maintain the Note per Condition\nEach condition has one pharmacy note that can be set and edited in Configuration without a Thinkitive release. [Confirmed — Requirements Summary §6]\nThe saved note is added to every prescription sent for that condition.\nOnly the Super Admin can edit the pharmacy note; a Physician cannot.\n## AC-EPIC-ERX-US-008.2 — Note Rules\nThe note field enforces a maximum of 210 characters; input beyond the limit is not accepted.\nThe note must never contain a drug name, dosage or quantity.\n[Needs Clarification — does the 210-character limit include the auto-added statute and universal footer?]\n[Needs Clarification — should the system block a note that names a drug, dose or quantity, or is this a guideline for the editor? The Pharmacy Toolkit's substitution note template names drugs, which conflicts with this rule.]\n## AC-EPIC-ERX-US-008.3 — Statute and Universal Footer\nThe state telemedicine statute for the patient's state is added to the note automatically, based on the patient's state.\nA universal footer is added to every prescription stating that the encounter is asynchronous, that no phone clarifications are accepted, and giving the fax and platform contact route.\nOutbound pharmacy-facing text states that Ecura does not complete prior authorization requests.\n[Needs Clarification — the statute text per state and the exact footer wording have not been supplied.]\n## Source documents\nRequirements Summary — §5 (e-Prescribing), §6 (Configuration); L344, L365; L344–347; L350–356\nSRS — Phase 1 (30-Oct-2026) §1.4\nMOM — 2026-11-02 §13 [00:45:00–01:00:00], A9; 2026-10-29 §14 [01:05:00] (contact info and fax on the prescription)\nLive design — : not configurable (06-matrix-config L19)\nPharmacy Toolkit — Doc 3 note template (digest L24)",
+  "newAnswers": [
+   {
+    "q": 3,
+    "question": "3. Does the 210-character limit include the auto-added statute and universal footer?",
+    "answer": "3. Yes. 210 is the whole notes field as sent; the editor shows the characters left after statute and footer.",
+    "open": false
+   },
+   {
+    "q": 4,
+    "question": "4. Should the system block a note that names a drug, dose or quantity, given the Pharmacy Toolkit's substitution template names drugs?",
+    "answer": "4. Yes, block saving when the note contains a Medication Library drug name or a dose/quantity pattern, with \"Pharmacy notes can't include a drug name, dose or quantity.\"",
+    "open": false
+   },
+   {
+    "q": 5,
+    "question": "5. What is the statute text per state and the exact footer wording?",
+    "answer": "5. Open: Dr. Perez to provide the statute text for each launch state and the universal footer wording (asynchronous encounter, no phone clarifications, fax and platform contact).",
+    "open": true
+   }
+  ]
+ },
+ {
+  "key": "ECURA-411",
+  "summary": "As a Provider, I should be able to correct a transmitted prescription by cancelling it and issuing a replacement, with the pharmacy notified and the change documented, so that a sent prescription is never locked against correction.",
+  "ac": "## AC-EPIC-ERX-US-010.1 — Cancel and Replace\nA transmitted prescription offers Correct prescription; it is never locked against correction.\nThe clinician chooses the replacement medication and enters a reason, then confirms \"Cancel & send replacement\" (design only for the labels).\nConfirming cancels the original prescription with the pharmacy and transmits the replacement.\nThe pharmacy is notified of the cancellation and the replacement.\n## AC-EPIC-ERX-US-010.2 — Documentation\nThe original prescription is preserved and remains visible on the visit as cancelled/replaced.\nEvery change is recorded in the audit trail with the reason.\n[Needs Clarification — chart notes are locked after approval (EMR Dev Spec §7.4); how is the correction documented on the chart (addendum or note update) (DP 56)?]\n[Needs Clarification — Open Points: whether the eRx vendor supports cancellation messages; whether any extra charge or refund applies to a correction (DP 56).]\nThe patient is notified of the correction by SMS: \"Your Ecura Health prescription has been updated. A new prescription has been sent to your pharmacy. Log in to your portal for details.\" [Confirmed — client prototype]\n[Needs Clarification — Open Points: can a correction send the replacement to a different pharmacy? The 2026-11-02 call makes a post-submission pharmacy change a pharmacy transfer.]\n## Source documents\nQuestions Sheet — (Dr. Perez answers) §7 Edit Rx Q1; R29\nLive design — 05-matrix-provider row \"Post-decision: Correct prescription\" (UI)\nEMR Dev Spec — §7.4 (digest L198)\nMOM — 2026-11-02 §5 [00:15:00]",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. How is a correction documented on the locked chart note?",
+    "answer": "1. As an automatic addendum naming the cancelled and the replacement prescription, with reason and time.",
+    "open": false
+   },
+   {
+    "q": 2,
+    "question": "2. Does the eRx vendor support cancellation messages?",
+    "answer": "2. Use ScriptSure's cancel-prescription message; Thinkitive to confirm support with the vendor.",
+    "open": false
+   },
+   {
+    "q": 3,
+    "question": "3. Does any extra charge or refund apply to a correction?",
+    "answer": "3. No. A correction is part of the same visit.",
+    "open": false
+   },
+   {
+    "q": 5,
+    "question": "5. Can a correction send the replacement to a different pharmacy?",
+    "answer": "5. Yes, when the patient asked for it or the first pharmacy cannot fill it.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-412",
+  "summary": "As a Provider, I should be able to change the patient's pharmacy during review, up until the prescription is transmitted, so that I can act on a patient's request without delaying their visit.",
+  "ac": "## AC-EPIC-ERX-US-011.1 — Change During Review\nWhile the prescription has not been transmitted, the pharmacy card on the case offers Change.\nChange lists pharmacies near the patient, closest first, each with name, address, phone, hours and distance, and marks the current pharmacy (design only).\nSelecting a pharmacy replaces the pharmacy on the visit; the new pharmacy is the one shown in the approve confirmation and used for transmission.\nThe list contains ScriptSure-registered pharmacies; mail-order pharmacies are available regardless of location.\n## AC-EPIC-ERX-US-011.2 — After Transmission\nOnce the prescription is transmitted, Change is no longer offered; the patient asks the pharmacy to transfer the prescription.\nThe change is recorded in the visit activity and the audit trail.\nA pharmacy change during review comes only as a patient request by message (\"change pharmacy\", no auto-reply); the patient cannot change the pharmacy self-service after submission.\n[Needs Clarification — the search area for the clinician's list: patient's current location, home address or a typed address (the patient-side rule is current location, ≈5–10 miles, home-address fallback).]\n## Source documents\nMOM — 2026-11-02 §5 [00:15:00], §11 [00:35:00–00:40:00]; 2026-11-02 §5 decision 9; 2026-10-26 §15 [01:20:00] (change pharmacy topic, no auto-reply)\ntranscript — 2026-11-02 L94–95; 2026-10-29 L215\nLive design — \"Change pharmacy — Pharmacies near the patient, closest first\" (case-actions.json) (UI)\nEMR Dev Spec — §2 AUDIT_LOG (digest L56)",
+  "newAnswers": [
+   {
+    "q": 2,
+    "question": "2. Where does the clinician's pharmacy search look: the patient's current location, home address or a typed address?",
+    "answer": "2. Around the visit's current pharmacy ZIP by default; the clinician can type any ZIP or address.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-416",
+  "summary": "As a Provider, I should be able to work physician-review and reopened threads in a structured inbox with search, quick filters, unread markers, category tags and reference numbers, with the visit context beside them, so that no patient concern is missed.",
+  "ac": "## AC-EPIC-MSG-US-002.1 — What Reaches the Inbox\nEvery message routed to physician review appears in the clinician's inbox as a thread, tagged with its category and an ESC- reference number.\nEvery concern a patient reopens (\"This did not answer my question\") appears in the inbox with an ESC- reference number.\nEmergency selections never create a thread; they are flagged on the visit instead (EPIC-MSG-US-012).\nOnly patient-initiated threads appear; there is no physician \"new message\" action.\n## AC-EPIC-MSG-US-002.2 — Filters, Search and Markers\nMessages opens on Needs reply.\nQuick filters: All, Needs reply, Reopen requests, Intake-routed (design only for the names).\nSearch matches patient, ESC- reference or topic (design only).\nEach thread card shows the patient, topic, priority (where set), age of the message and an unread marker until opened.\nTopics the Messaging System Reference marks priority (for example, side effect – rash) are marked Priority. [Confirmed — Messaging Reference §1]\n[Needs Clarification — sort order of the inbox (oldest first, priority first)]\n## AC-EPIC-MSG-US-002.3 — Thread and Visit Context\nOpening a thread shows the ESC- reference, the patient summary (age, sex, state, topic), the patient's message with its topic, sub-option and optional detail, and the holding or automatic message the patient received, with dates and times.\nBeside the thread, the visit context shows the visit (condition, visit ID, decision date), drug allergies, the prescription with its transmission status, and the pharmacy.\nOpen case opens the visit's case review.\nStaff see only admin and support threads (payment, pharmacy, technical), not clinical threads.\n## Source documents\nLive design — erica-khaki.vercel.app /physician/messages; capture 2026-11-03 /physician/messages (inventory L444–455) (UI); capture 2026-11-03 /physician/messages (inventory L445) (UI)\nSRS — Phase 1 (30-Oct-2026) US-13.1\nMessaging System Reference — §1; §1 (digest L11–21)\nMOM — 2026-08-26 (Phase 1 scoping) §9 [00:14:52 – 00:15:16]; 2026-10-29 §13 [00:55:00]; 2026-11-02 §13 (Physician has messaging), A9\nCorrections — p1 #2, #4\ntranscript — 2026-10-29 L549",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. What is the inbox sort order?",
+    "answer": "1. Priority threads first, then oldest first.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-417",
+  "summary": "As a Provider, I should be able to reply to a thread from a template or with my own text, so that I answer common questions consistently.",
+  "ac": "## AC-EPIC-MSG-US-003.1 — Reply From a Template\nIn a thread, \"Reply from template\" lists the clinician's own reply templates and the universal library.\nChoosing a template fills the reply with its text, with variables filled from the visit record.\nThe filled text stays editable before sending.\nA reply that still contains an unfilled variable cannot be sent.\n## AC-EPIC-MSG-US-003.2 — Reply With Own Text\nThe clinician can type a reply without a template, or edit a template's text.\nAn empty reply cannot be sent.\n[Needs Clarification — any length limit on a clinician reply (the 300-character limit is stated for the patient's detail field only).]\n## AC-EPIC-MSG-US-003.3 — Sending\nSend reply delivers the reply to the patient's secure portal thread and logs it in the chart.\nThe patient is notified by SMS that contains no health details.\nSending a reply resolves the thread (EPIC-MSG-US-004).\nReply text never uses the prohibited wording (\"Automatically resolved\", \"No physician review required\", \"No physician involvement\", \"System handled without physician\").\nTemplate maintenance is out of scope here (EPIC-CFG-US-019).\n## Source documents\nLive design — erica-khaki.vercel.app \"Reply from template\", \"Templates\"; capture 2026-11-03 /physician/messages \"Reply from template\", Templates dialog \"a reply with an unfilled variable can't be sent\" (inventory L450, L456) (UI); \"Reply sent… Resolved. The patient was notified by SMS (no health details)\" (inventory L458) (UI)\nSRS — Phase 1 (30-Oct-2026) US-13.1\nMessaging System Reference — §2 (digest L52); §5 (digest L122)\nMOM — 2026-10-26 §15 [01:20:00–01:25:00]\ntranscript — 2026-10-26 L397–403 (\"if I have the option to make it customizable\")\nEMR Dev Spec — §3.4 (digest L81)",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. Is there a length limit on a clinician reply?",
+    "answer": "1. 2,000 characters.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-418",
+  "summary": "As a Provider, I should be able to resolve a thread once it is dealt with, so that my inbox shows only open concerns while the patient can still reopen it within the messaging window.",
+  "ac": "## AC-EPIC-MSG-US-004.1 — Resolve\nThe clinician can resolve a thread by sending a reply, or with Resolve without a reply.\nA resolved thread leaves Needs reply and is shown as Resolved under All.\nA holding message sent to the patient does not resolve a physician-review thread; it stays in Needs reply until the clinician resolves it.\n[Needs Clarification — the story notes say resolving without a reply needs a reason; no client source states it and the design shows only \"Resolved without a reply\". Confirm whether a reason is required and its options.]\n## AC-EPIC-MSG-US-004.2 — Patient Can Reopen\nWithin the visit's messaging window, the patient can reopen a resolved concern through \"This did not answer my question\" (structured reasons, no free text).\nA reopened concern returns to the clinician under Reopen requests with an ESC- reference number.\nAfter the messaging window closes, the patient cannot reopen the thread.\nMessaging opens at submission; the 7-day messaging window counts from visit approval. [Confirmed — Dr. Perez, calls 2026-10-26 and 2026-10-29]\n## AC-EPIC-MSG-US-004.3 — Record\nResolving a thread updates the chart.\n## Source documents\nMessaging System Reference — §1; §1 Thread Locking Policy (digest L16–21)\nMOM — 2026-10-26 (Discovery / workflow confirmation) §15 (KD 19); 2026-10-26 §15 [01:30:00]; 2026-10-29 §7, O2\nCorrections to the Auto-Response Template Library — (Dr. Perez, 27-Oct-2026) p1 #4; p1 #4\nSRS — Phase 1 (30-Oct-2026) US-13.1, US-9.4\nLive design — \"Resolve\" → \"Resolved without a reply\" (inventory L457) (UI); \"Reopen requests\" tab (UI)",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. Does resolving a thread without a reply need a reason, and what are the options?",
+    "answer": "1. No reason required; the thread shows \"Resolved without a reply\".",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-419",
+  "summary": "As a Provider, I should be able to send the patient a structured clarification request, so that I get the missing information before I decide.",
+  "ac": "## AC-EPIC-MSG-US-005.1 — Compose the Request\nFrom the case, Request Clarification lets the clinician pick preset questions or write custom ones (\"Your own questions\", Add question).\nThe design offers five template questions with preset answer sets (design only).\nSend (\"Send question to patient\") sends the request and shows \"Question sent\".\n[Needs Clarification — what a \"structured\" request contains (preset question types, free text, photo request), the maximum number of questions, and how many clarification rounds a visit allows (DP 19).]\n## AC-EPIC-MSG-US-005.2 — Visit State and Timer\nSending the request sets the visit to \"Clarification requested\", shown at the top right of the case and in the queue.\nThe 72-hour timer starts when the request is sent; the case shows that it expires in about 72 hours and that there is no charge if it expires.\nReminders go to the patient at 24 hours and a final reminder at 48 hours, stating the visit will close after 72 hours.\nWith no reply by 72 hours, the visit closes automatically as \"Closed – No Patient Response\"; no prescription is issued and the patient is not charged.\n## AC-EPIC-MSG-US-005.3 — Patient Notice and Reply\nThe patient receives the B3 message containing the clinician's question ({physician_question}) and a link to reply in the portal.\nAny SMS reads only \"Your Ecura Health physician has a follow-up question about your visit. Log in to your portal to respond.\" with no clinical detail.\nThe patient answers in a new stepper step (\"question one of three\"); when the replies arrive, the visit returns to the queue with a \"clarification received\" badge and the clinician can open View clarification to read the questions and answers.\nThe request is sent in the patient portal; the SMS carries no details. [Confirmed — CIF v7; Dev Spec §3.4]\n## Source documents\nRequirements Summary — §5 (Clinical decision)\nEMR Dev Spec — §3.3; §3.3 (digest L78); §3.4 (digest L84)\nLive design — erica-khaki.vercel.app \"Request clarification\" dialog; 05-matrix-provider row \"Decision: Request Clarification\" (UI); \"Expires in about 72 hours. No charge if it expires\" (UI); \"View clarification\" (05-matrix-provider) (UI)\nQuestions Sheet — (Dr. Perez answers) §6 Clarification wait Q1; R24, R25\nSRS — Phase 1 (30-Oct-2026) US-11.7\nMOM — 2026-11-02 §2 [00:05:00]; 2026-11-02 §2; 2026-11-02 §2, §7 [00:15:00]\ntranscript — 2026-11-02 L53–56\nNew Auto-Response Templates — B3 p4",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. What does a \"structured\" clarification request contain?",
+    "answer": "1. Preset questions with preset answer sets (the design's five templates) and/or the physician's own typed questions, plus an optional photo request. The patient picks a preset answer, or replies in free text (max 1,000 characters) to a typed question.",
+    "open": false
+   },
+   {
+    "q": 2,
+    "question": "2. How many questions per request and how many clarification rounds per visit?",
+    "answer": "2. Up to 3 questions per request and 2 rounds per visit.",
+    "open": false
+   }
+  ]
+ },
+ {
+  "key": "ECURA-420",
+  "summary": "As a Provider, I should be able to have each patient message checked first for an emergency, then answered automatically when a matching template exists, and otherwise routed to me, so that I can manage message volume as a solo physician.",
+  "ac": "## User story\nAs a Provider, I should be able to have each patient message checked first for an emergency, then answered automatically when a matching auto-send template exists, and otherwise routed to me for review, so that I can manage message volume as a solo physician.\n## AC-EPIC-MSG-US-011.1 — Routing Order\nEach patient message is checked in this order: emergency symptoms first, then physician-review triggers, then education (auto-send) templates.\nEach combination of condition + topic + sub-option maps to one response type: AUTO-SEND, PHYSICIAN REVIEW or EMERGENCY.\nEMERGENCY: no message is sent; the patient sees the emergency screen immediately (EPIC-MSG-US-010) and the event is logged (EPIC-MSG-US-012).\nPHYSICIAN REVIEW: the message goes to the clinician's queue with its category tag and an ESC- reference, and the patient receives a holding message using {review_eta} (or the after-hours / closed-day message outside review hours).\n## AC-EPIC-MSG-US-011.2 — Auto-Send Conditions\nAn automatic clinical reply is sent only when the condition, actual medication and formulation, treatment start date and absence of warning symptoms all match the template's trigger.\nMissing or conflicting answers go to physician review.\nAuto-sent replies are filled with the patient's variables and never show an unfilled placeholder (EPIC-MSG-US-021).\n## AC-EPIC-MSG-US-011.3 — Confirmed Routes\nPrescription has not arrived at the pharmacy, under 4 hours → auto-reply with the patient's name, the selected pharmacy, the approval time and the reference number if there is one.\nPrescription has not arrived, 4 hours or more → physician review.\nNot feeling better, Day 1–2 (or the condition's own branch where given) → auto-reply with the patient's name and medication. [Confirmed — Messaging Reference §1]\nOther side effects → no auto-reply; physician review.\nBreathing / swelling / jaundice side effects → emergency; thoughts of self-harm → 988 crisis screen.\n[Needs Clarification — \"4 hours\" counted from visit submission (2026-11-02 call) or from prescription sent time (Messaging System Reference U-1)?]\nOrange/red urine with Pyridium prescribed → auto-reply (intake-routed) with expected-side-effect education. [Confirmed — Messaging Reference §1]\nAn auto-replied message does not go to the clinician's queue: the pre-written reply is sent, the clinician is notified and the thread locks; only escalate routes go to the clinician's queue.\n[Needs Clarification — Physician Accountability: Erica's autoresponder document from the 2026-11-02 call is still pending (A7); confirm it matches the Messaging System Reference, Corrections and New Auto-Response Templates.]\n## Source documents\nMessaging System Reference — §1; §1 (digest L11–15); §2; §1 routing table (digest L26–40), U-1; §1, §5 (digest L11, L121)\nMOM — 2026-10-26 (Discovery / workflow confirmation) §15 (KD 18); 2026-11-02 §14 [00:45:00–00:55:00]; 2026-11-02 §14, O7, A7\nLive design — erica-khaki.vercel.app Content libraries (Auto-send / Physician review / Emergency)\nSRS — Phase 1 (30-Oct-2026) US-9.2\nCorrections — p1 #1, #3, #5; p1 #3\nNew Auto-Response Templates — A1, A3 p2–3; p1\ntranscript — 2026-11-02 L272–276; 2026-11-02 L279",
+  "newAnswers": [
+   {
+    "q": 1,
+    "question": "1. Are the \"4 hours\" for Rx not received counted from visit submission (call) or from prescription sent time (Messaging Reference)?",
+    "answer": "1. From the prescription sent time.",
+    "open": false
+   }
+  ]
+ }
+]
